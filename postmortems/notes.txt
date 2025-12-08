@@ -1,0 +1,19 @@
+Bones:
+https://github.com/IvanGeffner/BC25/blob/master/basic45/MyRobot.java
+
+Jinja:
+We can use Jinja to unroll code in a clean manner.
+
+Rushing:
+On small maps rushing should be tested. Best way seems to be rush towards center and figure out symmetry. 
+Then we can find next target.
+
+Exploring:
+Usually one of the two works best:
+Choose a random point on the map and travel towards it, might also try choose a random point in a 
+larger grid than the map to increase the chance of visiting corners or edges.
+This is similar to Om Nom.
+
+
+
+Maprecording:
