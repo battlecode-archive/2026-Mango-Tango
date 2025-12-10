@@ -16,4 +16,10 @@ This is similar to Om Nom.
 
 
 
-Maprecording:
+Mapvision:
+Heavily unrolled, 
+Consider computing by closest to origin, see CustomLocation[] getSortedLocs() in https://github.com/IvanGeffner/BC25/blob/master/visionmanager/Main.java
+This file should contain the unrolled BFS as well. Take inspiration from Om Nom and XSquare for pathfinding.
+
+Communication:
+If communication turns out to be meta then chenyx had great comms 2024. https://github.com/chenyx512/battlecode24
