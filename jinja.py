@@ -60,19 +60,6 @@ def capitalizeFirstLetter(s):
     if not s: return s
     return s[0].upper() + s[1:]
 
-def computeIncomeMap(maxSrps, maxMoneyTowers):
-    mp = defaultdict(list)
-    for srps in range(0, maxSrps):
-        for moneyTowers in range(0, maxMoneyTowers):
-            supposedIncome = moneyTowers * (20 + (3 * srps))
-            mp[supposedIncome].append((moneyTowers, srps))
-
-            if moneyTowers > 0:
-                # One of the money towers can be leveled...
-                supposedIncome = (30 + (3 * srps)) + (moneyTowers - 1) * (20 + (3 * srps))
-                mp[supposedIncome].append((moneyTowers, srps))
-    return dict(mp)
-
 # Produces a mask with the given rsqr, centered at x, y
 # Slated on a 9x7 and 2x7
 def radialMask(rsqr, cx, cy):
@@ -90,8 +77,8 @@ def radialMask(rsqr, cx, cy):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate a .java file from a .java.jinja2 template.")
-    parser.add_argument("--input", required=True, help="Path to the input .java.jinja2 template file.")
+    parser = argparse.ArgumentParser(description="Generate a .java file from a .java.j2 template.")
+    parser.add_argument("--input", required=True, help="Path to the input .java.j2 template file.")
     parser.add_argument("--output", required=True, help="Path to the output .java file.")
     parser.add_argument("--prod", required=True, help="Mode of generation (e.g., 'true' for production, 'false' for debug).")
     args = parser.parse_args()
@@ -108,7 +95,6 @@ def main():
     env.globals['bitRightShift'] = bitRightShift
     env.globals['intDiv'] = intDiv
     env.globals['capitalizeFirstLetter'] = capitalizeFirstLetter
-    env.globals['computeIncomeMap'] = computeIncomeMap
     env.globals['radialMask'] = radialMask
     template = env.get_template(args.input)
     rendered_content = template.render(

@@ -1,0 +1,37 @@
+package current;
+import battlecode.common.*;
+
+public class RobotPlayer {
+
+    /*
+        Entry point for every robot
+        Branches into respective class
+    */
+    @SuppressWarnings("unused")
+    public static void run(RobotController rc) throws GameActionException {
+
+
+        {%- macro run_player(classname) -%}
+        try {
+            {{ classname }}.init(rc);
+            {{ classname }}.run();
+        } catch (GameActionException e) {
+            System.out.println("Exception = ");
+            e.printStackTrace();
+            rc.resign(); // We should always fix exceptions
+        }
+        {%- endmacro %}
+        
+        switch (rc.getType()) {
+            {% for name in ['Soldier', 'Mopper', 'Splasher'] -%}
+                case {{ name | upper }}: {
+                    {{ run_player(name) }}
+                }
+            {% endfor %}
+            default:
+                {{ run_player('Tower') }}
+        };
+
+        
+    }
+}

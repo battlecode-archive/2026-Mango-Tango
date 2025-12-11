@@ -1,8 +1,7 @@
 ###
-# Copy of Om Nom's MakeFile
+# Slightly edited from Om Nom's Makefile
 # https://github.com/CyrilSharma/Battlecode2025/blob/main/MakeFile
 ###
-
 
 TEMPLATE_DIR := templates
 HELPERS_DIR := helpers
@@ -12,13 +11,13 @@ OUTPUT_DIR := java/src/current
 JINJA_SCRIPT := jinja.py
 
 # Python script for testing
-MODAL_SCRIPT := test/modal_tester.py
+TEST_SCRIPT := tester/tester.py
 
-# Find all .java.jinja2 files in the template directory
-TEMPLATES := $(wildcard $(TEMPLATE_DIR)/*.java.jinja2)
+# Find all .java.j2 files in the template directory
+TEMPLATES := $(wildcard $(TEMPLATE_DIR)/*.java.j2)
 
 # Define corresponding output .java files in the output directory
-OUTPUTS := $(patsubst $(TEMPLATE_DIR)/%.java.jinja2, $(OUTPUT_DIR)/%.java, $(TEMPLATES))
+OUTPUTS := $(patsubst $(TEMPLATE_DIR)/%.java.j2, $(OUTPUT_DIR)/%.java, $(TEMPLATES))
 
 HELPER_FILES := $(wildcard $(HELPERS_DIR)/*)
 
@@ -31,23 +30,29 @@ MODE := False
 # Default target
 all: $(OUTPUTS)
 
-# Prod target
-prod: MODE := True
+# Prod target (False for debug, True for production)
+prod: MODE := False
 prod: $(OUTPUTS)
 
 # Rule to generate .java files
-$(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.jinja2 $(DEPS)
+$(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS)
 	mkdir -p $(OUTPUT_DIR)
 	rm -f $@
 	uv run $(JINJA_SCRIPT) --input $< --output $@ --prod $(MODE)
 	chmod 444 $@
 
 MAP_FILE ?= maps.txt
+
+# local or modal
+TEST_MODE ?= local
+
+
+# Run modal resources
 test: all
-	uv run modal run $(MODAL_SCRIPT) --team1=current --team2=$(BASELINE) --mapfile=$(MAP_FILE)
+	uv run python $(TEST_SCRIPT) --mode $(TEST_MODE) --team1=current --team2=$(BASELINE) --mapfile=$(MAP_FILE)
 
 pullMatches:
-	uv run modal volume get battlecode-vol / test/matches --force
+	uv run modal volume get battlecode-vol / tester/matches --force
 
 clone: all
 	sh clone.sh $(BASELINE)
