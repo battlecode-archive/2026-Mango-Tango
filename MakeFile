@@ -1,5 +1,5 @@
 ###
-# Slightly edited from Om Nom's Makefile
+# Based on Om Nom's Makefile
 # https://github.com/CyrilSharma/Battlecode2025/blob/main/MakeFile
 ###
 
@@ -23,6 +23,12 @@ HELPER_FILES := $(wildcard $(HELPERS_DIR)/*)
 
 # DEPS includes the Python script and all helper files
 DEPS := $(JINJA_SCRIPT) $(HELPER_FILES)
+
+# Location for battlecode sources
+BATTLECODE_SOURCES_DIR := sources/
+
+# The current battlecode version
+BATTLECODE_VERSION := engine.3.1.2
 
 # Default mode (debug)
 MODE := False
@@ -51,6 +57,9 @@ TEST_MODE ?= local
 test: all
 	uv run python $(TEST_SCRIPT) --mode $(TEST_MODE) --team1=current --team2=$(BASELINE) --mapfile=$(MAP_FILE)
 
+compile: all
+	cd java && ./gradlew run -PteamA=current -PteamB=examplefuncsplayer
+
 pullMatches:
 	uv run modal volume get battlecode-vol / tester/matches --force
 
@@ -60,5 +69,9 @@ clone: all
 zip: all
 	cd java && ./gradlew zipForSubmit
 
+# Update battlecode sources
+update:
+	cd java && ./gradlew update
+	
 clean:
 	rm -rf $(OUTPUT_DIR)

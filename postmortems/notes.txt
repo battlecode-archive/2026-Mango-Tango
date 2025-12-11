@@ -4,6 +4,9 @@ https://github.com/IvanGeffner/BC25/blob/master/basic45/MyRobot.java
 Jinja:
 We can use Jinja to unroll code in a clean manner.
 
+Seeding:
+Using Jinja we can change the seed.
+
 Rushing:
 On small maps rushing should be tested. Best way seems to be rush towards center and figure out symmetry. 
 Then we can find next target.

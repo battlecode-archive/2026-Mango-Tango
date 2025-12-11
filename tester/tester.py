@@ -33,7 +33,7 @@ def main():
             sys.executable, tester_script, args.team1, team2, args.mapfile
         ]
 
-    # Append any extra arguments
+    # Append any extra arguments (Maybe seeds later on)
     if args.extra:
         cmd += args.extra
 

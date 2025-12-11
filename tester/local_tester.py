@@ -17,9 +17,8 @@ def parse_results(path: str):
 
 
 async def run_game(a: str, b: str, map: str, ooo: int, sem: Semaphore):
-    path = f"test/{map}{ooo}.txt"
-    async with sem:
-        command = (
+    path = f"tester/{map}{ooo}.txt"
+    command = (
             "./gradlew run"
             + f" -PteamA={a}"
             + f" -PteamB={b}"
@@ -28,6 +27,8 @@ async def run_game(a: str, b: str, map: str, ooo: int, sem: Semaphore):
             + f" -PprofilerEnabled=false"
             + f" -PoutputVerbose=false"
         )
+    print(command)
+    async with sem:
         with open(path, "w") as f:
             process = await asyncio.create_subprocess_shell(
                 command, shell=True, stdout=f, stderr=asyncio.subprocess.PIPE

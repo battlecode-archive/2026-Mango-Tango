@@ -1,4 +1,7 @@
-public abstract class BaseRobot {
+package current;
+import battlecode.common.*;
+
+public class BaseRobot {
 
     static final Direction[] directions = {
         Direction.NORTH,
@@ -19,7 +22,7 @@ public abstract class BaseRobot {
         BaseRobot.rc = rc;
         H = rc.getMapHeight(); W = rc.getMapWidth();
         roundNum = rc.getRoundNum();
-        VisionManager.init();
+        //VisionManager.init();
     }
 
 }

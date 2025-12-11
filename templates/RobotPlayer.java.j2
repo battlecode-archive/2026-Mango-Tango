@@ -9,12 +9,10 @@ public class RobotPlayer {
     */
     @SuppressWarnings("unused")
     public static void run(RobotController rc) throws GameActionException {
-
-
         {%- macro run_player(classname) -%}
         try {
             {{ classname }}.init(rc);
-            {{ classname }}.run();
+            {{ classname }}.loop();
         } catch (GameActionException e) {
             System.out.println("Exception = ");
             e.printStackTrace();
@@ -23,15 +21,13 @@ public class RobotPlayer {
         {%- endmacro %}
         
         switch (rc.getType()) {
-            {% for name in ['Soldier', 'Mopper', 'Splasher'] -%}
-                case {{ name | upper }}: {
-                    {{ run_player(name) }}
-                }
-            {% endfor %}
+        {% for name in ['Soldier'] -%}
+            case {{ name | upper }}: {
+                {{ run_player(name) }}
+            }
+        {% endfor %}
             default:
                 {{ run_player('Tower') }}
         };
-
-        
     }
 }
