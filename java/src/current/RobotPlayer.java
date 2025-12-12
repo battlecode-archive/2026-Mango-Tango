@@ -32,7 +32,5 @@ public class RobotPlayer {
             rc.resign(); // We should always fix exceptions
         }
         };
-
-        
     }
 }

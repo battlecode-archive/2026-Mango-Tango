@@ -134,7 +134,7 @@ def main(team1: str, team2: str, mapfile: str):
         team1: 0,
         team2: 0
     }
-    maps = read_maps(f"./test/{mapfile}")
+    maps = read_maps(f"./tester/{mapfile}")
     results = { map: [] for map in maps }
     num_games = len(maps)
 

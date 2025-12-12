@@ -8,7 +8,7 @@ HELPERS_DIR := helpers
 OUTPUT_DIR := java/src/current
 
 # Python script for processing
-JINJA_SCRIPT := jinja.py
+JINJA_SCRIPT := generator/jinja.py
 
 # Python script for testing
 TEST_SCRIPT := tester/tester.py
@@ -19,10 +19,9 @@ TEMPLATES := $(wildcard $(TEMPLATE_DIR)/*.java.j2)
 # Define corresponding output .java files in the output directory
 OUTPUTS := $(patsubst $(TEMPLATE_DIR)/%.java.j2, $(OUTPUT_DIR)/%.java, $(TEMPLATES))
 
-HELPER_FILES := $(wildcard $(HELPERS_DIR)/*)
 
 # DEPS includes the Python script and all helper files
-DEPS := $(JINJA_SCRIPT) $(HELPER_FILES)
+DEPS := $(JINJA_SCRIPT)
 
 # Location for battlecode sources
 BATTLECODE_SOURCES_DIR := sources/

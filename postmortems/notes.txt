@@ -1,28 +1,52 @@
-Bones:
-https://github.com/IvanGeffner/BC25/blob/master/basic45/MyRobot.java
-
-Jinja:
-We can use Jinja to unroll code in a clean manner.
+Economy:
+We can write python scripts to draw graphs of economical scenarios which might hint towards macro strategies (The Kragle postmortem) 
+For example computing at what number of money towers are SRPs most useful
 
 Seeding:
 Using Jinja we can change the seed.
 
 Rushing:
-On small maps rushing should be tested. Best way seems to be rush towards center and figure out symmetry. 
-Then we can find next target.
+On small maps rushing should be tested. Last year the best way seemed to be rush towards center and figure out symmetry. 
+Then we have our targets
 
 Exploring:
-Usually one of the two works best:
 Choose a random point on the map and travel towards it, might also try choose a random point in a 
 larger grid than the map to increase the chance of visiting corners or edges.
-This is similar to Om Nom.
+Idle timer: If the unit is not doing anything for too long, then send them to the opposite side of the map
+Explorelocations: Store all corners, middle locations and keep track of visited locs. 
 
+Global variables:
+Sometimes certain global variables are hidden from us. Om Nom managed to compute the number of paint towers last year as an example.
+We should determine certain important global numbers which could be very useful in macro strategies.
 
+Spawning:
+Something that held me back last year was the spawning. I first use a system where I would try to spawn a certain robot modulo the round number
+However, sometimes the tower would not have enough money for this. I found XSquares way very appealing: using queues such as
+
+static final UnitType[] spawnPlanInitialPaint = { UnitType.SOLDIER, UnitType.SOLDIER, UnitType.SOLDIER, UnitType.SOLDIER, UnitType.SOLDIER,UnitType.SOLDIER};
+static UnitType[] spawnPlanEarly = { UnitType.SOLDIER, UnitType.MOPPER, UnitType.SPLASHER,};
+
+static int[] buildPlanSmall = { MONEY, MONEY, MONEY, PAINT, MONEY, PAINT, PAINT, DEFENSE };
+static int[] buildPlanBig = { MONEY, MONEY, MONEY, MONEY, MONEY, MONEY, MONEY, MONEY, PAINT, PAINT, PAINT, PAINT, DEFENSE };
 
 Mapvision:
-Heavily unrolled, 
-Consider computing by closest to origin, see CustomLocation[] getSortedLocs() in https://github.com/IvanGeffner/BC25/blob/master/visionmanager/Main.java
-This file should contain the unrolled BFS as well. Take inspiration from Om Nom and XSquare for pathfinding.
+We divide this into two different parts
+LocalVision:
+Each location visble from the robot will have MapLocation, MapInfo and distance to target,
+Additionally, we will store all locally visible walls and perhaps other notable objects in horizontal bitmasks
+
+GlobalVision:
+The global vision will consist of 60 longs of horizontal bitmasks for tiles that are seen, walls, etc
+The bitmasks allow for fast symmetry checks (Om Nom).
+
+Pathfinding:
+1. Simulate bugfinding while ignoring units
+2. Improve path with BFS
+3. Greedy select shortest feasible direction, can tak in to account stuff such as paint
+
+BFS:
+We update nodes in a spiral centered around the origin
+
 
 Communication:
 If communication turns out to be meta then chenyx had great comms 2024. https://github.com/chenyx512/battlecode24

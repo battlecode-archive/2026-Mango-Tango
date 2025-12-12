@@ -1,0 +1,76 @@
+package current;
+import battlecode.common.*;
+
+public class VisionManager {
+
+    static RobotController rc;
+
+    public static void init() {
+        rc = BaseRobot.rc;
+    }
+
+
+    // Local vision
+    {% for i in range(-MAP_SIZE, MAP_SIZE + 1) %} {% for j in range(-MAP_SIZE, MAP_SIZE + 1) %}{% set c = getLocation(i,j) %}
+    static MapLocation {{ c.loc_var }};
+    static int {{ c.value_var }};
+    static Direction {{ c.dir_var }};
+    static int {{ c.pass_var }};
+    static MapInfo {{ c.map_var }};
+    {% endfor %}{% endfor %}
+
+
+    // Global vision
+    {% for i in range(60) -%}
+    public static long seen{{ i }} = 0;
+    public static long wall{{ i }} = 0;
+    public static long ruin{{ i }} = 0;
+    public static long visited{{ i }} = 0;
+    {% endfor %}
+
+    public static void updateVision() throws GameActionException {
+        // Update robot location
+        {{ getLocation(0,0).loc_var }} = rc.getLocation();
+        {{ getLocation(0,0).value_var }} = 0;
+
+        // Update all locations and mapinfo
+        {% for loc, newLoc, dir in compute_spiral_chain(VISION_RANGE_SQ) %}
+        {{ getLocation(newLoc.x, newLoc.y).loc_var }} = {{ getLocation(loc.x, loc.y).loc_var }}.add(Direction.{{ dir.name }});
+        
+        {{ getLocation(newLoc.x, newLoc.y).pass_var }} = 0;
+
+        if (rc.onTheMap({{ getLocation(newLoc.x, newLoc.y).loc_var }}))
+            {{ getLocation(newLoc.x, newLoc.y).map_var }} = rc.senseMapInfo({{ getLocation(newLoc.x, newLoc.y).loc_var }});
+        else
+            {{ getLocation(newLoc.x, newLoc.y).map_var }} = null;
+
+
+        
+
+
+        {% endfor %}
+    }
+
+    public static int computeDistance(MapLocation target) throws GameActionException {
+        int dx = target.x - rc.getLocation().x;
+        int dy = target.y - rc.getLocation().y;
+
+        switch(dx) {
+        {% set maxX = (VISION_RANGE_SQ ** 0.5) | int %}
+        {% for i in range(-maxX, maxX + 1) %}
+        case {{ i }}:
+            switch(dy) {
+            {% set maxY = (VISION_RANGE_SQ - i*i) ** 0.5 | int %}
+            {% for j in range(-maxY, maxY + 1) %}
+                case {{ j }}: 
+                    return {{ getLocation(i,j).value_var }} - (({{ getLocation(i,j).map_var }} == null || !{{ getLocation(i,j).map_var }}.isPassable()) ? {{ infty }} : 0);
+            {% endfor %}
+            }
+            break;
+        {% endfor %}
+        }
+
+        return {{ infty }};
+    }
+
+}

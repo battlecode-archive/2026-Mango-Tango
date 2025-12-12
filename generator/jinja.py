@@ -1,0 +1,207 @@
+###
+# Based Om Nom's jinja parser
+# rilSharma/Battlecode2025/blob/main/jinja.py
+###
+
+import argparse
+from jinja2 import Environment, FileSystemLoader, nodes
+from jinja2.ext import Extension
+
+from direction import Direction
+from location import Location
+
+# Define the DebugExtension class
+class DebugExtension(Extension):
+    # Register the custom tag
+    tags = {"debug"}
+
+    def parse(self, parser):
+        # Get the line number where the `debug` tag is used
+        lineno = next(parser.stream).lineno
+
+        # Parse the arguments (this will handle multiple expressions)
+        args = [nodes.Const(lineno)]
+
+        # Check if more expressions follow
+        while parser.stream.current.type != 'block_end':
+            args.append(parser.parse_expression())
+
+        # Return a CallBlock node for the `debug` function
+        return nodes.CallBlock(
+            self.call_method("_debug", args), [], [], [], lineno=lineno
+        )
+
+    def _debug(self, lineno, *args, caller):
+        flattened_args = []
+        for arg in args:
+            # Weird quirk, sometimes args is a tuple of tuples, sometimes it's a tuple.
+            if isinstance(arg, tuple): flattened_args.extend(arg)
+            else: flattened_args.append(arg)
+        message = ' + ", " + '.join(f'"{str(arg)} = " + {str(arg)}' for arg in flattened_args)
+        return f'System.out.println("[{lineno}] " + {message});'
+
+
+# Describes a path that covers a given distance squared, the paths are reversed
+# https://github.com/IvanGeffner/BC25/blob/master/visionmanager/Main.java#L338
+
+dir_path = [None] * 36
+dir_path[0] = []
+dir_path[1] = ["NORTHWEST", "NORTHEAST", "SOUTHEAST", "WEST"]
+dir_path[2] = ["NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[3] = ["NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[4] = ["NORTHWEST", "NORTHWEST", "NORTHEAST", "NORTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHEAST", "SOUTHEAST", "WEST"]
+dir_path[5] = ["NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[6] = ["NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[7] = ["NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[8] = ["NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[9] = ["NORTHWEST", "WEST", "NORTH", "NORTHWEST", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTHWEST", "SOUTH", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHEAST", "NORTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHEAST", "SOUTHEAST", "WEST"]
+dir_path[10] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[11] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[12] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[13] = ["NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[14] = ["NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[15] = ["NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[16] = ["NORTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTHEAST", "NORTH", "NORTHEAST", "EAST", "NORTHEAST", "SOUTHEAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTHEAST", "SOUTHWEST", "SOUTH", "SOUTHWEST", "WEST", "WEST", "NORTHWEST", "WEST", "NORTH", "NORTHWEST", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTHWEST", "SOUTH", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHEAST", "NORTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHEAST", "SOUTHEAST", "WEST"]
+dir_path[17] = ["NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[18] = ["NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[19] = ["NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[20] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[21] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[22] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[23] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[24] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[25] = ["NORTHWEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTHWEST", "NORTHEAST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "NORTHEAST", "SOUTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHEAST", "SOUTHWEST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "WEST", "WEST", "NORTH", "NORTH", "NORTHWEST", "NORTHEAST", "NORTH", "NORTH", "EAST", "EAST", "NORTHEAST", "SOUTHEAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTHEAST", "SOUTHWEST", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTHWEST", "WEST", "NORTH", "NORTHWEST", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTHWEST", "SOUTH", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHEAST", "NORTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHEAST", "SOUTHEAST", "WEST"]
+dir_path[26] = ["NORTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "NORTHEAST", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "SOUTHWEST", "WEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[27] = ["NORTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "NORTHEAST", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "SOUTHWEST", "WEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[28] = ["NORTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "NORTHEAST", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "SOUTHWEST", "WEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[29] = ["NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[30] = ["NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[31] = ["NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[32] = ["NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[33] = ["NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTH", "EAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "EAST", "SOUTH", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTH", "WEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[34] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+dir_path[35] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
+
+visited = {}
+VISION_QUADRANT_SIZE = 5
+VISION_RANGE_SQ = 20
+loc_index = 0
+
+
+
+def getLocation(i, j):
+    """
+    Returns a dict representing a Location at coordinates (i,j).
+    """
+    global visited, loc_index
+
+    if i not in visited:
+        visited[i] = {}
+
+    if j not in visited[i]:
+        visited[i][j] = {
+            "id": loc_index,
+            "loc": (i + VISION_QUADRANT_SIZE, j + VISION_QUADRANT_SIZE),
+            "loc_var": f"loc{loc_index}",
+            "value_var": f"value{loc_index}",
+            "dir_var": f"dir{loc_index}",
+            "pass_var": f"pass{loc_index}",
+            "map_var": f"map{loc_index}",
+            "dist_origin": i * i + j * j
+        }
+        loc_index += 1
+
+    return visited[i][j]
+
+
+def generateVisited(quadrant_size, vision_range_sq):
+    """
+    Generates a 2D dict of visible locations within the given vision range.
+    """
+    result = {}
+
+    for i in range(-quadrant_size, quadrant_size + 1):
+        for j in range(-quadrant_size, quadrant_size + 1):
+            loc = getLocation(i, j)
+            if loc["dist_origin"] <= vision_range_sq:
+                result[(i, j)] = loc
+
+    return result
+
+def compute_spiral_chain(vision_range_sq):
+    """
+    Returns a list of (oldLoc, newLoc, direction) in a spiral centered at the origin, 
+    This gives a faster BFS computation
+    """
+    loc = Location(0, 0)
+    chain = []
+
+    steps = dir_path[vision_range_sq]
+
+    # steps is reversed
+    for i in reversed(range(len(steps))):
+        d = Direction.from_string(steps[i])
+        newLoc = loc.add(d)
+        chain.append((loc, newLoc, d))
+        loc = newLoc
+
+    return chain
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate a .java file from a .java.j2 template.")
+    parser.add_argument("--input", required=True, help="Path to the input .java.j2 template file.")
+    parser.add_argument("--output", required=True, help="Path to the output .java file.")
+    parser.add_argument("--prod", required=True, help="Mode of generation (e.g., 'true' for production, 'false' for debug).")
+    args = parser.parse_args()
+
+    print(args.input)
+    print(args.output)
+    env = Environment(loader=FileSystemLoader(searchpath='./'))
+    env.add_extension(DebugExtension)
+
+
+    # Generate variables
+    generateVisited(VISION_QUADRANT_SIZE, VISION_RANGE_SQ)
+
+    # Add global utility functions.
+    env.globals['len'] = len
+    env.globals['reversed'] = reversed
+    env.globals['getLocation'] = getLocation
+    env.globals['compute_spiral_chain'] = compute_spiral_chain
+    env.globals['visited'] = visited
+    env.globals['MAP_SIZE'] = VISION_QUADRANT_SIZE
+    env.globals['VISION_RANGE_SQ'] = VISION_RANGE_SQ
+    env.globals['dir_path'] = dir_path
+    env.globals['infty'] = 1000000
+
+    template = env.get_template(args.input)
+    rendered_content = template.render(
+        directions=[
+            'Direction.NORTH',
+            'Direction.NORTHEAST',
+            'Direction.EAST',
+            'Direction.SOUTHEAST',
+            'Direction.SOUTH',
+            'Direction.SOUTHWEST',
+            'Direction.WEST',
+            'Direction.NORTHWEST',
+            'Direction.CENTER'
+        ],
+        shortDirections=[
+            'N',
+            'NE',
+            'E',
+            'SE',
+            'S',
+            'SW',
+            'W',
+            'NW',
+            'C'
+        ],
+        prod=(args.prod == 'True')
+    )
+    with open(args.output, 'w') as output_file:
+        output_file.write(rendered_content)
+
+if __name__ == "__main__":
+    main()
