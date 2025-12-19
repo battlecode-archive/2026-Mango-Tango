@@ -29,14 +29,14 @@ BATTLECODE_SOURCES_DIR := sources/
 # The current battlecode version
 BATTLECODE_VERSION := engine.3.1.2
 
-# Default mode (debug)
+# (False for debug, True for production)
 MODE := False
 
 # Default target
 all: $(OUTPUTS)
 
-# Prod target (False for debug, True for production)
-prod: MODE := False
+# Prod target
+prod: MODE := True
 prod: $(OUTPUTS)
 
 # Rule to generate .java files
@@ -65,7 +65,9 @@ pullMatches:
 clone: all
 	sh clone.sh $(BASELINE)
 
+zip: MODE := True
 zip: all
+
 	cd java && ./gradlew zipForSubmit
 
 # Update battlecode sources

@@ -1,0 +1,299 @@
+package current;
+import battlecode.common.*;
+
+public class Pathing extends BaseRobot {
+
+    {% set PATHING_ITERS = 10 %}
+    {% set MAX_PATH_BACKUP = 50 * PATHING_ITERS %}
+
+    public static MapLocation currentTarget;
+
+    public static boolean useHeuristicTurnDirection = true;
+    public static int bestBugDist = 100000000;
+    public static boolean clockwise = false;
+    public static MapLocation myloc;
+    public static boolean shouldBug = false;
+    public static boolean doneSimulating = false;
+
+    
+    public static int pathLength = 0;
+    {% for i in range(MAX_PATH_BACKUP) %}
+    public static MapLocation bugPath{{i}} = null;
+    {% endfor %}
+
+    
+    public static MapLocation currentBugPosition = null;
+    public static Direction currentBugDirection = null;
+    
+
+    public static void pathTo(MapLocation target) throws GameActionException {
+        if (!rc.isMovementReady()) return;
+        rc.setIndicatorDot(target, 200,0,0);
+        // Exit early in simple cases
+        myloc = rc.getLocation();
+        if (myloc.equals(target)) return;
+        if (myloc.isAdjacentTo(target)) {
+            if (rc.canMove(myloc.directionTo(target))) {
+                rc.move(myloc.directionTo(target));
+            }
+            return;
+        }
+        if(currentTarget == null || !target.equals(currentTarget)) {
+            resetPathing(target);
+        } else {
+            setCurrentPosition();
+        }
+        
+        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+        doneSimulating = currentBugPosition.equals(target);
+        bugLoop: {
+            {% for i in range(5) %}
+            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (shouldBug) {
+                bug();
+                Debug.debugStr.append("Bug");
+            } else {
+                greedy();
+                Debug.debugStr.append("Greedy");
+            }
+            appendCurrentPosition();
+            {% endfor %}
+        }
+
+        // Really just a brute way, before we add the BFS code
+        findNextBugPosition: {
+            {% for i in range(MAX_PATH_BACKUP-1, -1, -1) %}
+
+            if(pathLength > {{ i }} && bugPath{{ i }} != null && myloc.distanceSquaredTo(bugPath{{ i }}) <= 2) {
+                Direction dir = myloc.directionTo(bugPath{{ i }});
+                if(rc.canMove(dir)) {
+                    rc.move(dir);
+                    break findNextBugPosition;
+                }
+            }
+            {% endfor %}
+        }
+
+        
+    }
+
+    public static void greedy() throws GameActionException {
+        MapInfo current_mi = rc.senseMapInfo(currentBugPosition);
+        int bestPenalty = switch (current_mi.getPaint()) {
+            case ENEMY_PRIMARY, ENEMY_SECONDARY -> 2;
+            case ALLY_PRIMARY, ALLY_SECONDARY -> 0;
+            case EMPTY -> 1;
+        };
+        int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
+        MapLocation bestLoc = currentBugPosition;
+        // Looping over all directions is kind of not great.
+        {% for dir in directions %}
+        {
+            MapLocation newLoc = currentBugPosition.add({{dir}});
+            if (newLoc.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+                if (rc.onTheMap(newLoc)) {
+                    MapInfo mi = rc.senseMapInfo(newLoc);
+                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
+                        boolean shouldUpdate = false;
+                        int d = newLoc.distanceSquaredTo(currentTarget);
+                        int penalty = switch (mi.getPaint()) {
+                            case ENEMY_PRIMARY, ENEMY_SECONDARY -> 2;
+                            case ALLY_PRIMARY, ALLY_SECONDARY -> 0;
+                            case EMPTY -> 1;
+                        };
+                        updateLabel: {
+                            if (d != closestDist) {
+                                shouldUpdate = (d < closestDist);
+                                break updateLabel;
+                            }
+                            shouldUpdate = penalty < bestPenalty;
+                            break updateLabel;
+                        }
+                        if (shouldUpdate) {
+                            closestDist = d;
+                            bestPenalty = penalty;
+                            bestLoc = newLoc;
+                        }
+                    }
+                }
+            } else {
+                // This is kind of not great.
+                doneSimulating = true;
+                return;
+            }
+        }        
+        {% endfor %}
+
+        if (!bestLoc.equals(currentBugPosition)) {
+            currentBugPosition = bestLoc;
+            return;
+        } else {
+            bestBugDist = currentBugPosition.distanceSquaredTo(currentTarget);
+            currentBugDirection = currentBugPosition.directionTo(currentTarget);
+            assert(!currentBugDirection.equals(Direction.CENTER));
+            shouldBug = true;
+            return;
+        }
+    }
+
+    public static void bug() throws GameActionException {
+
+
+        if (useHeuristicTurnDirection) {
+            useHeuristicTurnDirection = false;
+            Direction dirL = currentBugDirection;
+
+            // Rotate left until we find feasible move
+            findLeft: {
+            {% for i in range(8) %}
+                if (canMove(currentBugPosition.add(dirL))) break findLeft;
+                dirL = dirL.rotateLeft();
+            {% endfor %}
+            }
+
+            // Rotate right until we find feasible move
+            Direction dirR = currentBugDirection;
+            findRight: {
+            {% for i in range(8) %}
+                if (canMove(currentBugPosition.add(dirR))) break findRight;
+                dirR = dirL.rotateRight();
+            {% endfor %}
+            }
+
+            // Check which results in a location closer to the target
+            MapLocation locL = currentBugPosition.add(dirL);
+            MapLocation locR = currentBugPosition.add(dirR);
+            int lDist = currentTarget.distanceSquaredTo(locL);
+            int rDist = currentTarget.distanceSquaredTo(locR);
+
+            // TODO: should we set currentBugDirection in here?
+            if (lDist < rDist) {
+                clockwise = false;
+            } else {
+                clockwise = true;
+            }
+        }
+
+        // Try the first direction
+        MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
+        if (newLoc.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+            if (rc.onTheMap(newLoc)) {
+                if (canMove(newLoc)) {
+                    currentLoc = newLoc;
+                }
+            }
+        } else {
+            // We're starting to consider locations out of vision range,
+            // We must halt to prevent wrong decisions.
+            doneSimulating = true;
+            return;
+        }
+
+        if (currentLoc == null) {
+            {% macro next_dir(rotateFn, flipValue) %}
+            leftLoop: {
+                {% for i in range(8) %}
+                newLoc = currentBugPosition.add(currentBugDirection.{{ rotateFn }});
+                if (newLoc.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+                    if (rc.onTheMap(newLoc)) {
+                        if (canMove(newLoc)) {
+                            currentLoc = newLoc;
+                            break leftLoop;
+                        }
+                    } else {
+                        clockwise = {{ flipValue }};
+                        return;
+                    } 
+                } else {
+                    // We're starting to consider locations out of vision range,
+                    // We must halt to prevent wrong decisions.
+                    doneSimulating = true;
+                    return;
+                }
+
+                currentBugDirection = currentBugDirection.{{ rotateFn }};
+                {% endfor %}
+            }
+            {% endmacro %}
+
+            if (clockwise) {
+                {{ next_dir("rotateRight()", "false") }}
+            } else {
+                {{ next_dir("rotateLeft()", "true") }}
+            }
+        }
+
+        if (currentLoc != null) {
+            currentBugPosition = currentLoc;
+            currentBugDirection = clockwise ? currentBugDirection.rotateLeft() : currentBugDirection.rotateRight();
+            int d = currentBugPosition.distanceSquaredTo(currentTarget);
+            if (d < bestBugDist) shouldBug = false;
+        } else {
+            System.out.println("Trapped in a box!");
+        }
+    }
+
+    public static void move(Direction dir) throws GameActionException {
+        rc.move(dir);
+        MapLocation myloc = rc.getLocation();
+        if (myloc.distanceSquaredTo(currentBugPosition) > GameConstants.VISION_RADIUS_SQUARED) {
+            setCurrentPosition();
+        }
+    }
+
+    public static boolean canMove(MapLocation loc) throws GameActionException {
+        if(!rc.onTheMap(loc)) return false; // There are rare occasions where rotating yields a invalid loc. Place walls next to border and let the bug nav go there
+        MapInfo mi = rc.senseMapInfo(loc);
+        return (mi.isPassable() || loc.equals(currentTarget));
+    }
+
+    public static void setCurrentPosition() {
+        currentBugPosition = null;
+        findCurrentBugPosition: {
+            switch (pathLength - 1) {
+                {% for i in range(MAX_PATH_BACKUP - 1, -1, -1) %}
+                case {{i}}: {
+                    if (bugPath{{i}}.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+                        currentBugPosition = bugPath{{i}};
+                        break findCurrentBugPosition;
+                    }
+                }
+                {% endfor %}
+                default: {
+                    assert(pathLength <= {{MAX_PATH_BACKUP}});
+                }
+            }
+        }
+        if (currentBugPosition == null) {
+            resetPathing(currentTarget);
+        }
+    }
+
+    public static void appendCurrentPosition() {
+        switch (pathLength) {
+            {% for length in range(MAX_PATH_BACKUP - 1, -1, -1) %}
+            case {{length}} ->  {
+                {% if length != 0 %}
+                if (!bugPath{{length-1}}.equals(currentBugPosition))
+                {% endif %}
+                {
+                    bugPath{{length}} = currentBugPosition;
+                    pathLength++;
+                }
+            }
+            {% endfor %}
+            default -> { assert(pathLength <= {{MAX_PATH_BACKUP}}); }
+        }
+    }
+
+    public static void resetPathing(MapLocation target) {
+        bestBugDist = 100000000;
+        shouldBug = false;
+        currentTarget = target;
+        currentBugDirection = null;
+        currentBugPosition = rc.getLocation();
+        useHeuristicTurnDirection = true;
+        clockwise = false;
+        pathLength = 0;
+    }
+}

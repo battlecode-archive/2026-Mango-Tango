@@ -14,6 +14,8 @@ Choose a random point on the map and travel towards it, might also try choose a 
 larger grid than the map to increase the chance of visiting corners or edges.
 Idle timer: If the unit is not doing anything for too long, then send them to the opposite side of the map
 Explorelocations: Store all corners, middle locations and keep track of visited locs. 
+Another way is to choose a random angle and travel at this angle until we hit the an edge.
+
 
 Global variables:
 Sometimes certain global variables are hidden from us. Om Nom managed to compute the number of paint towers last year as an example.
@@ -40,13 +42,20 @@ The global vision will consist of 60 longs of horizontal bitmasks for tiles that
 The bitmasks allow for fast symmetry checks (Om Nom).
 
 Pathfinding:
+
+Om Nom
 1. Simulate bugfinding while ignoring units
 2. Improve path with BFS
 3. Greedy select shortest feasible direction, can tak in to account stuff such as paint
+Pros: No need to compute the whole BFS
+
 
 BFS:
-We update nodes in a spiral centered around the origin
+We should be able to do partial BFS 
 
 
 Communication:
 If communication turns out to be meta then chenyx had great comms 2024. https://github.com/chenyx512/battlecode24
+
+Debug:
+I never noticed there was a setTimelineMarker last year. This could be very useful.

@@ -1,13 +1,7 @@
 package current;
 import battlecode.common.*;
 
-public class VisionManager {
-
-    static RobotController rc;
-
-    public static void init() {
-        rc = BaseRobot.rc;
-    }
+public class VisionManager extends BaseRobot {
 
 
     // Local vision
@@ -983,10 +977,15 @@ public class VisionManager {
     public static long visited59 = 0;
     
 
+    /*
+        ~1600 Bytecode
+        1576
+    */
     public static void updateVision() throws GameActionException {
         // Update robot location
         loc60 = rc.getLocation();
         value60 = 0;
+        map60 = rc.senseMapInfo(loc60);
 
         // Update all locations and mapinfo
         
@@ -999,10 +998,6 @@ public class VisionManager {
         else
             map61 = null;
 
-
-        
-
-
         
         loc50 = loc61.add(Direction.WEST);
         
@@ -1012,10 +1007,6 @@ public class VisionManager {
             map50 = rc.senseMapInfo(loc50);
         else
             map50 = null;
-
-
-        
-
 
         
         loc49 = loc50.add(Direction.SOUTH);
@@ -1027,10 +1018,6 @@ public class VisionManager {
         else
             map49 = null;
 
-
-        
-
-
         
         loc48 = loc49.add(Direction.SOUTH);
         
@@ -1040,10 +1027,6 @@ public class VisionManager {
             map48 = rc.senseMapInfo(loc48);
         else
             map48 = null;
-
-
-        
-
 
         
         loc59 = loc48.add(Direction.EAST);
@@ -1055,10 +1038,6 @@ public class VisionManager {
         else
             map59 = null;
 
-
-        
-
-
         
         loc70 = loc59.add(Direction.EAST);
         
@@ -1068,10 +1047,6 @@ public class VisionManager {
             map70 = rc.senseMapInfo(loc70);
         else
             map70 = null;
-
-
-        
-
 
         
         loc71 = loc70.add(Direction.NORTH);
@@ -1083,10 +1058,6 @@ public class VisionManager {
         else
             map71 = null;
 
-
-        
-
-
         
         loc72 = loc71.add(Direction.NORTH);
         
@@ -1096,10 +1067,6 @@ public class VisionManager {
             map72 = rc.senseMapInfo(loc72);
         else
             map72 = null;
-
-
-        
-
 
         
         loc73 = loc72.add(Direction.NORTH);
@@ -1111,10 +1078,6 @@ public class VisionManager {
         else
             map73 = null;
 
-
-        
-
-
         
         loc62 = loc73.add(Direction.WEST);
         
@@ -1124,10 +1087,6 @@ public class VisionManager {
             map62 = rc.senseMapInfo(loc62);
         else
             map62 = null;
-
-
-        
-
 
         
         loc51 = loc62.add(Direction.WEST);
@@ -1139,10 +1098,6 @@ public class VisionManager {
         else
             map51 = null;
 
-
-        
-
-
         
         loc40 = loc51.add(Direction.WEST);
         
@@ -1152,10 +1107,6 @@ public class VisionManager {
             map40 = rc.senseMapInfo(loc40);
         else
             map40 = null;
-
-
-        
-
 
         
         loc39 = loc40.add(Direction.SOUTH);
@@ -1167,10 +1118,6 @@ public class VisionManager {
         else
             map39 = null;
 
-
-        
-
-
         
         loc38 = loc39.add(Direction.SOUTH);
         
@@ -1180,10 +1127,6 @@ public class VisionManager {
             map38 = rc.senseMapInfo(loc38);
         else
             map38 = null;
-
-
-        
-
 
         
         loc37 = loc38.add(Direction.SOUTH);
@@ -1195,10 +1138,6 @@ public class VisionManager {
         else
             map37 = null;
 
-
-        
-
-
         
         loc36 = loc37.add(Direction.SOUTH);
         
@@ -1208,10 +1147,6 @@ public class VisionManager {
             map36 = rc.senseMapInfo(loc36);
         else
             map36 = null;
-
-
-        
-
 
         
         loc47 = loc36.add(Direction.EAST);
@@ -1223,10 +1158,6 @@ public class VisionManager {
         else
             map47 = null;
 
-
-        
-
-
         
         loc58 = loc47.add(Direction.EAST);
         
@@ -1236,10 +1167,6 @@ public class VisionManager {
             map58 = rc.senseMapInfo(loc58);
         else
             map58 = null;
-
-
-        
-
 
         
         loc69 = loc58.add(Direction.EAST);
@@ -1251,10 +1178,6 @@ public class VisionManager {
         else
             map69 = null;
 
-
-        
-
-
         
         loc80 = loc69.add(Direction.EAST);
         
@@ -1264,10 +1187,6 @@ public class VisionManager {
             map80 = rc.senseMapInfo(loc80);
         else
             map80 = null;
-
-
-        
-
 
         
         loc81 = loc80.add(Direction.NORTH);
@@ -1279,10 +1198,6 @@ public class VisionManager {
         else
             map81 = null;
 
-
-        
-
-
         
         loc82 = loc81.add(Direction.NORTH);
         
@@ -1292,10 +1207,6 @@ public class VisionManager {
             map82 = rc.senseMapInfo(loc82);
         else
             map82 = null;
-
-
-        
-
 
         
         loc83 = loc82.add(Direction.NORTH);
@@ -1307,10 +1218,6 @@ public class VisionManager {
         else
             map83 = null;
 
-
-        
-
-
         
         loc84 = loc83.add(Direction.NORTH);
         
@@ -1320,10 +1227,6 @@ public class VisionManager {
             map84 = rc.senseMapInfo(loc84);
         else
             map84 = null;
-
-
-        
-
 
         
         loc74 = loc84.add(Direction.NORTHWEST);
@@ -1335,10 +1238,6 @@ public class VisionManager {
         else
             map74 = null;
 
-
-        
-
-
         
         loc63 = loc74.add(Direction.WEST);
         
@@ -1348,10 +1247,6 @@ public class VisionManager {
             map63 = rc.senseMapInfo(loc63);
         else
             map63 = null;
-
-
-        
-
 
         
         loc52 = loc63.add(Direction.WEST);
@@ -1363,10 +1258,6 @@ public class VisionManager {
         else
             map52 = null;
 
-
-        
-
-
         
         loc41 = loc52.add(Direction.WEST);
         
@@ -1376,10 +1267,6 @@ public class VisionManager {
             map41 = rc.senseMapInfo(loc41);
         else
             map41 = null;
-
-
-        
-
 
         
         loc29 = loc41.add(Direction.SOUTHWEST);
@@ -1391,10 +1278,6 @@ public class VisionManager {
         else
             map29 = null;
 
-
-        
-
-
         
         loc28 = loc29.add(Direction.SOUTH);
         
@@ -1404,10 +1287,6 @@ public class VisionManager {
             map28 = rc.senseMapInfo(loc28);
         else
             map28 = null;
-
-
-        
-
 
         
         loc27 = loc28.add(Direction.SOUTH);
@@ -1419,10 +1298,6 @@ public class VisionManager {
         else
             map27 = null;
 
-
-        
-
-
         
         loc26 = loc27.add(Direction.SOUTH);
         
@@ -1432,10 +1307,6 @@ public class VisionManager {
             map26 = rc.senseMapInfo(loc26);
         else
             map26 = null;
-
-
-        
-
 
         
         loc25 = loc26.add(Direction.SOUTH);
@@ -1447,10 +1318,6 @@ public class VisionManager {
         else
             map25 = null;
 
-
-        
-
-
         
         loc35 = loc25.add(Direction.SOUTHEAST);
         
@@ -1460,10 +1327,6 @@ public class VisionManager {
             map35 = rc.senseMapInfo(loc35);
         else
             map35 = null;
-
-
-        
-
 
         
         loc46 = loc35.add(Direction.EAST);
@@ -1475,10 +1338,6 @@ public class VisionManager {
         else
             map46 = null;
 
-
-        
-
-
         
         loc57 = loc46.add(Direction.EAST);
         
@@ -1488,10 +1347,6 @@ public class VisionManager {
             map57 = rc.senseMapInfo(loc57);
         else
             map57 = null;
-
-
-        
-
 
         
         loc68 = loc57.add(Direction.EAST);
@@ -1503,10 +1358,6 @@ public class VisionManager {
         else
             map68 = null;
 
-
-        
-
-
         
         loc79 = loc68.add(Direction.EAST);
         
@@ -1516,10 +1367,6 @@ public class VisionManager {
             map79 = rc.senseMapInfo(loc79);
         else
             map79 = null;
-
-
-        
-
 
         
         loc91 = loc79.add(Direction.NORTHEAST);
@@ -1531,10 +1378,6 @@ public class VisionManager {
         else
             map91 = null;
 
-
-        
-
-
         
         loc92 = loc91.add(Direction.NORTH);
         
@@ -1544,10 +1387,6 @@ public class VisionManager {
             map92 = rc.senseMapInfo(loc92);
         else
             map92 = null;
-
-
-        
-
 
         
         loc93 = loc92.add(Direction.NORTH);
@@ -1559,10 +1398,6 @@ public class VisionManager {
         else
             map93 = null;
 
-
-        
-
-
         
         loc94 = loc93.add(Direction.NORTH);
         
@@ -1572,10 +1407,6 @@ public class VisionManager {
             map94 = rc.senseMapInfo(loc94);
         else
             map94 = null;
-
-
-        
-
 
         
         loc95 = loc94.add(Direction.NORTH);
@@ -1587,10 +1418,6 @@ public class VisionManager {
         else
             map95 = null;
 
-
-        
-
-
         
         loc85 = loc95.add(Direction.NORTHWEST);
         
@@ -1600,10 +1427,6 @@ public class VisionManager {
             map85 = rc.senseMapInfo(loc85);
         else
             map85 = null;
-
-
-        
-
 
         
         loc75 = loc85.add(Direction.NORTHWEST);
@@ -1615,10 +1438,6 @@ public class VisionManager {
         else
             map75 = null;
 
-
-        
-
-
         
         loc64 = loc75.add(Direction.WEST);
         
@@ -1628,10 +1447,6 @@ public class VisionManager {
             map64 = rc.senseMapInfo(loc64);
         else
             map64 = null;
-
-
-        
-
 
         
         loc53 = loc64.add(Direction.WEST);
@@ -1643,10 +1458,6 @@ public class VisionManager {
         else
             map53 = null;
 
-
-        
-
-
         
         loc42 = loc53.add(Direction.WEST);
         
@@ -1656,10 +1467,6 @@ public class VisionManager {
             map42 = rc.senseMapInfo(loc42);
         else
             map42 = null;
-
-
-        
-
 
         
         loc30 = loc42.add(Direction.SOUTHWEST);
@@ -1671,10 +1478,6 @@ public class VisionManager {
         else
             map30 = null;
 
-
-        
-
-
         
         loc18 = loc30.add(Direction.SOUTHWEST);
         
@@ -1684,10 +1487,6 @@ public class VisionManager {
             map18 = rc.senseMapInfo(loc18);
         else
             map18 = null;
-
-
-        
-
 
         
         loc17 = loc18.add(Direction.SOUTH);
@@ -1699,10 +1498,6 @@ public class VisionManager {
         else
             map17 = null;
 
-
-        
-
-
         
         loc16 = loc17.add(Direction.SOUTH);
         
@@ -1712,10 +1507,6 @@ public class VisionManager {
             map16 = rc.senseMapInfo(loc16);
         else
             map16 = null;
-
-
-        
-
 
         
         loc15 = loc16.add(Direction.SOUTH);
@@ -1727,10 +1518,6 @@ public class VisionManager {
         else
             map15 = null;
 
-
-        
-
-
         
         loc14 = loc15.add(Direction.SOUTH);
         
@@ -1740,10 +1527,6 @@ public class VisionManager {
             map14 = rc.senseMapInfo(loc14);
         else
             map14 = null;
-
-
-        
-
 
         
         loc24 = loc14.add(Direction.SOUTHEAST);
@@ -1755,10 +1538,6 @@ public class VisionManager {
         else
             map24 = null;
 
-
-        
-
-
         
         loc34 = loc24.add(Direction.SOUTHEAST);
         
@@ -1768,10 +1547,6 @@ public class VisionManager {
             map34 = rc.senseMapInfo(loc34);
         else
             map34 = null;
-
-
-        
-
 
         
         loc45 = loc34.add(Direction.EAST);
@@ -1783,10 +1558,6 @@ public class VisionManager {
         else
             map45 = null;
 
-
-        
-
-
         
         loc56 = loc45.add(Direction.EAST);
         
@@ -1796,10 +1567,6 @@ public class VisionManager {
             map56 = rc.senseMapInfo(loc56);
         else
             map56 = null;
-
-
-        
-
 
         
         loc67 = loc56.add(Direction.EAST);
@@ -1811,10 +1578,6 @@ public class VisionManager {
         else
             map67 = null;
 
-
-        
-
-
         
         loc78 = loc67.add(Direction.EAST);
         
@@ -1824,10 +1587,6 @@ public class VisionManager {
             map78 = rc.senseMapInfo(loc78);
         else
             map78 = null;
-
-
-        
-
 
         
         loc90 = loc78.add(Direction.NORTHEAST);
@@ -1839,10 +1598,6 @@ public class VisionManager {
         else
             map90 = null;
 
-
-        
-
-
         
         loc102 = loc90.add(Direction.NORTHEAST);
         
@@ -1852,10 +1607,6 @@ public class VisionManager {
             map102 = rc.senseMapInfo(loc102);
         else
             map102 = null;
-
-
-        
-
 
         
         loc103 = loc102.add(Direction.NORTH);
@@ -1867,10 +1618,6 @@ public class VisionManager {
         else
             map103 = null;
 
-
-        
-
-
         
         loc104 = loc103.add(Direction.NORTH);
         
@@ -1880,10 +1627,6 @@ public class VisionManager {
             map104 = rc.senseMapInfo(loc104);
         else
             map104 = null;
-
-
-        
-
 
         
         loc105 = loc104.add(Direction.NORTH);
@@ -1895,10 +1638,6 @@ public class VisionManager {
         else
             map105 = null;
 
-
-        
-
-
         
         loc106 = loc105.add(Direction.NORTH);
         
@@ -1908,10 +1647,6 @@ public class VisionManager {
             map106 = rc.senseMapInfo(loc106);
         else
             map106 = null;
-
-
-        
-
 
         
         loc96 = loc106.add(Direction.NORTHWEST);
@@ -1923,10 +1658,6 @@ public class VisionManager {
         else
             map96 = null;
 
-
-        
-
-
         
         loc86 = loc96.add(Direction.NORTHWEST);
         
@@ -1936,10 +1667,6 @@ public class VisionManager {
             map86 = rc.senseMapInfo(loc86);
         else
             map86 = null;
-
-
-        
-
 
         
     }

@@ -1,0 +1,5 @@
+{%- macro addBytecodeMeasure(s) %}
+{% if not prod %}
+Debug.addBytecodeMeasure({{ s }});
+{% endif %}
+{%- endmacro -%}

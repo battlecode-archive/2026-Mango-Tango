@@ -151,7 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate a .java file from a .java.j2 template.")
     parser.add_argument("--input", required=True, help="Path to the input .java.j2 template file.")
     parser.add_argument("--output", required=True, help="Path to the output .java file.")
-    parser.add_argument("--prod", required=True, help="Mode of generation (e.g., 'true' for production, 'false' for debug).")
+    parser.add_argument("--prod", required=True, help="Mode of generation (e.g., 'True' for production, 'False' for debug).")
     args = parser.parse_args()
 
     print(args.input)

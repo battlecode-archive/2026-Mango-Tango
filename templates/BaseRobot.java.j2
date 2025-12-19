@@ -8,10 +8,9 @@ public class BaseRobot {
     static int roundNum;
 
     static public void init(RobotController rc) {
+        BaseRobot.rc = rc;
         H = rc.getMapHeight(); W = rc.getMapWidth();
         roundNum = rc.getRoundNum();
+        FastMath.init();
     }
-
-
-
 }
