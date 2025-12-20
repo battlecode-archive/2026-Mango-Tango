@@ -22,11 +22,10 @@ public class Soldier extends BaseRobot {
 
             VisionManager.updateVision();
             {{ debug.addBytecodeMeasure('"Update Vision"') }}
-            if(VisionManager.{{ getLocation(0, 0).map_var }}.getPaint() == PaintType.EMPTY && rc.canAttack(rc.getLocation())) rc.attack(rc.getLocation(), false);
             
             target = Explore.getExploreTarget();
             Pathing.pathTo(target);
-            if(VisionManager.{{ getLocation(0, 0).map_var }}.getPaint() == PaintType.EMPTY && rc.canAttack(rc.getLocation())) rc.attack(rc.getLocation(), false);
+            if(rc.senseMapInfo(rc.getLocation()).getPaint() == PaintType.EMPTY && rc.canAttack(rc.getLocation())) rc.attack(rc.getLocation(), false);
             {{ debug.addBytecodeMeasure('" random "') }}
 
             {% if not prod %}

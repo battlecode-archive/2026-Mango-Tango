@@ -4,68 +4,65 @@ import battlecode.common.*;
 public class VisionManager extends BaseRobot {
 
 
+    {%- set VISION_WIDTH = 9 -%}
+    {%- set localBitRow = '{:09b}' %} // 9 bits max for a row in vision range
+
+
     // Local vision
     {% for i in range(-MAP_SIZE, MAP_SIZE + 1) %} {% for j in range(-MAP_SIZE, MAP_SIZE + 1) %}{% set c = getLocation(i,j) %}
     static MapLocation {{ c.loc_var }};
-    static int {{ c.value_var }};
-    static Direction {{ c.dir_var }};
-    static int {{ c.pass_var }};
     static MapInfo {{ c.map_var }};
     {% endfor %}{% endfor %}
 
+    // Local bitmaps
+
+    // TODO: Not modular, we could generate these masks in python based on VISION_RANGE_SQ
+    public static final int local_seen8 = 0b001111100;
+    public static final int local_seen7 = 0b011111110;
+    public static final int local_seen6 = 0b111111111;
+    public static final int local_seen5 = 0b111111111;
+    public static final int local_seen4 = 0b111111111;
+    public static final int local_seen3 = 0b111111111;
+    public static final int local_seen2 = 0b111111111;
+    public static final int local_seen1 = 0b011111110;
+    public static final int local_seen0 = 0b001111100;
+
+    {% for i in range(VISION_WIDTH) -%}
+    public static int local_wall{{ i }} = 0;
+    {% endfor %}
 
     // Global vision
+    // Each long represents a horizontal segment
     {% for i in range(60) -%}
     public static long seen{{ i }} = 0;
     public static long wall{{ i }} = 0;
-    public static long ruin{{ i }} = 0;
-    public static long visited{{ i }} = 0;
     {% endfor %}
 
     /*
-        ~1600 Bytecode
-        1576
+        Costs ~1700 Bytecode
     */
     public static void updateVision() throws GameActionException {
         // Update robot location
         {{ getLocation(0,0).loc_var }} = rc.getLocation();
-        {{ getLocation(0,0).value_var }} = 0;
         {{ getLocation(0,0).map_var }} = rc.senseMapInfo({{ getLocation(0,0).loc_var }});
 
         // Update all locations and mapinfo
         {% for loc, newLoc, dir in compute_spiral_chain(VISION_RANGE_SQ) %}
         {{ getLocation(newLoc.x, newLoc.y).loc_var }} = {{ getLocation(loc.x, loc.y).loc_var }}.add(Direction.{{ dir.name }});
-        
-        {{ getLocation(newLoc.x, newLoc.y).pass_var }} = 0;
 
-        if (rc.onTheMap({{ getLocation(newLoc.x, newLoc.y).loc_var }}))
+        if (rc.onTheMap({{ getLocation(newLoc.x, newLoc.y).loc_var }})) {
             {{ getLocation(newLoc.x, newLoc.y).map_var }} = rc.senseMapInfo({{ getLocation(newLoc.x, newLoc.y).loc_var }});
-        else
-            {{ getLocation(newLoc.x, newLoc.y).map_var }} = null;
-
-        {% endfor %}
-    }
-
-    public static int computeDistance(MapLocation target) throws GameActionException {
-        int dx = target.x - rc.getLocation().x;
-        int dy = target.y - rc.getLocation().y;
-
-        switch(dx) {
-        {% set maxX = (VISION_RANGE_SQ ** 0.5) | int %}
-        {% for i in range(-maxX, maxX + 1) %}
-        case {{ i }}:
-            switch(dy) {
-            {% set maxY = (VISION_RANGE_SQ - i*i) ** 0.5 | int %}
-            {% for j in range(-maxY, maxY + 1) %}
-                case {{ j }}: 
-                    return {{ getLocation(i,j).value_var }} - (({{ getLocation(i,j).map_var }} == null || !{{ getLocation(i,j).map_var }}.isPassable()) ? {{ infty }} : 0);
-            {% endfor %}
+            if({{ getLocation(newLoc.x, newLoc.y).map_var }}.isWall()) {
+                local_wall{{ newLoc.y + MAP_SIZE - 1 }} |= 0b{{ localBitRow.format(bitLeftShift(1, newLoc.x + MAP_SIZE - 1)) }};
             }
-            break;
-        {% endfor %}
+        } else {
+            {{ getLocation(newLoc.x, newLoc.y).map_var }} = null;
         }
+        {% endfor %}
 
-        return {{ infty }};
+
+        // TODO: Update seen, wall bitmaps
     }
+
 
 }

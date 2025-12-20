@@ -147,6 +147,12 @@ def compute_spiral_chain(vision_range_sq):
 
     return chain
 
+def bitLeftShift(value1, value2):
+    return value1 << value2
+
+def bitRightShift(value1, value2):
+    return value1 >> value2
+
 def main():
     parser = argparse.ArgumentParser(description="Generate a .java file from a .java.j2 template.")
     parser.add_argument("--input", required=True, help="Path to the input .java.j2 template file.")
@@ -173,7 +179,9 @@ def main():
     env.globals['VISION_RANGE_SQ'] = VISION_RANGE_SQ
     env.globals['dir_path'] = dir_path
     env.globals['infty'] = 1000000
-
+    env.globals['bitLeftShift'] = bitLeftShift
+    env.globals['bitRightShift'] = bitRightShift
+    
     template = env.get_template(args.input)
     rendered_content = template.render(
         directions=[

@@ -1044,6 +1044,8 @@ public class Pathing extends BaseRobot {
         
         rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
         doneSimulating = currentBugPosition.equals(target);
+
+        // We run greedy select first until we need bug
         bugLoop: {
             
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
@@ -1098,7 +1100,7 @@ public class Pathing extends BaseRobot {
             
         }
 
-        // Not the correct way 
+        // Really just a brute way, before we add the BFS code
         findNextBugPosition: {
             
 
@@ -5607,6 +5609,12 @@ public class Pathing extends BaseRobot {
     }
 
     public static void greedy() throws GameActionException {
+        
+        // TODO: Utilize codegen here:
+        // Make two nested switch(dx), switch(dy) for currentBugPosition
+
+
+        // TODO: Greedy scoring needs to be updated
         MapInfo current_mi = rc.senseMapInfo(currentBugPosition);
         int bestPenalty = switch (current_mi.getPaint()) {
             case ENEMY_PRIMARY, ENEMY_SECONDARY -> 2;
@@ -5615,6 +5623,14 @@ public class Pathing extends BaseRobot {
         };
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
+
+        // This finishes the simulation if next currentBugPosition can be outside of vision range
+        // TODO: Update vision radius if needed
+        // Testing required
+        if(currentBugPosition.distanceSquaredTo(myloc) > 10) {
+            doneSimulating = true;
+            return;
+        }
         // Looping over all directions is kind of not great.
         
         {
@@ -5645,10 +5661,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5680,10 +5692,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5715,10 +5723,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5750,10 +5754,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5785,10 +5785,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5820,10 +5816,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5855,10 +5847,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5890,10 +5878,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5925,10 +5909,6 @@ public class Pathing extends BaseRobot {
                         }
                     }
                 }
-            } else {
-                // This is kind of not great.
-                doneSimulating = true;
-                return;
             }
         }        
         
@@ -5946,8 +5926,6 @@ public class Pathing extends BaseRobot {
     }
 
     public static void bug() throws GameActionException {
-
-
         if (useHeuristicTurnDirection) {
             useHeuristicTurnDirection = false;
             Direction dirL = currentBugDirection;
@@ -6061,6 +6039,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6081,6 +6060,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6101,6 +6081,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6121,6 +6102,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6141,6 +6123,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6161,6 +6144,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6181,6 +6165,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6201,6 +6186,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6227,6 +6213,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6247,6 +6234,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6267,6 +6255,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6287,6 +6276,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6307,6 +6297,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6327,6 +6318,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6347,6 +6339,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }
@@ -6367,6 +6360,7 @@ public class Pathing extends BaseRobot {
                 } else {
                     // We're starting to consider locations out of vision range,
                     // We must halt to prevent wrong decisions.
+                    // TODO: We should be able to exit earlier than here
                     doneSimulating = true;
                     return;
                 }

@@ -25,11 +25,10 @@ public class Soldier extends BaseRobot {
 
 Debug.addBytecodeMeasure("Update Vision");
 
-            if(VisionManager.map60.getPaint() == PaintType.EMPTY && rc.canAttack(rc.getLocation())) rc.attack(rc.getLocation(), false);
             
             target = Explore.getExploreTarget();
             Pathing.pathTo(target);
-            if(VisionManager.map60.getPaint() == PaintType.EMPTY && rc.canAttack(rc.getLocation())) rc.attack(rc.getLocation(), false);
+            if(rc.senseMapInfo(rc.getLocation()).getPaint() == PaintType.EMPTY && rc.canAttack(rc.getLocation())) rc.attack(rc.getLocation(), false);
             
 
 Debug.addBytecodeMeasure(" random ");
