@@ -269,52 +269,69 @@ public class Comms extends BaseRobot {
         
     }
 
-
-    
-
     
         
-    
     public static int readWallLoc(int idx) throws GameActionException {
         switch (idx) {
         case 0: return (buf0 & 4095);
-        case 1: return ((buf0 >>> 15) & 1) | ((buf1 & 2047) << 1);
-        case 2: return ((buf1 >>> 14) & 3) | ((buf2 & 1023) << 2);
-        case 3: return ((buf2 >>> 13) & 7) | ((buf3 & 511) << 3);
-        case 4: return ((buf3 >>> 12) & 15) | ((buf4 & 255) << 4);
-        case 5: return ((buf4 >>> 11) & 31) | ((buf5 & 127) << 5);
-        case 6: return ((buf5 >>> 10) & 63) | ((buf6 & 63) << 6);
-        case 7: return ((buf6 >>> 9) & 127) | ((buf7 & 31) << 7);
+        case 1: return ((buf0 >>> 12)) | ((buf1 & 255) << 4);
+        case 2: return ((buf1 >>> 8)) | ((buf2 & 15) << 8);
+        case 3: return (buf2 >>> 4) & 4095;
+        case 4: return (buf3 & 4095);
+        case 5: return ((buf3 >>> 12)) | ((buf4 & 255) << 4);
+        case 6: return ((buf4 >>> 8)) | ((buf5 & 15) << 8);
+        case 7: return (buf5 >>> 4) & 4095;
         
-            default: Debug.failFast("Comms: invalid idx in " + wall + "." + loc); return -1;
+            default: Debug.fail("Invalid idx in " + wall + "." + loc); return -1;
         }
     }
     
-    
-    
         
-    
-    public static int readWallTest(int idx) throws GameActionException {
+    public static void writeWallLoc(int idx, int value) throws GameActionException {
+        Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on " + wall + "." + loc);
+        
         switch (idx) {
-        case 0: return (buf0 >>> 12) & 7;
-        case 1: return (buf1 >>> 11) & 7;
-        case 2: return (buf2 >>> 10) & 7;
-        case 3: return (buf3 >>> 9) & 7;
-        case 4: return (buf4 >>> 8) & 7;
-        case 5: return (buf5 >>> 7) & 7;
-        case 6: return (buf6 >>> 6) & 7;
-        case 7: return (buf7 >>> 5) & 7;
+        case 0:
+             buf0 = (buf0 & 61440) | value;dirty0 = true;
+             break;
+        case 1:
+             buf0 = (buf0 & 4095) | ((value << 12) & 65535);buf1 = (buf1 & 65280) | ((value >> 8) & 65535);dirty0 = true;dirty1 = true;
+             break;
+        case 2:
+             buf1 = (buf1 & 255) | ((value << 8) & 65535);buf2 = (buf2 & 65520) | ((value >> 4) & 65535);dirty1 = true;dirty2 = true;
+             break;
+        case 3:
+             buf2 = (buf2 & 15) | (value << 4);dirty2 = true;
+             break;
+        case 4:
+             buf3 = (buf3 & 61440) | value;dirty3 = true;
+             break;
+        case 5:
+             buf3 = (buf3 & 4095) | ((value << 12) & 65535);buf4 = (buf4 & 65280) | ((value >> 8) & 65535);dirty3 = true;dirty4 = true;
+             break;
+        case 6:
+             buf4 = (buf4 & 255) | ((value << 8) & 65535);buf5 = (buf5 & 65520) | ((value >> 4) & 65535);dirty4 = true;dirty5 = true;
+             break;
+        case 7:
+             buf5 = (buf5 & 15) | (value << 4);dirty5 = true;
+             break;
         
-            default: Debug.failFast("Comms: invalid idx in " + wall + "." + test); return -1;
+            default: Debug.fail("Comms: invalid idx in " + wall + "." + loc); return -1;
         }
     }
     
     
     
         
-    
     public static int readSymmetrySym() throws GameActionException {
-        return (buf7 >>> 8) & 7;
+        return (buf6 & 7);
+    }
+        
+    public static void writeSymmetrySym(int value) throws GameActionException {
+        
+        Debug.assertThat((0<= value) && (value <= 7), "Writing more than allowed on " + symmetry + "." + sym);
+        
+        buf6 = (buf6 & 65528) | value;dirty6 = true;
     }
     
     

@@ -19,20 +19,42 @@ public class Comms extends BaseRobot {
         if(dirty{{ i }}) { rc.writeSharedArray({{ i }}, buf{{ i }}); dirty = false;}
         {% endfor %}
     }
-
-
-    {% macro read_func(entry) %}
-    {% if entry.slots == 1 %}
+    {%- macro read_func(entry) -%}
+    {%- if entry.slots == 1 %}
     public static int read{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}() throws GameActionException {
         return {{ entry.read_expr[0] }};
     }
-    {% else %}
+    {%- else %}
     public static int read{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}(int idx) throws GameActionException {
         switch (idx) {
         {% for i in range(entry.slots) -%}
             case {{ i }}: return {{ entry.read_expr[i] }};
         {% endfor %}
-            default: Debug.failFast("Comms: invalid idx in " + {{ entry.datatype }} + "." + {{entry.field}}); return -1;
+            default: Debug.fail("Invalid idx in " + {{ entry.datatype }} + "." + {{entry.field}}); return -1;
+        }
+    }
+    {% endif %}
+    {%- endmacro %}
+    {%- macro write_func(entry) %}
+    {%- if entry.slots == 1 %}
+    public static void write{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}(int value) throws GameActionException {
+        {% if not prod %}
+        Debug.assertThat({{ entry.write_assert }}, "Writing more than allowed on " + {{ entry.datatype }} + "." + {{entry.field}});
+        {% endif %}
+        {{ entry.write_expr[0] }}
+    }
+    {% else %}
+    public static void write{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}(int idx, int value) throws GameActionException {
+        {% if not prod -%}
+        Debug.assertThat({{ entry.write_assert }}, "Writing more than allowed on " + {{ entry.datatype }} + "." + {{entry.field}});
+        {% endif %}
+        switch (idx) {
+        {% for i in range(entry.slots) -%}
+            case {{ i }}:
+             {{ entry.write_expr[i] }}
+             break;
+        {% endfor %}
+            default: Debug.fail("Comms: invalid idx in " + {{ entry.datatype }} + "." + {{entry.field}}); return -1;
         }
     }
     {% endif %}
@@ -40,6 +62,7 @@ public class Comms extends BaseRobot {
 
     {% for entry in comms_model %}
         {{ read_func(entry) }}
+        {{ write_func(entry) }}
     {% endfor %}
 
 }

@@ -41,13 +41,11 @@ class DebugExtension(Extension):
         return f'System.out.println("[{lineno}] " + {message});'
 
 # Comms Schema, for 64 shorts we have 64*16=1024 bits to fill.
-# TODO: Keep in mind possible optimization based on the order of these
 SCHEMA = {
     'wall': {
         'slots': 8, # Upload at most 8 walls each turn
         'bits': {
             'loc': 12, # 6-bits x, 6-bits y
-            'test': 3
         }
     },
     'symmetry': {
@@ -55,7 +53,7 @@ SCHEMA = {
         'bits': {
             'sym': 3, # ver, hor, rot
         }
-    }
+    },
 }
 
 def build_comms_model(SCHEMA):
@@ -70,42 +68,65 @@ def build_comms_model(SCHEMA):
         prefix_bits = 0
 
         for field, field_bits in fields.items():
-            exprs = []
-
+            read_exprs = []
+            write_exprs = []
             for slot in range(slots):
                 # LSB packing
                 start_bit = bits_so_far + slot * datatype_bits + prefix_bits
 
                 start_int = start_bit // 16
-                rem = start_bit % 16
+                rem = start_bit % 16 # Starting bit inside start_int
                 end_int = (start_bit + field_bits - 1) // 16
-
+                mask = (1 << field_bits) - 1
+                write_assert = f"(0<= value) && (value <= {mask})"
                 if start_int == end_int:
                     # Field entirely inside 16-bit buffer
-                    mask = (1 << field_bits) - 1
-
+                    w_mask = (mask << rem)
                     if rem == 0:
-                        expr = f"(buf{start_int} & {mask})"
+                        read_expr = f"(buf{start_int} & {mask})"
+                        write_expr = (
+                            f"buf{start_int} = (buf{start_int} & {(~w_mask) & (0xFFFF)}) | value;"
+                            f"dirty{start_int} = true;"
+                        )
                     else:
-                        expr = f"(buf{start_int} >>> {rem}) & {mask}"
-                else:
+                        read_expr = f"(buf{start_int} >>> {rem}) & {mask}"
+                        write_expr = (
+                            f"buf{start_int} = (buf{start_int} & {(~w_mask) & (0xFFFF)}) | (value << {rem});"
+                            f"dirty{start_int} = true;"
+                        )
+                    
+                elif end_int - start_int == 1:
+                    
                     # Field spans two buffers
                     high_bits = 16 - rem               # bits in first buffer
                     low_bits = field_bits - high_bits  # bits in second buffer
 
-                    expr = (
-                        f"((buf{start_int} >>> {rem}) & {(1 << high_bits) - 1})"
+                    read_expr = (
+                        f"((buf{start_int} >>> {rem}))"
                         f" | ((buf{end_int} & {(1 << low_bits) - 1}) << {high_bits})"
                     )
 
-                exprs.append(expr)
-
+                    first_mask = (1 << rem)-1               # Mask in first buffer
+                    left_mask = (~((1 << low_bits)-1)) & (0xFFFF) # Mask in second buffer
+                    write_expr = (
+                        f"buf{start_int} = (buf{start_int} & {first_mask}) | ((value << {rem}) & {0xFFFF});"
+                        f"buf{end_int} = (buf{end_int} & {left_mask}) | ((value >> {low_bits}) & {0xFFFF});"
+                        f"dirty{start_int} = true;"
+                        f"dirty{end_int} = true;"
+                    )
+                else:
+                    raise NotImplementedError("No support for more than two buffers!") # Probably won't need this anyway
+                
+                read_exprs.append(read_expr)
+                write_exprs.append(write_expr)
             model.append({
                 "datatype": datatype,
                 "field": field,
                 "slots": slots,
                 "bits": field_bits,
-                "read_expr": exprs,
+                "write_assert": write_assert,
+                "read_expr": read_exprs,
+                "write_expr": write_exprs,
             })
 
             prefix_bits += field_bits
@@ -259,9 +280,7 @@ def main():
     env.globals['bitLeftShift'] = bitLeftShift
     env.globals['bitRightShift'] = bitRightShift
     env.globals['comms_model'] = comms_model
-
-    print(comms_model)
-
+    
     template = env.get_template(args.input)
     rendered_content = template.render(
         directions=[

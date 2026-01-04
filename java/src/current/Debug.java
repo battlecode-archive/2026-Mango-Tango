@@ -39,9 +39,16 @@ public class Debug extends BaseRobot {
         
     }
 
-    public static void failFast(String s) {
+    public static void fail(String s) {
         
         throw new IllegalStateException(message);
         
+    }
+
+    // Assert is reserved keyword
+    public static void assertThat(boolean cond, String s) {
+        if(!cond) {
+            fail(s);
+        }
     }
 }

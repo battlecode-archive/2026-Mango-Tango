@@ -13,7 +13,9 @@ Optionally we can use a weighted system if we can figure that out a way.
 Lanchester's law could be of interest:
 https://en.wikipedia.org/wiki/Lanchester%27s_laws
 
-
+From 2023 Gone Fishin':
+In tiebreakers, prefer vertical or horizontal over diagonal because diagonal moves break formation.
+After a fight, regroup by moving towards ally with most health and closest to enemy HQ until adjacent
 
 Seeding:
 Using Jinja we can change the seed.

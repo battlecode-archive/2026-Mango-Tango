@@ -39,9 +39,16 @@ public class Debug extends BaseRobot {
         {% endif %}
     }
 
-    public static void failFast(String s) {
+    public static void fail(String s) {
         {% if not prod %}
         throw new IllegalStateException(message);
         {% endif %}
+    }
+
+    // Assert is reserved keyword
+    public static void assertThat(boolean cond, String s) {
+        if(!cond) {
+            fail(s);
+        }
     }
 }
