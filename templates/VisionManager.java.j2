@@ -9,7 +9,7 @@ public class VisionManager extends BaseRobot {
 
 
     // Local vision
-    {% for i in range(-MAP_SIZE, MAP_SIZE + 1) %} {% for j in range(-MAP_SIZE, MAP_SIZE + 1) %}{% set c = getLocation(i,j) %}
+    {% for i in range(-MAP_SIZE, MAP_SIZE + 1) -%} {% for j in range(-MAP_SIZE, MAP_SIZE + 1) -%}{% set c = getLocation(i,j) -%}
     static MapLocation {{ c.loc_var }};
     static MapInfo {{ c.map_var }};
     {% endfor %}{% endfor %}

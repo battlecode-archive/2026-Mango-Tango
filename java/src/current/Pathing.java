@@ -17,1005 +17,505 @@ public class Pathing extends BaseRobot {
 
     
     public static int pathLength = 0;
-    
     public static MapLocation bugPath0 = null;
-    
     public static MapLocation bugPath1 = null;
-    
     public static MapLocation bugPath2 = null;
-    
     public static MapLocation bugPath3 = null;
-    
     public static MapLocation bugPath4 = null;
-    
     public static MapLocation bugPath5 = null;
-    
     public static MapLocation bugPath6 = null;
-    
     public static MapLocation bugPath7 = null;
-    
     public static MapLocation bugPath8 = null;
-    
     public static MapLocation bugPath9 = null;
-    
     public static MapLocation bugPath10 = null;
-    
     public static MapLocation bugPath11 = null;
-    
     public static MapLocation bugPath12 = null;
-    
     public static MapLocation bugPath13 = null;
-    
     public static MapLocation bugPath14 = null;
-    
     public static MapLocation bugPath15 = null;
-    
     public static MapLocation bugPath16 = null;
-    
     public static MapLocation bugPath17 = null;
-    
     public static MapLocation bugPath18 = null;
-    
     public static MapLocation bugPath19 = null;
-    
     public static MapLocation bugPath20 = null;
-    
     public static MapLocation bugPath21 = null;
-    
     public static MapLocation bugPath22 = null;
-    
     public static MapLocation bugPath23 = null;
-    
     public static MapLocation bugPath24 = null;
-    
     public static MapLocation bugPath25 = null;
-    
     public static MapLocation bugPath26 = null;
-    
     public static MapLocation bugPath27 = null;
-    
     public static MapLocation bugPath28 = null;
-    
     public static MapLocation bugPath29 = null;
-    
     public static MapLocation bugPath30 = null;
-    
     public static MapLocation bugPath31 = null;
-    
     public static MapLocation bugPath32 = null;
-    
     public static MapLocation bugPath33 = null;
-    
     public static MapLocation bugPath34 = null;
-    
     public static MapLocation bugPath35 = null;
-    
     public static MapLocation bugPath36 = null;
-    
     public static MapLocation bugPath37 = null;
-    
     public static MapLocation bugPath38 = null;
-    
     public static MapLocation bugPath39 = null;
-    
     public static MapLocation bugPath40 = null;
-    
     public static MapLocation bugPath41 = null;
-    
     public static MapLocation bugPath42 = null;
-    
     public static MapLocation bugPath43 = null;
-    
     public static MapLocation bugPath44 = null;
-    
     public static MapLocation bugPath45 = null;
-    
     public static MapLocation bugPath46 = null;
-    
     public static MapLocation bugPath47 = null;
-    
     public static MapLocation bugPath48 = null;
-    
     public static MapLocation bugPath49 = null;
-    
     public static MapLocation bugPath50 = null;
-    
     public static MapLocation bugPath51 = null;
-    
     public static MapLocation bugPath52 = null;
-    
     public static MapLocation bugPath53 = null;
-    
     public static MapLocation bugPath54 = null;
-    
     public static MapLocation bugPath55 = null;
-    
     public static MapLocation bugPath56 = null;
-    
     public static MapLocation bugPath57 = null;
-    
     public static MapLocation bugPath58 = null;
-    
     public static MapLocation bugPath59 = null;
-    
     public static MapLocation bugPath60 = null;
-    
     public static MapLocation bugPath61 = null;
-    
     public static MapLocation bugPath62 = null;
-    
     public static MapLocation bugPath63 = null;
-    
     public static MapLocation bugPath64 = null;
-    
     public static MapLocation bugPath65 = null;
-    
     public static MapLocation bugPath66 = null;
-    
     public static MapLocation bugPath67 = null;
-    
     public static MapLocation bugPath68 = null;
-    
     public static MapLocation bugPath69 = null;
-    
     public static MapLocation bugPath70 = null;
-    
     public static MapLocation bugPath71 = null;
-    
     public static MapLocation bugPath72 = null;
-    
     public static MapLocation bugPath73 = null;
-    
     public static MapLocation bugPath74 = null;
-    
     public static MapLocation bugPath75 = null;
-    
     public static MapLocation bugPath76 = null;
-    
     public static MapLocation bugPath77 = null;
-    
     public static MapLocation bugPath78 = null;
-    
     public static MapLocation bugPath79 = null;
-    
     public static MapLocation bugPath80 = null;
-    
     public static MapLocation bugPath81 = null;
-    
     public static MapLocation bugPath82 = null;
-    
     public static MapLocation bugPath83 = null;
-    
     public static MapLocation bugPath84 = null;
-    
     public static MapLocation bugPath85 = null;
-    
     public static MapLocation bugPath86 = null;
-    
     public static MapLocation bugPath87 = null;
-    
     public static MapLocation bugPath88 = null;
-    
     public static MapLocation bugPath89 = null;
-    
     public static MapLocation bugPath90 = null;
-    
     public static MapLocation bugPath91 = null;
-    
     public static MapLocation bugPath92 = null;
-    
     public static MapLocation bugPath93 = null;
-    
     public static MapLocation bugPath94 = null;
-    
     public static MapLocation bugPath95 = null;
-    
     public static MapLocation bugPath96 = null;
-    
     public static MapLocation bugPath97 = null;
-    
     public static MapLocation bugPath98 = null;
-    
     public static MapLocation bugPath99 = null;
-    
     public static MapLocation bugPath100 = null;
-    
     public static MapLocation bugPath101 = null;
-    
     public static MapLocation bugPath102 = null;
-    
     public static MapLocation bugPath103 = null;
-    
     public static MapLocation bugPath104 = null;
-    
     public static MapLocation bugPath105 = null;
-    
     public static MapLocation bugPath106 = null;
-    
     public static MapLocation bugPath107 = null;
-    
     public static MapLocation bugPath108 = null;
-    
     public static MapLocation bugPath109 = null;
-    
     public static MapLocation bugPath110 = null;
-    
     public static MapLocation bugPath111 = null;
-    
     public static MapLocation bugPath112 = null;
-    
     public static MapLocation bugPath113 = null;
-    
     public static MapLocation bugPath114 = null;
-    
     public static MapLocation bugPath115 = null;
-    
     public static MapLocation bugPath116 = null;
-    
     public static MapLocation bugPath117 = null;
-    
     public static MapLocation bugPath118 = null;
-    
     public static MapLocation bugPath119 = null;
-    
     public static MapLocation bugPath120 = null;
-    
     public static MapLocation bugPath121 = null;
-    
     public static MapLocation bugPath122 = null;
-    
     public static MapLocation bugPath123 = null;
-    
     public static MapLocation bugPath124 = null;
-    
     public static MapLocation bugPath125 = null;
-    
     public static MapLocation bugPath126 = null;
-    
     public static MapLocation bugPath127 = null;
-    
     public static MapLocation bugPath128 = null;
-    
     public static MapLocation bugPath129 = null;
-    
     public static MapLocation bugPath130 = null;
-    
     public static MapLocation bugPath131 = null;
-    
     public static MapLocation bugPath132 = null;
-    
     public static MapLocation bugPath133 = null;
-    
     public static MapLocation bugPath134 = null;
-    
     public static MapLocation bugPath135 = null;
-    
     public static MapLocation bugPath136 = null;
-    
     public static MapLocation bugPath137 = null;
-    
     public static MapLocation bugPath138 = null;
-    
     public static MapLocation bugPath139 = null;
-    
     public static MapLocation bugPath140 = null;
-    
     public static MapLocation bugPath141 = null;
-    
     public static MapLocation bugPath142 = null;
-    
     public static MapLocation bugPath143 = null;
-    
     public static MapLocation bugPath144 = null;
-    
     public static MapLocation bugPath145 = null;
-    
     public static MapLocation bugPath146 = null;
-    
     public static MapLocation bugPath147 = null;
-    
     public static MapLocation bugPath148 = null;
-    
     public static MapLocation bugPath149 = null;
-    
     public static MapLocation bugPath150 = null;
-    
     public static MapLocation bugPath151 = null;
-    
     public static MapLocation bugPath152 = null;
-    
     public static MapLocation bugPath153 = null;
-    
     public static MapLocation bugPath154 = null;
-    
     public static MapLocation bugPath155 = null;
-    
     public static MapLocation bugPath156 = null;
-    
     public static MapLocation bugPath157 = null;
-    
     public static MapLocation bugPath158 = null;
-    
     public static MapLocation bugPath159 = null;
-    
     public static MapLocation bugPath160 = null;
-    
     public static MapLocation bugPath161 = null;
-    
     public static MapLocation bugPath162 = null;
-    
     public static MapLocation bugPath163 = null;
-    
     public static MapLocation bugPath164 = null;
-    
     public static MapLocation bugPath165 = null;
-    
     public static MapLocation bugPath166 = null;
-    
     public static MapLocation bugPath167 = null;
-    
     public static MapLocation bugPath168 = null;
-    
     public static MapLocation bugPath169 = null;
-    
     public static MapLocation bugPath170 = null;
-    
     public static MapLocation bugPath171 = null;
-    
     public static MapLocation bugPath172 = null;
-    
     public static MapLocation bugPath173 = null;
-    
     public static MapLocation bugPath174 = null;
-    
     public static MapLocation bugPath175 = null;
-    
     public static MapLocation bugPath176 = null;
-    
     public static MapLocation bugPath177 = null;
-    
     public static MapLocation bugPath178 = null;
-    
     public static MapLocation bugPath179 = null;
-    
     public static MapLocation bugPath180 = null;
-    
     public static MapLocation bugPath181 = null;
-    
     public static MapLocation bugPath182 = null;
-    
     public static MapLocation bugPath183 = null;
-    
     public static MapLocation bugPath184 = null;
-    
     public static MapLocation bugPath185 = null;
-    
     public static MapLocation bugPath186 = null;
-    
     public static MapLocation bugPath187 = null;
-    
     public static MapLocation bugPath188 = null;
-    
     public static MapLocation bugPath189 = null;
-    
     public static MapLocation bugPath190 = null;
-    
     public static MapLocation bugPath191 = null;
-    
     public static MapLocation bugPath192 = null;
-    
     public static MapLocation bugPath193 = null;
-    
     public static MapLocation bugPath194 = null;
-    
     public static MapLocation bugPath195 = null;
-    
     public static MapLocation bugPath196 = null;
-    
     public static MapLocation bugPath197 = null;
-    
     public static MapLocation bugPath198 = null;
-    
     public static MapLocation bugPath199 = null;
-    
     public static MapLocation bugPath200 = null;
-    
     public static MapLocation bugPath201 = null;
-    
     public static MapLocation bugPath202 = null;
-    
     public static MapLocation bugPath203 = null;
-    
     public static MapLocation bugPath204 = null;
-    
     public static MapLocation bugPath205 = null;
-    
     public static MapLocation bugPath206 = null;
-    
     public static MapLocation bugPath207 = null;
-    
     public static MapLocation bugPath208 = null;
-    
     public static MapLocation bugPath209 = null;
-    
     public static MapLocation bugPath210 = null;
-    
     public static MapLocation bugPath211 = null;
-    
     public static MapLocation bugPath212 = null;
-    
     public static MapLocation bugPath213 = null;
-    
     public static MapLocation bugPath214 = null;
-    
     public static MapLocation bugPath215 = null;
-    
     public static MapLocation bugPath216 = null;
-    
     public static MapLocation bugPath217 = null;
-    
     public static MapLocation bugPath218 = null;
-    
     public static MapLocation bugPath219 = null;
-    
     public static MapLocation bugPath220 = null;
-    
     public static MapLocation bugPath221 = null;
-    
     public static MapLocation bugPath222 = null;
-    
     public static MapLocation bugPath223 = null;
-    
     public static MapLocation bugPath224 = null;
-    
     public static MapLocation bugPath225 = null;
-    
     public static MapLocation bugPath226 = null;
-    
     public static MapLocation bugPath227 = null;
-    
     public static MapLocation bugPath228 = null;
-    
     public static MapLocation bugPath229 = null;
-    
     public static MapLocation bugPath230 = null;
-    
     public static MapLocation bugPath231 = null;
-    
     public static MapLocation bugPath232 = null;
-    
     public static MapLocation bugPath233 = null;
-    
     public static MapLocation bugPath234 = null;
-    
     public static MapLocation bugPath235 = null;
-    
     public static MapLocation bugPath236 = null;
-    
     public static MapLocation bugPath237 = null;
-    
     public static MapLocation bugPath238 = null;
-    
     public static MapLocation bugPath239 = null;
-    
     public static MapLocation bugPath240 = null;
-    
     public static MapLocation bugPath241 = null;
-    
     public static MapLocation bugPath242 = null;
-    
     public static MapLocation bugPath243 = null;
-    
     public static MapLocation bugPath244 = null;
-    
     public static MapLocation bugPath245 = null;
-    
     public static MapLocation bugPath246 = null;
-    
     public static MapLocation bugPath247 = null;
-    
     public static MapLocation bugPath248 = null;
-    
     public static MapLocation bugPath249 = null;
-    
     public static MapLocation bugPath250 = null;
-    
     public static MapLocation bugPath251 = null;
-    
     public static MapLocation bugPath252 = null;
-    
     public static MapLocation bugPath253 = null;
-    
     public static MapLocation bugPath254 = null;
-    
     public static MapLocation bugPath255 = null;
-    
     public static MapLocation bugPath256 = null;
-    
     public static MapLocation bugPath257 = null;
-    
     public static MapLocation bugPath258 = null;
-    
     public static MapLocation bugPath259 = null;
-    
     public static MapLocation bugPath260 = null;
-    
     public static MapLocation bugPath261 = null;
-    
     public static MapLocation bugPath262 = null;
-    
     public static MapLocation bugPath263 = null;
-    
     public static MapLocation bugPath264 = null;
-    
     public static MapLocation bugPath265 = null;
-    
     public static MapLocation bugPath266 = null;
-    
     public static MapLocation bugPath267 = null;
-    
     public static MapLocation bugPath268 = null;
-    
     public static MapLocation bugPath269 = null;
-    
     public static MapLocation bugPath270 = null;
-    
     public static MapLocation bugPath271 = null;
-    
     public static MapLocation bugPath272 = null;
-    
     public static MapLocation bugPath273 = null;
-    
     public static MapLocation bugPath274 = null;
-    
     public static MapLocation bugPath275 = null;
-    
     public static MapLocation bugPath276 = null;
-    
     public static MapLocation bugPath277 = null;
-    
     public static MapLocation bugPath278 = null;
-    
     public static MapLocation bugPath279 = null;
-    
     public static MapLocation bugPath280 = null;
-    
     public static MapLocation bugPath281 = null;
-    
     public static MapLocation bugPath282 = null;
-    
     public static MapLocation bugPath283 = null;
-    
     public static MapLocation bugPath284 = null;
-    
     public static MapLocation bugPath285 = null;
-    
     public static MapLocation bugPath286 = null;
-    
     public static MapLocation bugPath287 = null;
-    
     public static MapLocation bugPath288 = null;
-    
     public static MapLocation bugPath289 = null;
-    
     public static MapLocation bugPath290 = null;
-    
     public static MapLocation bugPath291 = null;
-    
     public static MapLocation bugPath292 = null;
-    
     public static MapLocation bugPath293 = null;
-    
     public static MapLocation bugPath294 = null;
-    
     public static MapLocation bugPath295 = null;
-    
     public static MapLocation bugPath296 = null;
-    
     public static MapLocation bugPath297 = null;
-    
     public static MapLocation bugPath298 = null;
-    
     public static MapLocation bugPath299 = null;
-    
     public static MapLocation bugPath300 = null;
-    
     public static MapLocation bugPath301 = null;
-    
     public static MapLocation bugPath302 = null;
-    
     public static MapLocation bugPath303 = null;
-    
     public static MapLocation bugPath304 = null;
-    
     public static MapLocation bugPath305 = null;
-    
     public static MapLocation bugPath306 = null;
-    
     public static MapLocation bugPath307 = null;
-    
     public static MapLocation bugPath308 = null;
-    
     public static MapLocation bugPath309 = null;
-    
     public static MapLocation bugPath310 = null;
-    
     public static MapLocation bugPath311 = null;
-    
     public static MapLocation bugPath312 = null;
-    
     public static MapLocation bugPath313 = null;
-    
     public static MapLocation bugPath314 = null;
-    
     public static MapLocation bugPath315 = null;
-    
     public static MapLocation bugPath316 = null;
-    
     public static MapLocation bugPath317 = null;
-    
     public static MapLocation bugPath318 = null;
-    
     public static MapLocation bugPath319 = null;
-    
     public static MapLocation bugPath320 = null;
-    
     public static MapLocation bugPath321 = null;
-    
     public static MapLocation bugPath322 = null;
-    
     public static MapLocation bugPath323 = null;
-    
     public static MapLocation bugPath324 = null;
-    
     public static MapLocation bugPath325 = null;
-    
     public static MapLocation bugPath326 = null;
-    
     public static MapLocation bugPath327 = null;
-    
     public static MapLocation bugPath328 = null;
-    
     public static MapLocation bugPath329 = null;
-    
     public static MapLocation bugPath330 = null;
-    
     public static MapLocation bugPath331 = null;
-    
     public static MapLocation bugPath332 = null;
-    
     public static MapLocation bugPath333 = null;
-    
     public static MapLocation bugPath334 = null;
-    
     public static MapLocation bugPath335 = null;
-    
     public static MapLocation bugPath336 = null;
-    
     public static MapLocation bugPath337 = null;
-    
     public static MapLocation bugPath338 = null;
-    
     public static MapLocation bugPath339 = null;
-    
     public static MapLocation bugPath340 = null;
-    
     public static MapLocation bugPath341 = null;
-    
     public static MapLocation bugPath342 = null;
-    
     public static MapLocation bugPath343 = null;
-    
     public static MapLocation bugPath344 = null;
-    
     public static MapLocation bugPath345 = null;
-    
     public static MapLocation bugPath346 = null;
-    
     public static MapLocation bugPath347 = null;
-    
     public static MapLocation bugPath348 = null;
-    
     public static MapLocation bugPath349 = null;
-    
     public static MapLocation bugPath350 = null;
-    
     public static MapLocation bugPath351 = null;
-    
     public static MapLocation bugPath352 = null;
-    
     public static MapLocation bugPath353 = null;
-    
     public static MapLocation bugPath354 = null;
-    
     public static MapLocation bugPath355 = null;
-    
     public static MapLocation bugPath356 = null;
-    
     public static MapLocation bugPath357 = null;
-    
     public static MapLocation bugPath358 = null;
-    
     public static MapLocation bugPath359 = null;
-    
     public static MapLocation bugPath360 = null;
-    
     public static MapLocation bugPath361 = null;
-    
     public static MapLocation bugPath362 = null;
-    
     public static MapLocation bugPath363 = null;
-    
     public static MapLocation bugPath364 = null;
-    
     public static MapLocation bugPath365 = null;
-    
     public static MapLocation bugPath366 = null;
-    
     public static MapLocation bugPath367 = null;
-    
     public static MapLocation bugPath368 = null;
-    
     public static MapLocation bugPath369 = null;
-    
     public static MapLocation bugPath370 = null;
-    
     public static MapLocation bugPath371 = null;
-    
     public static MapLocation bugPath372 = null;
-    
     public static MapLocation bugPath373 = null;
-    
     public static MapLocation bugPath374 = null;
-    
     public static MapLocation bugPath375 = null;
-    
     public static MapLocation bugPath376 = null;
-    
     public static MapLocation bugPath377 = null;
-    
     public static MapLocation bugPath378 = null;
-    
     public static MapLocation bugPath379 = null;
-    
     public static MapLocation bugPath380 = null;
-    
     public static MapLocation bugPath381 = null;
-    
     public static MapLocation bugPath382 = null;
-    
     public static MapLocation bugPath383 = null;
-    
     public static MapLocation bugPath384 = null;
-    
     public static MapLocation bugPath385 = null;
-    
     public static MapLocation bugPath386 = null;
-    
     public static MapLocation bugPath387 = null;
-    
     public static MapLocation bugPath388 = null;
-    
     public static MapLocation bugPath389 = null;
-    
     public static MapLocation bugPath390 = null;
-    
     public static MapLocation bugPath391 = null;
-    
     public static MapLocation bugPath392 = null;
-    
     public static MapLocation bugPath393 = null;
-    
     public static MapLocation bugPath394 = null;
-    
     public static MapLocation bugPath395 = null;
-    
     public static MapLocation bugPath396 = null;
-    
     public static MapLocation bugPath397 = null;
-    
     public static MapLocation bugPath398 = null;
-    
     public static MapLocation bugPath399 = null;
-    
     public static MapLocation bugPath400 = null;
-    
     public static MapLocation bugPath401 = null;
-    
     public static MapLocation bugPath402 = null;
-    
     public static MapLocation bugPath403 = null;
-    
     public static MapLocation bugPath404 = null;
-    
     public static MapLocation bugPath405 = null;
-    
     public static MapLocation bugPath406 = null;
-    
     public static MapLocation bugPath407 = null;
-    
     public static MapLocation bugPath408 = null;
-    
     public static MapLocation bugPath409 = null;
-    
     public static MapLocation bugPath410 = null;
-    
     public static MapLocation bugPath411 = null;
-    
     public static MapLocation bugPath412 = null;
-    
     public static MapLocation bugPath413 = null;
-    
     public static MapLocation bugPath414 = null;
-    
     public static MapLocation bugPath415 = null;
-    
     public static MapLocation bugPath416 = null;
-    
     public static MapLocation bugPath417 = null;
-    
     public static MapLocation bugPath418 = null;
-    
     public static MapLocation bugPath419 = null;
-    
     public static MapLocation bugPath420 = null;
-    
     public static MapLocation bugPath421 = null;
-    
     public static MapLocation bugPath422 = null;
-    
     public static MapLocation bugPath423 = null;
-    
     public static MapLocation bugPath424 = null;
-    
     public static MapLocation bugPath425 = null;
-    
     public static MapLocation bugPath426 = null;
-    
     public static MapLocation bugPath427 = null;
-    
     public static MapLocation bugPath428 = null;
-    
     public static MapLocation bugPath429 = null;
-    
     public static MapLocation bugPath430 = null;
-    
     public static MapLocation bugPath431 = null;
-    
     public static MapLocation bugPath432 = null;
-    
     public static MapLocation bugPath433 = null;
-    
     public static MapLocation bugPath434 = null;
-    
     public static MapLocation bugPath435 = null;
-    
     public static MapLocation bugPath436 = null;
-    
     public static MapLocation bugPath437 = null;
-    
     public static MapLocation bugPath438 = null;
-    
     public static MapLocation bugPath439 = null;
-    
     public static MapLocation bugPath440 = null;
-    
     public static MapLocation bugPath441 = null;
-    
     public static MapLocation bugPath442 = null;
-    
     public static MapLocation bugPath443 = null;
-    
     public static MapLocation bugPath444 = null;
-    
     public static MapLocation bugPath445 = null;
-    
     public static MapLocation bugPath446 = null;
-    
     public static MapLocation bugPath447 = null;
-    
     public static MapLocation bugPath448 = null;
-    
     public static MapLocation bugPath449 = null;
-    
     public static MapLocation bugPath450 = null;
-    
     public static MapLocation bugPath451 = null;
-    
     public static MapLocation bugPath452 = null;
-    
     public static MapLocation bugPath453 = null;
-    
     public static MapLocation bugPath454 = null;
-    
     public static MapLocation bugPath455 = null;
-    
     public static MapLocation bugPath456 = null;
-    
     public static MapLocation bugPath457 = null;
-    
     public static MapLocation bugPath458 = null;
-    
     public static MapLocation bugPath459 = null;
-    
     public static MapLocation bugPath460 = null;
-    
     public static MapLocation bugPath461 = null;
-    
     public static MapLocation bugPath462 = null;
-    
     public static MapLocation bugPath463 = null;
-    
     public static MapLocation bugPath464 = null;
-    
     public static MapLocation bugPath465 = null;
-    
     public static MapLocation bugPath466 = null;
-    
     public static MapLocation bugPath467 = null;
-    
     public static MapLocation bugPath468 = null;
-    
     public static MapLocation bugPath469 = null;
-    
     public static MapLocation bugPath470 = null;
-    
     public static MapLocation bugPath471 = null;
-    
     public static MapLocation bugPath472 = null;
-    
     public static MapLocation bugPath473 = null;
-    
     public static MapLocation bugPath474 = null;
-    
     public static MapLocation bugPath475 = null;
-    
     public static MapLocation bugPath476 = null;
-    
     public static MapLocation bugPath477 = null;
-    
     public static MapLocation bugPath478 = null;
-    
     public static MapLocation bugPath479 = null;
-    
     public static MapLocation bugPath480 = null;
-    
     public static MapLocation bugPath481 = null;
-    
     public static MapLocation bugPath482 = null;
-    
     public static MapLocation bugPath483 = null;
-    
     public static MapLocation bugPath484 = null;
-    
     public static MapLocation bugPath485 = null;
-    
     public static MapLocation bugPath486 = null;
-    
     public static MapLocation bugPath487 = null;
-    
     public static MapLocation bugPath488 = null;
-    
     public static MapLocation bugPath489 = null;
-    
     public static MapLocation bugPath490 = null;
-    
     public static MapLocation bugPath491 = null;
-    
     public static MapLocation bugPath492 = null;
-    
     public static MapLocation bugPath493 = null;
-    
     public static MapLocation bugPath494 = null;
-    
     public static MapLocation bugPath495 = null;
-    
     public static MapLocation bugPath496 = null;
-    
     public static MapLocation bugPath497 = null;
-    
     public static MapLocation bugPath498 = null;
-    
     public static MapLocation bugPath499 = null;
     
 
@@ -1100,7 +600,7 @@ public class Pathing extends BaseRobot {
             
         }
 
-        // Really just a brute way, before we add the BFS code
+        // Really just a shrek way, before we add the BFS code
         findNextBugPosition: {
             
 

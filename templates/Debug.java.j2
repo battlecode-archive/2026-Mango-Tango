@@ -38,4 +38,10 @@ public class Debug extends BaseRobot {
             debugStr.append(", ");
         {% endif %}
     }
+
+    public static void failFast(String s) {
+        {% if not prod %}
+        throw new IllegalStateException(message);
+        {% endif %}
+    }
 }

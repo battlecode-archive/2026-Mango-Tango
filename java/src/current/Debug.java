@@ -38,4 +38,10 @@ public class Debug extends BaseRobot {
             debugStr.append(", ");
         
     }
+
+    public static void failFast(String s) {
+        
+        throw new IllegalStateException(message);
+        
+    }
 }

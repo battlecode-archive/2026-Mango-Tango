@@ -40,8 +40,82 @@ class DebugExtension(Extension):
         message = ' + ", " + '.join(f'"{str(arg)} = " + {str(arg)}' for arg in flattened_args)
         return f'System.out.println("[{lineno}] " + {message});'
 
+# Comms Schema, for 64 shorts we have 64*16=1024 bits to fill.
+# TODO: Keep in mind possible optimization based on the order of these
+SCHEMA = {
+    'wall': {
+        'slots': 8, # Upload at most 8 walls each turn
+        'bits': {
+            'loc': 12, # 6-bits x, 6-bits y
+            'test': 3
+        }
+    },
+    'symmetry': {
+        'slots': 1,
+        'bits': {
+            'sym': 3, # ver, hor, rot
+        }
+    }
+}
 
-# Describes a path that covers a given distance squared, the paths are reversed
+def build_comms_model(SCHEMA):
+    model = []
+    bits_so_far = 0  # global bit offset
+
+    for datatype, spec in SCHEMA.items():
+        slots = spec["slots"]
+        fields = spec["bits"]
+
+        datatype_bits = sum(fields.values())
+        prefix_bits = 0
+
+        for field, field_bits in fields.items():
+            exprs = []
+
+            for slot in range(slots):
+                # LSB packing
+                start_bit = bits_so_far + slot * datatype_bits + prefix_bits
+
+                start_int = start_bit // 16
+                rem = start_bit % 16
+                end_int = (start_bit + field_bits - 1) // 16
+
+                if start_int == end_int:
+                    # Field entirely inside 16-bit buffer
+                    mask = (1 << field_bits) - 1
+
+                    if rem == 0:
+                        expr = f"(buf{start_int} & {mask})"
+                    else:
+                        expr = f"(buf{start_int} >>> {rem}) & {mask}"
+                else:
+                    # Field spans two buffers
+                    high_bits = 16 - rem               # bits in first buffer
+                    low_bits = field_bits - high_bits  # bits in second buffer
+
+                    expr = (
+                        f"((buf{start_int} >>> {rem}) & {(1 << high_bits) - 1})"
+                        f" | ((buf{end_int} & {(1 << low_bits) - 1}) << {high_bits})"
+                    )
+
+                exprs.append(expr)
+
+            model.append({
+                "datatype": datatype,
+                "field": field,
+                "slots": slots,
+                "bits": field_bits,
+                "read_expr": exprs,
+            })
+
+            prefix_bits += field_bits
+
+        bits_so_far += datatype_bits * slots
+    return model
+
+
+
+# Describes a path that covers a given distance squared in a spiral, the paths are reversed
 # https://github.com/IvanGeffner/BC25/blob/master/visionmanager/Main.java#L338
 
 dir_path = [None] * 36
@@ -169,6 +243,9 @@ def main():
     # Generate variables
     generateVisited(VISION_QUADRANT_SIZE, VISION_RANGE_SQ)
 
+    # Generate comms model
+    comms_model = build_comms_model(SCHEMA)
+
     # Add global utility functions.
     env.globals['len'] = len
     env.globals['reversed'] = reversed
@@ -181,7 +258,10 @@ def main():
     env.globals['infty'] = 1000000
     env.globals['bitLeftShift'] = bitLeftShift
     env.globals['bitRightShift'] = bitRightShift
-    
+    env.globals['comms_model'] = comms_model
+
+    print(comms_model)
+
     template = env.get_template(args.input)
     rendered_content = template.render(
         directions=[

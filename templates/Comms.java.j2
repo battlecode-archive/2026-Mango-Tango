@@ -1,0 +1,45 @@
+package current;
+import battlecode.common.*;
+
+public class Comms extends BaseRobot {
+    {% for i in range(64) -%}
+    private static int buf{{ i }};
+    private static boolean dirty{{ i }};
+    {% endfor %}
+
+
+    public static pull() throws GameActionException {
+        {% for i in range(64) -%}
+        buf{{ i }} = rc.readSharedArray({{ i }});
+        {% endfor %}
+    }
+
+    public static push() throws GameActionException {
+        {% for i in range(64) -%}
+        if(dirty{{ i }}) { rc.writeSharedArray({{ i }}, buf{{ i }}); dirty = false;}
+        {% endfor %}
+    }
+
+
+    {% macro read_func(entry) %}
+    {% if entry.slots == 1 %}
+    public static int read{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}() throws GameActionException {
+        return {{ entry.read_expr[0] }};
+    }
+    {% else %}
+    public static int read{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}(int idx) throws GameActionException {
+        switch (idx) {
+        {% for i in range(entry.slots) -%}
+            case {{ i }}: return {{ entry.read_expr[i] }};
+        {% endfor %}
+            default: Debug.failFast("Comms: invalid idx in " + {{ entry.datatype }} + "." + {{entry.field}}); return -1;
+        }
+    }
+    {% endif %}
+    {% endmacro %}
+
+    {% for entry in comms_model %}
+        {{ read_func(entry) }}
+    {% endfor %}
+
+}

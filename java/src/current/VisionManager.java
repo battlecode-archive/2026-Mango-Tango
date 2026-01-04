@@ -5,367 +5,246 @@ public class VisionManager extends BaseRobot { // 9 bits max for a row in vision
 
 
     // Local vision
-     
     static MapLocation loc0;
     static MapInfo map0;
-    
     static MapLocation loc1;
     static MapInfo map1;
-    
     static MapLocation loc2;
     static MapInfo map2;
-    
     static MapLocation loc3;
     static MapInfo map3;
-    
     static MapLocation loc4;
     static MapInfo map4;
-    
     static MapLocation loc5;
     static MapInfo map5;
-    
     static MapLocation loc6;
     static MapInfo map6;
-    
     static MapLocation loc7;
     static MapInfo map7;
-    
     static MapLocation loc8;
     static MapInfo map8;
-    
     static MapLocation loc9;
     static MapInfo map9;
-    
     static MapLocation loc10;
     static MapInfo map10;
-     
     static MapLocation loc11;
     static MapInfo map11;
-    
     static MapLocation loc12;
     static MapInfo map12;
-    
     static MapLocation loc13;
     static MapInfo map13;
-    
     static MapLocation loc14;
     static MapInfo map14;
-    
     static MapLocation loc15;
     static MapInfo map15;
-    
     static MapLocation loc16;
     static MapInfo map16;
-    
     static MapLocation loc17;
     static MapInfo map17;
-    
     static MapLocation loc18;
     static MapInfo map18;
-    
     static MapLocation loc19;
     static MapInfo map19;
-    
     static MapLocation loc20;
     static MapInfo map20;
-    
     static MapLocation loc21;
     static MapInfo map21;
-     
     static MapLocation loc22;
     static MapInfo map22;
-    
     static MapLocation loc23;
     static MapInfo map23;
-    
     static MapLocation loc24;
     static MapInfo map24;
-    
     static MapLocation loc25;
     static MapInfo map25;
-    
     static MapLocation loc26;
     static MapInfo map26;
-    
     static MapLocation loc27;
     static MapInfo map27;
-    
     static MapLocation loc28;
     static MapInfo map28;
-    
     static MapLocation loc29;
     static MapInfo map29;
-    
     static MapLocation loc30;
     static MapInfo map30;
-    
     static MapLocation loc31;
     static MapInfo map31;
-    
     static MapLocation loc32;
     static MapInfo map32;
-     
     static MapLocation loc33;
     static MapInfo map33;
-    
     static MapLocation loc34;
     static MapInfo map34;
-    
     static MapLocation loc35;
     static MapInfo map35;
-    
     static MapLocation loc36;
     static MapInfo map36;
-    
     static MapLocation loc37;
     static MapInfo map37;
-    
     static MapLocation loc38;
     static MapInfo map38;
-    
     static MapLocation loc39;
     static MapInfo map39;
-    
     static MapLocation loc40;
     static MapInfo map40;
-    
     static MapLocation loc41;
     static MapInfo map41;
-    
     static MapLocation loc42;
     static MapInfo map42;
-    
     static MapLocation loc43;
     static MapInfo map43;
-     
     static MapLocation loc44;
     static MapInfo map44;
-    
     static MapLocation loc45;
     static MapInfo map45;
-    
     static MapLocation loc46;
     static MapInfo map46;
-    
     static MapLocation loc47;
     static MapInfo map47;
-    
     static MapLocation loc48;
     static MapInfo map48;
-    
     static MapLocation loc49;
     static MapInfo map49;
-    
     static MapLocation loc50;
     static MapInfo map50;
-    
     static MapLocation loc51;
     static MapInfo map51;
-    
     static MapLocation loc52;
     static MapInfo map52;
-    
     static MapLocation loc53;
     static MapInfo map53;
-    
     static MapLocation loc54;
     static MapInfo map54;
-     
     static MapLocation loc55;
     static MapInfo map55;
-    
     static MapLocation loc56;
     static MapInfo map56;
-    
     static MapLocation loc57;
     static MapInfo map57;
-    
     static MapLocation loc58;
     static MapInfo map58;
-    
     static MapLocation loc59;
     static MapInfo map59;
-    
     static MapLocation loc60;
     static MapInfo map60;
-    
     static MapLocation loc61;
     static MapInfo map61;
-    
     static MapLocation loc62;
     static MapInfo map62;
-    
     static MapLocation loc63;
     static MapInfo map63;
-    
     static MapLocation loc64;
     static MapInfo map64;
-    
     static MapLocation loc65;
     static MapInfo map65;
-     
     static MapLocation loc66;
     static MapInfo map66;
-    
     static MapLocation loc67;
     static MapInfo map67;
-    
     static MapLocation loc68;
     static MapInfo map68;
-    
     static MapLocation loc69;
     static MapInfo map69;
-    
     static MapLocation loc70;
     static MapInfo map70;
-    
     static MapLocation loc71;
     static MapInfo map71;
-    
     static MapLocation loc72;
     static MapInfo map72;
-    
     static MapLocation loc73;
     static MapInfo map73;
-    
     static MapLocation loc74;
     static MapInfo map74;
-    
     static MapLocation loc75;
     static MapInfo map75;
-    
     static MapLocation loc76;
     static MapInfo map76;
-     
     static MapLocation loc77;
     static MapInfo map77;
-    
     static MapLocation loc78;
     static MapInfo map78;
-    
     static MapLocation loc79;
     static MapInfo map79;
-    
     static MapLocation loc80;
     static MapInfo map80;
-    
     static MapLocation loc81;
     static MapInfo map81;
-    
     static MapLocation loc82;
     static MapInfo map82;
-    
     static MapLocation loc83;
     static MapInfo map83;
-    
     static MapLocation loc84;
     static MapInfo map84;
-    
     static MapLocation loc85;
     static MapInfo map85;
-    
     static MapLocation loc86;
     static MapInfo map86;
-    
     static MapLocation loc87;
     static MapInfo map87;
-     
     static MapLocation loc88;
     static MapInfo map88;
-    
     static MapLocation loc89;
     static MapInfo map89;
-    
     static MapLocation loc90;
     static MapInfo map90;
-    
     static MapLocation loc91;
     static MapInfo map91;
-    
     static MapLocation loc92;
     static MapInfo map92;
-    
     static MapLocation loc93;
     static MapInfo map93;
-    
     static MapLocation loc94;
     static MapInfo map94;
-    
     static MapLocation loc95;
     static MapInfo map95;
-    
     static MapLocation loc96;
     static MapInfo map96;
-    
     static MapLocation loc97;
     static MapInfo map97;
-    
     static MapLocation loc98;
     static MapInfo map98;
-     
     static MapLocation loc99;
     static MapInfo map99;
-    
     static MapLocation loc100;
     static MapInfo map100;
-    
     static MapLocation loc101;
     static MapInfo map101;
-    
     static MapLocation loc102;
     static MapInfo map102;
-    
     static MapLocation loc103;
     static MapInfo map103;
-    
     static MapLocation loc104;
     static MapInfo map104;
-    
     static MapLocation loc105;
     static MapInfo map105;
-    
     static MapLocation loc106;
     static MapInfo map106;
-    
     static MapLocation loc107;
     static MapInfo map107;
-    
     static MapLocation loc108;
     static MapInfo map108;
-    
     static MapLocation loc109;
     static MapInfo map109;
-     
     static MapLocation loc110;
     static MapInfo map110;
-    
     static MapLocation loc111;
     static MapInfo map111;
-    
     static MapLocation loc112;
     static MapInfo map112;
-    
     static MapLocation loc113;
     static MapInfo map113;
-    
     static MapLocation loc114;
     static MapInfo map114;
-    
     static MapLocation loc115;
     static MapInfo map115;
-    
     static MapLocation loc116;
     static MapInfo map116;
-    
     static MapLocation loc117;
     static MapInfo map117;
-    
     static MapLocation loc118;
     static MapInfo map118;
-    
     static MapLocation loc119;
     static MapInfo map119;
-    
     static MapLocation loc120;
     static MapInfo map120;
     
@@ -398,184 +277,124 @@ public class VisionManager extends BaseRobot { // 9 bits max for a row in vision
     // Each long represents a horizontal segment
     public static long seen0 = 0;
     public static long wall0 = 0;
-    public static long visited0 = 0;
     public static long seen1 = 0;
     public static long wall1 = 0;
-    public static long visited1 = 0;
     public static long seen2 = 0;
     public static long wall2 = 0;
-    public static long visited2 = 0;
     public static long seen3 = 0;
     public static long wall3 = 0;
-    public static long visited3 = 0;
     public static long seen4 = 0;
     public static long wall4 = 0;
-    public static long visited4 = 0;
     public static long seen5 = 0;
     public static long wall5 = 0;
-    public static long visited5 = 0;
     public static long seen6 = 0;
     public static long wall6 = 0;
-    public static long visited6 = 0;
     public static long seen7 = 0;
     public static long wall7 = 0;
-    public static long visited7 = 0;
     public static long seen8 = 0;
     public static long wall8 = 0;
-    public static long visited8 = 0;
     public static long seen9 = 0;
     public static long wall9 = 0;
-    public static long visited9 = 0;
     public static long seen10 = 0;
     public static long wall10 = 0;
-    public static long visited10 = 0;
     public static long seen11 = 0;
     public static long wall11 = 0;
-    public static long visited11 = 0;
     public static long seen12 = 0;
     public static long wall12 = 0;
-    public static long visited12 = 0;
     public static long seen13 = 0;
     public static long wall13 = 0;
-    public static long visited13 = 0;
     public static long seen14 = 0;
     public static long wall14 = 0;
-    public static long visited14 = 0;
     public static long seen15 = 0;
     public static long wall15 = 0;
-    public static long visited15 = 0;
     public static long seen16 = 0;
     public static long wall16 = 0;
-    public static long visited16 = 0;
     public static long seen17 = 0;
     public static long wall17 = 0;
-    public static long visited17 = 0;
     public static long seen18 = 0;
     public static long wall18 = 0;
-    public static long visited18 = 0;
     public static long seen19 = 0;
     public static long wall19 = 0;
-    public static long visited19 = 0;
     public static long seen20 = 0;
     public static long wall20 = 0;
-    public static long visited20 = 0;
     public static long seen21 = 0;
     public static long wall21 = 0;
-    public static long visited21 = 0;
     public static long seen22 = 0;
     public static long wall22 = 0;
-    public static long visited22 = 0;
     public static long seen23 = 0;
     public static long wall23 = 0;
-    public static long visited23 = 0;
     public static long seen24 = 0;
     public static long wall24 = 0;
-    public static long visited24 = 0;
     public static long seen25 = 0;
     public static long wall25 = 0;
-    public static long visited25 = 0;
     public static long seen26 = 0;
     public static long wall26 = 0;
-    public static long visited26 = 0;
     public static long seen27 = 0;
     public static long wall27 = 0;
-    public static long visited27 = 0;
     public static long seen28 = 0;
     public static long wall28 = 0;
-    public static long visited28 = 0;
     public static long seen29 = 0;
     public static long wall29 = 0;
-    public static long visited29 = 0;
     public static long seen30 = 0;
     public static long wall30 = 0;
-    public static long visited30 = 0;
     public static long seen31 = 0;
     public static long wall31 = 0;
-    public static long visited31 = 0;
     public static long seen32 = 0;
     public static long wall32 = 0;
-    public static long visited32 = 0;
     public static long seen33 = 0;
     public static long wall33 = 0;
-    public static long visited33 = 0;
     public static long seen34 = 0;
     public static long wall34 = 0;
-    public static long visited34 = 0;
     public static long seen35 = 0;
     public static long wall35 = 0;
-    public static long visited35 = 0;
     public static long seen36 = 0;
     public static long wall36 = 0;
-    public static long visited36 = 0;
     public static long seen37 = 0;
     public static long wall37 = 0;
-    public static long visited37 = 0;
     public static long seen38 = 0;
     public static long wall38 = 0;
-    public static long visited38 = 0;
     public static long seen39 = 0;
     public static long wall39 = 0;
-    public static long visited39 = 0;
     public static long seen40 = 0;
     public static long wall40 = 0;
-    public static long visited40 = 0;
     public static long seen41 = 0;
     public static long wall41 = 0;
-    public static long visited41 = 0;
     public static long seen42 = 0;
     public static long wall42 = 0;
-    public static long visited42 = 0;
     public static long seen43 = 0;
     public static long wall43 = 0;
-    public static long visited43 = 0;
     public static long seen44 = 0;
     public static long wall44 = 0;
-    public static long visited44 = 0;
     public static long seen45 = 0;
     public static long wall45 = 0;
-    public static long visited45 = 0;
     public static long seen46 = 0;
     public static long wall46 = 0;
-    public static long visited46 = 0;
     public static long seen47 = 0;
     public static long wall47 = 0;
-    public static long visited47 = 0;
     public static long seen48 = 0;
     public static long wall48 = 0;
-    public static long visited48 = 0;
     public static long seen49 = 0;
     public static long wall49 = 0;
-    public static long visited49 = 0;
     public static long seen50 = 0;
     public static long wall50 = 0;
-    public static long visited50 = 0;
     public static long seen51 = 0;
     public static long wall51 = 0;
-    public static long visited51 = 0;
     public static long seen52 = 0;
     public static long wall52 = 0;
-    public static long visited52 = 0;
     public static long seen53 = 0;
     public static long wall53 = 0;
-    public static long visited53 = 0;
     public static long seen54 = 0;
     public static long wall54 = 0;
-    public static long visited54 = 0;
     public static long seen55 = 0;
     public static long wall55 = 0;
-    public static long visited55 = 0;
     public static long seen56 = 0;
     public static long wall56 = 0;
-    public static long visited56 = 0;
     public static long seen57 = 0;
     public static long wall57 = 0;
-    public static long visited57 = 0;
     public static long seen58 = 0;
     public static long wall58 = 0;
-    public static long visited58 = 0;
     public static long seen59 = 0;
     public static long wall59 = 0;
-    public static long visited59 = 0;
     
 
     /*
@@ -1336,6 +1155,9 @@ public class VisionManager extends BaseRobot { // 9 bits max for a row in vision
             map86 = null;
         }
         
+
+
+        // TODO: Update seen, wall bitmaps
     }
 
 

@@ -2,6 +2,19 @@ Economy:
 We can write python scripts to draw graphs of economical scenarios which might hint towards macro strategies (The Kragle postmortem) 
 For example computing at what number of money towers are SRPs most useful
 
+Micro:
+XSquare's micro obviously.
+
+We can employ a state machine as in
+https://github.com/chenyx512/battlecode24/blob/main/src/bot1/Micro.java
+
+Optionally we can use a weighted system if we can figure that out a way.
+
+Lanchester's law could be of interest:
+https://en.wikipedia.org/wiki/Lanchester%27s_laws
+
+
+
 Seeding:
 Using Jinja we can change the seed.
 

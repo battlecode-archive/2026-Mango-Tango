@@ -17,7 +17,7 @@ public class Pathing extends BaseRobot {
 
     
     public static int pathLength = 0;
-    {% for i in range(MAX_PATH_BACKUP) %}
+    {% for i in range(MAX_PATH_BACKUP) -%}
     public static MapLocation bugPath{{i}} = null;
     {% endfor %}
 
