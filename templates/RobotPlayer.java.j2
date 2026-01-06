@@ -1,3 +1,5 @@
+{% import "helper/Debug.java.jinja2" as debug %}
+
 package current;
 import battlecode.common.*;
 
@@ -21,13 +23,14 @@ public class RobotPlayer {
         {%- endmacro %}
         
         switch (rc.getType()) {
-        {% for name in ['Soldier'] -%}
-            case {{ name | upper }}: {
-                {{ run_player(name) }}
-            }
-        {% endfor %}
+            case RAT_KING:
+                {{ run_player(King) }}
+                break;
+            case BABY_RAT:
+                {{ run_player(Baby) }}
+                break;
             default:
-                {{ run_player('Tower') }}
+                Debug.failFast("Running cat???");
         };
     }
 }

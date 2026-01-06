@@ -48,12 +48,18 @@ SCHEMA = {
             'loc': 12, # 6-bits x, 6-bits y
         }
     },
+    'ratking': {
+        'slots': 1,
+        'bits': {
+            'loc': 12, # ver, hor, rot
+        }
+    },
     'symmetry': {
         'slots': 1,
         'bits': {
             'sym': 3, # ver, hor, rot
         }
-    },
+    }
 }
 
 def build_comms_model(SCHEMA):
@@ -98,7 +104,7 @@ def build_comms_model(SCHEMA):
                             f"dirty{start_int} = true;"
                         )
                     
-                elif end_int - start_int == 1:
+                elif end_int - start_int == 1: # Two buffers
                     
                     # Field spans two buffers
                     high_bits = buffersize - rem               # bits in first buffer
@@ -181,8 +187,8 @@ dir_path[34] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "N
 dir_path[35] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
 
 visited = {}
-VISION_QUADRANT_SIZE = 5
-VISION_RANGE_SQ = 20
+VISION_QUADRANT_SIZE = 4
+KING_VISION_RANGE_SQ = 25
 loc_index = 0
 
 
@@ -212,7 +218,7 @@ def getLocation(i, j):
     return visited[i][j]
 
 
-def generateVisited(quadrant_size, vision_range_sq):
+def generateVisible(quadrant_size, vision_range_sq):
     """
     Generates a 2D dict of visible locations within the given vision range.
     """
@@ -225,25 +231,6 @@ def generateVisited(quadrant_size, vision_range_sq):
                 result[(i, j)] = loc
 
     return result
-
-def compute_spiral_chain(vision_range_sq):
-    """
-    Returns a list of (oldLoc, newLoc, direction) in a spiral centered at the origin, 
-    This gives a faster BFS computation
-    """
-    loc = Location(0, 0)
-    chain = []
-
-    steps = dir_path[vision_range_sq]
-
-    # steps is reversed
-    for i in reversed(range(len(steps))):
-        d = Direction.from_string(steps[i])
-        newLoc = loc.add(d)
-        chain.append((loc, newLoc, d))
-        loc = newLoc
-
-    return chain
 
 def bitLeftShift(value1, value2):
     return value1 << value2
@@ -265,7 +252,7 @@ def main():
 
 
     # Generate variables
-    generateVisited(VISION_QUADRANT_SIZE, VISION_RANGE_SQ)
+    visible25 = generateVisible(VISION_QUADRANT_SIZE, KING_VISION_RANGE_SQ)
 
     # Generate comms model
     comms_model = build_comms_model(SCHEMA)
@@ -274,11 +261,10 @@ def main():
     env.globals['len'] = len
     env.globals['reversed'] = reversed
     env.globals['getLocation'] = getLocation
-    env.globals['compute_spiral_chain'] = compute_spiral_chain
+    env.globals['visible25'] = visible25
     env.globals['visited'] = visited
     env.globals['MAP_SIZE'] = VISION_QUADRANT_SIZE
-    env.globals['VISION_RANGE_SQ'] = VISION_RANGE_SQ
-    env.globals['dir_path'] = dir_path
+    env.globals['KING_VISION_RANGE_SQ'] = KING_VISION_RANGE_SQ
     env.globals['infty'] = 1000000
     env.globals['bitLeftShift'] = bitLeftShift
     env.globals['bitRightShift'] = bitRightShift

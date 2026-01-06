@@ -1,3 +1,8 @@
+**Comms**
+!!!
+We need support for writing to more than two buffers in one write
+
+
 **Macro Ideas**
 Escort rat king and attack cat, place dirt and bombs around 
 

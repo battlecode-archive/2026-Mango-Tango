@@ -5,7 +5,6 @@ public class VisionManager extends BaseRobot {
 
 
     {%- set VISION_WIDTH = 9 -%}
-    {%- set localBitRow = '{:09b}' %} // 9 bits max for a row in vision range
 
 
     // Local vision
@@ -47,17 +46,8 @@ public class VisionManager extends BaseRobot {
         {{ getLocation(0,0).map_var }} = rc.senseMapInfo({{ getLocation(0,0).loc_var }});
 
         // Update all locations and mapinfo
-        {% for loc, newLoc, dir in compute_spiral_chain(VISION_RANGE_SQ) %}
-        {{ getLocation(newLoc.x, newLoc.y).loc_var }} = {{ getLocation(loc.x, loc.y).loc_var }}.add(Direction.{{ dir.name }});
-
-        if (rc.onTheMap({{ getLocation(newLoc.x, newLoc.y).loc_var }})) {
-            {{ getLocation(newLoc.x, newLoc.y).map_var }} = rc.senseMapInfo({{ getLocation(newLoc.x, newLoc.y).loc_var }});
-            if({{ getLocation(newLoc.x, newLoc.y).map_var }}.isWall()) {
-                local_wall{{ newLoc.y + MAP_SIZE - 1 }} |= 0b{{ localBitRow.format(bitLeftShift(1, newLoc.x + MAP_SIZE - 1)) }};
-            }
-        } else {
-            {{ getLocation(newLoc.x, newLoc.y).map_var }} = null;
-        }
+        {% for loc, newLoc, dir in generate(KING_VISION_RANGE_SQ) %}
+        
         {% endfor %}
 
 
