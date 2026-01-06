@@ -60,13 +60,16 @@ def build_comms_model(SCHEMA):
     model = []
     bits_so_far = 0  # global bit offset
 
+    buffersize = 10
+
+    buffer_mask = (1 << buffersize) - 1
+
     for datatype, spec in SCHEMA.items():
         slots = spec["slots"]
         fields = spec["bits"]
 
         datatype_bits = sum(fields.values())
         prefix_bits = 0
-
         for field, field_bits in fields.items():
             read_exprs = []
             write_exprs = []
@@ -74,31 +77,31 @@ def build_comms_model(SCHEMA):
                 # LSB packing
                 start_bit = bits_so_far + slot * datatype_bits + prefix_bits
 
-                start_int = start_bit // 16
-                rem = start_bit % 16 # Starting bit inside start_int
-                end_int = (start_bit + field_bits - 1) // 16
+                start_int = start_bit // buffersize
+                rem = start_bit % buffersize # Starting bit inside start_int
+                end_int = (start_bit + field_bits - 1) // buffersize
                 mask = (1 << field_bits) - 1
                 write_assert = f"(0<= value) && (value <= {mask})"
                 if start_int == end_int:
-                    # Field entirely inside 16-bit buffer
+                    # Field entirely inside k-bit buffer
                     w_mask = (mask << rem)
                     if rem == 0:
                         read_expr = f"(buf{start_int} & {mask})"
                         write_expr = (
-                            f"buf{start_int} = (buf{start_int} & {(~w_mask) & (0xFFFF)}) | value;"
+                            f"buf{start_int} = (buf{start_int} & {(~w_mask) & (buffer_mask)}) | value;"
                             f"dirty{start_int} = true;"
                         )
                     else:
                         read_expr = f"(buf{start_int} >>> {rem}) & {mask}"
                         write_expr = (
-                            f"buf{start_int} = (buf{start_int} & {(~w_mask) & (0xFFFF)}) | (value << {rem});"
+                            f"buf{start_int} = (buf{start_int} & {(~w_mask) & (buffer_mask)}) | (value << {rem});"
                             f"dirty{start_int} = true;"
                         )
                     
                 elif end_int - start_int == 1:
                     
                     # Field spans two buffers
-                    high_bits = 16 - rem               # bits in first buffer
+                    high_bits = buffersize - rem               # bits in first buffer
                     low_bits = field_bits - high_bits  # bits in second buffer
 
                     read_expr = (
@@ -107,10 +110,10 @@ def build_comms_model(SCHEMA):
                     )
 
                     first_mask = (1 << rem)-1               # Mask in first buffer
-                    left_mask = (~((1 << low_bits)-1)) & (0xFFFF) # Mask in second buffer
+                    left_mask = (~((1 << low_bits)-1)) & (buffer_mask) # Mask in second buffer
                     write_expr = (
-                        f"buf{start_int} = (buf{start_int} & {first_mask}) | ((value << {rem}) & {0xFFFF});"
-                        f"buf{end_int} = (buf{end_int} & {left_mask}) | ((value >> {low_bits}) & {0xFFFF});"
+                        f"buf{start_int} = (buf{start_int} & {first_mask}) | ((value << {rem}) & {buffer_mask});"
+                        f"buf{end_int} = (buf{end_int} & {left_mask}) | ((value >> {low_bits}) & {buffer_mask});"
                         f"dirty{start_int} = true;"
                         f"dirty{end_int} = true;"
                     )
