@@ -24,13 +24,13 @@ public class RobotPlayer {
         
         switch (rc.getType()) {
             case RAT_KING:
-                {{ run_player(King) }}
+                {{ run_player("King") }}
                 break;
             case BABY_RAT:
-                {{ run_player(Baby) }}
+                {{ run_player("Baby") }}
                 break;
             default:
-                Debug.failFast("Running cat???");
+                Debug.fail("Running cat???");
         };
     }
 }

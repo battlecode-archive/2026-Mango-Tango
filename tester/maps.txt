@@ -1,4 +1,3 @@
-DefaultHuge
 DefaultLarge
 DefaultMedium
 DefaultSmall

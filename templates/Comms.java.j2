@@ -8,15 +8,15 @@ public class Comms extends BaseRobot {
     {% endfor %}
 
 
-    public static pull() throws GameActionException {
+    public static void pull() throws GameActionException {
         {% for i in range(64) -%}
         buf{{ i }} = rc.readSharedArray({{ i }});
         {% endfor %}
     }
 
-    public static push() throws GameActionException {
+    public static void push() throws GameActionException {
         {% for i in range(64) -%}
-        if(dirty{{ i }}) { rc.writeSharedArray({{ i }}, buf{{ i }}); dirty = false;}
+        if(dirty{{ i }}) { rc.writeSharedArray({{ i }}, buf{{ i }}); dirty{{ i }} = false;}
         {% endfor %}
     }
     {%- macro read_func(entry) -%}
@@ -30,7 +30,7 @@ public class Comms extends BaseRobot {
         {% for i in range(entry.slots) -%}
             case {{ i }}: return {{ entry.read_expr[i] }};
         {% endfor %}
-            default: Debug.fail("Invalid idx in " + {{ entry.datatype }} + "." + {{entry.field}}); return -1;
+            default: Debug.fail("Invalid idx in {{ entry.datatype }}.{{entry.field}}"); return -1;
         }
     }
     {% endif %}
@@ -39,14 +39,14 @@ public class Comms extends BaseRobot {
     {%- if entry.slots == 1 %}
     public static void write{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}(int value) throws GameActionException {
         {% if not prod %}
-        Debug.assertThat({{ entry.write_assert }}, "Writing more than allowed on " + {{ entry.datatype }} + "." + {{entry.field}});
+        Debug.assertThat({{ entry.write_assert }}, "Writing more than allowed on {{ entry.datatype }}.{{ entry.field }}");
         {% endif %}
         {{ entry.write_expr[0] }}
     }
     {% else %}
     public static void write{{ entry.datatype|capitalize }}{{ entry.field|capitalize }}(int idx, int value) throws GameActionException {
         {% if not prod -%}
-        Debug.assertThat({{ entry.write_assert }}, "Writing more than allowed on " + {{ entry.datatype }} + "." + {{entry.field}});
+        Debug.assertThat({{ entry.write_assert }}, "Writing more than allowed on {{ entry.datatype }}.{{entry.field}}");
         {% endif %}
         switch (idx) {
         {% for i in range(entry.slots) -%}
@@ -54,7 +54,7 @@ public class Comms extends BaseRobot {
              {{ entry.write_expr[i] }}
              break;
         {% endfor %}
-            default: Debug.fail("Comms: invalid idx in " + {{ entry.datatype }} + "." + {{entry.field}}); return -1;
+            default: Debug.fail("Comms: invalid idx in {{ entry.datatype }}.{{entry.field}}");
         }
     }
     {% endif %}

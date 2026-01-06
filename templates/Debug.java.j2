@@ -14,7 +14,7 @@ public class Debug extends BaseRobot {
 
     static void flush() {
         rc.setIndicatorString(debugStr.toString());
-        if(Clock.getBytecodeNum() > GameConstants.ROBOT_BYTECODE_LIMIT) {
+        if(Clock.getBytecodeNum() > rc.getType().bytecodeLimit) {
             System.out.println("Robot at " + rc.getLocation().toString() + " exceeded bytecode limit!");
             if(autoResign) rc.resign();
         }
@@ -32,7 +32,7 @@ public class Debug extends BaseRobot {
         {% endif %}
     }
 
-    public static void addIndicatorString(boolean cond, String s) {
+    public static void addIndicatorString(String s) {
         {% if not prod %}
             debugStr.append(s);
             debugStr.append(", ");
@@ -41,7 +41,7 @@ public class Debug extends BaseRobot {
 
     public static void fail(String s) {
         {% if not prod %}
-        throw new IllegalStateException(message);
+        throw new IllegalStateException(s);
         {% endif %}
     }
 

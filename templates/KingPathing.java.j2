@@ -1,7 +1,7 @@
 package current;
 import battlecode.common.*;
 
-public class Pathing extends BaseRobot {
+public class KingPathing extends BaseRobot {
 
     {% set PATHING_ITERS = 10 %}
     {% set MAX_PATH_BACKUP = 50 * PATHING_ITERS %}
@@ -69,7 +69,7 @@ public class Pathing extends BaseRobot {
             if(pathLength > {{ i }} && bugPath{{ i }} != null && myloc.distanceSquaredTo(bugPath{{ i }}) <= 2) {
                 Direction dir = myloc.directionTo(bugPath{{ i }});
                 if(rc.canMove(dir)) {
-                    rc.move(dir);
+                    move(dir);
                     break findNextBugPosition;
                 }
             }
@@ -85,13 +85,10 @@ public class Pathing extends BaseRobot {
         // Make two nested switch(dx), switch(dy) for currentBugPosition
 
 
-        // TODO: Greedy scoring needs to be updated
         MapInfo current_mi = rc.senseMapInfo(currentBugPosition);
-        int bestPenalty = switch (current_mi.getPaint()) {
-            case ENEMY_PRIMARY, ENEMY_SECONDARY -> 2;
-            case ALLY_PRIMARY, ALLY_SECONDARY -> 0;
-            case EMPTY -> 1;
-        };
+
+        boolean dirt = current_mi.isDirt(); // Prefer non dirt
+
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
 
@@ -106,34 +103,19 @@ public class Pathing extends BaseRobot {
         {% for dir in directions %}
         {
             MapLocation newLoc = currentBugPosition.add({{dir}});
-            if (newLoc.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        boolean shouldUpdate = false;
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        int penalty = switch (mi.getPaint()) {
-                            case ENEMY_PRIMARY, ENEMY_SECONDARY -> 2;
-                            case ALLY_PRIMARY, ALLY_SECONDARY -> 0;
-                            case EMPTY -> 1;
-                        };
-                        updateLabel: {
-                            if (d != closestDist) {
-                                shouldUpdate = (d < closestDist);
-                                break updateLabel;
-                            }
-                            shouldUpdate = penalty < bestPenalty;
-                            break updateLabel;
-                        }
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            bestPenalty = penalty;
-                            bestLoc = newLoc;
-                        }
+            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
-        }        
+        }
         {% endfor %}
 
         if (!bestLoc.equals(currentBugPosition)) {
@@ -186,7 +168,7 @@ public class Pathing extends BaseRobot {
 
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
-        if (newLoc.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+        if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
             if (rc.onTheMap(newLoc)) {
                 if (canMove(newLoc)) {
                     currentLoc = newLoc;
@@ -204,7 +186,7 @@ public class Pathing extends BaseRobot {
             leftLoop: {
                 {% for i in range(8) %}
                 newLoc = currentBugPosition.add(currentBugDirection.{{ rotateFn }});
-                if (newLoc.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
                     if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
@@ -247,15 +229,31 @@ public class Pathing extends BaseRobot {
     public static void move(Direction dir) throws GameActionException {
         rc.move(dir);
         MapLocation myloc = rc.getLocation();
-        if (myloc.distanceSquaredTo(currentBugPosition) > GameConstants.VISION_RADIUS_SQUARED) {
+        if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }
     }
 
     public static boolean canMove(MapLocation loc) throws GameActionException {
-        if(!rc.onTheMap(loc)) return false; // There are rare occasions where rotating yields a invalid loc. Place walls next to border and let the bug nav go there
-        MapInfo mi = rc.senseMapInfo(loc);
-        return (mi.isPassable() || loc.equals(currentTarget));
+        if(!rc.onTheMap(loc)) return false;
+
+        int dx = loc.x - myloc.x;
+        int dy = loc.y - myloc.y;
+        switch (dx) {
+        {%- for nx in range(-5, 6) %}
+            case {{ nx }}:
+                switch (dy) {
+                {%- for ny in range(-5, 6) %}
+                    {%- if (nx, ny) in visible25 %}
+                    case {{ ny }}:  return VisionManager.dirtCount{{ visible25[(nx,ny)].id }} > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    {%- endif %}
+                {%- endfor %}
+                }
+                break;
+        {%- endfor %}
+        }
+        Debug.fail("Move is out of bounds");
+        return false;
     }
 
     public static void setCurrentPosition() {
@@ -264,7 +262,7 @@ public class Pathing extends BaseRobot {
             switch (pathLength - 1) {
                 {% for i in range(MAX_PATH_BACKUP - 1, -1, -1) %}
                 case {{i}}: {
-                    if (bugPath{{i}}.distanceSquaredTo(myloc) <= GameConstants.VISION_RADIUS_SQUARED) {
+                    if (bugPath{{i}}.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
                         currentBugPosition = bugPath{{i}};
                         break findCurrentBugPosition;
                     }

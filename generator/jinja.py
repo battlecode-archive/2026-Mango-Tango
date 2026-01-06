@@ -49,7 +49,7 @@ SCHEMA = {
         }
     },
     'ratking': {
-        'slots': 1,
+        'slots': 2,
         'bits': {
             'loc': 12, # ver, hor, rot
         }
@@ -187,7 +187,7 @@ dir_path[34] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "N
 dir_path[35] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
 
 visited = {}
-VISION_QUADRANT_SIZE = 4
+VISION_QUADRANT_SIZE = 6
 KING_VISION_RANGE_SQ = 25
 loc_index = 0
 
@@ -257,12 +257,12 @@ def main():
     # Generate comms model
     comms_model = build_comms_model(SCHEMA)
 
+    
     # Add global utility functions.
     env.globals['len'] = len
     env.globals['reversed'] = reversed
     env.globals['getLocation'] = getLocation
     env.globals['visible25'] = visible25
-    env.globals['visited'] = visited
     env.globals['MAP_SIZE'] = VISION_QUADRANT_SIZE
     env.globals['KING_VISION_RANGE_SQ'] = KING_VISION_RANGE_SQ
     env.globals['infty'] = 1000000
