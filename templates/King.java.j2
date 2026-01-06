@@ -24,10 +24,10 @@ public class King extends BaseRobot {
 
             tryAttackKitty();
 
-            VisionManager.updateVision();
+            PapaVision.updateVision();
             {{ debug.addBytecodeMeasure('"Update Vision"') }}
             
-            VisionManager.countAdjacentDirt();
+            PapaVision.countAdjacentDirt();
             {{ debug.addBytecodeMeasure('"Adjacent Dirt"') }}
 
             target = Explore.getExploreTarget();

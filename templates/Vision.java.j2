@@ -1,14 +1,11 @@
 package current;
 import battlecode.common.*;
 
-public class VisionManager extends BaseRobot {
-
-
-    {%- set VISION_WIDTH = 9 -%}
+public class {{ robotName }}Vision extends BaseRobot {
 
 
     // Local vision, dirtCount counts the number of dirt in a 3x3 grid, and 9999 if there is a wall
-    {% for i in range(-MAP_SIZE, MAP_SIZE + 1) -%} {% for j in range(-MAP_SIZE, MAP_SIZE + 1) -%}{% set c = getLocation(i,j) -%}
+    {% for i in range(-QUAD_SIZE, QUAD_SIZE + 1) -%} {% for j in range(-QUAD_SIZE, QUAD_SIZE + 1) -%}{% set c = getLocation(i,j) -%}
     static MapLocation {{ c.loc_var }};
     static MapInfo {{ c.map_var }};
     static int passability{{ c.id }};
@@ -17,19 +14,23 @@ public class VisionManager extends BaseRobot {
 
     // Local bitmaps
 
-    // TODO: Not modular, we could generate these masks in python based on VISION_RANGE_SQ
-    public static final int local_seen8 = 0b001111100;
-    public static final int local_seen7 = 0b011111110;
-    public static final int local_seen6 = 0b111111111;
-    public static final int local_seen5 = 0b111111111;
-    public static final int local_seen4 = 0b111111111;
-    public static final int local_seen3 = 0b111111111;
-    public static final int local_seen2 = 0b111111111;
-    public static final int local_seen1 = 0b011111110;
-    public static final int local_seen0 = 0b001111100;
+    {% if baby %}
+
+    {% else %}
+    public static final int localSeen9 = 0b0000010000;
+    public static final int localSeen8 = 0b0011111100;
+    public static final int localSeen7 = 0b0111111110;
+    public static final int localSeen6 = 0b0111111111;
+    public static final int localSeen5 = 0b0111111111;
+    public static final int localSeen4 = 0b11111111111;
+    public static final int localSeen3 = 0b0111111111;
+    public static final int localSeen2 = 0b0111111111;
+    public static final int localSeen1 = 0b0011111110;
+    public static final int localSeen0 = 0b0001111100;
+    {% endif %}
 
     {% for i in range(VISION_WIDTH) -%}
-    public static int local_wall{{ i }} = 0;
+    public static int localWall{{ i }} = 0;
     {% endfor %}
 
     // Global vision
@@ -48,17 +49,38 @@ public class VisionManager extends BaseRobot {
         {{ getLocation(0,0).map_var }} = rc.senseMapInfo({{ getLocation(0,0).loc_var }});
         
         // Update all locations and mapinfo
-        {% for key, value in visible25.items() %}
+
+        {% macro updateLoc(key, value)%}
         {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
+            rc.setIndicatorDot({{ value.loc_var }}, 255, 255, 0);
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
-            if({{ value.map_var }}.isDirt()) passability{{ value.id }} = 1;
-            else if({{ value.map_var }}.isWall()) passability{{ value.id }} = 9999;
+            if({{ value.map_var }}.isWall()) {
+                passability{{ value.id }} = 9999;
+
+
+            } else if({{ value.map_var }}.isDirt()) passability{{ value.id }} = 1;
             else passability{{ value.id }} = 0;
         } else {
             {{ value.map_var }} = null;
         }
-        {% endfor %}
+        {% endmacro %}
+
+        {% if baby %}
+            switch(rc.getDirection()) {
+            {%- for i in range(8) %}
+                case {{ directions[i] }}:
+                {%- for key, value in visibleCones[i].items() %}
+                {{ updateLoc(key,value) }}
+                {%- endfor %}
+                break;
+            {% endfor %}
+            }
+        {%- else %}
+            {%- for key, value in visible25.items() %}
+            {{ updateLoc(key,value) }}
+            {% endfor %}
+        {% endif %}
 
 
         // TODO: Update seen, wall bitmaps

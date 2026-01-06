@@ -542,12 +542,12 @@ public class BabyPathing extends BaseRobot {
             setCurrentPosition();
         }
         
-        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
         doneSimulating = currentBugPosition.equals(target);
 
         // We run greedy select first until we need bug
         bugLoop: {
             
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -558,6 +558,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -568,6 +569,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -578,6 +580,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -588,6 +591,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -5114,6 +5118,15 @@ public class BabyPathing extends BaseRobot {
         // Make two nested switch(dx), switch(dy) for currentBugPosition
 
 
+        // This finishes the simulation if next currentBugPosition can be outside of vision range
+        
+        // TODO: We can kind of sense adjacent areas with rc.canMove()
+        if(currentBugPosition.distanceSquaredTo(myloc) > 10 || !rc.canSenseLocation(currentBugPosition)) {
+            doneSimulating = true;
+            return;
+        }
+        
+
         MapInfo current_mi = rc.senseMapInfo(currentBugPosition);
 
         boolean dirt = current_mi.isDirt(); // Prefer non dirt
@@ -5121,13 +5134,6 @@ public class BabyPathing extends BaseRobot {
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
 
-        // This finishes the simulation if next currentBugPosition can be outside of vision range
-        // TODO: Update vision radius if needed
-        // Testing required
-        if(currentBugPosition.distanceSquaredTo(myloc) > 10) {
-            doneSimulating = true;
-            return;
-        }
         // Looping over all directions is kind of not great.
         
         {
@@ -5746,6 +5752,7 @@ public class BabyPathing extends BaseRobot {
 
     public static void move(Direction dir) throws GameActionException {
         rc.move(dir);
+        rc.turn(dir);
         MapLocation myloc = rc.getLocation();
         if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
@@ -5760,7 +5767,7 @@ public class BabyPathing extends BaseRobot {
             MapInfo mi = rc.senseMapInfo(loc);
             return (mi.isPassable() || loc.equals(currentTarget));
         } else {
-            return true; // TODO: This is not really that great. We can use info in VisionManager
+            return true; // TODO: This is not really that great. We can use info in BabyVision
         }
         
     }

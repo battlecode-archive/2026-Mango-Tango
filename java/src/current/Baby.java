@@ -24,12 +24,12 @@ public class Baby extends BaseRobot {
 
 
 
-            /*VisionManager.updateVision();
+            BabyVision.updateVision();
             
 
 Debug.addBytecodeMeasure("Update Vision");
 
-            */
+            
 
             if(rc.getRawCheese() < 10) {
                 Debug.addIndicatorString("Picking");
@@ -95,18 +95,8 @@ Debug.addBytecodeMeasure("Update Vision");
 
 
 
-        //BabyPathing.pathTo(target);
+        BabyPathing.pathTo(target);
 
-        // TODO: Replace this shit with actual pathfinding
-        Direction dir = rc.getLocation().directionTo(target);
-        for(int i = 8; i-- >= 0;) {
-            if(rc.canMove(dir)) {
-                rc.move(dir);
-                rc.turn(dir);
-                return;
-            } else {
-                dir = dir.rotateRight();
-            }
-        }
+       
     }
 }

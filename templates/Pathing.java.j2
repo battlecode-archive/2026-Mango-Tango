@@ -1,7 +1,7 @@
 package current;
 import battlecode.common.*;
 
-public class {{ pathingClassName }}Pathing extends BaseRobot {
+public class {{ robotName }}Pathing extends BaseRobot {
 
     {% set PATHING_ITERS = 10 %}
     {% set MAX_PATH_BACKUP = 50 * PATHING_ITERS %}
@@ -44,12 +44,12 @@ public class {{ pathingClassName }}Pathing extends BaseRobot {
             setCurrentPosition();
         }
         
-        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
         doneSimulating = currentBugPosition.equals(target);
 
         // We run greedy select first until we need bug
         bugLoop: {
             {% for i in range(5) %}
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -85,6 +85,20 @@ public class {{ pathingClassName }}Pathing extends BaseRobot {
         // Make two nested switch(dx), switch(dy) for currentBugPosition
 
 
+        // This finishes the simulation if next currentBugPosition can be outside of vision range
+        {% if baby %}
+        // TODO: We can kind of sense adjacent areas with rc.canMove()
+        if(currentBugPosition.distanceSquaredTo(myloc) > 10 || !rc.canSenseLocation(currentBugPosition)) {
+            doneSimulating = true;
+            return;
+        }
+        {% else %}
+        if(currentBugPosition.distanceSquaredTo(myloc) > 14) {
+            doneSimulating = true;
+            return;
+        }
+        {% endif %}
+
         MapInfo current_mi = rc.senseMapInfo(currentBugPosition);
 
         boolean dirt = current_mi.isDirt(); // Prefer non dirt
@@ -92,13 +106,6 @@ public class {{ pathingClassName }}Pathing extends BaseRobot {
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
 
-        // This finishes the simulation if next currentBugPosition can be outside of vision range
-        // TODO: Update vision radius if needed
-        // Testing required
-        if(currentBugPosition.distanceSquaredTo(myloc) > 10) {
-            doneSimulating = true;
-            return;
-        }
         // Looping over all directions is kind of not great.
         {% for dir in directions %}
         {
@@ -228,6 +235,7 @@ public class {{ pathingClassName }}Pathing extends BaseRobot {
 
     public static void move(Direction dir) throws GameActionException {
         rc.move(dir);
+        rc.turn(dir);
         MapLocation myloc = rc.getLocation();
         if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
@@ -242,7 +250,7 @@ public class {{ pathingClassName }}Pathing extends BaseRobot {
             MapInfo mi = rc.senseMapInfo(loc);
             return (mi.isPassable() || loc.equals(currentTarget));
         } else {
-            return true; // TODO: This is not really that great. We can use info in VisionManager
+            return true; // TODO: This is not really that great. We can use info in BabyVision
         }
         {% else %}
 
@@ -255,7 +263,7 @@ public class {{ pathingClassName }}Pathing extends BaseRobot {
                 switch (dy) {
                 {%- for ny in range(-5, 6) %}
                     {%- if (nx, ny) in visible25 %}
-                    case {{ ny }}:  return VisionManager.dirtCount{{ visible25[(nx,ny)].id }} > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case {{ ny }}:  return PapaVision.dirtCount{{ visible25[(nx,ny)].id }} > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
                     {%- endif %}
                 {%- endfor %}
                 }

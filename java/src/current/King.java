@@ -24,13 +24,13 @@ public class King extends BaseRobot {
 
             tryAttackKitty();
 
-            VisionManager.updateVision();
+            PapaVision.updateVision();
             
 
 Debug.addBytecodeMeasure("Update Vision");
 
             
-            VisionManager.countAdjacentDirt();
+            PapaVision.countAdjacentDirt();
             
 
 Debug.addBytecodeMeasure("Adjacent Dirt");
