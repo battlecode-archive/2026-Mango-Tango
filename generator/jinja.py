@@ -198,7 +198,7 @@ loc_index = 0
 
 
 
-def getLocation(i, j):
+def getLocation(i, j, quadSize):
     """
     Returns a dict representing a Location at coordinates (i,j).
     """
@@ -210,7 +210,9 @@ def getLocation(i, j):
     if j not in visited[i]:
         visited[i][j] = {
             "id": loc_index,
-            "loc": (i + KING_QUADRANT_SIZE, j + KING_QUADRANT_SIZE),
+            "loc": (i + quadSize, j + quadSize),
+            "x": (i + quadSize-1),
+            "y": (j + quadSize-1),
             "loc_var": f"loc{loc_index}",
             "value_var": f"value{loc_index}",
             "dir_var": f"dir{loc_index}",
@@ -221,6 +223,12 @@ def getLocation(i, j):
         loc_index += 1
 
     return visited[i][j]
+
+def getBabyLocation(i, j):
+    return getLocation(i,j, BABY_QUADRANT_SIZE)
+
+def getPapaLocation(i, j):
+    return getLocation(i,j, KING_QUADRANT_SIZE)
 
 shortDirections = [ 'N','NE','E','SE','S','SW','W','NW' ]
 
@@ -256,22 +264,22 @@ def generateVisibleCone(quadrantSize, visionRangeSq, direction, coneAngleDeg):
     dirAngle = directionAngles[direction]
     halfConeRad = math.radians(coneAngleDeg / 2)
 
-    bitmaps = [0] * (quadrantSize*2+1)
+    width = quadrantSize*2 - 1
+    bitmaps = [0] * width
 
-    for row, j in enumerate(range(quadrantSize, -quadrantSize - 1, -1)):
+    for row, y in enumerate(range(quadrantSize-1, -quadrantSize, -1)):
         mask = 0
-        for col, i in enumerate(range(-quadrantSize, quadrantSize + 1)):
-            loc = getLocation(i, j)
+        for col, x in enumerate(range(-quadrantSize+1, quadrantSize)):
+            loc = getLocation(x, y, quadrantSize)
             if loc["dist_origin"] > visionRangeSq: 
                 continue
 
             if coneAngleDeg < 360:
-                point_angle = math.atan2(j, i)
+                point_angle = math.atan2(y, x)
                 if abs(angleDiff(point_angle, dirAngle)) > halfConeRad:
                     continue
-
-            result[(i, j)] = loc
-            mask |= (1 << col)
+            result[(x, y)] = loc
+            mask |= (1 << (col))
         bitmaps[row] = mask
 
     return result, bitmaps
@@ -329,21 +337,6 @@ def main():
     env = Environment(loader=FileSystemLoader(searchpath='./'))
     env.add_extension(DebugExtension)
 
-
-    # Generate variables
-    visible25, bitmap25 = generateVisible(KING_QUADRANT_SIZE, KING_VISION_RANGE_SQ)
-
-    visibleCones = [None] * 8
-    bitmapCone = [None] * 8
-
-    for i, direction in enumerate(shortDirections):
-        visibleCones[i], bitmapCone[i] = generateVisibleCone(
-            BABY_QUADRANT_SIZE,
-            BABY_VISION_RANGE_SQ,
-            direction,
-            90
-        )
-
     # Generate comms model
     commsModel = build_comms_model(SCHEMA)
 
@@ -351,9 +344,6 @@ def main():
     # Add global utility functions.
     env.globals['len'] = len
     env.globals['reversed'] = reversed
-    env.globals['getLocation'] = getLocation
-    env.globals['visible25'] = visible25
-    env.globals['visibleCones'] = visibleCones
     env.globals['infty'] = 1000000
     env.globals['bitLeftShift'] = bitLeftShift
     env.globals['bitRightShift'] = bitRightShift
@@ -382,15 +372,33 @@ def main():
     template_name = os.path.basename(args.input)
 
     if template_name == "Pathing.java.j2" or template_name == "Vision.java.j2":
+        visible25, bitmap25 = generateVisible(KING_QUADRANT_SIZE, KING_VISION_RANGE_SQ)
+        env.globals['visible25'] = visible25
+        env.globals['bitmap25'] = bitmap25
+        env.globals['getLocation'] = getPapaLocation
         env.globals['QUAD_SIZE'] = KING_QUADRANT_SIZE
-        env.globals['VISION_WIDTH'] = KING_QUADRANT_SIZE*2+1
+        env.globals['VISION_WIDTH'] = KING_QUADRANT_SIZE*2-1
         env.globals['VISION_RANGE_SQ'] = KING_VISION_RANGE_SQ
         template = env.get_template(args.input)
         writeFile(template, args.output, "Papa")
 
+        visibleCones = [None] * 8
+        bitmapCone = [None] * 8
 
+        visited.clear()
+        generateVisible(BABY_QUADRANT_SIZE, BABY_VISION_RANGE_SQ)
+        for i, direction in enumerate(shortDirections):
+            visibleCones[i], bitmapCone[i] = generateVisibleCone(
+                BABY_QUADRANT_SIZE,
+                BABY_VISION_RANGE_SQ,
+                direction,
+                90
+            )
+        env.globals['visibleCones'] = visibleCones
+        env.globals['bitmapCones'] = bitmapCone
+        env.globals['getLocation'] = getBabyLocation
         env.globals['QUAD_SIZE'] = BABY_QUADRANT_SIZE
-        env.globals['VISION_WIDTH'] = BABY_QUADRANT_SIZE*2+1
+        env.globals['VISION_WIDTH'] = BABY_QUADRANT_SIZE*2-1
         env.globals['VISION_RANGE_SQ'] = BABY_VISION_RANGE_SQ
         template = env.get_template(args.input)
         writeFile(template, args.output, "Baby")

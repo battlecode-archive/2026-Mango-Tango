@@ -49,12 +49,14 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
             Debug.flush();
             
 
+
+            //PapaVision.printWalls();
             Clock.yield();
         }
     }
 
     static public void trySpawn() throws GameActionException {
-        if(rc.getAllCheese() < 20) return;
+        if(rc.getAllCheese() < 100) return;
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
         MapInfo[] infos = rc.senseNearbyMapInfos();

@@ -3,498 +3,505 @@ import battlecode.common.*;
 
 public class BabyVision extends BaseRobot {
 
-
     // Local vision, dirtCount counts the number of dirt in a 3x3 grid, and 9999 if there is a wall
-    static MapLocation loc144;
-    static MapInfo map144;
-    static int passability144;
-    static int dirtCount144;
-    static MapLocation loc131;
-    static MapInfo map131;
-    static int passability131;
-    static int dirtCount131;
-    static MapLocation loc118;
-    static MapInfo map118;
-    static int passability118;
-    static int dirtCount118;
-    static MapLocation loc105;
-    static MapInfo map105;
-    static int passability105;
-    static int dirtCount105;
-    static MapLocation loc92;
-    static MapInfo map92;
-    static int passability92;
-    static int dirtCount92;
-    static MapLocation loc79;
-    static MapInfo map79;
-    static int passability79;
-    static int dirtCount79;
-    static MapLocation loc66;
-    static MapInfo map66;
-    static int passability66;
-    static int dirtCount66;
-    static MapLocation loc53;
-    static MapInfo map53;
-    static int passability53;
-    static int dirtCount53;
-    static MapLocation loc40;
-    static MapInfo map40;
-    static int passability40;
-    static int dirtCount40;
-    static MapLocation loc27;
-    static MapInfo map27;
-    static int passability27;
-    static int dirtCount27;
-    static MapLocation loc14;
-    static MapInfo map14;
-    static int passability14;
-    static int dirtCount14;
-    static MapLocation loc145;
-    static MapInfo map145;
-    static int passability145;
-    static int dirtCount145;
-    static MapLocation loc132;
-    static MapInfo map132;
-    static int passability132;
-    static int dirtCount132;
-    static MapLocation loc119;
-    static MapInfo map119;
-    static int passability119;
-    static int dirtCount119;
-    static MapLocation loc106;
-    static MapInfo map106;
-    static int passability106;
-    static int dirtCount106;
-    static MapLocation loc93;
-    static MapInfo map93;
-    static int passability93;
-    static int dirtCount93;
-    static MapLocation loc80;
-    static MapInfo map80;
-    static int passability80;
-    static int dirtCount80;
-    static MapLocation loc67;
-    static MapInfo map67;
-    static int passability67;
-    static int dirtCount67;
-    static MapLocation loc54;
-    static MapInfo map54;
-    static int passability54;
-    static int dirtCount54;
-    static MapLocation loc41;
-    static MapInfo map41;
-    static int passability41;
-    static int dirtCount41;
-    static MapLocation loc28;
-    static MapInfo map28;
-    static int passability28;
-    static int dirtCount28;
-    static MapLocation loc15;
-    static MapInfo map15;
-    static int passability15;
-    static int dirtCount15;
-    static MapLocation loc146;
-    static MapInfo map146;
-    static int passability146;
-    static int dirtCount146;
-    static MapLocation loc133;
-    static MapInfo map133;
-    static int passability133;
-    static int dirtCount133;
-    static MapLocation loc120;
-    static MapInfo map120;
-    static int passability120;
-    static int dirtCount120;
-    static MapLocation loc107;
-    static MapInfo map107;
-    static int passability107;
-    static int dirtCount107;
-    static MapLocation loc94;
-    static MapInfo map94;
-    static int passability94;
-    static int dirtCount94;
-    static MapLocation loc81;
-    static MapInfo map81;
-    static int passability81;
-    static int dirtCount81;
-    static MapLocation loc68;
-    static MapInfo map68;
-    static int passability68;
-    static int dirtCount68;
-    static MapLocation loc55;
-    static MapInfo map55;
-    static int passability55;
-    static int dirtCount55;
-    static MapLocation loc42;
-    static MapInfo map42;
-    static int passability42;
-    static int dirtCount42;
-    static MapLocation loc29;
-    static MapInfo map29;
-    static int passability29;
-    static int dirtCount29;
-    static MapLocation loc16;
-    static MapInfo map16;
-    static int passability16;
-    static int dirtCount16;
-    static MapLocation loc147;
-    static MapInfo map147;
-    static int passability147;
-    static int dirtCount147;
-    static MapLocation loc134;
-    static MapInfo map134;
-    static int passability134;
-    static int dirtCount134;
-    static MapLocation loc121;
-    static MapInfo map121;
-    static int passability121;
-    static int dirtCount121;
-    static MapLocation loc108;
-    static MapInfo map108;
-    static int passability108;
-    static int dirtCount108;
-    static MapLocation loc95;
-    static MapInfo map95;
-    static int passability95;
-    static int dirtCount95;
-    static MapLocation loc82;
-    static MapInfo map82;
-    static int passability82;
-    static int dirtCount82;
-    static MapLocation loc69;
-    static MapInfo map69;
-    static int passability69;
-    static int dirtCount69;
-    static MapLocation loc56;
-    static MapInfo map56;
-    static int passability56;
-    static int dirtCount56;
-    static MapLocation loc43;
-    static MapInfo map43;
-    static int passability43;
-    static int dirtCount43;
-    static MapLocation loc30;
-    static MapInfo map30;
-    static int passability30;
-    static int dirtCount30;
-    static MapLocation loc17;
-    static MapInfo map17;
-    static int passability17;
-    static int dirtCount17;
-    static MapLocation loc148;
-    static MapInfo map148;
-    static int passability148;
-    static int dirtCount148;
-    static MapLocation loc135;
-    static MapInfo map135;
-    static int passability135;
-    static int dirtCount135;
-    static MapLocation loc122;
-    static MapInfo map122;
-    static int passability122;
-    static int dirtCount122;
-    static MapLocation loc109;
-    static MapInfo map109;
-    static int passability109;
-    static int dirtCount109;
-    static MapLocation loc96;
-    static MapInfo map96;
-    static int passability96;
-    static int dirtCount96;
-    static MapLocation loc83;
-    static MapInfo map83;
-    static int passability83;
-    static int dirtCount83;
-    static MapLocation loc70;
-    static MapInfo map70;
-    static int passability70;
-    static int dirtCount70;
-    static MapLocation loc57;
-    static MapInfo map57;
-    static int passability57;
-    static int dirtCount57;
-    static MapLocation loc44;
-    static MapInfo map44;
-    static int passability44;
-    static int dirtCount44;
-    static MapLocation loc31;
-    static MapInfo map31;
-    static int passability31;
-    static int dirtCount31;
-    static MapLocation loc18;
-    static MapInfo map18;
-    static int passability18;
-    static int dirtCount18;
-    static MapLocation loc149;
-    static MapInfo map149;
-    static int passability149;
-    static int dirtCount149;
-    static MapLocation loc136;
-    static MapInfo map136;
-    static int passability136;
-    static int dirtCount136;
-    static MapLocation loc123;
-    static MapInfo map123;
-    static int passability123;
-    static int dirtCount123;
-    static MapLocation loc110;
-    static MapInfo map110;
-    static int passability110;
-    static int dirtCount110;
-    static MapLocation loc97;
-    static MapInfo map97;
-    static int passability97;
-    static int dirtCount97;
-    static MapLocation loc84;
-    static MapInfo map84;
-    static int passability84;
-    static int dirtCount84;
-    static MapLocation loc71;
-    static MapInfo map71;
-    static int passability71;
-    static int dirtCount71;
-    static MapLocation loc58;
-    static MapInfo map58;
-    static int passability58;
-    static int dirtCount58;
-    static MapLocation loc45;
-    static MapInfo map45;
-    static int passability45;
-    static int dirtCount45;
-    static MapLocation loc32;
-    static MapInfo map32;
-    static int passability32;
-    static int dirtCount32;
-    static MapLocation loc19;
-    static MapInfo map19;
-    static int passability19;
-    static int dirtCount19;
-    static MapLocation loc150;
-    static MapInfo map150;
-    static int passability150;
-    static int dirtCount150;
-    static MapLocation loc137;
-    static MapInfo map137;
-    static int passability137;
-    static int dirtCount137;
-    static MapLocation loc124;
-    static MapInfo map124;
-    static int passability124;
-    static int dirtCount124;
-    static MapLocation loc111;
-    static MapInfo map111;
-    static int passability111;
-    static int dirtCount111;
-    static MapLocation loc98;
-    static MapInfo map98;
-    static int passability98;
-    static int dirtCount98;
-    static MapLocation loc85;
-    static MapInfo map85;
-    static int passability85;
-    static int dirtCount85;
-    static MapLocation loc72;
-    static MapInfo map72;
-    static int passability72;
-    static int dirtCount72;
-    static MapLocation loc59;
-    static MapInfo map59;
-    static int passability59;
-    static int dirtCount59;
-    static MapLocation loc46;
-    static MapInfo map46;
-    static int passability46;
-    static int dirtCount46;
-    static MapLocation loc33;
-    static MapInfo map33;
-    static int passability33;
-    static int dirtCount33;
-    static MapLocation loc20;
-    static MapInfo map20;
-    static int passability20;
-    static int dirtCount20;
-    static MapLocation loc151;
-    static MapInfo map151;
-    static int passability151;
-    static int dirtCount151;
-    static MapLocation loc138;
-    static MapInfo map138;
-    static int passability138;
-    static int dirtCount138;
-    static MapLocation loc125;
-    static MapInfo map125;
-    static int passability125;
-    static int dirtCount125;
-    static MapLocation loc112;
-    static MapInfo map112;
-    static int passability112;
-    static int dirtCount112;
-    static MapLocation loc99;
-    static MapInfo map99;
-    static int passability99;
-    static int dirtCount99;
-    static MapLocation loc86;
-    static MapInfo map86;
-    static int passability86;
-    static int dirtCount86;
-    static MapLocation loc73;
-    static MapInfo map73;
-    static int passability73;
-    static int dirtCount73;
-    static MapLocation loc60;
-    static MapInfo map60;
-    static int passability60;
-    static int dirtCount60;
-    static MapLocation loc47;
-    static MapInfo map47;
-    static int passability47;
-    static int dirtCount47;
-    static MapLocation loc34;
-    static MapInfo map34;
-    static int passability34;
-    static int dirtCount34;
-    static MapLocation loc21;
-    static MapInfo map21;
-    static int passability21;
-    static int dirtCount21;
-    static MapLocation loc152;
-    static MapInfo map152;
-    static int passability152;
-    static int dirtCount152;
-    static MapLocation loc139;
-    static MapInfo map139;
-    static int passability139;
-    static int dirtCount139;
-    static MapLocation loc126;
-    static MapInfo map126;
-    static int passability126;
-    static int dirtCount126;
-    static MapLocation loc113;
-    static MapInfo map113;
-    static int passability113;
-    static int dirtCount113;
-    static MapLocation loc100;
-    static MapInfo map100;
-    static int passability100;
-    static int dirtCount100;
-    static MapLocation loc87;
-    static MapInfo map87;
-    static int passability87;
-    static int dirtCount87;
-    static MapLocation loc74;
-    static MapInfo map74;
-    static int passability74;
-    static int dirtCount74;
-    static MapLocation loc61;
-    static MapInfo map61;
-    static int passability61;
-    static int dirtCount61;
-    static MapLocation loc48;
-    static MapInfo map48;
-    static int passability48;
-    static int dirtCount48;
-    static MapLocation loc35;
-    static MapInfo map35;
-    static int passability35;
-    static int dirtCount35;
-    static MapLocation loc22;
-    static MapInfo map22;
-    static int passability22;
-    static int dirtCount22;
-    static MapLocation loc153;
-    static MapInfo map153;
-    static int passability153;
-    static int dirtCount153;
-    static MapLocation loc140;
-    static MapInfo map140;
-    static int passability140;
-    static int dirtCount140;
-    static MapLocation loc127;
-    static MapInfo map127;
-    static int passability127;
-    static int dirtCount127;
-    static MapLocation loc114;
-    static MapInfo map114;
-    static int passability114;
-    static int dirtCount114;
-    static MapLocation loc101;
-    static MapInfo map101;
-    static int passability101;
-    static int dirtCount101;
-    static MapLocation loc88;
-    static MapInfo map88;
-    static int passability88;
-    static int dirtCount88;
-    static MapLocation loc75;
-    static MapInfo map75;
-    static int passability75;
-    static int dirtCount75;
-    static MapLocation loc62;
-    static MapInfo map62;
-    static int passability62;
-    static int dirtCount62;
-    static MapLocation loc49;
-    static MapInfo map49;
-    static int passability49;
-    static int dirtCount49;
-    static MapLocation loc36;
-    static MapInfo map36;
-    static int passability36;
-    static int dirtCount36;
-    static MapLocation loc23;
-    static MapInfo map23;
-    static int passability23;
-    static int dirtCount23;
-    static MapLocation loc154;
-    static MapInfo map154;
-    static int passability154;
-    static int dirtCount154;
-    static MapLocation loc141;
-    static MapInfo map141;
-    static int passability141;
-    static int dirtCount141;
-    static MapLocation loc128;
-    static MapInfo map128;
-    static int passability128;
-    static int dirtCount128;
-    static MapLocation loc115;
-    static MapInfo map115;
-    static int passability115;
-    static int dirtCount115;
-    static MapLocation loc102;
-    static MapInfo map102;
-    static int passability102;
-    static int dirtCount102;
-    static MapLocation loc89;
-    static MapInfo map89;
-    static int passability89;
-    static int dirtCount89;
-    static MapLocation loc76;
-    static MapInfo map76;
-    static int passability76;
-    static int dirtCount76;
-    static MapLocation loc63;
-    static MapInfo map63;
-    static int passability63;
-    static int dirtCount63;
-    static MapLocation loc50;
-    static MapInfo map50;
-    static int passability50;
-    static int dirtCount50;
-    static MapLocation loc37;
-    static MapInfo map37;
-    static int passability37;
-    static int dirtCount37;
-    static MapLocation loc24;
-    static MapInfo map24;
-    static int passability24;
-    static int dirtCount24;
+    static MapLocation loc250;
+    static MapInfo map250;
+    static int passability250;
+    static int dirtCount250;
+    static MapLocation loc251;
+    static MapInfo map251;
+    static int passability251;
+    static int dirtCount251;
+    static MapLocation loc252;
+    static MapInfo map252;
+    static int passability252;
+    static int dirtCount252;
+    static MapLocation loc253;
+    static MapInfo map253;
+    static int passability253;
+    static int dirtCount253;
+    static MapLocation loc254;
+    static MapInfo map254;
+    static int passability254;
+    static int dirtCount254;
+    static MapLocation loc255;
+    static MapInfo map255;
+    static int passability255;
+    static int dirtCount255;
+    static MapLocation loc256;
+    static MapInfo map256;
+    static int passability256;
+    static int dirtCount256;
+    static MapLocation loc257;
+    static MapInfo map257;
+    static int passability257;
+    static int dirtCount257;
+    static MapLocation loc258;
+    static MapInfo map258;
+    static int passability258;
+    static int dirtCount258;
+    static MapLocation loc259;
+    static MapInfo map259;
+    static int passability259;
+    static int dirtCount259;
+    static MapLocation loc260;
+    static MapInfo map260;
+    static int passability260;
+    static int dirtCount260;
+    static MapLocation loc261;
+    static MapInfo map261;
+    static int passability261;
+    static int dirtCount261;
+    static MapLocation loc241;
+    static MapInfo map241;
+    static int passability241;
+    static int dirtCount241;
+    static MapLocation loc232;
+    static MapInfo map232;
+    static int passability232;
+    static int dirtCount232;
+    static MapLocation loc223;
+    static MapInfo map223;
+    static int passability223;
+    static int dirtCount223;
+    static MapLocation loc214;
+    static MapInfo map214;
+    static int passability214;
+    static int dirtCount214;
+    static MapLocation loc205;
+    static MapInfo map205;
+    static int passability205;
+    static int dirtCount205;
+    static MapLocation loc196;
+    static MapInfo map196;
+    static int passability196;
+    static int dirtCount196;
+    static MapLocation loc187;
+    static MapInfo map187;
+    static int passability187;
+    static int dirtCount187;
+    static MapLocation loc178;
+    static MapInfo map178;
+    static int passability178;
+    static int dirtCount178;
+    static MapLocation loc169;
+    static MapInfo map169;
+    static int passability169;
+    static int dirtCount169;
+    static MapLocation loc262;
+    static MapInfo map262;
+    static int passability262;
+    static int dirtCount262;
+    static MapLocation loc263;
+    static MapInfo map263;
+    static int passability263;
+    static int dirtCount263;
+    static MapLocation loc242;
+    static MapInfo map242;
+    static int passability242;
+    static int dirtCount242;
+    static MapLocation loc233;
+    static MapInfo map233;
+    static int passability233;
+    static int dirtCount233;
+    static MapLocation loc224;
+    static MapInfo map224;
+    static int passability224;
+    static int dirtCount224;
+    static MapLocation loc215;
+    static MapInfo map215;
+    static int passability215;
+    static int dirtCount215;
+    static MapLocation loc206;
+    static MapInfo map206;
+    static int passability206;
+    static int dirtCount206;
+    static MapLocation loc197;
+    static MapInfo map197;
+    static int passability197;
+    static int dirtCount197;
+    static MapLocation loc188;
+    static MapInfo map188;
+    static int passability188;
+    static int dirtCount188;
+    static MapLocation loc179;
+    static MapInfo map179;
+    static int passability179;
+    static int dirtCount179;
+    static MapLocation loc170;
+    static MapInfo map170;
+    static int passability170;
+    static int dirtCount170;
+    static MapLocation loc264;
+    static MapInfo map264;
+    static int passability264;
+    static int dirtCount264;
+    static MapLocation loc265;
+    static MapInfo map265;
+    static int passability265;
+    static int dirtCount265;
+    static MapLocation loc243;
+    static MapInfo map243;
+    static int passability243;
+    static int dirtCount243;
+    static MapLocation loc234;
+    static MapInfo map234;
+    static int passability234;
+    static int dirtCount234;
+    static MapLocation loc225;
+    static MapInfo map225;
+    static int passability225;
+    static int dirtCount225;
+    static MapLocation loc216;
+    static MapInfo map216;
+    static int passability216;
+    static int dirtCount216;
+    static MapLocation loc207;
+    static MapInfo map207;
+    static int passability207;
+    static int dirtCount207;
+    static MapLocation loc198;
+    static MapInfo map198;
+    static int passability198;
+    static int dirtCount198;
+    static MapLocation loc189;
+    static MapInfo map189;
+    static int passability189;
+    static int dirtCount189;
+    static MapLocation loc180;
+    static MapInfo map180;
+    static int passability180;
+    static int dirtCount180;
+    static MapLocation loc171;
+    static MapInfo map171;
+    static int passability171;
+    static int dirtCount171;
+    static MapLocation loc266;
+    static MapInfo map266;
+    static int passability266;
+    static int dirtCount266;
+    static MapLocation loc267;
+    static MapInfo map267;
+    static int passability267;
+    static int dirtCount267;
+    static MapLocation loc244;
+    static MapInfo map244;
+    static int passability244;
+    static int dirtCount244;
+    static MapLocation loc235;
+    static MapInfo map235;
+    static int passability235;
+    static int dirtCount235;
+    static MapLocation loc226;
+    static MapInfo map226;
+    static int passability226;
+    static int dirtCount226;
+    static MapLocation loc217;
+    static MapInfo map217;
+    static int passability217;
+    static int dirtCount217;
+    static MapLocation loc208;
+    static MapInfo map208;
+    static int passability208;
+    static int dirtCount208;
+    static MapLocation loc199;
+    static MapInfo map199;
+    static int passability199;
+    static int dirtCount199;
+    static MapLocation loc190;
+    static MapInfo map190;
+    static int passability190;
+    static int dirtCount190;
+    static MapLocation loc181;
+    static MapInfo map181;
+    static int passability181;
+    static int dirtCount181;
+    static MapLocation loc172;
+    static MapInfo map172;
+    static int passability172;
+    static int dirtCount172;
+    static MapLocation loc268;
+    static MapInfo map268;
+    static int passability268;
+    static int dirtCount268;
+    static MapLocation loc269;
+    static MapInfo map269;
+    static int passability269;
+    static int dirtCount269;
+    static MapLocation loc245;
+    static MapInfo map245;
+    static int passability245;
+    static int dirtCount245;
+    static MapLocation loc236;
+    static MapInfo map236;
+    static int passability236;
+    static int dirtCount236;
+    static MapLocation loc227;
+    static MapInfo map227;
+    static int passability227;
+    static int dirtCount227;
+    static MapLocation loc218;
+    static MapInfo map218;
+    static int passability218;
+    static int dirtCount218;
+    static MapLocation loc209;
+    static MapInfo map209;
+    static int passability209;
+    static int dirtCount209;
+    static MapLocation loc200;
+    static MapInfo map200;
+    static int passability200;
+    static int dirtCount200;
+    static MapLocation loc191;
+    static MapInfo map191;
+    static int passability191;
+    static int dirtCount191;
+    static MapLocation loc182;
+    static MapInfo map182;
+    static int passability182;
+    static int dirtCount182;
+    static MapLocation loc173;
+    static MapInfo map173;
+    static int passability173;
+    static int dirtCount173;
+    static MapLocation loc270;
+    static MapInfo map270;
+    static int passability270;
+    static int dirtCount270;
+    static MapLocation loc271;
+    static MapInfo map271;
+    static int passability271;
+    static int dirtCount271;
+    static MapLocation loc246;
+    static MapInfo map246;
+    static int passability246;
+    static int dirtCount246;
+    static MapLocation loc237;
+    static MapInfo map237;
+    static int passability237;
+    static int dirtCount237;
+    static MapLocation loc228;
+    static MapInfo map228;
+    static int passability228;
+    static int dirtCount228;
+    static MapLocation loc219;
+    static MapInfo map219;
+    static int passability219;
+    static int dirtCount219;
+    static MapLocation loc210;
+    static MapInfo map210;
+    static int passability210;
+    static int dirtCount210;
+    static MapLocation loc201;
+    static MapInfo map201;
+    static int passability201;
+    static int dirtCount201;
+    static MapLocation loc192;
+    static MapInfo map192;
+    static int passability192;
+    static int dirtCount192;
+    static MapLocation loc183;
+    static MapInfo map183;
+    static int passability183;
+    static int dirtCount183;
+    static MapLocation loc174;
+    static MapInfo map174;
+    static int passability174;
+    static int dirtCount174;
+    static MapLocation loc272;
+    static MapInfo map272;
+    static int passability272;
+    static int dirtCount272;
+    static MapLocation loc273;
+    static MapInfo map273;
+    static int passability273;
+    static int dirtCount273;
+    static MapLocation loc247;
+    static MapInfo map247;
+    static int passability247;
+    static int dirtCount247;
+    static MapLocation loc238;
+    static MapInfo map238;
+    static int passability238;
+    static int dirtCount238;
+    static MapLocation loc229;
+    static MapInfo map229;
+    static int passability229;
+    static int dirtCount229;
+    static MapLocation loc220;
+    static MapInfo map220;
+    static int passability220;
+    static int dirtCount220;
+    static MapLocation loc211;
+    static MapInfo map211;
+    static int passability211;
+    static int dirtCount211;
+    static MapLocation loc202;
+    static MapInfo map202;
+    static int passability202;
+    static int dirtCount202;
+    static MapLocation loc193;
+    static MapInfo map193;
+    static int passability193;
+    static int dirtCount193;
+    static MapLocation loc184;
+    static MapInfo map184;
+    static int passability184;
+    static int dirtCount184;
+    static MapLocation loc175;
+    static MapInfo map175;
+    static int passability175;
+    static int dirtCount175;
+    static MapLocation loc274;
+    static MapInfo map274;
+    static int passability274;
+    static int dirtCount274;
+    static MapLocation loc275;
+    static MapInfo map275;
+    static int passability275;
+    static int dirtCount275;
+    static MapLocation loc248;
+    static MapInfo map248;
+    static int passability248;
+    static int dirtCount248;
+    static MapLocation loc239;
+    static MapInfo map239;
+    static int passability239;
+    static int dirtCount239;
+    static MapLocation loc230;
+    static MapInfo map230;
+    static int passability230;
+    static int dirtCount230;
+    static MapLocation loc221;
+    static MapInfo map221;
+    static int passability221;
+    static int dirtCount221;
+    static MapLocation loc212;
+    static MapInfo map212;
+    static int passability212;
+    static int dirtCount212;
+    static MapLocation loc203;
+    static MapInfo map203;
+    static int passability203;
+    static int dirtCount203;
+    static MapLocation loc194;
+    static MapInfo map194;
+    static int passability194;
+    static int dirtCount194;
+    static MapLocation loc185;
+    static MapInfo map185;
+    static int passability185;
+    static int dirtCount185;
+    static MapLocation loc176;
+    static MapInfo map176;
+    static int passability176;
+    static int dirtCount176;
+    static MapLocation loc276;
+    static MapInfo map276;
+    static int passability276;
+    static int dirtCount276;
+    static MapLocation loc277;
+    static MapInfo map277;
+    static int passability277;
+    static int dirtCount277;
+    static MapLocation loc249;
+    static MapInfo map249;
+    static int passability249;
+    static int dirtCount249;
+    static MapLocation loc240;
+    static MapInfo map240;
+    static int passability240;
+    static int dirtCount240;
+    static MapLocation loc231;
+    static MapInfo map231;
+    static int passability231;
+    static int dirtCount231;
+    static MapLocation loc222;
+    static MapInfo map222;
+    static int passability222;
+    static int dirtCount222;
+    static MapLocation loc213;
+    static MapInfo map213;
+    static int passability213;
+    static int dirtCount213;
+    static MapLocation loc204;
+    static MapInfo map204;
+    static int passability204;
+    static int dirtCount204;
+    static MapLocation loc195;
+    static MapInfo map195;
+    static int passability195;
+    static int dirtCount195;
+    static MapLocation loc186;
+    static MapInfo map186;
+    static int passability186;
+    static int dirtCount186;
+    static MapLocation loc177;
+    static MapInfo map177;
+    static int passability177;
+    static int dirtCount177;
+    static MapLocation loc278;
+    static MapInfo map278;
+    static int passability278;
+    static int dirtCount278;
+    static MapLocation loc279;
+    static MapInfo map279;
+    static int passability279;
+    static int dirtCount279;
+    static MapLocation loc280;
+    static MapInfo map280;
+    static int passability280;
+    static int dirtCount280;
+    static MapLocation loc281;
+    static MapInfo map281;
+    static int passability281;
+    static int dirtCount281;
+    static MapLocation loc282;
+    static MapInfo map282;
+    static int passability282;
+    static int dirtCount282;
+    static MapLocation loc283;
+    static MapInfo map283;
+    static int passability283;
+    static int dirtCount283;
+    static MapLocation loc284;
+    static MapInfo map284;
+    static int passability284;
+    static int dirtCount284;
+    static MapLocation loc285;
+    static MapInfo map285;
+    static int passability285;
+    static int dirtCount285;
+    static MapLocation loc286;
+    static MapInfo map286;
+    static int passability286;
+    static int dirtCount286;
+    static MapLocation loc287;
+    static MapInfo map287;
+    static int passability287;
+    static int dirtCount287;
+    static MapLocation loc288;
+    static MapInfo map288;
+    static int passability288;
+    static int dirtCount288;
+    static MapLocation loc289;
+    static MapInfo map289;
+    static int passability289;
+    static int dirtCount289;
     
 
-    // Local bitmaps
+    // Local bitmaps, each bitmap stores a horizontal segment
 
     
-
+    public static int localSeen0 = 0;
+    public static int localSeen1 = 0;
+    public static int localSeen2 = 0;
+    public static int localSeen3 = 0;
+    public static int localSeen4 = 0;
+    public static int localSeen5 = 0;
+    public static int localSeen6 = 0;
+    public static int localSeen7 = 0;
+    public static int localSeen8 = 0;
     
 
     public static int localWall0 = 0;
@@ -506,8 +513,6 @@ public class BabyVision extends BaseRobot {
     public static int localWall6 = 0;
     public static int localWall7 = 0;
     public static int localWall8 = 0;
-    public static int localWall9 = 0;
-    public static int localWall10 = 0;
     
 
     // Global vision
@@ -639,2540 +644,2455 @@ public class BabyVision extends BaseRobot {
     */
     public static void updateVision() throws GameActionException {
         // Update robot location
-        loc84 = rc.getLocation();
-        map84 = rc.senseMapInfo(loc84);
+        loc209 = rc.getLocation();
+        map209 = rc.senseMapInfo(loc209);
         
-        // Update all locations and mapinfo
+        // Reset local vision
+        localWall0 = 0;
+        localWall1 = 0;
+        localWall2 = 0;
+        localWall3 = 0;
+        localWall4 = 0;
+        localWall5 = 0;
+        localWall6 = 0;
+        localWall7 = 0;
+        localWall8 = 0;
 
+        // Read local vision
         
-
+        
         
             switch(rc.getDirection()) {
                 case Direction.NORTH:
+                localSeen0 = 0b001111100;
+                localSeen1 = 0b011111110;
+                localSeen2 = 0b001111100;
+                localSeen3 = 0b000111000;
+                localSeen4 = 0b000000000;
+                localSeen5 = 0b000000000;
+                localSeen6 = 0b000000000;
+                localSeen7 = 0b000000000;
+                localSeen8 = 0b000000000;
                 
-        loc30 = rc.getLocation().translate(-2, 4);
-        if (rc.onTheMap(loc30)) {
-            rc.setIndicatorDot(loc30, 255, 255, 0);
-            map30 = rc.senseMapInfo(loc30);
-            if(map30.isWall()) {
-                passability30 = 9999;
-
-
-            } else if(map30.isDirt()) passability30 = 1;
-            else passability30 = 0;
+        loc171 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc171)) {
+            rc.setIndicatorDot(loc171, 255, 255, 0);
+            map171 = rc.senseMapInfo(loc171);
+            if(map171.isWall()) {
+                passability171 = 9999;
+                localWall0 |= (1 << 6);
+            } else if(map171.isDirt()) passability171 = 1;
+            else passability171 = 0;
         } else {
-            map30 = null;
+            map171 = null;
         }
         
                 
-        loc31 = rc.getLocation().translate(-1, 4);
-        if (rc.onTheMap(loc31)) {
-            rc.setIndicatorDot(loc31, 255, 255, 0);
-            map31 = rc.senseMapInfo(loc31);
-            if(map31.isWall()) {
-                passability31 = 9999;
-
-
-            } else if(map31.isDirt()) passability31 = 1;
-            else passability31 = 0;
+        loc172 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc172)) {
+            rc.setIndicatorDot(loc172, 255, 255, 0);
+            map172 = rc.senseMapInfo(loc172);
+            if(map172.isWall()) {
+                passability172 = 9999;
+                localWall0 |= (1 << 5);
+            } else if(map172.isDirt()) passability172 = 1;
+            else passability172 = 0;
         } else {
-            map31 = null;
+            map172 = null;
         }
         
                 
-        loc32 = rc.getLocation().translate(0, 4);
-        if (rc.onTheMap(loc32)) {
-            rc.setIndicatorDot(loc32, 255, 255, 0);
-            map32 = rc.senseMapInfo(loc32);
-            if(map32.isWall()) {
-                passability32 = 9999;
-
-
-            } else if(map32.isDirt()) passability32 = 1;
-            else passability32 = 0;
+        loc173 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc173)) {
+            rc.setIndicatorDot(loc173, 255, 255, 0);
+            map173 = rc.senseMapInfo(loc173);
+            if(map173.isWall()) {
+                passability173 = 9999;
+                localWall0 |= (1 << 4);
+            } else if(map173.isDirt()) passability173 = 1;
+            else passability173 = 0;
         } else {
-            map32 = null;
+            map173 = null;
         }
         
                 
-        loc33 = rc.getLocation().translate(1, 4);
-        if (rc.onTheMap(loc33)) {
-            rc.setIndicatorDot(loc33, 255, 255, 0);
-            map33 = rc.senseMapInfo(loc33);
-            if(map33.isWall()) {
-                passability33 = 9999;
-
-
-            } else if(map33.isDirt()) passability33 = 1;
-            else passability33 = 0;
+        loc174 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc174)) {
+            rc.setIndicatorDot(loc174, 255, 255, 0);
+            map174 = rc.senseMapInfo(loc174);
+            if(map174.isWall()) {
+                passability174 = 9999;
+                localWall0 |= (1 << 3);
+            } else if(map174.isDirt()) passability174 = 1;
+            else passability174 = 0;
         } else {
-            map33 = null;
+            map174 = null;
         }
         
                 
-        loc34 = rc.getLocation().translate(2, 4);
-        if (rc.onTheMap(loc34)) {
-            rc.setIndicatorDot(loc34, 255, 255, 0);
-            map34 = rc.senseMapInfo(loc34);
-            if(map34.isWall()) {
-                passability34 = 9999;
-
-
-            } else if(map34.isDirt()) passability34 = 1;
-            else passability34 = 0;
+        loc175 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc175)) {
+            rc.setIndicatorDot(loc175, 255, 255, 0);
+            map175 = rc.senseMapInfo(loc175);
+            if(map175.isWall()) {
+                passability175 = 9999;
+                localWall0 |= (1 << 2);
+            } else if(map175.isDirt()) passability175 = 1;
+            else passability175 = 0;
         } else {
-            map34 = null;
+            map175 = null;
         }
         
                 
-        loc42 = rc.getLocation().translate(-3, 3);
-        if (rc.onTheMap(loc42)) {
-            rc.setIndicatorDot(loc42, 255, 255, 0);
-            map42 = rc.senseMapInfo(loc42);
-            if(map42.isWall()) {
-                passability42 = 9999;
-
-
-            } else if(map42.isDirt()) passability42 = 1;
-            else passability42 = 0;
+        loc179 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc179)) {
+            rc.setIndicatorDot(loc179, 255, 255, 0);
+            map179 = rc.senseMapInfo(loc179);
+            if(map179.isWall()) {
+                passability179 = 9999;
+                localWall1 |= (1 << 7);
+            } else if(map179.isDirt()) passability179 = 1;
+            else passability179 = 0;
         } else {
-            map42 = null;
+            map179 = null;
         }
         
                 
-        loc43 = rc.getLocation().translate(-2, 3);
-        if (rc.onTheMap(loc43)) {
-            rc.setIndicatorDot(loc43, 255, 255, 0);
-            map43 = rc.senseMapInfo(loc43);
-            if(map43.isWall()) {
-                passability43 = 9999;
-
-
-            } else if(map43.isDirt()) passability43 = 1;
-            else passability43 = 0;
+        loc180 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc180)) {
+            rc.setIndicatorDot(loc180, 255, 255, 0);
+            map180 = rc.senseMapInfo(loc180);
+            if(map180.isWall()) {
+                passability180 = 9999;
+                localWall1 |= (1 << 6);
+            } else if(map180.isDirt()) passability180 = 1;
+            else passability180 = 0;
         } else {
-            map43 = null;
+            map180 = null;
         }
         
                 
-        loc44 = rc.getLocation().translate(-1, 3);
-        if (rc.onTheMap(loc44)) {
-            rc.setIndicatorDot(loc44, 255, 255, 0);
-            map44 = rc.senseMapInfo(loc44);
-            if(map44.isWall()) {
-                passability44 = 9999;
-
-
-            } else if(map44.isDirt()) passability44 = 1;
-            else passability44 = 0;
+        loc181 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc181)) {
+            rc.setIndicatorDot(loc181, 255, 255, 0);
+            map181 = rc.senseMapInfo(loc181);
+            if(map181.isWall()) {
+                passability181 = 9999;
+                localWall1 |= (1 << 5);
+            } else if(map181.isDirt()) passability181 = 1;
+            else passability181 = 0;
         } else {
-            map44 = null;
+            map181 = null;
         }
         
                 
-        loc45 = rc.getLocation().translate(0, 3);
-        if (rc.onTheMap(loc45)) {
-            rc.setIndicatorDot(loc45, 255, 255, 0);
-            map45 = rc.senseMapInfo(loc45);
-            if(map45.isWall()) {
-                passability45 = 9999;
-
-
-            } else if(map45.isDirt()) passability45 = 1;
-            else passability45 = 0;
+        loc182 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc182)) {
+            rc.setIndicatorDot(loc182, 255, 255, 0);
+            map182 = rc.senseMapInfo(loc182);
+            if(map182.isWall()) {
+                passability182 = 9999;
+                localWall1 |= (1 << 4);
+            } else if(map182.isDirt()) passability182 = 1;
+            else passability182 = 0;
         } else {
-            map45 = null;
+            map182 = null;
         }
         
                 
-        loc46 = rc.getLocation().translate(1, 3);
-        if (rc.onTheMap(loc46)) {
-            rc.setIndicatorDot(loc46, 255, 255, 0);
-            map46 = rc.senseMapInfo(loc46);
-            if(map46.isWall()) {
-                passability46 = 9999;
-
-
-            } else if(map46.isDirt()) passability46 = 1;
-            else passability46 = 0;
+        loc183 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc183)) {
+            rc.setIndicatorDot(loc183, 255, 255, 0);
+            map183 = rc.senseMapInfo(loc183);
+            if(map183.isWall()) {
+                passability183 = 9999;
+                localWall1 |= (1 << 3);
+            } else if(map183.isDirt()) passability183 = 1;
+            else passability183 = 0;
         } else {
-            map46 = null;
+            map183 = null;
         }
         
                 
-        loc47 = rc.getLocation().translate(2, 3);
-        if (rc.onTheMap(loc47)) {
-            rc.setIndicatorDot(loc47, 255, 255, 0);
-            map47 = rc.senseMapInfo(loc47);
-            if(map47.isWall()) {
-                passability47 = 9999;
-
-
-            } else if(map47.isDirt()) passability47 = 1;
-            else passability47 = 0;
+        loc184 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc184)) {
+            rc.setIndicatorDot(loc184, 255, 255, 0);
+            map184 = rc.senseMapInfo(loc184);
+            if(map184.isWall()) {
+                passability184 = 9999;
+                localWall1 |= (1 << 2);
+            } else if(map184.isDirt()) passability184 = 1;
+            else passability184 = 0;
         } else {
-            map47 = null;
+            map184 = null;
         }
         
                 
-        loc48 = rc.getLocation().translate(3, 3);
-        if (rc.onTheMap(loc48)) {
-            rc.setIndicatorDot(loc48, 255, 255, 0);
-            map48 = rc.senseMapInfo(loc48);
-            if(map48.isWall()) {
-                passability48 = 9999;
-
-
-            } else if(map48.isDirt()) passability48 = 1;
-            else passability48 = 0;
+        loc185 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc185)) {
+            rc.setIndicatorDot(loc185, 255, 255, 0);
+            map185 = rc.senseMapInfo(loc185);
+            if(map185.isWall()) {
+                passability185 = 9999;
+                localWall1 |= (1 << 1);
+            } else if(map185.isDirt()) passability185 = 1;
+            else passability185 = 0;
         } else {
-            map48 = null;
+            map185 = null;
         }
         
                 
-        loc56 = rc.getLocation().translate(-2, 2);
-        if (rc.onTheMap(loc56)) {
-            rc.setIndicatorDot(loc56, 255, 255, 0);
-            map56 = rc.senseMapInfo(loc56);
-            if(map56.isWall()) {
-                passability56 = 9999;
-
-
-            } else if(map56.isDirt()) passability56 = 1;
-            else passability56 = 0;
+        loc189 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc189)) {
+            rc.setIndicatorDot(loc189, 255, 255, 0);
+            map189 = rc.senseMapInfo(loc189);
+            if(map189.isWall()) {
+                passability189 = 9999;
+                localWall2 |= (1 << 6);
+            } else if(map189.isDirt()) passability189 = 1;
+            else passability189 = 0;
         } else {
-            map56 = null;
+            map189 = null;
         }
         
                 
-        loc57 = rc.getLocation().translate(-1, 2);
-        if (rc.onTheMap(loc57)) {
-            rc.setIndicatorDot(loc57, 255, 255, 0);
-            map57 = rc.senseMapInfo(loc57);
-            if(map57.isWall()) {
-                passability57 = 9999;
-
-
-            } else if(map57.isDirt()) passability57 = 1;
-            else passability57 = 0;
+        loc190 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc190)) {
+            rc.setIndicatorDot(loc190, 255, 255, 0);
+            map190 = rc.senseMapInfo(loc190);
+            if(map190.isWall()) {
+                passability190 = 9999;
+                localWall2 |= (1 << 5);
+            } else if(map190.isDirt()) passability190 = 1;
+            else passability190 = 0;
         } else {
-            map57 = null;
+            map190 = null;
         }
         
                 
-        loc58 = rc.getLocation().translate(0, 2);
-        if (rc.onTheMap(loc58)) {
-            rc.setIndicatorDot(loc58, 255, 255, 0);
-            map58 = rc.senseMapInfo(loc58);
-            if(map58.isWall()) {
-                passability58 = 9999;
-
-
-            } else if(map58.isDirt()) passability58 = 1;
-            else passability58 = 0;
+        loc191 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc191)) {
+            rc.setIndicatorDot(loc191, 255, 255, 0);
+            map191 = rc.senseMapInfo(loc191);
+            if(map191.isWall()) {
+                passability191 = 9999;
+                localWall2 |= (1 << 4);
+            } else if(map191.isDirt()) passability191 = 1;
+            else passability191 = 0;
         } else {
-            map58 = null;
+            map191 = null;
         }
         
                 
-        loc59 = rc.getLocation().translate(1, 2);
-        if (rc.onTheMap(loc59)) {
-            rc.setIndicatorDot(loc59, 255, 255, 0);
-            map59 = rc.senseMapInfo(loc59);
-            if(map59.isWall()) {
-                passability59 = 9999;
-
-
-            } else if(map59.isDirt()) passability59 = 1;
-            else passability59 = 0;
+        loc192 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc192)) {
+            rc.setIndicatorDot(loc192, 255, 255, 0);
+            map192 = rc.senseMapInfo(loc192);
+            if(map192.isWall()) {
+                passability192 = 9999;
+                localWall2 |= (1 << 3);
+            } else if(map192.isDirt()) passability192 = 1;
+            else passability192 = 0;
         } else {
-            map59 = null;
+            map192 = null;
         }
         
                 
-        loc60 = rc.getLocation().translate(2, 2);
-        if (rc.onTheMap(loc60)) {
-            rc.setIndicatorDot(loc60, 255, 255, 0);
-            map60 = rc.senseMapInfo(loc60);
-            if(map60.isWall()) {
-                passability60 = 9999;
-
-
-            } else if(map60.isDirt()) passability60 = 1;
-            else passability60 = 0;
+        loc193 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc193)) {
+            rc.setIndicatorDot(loc193, 255, 255, 0);
+            map193 = rc.senseMapInfo(loc193);
+            if(map193.isWall()) {
+                passability193 = 9999;
+                localWall2 |= (1 << 2);
+            } else if(map193.isDirt()) passability193 = 1;
+            else passability193 = 0;
         } else {
-            map60 = null;
+            map193 = null;
         }
         
                 
-        loc70 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc70)) {
-            rc.setIndicatorDot(loc70, 255, 255, 0);
-            map70 = rc.senseMapInfo(loc70);
-            if(map70.isWall()) {
-                passability70 = 9999;
-
-
-            } else if(map70.isDirt()) passability70 = 1;
-            else passability70 = 0;
+        loc199 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc199)) {
+            rc.setIndicatorDot(loc199, 255, 255, 0);
+            map199 = rc.senseMapInfo(loc199);
+            if(map199.isWall()) {
+                passability199 = 9999;
+                localWall3 |= (1 << 5);
+            } else if(map199.isDirt()) passability199 = 1;
+            else passability199 = 0;
         } else {
-            map70 = null;
+            map199 = null;
         }
         
                 
-        loc71 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc71)) {
-            rc.setIndicatorDot(loc71, 255, 255, 0);
-            map71 = rc.senseMapInfo(loc71);
-            if(map71.isWall()) {
-                passability71 = 9999;
-
-
-            } else if(map71.isDirt()) passability71 = 1;
-            else passability71 = 0;
+        loc200 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc200)) {
+            rc.setIndicatorDot(loc200, 255, 255, 0);
+            map200 = rc.senseMapInfo(loc200);
+            if(map200.isWall()) {
+                passability200 = 9999;
+                localWall3 |= (1 << 4);
+            } else if(map200.isDirt()) passability200 = 1;
+            else passability200 = 0;
         } else {
-            map71 = null;
+            map200 = null;
         }
         
                 
-        loc72 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc72)) {
-            rc.setIndicatorDot(loc72, 255, 255, 0);
-            map72 = rc.senseMapInfo(loc72);
-            if(map72.isWall()) {
-                passability72 = 9999;
-
-
-            } else if(map72.isDirt()) passability72 = 1;
-            else passability72 = 0;
+        loc201 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc201)) {
+            rc.setIndicatorDot(loc201, 255, 255, 0);
+            map201 = rc.senseMapInfo(loc201);
+            if(map201.isWall()) {
+                passability201 = 9999;
+                localWall3 |= (1 << 3);
+            } else if(map201.isDirt()) passability201 = 1;
+            else passability201 = 0;
         } else {
-            map72 = null;
+            map201 = null;
         }
         
                 break;
             
                 case Direction.NORTHEAST:
+                localSeen0 = 0b001110000;
+                localSeen1 = 0b011110000;
+                localSeen2 = 0b111110000;
+                localSeen3 = 0b111110000;
+                localSeen4 = 0b111110000;
+                localSeen5 = 0b000000000;
+                localSeen6 = 0b000000000;
+                localSeen7 = 0b000000000;
+                localSeen8 = 0b000000000;
                 
-        loc32 = rc.getLocation().translate(0, 4);
-        if (rc.onTheMap(loc32)) {
-            rc.setIndicatorDot(loc32, 255, 255, 0);
-            map32 = rc.senseMapInfo(loc32);
-            if(map32.isWall()) {
-                passability32 = 9999;
-
-
-            } else if(map32.isDirt()) passability32 = 1;
-            else passability32 = 0;
+        loc173 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc173)) {
+            rc.setIndicatorDot(loc173, 255, 255, 0);
+            map173 = rc.senseMapInfo(loc173);
+            if(map173.isWall()) {
+                passability173 = 9999;
+                localWall0 |= (1 << 4);
+            } else if(map173.isDirt()) passability173 = 1;
+            else passability173 = 0;
         } else {
-            map32 = null;
+            map173 = null;
         }
         
                 
-        loc33 = rc.getLocation().translate(1, 4);
-        if (rc.onTheMap(loc33)) {
-            rc.setIndicatorDot(loc33, 255, 255, 0);
-            map33 = rc.senseMapInfo(loc33);
-            if(map33.isWall()) {
-                passability33 = 9999;
-
-
-            } else if(map33.isDirt()) passability33 = 1;
-            else passability33 = 0;
+        loc174 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc174)) {
+            rc.setIndicatorDot(loc174, 255, 255, 0);
+            map174 = rc.senseMapInfo(loc174);
+            if(map174.isWall()) {
+                passability174 = 9999;
+                localWall0 |= (1 << 3);
+            } else if(map174.isDirt()) passability174 = 1;
+            else passability174 = 0;
         } else {
-            map33 = null;
+            map174 = null;
         }
         
                 
-        loc34 = rc.getLocation().translate(2, 4);
-        if (rc.onTheMap(loc34)) {
-            rc.setIndicatorDot(loc34, 255, 255, 0);
-            map34 = rc.senseMapInfo(loc34);
-            if(map34.isWall()) {
-                passability34 = 9999;
-
-
-            } else if(map34.isDirt()) passability34 = 1;
-            else passability34 = 0;
+        loc175 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc175)) {
+            rc.setIndicatorDot(loc175, 255, 255, 0);
+            map175 = rc.senseMapInfo(loc175);
+            if(map175.isWall()) {
+                passability175 = 9999;
+                localWall0 |= (1 << 2);
+            } else if(map175.isDirt()) passability175 = 1;
+            else passability175 = 0;
         } else {
-            map34 = null;
+            map175 = null;
         }
         
                 
-        loc45 = rc.getLocation().translate(0, 3);
-        if (rc.onTheMap(loc45)) {
-            rc.setIndicatorDot(loc45, 255, 255, 0);
-            map45 = rc.senseMapInfo(loc45);
-            if(map45.isWall()) {
-                passability45 = 9999;
-
-
-            } else if(map45.isDirt()) passability45 = 1;
-            else passability45 = 0;
+        loc182 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc182)) {
+            rc.setIndicatorDot(loc182, 255, 255, 0);
+            map182 = rc.senseMapInfo(loc182);
+            if(map182.isWall()) {
+                passability182 = 9999;
+                localWall1 |= (1 << 4);
+            } else if(map182.isDirt()) passability182 = 1;
+            else passability182 = 0;
         } else {
-            map45 = null;
+            map182 = null;
         }
         
                 
-        loc46 = rc.getLocation().translate(1, 3);
-        if (rc.onTheMap(loc46)) {
-            rc.setIndicatorDot(loc46, 255, 255, 0);
-            map46 = rc.senseMapInfo(loc46);
-            if(map46.isWall()) {
-                passability46 = 9999;
-
-
-            } else if(map46.isDirt()) passability46 = 1;
-            else passability46 = 0;
+        loc183 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc183)) {
+            rc.setIndicatorDot(loc183, 255, 255, 0);
+            map183 = rc.senseMapInfo(loc183);
+            if(map183.isWall()) {
+                passability183 = 9999;
+                localWall1 |= (1 << 3);
+            } else if(map183.isDirt()) passability183 = 1;
+            else passability183 = 0;
         } else {
-            map46 = null;
+            map183 = null;
         }
         
                 
-        loc47 = rc.getLocation().translate(2, 3);
-        if (rc.onTheMap(loc47)) {
-            rc.setIndicatorDot(loc47, 255, 255, 0);
-            map47 = rc.senseMapInfo(loc47);
-            if(map47.isWall()) {
-                passability47 = 9999;
-
-
-            } else if(map47.isDirt()) passability47 = 1;
-            else passability47 = 0;
+        loc184 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc184)) {
+            rc.setIndicatorDot(loc184, 255, 255, 0);
+            map184 = rc.senseMapInfo(loc184);
+            if(map184.isWall()) {
+                passability184 = 9999;
+                localWall1 |= (1 << 2);
+            } else if(map184.isDirt()) passability184 = 1;
+            else passability184 = 0;
         } else {
-            map47 = null;
+            map184 = null;
         }
         
                 
-        loc48 = rc.getLocation().translate(3, 3);
-        if (rc.onTheMap(loc48)) {
-            rc.setIndicatorDot(loc48, 255, 255, 0);
-            map48 = rc.senseMapInfo(loc48);
-            if(map48.isWall()) {
-                passability48 = 9999;
-
-
-            } else if(map48.isDirt()) passability48 = 1;
-            else passability48 = 0;
+        loc185 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc185)) {
+            rc.setIndicatorDot(loc185, 255, 255, 0);
+            map185 = rc.senseMapInfo(loc185);
+            if(map185.isWall()) {
+                passability185 = 9999;
+                localWall1 |= (1 << 1);
+            } else if(map185.isDirt()) passability185 = 1;
+            else passability185 = 0;
         } else {
-            map48 = null;
+            map185 = null;
         }
         
                 
-        loc58 = rc.getLocation().translate(0, 2);
-        if (rc.onTheMap(loc58)) {
-            rc.setIndicatorDot(loc58, 255, 255, 0);
-            map58 = rc.senseMapInfo(loc58);
-            if(map58.isWall()) {
-                passability58 = 9999;
-
-
-            } else if(map58.isDirt()) passability58 = 1;
-            else passability58 = 0;
+        loc191 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc191)) {
+            rc.setIndicatorDot(loc191, 255, 255, 0);
+            map191 = rc.senseMapInfo(loc191);
+            if(map191.isWall()) {
+                passability191 = 9999;
+                localWall2 |= (1 << 4);
+            } else if(map191.isDirt()) passability191 = 1;
+            else passability191 = 0;
         } else {
-            map58 = null;
+            map191 = null;
         }
         
                 
-        loc59 = rc.getLocation().translate(1, 2);
-        if (rc.onTheMap(loc59)) {
-            rc.setIndicatorDot(loc59, 255, 255, 0);
-            map59 = rc.senseMapInfo(loc59);
-            if(map59.isWall()) {
-                passability59 = 9999;
-
-
-            } else if(map59.isDirt()) passability59 = 1;
-            else passability59 = 0;
+        loc192 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc192)) {
+            rc.setIndicatorDot(loc192, 255, 255, 0);
+            map192 = rc.senseMapInfo(loc192);
+            if(map192.isWall()) {
+                passability192 = 9999;
+                localWall2 |= (1 << 3);
+            } else if(map192.isDirt()) passability192 = 1;
+            else passability192 = 0;
         } else {
-            map59 = null;
+            map192 = null;
         }
         
                 
-        loc60 = rc.getLocation().translate(2, 2);
-        if (rc.onTheMap(loc60)) {
-            rc.setIndicatorDot(loc60, 255, 255, 0);
-            map60 = rc.senseMapInfo(loc60);
-            if(map60.isWall()) {
-                passability60 = 9999;
-
-
-            } else if(map60.isDirt()) passability60 = 1;
-            else passability60 = 0;
+        loc193 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc193)) {
+            rc.setIndicatorDot(loc193, 255, 255, 0);
+            map193 = rc.senseMapInfo(loc193);
+            if(map193.isWall()) {
+                passability193 = 9999;
+                localWall2 |= (1 << 2);
+            } else if(map193.isDirt()) passability193 = 1;
+            else passability193 = 0;
         } else {
-            map60 = null;
+            map193 = null;
         }
         
                 
-        loc61 = rc.getLocation().translate(3, 2);
-        if (rc.onTheMap(loc61)) {
-            rc.setIndicatorDot(loc61, 255, 255, 0);
-            map61 = rc.senseMapInfo(loc61);
-            if(map61.isWall()) {
-                passability61 = 9999;
-
-
-            } else if(map61.isDirt()) passability61 = 1;
-            else passability61 = 0;
+        loc194 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc194)) {
+            rc.setIndicatorDot(loc194, 255, 255, 0);
+            map194 = rc.senseMapInfo(loc194);
+            if(map194.isWall()) {
+                passability194 = 9999;
+                localWall2 |= (1 << 1);
+            } else if(map194.isDirt()) passability194 = 1;
+            else passability194 = 0;
         } else {
-            map61 = null;
+            map194 = null;
         }
         
                 
-        loc62 = rc.getLocation().translate(4, 2);
-        if (rc.onTheMap(loc62)) {
-            rc.setIndicatorDot(loc62, 255, 255, 0);
-            map62 = rc.senseMapInfo(loc62);
-            if(map62.isWall()) {
-                passability62 = 9999;
-
-
-            } else if(map62.isDirt()) passability62 = 1;
-            else passability62 = 0;
+        loc195 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc195)) {
+            rc.setIndicatorDot(loc195, 255, 255, 0);
+            map195 = rc.senseMapInfo(loc195);
+            if(map195.isWall()) {
+                passability195 = 9999;
+                localWall2 |= (1 << 0);
+            } else if(map195.isDirt()) passability195 = 1;
+            else passability195 = 0;
         } else {
-            map62 = null;
+            map195 = null;
         }
         
                 
-        loc71 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc71)) {
-            rc.setIndicatorDot(loc71, 255, 255, 0);
-            map71 = rc.senseMapInfo(loc71);
-            if(map71.isWall()) {
-                passability71 = 9999;
-
-
-            } else if(map71.isDirt()) passability71 = 1;
-            else passability71 = 0;
+        loc200 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc200)) {
+            rc.setIndicatorDot(loc200, 255, 255, 0);
+            map200 = rc.senseMapInfo(loc200);
+            if(map200.isWall()) {
+                passability200 = 9999;
+                localWall3 |= (1 << 4);
+            } else if(map200.isDirt()) passability200 = 1;
+            else passability200 = 0;
         } else {
-            map71 = null;
+            map200 = null;
         }
         
                 
-        loc72 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc72)) {
-            rc.setIndicatorDot(loc72, 255, 255, 0);
-            map72 = rc.senseMapInfo(loc72);
-            if(map72.isWall()) {
-                passability72 = 9999;
-
-
-            } else if(map72.isDirt()) passability72 = 1;
-            else passability72 = 0;
+        loc201 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc201)) {
+            rc.setIndicatorDot(loc201, 255, 255, 0);
+            map201 = rc.senseMapInfo(loc201);
+            if(map201.isWall()) {
+                passability201 = 9999;
+                localWall3 |= (1 << 3);
+            } else if(map201.isDirt()) passability201 = 1;
+            else passability201 = 0;
         } else {
-            map72 = null;
+            map201 = null;
         }
         
                 
-        loc73 = rc.getLocation().translate(2, 1);
-        if (rc.onTheMap(loc73)) {
-            rc.setIndicatorDot(loc73, 255, 255, 0);
-            map73 = rc.senseMapInfo(loc73);
-            if(map73.isWall()) {
-                passability73 = 9999;
-
-
-            } else if(map73.isDirt()) passability73 = 1;
-            else passability73 = 0;
+        loc202 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc202)) {
+            rc.setIndicatorDot(loc202, 255, 255, 0);
+            map202 = rc.senseMapInfo(loc202);
+            if(map202.isWall()) {
+                passability202 = 9999;
+                localWall3 |= (1 << 2);
+            } else if(map202.isDirt()) passability202 = 1;
+            else passability202 = 0;
         } else {
-            map73 = null;
+            map202 = null;
         }
         
                 
-        loc74 = rc.getLocation().translate(3, 1);
-        if (rc.onTheMap(loc74)) {
-            rc.setIndicatorDot(loc74, 255, 255, 0);
-            map74 = rc.senseMapInfo(loc74);
-            if(map74.isWall()) {
-                passability74 = 9999;
-
-
-            } else if(map74.isDirt()) passability74 = 1;
-            else passability74 = 0;
+        loc203 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc203)) {
+            rc.setIndicatorDot(loc203, 255, 255, 0);
+            map203 = rc.senseMapInfo(loc203);
+            if(map203.isWall()) {
+                passability203 = 9999;
+                localWall3 |= (1 << 1);
+            } else if(map203.isDirt()) passability203 = 1;
+            else passability203 = 0;
         } else {
-            map74 = null;
+            map203 = null;
         }
         
                 
-        loc75 = rc.getLocation().translate(4, 1);
-        if (rc.onTheMap(loc75)) {
-            rc.setIndicatorDot(loc75, 255, 255, 0);
-            map75 = rc.senseMapInfo(loc75);
-            if(map75.isWall()) {
-                passability75 = 9999;
-
-
-            } else if(map75.isDirt()) passability75 = 1;
-            else passability75 = 0;
+        loc204 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc204)) {
+            rc.setIndicatorDot(loc204, 255, 255, 0);
+            map204 = rc.senseMapInfo(loc204);
+            if(map204.isWall()) {
+                passability204 = 9999;
+                localWall3 |= (1 << 0);
+            } else if(map204.isDirt()) passability204 = 1;
+            else passability204 = 0;
         } else {
-            map75 = null;
+            map204 = null;
         }
         
                 
-        loc84 = rc.getLocation().translate(0, 0);
-        if (rc.onTheMap(loc84)) {
-            rc.setIndicatorDot(loc84, 255, 255, 0);
-            map84 = rc.senseMapInfo(loc84);
-            if(map84.isWall()) {
-                passability84 = 9999;
-
-
-            } else if(map84.isDirt()) passability84 = 1;
-            else passability84 = 0;
+        loc209 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc209)) {
+            rc.setIndicatorDot(loc209, 255, 255, 0);
+            map209 = rc.senseMapInfo(loc209);
+            if(map209.isWall()) {
+                passability209 = 9999;
+                localWall4 |= (1 << 4);
+            } else if(map209.isDirt()) passability209 = 1;
+            else passability209 = 0;
         } else {
-            map84 = null;
+            map209 = null;
         }
         
                 
-        loc85 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc85)) {
-            rc.setIndicatorDot(loc85, 255, 255, 0);
-            map85 = rc.senseMapInfo(loc85);
-            if(map85.isWall()) {
-                passability85 = 9999;
-
-
-            } else if(map85.isDirt()) passability85 = 1;
-            else passability85 = 0;
+        loc210 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc210)) {
+            rc.setIndicatorDot(loc210, 255, 255, 0);
+            map210 = rc.senseMapInfo(loc210);
+            if(map210.isWall()) {
+                passability210 = 9999;
+                localWall4 |= (1 << 3);
+            } else if(map210.isDirt()) passability210 = 1;
+            else passability210 = 0;
         } else {
-            map85 = null;
+            map210 = null;
         }
         
                 
-        loc86 = rc.getLocation().translate(2, 0);
-        if (rc.onTheMap(loc86)) {
-            rc.setIndicatorDot(loc86, 255, 255, 0);
-            map86 = rc.senseMapInfo(loc86);
-            if(map86.isWall()) {
-                passability86 = 9999;
-
-
-            } else if(map86.isDirt()) passability86 = 1;
-            else passability86 = 0;
+        loc211 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc211)) {
+            rc.setIndicatorDot(loc211, 255, 255, 0);
+            map211 = rc.senseMapInfo(loc211);
+            if(map211.isWall()) {
+                passability211 = 9999;
+                localWall4 |= (1 << 2);
+            } else if(map211.isDirt()) passability211 = 1;
+            else passability211 = 0;
         } else {
-            map86 = null;
+            map211 = null;
         }
         
                 
-        loc87 = rc.getLocation().translate(3, 0);
-        if (rc.onTheMap(loc87)) {
-            rc.setIndicatorDot(loc87, 255, 255, 0);
-            map87 = rc.senseMapInfo(loc87);
-            if(map87.isWall()) {
-                passability87 = 9999;
-
-
-            } else if(map87.isDirt()) passability87 = 1;
-            else passability87 = 0;
+        loc212 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc212)) {
+            rc.setIndicatorDot(loc212, 255, 255, 0);
+            map212 = rc.senseMapInfo(loc212);
+            if(map212.isWall()) {
+                passability212 = 9999;
+                localWall4 |= (1 << 1);
+            } else if(map212.isDirt()) passability212 = 1;
+            else passability212 = 0;
         } else {
-            map87 = null;
+            map212 = null;
         }
         
                 
-        loc88 = rc.getLocation().translate(4, 0);
-        if (rc.onTheMap(loc88)) {
-            rc.setIndicatorDot(loc88, 255, 255, 0);
-            map88 = rc.senseMapInfo(loc88);
-            if(map88.isWall()) {
-                passability88 = 9999;
-
-
-            } else if(map88.isDirt()) passability88 = 1;
-            else passability88 = 0;
+        loc213 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc213)) {
+            rc.setIndicatorDot(loc213, 255, 255, 0);
+            map213 = rc.senseMapInfo(loc213);
+            if(map213.isWall()) {
+                passability213 = 9999;
+                localWall4 |= (1 << 0);
+            } else if(map213.isDirt()) passability213 = 1;
+            else passability213 = 0;
         } else {
-            map88 = null;
+            map213 = null;
         }
         
                 break;
             
                 case Direction.EAST:
+                localSeen0 = 0b000000000;
+                localSeen1 = 0b010000000;
+                localSeen2 = 0b111000000;
+                localSeen3 = 0b111100000;
+                localSeen4 = 0b111110000;
+                localSeen5 = 0b111100000;
+                localSeen6 = 0b111000000;
+                localSeen7 = 0b010000000;
+                localSeen8 = 0b000000000;
                 
-        loc48 = rc.getLocation().translate(3, 3);
-        if (rc.onTheMap(loc48)) {
-            rc.setIndicatorDot(loc48, 255, 255, 0);
-            map48 = rc.senseMapInfo(loc48);
-            if(map48.isWall()) {
-                passability48 = 9999;
-
-
-            } else if(map48.isDirt()) passability48 = 1;
-            else passability48 = 0;
+        loc185 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc185)) {
+            rc.setIndicatorDot(loc185, 255, 255, 0);
+            map185 = rc.senseMapInfo(loc185);
+            if(map185.isWall()) {
+                passability185 = 9999;
+                localWall1 |= (1 << 1);
+            } else if(map185.isDirt()) passability185 = 1;
+            else passability185 = 0;
         } else {
-            map48 = null;
+            map185 = null;
         }
         
                 
-        loc60 = rc.getLocation().translate(2, 2);
-        if (rc.onTheMap(loc60)) {
-            rc.setIndicatorDot(loc60, 255, 255, 0);
-            map60 = rc.senseMapInfo(loc60);
-            if(map60.isWall()) {
-                passability60 = 9999;
-
-
-            } else if(map60.isDirt()) passability60 = 1;
-            else passability60 = 0;
+        loc193 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc193)) {
+            rc.setIndicatorDot(loc193, 255, 255, 0);
+            map193 = rc.senseMapInfo(loc193);
+            if(map193.isWall()) {
+                passability193 = 9999;
+                localWall2 |= (1 << 2);
+            } else if(map193.isDirt()) passability193 = 1;
+            else passability193 = 0;
         } else {
-            map60 = null;
+            map193 = null;
         }
         
                 
-        loc61 = rc.getLocation().translate(3, 2);
-        if (rc.onTheMap(loc61)) {
-            rc.setIndicatorDot(loc61, 255, 255, 0);
-            map61 = rc.senseMapInfo(loc61);
-            if(map61.isWall()) {
-                passability61 = 9999;
-
-
-            } else if(map61.isDirt()) passability61 = 1;
-            else passability61 = 0;
+        loc194 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc194)) {
+            rc.setIndicatorDot(loc194, 255, 255, 0);
+            map194 = rc.senseMapInfo(loc194);
+            if(map194.isWall()) {
+                passability194 = 9999;
+                localWall2 |= (1 << 1);
+            } else if(map194.isDirt()) passability194 = 1;
+            else passability194 = 0;
         } else {
-            map61 = null;
+            map194 = null;
         }
         
                 
-        loc62 = rc.getLocation().translate(4, 2);
-        if (rc.onTheMap(loc62)) {
-            rc.setIndicatorDot(loc62, 255, 255, 0);
-            map62 = rc.senseMapInfo(loc62);
-            if(map62.isWall()) {
-                passability62 = 9999;
-
-
-            } else if(map62.isDirt()) passability62 = 1;
-            else passability62 = 0;
+        loc195 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc195)) {
+            rc.setIndicatorDot(loc195, 255, 255, 0);
+            map195 = rc.senseMapInfo(loc195);
+            if(map195.isWall()) {
+                passability195 = 9999;
+                localWall2 |= (1 << 0);
+            } else if(map195.isDirt()) passability195 = 1;
+            else passability195 = 0;
         } else {
-            map62 = null;
+            map195 = null;
         }
         
                 
-        loc72 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc72)) {
-            rc.setIndicatorDot(loc72, 255, 255, 0);
-            map72 = rc.senseMapInfo(loc72);
-            if(map72.isWall()) {
-                passability72 = 9999;
-
-
-            } else if(map72.isDirt()) passability72 = 1;
-            else passability72 = 0;
+        loc201 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc201)) {
+            rc.setIndicatorDot(loc201, 255, 255, 0);
+            map201 = rc.senseMapInfo(loc201);
+            if(map201.isWall()) {
+                passability201 = 9999;
+                localWall3 |= (1 << 3);
+            } else if(map201.isDirt()) passability201 = 1;
+            else passability201 = 0;
         } else {
-            map72 = null;
+            map201 = null;
         }
         
                 
-        loc73 = rc.getLocation().translate(2, 1);
-        if (rc.onTheMap(loc73)) {
-            rc.setIndicatorDot(loc73, 255, 255, 0);
-            map73 = rc.senseMapInfo(loc73);
-            if(map73.isWall()) {
-                passability73 = 9999;
-
-
-            } else if(map73.isDirt()) passability73 = 1;
-            else passability73 = 0;
+        loc202 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc202)) {
+            rc.setIndicatorDot(loc202, 255, 255, 0);
+            map202 = rc.senseMapInfo(loc202);
+            if(map202.isWall()) {
+                passability202 = 9999;
+                localWall3 |= (1 << 2);
+            } else if(map202.isDirt()) passability202 = 1;
+            else passability202 = 0;
         } else {
-            map73 = null;
+            map202 = null;
         }
         
                 
-        loc74 = rc.getLocation().translate(3, 1);
-        if (rc.onTheMap(loc74)) {
-            rc.setIndicatorDot(loc74, 255, 255, 0);
-            map74 = rc.senseMapInfo(loc74);
-            if(map74.isWall()) {
-                passability74 = 9999;
-
-
-            } else if(map74.isDirt()) passability74 = 1;
-            else passability74 = 0;
+        loc203 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc203)) {
+            rc.setIndicatorDot(loc203, 255, 255, 0);
+            map203 = rc.senseMapInfo(loc203);
+            if(map203.isWall()) {
+                passability203 = 9999;
+                localWall3 |= (1 << 1);
+            } else if(map203.isDirt()) passability203 = 1;
+            else passability203 = 0;
         } else {
-            map74 = null;
+            map203 = null;
         }
         
                 
-        loc75 = rc.getLocation().translate(4, 1);
-        if (rc.onTheMap(loc75)) {
-            rc.setIndicatorDot(loc75, 255, 255, 0);
-            map75 = rc.senseMapInfo(loc75);
-            if(map75.isWall()) {
-                passability75 = 9999;
-
-
-            } else if(map75.isDirt()) passability75 = 1;
-            else passability75 = 0;
+        loc204 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc204)) {
+            rc.setIndicatorDot(loc204, 255, 255, 0);
+            map204 = rc.senseMapInfo(loc204);
+            if(map204.isWall()) {
+                passability204 = 9999;
+                localWall3 |= (1 << 0);
+            } else if(map204.isDirt()) passability204 = 1;
+            else passability204 = 0;
         } else {
-            map75 = null;
+            map204 = null;
         }
         
                 
-        loc84 = rc.getLocation().translate(0, 0);
-        if (rc.onTheMap(loc84)) {
-            rc.setIndicatorDot(loc84, 255, 255, 0);
-            map84 = rc.senseMapInfo(loc84);
-            if(map84.isWall()) {
-                passability84 = 9999;
-
-
-            } else if(map84.isDirt()) passability84 = 1;
-            else passability84 = 0;
+        loc209 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc209)) {
+            rc.setIndicatorDot(loc209, 255, 255, 0);
+            map209 = rc.senseMapInfo(loc209);
+            if(map209.isWall()) {
+                passability209 = 9999;
+                localWall4 |= (1 << 4);
+            } else if(map209.isDirt()) passability209 = 1;
+            else passability209 = 0;
         } else {
-            map84 = null;
+            map209 = null;
         }
         
                 
-        loc85 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc85)) {
-            rc.setIndicatorDot(loc85, 255, 255, 0);
-            map85 = rc.senseMapInfo(loc85);
-            if(map85.isWall()) {
-                passability85 = 9999;
-
-
-            } else if(map85.isDirt()) passability85 = 1;
-            else passability85 = 0;
+        loc210 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc210)) {
+            rc.setIndicatorDot(loc210, 255, 255, 0);
+            map210 = rc.senseMapInfo(loc210);
+            if(map210.isWall()) {
+                passability210 = 9999;
+                localWall4 |= (1 << 3);
+            } else if(map210.isDirt()) passability210 = 1;
+            else passability210 = 0;
         } else {
-            map85 = null;
+            map210 = null;
         }
         
                 
-        loc86 = rc.getLocation().translate(2, 0);
-        if (rc.onTheMap(loc86)) {
-            rc.setIndicatorDot(loc86, 255, 255, 0);
-            map86 = rc.senseMapInfo(loc86);
-            if(map86.isWall()) {
-                passability86 = 9999;
-
-
-            } else if(map86.isDirt()) passability86 = 1;
-            else passability86 = 0;
+        loc211 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc211)) {
+            rc.setIndicatorDot(loc211, 255, 255, 0);
+            map211 = rc.senseMapInfo(loc211);
+            if(map211.isWall()) {
+                passability211 = 9999;
+                localWall4 |= (1 << 2);
+            } else if(map211.isDirt()) passability211 = 1;
+            else passability211 = 0;
         } else {
-            map86 = null;
+            map211 = null;
         }
         
                 
-        loc87 = rc.getLocation().translate(3, 0);
-        if (rc.onTheMap(loc87)) {
-            rc.setIndicatorDot(loc87, 255, 255, 0);
-            map87 = rc.senseMapInfo(loc87);
-            if(map87.isWall()) {
-                passability87 = 9999;
-
-
-            } else if(map87.isDirt()) passability87 = 1;
-            else passability87 = 0;
+        loc212 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc212)) {
+            rc.setIndicatorDot(loc212, 255, 255, 0);
+            map212 = rc.senseMapInfo(loc212);
+            if(map212.isWall()) {
+                passability212 = 9999;
+                localWall4 |= (1 << 1);
+            } else if(map212.isDirt()) passability212 = 1;
+            else passability212 = 0;
         } else {
-            map87 = null;
+            map212 = null;
         }
         
                 
-        loc88 = rc.getLocation().translate(4, 0);
-        if (rc.onTheMap(loc88)) {
-            rc.setIndicatorDot(loc88, 255, 255, 0);
-            map88 = rc.senseMapInfo(loc88);
-            if(map88.isWall()) {
-                passability88 = 9999;
-
-
-            } else if(map88.isDirt()) passability88 = 1;
-            else passability88 = 0;
+        loc213 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc213)) {
+            rc.setIndicatorDot(loc213, 255, 255, 0);
+            map213 = rc.senseMapInfo(loc213);
+            if(map213.isWall()) {
+                passability213 = 9999;
+                localWall4 |= (1 << 0);
+            } else if(map213.isDirt()) passability213 = 1;
+            else passability213 = 0;
         } else {
-            map88 = null;
+            map213 = null;
         }
         
                 
-        loc98 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc98)) {
-            rc.setIndicatorDot(loc98, 255, 255, 0);
-            map98 = rc.senseMapInfo(loc98);
-            if(map98.isWall()) {
-                passability98 = 9999;
-
-
-            } else if(map98.isDirt()) passability98 = 1;
-            else passability98 = 0;
+        loc219 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc219)) {
+            rc.setIndicatorDot(loc219, 255, 255, 0);
+            map219 = rc.senseMapInfo(loc219);
+            if(map219.isWall()) {
+                passability219 = 9999;
+                localWall5 |= (1 << 3);
+            } else if(map219.isDirt()) passability219 = 1;
+            else passability219 = 0;
         } else {
-            map98 = null;
+            map219 = null;
         }
         
                 
-        loc99 = rc.getLocation().translate(2, -1);
-        if (rc.onTheMap(loc99)) {
-            rc.setIndicatorDot(loc99, 255, 255, 0);
-            map99 = rc.senseMapInfo(loc99);
-            if(map99.isWall()) {
-                passability99 = 9999;
-
-
-            } else if(map99.isDirt()) passability99 = 1;
-            else passability99 = 0;
+        loc220 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc220)) {
+            rc.setIndicatorDot(loc220, 255, 255, 0);
+            map220 = rc.senseMapInfo(loc220);
+            if(map220.isWall()) {
+                passability220 = 9999;
+                localWall5 |= (1 << 2);
+            } else if(map220.isDirt()) passability220 = 1;
+            else passability220 = 0;
         } else {
-            map99 = null;
+            map220 = null;
         }
         
                 
-        loc100 = rc.getLocation().translate(3, -1);
-        if (rc.onTheMap(loc100)) {
-            rc.setIndicatorDot(loc100, 255, 255, 0);
-            map100 = rc.senseMapInfo(loc100);
-            if(map100.isWall()) {
-                passability100 = 9999;
-
-
-            } else if(map100.isDirt()) passability100 = 1;
-            else passability100 = 0;
+        loc221 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc221)) {
+            rc.setIndicatorDot(loc221, 255, 255, 0);
+            map221 = rc.senseMapInfo(loc221);
+            if(map221.isWall()) {
+                passability221 = 9999;
+                localWall5 |= (1 << 1);
+            } else if(map221.isDirt()) passability221 = 1;
+            else passability221 = 0;
         } else {
-            map100 = null;
+            map221 = null;
         }
         
                 
-        loc101 = rc.getLocation().translate(4, -1);
-        if (rc.onTheMap(loc101)) {
-            rc.setIndicatorDot(loc101, 255, 255, 0);
-            map101 = rc.senseMapInfo(loc101);
-            if(map101.isWall()) {
-                passability101 = 9999;
-
-
-            } else if(map101.isDirt()) passability101 = 1;
-            else passability101 = 0;
+        loc222 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc222)) {
+            rc.setIndicatorDot(loc222, 255, 255, 0);
+            map222 = rc.senseMapInfo(loc222);
+            if(map222.isWall()) {
+                passability222 = 9999;
+                localWall5 |= (1 << 0);
+            } else if(map222.isDirt()) passability222 = 1;
+            else passability222 = 0;
         } else {
-            map101 = null;
+            map222 = null;
         }
         
                 
-        loc112 = rc.getLocation().translate(2, -2);
-        if (rc.onTheMap(loc112)) {
-            rc.setIndicatorDot(loc112, 255, 255, 0);
-            map112 = rc.senseMapInfo(loc112);
-            if(map112.isWall()) {
-                passability112 = 9999;
-
-
-            } else if(map112.isDirt()) passability112 = 1;
-            else passability112 = 0;
+        loc229 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc229)) {
+            rc.setIndicatorDot(loc229, 255, 255, 0);
+            map229 = rc.senseMapInfo(loc229);
+            if(map229.isWall()) {
+                passability229 = 9999;
+                localWall6 |= (1 << 2);
+            } else if(map229.isDirt()) passability229 = 1;
+            else passability229 = 0;
         } else {
-            map112 = null;
+            map229 = null;
         }
         
                 
-        loc113 = rc.getLocation().translate(3, -2);
-        if (rc.onTheMap(loc113)) {
-            rc.setIndicatorDot(loc113, 255, 255, 0);
-            map113 = rc.senseMapInfo(loc113);
-            if(map113.isWall()) {
-                passability113 = 9999;
-
-
-            } else if(map113.isDirt()) passability113 = 1;
-            else passability113 = 0;
+        loc230 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc230)) {
+            rc.setIndicatorDot(loc230, 255, 255, 0);
+            map230 = rc.senseMapInfo(loc230);
+            if(map230.isWall()) {
+                passability230 = 9999;
+                localWall6 |= (1 << 1);
+            } else if(map230.isDirt()) passability230 = 1;
+            else passability230 = 0;
         } else {
-            map113 = null;
+            map230 = null;
         }
         
                 
-        loc114 = rc.getLocation().translate(4, -2);
-        if (rc.onTheMap(loc114)) {
-            rc.setIndicatorDot(loc114, 255, 255, 0);
-            map114 = rc.senseMapInfo(loc114);
-            if(map114.isWall()) {
-                passability114 = 9999;
-
-
-            } else if(map114.isDirt()) passability114 = 1;
-            else passability114 = 0;
+        loc231 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc231)) {
+            rc.setIndicatorDot(loc231, 255, 255, 0);
+            map231 = rc.senseMapInfo(loc231);
+            if(map231.isWall()) {
+                passability231 = 9999;
+                localWall6 |= (1 << 0);
+            } else if(map231.isDirt()) passability231 = 1;
+            else passability231 = 0;
         } else {
-            map114 = null;
+            map231 = null;
         }
         
                 
-        loc126 = rc.getLocation().translate(3, -3);
-        if (rc.onTheMap(loc126)) {
-            rc.setIndicatorDot(loc126, 255, 255, 0);
-            map126 = rc.senseMapInfo(loc126);
-            if(map126.isWall()) {
-                passability126 = 9999;
-
-
-            } else if(map126.isDirt()) passability126 = 1;
-            else passability126 = 0;
+        loc239 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc239)) {
+            rc.setIndicatorDot(loc239, 255, 255, 0);
+            map239 = rc.senseMapInfo(loc239);
+            if(map239.isWall()) {
+                passability239 = 9999;
+                localWall7 |= (1 << 1);
+            } else if(map239.isDirt()) passability239 = 1;
+            else passability239 = 0;
         } else {
-            map126 = null;
+            map239 = null;
         }
         
                 break;
             
                 case Direction.SOUTHEAST:
+                localSeen0 = 0b000000000;
+                localSeen1 = 0b000000000;
+                localSeen2 = 0b000000000;
+                localSeen3 = 0b000000000;
+                localSeen4 = 0b111110000;
+                localSeen5 = 0b111110000;
+                localSeen6 = 0b111110000;
+                localSeen7 = 0b011110000;
+                localSeen8 = 0b001110000;
                 
-        loc84 = rc.getLocation().translate(0, 0);
-        if (rc.onTheMap(loc84)) {
-            rc.setIndicatorDot(loc84, 255, 255, 0);
-            map84 = rc.senseMapInfo(loc84);
-            if(map84.isWall()) {
-                passability84 = 9999;
-
-
-            } else if(map84.isDirt()) passability84 = 1;
-            else passability84 = 0;
+        loc209 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc209)) {
+            rc.setIndicatorDot(loc209, 255, 255, 0);
+            map209 = rc.senseMapInfo(loc209);
+            if(map209.isWall()) {
+                passability209 = 9999;
+                localWall4 |= (1 << 4);
+            } else if(map209.isDirt()) passability209 = 1;
+            else passability209 = 0;
         } else {
-            map84 = null;
+            map209 = null;
         }
         
                 
-        loc85 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc85)) {
-            rc.setIndicatorDot(loc85, 255, 255, 0);
-            map85 = rc.senseMapInfo(loc85);
-            if(map85.isWall()) {
-                passability85 = 9999;
-
-
-            } else if(map85.isDirt()) passability85 = 1;
-            else passability85 = 0;
+        loc210 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc210)) {
+            rc.setIndicatorDot(loc210, 255, 255, 0);
+            map210 = rc.senseMapInfo(loc210);
+            if(map210.isWall()) {
+                passability210 = 9999;
+                localWall4 |= (1 << 3);
+            } else if(map210.isDirt()) passability210 = 1;
+            else passability210 = 0;
         } else {
-            map85 = null;
+            map210 = null;
         }
         
                 
-        loc86 = rc.getLocation().translate(2, 0);
-        if (rc.onTheMap(loc86)) {
-            rc.setIndicatorDot(loc86, 255, 255, 0);
-            map86 = rc.senseMapInfo(loc86);
-            if(map86.isWall()) {
-                passability86 = 9999;
-
-
-            } else if(map86.isDirt()) passability86 = 1;
-            else passability86 = 0;
+        loc211 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc211)) {
+            rc.setIndicatorDot(loc211, 255, 255, 0);
+            map211 = rc.senseMapInfo(loc211);
+            if(map211.isWall()) {
+                passability211 = 9999;
+                localWall4 |= (1 << 2);
+            } else if(map211.isDirt()) passability211 = 1;
+            else passability211 = 0;
         } else {
-            map86 = null;
+            map211 = null;
         }
         
                 
-        loc87 = rc.getLocation().translate(3, 0);
-        if (rc.onTheMap(loc87)) {
-            rc.setIndicatorDot(loc87, 255, 255, 0);
-            map87 = rc.senseMapInfo(loc87);
-            if(map87.isWall()) {
-                passability87 = 9999;
-
-
-            } else if(map87.isDirt()) passability87 = 1;
-            else passability87 = 0;
+        loc212 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc212)) {
+            rc.setIndicatorDot(loc212, 255, 255, 0);
+            map212 = rc.senseMapInfo(loc212);
+            if(map212.isWall()) {
+                passability212 = 9999;
+                localWall4 |= (1 << 1);
+            } else if(map212.isDirt()) passability212 = 1;
+            else passability212 = 0;
         } else {
-            map87 = null;
+            map212 = null;
         }
         
                 
-        loc88 = rc.getLocation().translate(4, 0);
-        if (rc.onTheMap(loc88)) {
-            rc.setIndicatorDot(loc88, 255, 255, 0);
-            map88 = rc.senseMapInfo(loc88);
-            if(map88.isWall()) {
-                passability88 = 9999;
-
-
-            } else if(map88.isDirt()) passability88 = 1;
-            else passability88 = 0;
+        loc213 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc213)) {
+            rc.setIndicatorDot(loc213, 255, 255, 0);
+            map213 = rc.senseMapInfo(loc213);
+            if(map213.isWall()) {
+                passability213 = 9999;
+                localWall4 |= (1 << 0);
+            } else if(map213.isDirt()) passability213 = 1;
+            else passability213 = 0;
         } else {
-            map88 = null;
+            map213 = null;
         }
         
                 
-        loc97 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc97)) {
-            rc.setIndicatorDot(loc97, 255, 255, 0);
-            map97 = rc.senseMapInfo(loc97);
-            if(map97.isWall()) {
-                passability97 = 9999;
-
-
-            } else if(map97.isDirt()) passability97 = 1;
-            else passability97 = 0;
+        loc218 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc218)) {
+            rc.setIndicatorDot(loc218, 255, 255, 0);
+            map218 = rc.senseMapInfo(loc218);
+            if(map218.isWall()) {
+                passability218 = 9999;
+                localWall5 |= (1 << 4);
+            } else if(map218.isDirt()) passability218 = 1;
+            else passability218 = 0;
         } else {
-            map97 = null;
+            map218 = null;
         }
         
                 
-        loc98 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc98)) {
-            rc.setIndicatorDot(loc98, 255, 255, 0);
-            map98 = rc.senseMapInfo(loc98);
-            if(map98.isWall()) {
-                passability98 = 9999;
-
-
-            } else if(map98.isDirt()) passability98 = 1;
-            else passability98 = 0;
+        loc219 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc219)) {
+            rc.setIndicatorDot(loc219, 255, 255, 0);
+            map219 = rc.senseMapInfo(loc219);
+            if(map219.isWall()) {
+                passability219 = 9999;
+                localWall5 |= (1 << 3);
+            } else if(map219.isDirt()) passability219 = 1;
+            else passability219 = 0;
         } else {
-            map98 = null;
+            map219 = null;
         }
         
                 
-        loc99 = rc.getLocation().translate(2, -1);
-        if (rc.onTheMap(loc99)) {
-            rc.setIndicatorDot(loc99, 255, 255, 0);
-            map99 = rc.senseMapInfo(loc99);
-            if(map99.isWall()) {
-                passability99 = 9999;
-
-
-            } else if(map99.isDirt()) passability99 = 1;
-            else passability99 = 0;
+        loc220 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc220)) {
+            rc.setIndicatorDot(loc220, 255, 255, 0);
+            map220 = rc.senseMapInfo(loc220);
+            if(map220.isWall()) {
+                passability220 = 9999;
+                localWall5 |= (1 << 2);
+            } else if(map220.isDirt()) passability220 = 1;
+            else passability220 = 0;
         } else {
-            map99 = null;
+            map220 = null;
         }
         
                 
-        loc100 = rc.getLocation().translate(3, -1);
-        if (rc.onTheMap(loc100)) {
-            rc.setIndicatorDot(loc100, 255, 255, 0);
-            map100 = rc.senseMapInfo(loc100);
-            if(map100.isWall()) {
-                passability100 = 9999;
-
-
-            } else if(map100.isDirt()) passability100 = 1;
-            else passability100 = 0;
+        loc221 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc221)) {
+            rc.setIndicatorDot(loc221, 255, 255, 0);
+            map221 = rc.senseMapInfo(loc221);
+            if(map221.isWall()) {
+                passability221 = 9999;
+                localWall5 |= (1 << 1);
+            } else if(map221.isDirt()) passability221 = 1;
+            else passability221 = 0;
         } else {
-            map100 = null;
+            map221 = null;
         }
         
                 
-        loc101 = rc.getLocation().translate(4, -1);
-        if (rc.onTheMap(loc101)) {
-            rc.setIndicatorDot(loc101, 255, 255, 0);
-            map101 = rc.senseMapInfo(loc101);
-            if(map101.isWall()) {
-                passability101 = 9999;
-
-
-            } else if(map101.isDirt()) passability101 = 1;
-            else passability101 = 0;
+        loc222 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc222)) {
+            rc.setIndicatorDot(loc222, 255, 255, 0);
+            map222 = rc.senseMapInfo(loc222);
+            if(map222.isWall()) {
+                passability222 = 9999;
+                localWall5 |= (1 << 0);
+            } else if(map222.isDirt()) passability222 = 1;
+            else passability222 = 0;
         } else {
-            map101 = null;
+            map222 = null;
         }
         
                 
-        loc110 = rc.getLocation().translate(0, -2);
-        if (rc.onTheMap(loc110)) {
-            rc.setIndicatorDot(loc110, 255, 255, 0);
-            map110 = rc.senseMapInfo(loc110);
-            if(map110.isWall()) {
-                passability110 = 9999;
-
-
-            } else if(map110.isDirt()) passability110 = 1;
-            else passability110 = 0;
+        loc227 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc227)) {
+            rc.setIndicatorDot(loc227, 255, 255, 0);
+            map227 = rc.senseMapInfo(loc227);
+            if(map227.isWall()) {
+                passability227 = 9999;
+                localWall6 |= (1 << 4);
+            } else if(map227.isDirt()) passability227 = 1;
+            else passability227 = 0;
         } else {
-            map110 = null;
+            map227 = null;
         }
         
                 
-        loc111 = rc.getLocation().translate(1, -2);
-        if (rc.onTheMap(loc111)) {
-            rc.setIndicatorDot(loc111, 255, 255, 0);
-            map111 = rc.senseMapInfo(loc111);
-            if(map111.isWall()) {
-                passability111 = 9999;
-
-
-            } else if(map111.isDirt()) passability111 = 1;
-            else passability111 = 0;
+        loc228 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc228)) {
+            rc.setIndicatorDot(loc228, 255, 255, 0);
+            map228 = rc.senseMapInfo(loc228);
+            if(map228.isWall()) {
+                passability228 = 9999;
+                localWall6 |= (1 << 3);
+            } else if(map228.isDirt()) passability228 = 1;
+            else passability228 = 0;
         } else {
-            map111 = null;
+            map228 = null;
         }
         
                 
-        loc112 = rc.getLocation().translate(2, -2);
-        if (rc.onTheMap(loc112)) {
-            rc.setIndicatorDot(loc112, 255, 255, 0);
-            map112 = rc.senseMapInfo(loc112);
-            if(map112.isWall()) {
-                passability112 = 9999;
-
-
-            } else if(map112.isDirt()) passability112 = 1;
-            else passability112 = 0;
+        loc229 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc229)) {
+            rc.setIndicatorDot(loc229, 255, 255, 0);
+            map229 = rc.senseMapInfo(loc229);
+            if(map229.isWall()) {
+                passability229 = 9999;
+                localWall6 |= (1 << 2);
+            } else if(map229.isDirt()) passability229 = 1;
+            else passability229 = 0;
         } else {
-            map112 = null;
+            map229 = null;
         }
         
                 
-        loc113 = rc.getLocation().translate(3, -2);
-        if (rc.onTheMap(loc113)) {
-            rc.setIndicatorDot(loc113, 255, 255, 0);
-            map113 = rc.senseMapInfo(loc113);
-            if(map113.isWall()) {
-                passability113 = 9999;
-
-
-            } else if(map113.isDirt()) passability113 = 1;
-            else passability113 = 0;
+        loc230 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc230)) {
+            rc.setIndicatorDot(loc230, 255, 255, 0);
+            map230 = rc.senseMapInfo(loc230);
+            if(map230.isWall()) {
+                passability230 = 9999;
+                localWall6 |= (1 << 1);
+            } else if(map230.isDirt()) passability230 = 1;
+            else passability230 = 0;
         } else {
-            map113 = null;
+            map230 = null;
         }
         
                 
-        loc114 = rc.getLocation().translate(4, -2);
-        if (rc.onTheMap(loc114)) {
-            rc.setIndicatorDot(loc114, 255, 255, 0);
-            map114 = rc.senseMapInfo(loc114);
-            if(map114.isWall()) {
-                passability114 = 9999;
-
-
-            } else if(map114.isDirt()) passability114 = 1;
-            else passability114 = 0;
+        loc231 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc231)) {
+            rc.setIndicatorDot(loc231, 255, 255, 0);
+            map231 = rc.senseMapInfo(loc231);
+            if(map231.isWall()) {
+                passability231 = 9999;
+                localWall6 |= (1 << 0);
+            } else if(map231.isDirt()) passability231 = 1;
+            else passability231 = 0;
         } else {
-            map114 = null;
+            map231 = null;
         }
         
                 
-        loc123 = rc.getLocation().translate(0, -3);
-        if (rc.onTheMap(loc123)) {
-            rc.setIndicatorDot(loc123, 255, 255, 0);
-            map123 = rc.senseMapInfo(loc123);
-            if(map123.isWall()) {
-                passability123 = 9999;
-
-
-            } else if(map123.isDirt()) passability123 = 1;
-            else passability123 = 0;
+        loc236 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc236)) {
+            rc.setIndicatorDot(loc236, 255, 255, 0);
+            map236 = rc.senseMapInfo(loc236);
+            if(map236.isWall()) {
+                passability236 = 9999;
+                localWall7 |= (1 << 4);
+            } else if(map236.isDirt()) passability236 = 1;
+            else passability236 = 0;
         } else {
-            map123 = null;
+            map236 = null;
         }
         
                 
-        loc124 = rc.getLocation().translate(1, -3);
-        if (rc.onTheMap(loc124)) {
-            rc.setIndicatorDot(loc124, 255, 255, 0);
-            map124 = rc.senseMapInfo(loc124);
-            if(map124.isWall()) {
-                passability124 = 9999;
-
-
-            } else if(map124.isDirt()) passability124 = 1;
-            else passability124 = 0;
+        loc237 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc237)) {
+            rc.setIndicatorDot(loc237, 255, 255, 0);
+            map237 = rc.senseMapInfo(loc237);
+            if(map237.isWall()) {
+                passability237 = 9999;
+                localWall7 |= (1 << 3);
+            } else if(map237.isDirt()) passability237 = 1;
+            else passability237 = 0;
         } else {
-            map124 = null;
+            map237 = null;
         }
         
                 
-        loc125 = rc.getLocation().translate(2, -3);
-        if (rc.onTheMap(loc125)) {
-            rc.setIndicatorDot(loc125, 255, 255, 0);
-            map125 = rc.senseMapInfo(loc125);
-            if(map125.isWall()) {
-                passability125 = 9999;
-
-
-            } else if(map125.isDirt()) passability125 = 1;
-            else passability125 = 0;
+        loc238 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc238)) {
+            rc.setIndicatorDot(loc238, 255, 255, 0);
+            map238 = rc.senseMapInfo(loc238);
+            if(map238.isWall()) {
+                passability238 = 9999;
+                localWall7 |= (1 << 2);
+            } else if(map238.isDirt()) passability238 = 1;
+            else passability238 = 0;
         } else {
-            map125 = null;
+            map238 = null;
         }
         
                 
-        loc126 = rc.getLocation().translate(3, -3);
-        if (rc.onTheMap(loc126)) {
-            rc.setIndicatorDot(loc126, 255, 255, 0);
-            map126 = rc.senseMapInfo(loc126);
-            if(map126.isWall()) {
-                passability126 = 9999;
-
-
-            } else if(map126.isDirt()) passability126 = 1;
-            else passability126 = 0;
+        loc239 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc239)) {
+            rc.setIndicatorDot(loc239, 255, 255, 0);
+            map239 = rc.senseMapInfo(loc239);
+            if(map239.isWall()) {
+                passability239 = 9999;
+                localWall7 |= (1 << 1);
+            } else if(map239.isDirt()) passability239 = 1;
+            else passability239 = 0;
         } else {
-            map126 = null;
+            map239 = null;
         }
         
                 
-        loc136 = rc.getLocation().translate(0, -4);
-        if (rc.onTheMap(loc136)) {
-            rc.setIndicatorDot(loc136, 255, 255, 0);
-            map136 = rc.senseMapInfo(loc136);
-            if(map136.isWall()) {
-                passability136 = 9999;
-
-
-            } else if(map136.isDirt()) passability136 = 1;
-            else passability136 = 0;
+        loc245 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc245)) {
+            rc.setIndicatorDot(loc245, 255, 255, 0);
+            map245 = rc.senseMapInfo(loc245);
+            if(map245.isWall()) {
+                passability245 = 9999;
+                localWall8 |= (1 << 4);
+            } else if(map245.isDirt()) passability245 = 1;
+            else passability245 = 0;
         } else {
-            map136 = null;
+            map245 = null;
         }
         
                 
-        loc137 = rc.getLocation().translate(1, -4);
-        if (rc.onTheMap(loc137)) {
-            rc.setIndicatorDot(loc137, 255, 255, 0);
-            map137 = rc.senseMapInfo(loc137);
-            if(map137.isWall()) {
-                passability137 = 9999;
-
-
-            } else if(map137.isDirt()) passability137 = 1;
-            else passability137 = 0;
+        loc246 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc246)) {
+            rc.setIndicatorDot(loc246, 255, 255, 0);
+            map246 = rc.senseMapInfo(loc246);
+            if(map246.isWall()) {
+                passability246 = 9999;
+                localWall8 |= (1 << 3);
+            } else if(map246.isDirt()) passability246 = 1;
+            else passability246 = 0;
         } else {
-            map137 = null;
+            map246 = null;
         }
         
                 
-        loc138 = rc.getLocation().translate(2, -4);
-        if (rc.onTheMap(loc138)) {
-            rc.setIndicatorDot(loc138, 255, 255, 0);
-            map138 = rc.senseMapInfo(loc138);
-            if(map138.isWall()) {
-                passability138 = 9999;
-
-
-            } else if(map138.isDirt()) passability138 = 1;
-            else passability138 = 0;
+        loc247 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc247)) {
+            rc.setIndicatorDot(loc247, 255, 255, 0);
+            map247 = rc.senseMapInfo(loc247);
+            if(map247.isWall()) {
+                passability247 = 9999;
+                localWall8 |= (1 << 2);
+            } else if(map247.isDirt()) passability247 = 1;
+            else passability247 = 0;
         } else {
-            map138 = null;
+            map247 = null;
         }
         
                 break;
             
                 case Direction.SOUTH:
+                localSeen0 = 0b000000000;
+                localSeen1 = 0b000000000;
+                localSeen2 = 0b000000000;
+                localSeen3 = 0b000000000;
+                localSeen4 = 0b000000000;
+                localSeen5 = 0b000111000;
+                localSeen6 = 0b001111100;
+                localSeen7 = 0b011111110;
+                localSeen8 = 0b001111100;
                 
-        loc96 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc96)) {
-            rc.setIndicatorDot(loc96, 255, 255, 0);
-            map96 = rc.senseMapInfo(loc96);
-            if(map96.isWall()) {
-                passability96 = 9999;
-
-
-            } else if(map96.isDirt()) passability96 = 1;
-            else passability96 = 0;
+        loc217 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc217)) {
+            rc.setIndicatorDot(loc217, 255, 255, 0);
+            map217 = rc.senseMapInfo(loc217);
+            if(map217.isWall()) {
+                passability217 = 9999;
+                localWall5 |= (1 << 5);
+            } else if(map217.isDirt()) passability217 = 1;
+            else passability217 = 0;
         } else {
-            map96 = null;
+            map217 = null;
         }
         
                 
-        loc97 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc97)) {
-            rc.setIndicatorDot(loc97, 255, 255, 0);
-            map97 = rc.senseMapInfo(loc97);
-            if(map97.isWall()) {
-                passability97 = 9999;
-
-
-            } else if(map97.isDirt()) passability97 = 1;
-            else passability97 = 0;
+        loc218 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc218)) {
+            rc.setIndicatorDot(loc218, 255, 255, 0);
+            map218 = rc.senseMapInfo(loc218);
+            if(map218.isWall()) {
+                passability218 = 9999;
+                localWall5 |= (1 << 4);
+            } else if(map218.isDirt()) passability218 = 1;
+            else passability218 = 0;
         } else {
-            map97 = null;
+            map218 = null;
         }
         
                 
-        loc98 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc98)) {
-            rc.setIndicatorDot(loc98, 255, 255, 0);
-            map98 = rc.senseMapInfo(loc98);
-            if(map98.isWall()) {
-                passability98 = 9999;
-
-
-            } else if(map98.isDirt()) passability98 = 1;
-            else passability98 = 0;
+        loc219 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc219)) {
+            rc.setIndicatorDot(loc219, 255, 255, 0);
+            map219 = rc.senseMapInfo(loc219);
+            if(map219.isWall()) {
+                passability219 = 9999;
+                localWall5 |= (1 << 3);
+            } else if(map219.isDirt()) passability219 = 1;
+            else passability219 = 0;
         } else {
-            map98 = null;
+            map219 = null;
         }
         
                 
-        loc108 = rc.getLocation().translate(-2, -2);
-        if (rc.onTheMap(loc108)) {
-            rc.setIndicatorDot(loc108, 255, 255, 0);
-            map108 = rc.senseMapInfo(loc108);
-            if(map108.isWall()) {
-                passability108 = 9999;
-
-
-            } else if(map108.isDirt()) passability108 = 1;
-            else passability108 = 0;
+        loc225 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc225)) {
+            rc.setIndicatorDot(loc225, 255, 255, 0);
+            map225 = rc.senseMapInfo(loc225);
+            if(map225.isWall()) {
+                passability225 = 9999;
+                localWall6 |= (1 << 6);
+            } else if(map225.isDirt()) passability225 = 1;
+            else passability225 = 0;
         } else {
-            map108 = null;
+            map225 = null;
         }
         
                 
-        loc109 = rc.getLocation().translate(-1, -2);
-        if (rc.onTheMap(loc109)) {
-            rc.setIndicatorDot(loc109, 255, 255, 0);
-            map109 = rc.senseMapInfo(loc109);
-            if(map109.isWall()) {
-                passability109 = 9999;
-
-
-            } else if(map109.isDirt()) passability109 = 1;
-            else passability109 = 0;
+        loc226 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc226)) {
+            rc.setIndicatorDot(loc226, 255, 255, 0);
+            map226 = rc.senseMapInfo(loc226);
+            if(map226.isWall()) {
+                passability226 = 9999;
+                localWall6 |= (1 << 5);
+            } else if(map226.isDirt()) passability226 = 1;
+            else passability226 = 0;
         } else {
-            map109 = null;
+            map226 = null;
         }
         
                 
-        loc110 = rc.getLocation().translate(0, -2);
-        if (rc.onTheMap(loc110)) {
-            rc.setIndicatorDot(loc110, 255, 255, 0);
-            map110 = rc.senseMapInfo(loc110);
-            if(map110.isWall()) {
-                passability110 = 9999;
-
-
-            } else if(map110.isDirt()) passability110 = 1;
-            else passability110 = 0;
+        loc227 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc227)) {
+            rc.setIndicatorDot(loc227, 255, 255, 0);
+            map227 = rc.senseMapInfo(loc227);
+            if(map227.isWall()) {
+                passability227 = 9999;
+                localWall6 |= (1 << 4);
+            } else if(map227.isDirt()) passability227 = 1;
+            else passability227 = 0;
         } else {
-            map110 = null;
+            map227 = null;
         }
         
                 
-        loc111 = rc.getLocation().translate(1, -2);
-        if (rc.onTheMap(loc111)) {
-            rc.setIndicatorDot(loc111, 255, 255, 0);
-            map111 = rc.senseMapInfo(loc111);
-            if(map111.isWall()) {
-                passability111 = 9999;
-
-
-            } else if(map111.isDirt()) passability111 = 1;
-            else passability111 = 0;
+        loc228 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc228)) {
+            rc.setIndicatorDot(loc228, 255, 255, 0);
+            map228 = rc.senseMapInfo(loc228);
+            if(map228.isWall()) {
+                passability228 = 9999;
+                localWall6 |= (1 << 3);
+            } else if(map228.isDirt()) passability228 = 1;
+            else passability228 = 0;
         } else {
-            map111 = null;
+            map228 = null;
         }
         
                 
-        loc112 = rc.getLocation().translate(2, -2);
-        if (rc.onTheMap(loc112)) {
-            rc.setIndicatorDot(loc112, 255, 255, 0);
-            map112 = rc.senseMapInfo(loc112);
-            if(map112.isWall()) {
-                passability112 = 9999;
-
-
-            } else if(map112.isDirt()) passability112 = 1;
-            else passability112 = 0;
+        loc229 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc229)) {
+            rc.setIndicatorDot(loc229, 255, 255, 0);
+            map229 = rc.senseMapInfo(loc229);
+            if(map229.isWall()) {
+                passability229 = 9999;
+                localWall6 |= (1 << 2);
+            } else if(map229.isDirt()) passability229 = 1;
+            else passability229 = 0;
         } else {
-            map112 = null;
+            map229 = null;
         }
         
                 
-        loc120 = rc.getLocation().translate(-3, -3);
-        if (rc.onTheMap(loc120)) {
-            rc.setIndicatorDot(loc120, 255, 255, 0);
-            map120 = rc.senseMapInfo(loc120);
-            if(map120.isWall()) {
-                passability120 = 9999;
-
-
-            } else if(map120.isDirt()) passability120 = 1;
-            else passability120 = 0;
+        loc233 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc233)) {
+            rc.setIndicatorDot(loc233, 255, 255, 0);
+            map233 = rc.senseMapInfo(loc233);
+            if(map233.isWall()) {
+                passability233 = 9999;
+                localWall7 |= (1 << 7);
+            } else if(map233.isDirt()) passability233 = 1;
+            else passability233 = 0;
         } else {
-            map120 = null;
+            map233 = null;
         }
         
                 
-        loc121 = rc.getLocation().translate(-2, -3);
-        if (rc.onTheMap(loc121)) {
-            rc.setIndicatorDot(loc121, 255, 255, 0);
-            map121 = rc.senseMapInfo(loc121);
-            if(map121.isWall()) {
-                passability121 = 9999;
-
-
-            } else if(map121.isDirt()) passability121 = 1;
-            else passability121 = 0;
+        loc234 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc234)) {
+            rc.setIndicatorDot(loc234, 255, 255, 0);
+            map234 = rc.senseMapInfo(loc234);
+            if(map234.isWall()) {
+                passability234 = 9999;
+                localWall7 |= (1 << 6);
+            } else if(map234.isDirt()) passability234 = 1;
+            else passability234 = 0;
         } else {
-            map121 = null;
+            map234 = null;
         }
         
                 
-        loc122 = rc.getLocation().translate(-1, -3);
-        if (rc.onTheMap(loc122)) {
-            rc.setIndicatorDot(loc122, 255, 255, 0);
-            map122 = rc.senseMapInfo(loc122);
-            if(map122.isWall()) {
-                passability122 = 9999;
-
-
-            } else if(map122.isDirt()) passability122 = 1;
-            else passability122 = 0;
+        loc235 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc235)) {
+            rc.setIndicatorDot(loc235, 255, 255, 0);
+            map235 = rc.senseMapInfo(loc235);
+            if(map235.isWall()) {
+                passability235 = 9999;
+                localWall7 |= (1 << 5);
+            } else if(map235.isDirt()) passability235 = 1;
+            else passability235 = 0;
         } else {
-            map122 = null;
+            map235 = null;
         }
         
                 
-        loc123 = rc.getLocation().translate(0, -3);
-        if (rc.onTheMap(loc123)) {
-            rc.setIndicatorDot(loc123, 255, 255, 0);
-            map123 = rc.senseMapInfo(loc123);
-            if(map123.isWall()) {
-                passability123 = 9999;
-
-
-            } else if(map123.isDirt()) passability123 = 1;
-            else passability123 = 0;
+        loc236 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc236)) {
+            rc.setIndicatorDot(loc236, 255, 255, 0);
+            map236 = rc.senseMapInfo(loc236);
+            if(map236.isWall()) {
+                passability236 = 9999;
+                localWall7 |= (1 << 4);
+            } else if(map236.isDirt()) passability236 = 1;
+            else passability236 = 0;
         } else {
-            map123 = null;
+            map236 = null;
         }
         
                 
-        loc124 = rc.getLocation().translate(1, -3);
-        if (rc.onTheMap(loc124)) {
-            rc.setIndicatorDot(loc124, 255, 255, 0);
-            map124 = rc.senseMapInfo(loc124);
-            if(map124.isWall()) {
-                passability124 = 9999;
-
-
-            } else if(map124.isDirt()) passability124 = 1;
-            else passability124 = 0;
+        loc237 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc237)) {
+            rc.setIndicatorDot(loc237, 255, 255, 0);
+            map237 = rc.senseMapInfo(loc237);
+            if(map237.isWall()) {
+                passability237 = 9999;
+                localWall7 |= (1 << 3);
+            } else if(map237.isDirt()) passability237 = 1;
+            else passability237 = 0;
         } else {
-            map124 = null;
+            map237 = null;
         }
         
                 
-        loc125 = rc.getLocation().translate(2, -3);
-        if (rc.onTheMap(loc125)) {
-            rc.setIndicatorDot(loc125, 255, 255, 0);
-            map125 = rc.senseMapInfo(loc125);
-            if(map125.isWall()) {
-                passability125 = 9999;
-
-
-            } else if(map125.isDirt()) passability125 = 1;
-            else passability125 = 0;
+        loc238 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc238)) {
+            rc.setIndicatorDot(loc238, 255, 255, 0);
+            map238 = rc.senseMapInfo(loc238);
+            if(map238.isWall()) {
+                passability238 = 9999;
+                localWall7 |= (1 << 2);
+            } else if(map238.isDirt()) passability238 = 1;
+            else passability238 = 0;
         } else {
-            map125 = null;
+            map238 = null;
         }
         
                 
-        loc126 = rc.getLocation().translate(3, -3);
-        if (rc.onTheMap(loc126)) {
-            rc.setIndicatorDot(loc126, 255, 255, 0);
-            map126 = rc.senseMapInfo(loc126);
-            if(map126.isWall()) {
-                passability126 = 9999;
-
-
-            } else if(map126.isDirt()) passability126 = 1;
-            else passability126 = 0;
+        loc239 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc239)) {
+            rc.setIndicatorDot(loc239, 255, 255, 0);
+            map239 = rc.senseMapInfo(loc239);
+            if(map239.isWall()) {
+                passability239 = 9999;
+                localWall7 |= (1 << 1);
+            } else if(map239.isDirt()) passability239 = 1;
+            else passability239 = 0;
         } else {
-            map126 = null;
+            map239 = null;
         }
         
                 
-        loc134 = rc.getLocation().translate(-2, -4);
-        if (rc.onTheMap(loc134)) {
-            rc.setIndicatorDot(loc134, 255, 255, 0);
-            map134 = rc.senseMapInfo(loc134);
-            if(map134.isWall()) {
-                passability134 = 9999;
-
-
-            } else if(map134.isDirt()) passability134 = 1;
-            else passability134 = 0;
+        loc243 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc243)) {
+            rc.setIndicatorDot(loc243, 255, 255, 0);
+            map243 = rc.senseMapInfo(loc243);
+            if(map243.isWall()) {
+                passability243 = 9999;
+                localWall8 |= (1 << 6);
+            } else if(map243.isDirt()) passability243 = 1;
+            else passability243 = 0;
         } else {
-            map134 = null;
+            map243 = null;
         }
         
                 
-        loc135 = rc.getLocation().translate(-1, -4);
-        if (rc.onTheMap(loc135)) {
-            rc.setIndicatorDot(loc135, 255, 255, 0);
-            map135 = rc.senseMapInfo(loc135);
-            if(map135.isWall()) {
-                passability135 = 9999;
-
-
-            } else if(map135.isDirt()) passability135 = 1;
-            else passability135 = 0;
+        loc244 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc244)) {
+            rc.setIndicatorDot(loc244, 255, 255, 0);
+            map244 = rc.senseMapInfo(loc244);
+            if(map244.isWall()) {
+                passability244 = 9999;
+                localWall8 |= (1 << 5);
+            } else if(map244.isDirt()) passability244 = 1;
+            else passability244 = 0;
         } else {
-            map135 = null;
+            map244 = null;
         }
         
                 
-        loc136 = rc.getLocation().translate(0, -4);
-        if (rc.onTheMap(loc136)) {
-            rc.setIndicatorDot(loc136, 255, 255, 0);
-            map136 = rc.senseMapInfo(loc136);
-            if(map136.isWall()) {
-                passability136 = 9999;
-
-
-            } else if(map136.isDirt()) passability136 = 1;
-            else passability136 = 0;
+        loc245 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc245)) {
+            rc.setIndicatorDot(loc245, 255, 255, 0);
+            map245 = rc.senseMapInfo(loc245);
+            if(map245.isWall()) {
+                passability245 = 9999;
+                localWall8 |= (1 << 4);
+            } else if(map245.isDirt()) passability245 = 1;
+            else passability245 = 0;
         } else {
-            map136 = null;
+            map245 = null;
         }
         
                 
-        loc137 = rc.getLocation().translate(1, -4);
-        if (rc.onTheMap(loc137)) {
-            rc.setIndicatorDot(loc137, 255, 255, 0);
-            map137 = rc.senseMapInfo(loc137);
-            if(map137.isWall()) {
-                passability137 = 9999;
-
-
-            } else if(map137.isDirt()) passability137 = 1;
-            else passability137 = 0;
+        loc246 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc246)) {
+            rc.setIndicatorDot(loc246, 255, 255, 0);
+            map246 = rc.senseMapInfo(loc246);
+            if(map246.isWall()) {
+                passability246 = 9999;
+                localWall8 |= (1 << 3);
+            } else if(map246.isDirt()) passability246 = 1;
+            else passability246 = 0;
         } else {
-            map137 = null;
+            map246 = null;
         }
         
                 
-        loc138 = rc.getLocation().translate(2, -4);
-        if (rc.onTheMap(loc138)) {
-            rc.setIndicatorDot(loc138, 255, 255, 0);
-            map138 = rc.senseMapInfo(loc138);
-            if(map138.isWall()) {
-                passability138 = 9999;
-
-
-            } else if(map138.isDirt()) passability138 = 1;
-            else passability138 = 0;
+        loc247 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc247)) {
+            rc.setIndicatorDot(loc247, 255, 255, 0);
+            map247 = rc.senseMapInfo(loc247);
+            if(map247.isWall()) {
+                passability247 = 9999;
+                localWall8 |= (1 << 2);
+            } else if(map247.isDirt()) passability247 = 1;
+            else passability247 = 0;
         } else {
-            map138 = null;
+            map247 = null;
         }
         
                 break;
             
                 case Direction.SOUTHWEST:
+                localSeen0 = 0b000000000;
+                localSeen1 = 0b000000000;
+                localSeen2 = 0b000000000;
+                localSeen3 = 0b000000000;
+                localSeen4 = 0b000001111;
+                localSeen5 = 0b000011111;
+                localSeen6 = 0b000011111;
+                localSeen7 = 0b000011110;
+                localSeen8 = 0b000011100;
                 
-        loc80 = rc.getLocation().translate(-4, 0);
-        if (rc.onTheMap(loc80)) {
-            rc.setIndicatorDot(loc80, 255, 255, 0);
-            map80 = rc.senseMapInfo(loc80);
-            if(map80.isWall()) {
-                passability80 = 9999;
-
-
-            } else if(map80.isDirt()) passability80 = 1;
-            else passability80 = 0;
+        loc205 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc205)) {
+            rc.setIndicatorDot(loc205, 255, 255, 0);
+            map205 = rc.senseMapInfo(loc205);
+            if(map205.isWall()) {
+                passability205 = 9999;
+                localWall4 |= (1 << 8);
+            } else if(map205.isDirt()) passability205 = 1;
+            else passability205 = 0;
         } else {
-            map80 = null;
+            map205 = null;
         }
         
                 
-        loc81 = rc.getLocation().translate(-3, 0);
-        if (rc.onTheMap(loc81)) {
-            rc.setIndicatorDot(loc81, 255, 255, 0);
-            map81 = rc.senseMapInfo(loc81);
-            if(map81.isWall()) {
-                passability81 = 9999;
-
-
-            } else if(map81.isDirt()) passability81 = 1;
-            else passability81 = 0;
+        loc206 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc206)) {
+            rc.setIndicatorDot(loc206, 255, 255, 0);
+            map206 = rc.senseMapInfo(loc206);
+            if(map206.isWall()) {
+                passability206 = 9999;
+                localWall4 |= (1 << 7);
+            } else if(map206.isDirt()) passability206 = 1;
+            else passability206 = 0;
         } else {
-            map81 = null;
+            map206 = null;
         }
         
                 
-        loc82 = rc.getLocation().translate(-2, 0);
-        if (rc.onTheMap(loc82)) {
-            rc.setIndicatorDot(loc82, 255, 255, 0);
-            map82 = rc.senseMapInfo(loc82);
-            if(map82.isWall()) {
-                passability82 = 9999;
-
-
-            } else if(map82.isDirt()) passability82 = 1;
-            else passability82 = 0;
+        loc207 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc207)) {
+            rc.setIndicatorDot(loc207, 255, 255, 0);
+            map207 = rc.senseMapInfo(loc207);
+            if(map207.isWall()) {
+                passability207 = 9999;
+                localWall4 |= (1 << 6);
+            } else if(map207.isDirt()) passability207 = 1;
+            else passability207 = 0;
         } else {
-            map82 = null;
+            map207 = null;
         }
         
                 
-        loc83 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc83)) {
-            rc.setIndicatorDot(loc83, 255, 255, 0);
-            map83 = rc.senseMapInfo(loc83);
-            if(map83.isWall()) {
-                passability83 = 9999;
-
-
-            } else if(map83.isDirt()) passability83 = 1;
-            else passability83 = 0;
+        loc208 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc208)) {
+            rc.setIndicatorDot(loc208, 255, 255, 0);
+            map208 = rc.senseMapInfo(loc208);
+            if(map208.isWall()) {
+                passability208 = 9999;
+                localWall4 |= (1 << 5);
+            } else if(map208.isDirt()) passability208 = 1;
+            else passability208 = 0;
         } else {
-            map83 = null;
+            map208 = null;
         }
         
                 
-        loc93 = rc.getLocation().translate(-4, -1);
-        if (rc.onTheMap(loc93)) {
-            rc.setIndicatorDot(loc93, 255, 255, 0);
-            map93 = rc.senseMapInfo(loc93);
-            if(map93.isWall()) {
-                passability93 = 9999;
-
-
-            } else if(map93.isDirt()) passability93 = 1;
-            else passability93 = 0;
+        loc214 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc214)) {
+            rc.setIndicatorDot(loc214, 255, 255, 0);
+            map214 = rc.senseMapInfo(loc214);
+            if(map214.isWall()) {
+                passability214 = 9999;
+                localWall5 |= (1 << 8);
+            } else if(map214.isDirt()) passability214 = 1;
+            else passability214 = 0;
         } else {
-            map93 = null;
+            map214 = null;
         }
         
                 
-        loc94 = rc.getLocation().translate(-3, -1);
-        if (rc.onTheMap(loc94)) {
-            rc.setIndicatorDot(loc94, 255, 255, 0);
-            map94 = rc.senseMapInfo(loc94);
-            if(map94.isWall()) {
-                passability94 = 9999;
-
-
-            } else if(map94.isDirt()) passability94 = 1;
-            else passability94 = 0;
+        loc215 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc215)) {
+            rc.setIndicatorDot(loc215, 255, 255, 0);
+            map215 = rc.senseMapInfo(loc215);
+            if(map215.isWall()) {
+                passability215 = 9999;
+                localWall5 |= (1 << 7);
+            } else if(map215.isDirt()) passability215 = 1;
+            else passability215 = 0;
         } else {
-            map94 = null;
+            map215 = null;
         }
         
                 
-        loc95 = rc.getLocation().translate(-2, -1);
-        if (rc.onTheMap(loc95)) {
-            rc.setIndicatorDot(loc95, 255, 255, 0);
-            map95 = rc.senseMapInfo(loc95);
-            if(map95.isWall()) {
-                passability95 = 9999;
-
-
-            } else if(map95.isDirt()) passability95 = 1;
-            else passability95 = 0;
+        loc216 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc216)) {
+            rc.setIndicatorDot(loc216, 255, 255, 0);
+            map216 = rc.senseMapInfo(loc216);
+            if(map216.isWall()) {
+                passability216 = 9999;
+                localWall5 |= (1 << 6);
+            } else if(map216.isDirt()) passability216 = 1;
+            else passability216 = 0;
         } else {
-            map95 = null;
+            map216 = null;
         }
         
                 
-        loc96 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc96)) {
-            rc.setIndicatorDot(loc96, 255, 255, 0);
-            map96 = rc.senseMapInfo(loc96);
-            if(map96.isWall()) {
-                passability96 = 9999;
-
-
-            } else if(map96.isDirt()) passability96 = 1;
-            else passability96 = 0;
+        loc217 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc217)) {
+            rc.setIndicatorDot(loc217, 255, 255, 0);
+            map217 = rc.senseMapInfo(loc217);
+            if(map217.isWall()) {
+                passability217 = 9999;
+                localWall5 |= (1 << 5);
+            } else if(map217.isDirt()) passability217 = 1;
+            else passability217 = 0;
         } else {
-            map96 = null;
+            map217 = null;
         }
         
                 
-        loc97 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc97)) {
-            rc.setIndicatorDot(loc97, 255, 255, 0);
-            map97 = rc.senseMapInfo(loc97);
-            if(map97.isWall()) {
-                passability97 = 9999;
-
-
-            } else if(map97.isDirt()) passability97 = 1;
-            else passability97 = 0;
+        loc218 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc218)) {
+            rc.setIndicatorDot(loc218, 255, 255, 0);
+            map218 = rc.senseMapInfo(loc218);
+            if(map218.isWall()) {
+                passability218 = 9999;
+                localWall5 |= (1 << 4);
+            } else if(map218.isDirt()) passability218 = 1;
+            else passability218 = 0;
         } else {
-            map97 = null;
+            map218 = null;
         }
         
                 
-        loc106 = rc.getLocation().translate(-4, -2);
-        if (rc.onTheMap(loc106)) {
-            rc.setIndicatorDot(loc106, 255, 255, 0);
-            map106 = rc.senseMapInfo(loc106);
-            if(map106.isWall()) {
-                passability106 = 9999;
-
-
-            } else if(map106.isDirt()) passability106 = 1;
-            else passability106 = 0;
+        loc223 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc223)) {
+            rc.setIndicatorDot(loc223, 255, 255, 0);
+            map223 = rc.senseMapInfo(loc223);
+            if(map223.isWall()) {
+                passability223 = 9999;
+                localWall6 |= (1 << 8);
+            } else if(map223.isDirt()) passability223 = 1;
+            else passability223 = 0;
         } else {
-            map106 = null;
+            map223 = null;
         }
         
                 
-        loc107 = rc.getLocation().translate(-3, -2);
-        if (rc.onTheMap(loc107)) {
-            rc.setIndicatorDot(loc107, 255, 255, 0);
-            map107 = rc.senseMapInfo(loc107);
-            if(map107.isWall()) {
-                passability107 = 9999;
-
-
-            } else if(map107.isDirt()) passability107 = 1;
-            else passability107 = 0;
+        loc224 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc224)) {
+            rc.setIndicatorDot(loc224, 255, 255, 0);
+            map224 = rc.senseMapInfo(loc224);
+            if(map224.isWall()) {
+                passability224 = 9999;
+                localWall6 |= (1 << 7);
+            } else if(map224.isDirt()) passability224 = 1;
+            else passability224 = 0;
         } else {
-            map107 = null;
+            map224 = null;
         }
         
                 
-        loc108 = rc.getLocation().translate(-2, -2);
-        if (rc.onTheMap(loc108)) {
-            rc.setIndicatorDot(loc108, 255, 255, 0);
-            map108 = rc.senseMapInfo(loc108);
-            if(map108.isWall()) {
-                passability108 = 9999;
-
-
-            } else if(map108.isDirt()) passability108 = 1;
-            else passability108 = 0;
+        loc225 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc225)) {
+            rc.setIndicatorDot(loc225, 255, 255, 0);
+            map225 = rc.senseMapInfo(loc225);
+            if(map225.isWall()) {
+                passability225 = 9999;
+                localWall6 |= (1 << 6);
+            } else if(map225.isDirt()) passability225 = 1;
+            else passability225 = 0;
         } else {
-            map108 = null;
+            map225 = null;
         }
         
                 
-        loc109 = rc.getLocation().translate(-1, -2);
-        if (rc.onTheMap(loc109)) {
-            rc.setIndicatorDot(loc109, 255, 255, 0);
-            map109 = rc.senseMapInfo(loc109);
-            if(map109.isWall()) {
-                passability109 = 9999;
-
-
-            } else if(map109.isDirt()) passability109 = 1;
-            else passability109 = 0;
+        loc226 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc226)) {
+            rc.setIndicatorDot(loc226, 255, 255, 0);
+            map226 = rc.senseMapInfo(loc226);
+            if(map226.isWall()) {
+                passability226 = 9999;
+                localWall6 |= (1 << 5);
+            } else if(map226.isDirt()) passability226 = 1;
+            else passability226 = 0;
         } else {
-            map109 = null;
+            map226 = null;
         }
         
                 
-        loc110 = rc.getLocation().translate(0, -2);
-        if (rc.onTheMap(loc110)) {
-            rc.setIndicatorDot(loc110, 255, 255, 0);
-            map110 = rc.senseMapInfo(loc110);
-            if(map110.isWall()) {
-                passability110 = 9999;
-
-
-            } else if(map110.isDirt()) passability110 = 1;
-            else passability110 = 0;
+        loc227 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc227)) {
+            rc.setIndicatorDot(loc227, 255, 255, 0);
+            map227 = rc.senseMapInfo(loc227);
+            if(map227.isWall()) {
+                passability227 = 9999;
+                localWall6 |= (1 << 4);
+            } else if(map227.isDirt()) passability227 = 1;
+            else passability227 = 0;
         } else {
-            map110 = null;
+            map227 = null;
         }
         
                 
-        loc120 = rc.getLocation().translate(-3, -3);
-        if (rc.onTheMap(loc120)) {
-            rc.setIndicatorDot(loc120, 255, 255, 0);
-            map120 = rc.senseMapInfo(loc120);
-            if(map120.isWall()) {
-                passability120 = 9999;
-
-
-            } else if(map120.isDirt()) passability120 = 1;
-            else passability120 = 0;
+        loc233 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc233)) {
+            rc.setIndicatorDot(loc233, 255, 255, 0);
+            map233 = rc.senseMapInfo(loc233);
+            if(map233.isWall()) {
+                passability233 = 9999;
+                localWall7 |= (1 << 7);
+            } else if(map233.isDirt()) passability233 = 1;
+            else passability233 = 0;
         } else {
-            map120 = null;
+            map233 = null;
         }
         
                 
-        loc121 = rc.getLocation().translate(-2, -3);
-        if (rc.onTheMap(loc121)) {
-            rc.setIndicatorDot(loc121, 255, 255, 0);
-            map121 = rc.senseMapInfo(loc121);
-            if(map121.isWall()) {
-                passability121 = 9999;
-
-
-            } else if(map121.isDirt()) passability121 = 1;
-            else passability121 = 0;
+        loc234 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc234)) {
+            rc.setIndicatorDot(loc234, 255, 255, 0);
+            map234 = rc.senseMapInfo(loc234);
+            if(map234.isWall()) {
+                passability234 = 9999;
+                localWall7 |= (1 << 6);
+            } else if(map234.isDirt()) passability234 = 1;
+            else passability234 = 0;
         } else {
-            map121 = null;
+            map234 = null;
         }
         
                 
-        loc122 = rc.getLocation().translate(-1, -3);
-        if (rc.onTheMap(loc122)) {
-            rc.setIndicatorDot(loc122, 255, 255, 0);
-            map122 = rc.senseMapInfo(loc122);
-            if(map122.isWall()) {
-                passability122 = 9999;
-
-
-            } else if(map122.isDirt()) passability122 = 1;
-            else passability122 = 0;
+        loc235 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc235)) {
+            rc.setIndicatorDot(loc235, 255, 255, 0);
+            map235 = rc.senseMapInfo(loc235);
+            if(map235.isWall()) {
+                passability235 = 9999;
+                localWall7 |= (1 << 5);
+            } else if(map235.isDirt()) passability235 = 1;
+            else passability235 = 0;
         } else {
-            map122 = null;
+            map235 = null;
         }
         
                 
-        loc123 = rc.getLocation().translate(0, -3);
-        if (rc.onTheMap(loc123)) {
-            rc.setIndicatorDot(loc123, 255, 255, 0);
-            map123 = rc.senseMapInfo(loc123);
-            if(map123.isWall()) {
-                passability123 = 9999;
-
-
-            } else if(map123.isDirt()) passability123 = 1;
-            else passability123 = 0;
+        loc236 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc236)) {
+            rc.setIndicatorDot(loc236, 255, 255, 0);
+            map236 = rc.senseMapInfo(loc236);
+            if(map236.isWall()) {
+                passability236 = 9999;
+                localWall7 |= (1 << 4);
+            } else if(map236.isDirt()) passability236 = 1;
+            else passability236 = 0;
         } else {
-            map123 = null;
+            map236 = null;
         }
         
                 
-        loc134 = rc.getLocation().translate(-2, -4);
-        if (rc.onTheMap(loc134)) {
-            rc.setIndicatorDot(loc134, 255, 255, 0);
-            map134 = rc.senseMapInfo(loc134);
-            if(map134.isWall()) {
-                passability134 = 9999;
-
-
-            } else if(map134.isDirt()) passability134 = 1;
-            else passability134 = 0;
+        loc243 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc243)) {
+            rc.setIndicatorDot(loc243, 255, 255, 0);
+            map243 = rc.senseMapInfo(loc243);
+            if(map243.isWall()) {
+                passability243 = 9999;
+                localWall8 |= (1 << 6);
+            } else if(map243.isDirt()) passability243 = 1;
+            else passability243 = 0;
         } else {
-            map134 = null;
+            map243 = null;
         }
         
                 
-        loc135 = rc.getLocation().translate(-1, -4);
-        if (rc.onTheMap(loc135)) {
-            rc.setIndicatorDot(loc135, 255, 255, 0);
-            map135 = rc.senseMapInfo(loc135);
-            if(map135.isWall()) {
-                passability135 = 9999;
-
-
-            } else if(map135.isDirt()) passability135 = 1;
-            else passability135 = 0;
+        loc244 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc244)) {
+            rc.setIndicatorDot(loc244, 255, 255, 0);
+            map244 = rc.senseMapInfo(loc244);
+            if(map244.isWall()) {
+                passability244 = 9999;
+                localWall8 |= (1 << 5);
+            } else if(map244.isDirt()) passability244 = 1;
+            else passability244 = 0;
         } else {
-            map135 = null;
+            map244 = null;
         }
         
                 
-        loc136 = rc.getLocation().translate(0, -4);
-        if (rc.onTheMap(loc136)) {
-            rc.setIndicatorDot(loc136, 255, 255, 0);
-            map136 = rc.senseMapInfo(loc136);
-            if(map136.isWall()) {
-                passability136 = 9999;
-
-
-            } else if(map136.isDirt()) passability136 = 1;
-            else passability136 = 0;
+        loc245 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc245)) {
+            rc.setIndicatorDot(loc245, 255, 255, 0);
+            map245 = rc.senseMapInfo(loc245);
+            if(map245.isWall()) {
+                passability245 = 9999;
+                localWall8 |= (1 << 4);
+            } else if(map245.isDirt()) passability245 = 1;
+            else passability245 = 0;
         } else {
-            map136 = null;
+            map245 = null;
         }
         
                 break;
             
                 case Direction.WEST:
+                localSeen0 = 0b000000000;
+                localSeen1 = 0b000000010;
+                localSeen2 = 0b000000111;
+                localSeen3 = 0b000001111;
+                localSeen4 = 0b000001111;
+                localSeen5 = 0b000001111;
+                localSeen6 = 0b000000111;
+                localSeen7 = 0b000000010;
+                localSeen8 = 0b000000000;
                 
-        loc42 = rc.getLocation().translate(-3, 3);
-        if (rc.onTheMap(loc42)) {
-            rc.setIndicatorDot(loc42, 255, 255, 0);
-            map42 = rc.senseMapInfo(loc42);
-            if(map42.isWall()) {
-                passability42 = 9999;
-
-
-            } else if(map42.isDirt()) passability42 = 1;
-            else passability42 = 0;
+        loc179 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc179)) {
+            rc.setIndicatorDot(loc179, 255, 255, 0);
+            map179 = rc.senseMapInfo(loc179);
+            if(map179.isWall()) {
+                passability179 = 9999;
+                localWall1 |= (1 << 7);
+            } else if(map179.isDirt()) passability179 = 1;
+            else passability179 = 0;
         } else {
-            map42 = null;
+            map179 = null;
         }
         
                 
-        loc54 = rc.getLocation().translate(-4, 2);
-        if (rc.onTheMap(loc54)) {
-            rc.setIndicatorDot(loc54, 255, 255, 0);
-            map54 = rc.senseMapInfo(loc54);
-            if(map54.isWall()) {
-                passability54 = 9999;
-
-
-            } else if(map54.isDirt()) passability54 = 1;
-            else passability54 = 0;
+        loc187 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc187)) {
+            rc.setIndicatorDot(loc187, 255, 255, 0);
+            map187 = rc.senseMapInfo(loc187);
+            if(map187.isWall()) {
+                passability187 = 9999;
+                localWall2 |= (1 << 8);
+            } else if(map187.isDirt()) passability187 = 1;
+            else passability187 = 0;
         } else {
-            map54 = null;
+            map187 = null;
         }
         
                 
-        loc55 = rc.getLocation().translate(-3, 2);
-        if (rc.onTheMap(loc55)) {
-            rc.setIndicatorDot(loc55, 255, 255, 0);
-            map55 = rc.senseMapInfo(loc55);
-            if(map55.isWall()) {
-                passability55 = 9999;
-
-
-            } else if(map55.isDirt()) passability55 = 1;
-            else passability55 = 0;
+        loc188 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc188)) {
+            rc.setIndicatorDot(loc188, 255, 255, 0);
+            map188 = rc.senseMapInfo(loc188);
+            if(map188.isWall()) {
+                passability188 = 9999;
+                localWall2 |= (1 << 7);
+            } else if(map188.isDirt()) passability188 = 1;
+            else passability188 = 0;
         } else {
-            map55 = null;
+            map188 = null;
         }
         
                 
-        loc56 = rc.getLocation().translate(-2, 2);
-        if (rc.onTheMap(loc56)) {
-            rc.setIndicatorDot(loc56, 255, 255, 0);
-            map56 = rc.senseMapInfo(loc56);
-            if(map56.isWall()) {
-                passability56 = 9999;
-
-
-            } else if(map56.isDirt()) passability56 = 1;
-            else passability56 = 0;
+        loc189 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc189)) {
+            rc.setIndicatorDot(loc189, 255, 255, 0);
+            map189 = rc.senseMapInfo(loc189);
+            if(map189.isWall()) {
+                passability189 = 9999;
+                localWall2 |= (1 << 6);
+            } else if(map189.isDirt()) passability189 = 1;
+            else passability189 = 0;
         } else {
-            map56 = null;
+            map189 = null;
         }
         
                 
-        loc67 = rc.getLocation().translate(-4, 1);
-        if (rc.onTheMap(loc67)) {
-            rc.setIndicatorDot(loc67, 255, 255, 0);
-            map67 = rc.senseMapInfo(loc67);
-            if(map67.isWall()) {
-                passability67 = 9999;
-
-
-            } else if(map67.isDirt()) passability67 = 1;
-            else passability67 = 0;
+        loc196 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc196)) {
+            rc.setIndicatorDot(loc196, 255, 255, 0);
+            map196 = rc.senseMapInfo(loc196);
+            if(map196.isWall()) {
+                passability196 = 9999;
+                localWall3 |= (1 << 8);
+            } else if(map196.isDirt()) passability196 = 1;
+            else passability196 = 0;
         } else {
-            map67 = null;
+            map196 = null;
         }
         
                 
-        loc68 = rc.getLocation().translate(-3, 1);
-        if (rc.onTheMap(loc68)) {
-            rc.setIndicatorDot(loc68, 255, 255, 0);
-            map68 = rc.senseMapInfo(loc68);
-            if(map68.isWall()) {
-                passability68 = 9999;
-
-
-            } else if(map68.isDirt()) passability68 = 1;
-            else passability68 = 0;
+        loc197 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc197)) {
+            rc.setIndicatorDot(loc197, 255, 255, 0);
+            map197 = rc.senseMapInfo(loc197);
+            if(map197.isWall()) {
+                passability197 = 9999;
+                localWall3 |= (1 << 7);
+            } else if(map197.isDirt()) passability197 = 1;
+            else passability197 = 0;
         } else {
-            map68 = null;
+            map197 = null;
         }
         
                 
-        loc69 = rc.getLocation().translate(-2, 1);
-        if (rc.onTheMap(loc69)) {
-            rc.setIndicatorDot(loc69, 255, 255, 0);
-            map69 = rc.senseMapInfo(loc69);
-            if(map69.isWall()) {
-                passability69 = 9999;
-
-
-            } else if(map69.isDirt()) passability69 = 1;
-            else passability69 = 0;
+        loc198 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc198)) {
+            rc.setIndicatorDot(loc198, 255, 255, 0);
+            map198 = rc.senseMapInfo(loc198);
+            if(map198.isWall()) {
+                passability198 = 9999;
+                localWall3 |= (1 << 6);
+            } else if(map198.isDirt()) passability198 = 1;
+            else passability198 = 0;
         } else {
-            map69 = null;
+            map198 = null;
         }
         
                 
-        loc70 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc70)) {
-            rc.setIndicatorDot(loc70, 255, 255, 0);
-            map70 = rc.senseMapInfo(loc70);
-            if(map70.isWall()) {
-                passability70 = 9999;
-
-
-            } else if(map70.isDirt()) passability70 = 1;
-            else passability70 = 0;
+        loc199 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc199)) {
+            rc.setIndicatorDot(loc199, 255, 255, 0);
+            map199 = rc.senseMapInfo(loc199);
+            if(map199.isWall()) {
+                passability199 = 9999;
+                localWall3 |= (1 << 5);
+            } else if(map199.isDirt()) passability199 = 1;
+            else passability199 = 0;
         } else {
-            map70 = null;
+            map199 = null;
         }
         
                 
-        loc80 = rc.getLocation().translate(-4, 0);
-        if (rc.onTheMap(loc80)) {
-            rc.setIndicatorDot(loc80, 255, 255, 0);
-            map80 = rc.senseMapInfo(loc80);
-            if(map80.isWall()) {
-                passability80 = 9999;
-
-
-            } else if(map80.isDirt()) passability80 = 1;
-            else passability80 = 0;
+        loc205 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc205)) {
+            rc.setIndicatorDot(loc205, 255, 255, 0);
+            map205 = rc.senseMapInfo(loc205);
+            if(map205.isWall()) {
+                passability205 = 9999;
+                localWall4 |= (1 << 8);
+            } else if(map205.isDirt()) passability205 = 1;
+            else passability205 = 0;
         } else {
-            map80 = null;
+            map205 = null;
         }
         
                 
-        loc81 = rc.getLocation().translate(-3, 0);
-        if (rc.onTheMap(loc81)) {
-            rc.setIndicatorDot(loc81, 255, 255, 0);
-            map81 = rc.senseMapInfo(loc81);
-            if(map81.isWall()) {
-                passability81 = 9999;
-
-
-            } else if(map81.isDirt()) passability81 = 1;
-            else passability81 = 0;
+        loc206 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc206)) {
+            rc.setIndicatorDot(loc206, 255, 255, 0);
+            map206 = rc.senseMapInfo(loc206);
+            if(map206.isWall()) {
+                passability206 = 9999;
+                localWall4 |= (1 << 7);
+            } else if(map206.isDirt()) passability206 = 1;
+            else passability206 = 0;
         } else {
-            map81 = null;
+            map206 = null;
         }
         
                 
-        loc82 = rc.getLocation().translate(-2, 0);
-        if (rc.onTheMap(loc82)) {
-            rc.setIndicatorDot(loc82, 255, 255, 0);
-            map82 = rc.senseMapInfo(loc82);
-            if(map82.isWall()) {
-                passability82 = 9999;
-
-
-            } else if(map82.isDirt()) passability82 = 1;
-            else passability82 = 0;
+        loc207 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc207)) {
+            rc.setIndicatorDot(loc207, 255, 255, 0);
+            map207 = rc.senseMapInfo(loc207);
+            if(map207.isWall()) {
+                passability207 = 9999;
+                localWall4 |= (1 << 6);
+            } else if(map207.isDirt()) passability207 = 1;
+            else passability207 = 0;
         } else {
-            map82 = null;
+            map207 = null;
         }
         
                 
-        loc83 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc83)) {
-            rc.setIndicatorDot(loc83, 255, 255, 0);
-            map83 = rc.senseMapInfo(loc83);
-            if(map83.isWall()) {
-                passability83 = 9999;
-
-
-            } else if(map83.isDirt()) passability83 = 1;
-            else passability83 = 0;
+        loc208 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc208)) {
+            rc.setIndicatorDot(loc208, 255, 255, 0);
+            map208 = rc.senseMapInfo(loc208);
+            if(map208.isWall()) {
+                passability208 = 9999;
+                localWall4 |= (1 << 5);
+            } else if(map208.isDirt()) passability208 = 1;
+            else passability208 = 0;
         } else {
-            map83 = null;
+            map208 = null;
         }
         
                 
-        loc93 = rc.getLocation().translate(-4, -1);
-        if (rc.onTheMap(loc93)) {
-            rc.setIndicatorDot(loc93, 255, 255, 0);
-            map93 = rc.senseMapInfo(loc93);
-            if(map93.isWall()) {
-                passability93 = 9999;
-
-
-            } else if(map93.isDirt()) passability93 = 1;
-            else passability93 = 0;
+        loc214 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc214)) {
+            rc.setIndicatorDot(loc214, 255, 255, 0);
+            map214 = rc.senseMapInfo(loc214);
+            if(map214.isWall()) {
+                passability214 = 9999;
+                localWall5 |= (1 << 8);
+            } else if(map214.isDirt()) passability214 = 1;
+            else passability214 = 0;
         } else {
-            map93 = null;
+            map214 = null;
         }
         
                 
-        loc94 = rc.getLocation().translate(-3, -1);
-        if (rc.onTheMap(loc94)) {
-            rc.setIndicatorDot(loc94, 255, 255, 0);
-            map94 = rc.senseMapInfo(loc94);
-            if(map94.isWall()) {
-                passability94 = 9999;
-
-
-            } else if(map94.isDirt()) passability94 = 1;
-            else passability94 = 0;
+        loc215 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc215)) {
+            rc.setIndicatorDot(loc215, 255, 255, 0);
+            map215 = rc.senseMapInfo(loc215);
+            if(map215.isWall()) {
+                passability215 = 9999;
+                localWall5 |= (1 << 7);
+            } else if(map215.isDirt()) passability215 = 1;
+            else passability215 = 0;
         } else {
-            map94 = null;
+            map215 = null;
         }
         
                 
-        loc95 = rc.getLocation().translate(-2, -1);
-        if (rc.onTheMap(loc95)) {
-            rc.setIndicatorDot(loc95, 255, 255, 0);
-            map95 = rc.senseMapInfo(loc95);
-            if(map95.isWall()) {
-                passability95 = 9999;
-
-
-            } else if(map95.isDirt()) passability95 = 1;
-            else passability95 = 0;
+        loc216 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc216)) {
+            rc.setIndicatorDot(loc216, 255, 255, 0);
+            map216 = rc.senseMapInfo(loc216);
+            if(map216.isWall()) {
+                passability216 = 9999;
+                localWall5 |= (1 << 6);
+            } else if(map216.isDirt()) passability216 = 1;
+            else passability216 = 0;
         } else {
-            map95 = null;
+            map216 = null;
         }
         
                 
-        loc96 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc96)) {
-            rc.setIndicatorDot(loc96, 255, 255, 0);
-            map96 = rc.senseMapInfo(loc96);
-            if(map96.isWall()) {
-                passability96 = 9999;
-
-
-            } else if(map96.isDirt()) passability96 = 1;
-            else passability96 = 0;
+        loc217 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc217)) {
+            rc.setIndicatorDot(loc217, 255, 255, 0);
+            map217 = rc.senseMapInfo(loc217);
+            if(map217.isWall()) {
+                passability217 = 9999;
+                localWall5 |= (1 << 5);
+            } else if(map217.isDirt()) passability217 = 1;
+            else passability217 = 0;
         } else {
-            map96 = null;
+            map217 = null;
         }
         
                 
-        loc106 = rc.getLocation().translate(-4, -2);
-        if (rc.onTheMap(loc106)) {
-            rc.setIndicatorDot(loc106, 255, 255, 0);
-            map106 = rc.senseMapInfo(loc106);
-            if(map106.isWall()) {
-                passability106 = 9999;
-
-
-            } else if(map106.isDirt()) passability106 = 1;
-            else passability106 = 0;
+        loc223 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc223)) {
+            rc.setIndicatorDot(loc223, 255, 255, 0);
+            map223 = rc.senseMapInfo(loc223);
+            if(map223.isWall()) {
+                passability223 = 9999;
+                localWall6 |= (1 << 8);
+            } else if(map223.isDirt()) passability223 = 1;
+            else passability223 = 0;
         } else {
-            map106 = null;
+            map223 = null;
         }
         
                 
-        loc107 = rc.getLocation().translate(-3, -2);
-        if (rc.onTheMap(loc107)) {
-            rc.setIndicatorDot(loc107, 255, 255, 0);
-            map107 = rc.senseMapInfo(loc107);
-            if(map107.isWall()) {
-                passability107 = 9999;
-
-
-            } else if(map107.isDirt()) passability107 = 1;
-            else passability107 = 0;
+        loc224 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc224)) {
+            rc.setIndicatorDot(loc224, 255, 255, 0);
+            map224 = rc.senseMapInfo(loc224);
+            if(map224.isWall()) {
+                passability224 = 9999;
+                localWall6 |= (1 << 7);
+            } else if(map224.isDirt()) passability224 = 1;
+            else passability224 = 0;
         } else {
-            map107 = null;
+            map224 = null;
         }
         
                 
-        loc108 = rc.getLocation().translate(-2, -2);
-        if (rc.onTheMap(loc108)) {
-            rc.setIndicatorDot(loc108, 255, 255, 0);
-            map108 = rc.senseMapInfo(loc108);
-            if(map108.isWall()) {
-                passability108 = 9999;
-
-
-            } else if(map108.isDirt()) passability108 = 1;
-            else passability108 = 0;
+        loc225 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc225)) {
+            rc.setIndicatorDot(loc225, 255, 255, 0);
+            map225 = rc.senseMapInfo(loc225);
+            if(map225.isWall()) {
+                passability225 = 9999;
+                localWall6 |= (1 << 6);
+            } else if(map225.isDirt()) passability225 = 1;
+            else passability225 = 0;
         } else {
-            map108 = null;
+            map225 = null;
         }
         
                 
-        loc120 = rc.getLocation().translate(-3, -3);
-        if (rc.onTheMap(loc120)) {
-            rc.setIndicatorDot(loc120, 255, 255, 0);
-            map120 = rc.senseMapInfo(loc120);
-            if(map120.isWall()) {
-                passability120 = 9999;
-
-
-            } else if(map120.isDirt()) passability120 = 1;
-            else passability120 = 0;
+        loc233 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc233)) {
+            rc.setIndicatorDot(loc233, 255, 255, 0);
+            map233 = rc.senseMapInfo(loc233);
+            if(map233.isWall()) {
+                passability233 = 9999;
+                localWall7 |= (1 << 7);
+            } else if(map233.isDirt()) passability233 = 1;
+            else passability233 = 0;
         } else {
-            map120 = null;
+            map233 = null;
         }
         
                 break;
             
                 case Direction.NORTHWEST:
+                localSeen0 = 0b000011100;
+                localSeen1 = 0b000011110;
+                localSeen2 = 0b000011111;
+                localSeen3 = 0b000011111;
+                localSeen4 = 0b000001111;
+                localSeen5 = 0b000000000;
+                localSeen6 = 0b000000000;
+                localSeen7 = 0b000000000;
+                localSeen8 = 0b000000000;
                 
-        loc30 = rc.getLocation().translate(-2, 4);
-        if (rc.onTheMap(loc30)) {
-            rc.setIndicatorDot(loc30, 255, 255, 0);
-            map30 = rc.senseMapInfo(loc30);
-            if(map30.isWall()) {
-                passability30 = 9999;
-
-
-            } else if(map30.isDirt()) passability30 = 1;
-            else passability30 = 0;
+        loc171 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc171)) {
+            rc.setIndicatorDot(loc171, 255, 255, 0);
+            map171 = rc.senseMapInfo(loc171);
+            if(map171.isWall()) {
+                passability171 = 9999;
+                localWall0 |= (1 << 6);
+            } else if(map171.isDirt()) passability171 = 1;
+            else passability171 = 0;
         } else {
-            map30 = null;
+            map171 = null;
         }
         
                 
-        loc31 = rc.getLocation().translate(-1, 4);
-        if (rc.onTheMap(loc31)) {
-            rc.setIndicatorDot(loc31, 255, 255, 0);
-            map31 = rc.senseMapInfo(loc31);
-            if(map31.isWall()) {
-                passability31 = 9999;
-
-
-            } else if(map31.isDirt()) passability31 = 1;
-            else passability31 = 0;
+        loc172 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc172)) {
+            rc.setIndicatorDot(loc172, 255, 255, 0);
+            map172 = rc.senseMapInfo(loc172);
+            if(map172.isWall()) {
+                passability172 = 9999;
+                localWall0 |= (1 << 5);
+            } else if(map172.isDirt()) passability172 = 1;
+            else passability172 = 0;
         } else {
-            map31 = null;
+            map172 = null;
         }
         
                 
-        loc32 = rc.getLocation().translate(0, 4);
-        if (rc.onTheMap(loc32)) {
-            rc.setIndicatorDot(loc32, 255, 255, 0);
-            map32 = rc.senseMapInfo(loc32);
-            if(map32.isWall()) {
-                passability32 = 9999;
-
-
-            } else if(map32.isDirt()) passability32 = 1;
-            else passability32 = 0;
+        loc173 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc173)) {
+            rc.setIndicatorDot(loc173, 255, 255, 0);
+            map173 = rc.senseMapInfo(loc173);
+            if(map173.isWall()) {
+                passability173 = 9999;
+                localWall0 |= (1 << 4);
+            } else if(map173.isDirt()) passability173 = 1;
+            else passability173 = 0;
         } else {
-            map32 = null;
+            map173 = null;
         }
         
                 
-        loc42 = rc.getLocation().translate(-3, 3);
-        if (rc.onTheMap(loc42)) {
-            rc.setIndicatorDot(loc42, 255, 255, 0);
-            map42 = rc.senseMapInfo(loc42);
-            if(map42.isWall()) {
-                passability42 = 9999;
-
-
-            } else if(map42.isDirt()) passability42 = 1;
-            else passability42 = 0;
+        loc179 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc179)) {
+            rc.setIndicatorDot(loc179, 255, 255, 0);
+            map179 = rc.senseMapInfo(loc179);
+            if(map179.isWall()) {
+                passability179 = 9999;
+                localWall1 |= (1 << 7);
+            } else if(map179.isDirt()) passability179 = 1;
+            else passability179 = 0;
         } else {
-            map42 = null;
+            map179 = null;
         }
         
                 
-        loc43 = rc.getLocation().translate(-2, 3);
-        if (rc.onTheMap(loc43)) {
-            rc.setIndicatorDot(loc43, 255, 255, 0);
-            map43 = rc.senseMapInfo(loc43);
-            if(map43.isWall()) {
-                passability43 = 9999;
-
-
-            } else if(map43.isDirt()) passability43 = 1;
-            else passability43 = 0;
+        loc180 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc180)) {
+            rc.setIndicatorDot(loc180, 255, 255, 0);
+            map180 = rc.senseMapInfo(loc180);
+            if(map180.isWall()) {
+                passability180 = 9999;
+                localWall1 |= (1 << 6);
+            } else if(map180.isDirt()) passability180 = 1;
+            else passability180 = 0;
         } else {
-            map43 = null;
+            map180 = null;
         }
         
                 
-        loc44 = rc.getLocation().translate(-1, 3);
-        if (rc.onTheMap(loc44)) {
-            rc.setIndicatorDot(loc44, 255, 255, 0);
-            map44 = rc.senseMapInfo(loc44);
-            if(map44.isWall()) {
-                passability44 = 9999;
-
-
-            } else if(map44.isDirt()) passability44 = 1;
-            else passability44 = 0;
+        loc181 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc181)) {
+            rc.setIndicatorDot(loc181, 255, 255, 0);
+            map181 = rc.senseMapInfo(loc181);
+            if(map181.isWall()) {
+                passability181 = 9999;
+                localWall1 |= (1 << 5);
+            } else if(map181.isDirt()) passability181 = 1;
+            else passability181 = 0;
         } else {
-            map44 = null;
+            map181 = null;
         }
         
                 
-        loc45 = rc.getLocation().translate(0, 3);
-        if (rc.onTheMap(loc45)) {
-            rc.setIndicatorDot(loc45, 255, 255, 0);
-            map45 = rc.senseMapInfo(loc45);
-            if(map45.isWall()) {
-                passability45 = 9999;
-
-
-            } else if(map45.isDirt()) passability45 = 1;
-            else passability45 = 0;
+        loc182 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc182)) {
+            rc.setIndicatorDot(loc182, 255, 255, 0);
+            map182 = rc.senseMapInfo(loc182);
+            if(map182.isWall()) {
+                passability182 = 9999;
+                localWall1 |= (1 << 4);
+            } else if(map182.isDirt()) passability182 = 1;
+            else passability182 = 0;
         } else {
-            map45 = null;
+            map182 = null;
         }
         
                 
-        loc54 = rc.getLocation().translate(-4, 2);
-        if (rc.onTheMap(loc54)) {
-            rc.setIndicatorDot(loc54, 255, 255, 0);
-            map54 = rc.senseMapInfo(loc54);
-            if(map54.isWall()) {
-                passability54 = 9999;
-
-
-            } else if(map54.isDirt()) passability54 = 1;
-            else passability54 = 0;
+        loc187 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc187)) {
+            rc.setIndicatorDot(loc187, 255, 255, 0);
+            map187 = rc.senseMapInfo(loc187);
+            if(map187.isWall()) {
+                passability187 = 9999;
+                localWall2 |= (1 << 8);
+            } else if(map187.isDirt()) passability187 = 1;
+            else passability187 = 0;
         } else {
-            map54 = null;
+            map187 = null;
         }
         
                 
-        loc55 = rc.getLocation().translate(-3, 2);
-        if (rc.onTheMap(loc55)) {
-            rc.setIndicatorDot(loc55, 255, 255, 0);
-            map55 = rc.senseMapInfo(loc55);
-            if(map55.isWall()) {
-                passability55 = 9999;
-
-
-            } else if(map55.isDirt()) passability55 = 1;
-            else passability55 = 0;
+        loc188 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc188)) {
+            rc.setIndicatorDot(loc188, 255, 255, 0);
+            map188 = rc.senseMapInfo(loc188);
+            if(map188.isWall()) {
+                passability188 = 9999;
+                localWall2 |= (1 << 7);
+            } else if(map188.isDirt()) passability188 = 1;
+            else passability188 = 0;
         } else {
-            map55 = null;
+            map188 = null;
         }
         
                 
-        loc56 = rc.getLocation().translate(-2, 2);
-        if (rc.onTheMap(loc56)) {
-            rc.setIndicatorDot(loc56, 255, 255, 0);
-            map56 = rc.senseMapInfo(loc56);
-            if(map56.isWall()) {
-                passability56 = 9999;
-
-
-            } else if(map56.isDirt()) passability56 = 1;
-            else passability56 = 0;
+        loc189 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc189)) {
+            rc.setIndicatorDot(loc189, 255, 255, 0);
+            map189 = rc.senseMapInfo(loc189);
+            if(map189.isWall()) {
+                passability189 = 9999;
+                localWall2 |= (1 << 6);
+            } else if(map189.isDirt()) passability189 = 1;
+            else passability189 = 0;
         } else {
-            map56 = null;
+            map189 = null;
         }
         
                 
-        loc57 = rc.getLocation().translate(-1, 2);
-        if (rc.onTheMap(loc57)) {
-            rc.setIndicatorDot(loc57, 255, 255, 0);
-            map57 = rc.senseMapInfo(loc57);
-            if(map57.isWall()) {
-                passability57 = 9999;
-
-
-            } else if(map57.isDirt()) passability57 = 1;
-            else passability57 = 0;
+        loc190 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc190)) {
+            rc.setIndicatorDot(loc190, 255, 255, 0);
+            map190 = rc.senseMapInfo(loc190);
+            if(map190.isWall()) {
+                passability190 = 9999;
+                localWall2 |= (1 << 5);
+            } else if(map190.isDirt()) passability190 = 1;
+            else passability190 = 0;
         } else {
-            map57 = null;
+            map190 = null;
         }
         
                 
-        loc58 = rc.getLocation().translate(0, 2);
-        if (rc.onTheMap(loc58)) {
-            rc.setIndicatorDot(loc58, 255, 255, 0);
-            map58 = rc.senseMapInfo(loc58);
-            if(map58.isWall()) {
-                passability58 = 9999;
-
-
-            } else if(map58.isDirt()) passability58 = 1;
-            else passability58 = 0;
+        loc191 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc191)) {
+            rc.setIndicatorDot(loc191, 255, 255, 0);
+            map191 = rc.senseMapInfo(loc191);
+            if(map191.isWall()) {
+                passability191 = 9999;
+                localWall2 |= (1 << 4);
+            } else if(map191.isDirt()) passability191 = 1;
+            else passability191 = 0;
         } else {
-            map58 = null;
+            map191 = null;
         }
         
                 
-        loc67 = rc.getLocation().translate(-4, 1);
-        if (rc.onTheMap(loc67)) {
-            rc.setIndicatorDot(loc67, 255, 255, 0);
-            map67 = rc.senseMapInfo(loc67);
-            if(map67.isWall()) {
-                passability67 = 9999;
-
-
-            } else if(map67.isDirt()) passability67 = 1;
-            else passability67 = 0;
+        loc196 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc196)) {
+            rc.setIndicatorDot(loc196, 255, 255, 0);
+            map196 = rc.senseMapInfo(loc196);
+            if(map196.isWall()) {
+                passability196 = 9999;
+                localWall3 |= (1 << 8);
+            } else if(map196.isDirt()) passability196 = 1;
+            else passability196 = 0;
         } else {
-            map67 = null;
+            map196 = null;
         }
         
                 
-        loc68 = rc.getLocation().translate(-3, 1);
-        if (rc.onTheMap(loc68)) {
-            rc.setIndicatorDot(loc68, 255, 255, 0);
-            map68 = rc.senseMapInfo(loc68);
-            if(map68.isWall()) {
-                passability68 = 9999;
-
-
-            } else if(map68.isDirt()) passability68 = 1;
-            else passability68 = 0;
+        loc197 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc197)) {
+            rc.setIndicatorDot(loc197, 255, 255, 0);
+            map197 = rc.senseMapInfo(loc197);
+            if(map197.isWall()) {
+                passability197 = 9999;
+                localWall3 |= (1 << 7);
+            } else if(map197.isDirt()) passability197 = 1;
+            else passability197 = 0;
         } else {
-            map68 = null;
+            map197 = null;
         }
         
                 
-        loc69 = rc.getLocation().translate(-2, 1);
-        if (rc.onTheMap(loc69)) {
-            rc.setIndicatorDot(loc69, 255, 255, 0);
-            map69 = rc.senseMapInfo(loc69);
-            if(map69.isWall()) {
-                passability69 = 9999;
-
-
-            } else if(map69.isDirt()) passability69 = 1;
-            else passability69 = 0;
+        loc198 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc198)) {
+            rc.setIndicatorDot(loc198, 255, 255, 0);
+            map198 = rc.senseMapInfo(loc198);
+            if(map198.isWall()) {
+                passability198 = 9999;
+                localWall3 |= (1 << 6);
+            } else if(map198.isDirt()) passability198 = 1;
+            else passability198 = 0;
         } else {
-            map69 = null;
+            map198 = null;
         }
         
                 
-        loc70 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc70)) {
-            rc.setIndicatorDot(loc70, 255, 255, 0);
-            map70 = rc.senseMapInfo(loc70);
-            if(map70.isWall()) {
-                passability70 = 9999;
-
-
-            } else if(map70.isDirt()) passability70 = 1;
-            else passability70 = 0;
+        loc199 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc199)) {
+            rc.setIndicatorDot(loc199, 255, 255, 0);
+            map199 = rc.senseMapInfo(loc199);
+            if(map199.isWall()) {
+                passability199 = 9999;
+                localWall3 |= (1 << 5);
+            } else if(map199.isDirt()) passability199 = 1;
+            else passability199 = 0;
         } else {
-            map70 = null;
+            map199 = null;
         }
         
                 
-        loc71 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc71)) {
-            rc.setIndicatorDot(loc71, 255, 255, 0);
-            map71 = rc.senseMapInfo(loc71);
-            if(map71.isWall()) {
-                passability71 = 9999;
-
-
-            } else if(map71.isDirt()) passability71 = 1;
-            else passability71 = 0;
+        loc200 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc200)) {
+            rc.setIndicatorDot(loc200, 255, 255, 0);
+            map200 = rc.senseMapInfo(loc200);
+            if(map200.isWall()) {
+                passability200 = 9999;
+                localWall3 |= (1 << 4);
+            } else if(map200.isDirt()) passability200 = 1;
+            else passability200 = 0;
         } else {
-            map71 = null;
+            map200 = null;
         }
         
                 
-        loc80 = rc.getLocation().translate(-4, 0);
-        if (rc.onTheMap(loc80)) {
-            rc.setIndicatorDot(loc80, 255, 255, 0);
-            map80 = rc.senseMapInfo(loc80);
-            if(map80.isWall()) {
-                passability80 = 9999;
-
-
-            } else if(map80.isDirt()) passability80 = 1;
-            else passability80 = 0;
+        loc205 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc205)) {
+            rc.setIndicatorDot(loc205, 255, 255, 0);
+            map205 = rc.senseMapInfo(loc205);
+            if(map205.isWall()) {
+                passability205 = 9999;
+                localWall4 |= (1 << 8);
+            } else if(map205.isDirt()) passability205 = 1;
+            else passability205 = 0;
         } else {
-            map80 = null;
+            map205 = null;
         }
         
                 
-        loc81 = rc.getLocation().translate(-3, 0);
-        if (rc.onTheMap(loc81)) {
-            rc.setIndicatorDot(loc81, 255, 255, 0);
-            map81 = rc.senseMapInfo(loc81);
-            if(map81.isWall()) {
-                passability81 = 9999;
-
-
-            } else if(map81.isDirt()) passability81 = 1;
-            else passability81 = 0;
+        loc206 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc206)) {
+            rc.setIndicatorDot(loc206, 255, 255, 0);
+            map206 = rc.senseMapInfo(loc206);
+            if(map206.isWall()) {
+                passability206 = 9999;
+                localWall4 |= (1 << 7);
+            } else if(map206.isDirt()) passability206 = 1;
+            else passability206 = 0;
         } else {
-            map81 = null;
+            map206 = null;
         }
         
                 
-        loc82 = rc.getLocation().translate(-2, 0);
-        if (rc.onTheMap(loc82)) {
-            rc.setIndicatorDot(loc82, 255, 255, 0);
-            map82 = rc.senseMapInfo(loc82);
-            if(map82.isWall()) {
-                passability82 = 9999;
-
-
-            } else if(map82.isDirt()) passability82 = 1;
-            else passability82 = 0;
+        loc207 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc207)) {
+            rc.setIndicatorDot(loc207, 255, 255, 0);
+            map207 = rc.senseMapInfo(loc207);
+            if(map207.isWall()) {
+                passability207 = 9999;
+                localWall4 |= (1 << 6);
+            } else if(map207.isDirt()) passability207 = 1;
+            else passability207 = 0;
         } else {
-            map82 = null;
+            map207 = null;
         }
         
                 
-        loc83 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc83)) {
-            rc.setIndicatorDot(loc83, 255, 255, 0);
-            map83 = rc.senseMapInfo(loc83);
-            if(map83.isWall()) {
-                passability83 = 9999;
-
-
-            } else if(map83.isDirt()) passability83 = 1;
-            else passability83 = 0;
+        loc208 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc208)) {
+            rc.setIndicatorDot(loc208, 255, 255, 0);
+            map208 = rc.senseMapInfo(loc208);
+            if(map208.isWall()) {
+                passability208 = 9999;
+                localWall4 |= (1 << 5);
+            } else if(map208.isDirt()) passability208 = 1;
+            else passability208 = 0;
         } else {
-            map83 = null;
+            map208 = null;
         }
         
                 break;
@@ -3180,798 +3100,1607 @@ public class BabyVision extends BaseRobot {
             }
 
 
-        // TODO: Update seen, wall bitmaps
-    }
-
-
+        // Update seen, walls
+        int topY = rc.getLocation().y + 4;
     
-    public static void countAdjacentDirt() throws GameActionException {
-            dirtCount19 = 0;
-                        dirtCount19 += passability31;
-                        dirtCount19 += passability32;
-                        dirtCount19 += passability19;
-                        dirtCount19 += passability33;
-            if(dirtCount19 > 0) rc.setIndicatorDot(loc19, Math.min(dirtCount19*40, 255),0,0);
-            dirtCount29 = 0;
-                        dirtCount29 += passability41;
-                        dirtCount29 += passability42;
-                        dirtCount29 += passability29;
-                        dirtCount29 += passability43;
-                        dirtCount29 += passability30;
-            if(dirtCount29 > 0) rc.setIndicatorDot(loc29, Math.min(dirtCount29*40, 255),0,0);
-            dirtCount30 = 0;
-                        dirtCount30 += passability42;
-                        dirtCount30 += passability29;
-                        dirtCount30 += passability43;
-                        dirtCount30 += passability30;
-                        dirtCount30 += passability44;
-                        dirtCount30 += passability31;
-            if(dirtCount30 > 0) rc.setIndicatorDot(loc30, Math.min(dirtCount30*40, 255),0,0);
-            dirtCount31 = 0;
-                        dirtCount31 += passability43;
-                        dirtCount31 += passability30;
-                        dirtCount31 += passability44;
-                        dirtCount31 += passability31;
-                        dirtCount31 += passability45;
-                        dirtCount31 += passability32;
-                        dirtCount31 += passability19;
-            if(dirtCount31 > 0) rc.setIndicatorDot(loc31, Math.min(dirtCount31*40, 255),0,0);
-            dirtCount32 = 0;
-                        dirtCount32 += passability44;
-                        dirtCount32 += passability31;
-                        dirtCount32 += passability45;
-                        dirtCount32 += passability32;
-                        dirtCount32 += passability19;
-                        dirtCount32 += passability46;
-                        dirtCount32 += passability33;
-            if(dirtCount32 > 0) rc.setIndicatorDot(loc32, Math.min(dirtCount32*40, 255),0,0);
-            dirtCount33 = 0;
-                        dirtCount33 += passability45;
-                        dirtCount33 += passability32;
-                        dirtCount33 += passability19;
-                        dirtCount33 += passability46;
-                        dirtCount33 += passability33;
-                        dirtCount33 += passability47;
-                        dirtCount33 += passability34;
-            if(dirtCount33 > 0) rc.setIndicatorDot(loc33, Math.min(dirtCount33*40, 255),0,0);
-            dirtCount34 = 0;
-                        dirtCount34 += passability46;
-                        dirtCount34 += passability33;
-                        dirtCount34 += passability47;
-                        dirtCount34 += passability34;
-                        dirtCount34 += passability48;
-                        dirtCount34 += passability35;
-            if(dirtCount34 > 0) rc.setIndicatorDot(loc34, Math.min(dirtCount34*40, 255),0,0);
-            dirtCount35 = 0;
-                        dirtCount35 += passability47;
-                        dirtCount35 += passability34;
-                        dirtCount35 += passability48;
-                        dirtCount35 += passability35;
-                        dirtCount35 += passability49;
-            if(dirtCount35 > 0) rc.setIndicatorDot(loc35, Math.min(dirtCount35*40, 255),0,0);
-            dirtCount41 = 0;
-                        dirtCount41 += passability54;
-                        dirtCount41 += passability41;
-                        dirtCount41 += passability55;
-                        dirtCount41 += passability42;
-                        dirtCount41 += passability29;
-            if(dirtCount41 > 0) rc.setIndicatorDot(loc41, Math.min(dirtCount41*40, 255),0,0);
-            dirtCount42 = 0;
-                        dirtCount42 += passability54;
-                        dirtCount42 += passability41;
-                        dirtCount42 += passability55;
-                        dirtCount42 += passability42;
-                        dirtCount42 += passability29;
-                        dirtCount42 += passability56;
-                        dirtCount42 += passability43;
-                        dirtCount42 += passability30;
-            if(dirtCount42 > 0) rc.setIndicatorDot(loc42, Math.min(dirtCount42*40, 255),0,0);
-            dirtCount43 = 0;
-                        dirtCount43 += passability55;
-                        dirtCount43 += passability42;
-                        dirtCount43 += passability29;
-                        dirtCount43 += passability56;
-                        dirtCount43 += passability43;
-                        dirtCount43 += passability30;
-                        dirtCount43 += passability57;
-                        dirtCount43 += passability44;
-                        dirtCount43 += passability31;
-            if(dirtCount43 > 0) rc.setIndicatorDot(loc43, Math.min(dirtCount43*40, 255),0,0);
-            dirtCount44 = 0;
-                        dirtCount44 += passability56;
-                        dirtCount44 += passability43;
-                        dirtCount44 += passability30;
-                        dirtCount44 += passability57;
-                        dirtCount44 += passability44;
-                        dirtCount44 += passability31;
-                        dirtCount44 += passability58;
-                        dirtCount44 += passability45;
-                        dirtCount44 += passability32;
-            if(dirtCount44 > 0) rc.setIndicatorDot(loc44, Math.min(dirtCount44*40, 255),0,0);
-            dirtCount45 = 0;
-                        dirtCount45 += passability57;
-                        dirtCount45 += passability44;
-                        dirtCount45 += passability31;
-                        dirtCount45 += passability58;
-                        dirtCount45 += passability45;
-                        dirtCount45 += passability32;
-                        dirtCount45 += passability59;
-                        dirtCount45 += passability46;
-                        dirtCount45 += passability33;
-            if(dirtCount45 > 0) rc.setIndicatorDot(loc45, Math.min(dirtCount45*40, 255),0,0);
-            dirtCount46 = 0;
-                        dirtCount46 += passability58;
-                        dirtCount46 += passability45;
-                        dirtCount46 += passability32;
-                        dirtCount46 += passability59;
-                        dirtCount46 += passability46;
-                        dirtCount46 += passability33;
-                        dirtCount46 += passability60;
-                        dirtCount46 += passability47;
-                        dirtCount46 += passability34;
-            if(dirtCount46 > 0) rc.setIndicatorDot(loc46, Math.min(dirtCount46*40, 255),0,0);
-            dirtCount47 = 0;
-                        dirtCount47 += passability59;
-                        dirtCount47 += passability46;
-                        dirtCount47 += passability33;
-                        dirtCount47 += passability60;
-                        dirtCount47 += passability47;
-                        dirtCount47 += passability34;
-                        dirtCount47 += passability61;
-                        dirtCount47 += passability48;
-                        dirtCount47 += passability35;
-            if(dirtCount47 > 0) rc.setIndicatorDot(loc47, Math.min(dirtCount47*40, 255),0,0);
-            dirtCount48 = 0;
-                        dirtCount48 += passability60;
-                        dirtCount48 += passability47;
-                        dirtCount48 += passability34;
-                        dirtCount48 += passability61;
-                        dirtCount48 += passability48;
-                        dirtCount48 += passability35;
-                        dirtCount48 += passability62;
-                        dirtCount48 += passability49;
-            if(dirtCount48 > 0) rc.setIndicatorDot(loc48, Math.min(dirtCount48*40, 255),0,0);
-            dirtCount49 = 0;
-                        dirtCount49 += passability61;
-                        dirtCount49 += passability48;
-                        dirtCount49 += passability35;
-                        dirtCount49 += passability62;
-                        dirtCount49 += passability49;
-            if(dirtCount49 > 0) rc.setIndicatorDot(loc49, Math.min(dirtCount49*40, 255),0,0);
-            dirtCount54 = 0;
-                        dirtCount54 += passability67;
-                        dirtCount54 += passability54;
-                        dirtCount54 += passability41;
-                        dirtCount54 += passability68;
-                        dirtCount54 += passability55;
-                        dirtCount54 += passability42;
-            if(dirtCount54 > 0) rc.setIndicatorDot(loc54, Math.min(dirtCount54*40, 255),0,0);
-            dirtCount55 = 0;
-                        dirtCount55 += passability67;
-                        dirtCount55 += passability54;
-                        dirtCount55 += passability41;
-                        dirtCount55 += passability68;
-                        dirtCount55 += passability55;
-                        dirtCount55 += passability42;
-                        dirtCount55 += passability69;
-                        dirtCount55 += passability56;
-                        dirtCount55 += passability43;
-            if(dirtCount55 > 0) rc.setIndicatorDot(loc55, Math.min(dirtCount55*40, 255),0,0);
-            dirtCount56 = 0;
-                        dirtCount56 += passability68;
-                        dirtCount56 += passability55;
-                        dirtCount56 += passability42;
-                        dirtCount56 += passability69;
-                        dirtCount56 += passability56;
-                        dirtCount56 += passability43;
-                        dirtCount56 += passability70;
-                        dirtCount56 += passability57;
-                        dirtCount56 += passability44;
-            if(dirtCount56 > 0) rc.setIndicatorDot(loc56, Math.min(dirtCount56*40, 255),0,0);
-            dirtCount57 = 0;
-                        dirtCount57 += passability69;
-                        dirtCount57 += passability56;
-                        dirtCount57 += passability43;
-                        dirtCount57 += passability70;
-                        dirtCount57 += passability57;
-                        dirtCount57 += passability44;
-                        dirtCount57 += passability71;
-                        dirtCount57 += passability58;
-                        dirtCount57 += passability45;
-            if(dirtCount57 > 0) rc.setIndicatorDot(loc57, Math.min(dirtCount57*40, 255),0,0);
-            dirtCount58 = 0;
-                        dirtCount58 += passability70;
-                        dirtCount58 += passability57;
-                        dirtCount58 += passability44;
-                        dirtCount58 += passability71;
-                        dirtCount58 += passability58;
-                        dirtCount58 += passability45;
-                        dirtCount58 += passability72;
-                        dirtCount58 += passability59;
-                        dirtCount58 += passability46;
-            if(dirtCount58 > 0) rc.setIndicatorDot(loc58, Math.min(dirtCount58*40, 255),0,0);
-            dirtCount59 = 0;
-                        dirtCount59 += passability71;
-                        dirtCount59 += passability58;
-                        dirtCount59 += passability45;
-                        dirtCount59 += passability72;
-                        dirtCount59 += passability59;
-                        dirtCount59 += passability46;
-                        dirtCount59 += passability73;
-                        dirtCount59 += passability60;
-                        dirtCount59 += passability47;
-            if(dirtCount59 > 0) rc.setIndicatorDot(loc59, Math.min(dirtCount59*40, 255),0,0);
-            dirtCount60 = 0;
-                        dirtCount60 += passability72;
-                        dirtCount60 += passability59;
-                        dirtCount60 += passability46;
-                        dirtCount60 += passability73;
-                        dirtCount60 += passability60;
-                        dirtCount60 += passability47;
-                        dirtCount60 += passability74;
-                        dirtCount60 += passability61;
-                        dirtCount60 += passability48;
-            if(dirtCount60 > 0) rc.setIndicatorDot(loc60, Math.min(dirtCount60*40, 255),0,0);
-            dirtCount61 = 0;
-                        dirtCount61 += passability73;
-                        dirtCount61 += passability60;
-                        dirtCount61 += passability47;
-                        dirtCount61 += passability74;
-                        dirtCount61 += passability61;
-                        dirtCount61 += passability48;
-                        dirtCount61 += passability75;
-                        dirtCount61 += passability62;
-                        dirtCount61 += passability49;
-            if(dirtCount61 > 0) rc.setIndicatorDot(loc61, Math.min(dirtCount61*40, 255),0,0);
-            dirtCount62 = 0;
-                        dirtCount62 += passability74;
-                        dirtCount62 += passability61;
-                        dirtCount62 += passability48;
-                        dirtCount62 += passability75;
-                        dirtCount62 += passability62;
-                        dirtCount62 += passability49;
-            if(dirtCount62 > 0) rc.setIndicatorDot(loc62, Math.min(dirtCount62*40, 255),0,0);
-            dirtCount67 = 0;
-                        dirtCount67 += passability79;
-                        dirtCount67 += passability80;
-                        dirtCount67 += passability67;
-                        dirtCount67 += passability54;
-                        dirtCount67 += passability81;
-                        dirtCount67 += passability68;
-                        dirtCount67 += passability55;
-            if(dirtCount67 > 0) rc.setIndicatorDot(loc67, Math.min(dirtCount67*40, 255),0,0);
-            dirtCount68 = 0;
-                        dirtCount68 += passability80;
-                        dirtCount68 += passability67;
-                        dirtCount68 += passability54;
-                        dirtCount68 += passability81;
-                        dirtCount68 += passability68;
-                        dirtCount68 += passability55;
-                        dirtCount68 += passability82;
-                        dirtCount68 += passability69;
-                        dirtCount68 += passability56;
-            if(dirtCount68 > 0) rc.setIndicatorDot(loc68, Math.min(dirtCount68*40, 255),0,0);
-            dirtCount69 = 0;
-                        dirtCount69 += passability81;
-                        dirtCount69 += passability68;
-                        dirtCount69 += passability55;
-                        dirtCount69 += passability82;
-                        dirtCount69 += passability69;
-                        dirtCount69 += passability56;
-                        dirtCount69 += passability83;
-                        dirtCount69 += passability70;
-                        dirtCount69 += passability57;
-            if(dirtCount69 > 0) rc.setIndicatorDot(loc69, Math.min(dirtCount69*40, 255),0,0);
-            dirtCount70 = 0;
-                        dirtCount70 += passability82;
-                        dirtCount70 += passability69;
-                        dirtCount70 += passability56;
-                        dirtCount70 += passability83;
-                        dirtCount70 += passability70;
-                        dirtCount70 += passability57;
-                        dirtCount70 += passability84;
-                        dirtCount70 += passability71;
-                        dirtCount70 += passability58;
-            if(dirtCount70 > 0) rc.setIndicatorDot(loc70, Math.min(dirtCount70*40, 255),0,0);
-            dirtCount71 = 0;
-                        dirtCount71 += passability83;
-                        dirtCount71 += passability70;
-                        dirtCount71 += passability57;
-                        dirtCount71 += passability84;
-                        dirtCount71 += passability71;
-                        dirtCount71 += passability58;
-                        dirtCount71 += passability85;
-                        dirtCount71 += passability72;
-                        dirtCount71 += passability59;
-            if(dirtCount71 > 0) rc.setIndicatorDot(loc71, Math.min(dirtCount71*40, 255),0,0);
-            dirtCount72 = 0;
-                        dirtCount72 += passability84;
-                        dirtCount72 += passability71;
-                        dirtCount72 += passability58;
-                        dirtCount72 += passability85;
-                        dirtCount72 += passability72;
-                        dirtCount72 += passability59;
-                        dirtCount72 += passability86;
-                        dirtCount72 += passability73;
-                        dirtCount72 += passability60;
-            if(dirtCount72 > 0) rc.setIndicatorDot(loc72, Math.min(dirtCount72*40, 255),0,0);
-            dirtCount73 = 0;
-                        dirtCount73 += passability85;
-                        dirtCount73 += passability72;
-                        dirtCount73 += passability59;
-                        dirtCount73 += passability86;
-                        dirtCount73 += passability73;
-                        dirtCount73 += passability60;
-                        dirtCount73 += passability87;
-                        dirtCount73 += passability74;
-                        dirtCount73 += passability61;
-            if(dirtCount73 > 0) rc.setIndicatorDot(loc73, Math.min(dirtCount73*40, 255),0,0);
-            dirtCount74 = 0;
-                        dirtCount74 += passability86;
-                        dirtCount74 += passability73;
-                        dirtCount74 += passability60;
-                        dirtCount74 += passability87;
-                        dirtCount74 += passability74;
-                        dirtCount74 += passability61;
-                        dirtCount74 += passability88;
-                        dirtCount74 += passability75;
-                        dirtCount74 += passability62;
-            if(dirtCount74 > 0) rc.setIndicatorDot(loc74, Math.min(dirtCount74*40, 255),0,0);
-            dirtCount75 = 0;
-                        dirtCount75 += passability87;
-                        dirtCount75 += passability74;
-                        dirtCount75 += passability61;
-                        dirtCount75 += passability88;
-                        dirtCount75 += passability75;
-                        dirtCount75 += passability62;
-                        dirtCount75 += passability89;
-            if(dirtCount75 > 0) rc.setIndicatorDot(loc75, Math.min(dirtCount75*40, 255),0,0);
-            dirtCount79 = 0;
-                        dirtCount79 += passability79;
-                        dirtCount79 += passability93;
-                        dirtCount79 += passability80;
-                        dirtCount79 += passability67;
-            if(dirtCount79 > 0) rc.setIndicatorDot(loc79, Math.min(dirtCount79*40, 255),0,0);
-            dirtCount80 = 0;
-                        dirtCount80 += passability79;
-                        dirtCount80 += passability93;
-                        dirtCount80 += passability80;
-                        dirtCount80 += passability67;
-                        dirtCount80 += passability94;
-                        dirtCount80 += passability81;
-                        dirtCount80 += passability68;
-            if(dirtCount80 > 0) rc.setIndicatorDot(loc80, Math.min(dirtCount80*40, 255),0,0);
-            dirtCount81 = 0;
-                        dirtCount81 += passability93;
-                        dirtCount81 += passability80;
-                        dirtCount81 += passability67;
-                        dirtCount81 += passability94;
-                        dirtCount81 += passability81;
-                        dirtCount81 += passability68;
-                        dirtCount81 += passability95;
-                        dirtCount81 += passability82;
-                        dirtCount81 += passability69;
-            if(dirtCount81 > 0) rc.setIndicatorDot(loc81, Math.min(dirtCount81*40, 255),0,0);
-            dirtCount82 = 0;
-                        dirtCount82 += passability94;
-                        dirtCount82 += passability81;
-                        dirtCount82 += passability68;
-                        dirtCount82 += passability95;
-                        dirtCount82 += passability82;
-                        dirtCount82 += passability69;
-                        dirtCount82 += passability96;
-                        dirtCount82 += passability83;
-                        dirtCount82 += passability70;
-            if(dirtCount82 > 0) rc.setIndicatorDot(loc82, Math.min(dirtCount82*40, 255),0,0);
-            dirtCount83 = 0;
-                        dirtCount83 += passability95;
-                        dirtCount83 += passability82;
-                        dirtCount83 += passability69;
-                        dirtCount83 += passability96;
-                        dirtCount83 += passability83;
-                        dirtCount83 += passability70;
-                        dirtCount83 += passability97;
-                        dirtCount83 += passability84;
-                        dirtCount83 += passability71;
-            if(dirtCount83 > 0) rc.setIndicatorDot(loc83, Math.min(dirtCount83*40, 255),0,0);
-            dirtCount84 = 0;
-                        dirtCount84 += passability96;
-                        dirtCount84 += passability83;
-                        dirtCount84 += passability70;
-                        dirtCount84 += passability97;
-                        dirtCount84 += passability84;
-                        dirtCount84 += passability71;
-                        dirtCount84 += passability98;
-                        dirtCount84 += passability85;
-                        dirtCount84 += passability72;
-            if(dirtCount84 > 0) rc.setIndicatorDot(loc84, Math.min(dirtCount84*40, 255),0,0);
-            dirtCount85 = 0;
-                        dirtCount85 += passability97;
-                        dirtCount85 += passability84;
-                        dirtCount85 += passability71;
-                        dirtCount85 += passability98;
-                        dirtCount85 += passability85;
-                        dirtCount85 += passability72;
-                        dirtCount85 += passability99;
-                        dirtCount85 += passability86;
-                        dirtCount85 += passability73;
-            if(dirtCount85 > 0) rc.setIndicatorDot(loc85, Math.min(dirtCount85*40, 255),0,0);
-            dirtCount86 = 0;
-                        dirtCount86 += passability98;
-                        dirtCount86 += passability85;
-                        dirtCount86 += passability72;
-                        dirtCount86 += passability99;
-                        dirtCount86 += passability86;
-                        dirtCount86 += passability73;
-                        dirtCount86 += passability100;
-                        dirtCount86 += passability87;
-                        dirtCount86 += passability74;
-            if(dirtCount86 > 0) rc.setIndicatorDot(loc86, Math.min(dirtCount86*40, 255),0,0);
-            dirtCount87 = 0;
-                        dirtCount87 += passability99;
-                        dirtCount87 += passability86;
-                        dirtCount87 += passability73;
-                        dirtCount87 += passability100;
-                        dirtCount87 += passability87;
-                        dirtCount87 += passability74;
-                        dirtCount87 += passability101;
-                        dirtCount87 += passability88;
-                        dirtCount87 += passability75;
-            if(dirtCount87 > 0) rc.setIndicatorDot(loc87, Math.min(dirtCount87*40, 255),0,0);
-            dirtCount88 = 0;
-                        dirtCount88 += passability100;
-                        dirtCount88 += passability87;
-                        dirtCount88 += passability74;
-                        dirtCount88 += passability101;
-                        dirtCount88 += passability88;
-                        dirtCount88 += passability75;
-                        dirtCount88 += passability89;
-            if(dirtCount88 > 0) rc.setIndicatorDot(loc88, Math.min(dirtCount88*40, 255),0,0);
-            dirtCount89 = 0;
-                        dirtCount89 += passability101;
-                        dirtCount89 += passability88;
-                        dirtCount89 += passability75;
-                        dirtCount89 += passability89;
-            if(dirtCount89 > 0) rc.setIndicatorDot(loc89, Math.min(dirtCount89*40, 255),0,0);
-            dirtCount93 = 0;
-                        dirtCount93 += passability79;
-                        dirtCount93 += passability106;
-                        dirtCount93 += passability93;
-                        dirtCount93 += passability80;
-                        dirtCount93 += passability107;
-                        dirtCount93 += passability94;
-                        dirtCount93 += passability81;
-            if(dirtCount93 > 0) rc.setIndicatorDot(loc93, Math.min(dirtCount93*40, 255),0,0);
-            dirtCount94 = 0;
-                        dirtCount94 += passability106;
-                        dirtCount94 += passability93;
-                        dirtCount94 += passability80;
-                        dirtCount94 += passability107;
-                        dirtCount94 += passability94;
-                        dirtCount94 += passability81;
-                        dirtCount94 += passability108;
-                        dirtCount94 += passability95;
-                        dirtCount94 += passability82;
-            if(dirtCount94 > 0) rc.setIndicatorDot(loc94, Math.min(dirtCount94*40, 255),0,0);
-            dirtCount95 = 0;
-                        dirtCount95 += passability107;
-                        dirtCount95 += passability94;
-                        dirtCount95 += passability81;
-                        dirtCount95 += passability108;
-                        dirtCount95 += passability95;
-                        dirtCount95 += passability82;
-                        dirtCount95 += passability109;
-                        dirtCount95 += passability96;
-                        dirtCount95 += passability83;
-            if(dirtCount95 > 0) rc.setIndicatorDot(loc95, Math.min(dirtCount95*40, 255),0,0);
-            dirtCount96 = 0;
-                        dirtCount96 += passability108;
-                        dirtCount96 += passability95;
-                        dirtCount96 += passability82;
-                        dirtCount96 += passability109;
-                        dirtCount96 += passability96;
-                        dirtCount96 += passability83;
-                        dirtCount96 += passability110;
-                        dirtCount96 += passability97;
-                        dirtCount96 += passability84;
-            if(dirtCount96 > 0) rc.setIndicatorDot(loc96, Math.min(dirtCount96*40, 255),0,0);
-            dirtCount97 = 0;
-                        dirtCount97 += passability109;
-                        dirtCount97 += passability96;
-                        dirtCount97 += passability83;
-                        dirtCount97 += passability110;
-                        dirtCount97 += passability97;
-                        dirtCount97 += passability84;
-                        dirtCount97 += passability111;
-                        dirtCount97 += passability98;
-                        dirtCount97 += passability85;
-            if(dirtCount97 > 0) rc.setIndicatorDot(loc97, Math.min(dirtCount97*40, 255),0,0);
-            dirtCount98 = 0;
-                        dirtCount98 += passability110;
-                        dirtCount98 += passability97;
-                        dirtCount98 += passability84;
-                        dirtCount98 += passability111;
-                        dirtCount98 += passability98;
-                        dirtCount98 += passability85;
-                        dirtCount98 += passability112;
-                        dirtCount98 += passability99;
-                        dirtCount98 += passability86;
-            if(dirtCount98 > 0) rc.setIndicatorDot(loc98, Math.min(dirtCount98*40, 255),0,0);
-            dirtCount99 = 0;
-                        dirtCount99 += passability111;
-                        dirtCount99 += passability98;
-                        dirtCount99 += passability85;
-                        dirtCount99 += passability112;
-                        dirtCount99 += passability99;
-                        dirtCount99 += passability86;
-                        dirtCount99 += passability113;
-                        dirtCount99 += passability100;
-                        dirtCount99 += passability87;
-            if(dirtCount99 > 0) rc.setIndicatorDot(loc99, Math.min(dirtCount99*40, 255),0,0);
-            dirtCount100 = 0;
-                        dirtCount100 += passability112;
-                        dirtCount100 += passability99;
-                        dirtCount100 += passability86;
-                        dirtCount100 += passability113;
-                        dirtCount100 += passability100;
-                        dirtCount100 += passability87;
-                        dirtCount100 += passability114;
-                        dirtCount100 += passability101;
-                        dirtCount100 += passability88;
-            if(dirtCount100 > 0) rc.setIndicatorDot(loc100, Math.min(dirtCount100*40, 255),0,0);
-            dirtCount101 = 0;
-                        dirtCount101 += passability113;
-                        dirtCount101 += passability100;
-                        dirtCount101 += passability87;
-                        dirtCount101 += passability114;
-                        dirtCount101 += passability101;
-                        dirtCount101 += passability88;
-                        dirtCount101 += passability89;
-            if(dirtCount101 > 0) rc.setIndicatorDot(loc101, Math.min(dirtCount101*40, 255),0,0);
-            dirtCount106 = 0;
-                        dirtCount106 += passability119;
-                        dirtCount106 += passability106;
-                        dirtCount106 += passability93;
-                        dirtCount106 += passability120;
-                        dirtCount106 += passability107;
-                        dirtCount106 += passability94;
-            if(dirtCount106 > 0) rc.setIndicatorDot(loc106, Math.min(dirtCount106*40, 255),0,0);
-            dirtCount107 = 0;
-                        dirtCount107 += passability119;
-                        dirtCount107 += passability106;
-                        dirtCount107 += passability93;
-                        dirtCount107 += passability120;
-                        dirtCount107 += passability107;
-                        dirtCount107 += passability94;
-                        dirtCount107 += passability121;
-                        dirtCount107 += passability108;
-                        dirtCount107 += passability95;
-            if(dirtCount107 > 0) rc.setIndicatorDot(loc107, Math.min(dirtCount107*40, 255),0,0);
-            dirtCount108 = 0;
-                        dirtCount108 += passability120;
-                        dirtCount108 += passability107;
-                        dirtCount108 += passability94;
-                        dirtCount108 += passability121;
-                        dirtCount108 += passability108;
-                        dirtCount108 += passability95;
-                        dirtCount108 += passability122;
-                        dirtCount108 += passability109;
-                        dirtCount108 += passability96;
-            if(dirtCount108 > 0) rc.setIndicatorDot(loc108, Math.min(dirtCount108*40, 255),0,0);
-            dirtCount109 = 0;
-                        dirtCount109 += passability121;
-                        dirtCount109 += passability108;
-                        dirtCount109 += passability95;
-                        dirtCount109 += passability122;
-                        dirtCount109 += passability109;
-                        dirtCount109 += passability96;
-                        dirtCount109 += passability123;
-                        dirtCount109 += passability110;
-                        dirtCount109 += passability97;
-            if(dirtCount109 > 0) rc.setIndicatorDot(loc109, Math.min(dirtCount109*40, 255),0,0);
-            dirtCount110 = 0;
-                        dirtCount110 += passability122;
-                        dirtCount110 += passability109;
-                        dirtCount110 += passability96;
-                        dirtCount110 += passability123;
-                        dirtCount110 += passability110;
-                        dirtCount110 += passability97;
-                        dirtCount110 += passability124;
-                        dirtCount110 += passability111;
-                        dirtCount110 += passability98;
-            if(dirtCount110 > 0) rc.setIndicatorDot(loc110, Math.min(dirtCount110*40, 255),0,0);
-            dirtCount111 = 0;
-                        dirtCount111 += passability123;
-                        dirtCount111 += passability110;
-                        dirtCount111 += passability97;
-                        dirtCount111 += passability124;
-                        dirtCount111 += passability111;
-                        dirtCount111 += passability98;
-                        dirtCount111 += passability125;
-                        dirtCount111 += passability112;
-                        dirtCount111 += passability99;
-            if(dirtCount111 > 0) rc.setIndicatorDot(loc111, Math.min(dirtCount111*40, 255),0,0);
-            dirtCount112 = 0;
-                        dirtCount112 += passability124;
-                        dirtCount112 += passability111;
-                        dirtCount112 += passability98;
-                        dirtCount112 += passability125;
-                        dirtCount112 += passability112;
-                        dirtCount112 += passability99;
-                        dirtCount112 += passability126;
-                        dirtCount112 += passability113;
-                        dirtCount112 += passability100;
-            if(dirtCount112 > 0) rc.setIndicatorDot(loc112, Math.min(dirtCount112*40, 255),0,0);
-            dirtCount113 = 0;
-                        dirtCount113 += passability125;
-                        dirtCount113 += passability112;
-                        dirtCount113 += passability99;
-                        dirtCount113 += passability126;
-                        dirtCount113 += passability113;
-                        dirtCount113 += passability100;
-                        dirtCount113 += passability127;
-                        dirtCount113 += passability114;
-                        dirtCount113 += passability101;
-            if(dirtCount113 > 0) rc.setIndicatorDot(loc113, Math.min(dirtCount113*40, 255),0,0);
-            dirtCount114 = 0;
-                        dirtCount114 += passability126;
-                        dirtCount114 += passability113;
-                        dirtCount114 += passability100;
-                        dirtCount114 += passability127;
-                        dirtCount114 += passability114;
-                        dirtCount114 += passability101;
-            if(dirtCount114 > 0) rc.setIndicatorDot(loc114, Math.min(dirtCount114*40, 255),0,0);
-            dirtCount119 = 0;
-                        dirtCount119 += passability119;
-                        dirtCount119 += passability106;
-                        dirtCount119 += passability133;
-                        dirtCount119 += passability120;
-                        dirtCount119 += passability107;
-            if(dirtCount119 > 0) rc.setIndicatorDot(loc119, Math.min(dirtCount119*40, 255),0,0);
-            dirtCount120 = 0;
-                        dirtCount120 += passability119;
-                        dirtCount120 += passability106;
-                        dirtCount120 += passability133;
-                        dirtCount120 += passability120;
-                        dirtCount120 += passability107;
-                        dirtCount120 += passability134;
-                        dirtCount120 += passability121;
-                        dirtCount120 += passability108;
-            if(dirtCount120 > 0) rc.setIndicatorDot(loc120, Math.min(dirtCount120*40, 255),0,0);
-            dirtCount121 = 0;
-                        dirtCount121 += passability133;
-                        dirtCount121 += passability120;
-                        dirtCount121 += passability107;
-                        dirtCount121 += passability134;
-                        dirtCount121 += passability121;
-                        dirtCount121 += passability108;
-                        dirtCount121 += passability135;
-                        dirtCount121 += passability122;
-                        dirtCount121 += passability109;
-            if(dirtCount121 > 0) rc.setIndicatorDot(loc121, Math.min(dirtCount121*40, 255),0,0);
-            dirtCount122 = 0;
-                        dirtCount122 += passability134;
-                        dirtCount122 += passability121;
-                        dirtCount122 += passability108;
-                        dirtCount122 += passability135;
-                        dirtCount122 += passability122;
-                        dirtCount122 += passability109;
-                        dirtCount122 += passability136;
-                        dirtCount122 += passability123;
-                        dirtCount122 += passability110;
-            if(dirtCount122 > 0) rc.setIndicatorDot(loc122, Math.min(dirtCount122*40, 255),0,0);
-            dirtCount123 = 0;
-                        dirtCount123 += passability135;
-                        dirtCount123 += passability122;
-                        dirtCount123 += passability109;
-                        dirtCount123 += passability136;
-                        dirtCount123 += passability123;
-                        dirtCount123 += passability110;
-                        dirtCount123 += passability137;
-                        dirtCount123 += passability124;
-                        dirtCount123 += passability111;
-            if(dirtCount123 > 0) rc.setIndicatorDot(loc123, Math.min(dirtCount123*40, 255),0,0);
-            dirtCount124 = 0;
-                        dirtCount124 += passability136;
-                        dirtCount124 += passability123;
-                        dirtCount124 += passability110;
-                        dirtCount124 += passability137;
-                        dirtCount124 += passability124;
-                        dirtCount124 += passability111;
-                        dirtCount124 += passability138;
-                        dirtCount124 += passability125;
-                        dirtCount124 += passability112;
-            if(dirtCount124 > 0) rc.setIndicatorDot(loc124, Math.min(dirtCount124*40, 255),0,0);
-            dirtCount125 = 0;
-                        dirtCount125 += passability137;
-                        dirtCount125 += passability124;
-                        dirtCount125 += passability111;
-                        dirtCount125 += passability138;
-                        dirtCount125 += passability125;
-                        dirtCount125 += passability112;
-                        dirtCount125 += passability139;
-                        dirtCount125 += passability126;
-                        dirtCount125 += passability113;
-            if(dirtCount125 > 0) rc.setIndicatorDot(loc125, Math.min(dirtCount125*40, 255),0,0);
-            dirtCount126 = 0;
-                        dirtCount126 += passability138;
-                        dirtCount126 += passability125;
-                        dirtCount126 += passability112;
-                        dirtCount126 += passability139;
-                        dirtCount126 += passability126;
-                        dirtCount126 += passability113;
-                        dirtCount126 += passability127;
-                        dirtCount126 += passability114;
-            if(dirtCount126 > 0) rc.setIndicatorDot(loc126, Math.min(dirtCount126*40, 255),0,0);
-            dirtCount127 = 0;
-                        dirtCount127 += passability139;
-                        dirtCount127 += passability126;
-                        dirtCount127 += passability113;
-                        dirtCount127 += passability127;
-                        dirtCount127 += passability114;
-            if(dirtCount127 > 0) rc.setIndicatorDot(loc127, Math.min(dirtCount127*40, 255),0,0);
-            dirtCount133 = 0;
-                        dirtCount133 += passability119;
-                        dirtCount133 += passability133;
-                        dirtCount133 += passability120;
-                        dirtCount133 += passability134;
-                        dirtCount133 += passability121;
-            if(dirtCount133 > 0) rc.setIndicatorDot(loc133, Math.min(dirtCount133*40, 255),0,0);
-            dirtCount134 = 0;
-                        dirtCount134 += passability133;
-                        dirtCount134 += passability120;
-                        dirtCount134 += passability134;
-                        dirtCount134 += passability121;
-                        dirtCount134 += passability135;
-                        dirtCount134 += passability122;
-            if(dirtCount134 > 0) rc.setIndicatorDot(loc134, Math.min(dirtCount134*40, 255),0,0);
-            dirtCount135 = 0;
-                        dirtCount135 += passability134;
-                        dirtCount135 += passability121;
-                        dirtCount135 += passability135;
-                        dirtCount135 += passability122;
-                        dirtCount135 += passability149;
-                        dirtCount135 += passability136;
-                        dirtCount135 += passability123;
-            if(dirtCount135 > 0) rc.setIndicatorDot(loc135, Math.min(dirtCount135*40, 255),0,0);
-            dirtCount136 = 0;
-                        dirtCount136 += passability135;
-                        dirtCount136 += passability122;
-                        dirtCount136 += passability149;
-                        dirtCount136 += passability136;
-                        dirtCount136 += passability123;
-                        dirtCount136 += passability137;
-                        dirtCount136 += passability124;
-            if(dirtCount136 > 0) rc.setIndicatorDot(loc136, Math.min(dirtCount136*40, 255),0,0);
-            dirtCount137 = 0;
-                        dirtCount137 += passability149;
-                        dirtCount137 += passability136;
-                        dirtCount137 += passability123;
-                        dirtCount137 += passability137;
-                        dirtCount137 += passability124;
-                        dirtCount137 += passability138;
-                        dirtCount137 += passability125;
-            if(dirtCount137 > 0) rc.setIndicatorDot(loc137, Math.min(dirtCount137*40, 255),0,0);
-            dirtCount138 = 0;
-                        dirtCount138 += passability137;
-                        dirtCount138 += passability124;
-                        dirtCount138 += passability138;
-                        dirtCount138 += passability125;
-                        dirtCount138 += passability139;
-                        dirtCount138 += passability126;
-            if(dirtCount138 > 0) rc.setIndicatorDot(loc138, Math.min(dirtCount138*40, 255),0,0);
-            dirtCount139 = 0;
-                        dirtCount139 += passability138;
-                        dirtCount139 += passability125;
-                        dirtCount139 += passability139;
-                        dirtCount139 += passability126;
-                        dirtCount139 += passability127;
-            if(dirtCount139 > 0) rc.setIndicatorDot(loc139, Math.min(dirtCount139*40, 255),0,0);
-            dirtCount149 = 0;
-                        dirtCount149 += passability135;
-                        dirtCount149 += passability149;
-                        dirtCount149 += passability136;
-                        dirtCount149 += passability137;
-            if(dirtCount149 > 0) rc.setIndicatorDot(loc149, Math.min(dirtCount149*40, 255),0,0);
+        // Method too large unless we split the switch statement in two
+        if (topY <= 30) {
+            updateGlobalVisionLo(topY);
+        } else {
+            updateGlobalVisionHi(topY);
+        }
     }
+    
+    private static void updateGlobalVisionLo(int topY) {
+        int shift = 60 - rc.getLocation().x - 4;
+        switch(topY) {
+            
+            case 0: 
+                seen0 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift;
+            break;
+            
+            case 1: 
+                seen1 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift;
+            break;
+            
+            case 2: 
+                seen2 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift;
+            break;
+            
+            case 3: 
+                seen3 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift;
+            break;
+            
+            case 4: 
+                seen4 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift;
+            break;
+            
+            case 5: 
+                seen5 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift;
+            break;
+            
+            case 6: 
+                seen6 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift;
+            break;
+            
+            case 7: 
+                seen7 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift;
+            break;
+            
+            case 8: 
+                seen8 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen0 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall0 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 9: 
+                seen9 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen1 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall1 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 10: 
+                seen10 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen2 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall2 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 11: 
+                seen11 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen3 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall3 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 12: 
+                seen12 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen4 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall4 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 13: 
+                seen13 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen5 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall5 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 14: 
+                seen14 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen6 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall6 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 15: 
+                seen15 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen7 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall7 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 16: 
+                seen16 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen8 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall8 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 17: 
+                seen17 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen9 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall9 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 18: 
+                seen18 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen10 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall10 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 19: 
+                seen19 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen11 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall11 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 20: 
+                seen20 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen12 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall12 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 21: 
+                seen21 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen13 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall13 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 22: 
+                seen22 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen14 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall14 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 23: 
+                seen23 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen15 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall15 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 24: 
+                seen24 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen16 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall16 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 25: 
+                seen25 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen17 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall17 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 26: 
+                seen26 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen18 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall18 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 27: 
+                seen27 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen19 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall19 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 28: 
+                seen28 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen20 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall20 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 29: 
+                seen29 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen21 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall21 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 30: 
+                seen30 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen22 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall22 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+        }
+    }
+
+    private static void updateGlobalVisionHi(int topY) {
+        int shift = 60 - rc.getLocation().x - 4;
+        switch(topY) {
+            
+            case 31: 
+                seen31 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen23 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall23 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 32: 
+                seen32 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen24 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall24 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 33: 
+                seen33 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen25 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall25 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 34: 
+                seen34 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen26 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall26 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 35: 
+                seen35 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen27 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall27 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 36: 
+                seen36 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen28 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall28 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 37: 
+                seen37 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen29 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall29 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 38: 
+                seen38 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen30 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall30 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 39: 
+                seen39 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen31 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall31 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 40: 
+                seen40 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen32 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall32 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 41: 
+                seen41 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen33 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall33 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 42: 
+                seen42 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen34 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall34 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 43: 
+                seen43 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen35 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall35 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 44: 
+                seen44 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen36 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall36 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 45: 
+                seen45 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen37 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall37 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 46: 
+                seen46 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen38 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall38 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 47: 
+                seen47 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen39 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall39 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 48: 
+                seen48 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen40 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall40 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 49: 
+                seen49 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen41 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall41 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 50: 
+                seen50 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen42 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall42 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 51: 
+                seen51 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen43 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall43 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 52: 
+                seen52 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen44 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall44 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 53: 
+                seen53 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen45 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall45 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 54: 
+                seen54 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen46 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall46 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 55: 
+                seen55 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen47 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall47 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 56: 
+                seen56 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen48 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall48 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 57: 
+                seen57 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen49 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall49 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 58: 
+                seen58 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen50 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall50 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 59: 
+                seen59 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
+                wall59 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
+                seen58 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen51 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall51 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 60: 
+                seen59 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
+                wall59 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
+                seen58 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen52 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall52 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 61: 
+                seen59 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
+                wall59 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
+                seen58 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen53 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall53 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 62: 
+                seen59 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
+                wall59 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
+                seen58 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen54 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall54 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 63: 
+                seen59 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
+                wall59 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
+                seen58 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen55 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall55 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+            case 64: 
+                seen59 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
+                wall59 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
+                seen58 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
+                wall58 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
+                seen57 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
+                wall57 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
+                seen56 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
+                wall56 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
+            break;
+            
+        }
+    }
+
+    public static boolean isSeenWall(MapLocation loc) {
+
+        /*switch(loc.y) {
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+            case ny:
+            seen
+            
+        }*/
+        return false;
+    }
+
+    public static void printWalls() {
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
+        
+            System.out.println(String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
+        
+    }
+
+
+    // Consider computing something similar for baby
+    
 }

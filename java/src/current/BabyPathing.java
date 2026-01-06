@@ -5751,8 +5751,8 @@ public class BabyPathing extends BaseRobot {
     }
 
     public static void move(Direction dir) throws GameActionException {
-        rc.move(dir);
         rc.turn(dir);
+        rc.move(dir);
         MapLocation myloc = rc.getLocation();
         if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();

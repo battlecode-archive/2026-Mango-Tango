@@ -3,7 +3,6 @@ import battlecode.common.*;
 
 public class {{ robotName }}Vision extends BaseRobot {
 
-
     // Local vision, dirtCount counts the number of dirt in a 3x3 grid, and 9999 if there is a wall
     {% for i in range(-QUAD_SIZE, QUAD_SIZE + 1) -%} {% for j in range(-QUAD_SIZE, QUAD_SIZE + 1) -%}{% set c = getLocation(i,j) -%}
     static MapLocation {{ c.loc_var }};
@@ -12,21 +11,16 @@ public class {{ robotName }}Vision extends BaseRobot {
     static int dirtCount{{ c.id }};
     {% endfor %}{% endfor %}
 
-    // Local bitmaps
+    // Local bitmaps, each bitmap stores a horizontal segment
 
     {% if baby %}
-
+    {%- for i in range(VISION_WIDTH) %}
+    public static int localSeen{{ i }} = 0;
+    {%- endfor %}
     {% else %}
-    public static final int localSeen9 = 0b0000010000;
-    public static final int localSeen8 = 0b0011111100;
-    public static final int localSeen7 = 0b0111111110;
-    public static final int localSeen6 = 0b0111111111;
-    public static final int localSeen5 = 0b0111111111;
-    public static final int localSeen4 = 0b11111111111;
-    public static final int localSeen3 = 0b0111111111;
-    public static final int localSeen2 = 0b0111111111;
-    public static final int localSeen1 = 0b0011111110;
-    public static final int localSeen0 = 0b0001111100;
+    {%- for i in range(VISION_WIDTH) %}
+    public static final int localSeen{{ i }} = 0b{{ "{:0{w}b}".format(bitmap25[i], w=VISION_WIDTH) }};
+    {%- endfor %}
     {% endif %}
 
     {% for i in range(VISION_WIDTH) -%}
@@ -48,8 +42,12 @@ public class {{ robotName }}Vision extends BaseRobot {
         {{ getLocation(0,0).loc_var }} = rc.getLocation();
         {{ getLocation(0,0).map_var }} = rc.senseMapInfo({{ getLocation(0,0).loc_var }});
         
-        // Update all locations and mapinfo
+        // Reset local vision
+        {%- for i in range(VISION_WIDTH) %}
+        localWall{{ i }} = 0;
+        {%- endfor %}
 
+        // Read local vision
         {% macro updateLoc(key, value)%}
         {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
@@ -57,20 +55,23 @@ public class {{ robotName }}Vision extends BaseRobot {
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
             if({{ value.map_var }}.isWall()) {
                 passability{{ value.id }} = 9999;
-
-
+                localWall{{ VISION_WIDTH - value.y-1 }} |= (1 << {{ VISION_WIDTH - value.x - 1 }});
             } else if({{ value.map_var }}.isDirt()) passability{{ value.id }} = 1;
             else passability{{ value.id }} = 0;
         } else {
             {{ value.map_var }} = null;
         }
         {% endmacro %}
-
+        
         {% if baby %}
             switch(rc.getDirection()) {
-            {%- for i in range(8) %}
-                case {{ directions[i] }}:
-                {%- for key, value in visibleCones[i].items() %}
+            {%- for d in range(8) %}
+                case {{ directions[d] }}:
+                {%- for i in range(VISION_WIDTH) %}
+                localSeen{{ i }} = 0b{{ "{:0{w}b}".format(bitmapCones[d][i], w=VISION_WIDTH) }};
+                {%- endfor %}
+
+                {%- for key, value in visibleCones[d].items() %}
                 {{ updateLoc(key,value) }}
                 {%- endfor %}
                 break;
@@ -83,11 +84,69 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% endif %}
 
 
-        // TODO: Update seen, wall bitmaps
+        // Update seen, walls
+        int topY = rc.getLocation().y + {{ QUAD_SIZE-1 }};
+    
+        // Method too large unless we split the switch statement in two
+        if (topY <= {{ 30 }}) {
+            updateGlobalVisionLo(topY);
+        } else {
+            updateGlobalVisionHi(topY);
+        }
+    }
+    
+    private static void updateGlobalVisionLo(int topY) {
+        int shift = 60 - rc.getLocation().x - {{ QUAD_SIZE-1 }};
+        switch(topY) {
+            {% for ny in range(0, 31)%}
+            case {{ ny }}:
+            {%- for dy in range(VISION_WIDTH) %}
+                {%- if (ny-dy >= 0) and (ny-dy < 60) %} {# Ensures we only add stuff inside the map #}
+                seen{{ ny-dy }} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
+                wall{{ ny-dy }} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
+                {%- endif %}
+            {%- endfor%}
+            break;
+            {% endfor %}
+        }
+    }
+
+    private static void updateGlobalVisionHi(int topY) {
+        int shift = 60 - rc.getLocation().x - {{ QUAD_SIZE-1 }};
+        switch(topY) {
+            {% for ny in range(31, 60 + QUAD_SIZE)%}
+            case {{ ny }}:
+            {%- for dy in range(VISION_WIDTH) %}
+                {%- if (ny-dy >= 0) and (ny-dy < 60) %} {# Ensures we only add stuff inside the map #}
+                seen{{ ny-dy }} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
+                wall{{ ny-dy }} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
+                {%- endif %}
+            {%- endfor%}
+            break;
+            {% endfor %}
+        }
+    }
+
+    public static boolean isSeenWall(MapLocation loc) {
+
+        /*switch(loc.y) {
+            {% for ny in range(60) %}
+            case ny:
+            seen
+            {% endfor %}
+        }*/
+        return false;
+    }
+
+    public static void printWalls() {
+        {% for ny in range(60) %}
+            System.out.println(String.format("%60s", Long.toBinaryString(wall{{ 60- ny-1 }})).replace(' ', '0'));
+        {% endfor %}
     }
 
 
-    
+    // Consider computing something similar for baby
+    {% if not baby %}
     public static void countAdjacentDirt() throws GameActionException {
         {%- for key, value in visible25.items() %}
             dirtCount{{ value.id }} = 0;
@@ -104,4 +163,5 @@ public class {{ robotName }}Vision extends BaseRobot {
             if(dirtCount{{ value.id }} > 0) rc.setIndicatorDot({{ value.loc_var }}, Math.min(dirtCount{{ value.id }}*40, 255),0,0);
         {%- endfor %}
     }
+    {% endif %}
 }

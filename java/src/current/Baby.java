@@ -51,6 +51,8 @@ Debug.addBytecodeMeasure("Update Vision");
             Debug.flush();
             
 
+            BabyVision.printWalls();
+
             Clock.yield();
         }
     }
