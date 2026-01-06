@@ -292,25 +292,25 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf0 = (buf0 & 0) | ((value << 0) & 1023);buf1 = (buf1 & 1020) | ((value >> 2) & 1023);dirty0 = true;dirty1 = true;
+             buf0 = (buf0 & 0) | ((value << 0) & 1023);buf1 = (buf1 & 1020) | ((value >> 10) & 1023);dirty0 = true;dirty1 = true;
              break;
         case 1:
-             buf1 = (buf1 & 3) | ((value << 2) & 1023);buf2 = (buf2 & 1008) | ((value >> 4) & 1023);dirty1 = true;dirty2 = true;
+             buf1 = (buf1 & 3) | ((value << 2) & 1023);buf2 = (buf2 & 1008) | ((value >> 8) & 1023);dirty1 = true;dirty2 = true;
              break;
         case 2:
              buf2 = (buf2 & 15) | ((value << 4) & 1023);buf3 = (buf3 & 960) | ((value >> 6) & 1023);dirty2 = true;dirty3 = true;
              break;
         case 3:
-             buf3 = (buf3 & 63) | ((value << 6) & 1023);buf4 = (buf4 & 768) | ((value >> 8) & 1023);dirty3 = true;dirty4 = true;
+             buf3 = (buf3 & 63) | ((value << 6) & 1023);buf4 = (buf4 & 768) | ((value >> 4) & 1023);dirty3 = true;dirty4 = true;
              break;
         case 4:
-             buf4 = (buf4 & 255) | ((value << 8) & 1023);buf5 = (buf5 & 0) | ((value >> 10) & 1023);dirty4 = true;dirty5 = true;
+             buf4 = (buf4 & 255) | ((value << 8) & 1023);buf5 = (buf5 & 0) | ((value >> 2) & 1023);dirty4 = true;dirty5 = true;
              break;
         case 5:
-             buf6 = (buf6 & 0) | ((value << 0) & 1023);buf7 = (buf7 & 1020) | ((value >> 2) & 1023);dirty6 = true;dirty7 = true;
+             buf6 = (buf6 & 0) | ((value << 0) & 1023);buf7 = (buf7 & 1020) | ((value >> 10) & 1023);dirty6 = true;dirty7 = true;
              break;
         case 6:
-             buf7 = (buf7 & 3) | ((value << 2) & 1023);buf8 = (buf8 & 1008) | ((value >> 4) & 1023);dirty7 = true;dirty8 = true;
+             buf7 = (buf7 & 3) | ((value << 2) & 1023);buf8 = (buf8 & 1008) | ((value >> 8) & 1023);dirty7 = true;dirty8 = true;
              break;
         case 7:
              buf8 = (buf8 & 15) | ((value << 4) & 1023);buf9 = (buf9 & 960) | ((value >> 6) & 1023);dirty8 = true;dirty9 = true;
@@ -338,10 +338,10 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf9 = (buf9 & 63) | ((value << 6) & 1023);buf10 = (buf10 & 768) | ((value >> 8) & 1023);dirty9 = true;dirty10 = true;
+             buf9 = (buf9 & 63) | ((value << 6) & 1023);buf10 = (buf10 & 768) | ((value >> 4) & 1023);dirty9 = true;dirty10 = true;
              break;
         case 1:
-             buf10 = (buf10 & 255) | ((value << 8) & 1023);buf11 = (buf11 & 0) | ((value >> 10) & 1023);dirty10 = true;dirty11 = true;
+             buf10 = (buf10 & 255) | ((value << 8) & 1023);buf11 = (buf11 & 0) | ((value >> 2) & 1023);dirty10 = true;dirty11 = true;
              break;
         
             default: Debug.fail("Comms: invalid idx in ratking.loc");

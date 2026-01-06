@@ -22,6 +22,8 @@ public class King extends BaseRobot {
             
             Comms.pull();
 
+            tryAttackKitty();
+
             VisionManager.updateVision();
             
 
@@ -35,7 +37,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
 
 
             target = Explore.getExploreTarget();
-            KingPathing.pathTo(target);
+            PapaPathing.pathTo(target);
 
             trySpawn();
 
@@ -52,9 +54,19 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
     }
 
     static public void trySpawn() throws GameActionException {
+        if(rc.getAllCheese() < 20) return;
+
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
         MapInfo[] infos = rc.senseNearbyMapInfos();
         MapLocation loc = infos[FastMath.rand256() % infos.length].getMapLocation();
         if(rc.canBuildRobot(loc)) rc.buildRobot(loc);
+    }
+
+    static public void tryAttackKitty() throws GameActionException {
+        for(RobotInfo r : rc.senseNearbyRobots()) {
+            if(r.getType() == UnitType.CAT) {
+                if(rc.canAttack(r.location, 5)) rc.attack(r.location, 5);
+            }
+        }
     }
 }

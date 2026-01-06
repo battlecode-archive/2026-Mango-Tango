@@ -60,7 +60,7 @@ public class Comms extends BaseRobot {
     {% endif %}
     {% endmacro %}
 
-    {% for entry in comms_model %}
+    {% for entry in commsModel %}
         {{ read_func(entry) }}
         {{ write_func(entry) }}
     {% endfor %}

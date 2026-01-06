@@ -10,7 +10,7 @@ public class Explore extends BaseRobot {
 
         // TODO: Employ a heuristic such as enemy territory or allies.
 
-        setExploreDirection(Direction.values()[FastMath.rand8()]);
+        setExploreDirection(Utils.moveableDirections[FastMath.rand8()]);
     }
 
     public static MapLocation getExploreTarget() throws GameActionException {

@@ -1,7 +1,7 @@
 package current;
 import battlecode.common.*;
 
-public class Pathing extends BaseRobot {
+public class BabyPathing extends BaseRobot {
 
     
     
@@ -606,7 +606,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 499 && bugPath499 != null && myloc.distanceSquaredTo(bugPath499) <= 2) {
                 Direction dir = myloc.directionTo(bugPath499);
-                if(canMove(bugPath499)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -615,7 +615,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 498 && bugPath498 != null && myloc.distanceSquaredTo(bugPath498) <= 2) {
                 Direction dir = myloc.directionTo(bugPath498);
-                if(canMove(bugPath498)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -624,7 +624,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 497 && bugPath497 != null && myloc.distanceSquaredTo(bugPath497) <= 2) {
                 Direction dir = myloc.directionTo(bugPath497);
-                if(canMove(bugPath497)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -633,7 +633,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 496 && bugPath496 != null && myloc.distanceSquaredTo(bugPath496) <= 2) {
                 Direction dir = myloc.directionTo(bugPath496);
-                if(canMove(bugPath496)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -642,7 +642,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 495 && bugPath495 != null && myloc.distanceSquaredTo(bugPath495) <= 2) {
                 Direction dir = myloc.directionTo(bugPath495);
-                if(canMove(bugPath495)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -651,7 +651,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 494 && bugPath494 != null && myloc.distanceSquaredTo(bugPath494) <= 2) {
                 Direction dir = myloc.directionTo(bugPath494);
-                if(canMove(bugPath494)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -660,7 +660,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 493 && bugPath493 != null && myloc.distanceSquaredTo(bugPath493) <= 2) {
                 Direction dir = myloc.directionTo(bugPath493);
-                if(canMove(bugPath493)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -669,7 +669,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 492 && bugPath492 != null && myloc.distanceSquaredTo(bugPath492) <= 2) {
                 Direction dir = myloc.directionTo(bugPath492);
-                if(canMove(bugPath492)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -678,7 +678,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 491 && bugPath491 != null && myloc.distanceSquaredTo(bugPath491) <= 2) {
                 Direction dir = myloc.directionTo(bugPath491);
-                if(canMove(bugPath491)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -687,7 +687,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 490 && bugPath490 != null && myloc.distanceSquaredTo(bugPath490) <= 2) {
                 Direction dir = myloc.directionTo(bugPath490);
-                if(canMove(bugPath490)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -696,7 +696,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 489 && bugPath489 != null && myloc.distanceSquaredTo(bugPath489) <= 2) {
                 Direction dir = myloc.directionTo(bugPath489);
-                if(canMove(bugPath489)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -705,7 +705,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 488 && bugPath488 != null && myloc.distanceSquaredTo(bugPath488) <= 2) {
                 Direction dir = myloc.directionTo(bugPath488);
-                if(canMove(bugPath488)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -714,7 +714,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 487 && bugPath487 != null && myloc.distanceSquaredTo(bugPath487) <= 2) {
                 Direction dir = myloc.directionTo(bugPath487);
-                if(canMove(bugPath487)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -723,7 +723,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 486 && bugPath486 != null && myloc.distanceSquaredTo(bugPath486) <= 2) {
                 Direction dir = myloc.directionTo(bugPath486);
-                if(canMove(bugPath486)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -732,7 +732,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 485 && bugPath485 != null && myloc.distanceSquaredTo(bugPath485) <= 2) {
                 Direction dir = myloc.directionTo(bugPath485);
-                if(canMove(bugPath485)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -741,7 +741,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 484 && bugPath484 != null && myloc.distanceSquaredTo(bugPath484) <= 2) {
                 Direction dir = myloc.directionTo(bugPath484);
-                if(canMove(bugPath484)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -750,7 +750,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 483 && bugPath483 != null && myloc.distanceSquaredTo(bugPath483) <= 2) {
                 Direction dir = myloc.directionTo(bugPath483);
-                if(canMove(bugPath483)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -759,7 +759,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 482 && bugPath482 != null && myloc.distanceSquaredTo(bugPath482) <= 2) {
                 Direction dir = myloc.directionTo(bugPath482);
-                if(canMove(bugPath482)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -768,7 +768,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 481 && bugPath481 != null && myloc.distanceSquaredTo(bugPath481) <= 2) {
                 Direction dir = myloc.directionTo(bugPath481);
-                if(canMove(bugPath481)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -777,7 +777,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 480 && bugPath480 != null && myloc.distanceSquaredTo(bugPath480) <= 2) {
                 Direction dir = myloc.directionTo(bugPath480);
-                if(canMove(bugPath480)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -786,7 +786,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 479 && bugPath479 != null && myloc.distanceSquaredTo(bugPath479) <= 2) {
                 Direction dir = myloc.directionTo(bugPath479);
-                if(canMove(bugPath479)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -795,7 +795,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 478 && bugPath478 != null && myloc.distanceSquaredTo(bugPath478) <= 2) {
                 Direction dir = myloc.directionTo(bugPath478);
-                if(canMove(bugPath478)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -804,7 +804,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 477 && bugPath477 != null && myloc.distanceSquaredTo(bugPath477) <= 2) {
                 Direction dir = myloc.directionTo(bugPath477);
-                if(canMove(bugPath477)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -813,7 +813,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 476 && bugPath476 != null && myloc.distanceSquaredTo(bugPath476) <= 2) {
                 Direction dir = myloc.directionTo(bugPath476);
-                if(canMove(bugPath476)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -822,7 +822,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 475 && bugPath475 != null && myloc.distanceSquaredTo(bugPath475) <= 2) {
                 Direction dir = myloc.directionTo(bugPath475);
-                if(canMove(bugPath475)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -831,7 +831,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 474 && bugPath474 != null && myloc.distanceSquaredTo(bugPath474) <= 2) {
                 Direction dir = myloc.directionTo(bugPath474);
-                if(canMove(bugPath474)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -840,7 +840,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 473 && bugPath473 != null && myloc.distanceSquaredTo(bugPath473) <= 2) {
                 Direction dir = myloc.directionTo(bugPath473);
-                if(canMove(bugPath473)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -849,7 +849,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 472 && bugPath472 != null && myloc.distanceSquaredTo(bugPath472) <= 2) {
                 Direction dir = myloc.directionTo(bugPath472);
-                if(canMove(bugPath472)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -858,7 +858,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 471 && bugPath471 != null && myloc.distanceSquaredTo(bugPath471) <= 2) {
                 Direction dir = myloc.directionTo(bugPath471);
-                if(canMove(bugPath471)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -867,7 +867,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 470 && bugPath470 != null && myloc.distanceSquaredTo(bugPath470) <= 2) {
                 Direction dir = myloc.directionTo(bugPath470);
-                if(canMove(bugPath470)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -876,7 +876,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 469 && bugPath469 != null && myloc.distanceSquaredTo(bugPath469) <= 2) {
                 Direction dir = myloc.directionTo(bugPath469);
-                if(canMove(bugPath469)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -885,7 +885,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 468 && bugPath468 != null && myloc.distanceSquaredTo(bugPath468) <= 2) {
                 Direction dir = myloc.directionTo(bugPath468);
-                if(canMove(bugPath468)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -894,7 +894,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 467 && bugPath467 != null && myloc.distanceSquaredTo(bugPath467) <= 2) {
                 Direction dir = myloc.directionTo(bugPath467);
-                if(canMove(bugPath467)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -903,7 +903,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 466 && bugPath466 != null && myloc.distanceSquaredTo(bugPath466) <= 2) {
                 Direction dir = myloc.directionTo(bugPath466);
-                if(canMove(bugPath466)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -912,7 +912,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 465 && bugPath465 != null && myloc.distanceSquaredTo(bugPath465) <= 2) {
                 Direction dir = myloc.directionTo(bugPath465);
-                if(canMove(bugPath465)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -921,7 +921,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 464 && bugPath464 != null && myloc.distanceSquaredTo(bugPath464) <= 2) {
                 Direction dir = myloc.directionTo(bugPath464);
-                if(canMove(bugPath464)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -930,7 +930,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 463 && bugPath463 != null && myloc.distanceSquaredTo(bugPath463) <= 2) {
                 Direction dir = myloc.directionTo(bugPath463);
-                if(canMove(bugPath463)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -939,7 +939,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 462 && bugPath462 != null && myloc.distanceSquaredTo(bugPath462) <= 2) {
                 Direction dir = myloc.directionTo(bugPath462);
-                if(canMove(bugPath462)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -948,7 +948,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 461 && bugPath461 != null && myloc.distanceSquaredTo(bugPath461) <= 2) {
                 Direction dir = myloc.directionTo(bugPath461);
-                if(canMove(bugPath461)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -957,7 +957,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 460 && bugPath460 != null && myloc.distanceSquaredTo(bugPath460) <= 2) {
                 Direction dir = myloc.directionTo(bugPath460);
-                if(canMove(bugPath460)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -966,7 +966,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 459 && bugPath459 != null && myloc.distanceSquaredTo(bugPath459) <= 2) {
                 Direction dir = myloc.directionTo(bugPath459);
-                if(canMove(bugPath459)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -975,7 +975,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 458 && bugPath458 != null && myloc.distanceSquaredTo(bugPath458) <= 2) {
                 Direction dir = myloc.directionTo(bugPath458);
-                if(canMove(bugPath458)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -984,7 +984,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 457 && bugPath457 != null && myloc.distanceSquaredTo(bugPath457) <= 2) {
                 Direction dir = myloc.directionTo(bugPath457);
-                if(canMove(bugPath457)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -993,7 +993,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 456 && bugPath456 != null && myloc.distanceSquaredTo(bugPath456) <= 2) {
                 Direction dir = myloc.directionTo(bugPath456);
-                if(canMove(bugPath456)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1002,7 +1002,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 455 && bugPath455 != null && myloc.distanceSquaredTo(bugPath455) <= 2) {
                 Direction dir = myloc.directionTo(bugPath455);
-                if(canMove(bugPath455)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1011,7 +1011,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 454 && bugPath454 != null && myloc.distanceSquaredTo(bugPath454) <= 2) {
                 Direction dir = myloc.directionTo(bugPath454);
-                if(canMove(bugPath454)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1020,7 +1020,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 453 && bugPath453 != null && myloc.distanceSquaredTo(bugPath453) <= 2) {
                 Direction dir = myloc.directionTo(bugPath453);
-                if(canMove(bugPath453)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1029,7 +1029,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 452 && bugPath452 != null && myloc.distanceSquaredTo(bugPath452) <= 2) {
                 Direction dir = myloc.directionTo(bugPath452);
-                if(canMove(bugPath452)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1038,7 +1038,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 451 && bugPath451 != null && myloc.distanceSquaredTo(bugPath451) <= 2) {
                 Direction dir = myloc.directionTo(bugPath451);
-                if(canMove(bugPath451)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1047,7 +1047,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 450 && bugPath450 != null && myloc.distanceSquaredTo(bugPath450) <= 2) {
                 Direction dir = myloc.directionTo(bugPath450);
-                if(canMove(bugPath450)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1056,7 +1056,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 449 && bugPath449 != null && myloc.distanceSquaredTo(bugPath449) <= 2) {
                 Direction dir = myloc.directionTo(bugPath449);
-                if(canMove(bugPath449)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1065,7 +1065,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 448 && bugPath448 != null && myloc.distanceSquaredTo(bugPath448) <= 2) {
                 Direction dir = myloc.directionTo(bugPath448);
-                if(canMove(bugPath448)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1074,7 +1074,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 447 && bugPath447 != null && myloc.distanceSquaredTo(bugPath447) <= 2) {
                 Direction dir = myloc.directionTo(bugPath447);
-                if(canMove(bugPath447)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1083,7 +1083,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 446 && bugPath446 != null && myloc.distanceSquaredTo(bugPath446) <= 2) {
                 Direction dir = myloc.directionTo(bugPath446);
-                if(canMove(bugPath446)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1092,7 +1092,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 445 && bugPath445 != null && myloc.distanceSquaredTo(bugPath445) <= 2) {
                 Direction dir = myloc.directionTo(bugPath445);
-                if(canMove(bugPath445)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1101,7 +1101,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 444 && bugPath444 != null && myloc.distanceSquaredTo(bugPath444) <= 2) {
                 Direction dir = myloc.directionTo(bugPath444);
-                if(canMove(bugPath444)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1110,7 +1110,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 443 && bugPath443 != null && myloc.distanceSquaredTo(bugPath443) <= 2) {
                 Direction dir = myloc.directionTo(bugPath443);
-                if(canMove(bugPath443)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1119,7 +1119,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 442 && bugPath442 != null && myloc.distanceSquaredTo(bugPath442) <= 2) {
                 Direction dir = myloc.directionTo(bugPath442);
-                if(canMove(bugPath442)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1128,7 +1128,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 441 && bugPath441 != null && myloc.distanceSquaredTo(bugPath441) <= 2) {
                 Direction dir = myloc.directionTo(bugPath441);
-                if(canMove(bugPath441)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1137,7 +1137,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 440 && bugPath440 != null && myloc.distanceSquaredTo(bugPath440) <= 2) {
                 Direction dir = myloc.directionTo(bugPath440);
-                if(canMove(bugPath440)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1146,7 +1146,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 439 && bugPath439 != null && myloc.distanceSquaredTo(bugPath439) <= 2) {
                 Direction dir = myloc.directionTo(bugPath439);
-                if(canMove(bugPath439)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1155,7 +1155,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 438 && bugPath438 != null && myloc.distanceSquaredTo(bugPath438) <= 2) {
                 Direction dir = myloc.directionTo(bugPath438);
-                if(canMove(bugPath438)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1164,7 +1164,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 437 && bugPath437 != null && myloc.distanceSquaredTo(bugPath437) <= 2) {
                 Direction dir = myloc.directionTo(bugPath437);
-                if(canMove(bugPath437)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1173,7 +1173,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 436 && bugPath436 != null && myloc.distanceSquaredTo(bugPath436) <= 2) {
                 Direction dir = myloc.directionTo(bugPath436);
-                if(canMove(bugPath436)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1182,7 +1182,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 435 && bugPath435 != null && myloc.distanceSquaredTo(bugPath435) <= 2) {
                 Direction dir = myloc.directionTo(bugPath435);
-                if(canMove(bugPath435)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1191,7 +1191,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 434 && bugPath434 != null && myloc.distanceSquaredTo(bugPath434) <= 2) {
                 Direction dir = myloc.directionTo(bugPath434);
-                if(canMove(bugPath434)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1200,7 +1200,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 433 && bugPath433 != null && myloc.distanceSquaredTo(bugPath433) <= 2) {
                 Direction dir = myloc.directionTo(bugPath433);
-                if(canMove(bugPath433)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1209,7 +1209,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 432 && bugPath432 != null && myloc.distanceSquaredTo(bugPath432) <= 2) {
                 Direction dir = myloc.directionTo(bugPath432);
-                if(canMove(bugPath432)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1218,7 +1218,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 431 && bugPath431 != null && myloc.distanceSquaredTo(bugPath431) <= 2) {
                 Direction dir = myloc.directionTo(bugPath431);
-                if(canMove(bugPath431)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1227,7 +1227,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 430 && bugPath430 != null && myloc.distanceSquaredTo(bugPath430) <= 2) {
                 Direction dir = myloc.directionTo(bugPath430);
-                if(canMove(bugPath430)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1236,7 +1236,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 429 && bugPath429 != null && myloc.distanceSquaredTo(bugPath429) <= 2) {
                 Direction dir = myloc.directionTo(bugPath429);
-                if(canMove(bugPath429)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1245,7 +1245,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 428 && bugPath428 != null && myloc.distanceSquaredTo(bugPath428) <= 2) {
                 Direction dir = myloc.directionTo(bugPath428);
-                if(canMove(bugPath428)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1254,7 +1254,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 427 && bugPath427 != null && myloc.distanceSquaredTo(bugPath427) <= 2) {
                 Direction dir = myloc.directionTo(bugPath427);
-                if(canMove(bugPath427)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1263,7 +1263,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 426 && bugPath426 != null && myloc.distanceSquaredTo(bugPath426) <= 2) {
                 Direction dir = myloc.directionTo(bugPath426);
-                if(canMove(bugPath426)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1272,7 +1272,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 425 && bugPath425 != null && myloc.distanceSquaredTo(bugPath425) <= 2) {
                 Direction dir = myloc.directionTo(bugPath425);
-                if(canMove(bugPath425)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1281,7 +1281,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 424 && bugPath424 != null && myloc.distanceSquaredTo(bugPath424) <= 2) {
                 Direction dir = myloc.directionTo(bugPath424);
-                if(canMove(bugPath424)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1290,7 +1290,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 423 && bugPath423 != null && myloc.distanceSquaredTo(bugPath423) <= 2) {
                 Direction dir = myloc.directionTo(bugPath423);
-                if(canMove(bugPath423)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1299,7 +1299,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 422 && bugPath422 != null && myloc.distanceSquaredTo(bugPath422) <= 2) {
                 Direction dir = myloc.directionTo(bugPath422);
-                if(canMove(bugPath422)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1308,7 +1308,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 421 && bugPath421 != null && myloc.distanceSquaredTo(bugPath421) <= 2) {
                 Direction dir = myloc.directionTo(bugPath421);
-                if(canMove(bugPath421)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1317,7 +1317,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 420 && bugPath420 != null && myloc.distanceSquaredTo(bugPath420) <= 2) {
                 Direction dir = myloc.directionTo(bugPath420);
-                if(canMove(bugPath420)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1326,7 +1326,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 419 && bugPath419 != null && myloc.distanceSquaredTo(bugPath419) <= 2) {
                 Direction dir = myloc.directionTo(bugPath419);
-                if(canMove(bugPath419)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1335,7 +1335,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 418 && bugPath418 != null && myloc.distanceSquaredTo(bugPath418) <= 2) {
                 Direction dir = myloc.directionTo(bugPath418);
-                if(canMove(bugPath418)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1344,7 +1344,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 417 && bugPath417 != null && myloc.distanceSquaredTo(bugPath417) <= 2) {
                 Direction dir = myloc.directionTo(bugPath417);
-                if(canMove(bugPath417)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1353,7 +1353,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 416 && bugPath416 != null && myloc.distanceSquaredTo(bugPath416) <= 2) {
                 Direction dir = myloc.directionTo(bugPath416);
-                if(canMove(bugPath416)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1362,7 +1362,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 415 && bugPath415 != null && myloc.distanceSquaredTo(bugPath415) <= 2) {
                 Direction dir = myloc.directionTo(bugPath415);
-                if(canMove(bugPath415)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1371,7 +1371,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 414 && bugPath414 != null && myloc.distanceSquaredTo(bugPath414) <= 2) {
                 Direction dir = myloc.directionTo(bugPath414);
-                if(canMove(bugPath414)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1380,7 +1380,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 413 && bugPath413 != null && myloc.distanceSquaredTo(bugPath413) <= 2) {
                 Direction dir = myloc.directionTo(bugPath413);
-                if(canMove(bugPath413)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1389,7 +1389,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 412 && bugPath412 != null && myloc.distanceSquaredTo(bugPath412) <= 2) {
                 Direction dir = myloc.directionTo(bugPath412);
-                if(canMove(bugPath412)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1398,7 +1398,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 411 && bugPath411 != null && myloc.distanceSquaredTo(bugPath411) <= 2) {
                 Direction dir = myloc.directionTo(bugPath411);
-                if(canMove(bugPath411)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1407,7 +1407,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 410 && bugPath410 != null && myloc.distanceSquaredTo(bugPath410) <= 2) {
                 Direction dir = myloc.directionTo(bugPath410);
-                if(canMove(bugPath410)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1416,7 +1416,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 409 && bugPath409 != null && myloc.distanceSquaredTo(bugPath409) <= 2) {
                 Direction dir = myloc.directionTo(bugPath409);
-                if(canMove(bugPath409)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1425,7 +1425,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 408 && bugPath408 != null && myloc.distanceSquaredTo(bugPath408) <= 2) {
                 Direction dir = myloc.directionTo(bugPath408);
-                if(canMove(bugPath408)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1434,7 +1434,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 407 && bugPath407 != null && myloc.distanceSquaredTo(bugPath407) <= 2) {
                 Direction dir = myloc.directionTo(bugPath407);
-                if(canMove(bugPath407)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1443,7 +1443,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 406 && bugPath406 != null && myloc.distanceSquaredTo(bugPath406) <= 2) {
                 Direction dir = myloc.directionTo(bugPath406);
-                if(canMove(bugPath406)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1452,7 +1452,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 405 && bugPath405 != null && myloc.distanceSquaredTo(bugPath405) <= 2) {
                 Direction dir = myloc.directionTo(bugPath405);
-                if(canMove(bugPath405)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1461,7 +1461,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 404 && bugPath404 != null && myloc.distanceSquaredTo(bugPath404) <= 2) {
                 Direction dir = myloc.directionTo(bugPath404);
-                if(canMove(bugPath404)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1470,7 +1470,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 403 && bugPath403 != null && myloc.distanceSquaredTo(bugPath403) <= 2) {
                 Direction dir = myloc.directionTo(bugPath403);
-                if(canMove(bugPath403)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1479,7 +1479,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 402 && bugPath402 != null && myloc.distanceSquaredTo(bugPath402) <= 2) {
                 Direction dir = myloc.directionTo(bugPath402);
-                if(canMove(bugPath402)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1488,7 +1488,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 401 && bugPath401 != null && myloc.distanceSquaredTo(bugPath401) <= 2) {
                 Direction dir = myloc.directionTo(bugPath401);
-                if(canMove(bugPath401)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1497,7 +1497,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 400 && bugPath400 != null && myloc.distanceSquaredTo(bugPath400) <= 2) {
                 Direction dir = myloc.directionTo(bugPath400);
-                if(canMove(bugPath400)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1506,7 +1506,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 399 && bugPath399 != null && myloc.distanceSquaredTo(bugPath399) <= 2) {
                 Direction dir = myloc.directionTo(bugPath399);
-                if(canMove(bugPath399)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1515,7 +1515,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 398 && bugPath398 != null && myloc.distanceSquaredTo(bugPath398) <= 2) {
                 Direction dir = myloc.directionTo(bugPath398);
-                if(canMove(bugPath398)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1524,7 +1524,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 397 && bugPath397 != null && myloc.distanceSquaredTo(bugPath397) <= 2) {
                 Direction dir = myloc.directionTo(bugPath397);
-                if(canMove(bugPath397)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1533,7 +1533,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 396 && bugPath396 != null && myloc.distanceSquaredTo(bugPath396) <= 2) {
                 Direction dir = myloc.directionTo(bugPath396);
-                if(canMove(bugPath396)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1542,7 +1542,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 395 && bugPath395 != null && myloc.distanceSquaredTo(bugPath395) <= 2) {
                 Direction dir = myloc.directionTo(bugPath395);
-                if(canMove(bugPath395)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1551,7 +1551,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 394 && bugPath394 != null && myloc.distanceSquaredTo(bugPath394) <= 2) {
                 Direction dir = myloc.directionTo(bugPath394);
-                if(canMove(bugPath394)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1560,7 +1560,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 393 && bugPath393 != null && myloc.distanceSquaredTo(bugPath393) <= 2) {
                 Direction dir = myloc.directionTo(bugPath393);
-                if(canMove(bugPath393)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1569,7 +1569,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 392 && bugPath392 != null && myloc.distanceSquaredTo(bugPath392) <= 2) {
                 Direction dir = myloc.directionTo(bugPath392);
-                if(canMove(bugPath392)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1578,7 +1578,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 391 && bugPath391 != null && myloc.distanceSquaredTo(bugPath391) <= 2) {
                 Direction dir = myloc.directionTo(bugPath391);
-                if(canMove(bugPath391)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1587,7 +1587,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 390 && bugPath390 != null && myloc.distanceSquaredTo(bugPath390) <= 2) {
                 Direction dir = myloc.directionTo(bugPath390);
-                if(canMove(bugPath390)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1596,7 +1596,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 389 && bugPath389 != null && myloc.distanceSquaredTo(bugPath389) <= 2) {
                 Direction dir = myloc.directionTo(bugPath389);
-                if(canMove(bugPath389)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1605,7 +1605,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 388 && bugPath388 != null && myloc.distanceSquaredTo(bugPath388) <= 2) {
                 Direction dir = myloc.directionTo(bugPath388);
-                if(canMove(bugPath388)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1614,7 +1614,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 387 && bugPath387 != null && myloc.distanceSquaredTo(bugPath387) <= 2) {
                 Direction dir = myloc.directionTo(bugPath387);
-                if(canMove(bugPath387)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1623,7 +1623,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 386 && bugPath386 != null && myloc.distanceSquaredTo(bugPath386) <= 2) {
                 Direction dir = myloc.directionTo(bugPath386);
-                if(canMove(bugPath386)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1632,7 +1632,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 385 && bugPath385 != null && myloc.distanceSquaredTo(bugPath385) <= 2) {
                 Direction dir = myloc.directionTo(bugPath385);
-                if(canMove(bugPath385)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1641,7 +1641,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 384 && bugPath384 != null && myloc.distanceSquaredTo(bugPath384) <= 2) {
                 Direction dir = myloc.directionTo(bugPath384);
-                if(canMove(bugPath384)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1650,7 +1650,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 383 && bugPath383 != null && myloc.distanceSquaredTo(bugPath383) <= 2) {
                 Direction dir = myloc.directionTo(bugPath383);
-                if(canMove(bugPath383)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1659,7 +1659,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 382 && bugPath382 != null && myloc.distanceSquaredTo(bugPath382) <= 2) {
                 Direction dir = myloc.directionTo(bugPath382);
-                if(canMove(bugPath382)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1668,7 +1668,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 381 && bugPath381 != null && myloc.distanceSquaredTo(bugPath381) <= 2) {
                 Direction dir = myloc.directionTo(bugPath381);
-                if(canMove(bugPath381)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1677,7 +1677,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 380 && bugPath380 != null && myloc.distanceSquaredTo(bugPath380) <= 2) {
                 Direction dir = myloc.directionTo(bugPath380);
-                if(canMove(bugPath380)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1686,7 +1686,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 379 && bugPath379 != null && myloc.distanceSquaredTo(bugPath379) <= 2) {
                 Direction dir = myloc.directionTo(bugPath379);
-                if(canMove(bugPath379)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1695,7 +1695,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 378 && bugPath378 != null && myloc.distanceSquaredTo(bugPath378) <= 2) {
                 Direction dir = myloc.directionTo(bugPath378);
-                if(canMove(bugPath378)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1704,7 +1704,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 377 && bugPath377 != null && myloc.distanceSquaredTo(bugPath377) <= 2) {
                 Direction dir = myloc.directionTo(bugPath377);
-                if(canMove(bugPath377)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1713,7 +1713,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 376 && bugPath376 != null && myloc.distanceSquaredTo(bugPath376) <= 2) {
                 Direction dir = myloc.directionTo(bugPath376);
-                if(canMove(bugPath376)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1722,7 +1722,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 375 && bugPath375 != null && myloc.distanceSquaredTo(bugPath375) <= 2) {
                 Direction dir = myloc.directionTo(bugPath375);
-                if(canMove(bugPath375)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1731,7 +1731,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 374 && bugPath374 != null && myloc.distanceSquaredTo(bugPath374) <= 2) {
                 Direction dir = myloc.directionTo(bugPath374);
-                if(canMove(bugPath374)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1740,7 +1740,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 373 && bugPath373 != null && myloc.distanceSquaredTo(bugPath373) <= 2) {
                 Direction dir = myloc.directionTo(bugPath373);
-                if(canMove(bugPath373)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1749,7 +1749,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 372 && bugPath372 != null && myloc.distanceSquaredTo(bugPath372) <= 2) {
                 Direction dir = myloc.directionTo(bugPath372);
-                if(canMove(bugPath372)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1758,7 +1758,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 371 && bugPath371 != null && myloc.distanceSquaredTo(bugPath371) <= 2) {
                 Direction dir = myloc.directionTo(bugPath371);
-                if(canMove(bugPath371)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1767,7 +1767,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 370 && bugPath370 != null && myloc.distanceSquaredTo(bugPath370) <= 2) {
                 Direction dir = myloc.directionTo(bugPath370);
-                if(canMove(bugPath370)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1776,7 +1776,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 369 && bugPath369 != null && myloc.distanceSquaredTo(bugPath369) <= 2) {
                 Direction dir = myloc.directionTo(bugPath369);
-                if(canMove(bugPath369)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1785,7 +1785,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 368 && bugPath368 != null && myloc.distanceSquaredTo(bugPath368) <= 2) {
                 Direction dir = myloc.directionTo(bugPath368);
-                if(canMove(bugPath368)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1794,7 +1794,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 367 && bugPath367 != null && myloc.distanceSquaredTo(bugPath367) <= 2) {
                 Direction dir = myloc.directionTo(bugPath367);
-                if(canMove(bugPath367)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1803,7 +1803,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 366 && bugPath366 != null && myloc.distanceSquaredTo(bugPath366) <= 2) {
                 Direction dir = myloc.directionTo(bugPath366);
-                if(canMove(bugPath366)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1812,7 +1812,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 365 && bugPath365 != null && myloc.distanceSquaredTo(bugPath365) <= 2) {
                 Direction dir = myloc.directionTo(bugPath365);
-                if(canMove(bugPath365)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1821,7 +1821,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 364 && bugPath364 != null && myloc.distanceSquaredTo(bugPath364) <= 2) {
                 Direction dir = myloc.directionTo(bugPath364);
-                if(canMove(bugPath364)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1830,7 +1830,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 363 && bugPath363 != null && myloc.distanceSquaredTo(bugPath363) <= 2) {
                 Direction dir = myloc.directionTo(bugPath363);
-                if(canMove(bugPath363)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1839,7 +1839,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 362 && bugPath362 != null && myloc.distanceSquaredTo(bugPath362) <= 2) {
                 Direction dir = myloc.directionTo(bugPath362);
-                if(canMove(bugPath362)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1848,7 +1848,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 361 && bugPath361 != null && myloc.distanceSquaredTo(bugPath361) <= 2) {
                 Direction dir = myloc.directionTo(bugPath361);
-                if(canMove(bugPath361)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1857,7 +1857,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 360 && bugPath360 != null && myloc.distanceSquaredTo(bugPath360) <= 2) {
                 Direction dir = myloc.directionTo(bugPath360);
-                if(canMove(bugPath360)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1866,7 +1866,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 359 && bugPath359 != null && myloc.distanceSquaredTo(bugPath359) <= 2) {
                 Direction dir = myloc.directionTo(bugPath359);
-                if(canMove(bugPath359)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1875,7 +1875,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 358 && bugPath358 != null && myloc.distanceSquaredTo(bugPath358) <= 2) {
                 Direction dir = myloc.directionTo(bugPath358);
-                if(canMove(bugPath358)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1884,7 +1884,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 357 && bugPath357 != null && myloc.distanceSquaredTo(bugPath357) <= 2) {
                 Direction dir = myloc.directionTo(bugPath357);
-                if(canMove(bugPath357)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1893,7 +1893,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 356 && bugPath356 != null && myloc.distanceSquaredTo(bugPath356) <= 2) {
                 Direction dir = myloc.directionTo(bugPath356);
-                if(canMove(bugPath356)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1902,7 +1902,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 355 && bugPath355 != null && myloc.distanceSquaredTo(bugPath355) <= 2) {
                 Direction dir = myloc.directionTo(bugPath355);
-                if(canMove(bugPath355)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1911,7 +1911,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 354 && bugPath354 != null && myloc.distanceSquaredTo(bugPath354) <= 2) {
                 Direction dir = myloc.directionTo(bugPath354);
-                if(canMove(bugPath354)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1920,7 +1920,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 353 && bugPath353 != null && myloc.distanceSquaredTo(bugPath353) <= 2) {
                 Direction dir = myloc.directionTo(bugPath353);
-                if(canMove(bugPath353)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1929,7 +1929,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 352 && bugPath352 != null && myloc.distanceSquaredTo(bugPath352) <= 2) {
                 Direction dir = myloc.directionTo(bugPath352);
-                if(canMove(bugPath352)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1938,7 +1938,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 351 && bugPath351 != null && myloc.distanceSquaredTo(bugPath351) <= 2) {
                 Direction dir = myloc.directionTo(bugPath351);
-                if(canMove(bugPath351)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1947,7 +1947,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 350 && bugPath350 != null && myloc.distanceSquaredTo(bugPath350) <= 2) {
                 Direction dir = myloc.directionTo(bugPath350);
-                if(canMove(bugPath350)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1956,7 +1956,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 349 && bugPath349 != null && myloc.distanceSquaredTo(bugPath349) <= 2) {
                 Direction dir = myloc.directionTo(bugPath349);
-                if(canMove(bugPath349)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1965,7 +1965,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 348 && bugPath348 != null && myloc.distanceSquaredTo(bugPath348) <= 2) {
                 Direction dir = myloc.directionTo(bugPath348);
-                if(canMove(bugPath348)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1974,7 +1974,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 347 && bugPath347 != null && myloc.distanceSquaredTo(bugPath347) <= 2) {
                 Direction dir = myloc.directionTo(bugPath347);
-                if(canMove(bugPath347)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1983,7 +1983,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 346 && bugPath346 != null && myloc.distanceSquaredTo(bugPath346) <= 2) {
                 Direction dir = myloc.directionTo(bugPath346);
-                if(canMove(bugPath346)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -1992,7 +1992,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 345 && bugPath345 != null && myloc.distanceSquaredTo(bugPath345) <= 2) {
                 Direction dir = myloc.directionTo(bugPath345);
-                if(canMove(bugPath345)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2001,7 +2001,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 344 && bugPath344 != null && myloc.distanceSquaredTo(bugPath344) <= 2) {
                 Direction dir = myloc.directionTo(bugPath344);
-                if(canMove(bugPath344)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2010,7 +2010,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 343 && bugPath343 != null && myloc.distanceSquaredTo(bugPath343) <= 2) {
                 Direction dir = myloc.directionTo(bugPath343);
-                if(canMove(bugPath343)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2019,7 +2019,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 342 && bugPath342 != null && myloc.distanceSquaredTo(bugPath342) <= 2) {
                 Direction dir = myloc.directionTo(bugPath342);
-                if(canMove(bugPath342)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2028,7 +2028,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 341 && bugPath341 != null && myloc.distanceSquaredTo(bugPath341) <= 2) {
                 Direction dir = myloc.directionTo(bugPath341);
-                if(canMove(bugPath341)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2037,7 +2037,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 340 && bugPath340 != null && myloc.distanceSquaredTo(bugPath340) <= 2) {
                 Direction dir = myloc.directionTo(bugPath340);
-                if(canMove(bugPath340)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2046,7 +2046,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 339 && bugPath339 != null && myloc.distanceSquaredTo(bugPath339) <= 2) {
                 Direction dir = myloc.directionTo(bugPath339);
-                if(canMove(bugPath339)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2055,7 +2055,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 338 && bugPath338 != null && myloc.distanceSquaredTo(bugPath338) <= 2) {
                 Direction dir = myloc.directionTo(bugPath338);
-                if(canMove(bugPath338)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2064,7 +2064,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 337 && bugPath337 != null && myloc.distanceSquaredTo(bugPath337) <= 2) {
                 Direction dir = myloc.directionTo(bugPath337);
-                if(canMove(bugPath337)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2073,7 +2073,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 336 && bugPath336 != null && myloc.distanceSquaredTo(bugPath336) <= 2) {
                 Direction dir = myloc.directionTo(bugPath336);
-                if(canMove(bugPath336)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2082,7 +2082,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 335 && bugPath335 != null && myloc.distanceSquaredTo(bugPath335) <= 2) {
                 Direction dir = myloc.directionTo(bugPath335);
-                if(canMove(bugPath335)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2091,7 +2091,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 334 && bugPath334 != null && myloc.distanceSquaredTo(bugPath334) <= 2) {
                 Direction dir = myloc.directionTo(bugPath334);
-                if(canMove(bugPath334)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2100,7 +2100,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 333 && bugPath333 != null && myloc.distanceSquaredTo(bugPath333) <= 2) {
                 Direction dir = myloc.directionTo(bugPath333);
-                if(canMove(bugPath333)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2109,7 +2109,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 332 && bugPath332 != null && myloc.distanceSquaredTo(bugPath332) <= 2) {
                 Direction dir = myloc.directionTo(bugPath332);
-                if(canMove(bugPath332)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2118,7 +2118,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 331 && bugPath331 != null && myloc.distanceSquaredTo(bugPath331) <= 2) {
                 Direction dir = myloc.directionTo(bugPath331);
-                if(canMove(bugPath331)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2127,7 +2127,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 330 && bugPath330 != null && myloc.distanceSquaredTo(bugPath330) <= 2) {
                 Direction dir = myloc.directionTo(bugPath330);
-                if(canMove(bugPath330)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2136,7 +2136,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 329 && bugPath329 != null && myloc.distanceSquaredTo(bugPath329) <= 2) {
                 Direction dir = myloc.directionTo(bugPath329);
-                if(canMove(bugPath329)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2145,7 +2145,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 328 && bugPath328 != null && myloc.distanceSquaredTo(bugPath328) <= 2) {
                 Direction dir = myloc.directionTo(bugPath328);
-                if(canMove(bugPath328)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2154,7 +2154,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 327 && bugPath327 != null && myloc.distanceSquaredTo(bugPath327) <= 2) {
                 Direction dir = myloc.directionTo(bugPath327);
-                if(canMove(bugPath327)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2163,7 +2163,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 326 && bugPath326 != null && myloc.distanceSquaredTo(bugPath326) <= 2) {
                 Direction dir = myloc.directionTo(bugPath326);
-                if(canMove(bugPath326)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2172,7 +2172,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 325 && bugPath325 != null && myloc.distanceSquaredTo(bugPath325) <= 2) {
                 Direction dir = myloc.directionTo(bugPath325);
-                if(canMove(bugPath325)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2181,7 +2181,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 324 && bugPath324 != null && myloc.distanceSquaredTo(bugPath324) <= 2) {
                 Direction dir = myloc.directionTo(bugPath324);
-                if(canMove(bugPath324)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2190,7 +2190,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 323 && bugPath323 != null && myloc.distanceSquaredTo(bugPath323) <= 2) {
                 Direction dir = myloc.directionTo(bugPath323);
-                if(canMove(bugPath323)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2199,7 +2199,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 322 && bugPath322 != null && myloc.distanceSquaredTo(bugPath322) <= 2) {
                 Direction dir = myloc.directionTo(bugPath322);
-                if(canMove(bugPath322)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2208,7 +2208,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 321 && bugPath321 != null && myloc.distanceSquaredTo(bugPath321) <= 2) {
                 Direction dir = myloc.directionTo(bugPath321);
-                if(canMove(bugPath321)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2217,7 +2217,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 320 && bugPath320 != null && myloc.distanceSquaredTo(bugPath320) <= 2) {
                 Direction dir = myloc.directionTo(bugPath320);
-                if(canMove(bugPath320)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2226,7 +2226,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 319 && bugPath319 != null && myloc.distanceSquaredTo(bugPath319) <= 2) {
                 Direction dir = myloc.directionTo(bugPath319);
-                if(canMove(bugPath319)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2235,7 +2235,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 318 && bugPath318 != null && myloc.distanceSquaredTo(bugPath318) <= 2) {
                 Direction dir = myloc.directionTo(bugPath318);
-                if(canMove(bugPath318)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2244,7 +2244,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 317 && bugPath317 != null && myloc.distanceSquaredTo(bugPath317) <= 2) {
                 Direction dir = myloc.directionTo(bugPath317);
-                if(canMove(bugPath317)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2253,7 +2253,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 316 && bugPath316 != null && myloc.distanceSquaredTo(bugPath316) <= 2) {
                 Direction dir = myloc.directionTo(bugPath316);
-                if(canMove(bugPath316)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2262,7 +2262,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 315 && bugPath315 != null && myloc.distanceSquaredTo(bugPath315) <= 2) {
                 Direction dir = myloc.directionTo(bugPath315);
-                if(canMove(bugPath315)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2271,7 +2271,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 314 && bugPath314 != null && myloc.distanceSquaredTo(bugPath314) <= 2) {
                 Direction dir = myloc.directionTo(bugPath314);
-                if(canMove(bugPath314)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2280,7 +2280,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 313 && bugPath313 != null && myloc.distanceSquaredTo(bugPath313) <= 2) {
                 Direction dir = myloc.directionTo(bugPath313);
-                if(canMove(bugPath313)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2289,7 +2289,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 312 && bugPath312 != null && myloc.distanceSquaredTo(bugPath312) <= 2) {
                 Direction dir = myloc.directionTo(bugPath312);
-                if(canMove(bugPath312)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2298,7 +2298,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 311 && bugPath311 != null && myloc.distanceSquaredTo(bugPath311) <= 2) {
                 Direction dir = myloc.directionTo(bugPath311);
-                if(canMove(bugPath311)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2307,7 +2307,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 310 && bugPath310 != null && myloc.distanceSquaredTo(bugPath310) <= 2) {
                 Direction dir = myloc.directionTo(bugPath310);
-                if(canMove(bugPath310)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2316,7 +2316,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 309 && bugPath309 != null && myloc.distanceSquaredTo(bugPath309) <= 2) {
                 Direction dir = myloc.directionTo(bugPath309);
-                if(canMove(bugPath309)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2325,7 +2325,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 308 && bugPath308 != null && myloc.distanceSquaredTo(bugPath308) <= 2) {
                 Direction dir = myloc.directionTo(bugPath308);
-                if(canMove(bugPath308)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2334,7 +2334,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 307 && bugPath307 != null && myloc.distanceSquaredTo(bugPath307) <= 2) {
                 Direction dir = myloc.directionTo(bugPath307);
-                if(canMove(bugPath307)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2343,7 +2343,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 306 && bugPath306 != null && myloc.distanceSquaredTo(bugPath306) <= 2) {
                 Direction dir = myloc.directionTo(bugPath306);
-                if(canMove(bugPath306)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2352,7 +2352,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 305 && bugPath305 != null && myloc.distanceSquaredTo(bugPath305) <= 2) {
                 Direction dir = myloc.directionTo(bugPath305);
-                if(canMove(bugPath305)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2361,7 +2361,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 304 && bugPath304 != null && myloc.distanceSquaredTo(bugPath304) <= 2) {
                 Direction dir = myloc.directionTo(bugPath304);
-                if(canMove(bugPath304)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2370,7 +2370,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 303 && bugPath303 != null && myloc.distanceSquaredTo(bugPath303) <= 2) {
                 Direction dir = myloc.directionTo(bugPath303);
-                if(canMove(bugPath303)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2379,7 +2379,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 302 && bugPath302 != null && myloc.distanceSquaredTo(bugPath302) <= 2) {
                 Direction dir = myloc.directionTo(bugPath302);
-                if(canMove(bugPath302)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2388,7 +2388,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 301 && bugPath301 != null && myloc.distanceSquaredTo(bugPath301) <= 2) {
                 Direction dir = myloc.directionTo(bugPath301);
-                if(canMove(bugPath301)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2397,7 +2397,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 300 && bugPath300 != null && myloc.distanceSquaredTo(bugPath300) <= 2) {
                 Direction dir = myloc.directionTo(bugPath300);
-                if(canMove(bugPath300)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2406,7 +2406,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 299 && bugPath299 != null && myloc.distanceSquaredTo(bugPath299) <= 2) {
                 Direction dir = myloc.directionTo(bugPath299);
-                if(canMove(bugPath299)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2415,7 +2415,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 298 && bugPath298 != null && myloc.distanceSquaredTo(bugPath298) <= 2) {
                 Direction dir = myloc.directionTo(bugPath298);
-                if(canMove(bugPath298)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2424,7 +2424,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 297 && bugPath297 != null && myloc.distanceSquaredTo(bugPath297) <= 2) {
                 Direction dir = myloc.directionTo(bugPath297);
-                if(canMove(bugPath297)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2433,7 +2433,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 296 && bugPath296 != null && myloc.distanceSquaredTo(bugPath296) <= 2) {
                 Direction dir = myloc.directionTo(bugPath296);
-                if(canMove(bugPath296)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2442,7 +2442,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 295 && bugPath295 != null && myloc.distanceSquaredTo(bugPath295) <= 2) {
                 Direction dir = myloc.directionTo(bugPath295);
-                if(canMove(bugPath295)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2451,7 +2451,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 294 && bugPath294 != null && myloc.distanceSquaredTo(bugPath294) <= 2) {
                 Direction dir = myloc.directionTo(bugPath294);
-                if(canMove(bugPath294)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2460,7 +2460,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 293 && bugPath293 != null && myloc.distanceSquaredTo(bugPath293) <= 2) {
                 Direction dir = myloc.directionTo(bugPath293);
-                if(canMove(bugPath293)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2469,7 +2469,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 292 && bugPath292 != null && myloc.distanceSquaredTo(bugPath292) <= 2) {
                 Direction dir = myloc.directionTo(bugPath292);
-                if(canMove(bugPath292)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2478,7 +2478,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 291 && bugPath291 != null && myloc.distanceSquaredTo(bugPath291) <= 2) {
                 Direction dir = myloc.directionTo(bugPath291);
-                if(canMove(bugPath291)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2487,7 +2487,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 290 && bugPath290 != null && myloc.distanceSquaredTo(bugPath290) <= 2) {
                 Direction dir = myloc.directionTo(bugPath290);
-                if(canMove(bugPath290)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2496,7 +2496,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 289 && bugPath289 != null && myloc.distanceSquaredTo(bugPath289) <= 2) {
                 Direction dir = myloc.directionTo(bugPath289);
-                if(canMove(bugPath289)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2505,7 +2505,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 288 && bugPath288 != null && myloc.distanceSquaredTo(bugPath288) <= 2) {
                 Direction dir = myloc.directionTo(bugPath288);
-                if(canMove(bugPath288)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2514,7 +2514,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 287 && bugPath287 != null && myloc.distanceSquaredTo(bugPath287) <= 2) {
                 Direction dir = myloc.directionTo(bugPath287);
-                if(canMove(bugPath287)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2523,7 +2523,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 286 && bugPath286 != null && myloc.distanceSquaredTo(bugPath286) <= 2) {
                 Direction dir = myloc.directionTo(bugPath286);
-                if(canMove(bugPath286)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2532,7 +2532,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 285 && bugPath285 != null && myloc.distanceSquaredTo(bugPath285) <= 2) {
                 Direction dir = myloc.directionTo(bugPath285);
-                if(canMove(bugPath285)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2541,7 +2541,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 284 && bugPath284 != null && myloc.distanceSquaredTo(bugPath284) <= 2) {
                 Direction dir = myloc.directionTo(bugPath284);
-                if(canMove(bugPath284)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2550,7 +2550,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 283 && bugPath283 != null && myloc.distanceSquaredTo(bugPath283) <= 2) {
                 Direction dir = myloc.directionTo(bugPath283);
-                if(canMove(bugPath283)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2559,7 +2559,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 282 && bugPath282 != null && myloc.distanceSquaredTo(bugPath282) <= 2) {
                 Direction dir = myloc.directionTo(bugPath282);
-                if(canMove(bugPath282)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2568,7 +2568,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 281 && bugPath281 != null && myloc.distanceSquaredTo(bugPath281) <= 2) {
                 Direction dir = myloc.directionTo(bugPath281);
-                if(canMove(bugPath281)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2577,7 +2577,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 280 && bugPath280 != null && myloc.distanceSquaredTo(bugPath280) <= 2) {
                 Direction dir = myloc.directionTo(bugPath280);
-                if(canMove(bugPath280)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2586,7 +2586,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 279 && bugPath279 != null && myloc.distanceSquaredTo(bugPath279) <= 2) {
                 Direction dir = myloc.directionTo(bugPath279);
-                if(canMove(bugPath279)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2595,7 +2595,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 278 && bugPath278 != null && myloc.distanceSquaredTo(bugPath278) <= 2) {
                 Direction dir = myloc.directionTo(bugPath278);
-                if(canMove(bugPath278)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2604,7 +2604,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 277 && bugPath277 != null && myloc.distanceSquaredTo(bugPath277) <= 2) {
                 Direction dir = myloc.directionTo(bugPath277);
-                if(canMove(bugPath277)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2613,7 +2613,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 276 && bugPath276 != null && myloc.distanceSquaredTo(bugPath276) <= 2) {
                 Direction dir = myloc.directionTo(bugPath276);
-                if(canMove(bugPath276)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2622,7 +2622,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 275 && bugPath275 != null && myloc.distanceSquaredTo(bugPath275) <= 2) {
                 Direction dir = myloc.directionTo(bugPath275);
-                if(canMove(bugPath275)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2631,7 +2631,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 274 && bugPath274 != null && myloc.distanceSquaredTo(bugPath274) <= 2) {
                 Direction dir = myloc.directionTo(bugPath274);
-                if(canMove(bugPath274)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2640,7 +2640,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 273 && bugPath273 != null && myloc.distanceSquaredTo(bugPath273) <= 2) {
                 Direction dir = myloc.directionTo(bugPath273);
-                if(canMove(bugPath273)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2649,7 +2649,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 272 && bugPath272 != null && myloc.distanceSquaredTo(bugPath272) <= 2) {
                 Direction dir = myloc.directionTo(bugPath272);
-                if(canMove(bugPath272)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2658,7 +2658,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 271 && bugPath271 != null && myloc.distanceSquaredTo(bugPath271) <= 2) {
                 Direction dir = myloc.directionTo(bugPath271);
-                if(canMove(bugPath271)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2667,7 +2667,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 270 && bugPath270 != null && myloc.distanceSquaredTo(bugPath270) <= 2) {
                 Direction dir = myloc.directionTo(bugPath270);
-                if(canMove(bugPath270)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2676,7 +2676,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 269 && bugPath269 != null && myloc.distanceSquaredTo(bugPath269) <= 2) {
                 Direction dir = myloc.directionTo(bugPath269);
-                if(canMove(bugPath269)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2685,7 +2685,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 268 && bugPath268 != null && myloc.distanceSquaredTo(bugPath268) <= 2) {
                 Direction dir = myloc.directionTo(bugPath268);
-                if(canMove(bugPath268)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2694,7 +2694,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 267 && bugPath267 != null && myloc.distanceSquaredTo(bugPath267) <= 2) {
                 Direction dir = myloc.directionTo(bugPath267);
-                if(canMove(bugPath267)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2703,7 +2703,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 266 && bugPath266 != null && myloc.distanceSquaredTo(bugPath266) <= 2) {
                 Direction dir = myloc.directionTo(bugPath266);
-                if(canMove(bugPath266)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2712,7 +2712,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 265 && bugPath265 != null && myloc.distanceSquaredTo(bugPath265) <= 2) {
                 Direction dir = myloc.directionTo(bugPath265);
-                if(canMove(bugPath265)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2721,7 +2721,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 264 && bugPath264 != null && myloc.distanceSquaredTo(bugPath264) <= 2) {
                 Direction dir = myloc.directionTo(bugPath264);
-                if(canMove(bugPath264)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2730,7 +2730,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 263 && bugPath263 != null && myloc.distanceSquaredTo(bugPath263) <= 2) {
                 Direction dir = myloc.directionTo(bugPath263);
-                if(canMove(bugPath263)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2739,7 +2739,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 262 && bugPath262 != null && myloc.distanceSquaredTo(bugPath262) <= 2) {
                 Direction dir = myloc.directionTo(bugPath262);
-                if(canMove(bugPath262)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2748,7 +2748,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 261 && bugPath261 != null && myloc.distanceSquaredTo(bugPath261) <= 2) {
                 Direction dir = myloc.directionTo(bugPath261);
-                if(canMove(bugPath261)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2757,7 +2757,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 260 && bugPath260 != null && myloc.distanceSquaredTo(bugPath260) <= 2) {
                 Direction dir = myloc.directionTo(bugPath260);
-                if(canMove(bugPath260)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2766,7 +2766,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 259 && bugPath259 != null && myloc.distanceSquaredTo(bugPath259) <= 2) {
                 Direction dir = myloc.directionTo(bugPath259);
-                if(canMove(bugPath259)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2775,7 +2775,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 258 && bugPath258 != null && myloc.distanceSquaredTo(bugPath258) <= 2) {
                 Direction dir = myloc.directionTo(bugPath258);
-                if(canMove(bugPath258)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2784,7 +2784,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 257 && bugPath257 != null && myloc.distanceSquaredTo(bugPath257) <= 2) {
                 Direction dir = myloc.directionTo(bugPath257);
-                if(canMove(bugPath257)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2793,7 +2793,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 256 && bugPath256 != null && myloc.distanceSquaredTo(bugPath256) <= 2) {
                 Direction dir = myloc.directionTo(bugPath256);
-                if(canMove(bugPath256)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2802,7 +2802,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 255 && bugPath255 != null && myloc.distanceSquaredTo(bugPath255) <= 2) {
                 Direction dir = myloc.directionTo(bugPath255);
-                if(canMove(bugPath255)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2811,7 +2811,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 254 && bugPath254 != null && myloc.distanceSquaredTo(bugPath254) <= 2) {
                 Direction dir = myloc.directionTo(bugPath254);
-                if(canMove(bugPath254)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2820,7 +2820,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 253 && bugPath253 != null && myloc.distanceSquaredTo(bugPath253) <= 2) {
                 Direction dir = myloc.directionTo(bugPath253);
-                if(canMove(bugPath253)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2829,7 +2829,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 252 && bugPath252 != null && myloc.distanceSquaredTo(bugPath252) <= 2) {
                 Direction dir = myloc.directionTo(bugPath252);
-                if(canMove(bugPath252)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2838,7 +2838,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 251 && bugPath251 != null && myloc.distanceSquaredTo(bugPath251) <= 2) {
                 Direction dir = myloc.directionTo(bugPath251);
-                if(canMove(bugPath251)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2847,7 +2847,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 250 && bugPath250 != null && myloc.distanceSquaredTo(bugPath250) <= 2) {
                 Direction dir = myloc.directionTo(bugPath250);
-                if(canMove(bugPath250)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2856,7 +2856,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 249 && bugPath249 != null && myloc.distanceSquaredTo(bugPath249) <= 2) {
                 Direction dir = myloc.directionTo(bugPath249);
-                if(canMove(bugPath249)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2865,7 +2865,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 248 && bugPath248 != null && myloc.distanceSquaredTo(bugPath248) <= 2) {
                 Direction dir = myloc.directionTo(bugPath248);
-                if(canMove(bugPath248)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2874,7 +2874,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 247 && bugPath247 != null && myloc.distanceSquaredTo(bugPath247) <= 2) {
                 Direction dir = myloc.directionTo(bugPath247);
-                if(canMove(bugPath247)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2883,7 +2883,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 246 && bugPath246 != null && myloc.distanceSquaredTo(bugPath246) <= 2) {
                 Direction dir = myloc.directionTo(bugPath246);
-                if(canMove(bugPath246)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2892,7 +2892,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 245 && bugPath245 != null && myloc.distanceSquaredTo(bugPath245) <= 2) {
                 Direction dir = myloc.directionTo(bugPath245);
-                if(canMove(bugPath245)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2901,7 +2901,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 244 && bugPath244 != null && myloc.distanceSquaredTo(bugPath244) <= 2) {
                 Direction dir = myloc.directionTo(bugPath244);
-                if(canMove(bugPath244)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2910,7 +2910,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 243 && bugPath243 != null && myloc.distanceSquaredTo(bugPath243) <= 2) {
                 Direction dir = myloc.directionTo(bugPath243);
-                if(canMove(bugPath243)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2919,7 +2919,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 242 && bugPath242 != null && myloc.distanceSquaredTo(bugPath242) <= 2) {
                 Direction dir = myloc.directionTo(bugPath242);
-                if(canMove(bugPath242)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2928,7 +2928,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 241 && bugPath241 != null && myloc.distanceSquaredTo(bugPath241) <= 2) {
                 Direction dir = myloc.directionTo(bugPath241);
-                if(canMove(bugPath241)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2937,7 +2937,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 240 && bugPath240 != null && myloc.distanceSquaredTo(bugPath240) <= 2) {
                 Direction dir = myloc.directionTo(bugPath240);
-                if(canMove(bugPath240)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2946,7 +2946,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 239 && bugPath239 != null && myloc.distanceSquaredTo(bugPath239) <= 2) {
                 Direction dir = myloc.directionTo(bugPath239);
-                if(canMove(bugPath239)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2955,7 +2955,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 238 && bugPath238 != null && myloc.distanceSquaredTo(bugPath238) <= 2) {
                 Direction dir = myloc.directionTo(bugPath238);
-                if(canMove(bugPath238)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2964,7 +2964,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 237 && bugPath237 != null && myloc.distanceSquaredTo(bugPath237) <= 2) {
                 Direction dir = myloc.directionTo(bugPath237);
-                if(canMove(bugPath237)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2973,7 +2973,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 236 && bugPath236 != null && myloc.distanceSquaredTo(bugPath236) <= 2) {
                 Direction dir = myloc.directionTo(bugPath236);
-                if(canMove(bugPath236)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2982,7 +2982,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 235 && bugPath235 != null && myloc.distanceSquaredTo(bugPath235) <= 2) {
                 Direction dir = myloc.directionTo(bugPath235);
-                if(canMove(bugPath235)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -2991,7 +2991,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 234 && bugPath234 != null && myloc.distanceSquaredTo(bugPath234) <= 2) {
                 Direction dir = myloc.directionTo(bugPath234);
-                if(canMove(bugPath234)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3000,7 +3000,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 233 && bugPath233 != null && myloc.distanceSquaredTo(bugPath233) <= 2) {
                 Direction dir = myloc.directionTo(bugPath233);
-                if(canMove(bugPath233)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3009,7 +3009,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 232 && bugPath232 != null && myloc.distanceSquaredTo(bugPath232) <= 2) {
                 Direction dir = myloc.directionTo(bugPath232);
-                if(canMove(bugPath232)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3018,7 +3018,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 231 && bugPath231 != null && myloc.distanceSquaredTo(bugPath231) <= 2) {
                 Direction dir = myloc.directionTo(bugPath231);
-                if(canMove(bugPath231)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3027,7 +3027,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 230 && bugPath230 != null && myloc.distanceSquaredTo(bugPath230) <= 2) {
                 Direction dir = myloc.directionTo(bugPath230);
-                if(canMove(bugPath230)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3036,7 +3036,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 229 && bugPath229 != null && myloc.distanceSquaredTo(bugPath229) <= 2) {
                 Direction dir = myloc.directionTo(bugPath229);
-                if(canMove(bugPath229)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3045,7 +3045,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 228 && bugPath228 != null && myloc.distanceSquaredTo(bugPath228) <= 2) {
                 Direction dir = myloc.directionTo(bugPath228);
-                if(canMove(bugPath228)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3054,7 +3054,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 227 && bugPath227 != null && myloc.distanceSquaredTo(bugPath227) <= 2) {
                 Direction dir = myloc.directionTo(bugPath227);
-                if(canMove(bugPath227)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3063,7 +3063,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 226 && bugPath226 != null && myloc.distanceSquaredTo(bugPath226) <= 2) {
                 Direction dir = myloc.directionTo(bugPath226);
-                if(canMove(bugPath226)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3072,7 +3072,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 225 && bugPath225 != null && myloc.distanceSquaredTo(bugPath225) <= 2) {
                 Direction dir = myloc.directionTo(bugPath225);
-                if(canMove(bugPath225)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3081,7 +3081,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 224 && bugPath224 != null && myloc.distanceSquaredTo(bugPath224) <= 2) {
                 Direction dir = myloc.directionTo(bugPath224);
-                if(canMove(bugPath224)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3090,7 +3090,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 223 && bugPath223 != null && myloc.distanceSquaredTo(bugPath223) <= 2) {
                 Direction dir = myloc.directionTo(bugPath223);
-                if(canMove(bugPath223)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3099,7 +3099,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 222 && bugPath222 != null && myloc.distanceSquaredTo(bugPath222) <= 2) {
                 Direction dir = myloc.directionTo(bugPath222);
-                if(canMove(bugPath222)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3108,7 +3108,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 221 && bugPath221 != null && myloc.distanceSquaredTo(bugPath221) <= 2) {
                 Direction dir = myloc.directionTo(bugPath221);
-                if(canMove(bugPath221)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3117,7 +3117,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 220 && bugPath220 != null && myloc.distanceSquaredTo(bugPath220) <= 2) {
                 Direction dir = myloc.directionTo(bugPath220);
-                if(canMove(bugPath220)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3126,7 +3126,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 219 && bugPath219 != null && myloc.distanceSquaredTo(bugPath219) <= 2) {
                 Direction dir = myloc.directionTo(bugPath219);
-                if(canMove(bugPath219)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3135,7 +3135,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 218 && bugPath218 != null && myloc.distanceSquaredTo(bugPath218) <= 2) {
                 Direction dir = myloc.directionTo(bugPath218);
-                if(canMove(bugPath218)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3144,7 +3144,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 217 && bugPath217 != null && myloc.distanceSquaredTo(bugPath217) <= 2) {
                 Direction dir = myloc.directionTo(bugPath217);
-                if(canMove(bugPath217)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3153,7 +3153,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 216 && bugPath216 != null && myloc.distanceSquaredTo(bugPath216) <= 2) {
                 Direction dir = myloc.directionTo(bugPath216);
-                if(canMove(bugPath216)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3162,7 +3162,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 215 && bugPath215 != null && myloc.distanceSquaredTo(bugPath215) <= 2) {
                 Direction dir = myloc.directionTo(bugPath215);
-                if(canMove(bugPath215)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3171,7 +3171,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 214 && bugPath214 != null && myloc.distanceSquaredTo(bugPath214) <= 2) {
                 Direction dir = myloc.directionTo(bugPath214);
-                if(canMove(bugPath214)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3180,7 +3180,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 213 && bugPath213 != null && myloc.distanceSquaredTo(bugPath213) <= 2) {
                 Direction dir = myloc.directionTo(bugPath213);
-                if(canMove(bugPath213)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3189,7 +3189,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 212 && bugPath212 != null && myloc.distanceSquaredTo(bugPath212) <= 2) {
                 Direction dir = myloc.directionTo(bugPath212);
-                if(canMove(bugPath212)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3198,7 +3198,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 211 && bugPath211 != null && myloc.distanceSquaredTo(bugPath211) <= 2) {
                 Direction dir = myloc.directionTo(bugPath211);
-                if(canMove(bugPath211)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3207,7 +3207,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 210 && bugPath210 != null && myloc.distanceSquaredTo(bugPath210) <= 2) {
                 Direction dir = myloc.directionTo(bugPath210);
-                if(canMove(bugPath210)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3216,7 +3216,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 209 && bugPath209 != null && myloc.distanceSquaredTo(bugPath209) <= 2) {
                 Direction dir = myloc.directionTo(bugPath209);
-                if(canMove(bugPath209)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3225,7 +3225,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 208 && bugPath208 != null && myloc.distanceSquaredTo(bugPath208) <= 2) {
                 Direction dir = myloc.directionTo(bugPath208);
-                if(canMove(bugPath208)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3234,7 +3234,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 207 && bugPath207 != null && myloc.distanceSquaredTo(bugPath207) <= 2) {
                 Direction dir = myloc.directionTo(bugPath207);
-                if(canMove(bugPath207)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3243,7 +3243,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 206 && bugPath206 != null && myloc.distanceSquaredTo(bugPath206) <= 2) {
                 Direction dir = myloc.directionTo(bugPath206);
-                if(canMove(bugPath206)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3252,7 +3252,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 205 && bugPath205 != null && myloc.distanceSquaredTo(bugPath205) <= 2) {
                 Direction dir = myloc.directionTo(bugPath205);
-                if(canMove(bugPath205)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3261,7 +3261,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 204 && bugPath204 != null && myloc.distanceSquaredTo(bugPath204) <= 2) {
                 Direction dir = myloc.directionTo(bugPath204);
-                if(canMove(bugPath204)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3270,7 +3270,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 203 && bugPath203 != null && myloc.distanceSquaredTo(bugPath203) <= 2) {
                 Direction dir = myloc.directionTo(bugPath203);
-                if(canMove(bugPath203)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3279,7 +3279,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 202 && bugPath202 != null && myloc.distanceSquaredTo(bugPath202) <= 2) {
                 Direction dir = myloc.directionTo(bugPath202);
-                if(canMove(bugPath202)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3288,7 +3288,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 201 && bugPath201 != null && myloc.distanceSquaredTo(bugPath201) <= 2) {
                 Direction dir = myloc.directionTo(bugPath201);
-                if(canMove(bugPath201)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3297,7 +3297,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 200 && bugPath200 != null && myloc.distanceSquaredTo(bugPath200) <= 2) {
                 Direction dir = myloc.directionTo(bugPath200);
-                if(canMove(bugPath200)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3306,7 +3306,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 199 && bugPath199 != null && myloc.distanceSquaredTo(bugPath199) <= 2) {
                 Direction dir = myloc.directionTo(bugPath199);
-                if(canMove(bugPath199)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3315,7 +3315,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 198 && bugPath198 != null && myloc.distanceSquaredTo(bugPath198) <= 2) {
                 Direction dir = myloc.directionTo(bugPath198);
-                if(canMove(bugPath198)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3324,7 +3324,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 197 && bugPath197 != null && myloc.distanceSquaredTo(bugPath197) <= 2) {
                 Direction dir = myloc.directionTo(bugPath197);
-                if(canMove(bugPath197)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3333,7 +3333,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 196 && bugPath196 != null && myloc.distanceSquaredTo(bugPath196) <= 2) {
                 Direction dir = myloc.directionTo(bugPath196);
-                if(canMove(bugPath196)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3342,7 +3342,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 195 && bugPath195 != null && myloc.distanceSquaredTo(bugPath195) <= 2) {
                 Direction dir = myloc.directionTo(bugPath195);
-                if(canMove(bugPath195)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3351,7 +3351,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 194 && bugPath194 != null && myloc.distanceSquaredTo(bugPath194) <= 2) {
                 Direction dir = myloc.directionTo(bugPath194);
-                if(canMove(bugPath194)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3360,7 +3360,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 193 && bugPath193 != null && myloc.distanceSquaredTo(bugPath193) <= 2) {
                 Direction dir = myloc.directionTo(bugPath193);
-                if(canMove(bugPath193)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3369,7 +3369,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 192 && bugPath192 != null && myloc.distanceSquaredTo(bugPath192) <= 2) {
                 Direction dir = myloc.directionTo(bugPath192);
-                if(canMove(bugPath192)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3378,7 +3378,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 191 && bugPath191 != null && myloc.distanceSquaredTo(bugPath191) <= 2) {
                 Direction dir = myloc.directionTo(bugPath191);
-                if(canMove(bugPath191)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3387,7 +3387,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 190 && bugPath190 != null && myloc.distanceSquaredTo(bugPath190) <= 2) {
                 Direction dir = myloc.directionTo(bugPath190);
-                if(canMove(bugPath190)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3396,7 +3396,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 189 && bugPath189 != null && myloc.distanceSquaredTo(bugPath189) <= 2) {
                 Direction dir = myloc.directionTo(bugPath189);
-                if(canMove(bugPath189)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3405,7 +3405,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 188 && bugPath188 != null && myloc.distanceSquaredTo(bugPath188) <= 2) {
                 Direction dir = myloc.directionTo(bugPath188);
-                if(canMove(bugPath188)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3414,7 +3414,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 187 && bugPath187 != null && myloc.distanceSquaredTo(bugPath187) <= 2) {
                 Direction dir = myloc.directionTo(bugPath187);
-                if(canMove(bugPath187)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3423,7 +3423,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 186 && bugPath186 != null && myloc.distanceSquaredTo(bugPath186) <= 2) {
                 Direction dir = myloc.directionTo(bugPath186);
-                if(canMove(bugPath186)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3432,7 +3432,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 185 && bugPath185 != null && myloc.distanceSquaredTo(bugPath185) <= 2) {
                 Direction dir = myloc.directionTo(bugPath185);
-                if(canMove(bugPath185)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3441,7 +3441,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 184 && bugPath184 != null && myloc.distanceSquaredTo(bugPath184) <= 2) {
                 Direction dir = myloc.directionTo(bugPath184);
-                if(canMove(bugPath184)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3450,7 +3450,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 183 && bugPath183 != null && myloc.distanceSquaredTo(bugPath183) <= 2) {
                 Direction dir = myloc.directionTo(bugPath183);
-                if(canMove(bugPath183)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3459,7 +3459,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 182 && bugPath182 != null && myloc.distanceSquaredTo(bugPath182) <= 2) {
                 Direction dir = myloc.directionTo(bugPath182);
-                if(canMove(bugPath182)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3468,7 +3468,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 181 && bugPath181 != null && myloc.distanceSquaredTo(bugPath181) <= 2) {
                 Direction dir = myloc.directionTo(bugPath181);
-                if(canMove(bugPath181)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3477,7 +3477,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 180 && bugPath180 != null && myloc.distanceSquaredTo(bugPath180) <= 2) {
                 Direction dir = myloc.directionTo(bugPath180);
-                if(canMove(bugPath180)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3486,7 +3486,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 179 && bugPath179 != null && myloc.distanceSquaredTo(bugPath179) <= 2) {
                 Direction dir = myloc.directionTo(bugPath179);
-                if(canMove(bugPath179)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3495,7 +3495,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 178 && bugPath178 != null && myloc.distanceSquaredTo(bugPath178) <= 2) {
                 Direction dir = myloc.directionTo(bugPath178);
-                if(canMove(bugPath178)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3504,7 +3504,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 177 && bugPath177 != null && myloc.distanceSquaredTo(bugPath177) <= 2) {
                 Direction dir = myloc.directionTo(bugPath177);
-                if(canMove(bugPath177)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3513,7 +3513,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 176 && bugPath176 != null && myloc.distanceSquaredTo(bugPath176) <= 2) {
                 Direction dir = myloc.directionTo(bugPath176);
-                if(canMove(bugPath176)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3522,7 +3522,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 175 && bugPath175 != null && myloc.distanceSquaredTo(bugPath175) <= 2) {
                 Direction dir = myloc.directionTo(bugPath175);
-                if(canMove(bugPath175)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3531,7 +3531,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 174 && bugPath174 != null && myloc.distanceSquaredTo(bugPath174) <= 2) {
                 Direction dir = myloc.directionTo(bugPath174);
-                if(canMove(bugPath174)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3540,7 +3540,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 173 && bugPath173 != null && myloc.distanceSquaredTo(bugPath173) <= 2) {
                 Direction dir = myloc.directionTo(bugPath173);
-                if(canMove(bugPath173)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3549,7 +3549,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 172 && bugPath172 != null && myloc.distanceSquaredTo(bugPath172) <= 2) {
                 Direction dir = myloc.directionTo(bugPath172);
-                if(canMove(bugPath172)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3558,7 +3558,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 171 && bugPath171 != null && myloc.distanceSquaredTo(bugPath171) <= 2) {
                 Direction dir = myloc.directionTo(bugPath171);
-                if(canMove(bugPath171)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3567,7 +3567,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 170 && bugPath170 != null && myloc.distanceSquaredTo(bugPath170) <= 2) {
                 Direction dir = myloc.directionTo(bugPath170);
-                if(canMove(bugPath170)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3576,7 +3576,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 169 && bugPath169 != null && myloc.distanceSquaredTo(bugPath169) <= 2) {
                 Direction dir = myloc.directionTo(bugPath169);
-                if(canMove(bugPath169)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3585,7 +3585,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 168 && bugPath168 != null && myloc.distanceSquaredTo(bugPath168) <= 2) {
                 Direction dir = myloc.directionTo(bugPath168);
-                if(canMove(bugPath168)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3594,7 +3594,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 167 && bugPath167 != null && myloc.distanceSquaredTo(bugPath167) <= 2) {
                 Direction dir = myloc.directionTo(bugPath167);
-                if(canMove(bugPath167)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3603,7 +3603,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 166 && bugPath166 != null && myloc.distanceSquaredTo(bugPath166) <= 2) {
                 Direction dir = myloc.directionTo(bugPath166);
-                if(canMove(bugPath166)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3612,7 +3612,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 165 && bugPath165 != null && myloc.distanceSquaredTo(bugPath165) <= 2) {
                 Direction dir = myloc.directionTo(bugPath165);
-                if(canMove(bugPath165)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3621,7 +3621,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 164 && bugPath164 != null && myloc.distanceSquaredTo(bugPath164) <= 2) {
                 Direction dir = myloc.directionTo(bugPath164);
-                if(canMove(bugPath164)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3630,7 +3630,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 163 && bugPath163 != null && myloc.distanceSquaredTo(bugPath163) <= 2) {
                 Direction dir = myloc.directionTo(bugPath163);
-                if(canMove(bugPath163)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3639,7 +3639,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 162 && bugPath162 != null && myloc.distanceSquaredTo(bugPath162) <= 2) {
                 Direction dir = myloc.directionTo(bugPath162);
-                if(canMove(bugPath162)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3648,7 +3648,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 161 && bugPath161 != null && myloc.distanceSquaredTo(bugPath161) <= 2) {
                 Direction dir = myloc.directionTo(bugPath161);
-                if(canMove(bugPath161)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3657,7 +3657,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 160 && bugPath160 != null && myloc.distanceSquaredTo(bugPath160) <= 2) {
                 Direction dir = myloc.directionTo(bugPath160);
-                if(canMove(bugPath160)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3666,7 +3666,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 159 && bugPath159 != null && myloc.distanceSquaredTo(bugPath159) <= 2) {
                 Direction dir = myloc.directionTo(bugPath159);
-                if(canMove(bugPath159)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3675,7 +3675,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 158 && bugPath158 != null && myloc.distanceSquaredTo(bugPath158) <= 2) {
                 Direction dir = myloc.directionTo(bugPath158);
-                if(canMove(bugPath158)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3684,7 +3684,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 157 && bugPath157 != null && myloc.distanceSquaredTo(bugPath157) <= 2) {
                 Direction dir = myloc.directionTo(bugPath157);
-                if(canMove(bugPath157)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3693,7 +3693,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 156 && bugPath156 != null && myloc.distanceSquaredTo(bugPath156) <= 2) {
                 Direction dir = myloc.directionTo(bugPath156);
-                if(canMove(bugPath156)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3702,7 +3702,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 155 && bugPath155 != null && myloc.distanceSquaredTo(bugPath155) <= 2) {
                 Direction dir = myloc.directionTo(bugPath155);
-                if(canMove(bugPath155)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3711,7 +3711,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 154 && bugPath154 != null && myloc.distanceSquaredTo(bugPath154) <= 2) {
                 Direction dir = myloc.directionTo(bugPath154);
-                if(canMove(bugPath154)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3720,7 +3720,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 153 && bugPath153 != null && myloc.distanceSquaredTo(bugPath153) <= 2) {
                 Direction dir = myloc.directionTo(bugPath153);
-                if(canMove(bugPath153)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3729,7 +3729,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 152 && bugPath152 != null && myloc.distanceSquaredTo(bugPath152) <= 2) {
                 Direction dir = myloc.directionTo(bugPath152);
-                if(canMove(bugPath152)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3738,7 +3738,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 151 && bugPath151 != null && myloc.distanceSquaredTo(bugPath151) <= 2) {
                 Direction dir = myloc.directionTo(bugPath151);
-                if(canMove(bugPath151)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3747,7 +3747,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 150 && bugPath150 != null && myloc.distanceSquaredTo(bugPath150) <= 2) {
                 Direction dir = myloc.directionTo(bugPath150);
-                if(canMove(bugPath150)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3756,7 +3756,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 149 && bugPath149 != null && myloc.distanceSquaredTo(bugPath149) <= 2) {
                 Direction dir = myloc.directionTo(bugPath149);
-                if(canMove(bugPath149)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3765,7 +3765,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 148 && bugPath148 != null && myloc.distanceSquaredTo(bugPath148) <= 2) {
                 Direction dir = myloc.directionTo(bugPath148);
-                if(canMove(bugPath148)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3774,7 +3774,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 147 && bugPath147 != null && myloc.distanceSquaredTo(bugPath147) <= 2) {
                 Direction dir = myloc.directionTo(bugPath147);
-                if(canMove(bugPath147)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3783,7 +3783,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 146 && bugPath146 != null && myloc.distanceSquaredTo(bugPath146) <= 2) {
                 Direction dir = myloc.directionTo(bugPath146);
-                if(canMove(bugPath146)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3792,7 +3792,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 145 && bugPath145 != null && myloc.distanceSquaredTo(bugPath145) <= 2) {
                 Direction dir = myloc.directionTo(bugPath145);
-                if(canMove(bugPath145)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3801,7 +3801,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 144 && bugPath144 != null && myloc.distanceSquaredTo(bugPath144) <= 2) {
                 Direction dir = myloc.directionTo(bugPath144);
-                if(canMove(bugPath144)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3810,7 +3810,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 143 && bugPath143 != null && myloc.distanceSquaredTo(bugPath143) <= 2) {
                 Direction dir = myloc.directionTo(bugPath143);
-                if(canMove(bugPath143)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3819,7 +3819,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 142 && bugPath142 != null && myloc.distanceSquaredTo(bugPath142) <= 2) {
                 Direction dir = myloc.directionTo(bugPath142);
-                if(canMove(bugPath142)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3828,7 +3828,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 141 && bugPath141 != null && myloc.distanceSquaredTo(bugPath141) <= 2) {
                 Direction dir = myloc.directionTo(bugPath141);
-                if(canMove(bugPath141)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3837,7 +3837,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 140 && bugPath140 != null && myloc.distanceSquaredTo(bugPath140) <= 2) {
                 Direction dir = myloc.directionTo(bugPath140);
-                if(canMove(bugPath140)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3846,7 +3846,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 139 && bugPath139 != null && myloc.distanceSquaredTo(bugPath139) <= 2) {
                 Direction dir = myloc.directionTo(bugPath139);
-                if(canMove(bugPath139)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3855,7 +3855,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 138 && bugPath138 != null && myloc.distanceSquaredTo(bugPath138) <= 2) {
                 Direction dir = myloc.directionTo(bugPath138);
-                if(canMove(bugPath138)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3864,7 +3864,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 137 && bugPath137 != null && myloc.distanceSquaredTo(bugPath137) <= 2) {
                 Direction dir = myloc.directionTo(bugPath137);
-                if(canMove(bugPath137)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3873,7 +3873,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 136 && bugPath136 != null && myloc.distanceSquaredTo(bugPath136) <= 2) {
                 Direction dir = myloc.directionTo(bugPath136);
-                if(canMove(bugPath136)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3882,7 +3882,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 135 && bugPath135 != null && myloc.distanceSquaredTo(bugPath135) <= 2) {
                 Direction dir = myloc.directionTo(bugPath135);
-                if(canMove(bugPath135)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3891,7 +3891,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 134 && bugPath134 != null && myloc.distanceSquaredTo(bugPath134) <= 2) {
                 Direction dir = myloc.directionTo(bugPath134);
-                if(canMove(bugPath134)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3900,7 +3900,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 133 && bugPath133 != null && myloc.distanceSquaredTo(bugPath133) <= 2) {
                 Direction dir = myloc.directionTo(bugPath133);
-                if(canMove(bugPath133)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3909,7 +3909,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 132 && bugPath132 != null && myloc.distanceSquaredTo(bugPath132) <= 2) {
                 Direction dir = myloc.directionTo(bugPath132);
-                if(canMove(bugPath132)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3918,7 +3918,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 131 && bugPath131 != null && myloc.distanceSquaredTo(bugPath131) <= 2) {
                 Direction dir = myloc.directionTo(bugPath131);
-                if(canMove(bugPath131)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3927,7 +3927,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 130 && bugPath130 != null && myloc.distanceSquaredTo(bugPath130) <= 2) {
                 Direction dir = myloc.directionTo(bugPath130);
-                if(canMove(bugPath130)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3936,7 +3936,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 129 && bugPath129 != null && myloc.distanceSquaredTo(bugPath129) <= 2) {
                 Direction dir = myloc.directionTo(bugPath129);
-                if(canMove(bugPath129)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3945,7 +3945,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 128 && bugPath128 != null && myloc.distanceSquaredTo(bugPath128) <= 2) {
                 Direction dir = myloc.directionTo(bugPath128);
-                if(canMove(bugPath128)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3954,7 +3954,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 127 && bugPath127 != null && myloc.distanceSquaredTo(bugPath127) <= 2) {
                 Direction dir = myloc.directionTo(bugPath127);
-                if(canMove(bugPath127)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3963,7 +3963,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 126 && bugPath126 != null && myloc.distanceSquaredTo(bugPath126) <= 2) {
                 Direction dir = myloc.directionTo(bugPath126);
-                if(canMove(bugPath126)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3972,7 +3972,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 125 && bugPath125 != null && myloc.distanceSquaredTo(bugPath125) <= 2) {
                 Direction dir = myloc.directionTo(bugPath125);
-                if(canMove(bugPath125)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3981,7 +3981,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 124 && bugPath124 != null && myloc.distanceSquaredTo(bugPath124) <= 2) {
                 Direction dir = myloc.directionTo(bugPath124);
-                if(canMove(bugPath124)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3990,7 +3990,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 123 && bugPath123 != null && myloc.distanceSquaredTo(bugPath123) <= 2) {
                 Direction dir = myloc.directionTo(bugPath123);
-                if(canMove(bugPath123)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -3999,7 +3999,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 122 && bugPath122 != null && myloc.distanceSquaredTo(bugPath122) <= 2) {
                 Direction dir = myloc.directionTo(bugPath122);
-                if(canMove(bugPath122)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4008,7 +4008,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 121 && bugPath121 != null && myloc.distanceSquaredTo(bugPath121) <= 2) {
                 Direction dir = myloc.directionTo(bugPath121);
-                if(canMove(bugPath121)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4017,7 +4017,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 120 && bugPath120 != null && myloc.distanceSquaredTo(bugPath120) <= 2) {
                 Direction dir = myloc.directionTo(bugPath120);
-                if(canMove(bugPath120)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4026,7 +4026,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 119 && bugPath119 != null && myloc.distanceSquaredTo(bugPath119) <= 2) {
                 Direction dir = myloc.directionTo(bugPath119);
-                if(canMove(bugPath119)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4035,7 +4035,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 118 && bugPath118 != null && myloc.distanceSquaredTo(bugPath118) <= 2) {
                 Direction dir = myloc.directionTo(bugPath118);
-                if(canMove(bugPath118)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4044,7 +4044,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 117 && bugPath117 != null && myloc.distanceSquaredTo(bugPath117) <= 2) {
                 Direction dir = myloc.directionTo(bugPath117);
-                if(canMove(bugPath117)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4053,7 +4053,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 116 && bugPath116 != null && myloc.distanceSquaredTo(bugPath116) <= 2) {
                 Direction dir = myloc.directionTo(bugPath116);
-                if(canMove(bugPath116)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4062,7 +4062,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 115 && bugPath115 != null && myloc.distanceSquaredTo(bugPath115) <= 2) {
                 Direction dir = myloc.directionTo(bugPath115);
-                if(canMove(bugPath115)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4071,7 +4071,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 114 && bugPath114 != null && myloc.distanceSquaredTo(bugPath114) <= 2) {
                 Direction dir = myloc.directionTo(bugPath114);
-                if(canMove(bugPath114)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4080,7 +4080,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 113 && bugPath113 != null && myloc.distanceSquaredTo(bugPath113) <= 2) {
                 Direction dir = myloc.directionTo(bugPath113);
-                if(canMove(bugPath113)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4089,7 +4089,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 112 && bugPath112 != null && myloc.distanceSquaredTo(bugPath112) <= 2) {
                 Direction dir = myloc.directionTo(bugPath112);
-                if(canMove(bugPath112)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4098,7 +4098,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 111 && bugPath111 != null && myloc.distanceSquaredTo(bugPath111) <= 2) {
                 Direction dir = myloc.directionTo(bugPath111);
-                if(canMove(bugPath111)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4107,7 +4107,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 110 && bugPath110 != null && myloc.distanceSquaredTo(bugPath110) <= 2) {
                 Direction dir = myloc.directionTo(bugPath110);
-                if(canMove(bugPath110)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4116,7 +4116,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 109 && bugPath109 != null && myloc.distanceSquaredTo(bugPath109) <= 2) {
                 Direction dir = myloc.directionTo(bugPath109);
-                if(canMove(bugPath109)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4125,7 +4125,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 108 && bugPath108 != null && myloc.distanceSquaredTo(bugPath108) <= 2) {
                 Direction dir = myloc.directionTo(bugPath108);
-                if(canMove(bugPath108)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4134,7 +4134,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 107 && bugPath107 != null && myloc.distanceSquaredTo(bugPath107) <= 2) {
                 Direction dir = myloc.directionTo(bugPath107);
-                if(canMove(bugPath107)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4143,7 +4143,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 106 && bugPath106 != null && myloc.distanceSquaredTo(bugPath106) <= 2) {
                 Direction dir = myloc.directionTo(bugPath106);
-                if(canMove(bugPath106)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4152,7 +4152,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 105 && bugPath105 != null && myloc.distanceSquaredTo(bugPath105) <= 2) {
                 Direction dir = myloc.directionTo(bugPath105);
-                if(canMove(bugPath105)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4161,7 +4161,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 104 && bugPath104 != null && myloc.distanceSquaredTo(bugPath104) <= 2) {
                 Direction dir = myloc.directionTo(bugPath104);
-                if(canMove(bugPath104)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4170,7 +4170,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 103 && bugPath103 != null && myloc.distanceSquaredTo(bugPath103) <= 2) {
                 Direction dir = myloc.directionTo(bugPath103);
-                if(canMove(bugPath103)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4179,7 +4179,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 102 && bugPath102 != null && myloc.distanceSquaredTo(bugPath102) <= 2) {
                 Direction dir = myloc.directionTo(bugPath102);
-                if(canMove(bugPath102)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4188,7 +4188,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 101 && bugPath101 != null && myloc.distanceSquaredTo(bugPath101) <= 2) {
                 Direction dir = myloc.directionTo(bugPath101);
-                if(canMove(bugPath101)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4197,7 +4197,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 100 && bugPath100 != null && myloc.distanceSquaredTo(bugPath100) <= 2) {
                 Direction dir = myloc.directionTo(bugPath100);
-                if(canMove(bugPath100)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4206,7 +4206,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 99 && bugPath99 != null && myloc.distanceSquaredTo(bugPath99) <= 2) {
                 Direction dir = myloc.directionTo(bugPath99);
-                if(canMove(bugPath99)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4215,7 +4215,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 98 && bugPath98 != null && myloc.distanceSquaredTo(bugPath98) <= 2) {
                 Direction dir = myloc.directionTo(bugPath98);
-                if(canMove(bugPath98)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4224,7 +4224,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 97 && bugPath97 != null && myloc.distanceSquaredTo(bugPath97) <= 2) {
                 Direction dir = myloc.directionTo(bugPath97);
-                if(canMove(bugPath97)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4233,7 +4233,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 96 && bugPath96 != null && myloc.distanceSquaredTo(bugPath96) <= 2) {
                 Direction dir = myloc.directionTo(bugPath96);
-                if(canMove(bugPath96)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4242,7 +4242,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 95 && bugPath95 != null && myloc.distanceSquaredTo(bugPath95) <= 2) {
                 Direction dir = myloc.directionTo(bugPath95);
-                if(canMove(bugPath95)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4251,7 +4251,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 94 && bugPath94 != null && myloc.distanceSquaredTo(bugPath94) <= 2) {
                 Direction dir = myloc.directionTo(bugPath94);
-                if(canMove(bugPath94)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4260,7 +4260,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 93 && bugPath93 != null && myloc.distanceSquaredTo(bugPath93) <= 2) {
                 Direction dir = myloc.directionTo(bugPath93);
-                if(canMove(bugPath93)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4269,7 +4269,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 92 && bugPath92 != null && myloc.distanceSquaredTo(bugPath92) <= 2) {
                 Direction dir = myloc.directionTo(bugPath92);
-                if(canMove(bugPath92)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4278,7 +4278,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 91 && bugPath91 != null && myloc.distanceSquaredTo(bugPath91) <= 2) {
                 Direction dir = myloc.directionTo(bugPath91);
-                if(canMove(bugPath91)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4287,7 +4287,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 90 && bugPath90 != null && myloc.distanceSquaredTo(bugPath90) <= 2) {
                 Direction dir = myloc.directionTo(bugPath90);
-                if(canMove(bugPath90)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4296,7 +4296,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 89 && bugPath89 != null && myloc.distanceSquaredTo(bugPath89) <= 2) {
                 Direction dir = myloc.directionTo(bugPath89);
-                if(canMove(bugPath89)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4305,7 +4305,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 88 && bugPath88 != null && myloc.distanceSquaredTo(bugPath88) <= 2) {
                 Direction dir = myloc.directionTo(bugPath88);
-                if(canMove(bugPath88)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4314,7 +4314,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 87 && bugPath87 != null && myloc.distanceSquaredTo(bugPath87) <= 2) {
                 Direction dir = myloc.directionTo(bugPath87);
-                if(canMove(bugPath87)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4323,7 +4323,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 86 && bugPath86 != null && myloc.distanceSquaredTo(bugPath86) <= 2) {
                 Direction dir = myloc.directionTo(bugPath86);
-                if(canMove(bugPath86)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4332,7 +4332,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 85 && bugPath85 != null && myloc.distanceSquaredTo(bugPath85) <= 2) {
                 Direction dir = myloc.directionTo(bugPath85);
-                if(canMove(bugPath85)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4341,7 +4341,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 84 && bugPath84 != null && myloc.distanceSquaredTo(bugPath84) <= 2) {
                 Direction dir = myloc.directionTo(bugPath84);
-                if(canMove(bugPath84)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4350,7 +4350,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 83 && bugPath83 != null && myloc.distanceSquaredTo(bugPath83) <= 2) {
                 Direction dir = myloc.directionTo(bugPath83);
-                if(canMove(bugPath83)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4359,7 +4359,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 82 && bugPath82 != null && myloc.distanceSquaredTo(bugPath82) <= 2) {
                 Direction dir = myloc.directionTo(bugPath82);
-                if(canMove(bugPath82)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4368,7 +4368,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 81 && bugPath81 != null && myloc.distanceSquaredTo(bugPath81) <= 2) {
                 Direction dir = myloc.directionTo(bugPath81);
-                if(canMove(bugPath81)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4377,7 +4377,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 80 && bugPath80 != null && myloc.distanceSquaredTo(bugPath80) <= 2) {
                 Direction dir = myloc.directionTo(bugPath80);
-                if(canMove(bugPath80)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4386,7 +4386,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 79 && bugPath79 != null && myloc.distanceSquaredTo(bugPath79) <= 2) {
                 Direction dir = myloc.directionTo(bugPath79);
-                if(canMove(bugPath79)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4395,7 +4395,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 78 && bugPath78 != null && myloc.distanceSquaredTo(bugPath78) <= 2) {
                 Direction dir = myloc.directionTo(bugPath78);
-                if(canMove(bugPath78)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4404,7 +4404,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 77 && bugPath77 != null && myloc.distanceSquaredTo(bugPath77) <= 2) {
                 Direction dir = myloc.directionTo(bugPath77);
-                if(canMove(bugPath77)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4413,7 +4413,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 76 && bugPath76 != null && myloc.distanceSquaredTo(bugPath76) <= 2) {
                 Direction dir = myloc.directionTo(bugPath76);
-                if(canMove(bugPath76)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4422,7 +4422,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 75 && bugPath75 != null && myloc.distanceSquaredTo(bugPath75) <= 2) {
                 Direction dir = myloc.directionTo(bugPath75);
-                if(canMove(bugPath75)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4431,7 +4431,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 74 && bugPath74 != null && myloc.distanceSquaredTo(bugPath74) <= 2) {
                 Direction dir = myloc.directionTo(bugPath74);
-                if(canMove(bugPath74)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4440,7 +4440,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 73 && bugPath73 != null && myloc.distanceSquaredTo(bugPath73) <= 2) {
                 Direction dir = myloc.directionTo(bugPath73);
-                if(canMove(bugPath73)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4449,7 +4449,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 72 && bugPath72 != null && myloc.distanceSquaredTo(bugPath72) <= 2) {
                 Direction dir = myloc.directionTo(bugPath72);
-                if(canMove(bugPath72)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4458,7 +4458,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 71 && bugPath71 != null && myloc.distanceSquaredTo(bugPath71) <= 2) {
                 Direction dir = myloc.directionTo(bugPath71);
-                if(canMove(bugPath71)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4467,7 +4467,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 70 && bugPath70 != null && myloc.distanceSquaredTo(bugPath70) <= 2) {
                 Direction dir = myloc.directionTo(bugPath70);
-                if(canMove(bugPath70)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4476,7 +4476,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 69 && bugPath69 != null && myloc.distanceSquaredTo(bugPath69) <= 2) {
                 Direction dir = myloc.directionTo(bugPath69);
-                if(canMove(bugPath69)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4485,7 +4485,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 68 && bugPath68 != null && myloc.distanceSquaredTo(bugPath68) <= 2) {
                 Direction dir = myloc.directionTo(bugPath68);
-                if(canMove(bugPath68)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4494,7 +4494,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 67 && bugPath67 != null && myloc.distanceSquaredTo(bugPath67) <= 2) {
                 Direction dir = myloc.directionTo(bugPath67);
-                if(canMove(bugPath67)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4503,7 +4503,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 66 && bugPath66 != null && myloc.distanceSquaredTo(bugPath66) <= 2) {
                 Direction dir = myloc.directionTo(bugPath66);
-                if(canMove(bugPath66)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4512,7 +4512,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 65 && bugPath65 != null && myloc.distanceSquaredTo(bugPath65) <= 2) {
                 Direction dir = myloc.directionTo(bugPath65);
-                if(canMove(bugPath65)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4521,7 +4521,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 64 && bugPath64 != null && myloc.distanceSquaredTo(bugPath64) <= 2) {
                 Direction dir = myloc.directionTo(bugPath64);
-                if(canMove(bugPath64)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4530,7 +4530,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 63 && bugPath63 != null && myloc.distanceSquaredTo(bugPath63) <= 2) {
                 Direction dir = myloc.directionTo(bugPath63);
-                if(canMove(bugPath63)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4539,7 +4539,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 62 && bugPath62 != null && myloc.distanceSquaredTo(bugPath62) <= 2) {
                 Direction dir = myloc.directionTo(bugPath62);
-                if(canMove(bugPath62)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4548,7 +4548,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 61 && bugPath61 != null && myloc.distanceSquaredTo(bugPath61) <= 2) {
                 Direction dir = myloc.directionTo(bugPath61);
-                if(canMove(bugPath61)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4557,7 +4557,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 60 && bugPath60 != null && myloc.distanceSquaredTo(bugPath60) <= 2) {
                 Direction dir = myloc.directionTo(bugPath60);
-                if(canMove(bugPath60)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4566,7 +4566,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 59 && bugPath59 != null && myloc.distanceSquaredTo(bugPath59) <= 2) {
                 Direction dir = myloc.directionTo(bugPath59);
-                if(canMove(bugPath59)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4575,7 +4575,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 58 && bugPath58 != null && myloc.distanceSquaredTo(bugPath58) <= 2) {
                 Direction dir = myloc.directionTo(bugPath58);
-                if(canMove(bugPath58)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4584,7 +4584,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 57 && bugPath57 != null && myloc.distanceSquaredTo(bugPath57) <= 2) {
                 Direction dir = myloc.directionTo(bugPath57);
-                if(canMove(bugPath57)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4593,7 +4593,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 56 && bugPath56 != null && myloc.distanceSquaredTo(bugPath56) <= 2) {
                 Direction dir = myloc.directionTo(bugPath56);
-                if(canMove(bugPath56)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4602,7 +4602,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 55 && bugPath55 != null && myloc.distanceSquaredTo(bugPath55) <= 2) {
                 Direction dir = myloc.directionTo(bugPath55);
-                if(canMove(bugPath55)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4611,7 +4611,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 54 && bugPath54 != null && myloc.distanceSquaredTo(bugPath54) <= 2) {
                 Direction dir = myloc.directionTo(bugPath54);
-                if(canMove(bugPath54)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4620,7 +4620,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 53 && bugPath53 != null && myloc.distanceSquaredTo(bugPath53) <= 2) {
                 Direction dir = myloc.directionTo(bugPath53);
-                if(canMove(bugPath53)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4629,7 +4629,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 52 && bugPath52 != null && myloc.distanceSquaredTo(bugPath52) <= 2) {
                 Direction dir = myloc.directionTo(bugPath52);
-                if(canMove(bugPath52)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4638,7 +4638,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 51 && bugPath51 != null && myloc.distanceSquaredTo(bugPath51) <= 2) {
                 Direction dir = myloc.directionTo(bugPath51);
-                if(canMove(bugPath51)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4647,7 +4647,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 50 && bugPath50 != null && myloc.distanceSquaredTo(bugPath50) <= 2) {
                 Direction dir = myloc.directionTo(bugPath50);
-                if(canMove(bugPath50)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4656,7 +4656,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 49 && bugPath49 != null && myloc.distanceSquaredTo(bugPath49) <= 2) {
                 Direction dir = myloc.directionTo(bugPath49);
-                if(canMove(bugPath49)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4665,7 +4665,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 48 && bugPath48 != null && myloc.distanceSquaredTo(bugPath48) <= 2) {
                 Direction dir = myloc.directionTo(bugPath48);
-                if(canMove(bugPath48)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4674,7 +4674,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 47 && bugPath47 != null && myloc.distanceSquaredTo(bugPath47) <= 2) {
                 Direction dir = myloc.directionTo(bugPath47);
-                if(canMove(bugPath47)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4683,7 +4683,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 46 && bugPath46 != null && myloc.distanceSquaredTo(bugPath46) <= 2) {
                 Direction dir = myloc.directionTo(bugPath46);
-                if(canMove(bugPath46)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4692,7 +4692,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 45 && bugPath45 != null && myloc.distanceSquaredTo(bugPath45) <= 2) {
                 Direction dir = myloc.directionTo(bugPath45);
-                if(canMove(bugPath45)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4701,7 +4701,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 44 && bugPath44 != null && myloc.distanceSquaredTo(bugPath44) <= 2) {
                 Direction dir = myloc.directionTo(bugPath44);
-                if(canMove(bugPath44)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4710,7 +4710,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 43 && bugPath43 != null && myloc.distanceSquaredTo(bugPath43) <= 2) {
                 Direction dir = myloc.directionTo(bugPath43);
-                if(canMove(bugPath43)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4719,7 +4719,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 42 && bugPath42 != null && myloc.distanceSquaredTo(bugPath42) <= 2) {
                 Direction dir = myloc.directionTo(bugPath42);
-                if(canMove(bugPath42)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4728,7 +4728,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 41 && bugPath41 != null && myloc.distanceSquaredTo(bugPath41) <= 2) {
                 Direction dir = myloc.directionTo(bugPath41);
-                if(canMove(bugPath41)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4737,7 +4737,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 40 && bugPath40 != null && myloc.distanceSquaredTo(bugPath40) <= 2) {
                 Direction dir = myloc.directionTo(bugPath40);
-                if(canMove(bugPath40)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4746,7 +4746,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 39 && bugPath39 != null && myloc.distanceSquaredTo(bugPath39) <= 2) {
                 Direction dir = myloc.directionTo(bugPath39);
-                if(canMove(bugPath39)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4755,7 +4755,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 38 && bugPath38 != null && myloc.distanceSquaredTo(bugPath38) <= 2) {
                 Direction dir = myloc.directionTo(bugPath38);
-                if(canMove(bugPath38)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4764,7 +4764,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 37 && bugPath37 != null && myloc.distanceSquaredTo(bugPath37) <= 2) {
                 Direction dir = myloc.directionTo(bugPath37);
-                if(canMove(bugPath37)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4773,7 +4773,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 36 && bugPath36 != null && myloc.distanceSquaredTo(bugPath36) <= 2) {
                 Direction dir = myloc.directionTo(bugPath36);
-                if(canMove(bugPath36)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4782,7 +4782,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 35 && bugPath35 != null && myloc.distanceSquaredTo(bugPath35) <= 2) {
                 Direction dir = myloc.directionTo(bugPath35);
-                if(canMove(bugPath35)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4791,7 +4791,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 34 && bugPath34 != null && myloc.distanceSquaredTo(bugPath34) <= 2) {
                 Direction dir = myloc.directionTo(bugPath34);
-                if(canMove(bugPath34)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4800,7 +4800,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 33 && bugPath33 != null && myloc.distanceSquaredTo(bugPath33) <= 2) {
                 Direction dir = myloc.directionTo(bugPath33);
-                if(canMove(bugPath33)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4809,7 +4809,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 32 && bugPath32 != null && myloc.distanceSquaredTo(bugPath32) <= 2) {
                 Direction dir = myloc.directionTo(bugPath32);
-                if(canMove(bugPath32)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4818,7 +4818,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 31 && bugPath31 != null && myloc.distanceSquaredTo(bugPath31) <= 2) {
                 Direction dir = myloc.directionTo(bugPath31);
-                if(canMove(bugPath31)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4827,7 +4827,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 30 && bugPath30 != null && myloc.distanceSquaredTo(bugPath30) <= 2) {
                 Direction dir = myloc.directionTo(bugPath30);
-                if(canMove(bugPath30)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4836,7 +4836,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 29 && bugPath29 != null && myloc.distanceSquaredTo(bugPath29) <= 2) {
                 Direction dir = myloc.directionTo(bugPath29);
-                if(canMove(bugPath29)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4845,7 +4845,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 28 && bugPath28 != null && myloc.distanceSquaredTo(bugPath28) <= 2) {
                 Direction dir = myloc.directionTo(bugPath28);
-                if(canMove(bugPath28)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4854,7 +4854,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 27 && bugPath27 != null && myloc.distanceSquaredTo(bugPath27) <= 2) {
                 Direction dir = myloc.directionTo(bugPath27);
-                if(canMove(bugPath27)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4863,7 +4863,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 26 && bugPath26 != null && myloc.distanceSquaredTo(bugPath26) <= 2) {
                 Direction dir = myloc.directionTo(bugPath26);
-                if(canMove(bugPath26)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4872,7 +4872,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 25 && bugPath25 != null && myloc.distanceSquaredTo(bugPath25) <= 2) {
                 Direction dir = myloc.directionTo(bugPath25);
-                if(canMove(bugPath25)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4881,7 +4881,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 24 && bugPath24 != null && myloc.distanceSquaredTo(bugPath24) <= 2) {
                 Direction dir = myloc.directionTo(bugPath24);
-                if(canMove(bugPath24)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4890,7 +4890,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 23 && bugPath23 != null && myloc.distanceSquaredTo(bugPath23) <= 2) {
                 Direction dir = myloc.directionTo(bugPath23);
-                if(canMove(bugPath23)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4899,7 +4899,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 22 && bugPath22 != null && myloc.distanceSquaredTo(bugPath22) <= 2) {
                 Direction dir = myloc.directionTo(bugPath22);
-                if(canMove(bugPath22)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4908,7 +4908,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 21 && bugPath21 != null && myloc.distanceSquaredTo(bugPath21) <= 2) {
                 Direction dir = myloc.directionTo(bugPath21);
-                if(canMove(bugPath21)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4917,7 +4917,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 20 && bugPath20 != null && myloc.distanceSquaredTo(bugPath20) <= 2) {
                 Direction dir = myloc.directionTo(bugPath20);
-                if(canMove(bugPath20)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4926,7 +4926,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 19 && bugPath19 != null && myloc.distanceSquaredTo(bugPath19) <= 2) {
                 Direction dir = myloc.directionTo(bugPath19);
-                if(canMove(bugPath19)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4935,7 +4935,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 18 && bugPath18 != null && myloc.distanceSquaredTo(bugPath18) <= 2) {
                 Direction dir = myloc.directionTo(bugPath18);
-                if(canMove(bugPath18)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4944,7 +4944,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 17 && bugPath17 != null && myloc.distanceSquaredTo(bugPath17) <= 2) {
                 Direction dir = myloc.directionTo(bugPath17);
-                if(canMove(bugPath17)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4953,7 +4953,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 16 && bugPath16 != null && myloc.distanceSquaredTo(bugPath16) <= 2) {
                 Direction dir = myloc.directionTo(bugPath16);
-                if(canMove(bugPath16)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4962,7 +4962,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 15 && bugPath15 != null && myloc.distanceSquaredTo(bugPath15) <= 2) {
                 Direction dir = myloc.directionTo(bugPath15);
-                if(canMove(bugPath15)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4971,7 +4971,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 14 && bugPath14 != null && myloc.distanceSquaredTo(bugPath14) <= 2) {
                 Direction dir = myloc.directionTo(bugPath14);
-                if(canMove(bugPath14)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4980,7 +4980,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 13 && bugPath13 != null && myloc.distanceSquaredTo(bugPath13) <= 2) {
                 Direction dir = myloc.directionTo(bugPath13);
-                if(canMove(bugPath13)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4989,7 +4989,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 12 && bugPath12 != null && myloc.distanceSquaredTo(bugPath12) <= 2) {
                 Direction dir = myloc.directionTo(bugPath12);
-                if(canMove(bugPath12)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -4998,7 +4998,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 11 && bugPath11 != null && myloc.distanceSquaredTo(bugPath11) <= 2) {
                 Direction dir = myloc.directionTo(bugPath11);
-                if(canMove(bugPath11)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5007,7 +5007,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 10 && bugPath10 != null && myloc.distanceSquaredTo(bugPath10) <= 2) {
                 Direction dir = myloc.directionTo(bugPath10);
-                if(canMove(bugPath10)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5016,7 +5016,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 9 && bugPath9 != null && myloc.distanceSquaredTo(bugPath9) <= 2) {
                 Direction dir = myloc.directionTo(bugPath9);
-                if(canMove(bugPath9)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5025,7 +5025,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 8 && bugPath8 != null && myloc.distanceSquaredTo(bugPath8) <= 2) {
                 Direction dir = myloc.directionTo(bugPath8);
-                if(canMove(bugPath8)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5034,7 +5034,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 7 && bugPath7 != null && myloc.distanceSquaredTo(bugPath7) <= 2) {
                 Direction dir = myloc.directionTo(bugPath7);
-                if(canMove(bugPath7)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5043,7 +5043,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 6 && bugPath6 != null && myloc.distanceSquaredTo(bugPath6) <= 2) {
                 Direction dir = myloc.directionTo(bugPath6);
-                if(canMove(bugPath6)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5052,7 +5052,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 5 && bugPath5 != null && myloc.distanceSquaredTo(bugPath5) <= 2) {
                 Direction dir = myloc.directionTo(bugPath5);
-                if(canMove(bugPath5)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5061,7 +5061,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 4 && bugPath4 != null && myloc.distanceSquaredTo(bugPath4) <= 2) {
                 Direction dir = myloc.directionTo(bugPath4);
-                if(canMove(bugPath4)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5070,7 +5070,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 3 && bugPath3 != null && myloc.distanceSquaredTo(bugPath3) <= 2) {
                 Direction dir = myloc.directionTo(bugPath3);
-                if(canMove(bugPath3)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5079,7 +5079,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 2 && bugPath2 != null && myloc.distanceSquaredTo(bugPath2) <= 2) {
                 Direction dir = myloc.directionTo(bugPath2);
-                if(canMove(bugPath2)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5088,7 +5088,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 1 && bugPath1 != null && myloc.distanceSquaredTo(bugPath1) <= 2) {
                 Direction dir = myloc.directionTo(bugPath1);
-                if(canMove(bugPath1)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5097,7 +5097,7 @@ public class Pathing extends BaseRobot {
 
             if(pathLength > 0 && bugPath0 != null && myloc.distanceSquaredTo(bugPath0) <= 2) {
                 Direction dir = myloc.directionTo(bugPath0);
-                if(canMove(bugPath0)) {
+                if(rc.canMove(dir)) {
                     move(dir);
                     break findNextBugPosition;
                 }
@@ -5133,17 +5133,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTH);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5152,17 +5149,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHEAST);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5171,17 +5165,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.EAST);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5190,17 +5181,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHEAST);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5209,17 +5197,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTH);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5228,17 +5213,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHWEST);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5247,17 +5229,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.WEST);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5266,17 +5245,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHWEST);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5285,17 +5261,14 @@ public class Pathing extends BaseRobot {
         {
             MapLocation newLoc = currentBugPosition.add(Direction.CENTER);
             if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
-                if (rc.onTheMap(newLoc)) {
-                    MapInfo mi = rc.senseMapInfo(newLoc);
-                    if (mi.isPassable() || newLoc.equals(currentTarget)) {
-                        int d = newLoc.distanceSquaredTo(currentTarget);
-                        boolean shouldUpdate = d < closestDist 
-                                            || (d == closestDist && !current_mi.isDirt() && dirt);
-                        if (shouldUpdate) {
-                            closestDist = d;
-                            dirt = current_mi.isDirt();
-                            bestLoc = newLoc;
-                        }
+                if (canMove(newLoc) || newLoc.equals(currentTarget)) {
+                    int d = newLoc.distanceSquaredTo(currentTarget);
+                    boolean shouldUpdate = d < closestDist 
+                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                    if (shouldUpdate) {
+                        closestDist = d;
+                        dirt = current_mi.isDirt();
+                        bestLoc = newLoc;
                     }
                 }
             }
@@ -5781,11 +5754,15 @@ public class Pathing extends BaseRobot {
 
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
-        return rc.canMove(rc.getLocation().directionTo(loc));
+
         
-        //MapInfo mi = rc.senseMapInfo(loc);
-        //return (mi.isPassable() || loc.equals(currentTarget));
-        //return (mi.isPassable() || loc.equals(currentTarget) || (mi.isDirt() && rc.canRemoveDirt(loc)));
+        if(rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            return (mi.isPassable() || loc.equals(currentTarget));
+        } else {
+            return true; // TODO: This is not really that great. We can use info in VisionManager
+        }
+        
     }
 
     public static void setCurrentPosition() {
@@ -9303,7 +9280,7 @@ public class Pathing extends BaseRobot {
         }
     }
 
-    public static void appendCurrentPosition() {
+    public static void appendCurrentPosition() throws GameActionException {
         switch (pathLength) {
             
             case 499 ->  {
@@ -9312,6 +9289,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath499 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9322,6 +9303,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath498 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9332,6 +9317,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath497 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9342,6 +9331,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath496 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9352,6 +9345,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath495 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9362,6 +9359,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath494 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9372,6 +9373,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath493 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9382,6 +9387,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath492 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9392,6 +9401,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath491 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9402,6 +9415,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath490 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9412,6 +9429,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath489 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9422,6 +9443,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath488 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9432,6 +9457,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath487 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9442,6 +9471,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath486 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9452,6 +9485,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath485 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9462,6 +9499,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath484 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9472,6 +9513,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath483 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9482,6 +9527,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath482 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9492,6 +9541,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath481 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9502,6 +9555,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath480 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9512,6 +9569,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath479 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9522,6 +9583,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath478 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9532,6 +9597,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath477 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9542,6 +9611,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath476 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9552,6 +9625,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath475 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9562,6 +9639,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath474 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9572,6 +9653,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath473 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9582,6 +9667,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath472 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9592,6 +9681,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath471 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9602,6 +9695,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath470 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9612,6 +9709,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath469 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9622,6 +9723,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath468 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9632,6 +9737,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath467 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9642,6 +9751,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath466 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9652,6 +9765,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath465 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9662,6 +9779,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath464 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9672,6 +9793,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath463 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9682,6 +9807,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath462 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9692,6 +9821,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath461 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9702,6 +9835,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath460 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9712,6 +9849,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath459 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9722,6 +9863,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath458 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9732,6 +9877,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath457 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9742,6 +9891,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath456 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9752,6 +9905,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath455 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9762,6 +9919,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath454 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9772,6 +9933,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath453 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9782,6 +9947,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath452 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9792,6 +9961,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath451 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9802,6 +9975,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath450 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9812,6 +9989,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath449 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9822,6 +10003,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath448 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9832,6 +10017,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath447 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9842,6 +10031,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath446 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9852,6 +10045,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath445 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9862,6 +10059,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath444 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9872,6 +10073,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath443 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9882,6 +10087,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath442 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9892,6 +10101,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath441 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9902,6 +10115,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath440 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9912,6 +10129,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath439 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9922,6 +10143,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath438 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9932,6 +10157,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath437 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9942,6 +10171,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath436 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9952,6 +10185,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath435 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9962,6 +10199,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath434 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9972,6 +10213,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath433 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9982,6 +10227,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath432 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9992,6 +10241,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath431 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10002,6 +10255,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath430 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10012,6 +10269,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath429 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10022,6 +10283,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath428 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10032,6 +10297,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath427 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10042,6 +10311,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath426 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10052,6 +10325,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath425 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10062,6 +10339,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath424 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10072,6 +10353,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath423 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10082,6 +10367,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath422 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10092,6 +10381,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath421 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10102,6 +10395,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath420 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10112,6 +10409,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath419 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10122,6 +10423,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath418 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10132,6 +10437,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath417 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10142,6 +10451,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath416 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10152,6 +10465,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath415 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10162,6 +10479,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath414 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10172,6 +10493,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath413 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10182,6 +10507,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath412 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10192,6 +10521,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath411 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10202,6 +10535,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath410 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10212,6 +10549,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath409 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10222,6 +10563,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath408 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10232,6 +10577,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath407 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10242,6 +10591,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath406 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10252,6 +10605,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath405 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10262,6 +10619,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath404 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10272,6 +10633,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath403 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10282,6 +10647,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath402 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10292,6 +10661,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath401 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10302,6 +10675,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath400 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10312,6 +10689,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath399 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10322,6 +10703,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath398 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10332,6 +10717,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath397 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10342,6 +10731,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath396 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10352,6 +10745,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath395 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10362,6 +10759,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath394 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10372,6 +10773,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath393 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10382,6 +10787,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath392 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10392,6 +10801,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath391 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10402,6 +10815,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath390 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10412,6 +10829,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath389 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10422,6 +10843,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath388 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10432,6 +10857,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath387 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10442,6 +10871,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath386 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10452,6 +10885,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath385 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10462,6 +10899,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath384 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10472,6 +10913,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath383 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10482,6 +10927,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath382 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10492,6 +10941,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath381 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10502,6 +10955,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath380 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10512,6 +10969,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath379 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10522,6 +10983,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath378 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10532,6 +10997,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath377 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10542,6 +11011,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath376 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10552,6 +11025,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath375 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10562,6 +11039,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath374 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10572,6 +11053,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath373 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10582,6 +11067,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath372 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10592,6 +11081,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath371 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10602,6 +11095,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath370 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10612,6 +11109,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath369 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10622,6 +11123,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath368 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10632,6 +11137,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath367 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10642,6 +11151,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath366 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10652,6 +11165,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath365 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10662,6 +11179,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath364 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10672,6 +11193,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath363 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10682,6 +11207,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath362 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10692,6 +11221,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath361 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10702,6 +11235,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath360 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10712,6 +11249,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath359 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10722,6 +11263,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath358 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10732,6 +11277,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath357 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10742,6 +11291,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath356 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10752,6 +11305,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath355 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10762,6 +11319,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath354 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10772,6 +11333,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath353 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10782,6 +11347,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath352 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10792,6 +11361,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath351 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10802,6 +11375,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath350 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10812,6 +11389,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath349 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10822,6 +11403,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath348 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10832,6 +11417,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath347 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10842,6 +11431,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath346 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10852,6 +11445,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath345 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10862,6 +11459,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath344 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10872,6 +11473,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath343 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10882,6 +11487,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath342 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10892,6 +11501,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath341 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10902,6 +11515,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath340 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10912,6 +11529,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath339 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10922,6 +11543,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath338 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10932,6 +11557,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath337 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10942,6 +11571,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath336 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10952,6 +11585,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath335 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10962,6 +11599,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath334 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10972,6 +11613,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath333 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10982,6 +11627,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath332 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10992,6 +11641,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath331 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11002,6 +11655,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath330 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11012,6 +11669,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath329 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11022,6 +11683,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath328 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11032,6 +11697,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath327 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11042,6 +11711,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath326 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11052,6 +11725,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath325 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11062,6 +11739,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath324 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11072,6 +11753,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath323 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11082,6 +11767,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath322 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11092,6 +11781,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath321 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11102,6 +11795,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath320 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11112,6 +11809,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath319 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11122,6 +11823,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath318 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11132,6 +11837,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath317 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11142,6 +11851,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath316 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11152,6 +11865,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath315 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11162,6 +11879,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath314 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11172,6 +11893,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath313 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11182,6 +11907,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath312 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11192,6 +11921,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath311 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11202,6 +11935,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath310 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11212,6 +11949,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath309 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11222,6 +11963,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath308 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11232,6 +11977,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath307 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11242,6 +11991,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath306 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11252,6 +12005,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath305 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11262,6 +12019,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath304 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11272,6 +12033,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath303 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11282,6 +12047,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath302 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11292,6 +12061,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath301 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11302,6 +12075,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath300 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11312,6 +12089,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath299 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11322,6 +12103,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath298 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11332,6 +12117,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath297 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11342,6 +12131,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath296 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11352,6 +12145,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath295 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11362,6 +12159,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath294 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11372,6 +12173,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath293 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11382,6 +12187,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath292 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11392,6 +12201,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath291 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11402,6 +12215,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath290 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11412,6 +12229,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath289 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11422,6 +12243,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath288 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11432,6 +12257,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath287 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11442,6 +12271,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath286 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11452,6 +12285,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath285 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11462,6 +12299,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath284 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11472,6 +12313,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath283 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11482,6 +12327,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath282 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11492,6 +12341,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath281 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11502,6 +12355,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath280 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11512,6 +12369,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath279 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11522,6 +12383,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath278 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11532,6 +12397,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath277 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11542,6 +12411,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath276 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11552,6 +12425,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath275 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11562,6 +12439,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath274 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11572,6 +12453,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath273 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11582,6 +12467,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath272 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11592,6 +12481,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath271 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11602,6 +12495,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath270 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11612,6 +12509,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath269 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11622,6 +12523,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath268 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11632,6 +12537,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath267 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11642,6 +12551,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath266 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11652,6 +12565,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath265 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11662,6 +12579,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath264 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11672,6 +12593,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath263 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11682,6 +12607,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath262 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11692,6 +12621,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath261 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11702,6 +12635,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath260 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11712,6 +12649,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath259 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11722,6 +12663,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath258 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11732,6 +12677,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath257 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11742,6 +12691,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath256 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11752,6 +12705,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath255 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11762,6 +12719,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath254 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11772,6 +12733,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath253 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11782,6 +12747,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath252 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11792,6 +12761,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath251 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11802,6 +12775,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath250 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11812,6 +12789,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath249 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11822,6 +12803,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath248 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11832,6 +12817,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath247 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11842,6 +12831,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath246 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11852,6 +12845,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath245 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11862,6 +12859,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath244 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11872,6 +12873,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath243 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11882,6 +12887,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath242 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11892,6 +12901,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath241 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11902,6 +12915,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath240 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11912,6 +12929,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath239 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11922,6 +12943,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath238 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11932,6 +12957,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath237 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11942,6 +12971,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath236 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11952,6 +12985,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath235 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11962,6 +12999,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath234 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11972,6 +13013,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath233 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11982,6 +13027,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath232 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11992,6 +13041,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath231 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12002,6 +13055,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath230 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12012,6 +13069,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath229 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12022,6 +13083,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath228 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12032,6 +13097,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath227 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12042,6 +13111,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath226 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12052,6 +13125,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath225 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12062,6 +13139,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath224 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12072,6 +13153,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath223 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12082,6 +13167,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath222 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12092,6 +13181,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath221 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12102,6 +13195,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath220 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12112,6 +13209,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath219 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12122,6 +13223,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath218 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12132,6 +13237,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath217 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12142,6 +13251,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath216 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12152,6 +13265,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath215 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12162,6 +13279,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath214 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12172,6 +13293,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath213 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12182,6 +13307,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath212 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12192,6 +13321,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath211 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12202,6 +13335,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath210 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12212,6 +13349,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath209 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12222,6 +13363,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath208 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12232,6 +13377,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath207 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12242,6 +13391,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath206 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12252,6 +13405,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath205 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12262,6 +13419,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath204 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12272,6 +13433,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath203 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12282,6 +13447,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath202 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12292,6 +13461,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath201 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12302,6 +13475,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath200 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12312,6 +13489,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath199 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12322,6 +13503,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath198 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12332,6 +13517,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath197 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12342,6 +13531,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath196 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12352,6 +13545,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath195 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12362,6 +13559,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath194 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12372,6 +13573,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath193 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12382,6 +13587,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath192 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12392,6 +13601,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath191 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12402,6 +13615,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath190 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12412,6 +13629,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath189 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12422,6 +13643,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath188 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12432,6 +13657,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath187 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12442,6 +13671,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath186 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12452,6 +13685,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath185 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12462,6 +13699,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath184 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12472,6 +13713,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath183 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12482,6 +13727,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath182 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12492,6 +13741,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath181 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12502,6 +13755,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath180 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12512,6 +13769,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath179 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12522,6 +13783,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath178 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12532,6 +13797,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath177 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12542,6 +13811,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath176 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12552,6 +13825,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath175 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12562,6 +13839,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath174 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12572,6 +13853,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath173 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12582,6 +13867,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath172 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12592,6 +13881,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath171 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12602,6 +13895,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath170 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12612,6 +13909,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath169 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12622,6 +13923,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath168 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12632,6 +13937,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath167 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12642,6 +13951,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath166 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12652,6 +13965,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath165 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12662,6 +13979,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath164 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12672,6 +13993,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath163 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12682,6 +14007,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath162 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12692,6 +14021,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath161 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12702,6 +14035,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath160 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12712,6 +14049,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath159 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12722,6 +14063,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath158 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12732,6 +14077,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath157 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12742,6 +14091,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath156 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12752,6 +14105,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath155 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12762,6 +14119,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath154 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12772,6 +14133,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath153 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12782,6 +14147,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath152 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12792,6 +14161,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath151 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12802,6 +14175,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath150 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12812,6 +14189,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath149 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12822,6 +14203,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath148 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12832,6 +14217,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath147 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12842,6 +14231,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath146 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12852,6 +14245,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath145 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12862,6 +14259,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath144 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12872,6 +14273,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath143 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12882,6 +14287,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath142 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12892,6 +14301,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath141 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12902,6 +14315,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath140 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12912,6 +14329,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath139 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12922,6 +14343,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath138 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12932,6 +14357,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath137 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12942,6 +14371,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath136 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12952,6 +14385,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath135 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12962,6 +14399,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath134 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12972,6 +14413,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath133 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12982,6 +14427,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath132 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12992,6 +14441,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath131 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13002,6 +14455,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath130 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13012,6 +14469,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath129 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13022,6 +14483,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath128 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13032,6 +14497,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath127 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13042,6 +14511,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath126 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13052,6 +14525,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath125 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13062,6 +14539,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath124 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13072,6 +14553,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath123 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13082,6 +14567,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath122 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13092,6 +14581,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath121 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13102,6 +14595,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath120 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13112,6 +14609,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath119 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13122,6 +14623,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath118 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13132,6 +14637,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath117 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13142,6 +14651,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath116 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13152,6 +14665,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath115 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13162,6 +14679,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath114 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13172,6 +14693,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath113 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13182,6 +14707,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath112 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13192,6 +14721,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath111 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13202,6 +14735,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath110 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13212,6 +14749,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath109 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13222,6 +14763,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath108 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13232,6 +14777,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath107 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13242,6 +14791,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath106 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13252,6 +14805,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath105 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13262,6 +14819,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath104 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13272,6 +14833,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath103 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13282,6 +14847,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath102 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13292,6 +14861,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath101 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13302,6 +14875,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath100 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13312,6 +14889,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath99 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13322,6 +14903,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath98 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13332,6 +14917,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath97 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13342,6 +14931,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath96 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13352,6 +14945,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath95 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13362,6 +14959,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath94 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13372,6 +14973,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath93 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13382,6 +14987,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath92 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13392,6 +15001,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath91 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13402,6 +15015,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath90 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13412,6 +15029,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath89 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13422,6 +15043,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath88 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13432,6 +15057,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath87 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13442,6 +15071,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath86 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13452,6 +15085,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath85 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13462,6 +15099,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath84 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13472,6 +15113,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath83 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13482,6 +15127,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath82 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13492,6 +15141,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath81 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13502,6 +15155,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath80 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13512,6 +15169,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath79 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13522,6 +15183,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath78 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13532,6 +15197,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath77 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13542,6 +15211,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath76 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13552,6 +15225,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath75 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13562,6 +15239,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath74 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13572,6 +15253,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath73 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13582,6 +15267,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath72 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13592,6 +15281,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath71 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13602,6 +15295,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath70 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13612,6 +15309,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath69 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13622,6 +15323,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath68 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13632,6 +15337,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath67 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13642,6 +15351,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath66 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13652,6 +15365,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath65 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13662,6 +15379,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath64 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13672,6 +15393,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath63 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13682,6 +15407,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath62 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13692,6 +15421,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath61 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13702,6 +15435,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath60 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13712,6 +15449,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath59 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13722,6 +15463,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath58 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13732,6 +15477,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath57 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13742,6 +15491,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath56 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13752,6 +15505,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath55 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13762,6 +15519,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath54 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13772,6 +15533,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath53 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13782,6 +15547,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath52 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13792,6 +15561,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath51 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13802,6 +15575,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath50 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13812,6 +15589,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath49 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13822,6 +15603,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath48 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13832,6 +15617,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath47 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13842,6 +15631,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath46 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13852,6 +15645,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath45 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13862,6 +15659,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath44 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13872,6 +15673,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath43 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13882,6 +15687,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath42 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13892,6 +15701,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath41 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13902,6 +15715,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath40 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13912,6 +15729,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath39 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13922,6 +15743,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath38 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13932,6 +15757,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath37 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13942,6 +15771,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath36 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13952,6 +15785,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath35 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13962,6 +15799,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath34 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13972,6 +15813,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath33 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13982,6 +15827,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath32 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13992,6 +15841,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath31 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14002,6 +15855,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath30 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14012,6 +15869,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath29 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14022,6 +15883,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath28 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14032,6 +15897,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath27 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14042,6 +15911,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath26 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14052,6 +15925,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath25 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14062,6 +15939,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath24 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14072,6 +15953,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath23 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14082,6 +15967,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath22 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14092,6 +15981,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath21 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14102,6 +15995,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath20 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14112,6 +16009,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath19 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14122,6 +16023,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath18 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14132,6 +16037,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath17 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14142,6 +16051,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath16 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14152,6 +16065,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath15 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14162,6 +16079,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath14 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14172,6 +16093,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath13 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14182,6 +16107,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath12 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14192,6 +16121,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath11 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14202,6 +16135,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath10 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14212,6 +16149,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath9 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14222,6 +16163,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath8 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14232,6 +16177,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath7 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14242,6 +16191,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath6 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14252,6 +16205,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath5 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14262,6 +16219,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath4 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14272,6 +16233,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath3 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14282,6 +16247,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath2 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14292,6 +16261,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath1 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14300,6 +16273,10 @@ public class Pathing extends BaseRobot {
                 
                 {
                     bugPath0 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }

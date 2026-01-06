@@ -7,6 +7,7 @@ import argparse
 from jinja2 import Environment, FileSystemLoader, nodes
 from jinja2.ext import Extension
 
+import os
 from direction import Direction
 from location import Location
 
@@ -119,7 +120,7 @@ def build_comms_model(SCHEMA):
                     left_mask = (~((1 << low_bits)-1)) & (buffer_mask) # Mask in second buffer
                     write_expr = (
                         f"buf{start_int} = (buf{start_int} & {first_mask}) | ((value << {rem}) & {buffer_mask});"
-                        f"buf{end_int} = (buf{end_int} & {left_mask}) | ((value >> {low_bits}) & {buffer_mask});"
+                        f"buf{end_int} = (buf{end_int} & {left_mask}) | ((value >> {high_bits}) & {buffer_mask});"
                         f"dirty{start_int} = true;"
                         f"dirty{end_int} = true;"
                     )
@@ -238,6 +239,18 @@ def bitLeftShift(value1, value2):
 def bitRightShift(value1, value2):
     return value1 >> value2
 
+def writeFile(rendered_content, out_path):
+    # Remove file
+    if os.path.exists(out_path):
+        os.chmod(out_path, 0o200)
+        os.remove(out_path)
+    # Write
+    with open(out_path, 'w') as output_file:
+        output_file.write(rendered_content)
+
+    # Set to read-only
+    os.chmod(out_path, 0o444)
+
 def main():
     parser = argparse.ArgumentParser(description="Generate a .java file from a .java.j2 template.")
     parser.add_argument("--input", required=True, help="Path to the input .java.j2 template file.")
@@ -255,7 +268,7 @@ def main():
     visible25 = generateVisible(VISION_QUADRANT_SIZE, KING_VISION_RANGE_SQ)
 
     # Generate comms model
-    comms_model = build_comms_model(SCHEMA)
+    commsModel = build_comms_model(SCHEMA)
 
     
     # Add global utility functions.
@@ -268,36 +281,50 @@ def main():
     env.globals['infty'] = 1000000
     env.globals['bitLeftShift'] = bitLeftShift
     env.globals['bitRightShift'] = bitRightShift
-    env.globals['comms_model'] = comms_model
-    
+    env.globals['commsModel'] = commsModel
+
+    env.globals['directions'] = [
+        'Direction.NORTH',
+        'Direction.NORTHEAST',
+        'Direction.EAST',
+        'Direction.SOUTHEAST',
+        'Direction.SOUTH',
+        'Direction.SOUTHWEST',
+        'Direction.WEST',
+        'Direction.NORTHWEST',
+        'Direction.CENTER'
+    ]
+
+    env.globals['shortDirections'] = [
+        'N','NE','E','SE','S','SW','W','NW','C'
+    ]
+
+    template_name = os.path.basename(args.input)
+
     template = env.get_template(args.input)
-    rendered_content = template.render(
-        directions=[
-            'Direction.NORTH',
-            'Direction.NORTHEAST',
-            'Direction.EAST',
-            'Direction.SOUTHEAST',
-            'Direction.SOUTH',
-            'Direction.SOUTHWEST',
-            'Direction.WEST',
-            'Direction.NORTHWEST',
-            'Direction.CENTER'
-        ],
-        shortDirections=[
-            'N',
-            'NE',
-            'E',
-            'SE',
-            'S',
-            'SW',
-            'W',
-            'NW',
-            'C'
-        ],
-        prod=(args.prod == 'True')
-    )
-    with open(args.output, 'w') as output_file:
-        output_file.write(rendered_content)
+    if template_name == "Pathing.java.j2":
+        output_dir = os.path.dirname(args.output)
+        print(output_dir)
+        papa_path = os.path.join(output_dir, "PapaPathing.java")
+        rendered_content = template.render(
+            pathingClassName="Papa",
+            baby=False,
+            prod=(args.prod == 'True')
+        )
+        writeFile(rendered_content, papa_path)
+
+        baby_path = os.path.join(output_dir, "BabyPathing.java")
+        rendered_content = template.render(
+            pathingClassName="Baby",
+            baby=True,
+            prod=(args.prod == 'True')
+        )
+        writeFile(rendered_content, baby_path)
+    else:
+        rendered_content = template.render(
+            prod=(args.prod == 'True')
+        )
+        writeFile(rendered_content, args.output)
 
 if __name__ == "__main__":
     main()

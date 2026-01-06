@@ -3,6 +3,8 @@ import battlecode.common.*;
 
 public class Utils extends BaseRobot {
 
+    public static final Direction[] moveableDirections = { Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH, Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST };
+
     static MapLocation intToLoc(int val) {
         if (val == 0) {
             return null;

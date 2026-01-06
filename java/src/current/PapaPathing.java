@@ -1,7 +1,7 @@
 package current;
 import battlecode.common.*;
 
-public class KingPathing extends BaseRobot {
+public class PapaPathing extends BaseRobot {
 
     
     
@@ -5755,6 +5755,9 @@ public class KingPathing extends BaseRobot {
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
 
+        
+
+        
         int dx = loc.x - myloc.x;
         int dy = loc.y - myloc.y;
         switch (dx) {
@@ -5884,8 +5887,10 @@ public class KingPathing extends BaseRobot {
                 }
                 break;
         }
+
         Debug.fail("Move is out of bounds");
         return false;
+        
     }
 
     public static void setCurrentPosition() {
@@ -9403,7 +9408,7 @@ public class KingPathing extends BaseRobot {
         }
     }
 
-    public static void appendCurrentPosition() {
+    public static void appendCurrentPosition() throws GameActionException {
         switch (pathLength) {
             
             case 499 ->  {
@@ -9412,6 +9417,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath499 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9422,6 +9431,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath498 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9432,6 +9445,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath497 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9442,6 +9459,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath496 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9452,6 +9473,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath495 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9462,6 +9487,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath494 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9472,6 +9501,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath493 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9482,6 +9515,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath492 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9492,6 +9529,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath491 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9502,6 +9543,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath490 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9512,6 +9557,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath489 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9522,6 +9571,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath488 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9532,6 +9585,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath487 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9542,6 +9599,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath486 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9552,6 +9613,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath485 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9562,6 +9627,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath484 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9572,6 +9641,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath483 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9582,6 +9655,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath482 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9592,6 +9669,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath481 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9602,6 +9683,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath480 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9612,6 +9697,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath479 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9622,6 +9711,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath478 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9632,6 +9725,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath477 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9642,6 +9739,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath476 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9652,6 +9753,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath475 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9662,6 +9767,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath474 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9672,6 +9781,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath473 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9682,6 +9795,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath472 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9692,6 +9809,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath471 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9702,6 +9823,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath470 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9712,6 +9837,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath469 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9722,6 +9851,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath468 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9732,6 +9865,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath467 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9742,6 +9879,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath466 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9752,6 +9893,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath465 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9762,6 +9907,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath464 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9772,6 +9921,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath463 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9782,6 +9935,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath462 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9792,6 +9949,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath461 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9802,6 +9963,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath460 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9812,6 +9977,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath459 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9822,6 +9991,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath458 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9832,6 +10005,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath457 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9842,6 +10019,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath456 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9852,6 +10033,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath455 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9862,6 +10047,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath454 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9872,6 +10061,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath453 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9882,6 +10075,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath452 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9892,6 +10089,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath451 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9902,6 +10103,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath450 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9912,6 +10117,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath449 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9922,6 +10131,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath448 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9932,6 +10145,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath447 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9942,6 +10159,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath446 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9952,6 +10173,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath445 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9962,6 +10187,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath444 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9972,6 +10201,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath443 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9982,6 +10215,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath442 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -9992,6 +10229,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath441 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10002,6 +10243,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath440 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10012,6 +10257,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath439 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10022,6 +10271,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath438 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10032,6 +10285,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath437 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10042,6 +10299,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath436 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10052,6 +10313,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath435 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10062,6 +10327,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath434 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10072,6 +10341,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath433 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10082,6 +10355,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath432 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10092,6 +10369,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath431 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10102,6 +10383,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath430 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10112,6 +10397,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath429 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10122,6 +10411,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath428 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10132,6 +10425,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath427 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10142,6 +10439,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath426 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10152,6 +10453,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath425 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10162,6 +10467,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath424 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10172,6 +10481,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath423 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10182,6 +10495,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath422 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10192,6 +10509,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath421 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10202,6 +10523,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath420 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10212,6 +10537,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath419 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10222,6 +10551,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath418 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10232,6 +10565,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath417 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10242,6 +10579,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath416 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10252,6 +10593,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath415 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10262,6 +10607,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath414 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10272,6 +10621,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath413 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10282,6 +10635,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath412 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10292,6 +10649,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath411 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10302,6 +10663,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath410 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10312,6 +10677,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath409 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10322,6 +10691,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath408 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10332,6 +10705,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath407 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10342,6 +10719,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath406 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10352,6 +10733,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath405 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10362,6 +10747,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath404 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10372,6 +10761,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath403 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10382,6 +10775,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath402 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10392,6 +10789,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath401 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10402,6 +10803,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath400 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10412,6 +10817,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath399 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10422,6 +10831,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath398 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10432,6 +10845,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath397 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10442,6 +10859,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath396 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10452,6 +10873,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath395 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10462,6 +10887,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath394 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10472,6 +10901,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath393 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10482,6 +10915,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath392 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10492,6 +10929,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath391 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10502,6 +10943,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath390 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10512,6 +10957,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath389 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10522,6 +10971,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath388 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10532,6 +10985,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath387 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10542,6 +10999,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath386 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10552,6 +11013,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath385 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10562,6 +11027,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath384 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10572,6 +11041,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath383 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10582,6 +11055,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath382 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10592,6 +11069,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath381 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10602,6 +11083,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath380 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10612,6 +11097,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath379 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10622,6 +11111,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath378 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10632,6 +11125,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath377 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10642,6 +11139,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath376 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10652,6 +11153,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath375 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10662,6 +11167,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath374 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10672,6 +11181,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath373 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10682,6 +11195,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath372 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10692,6 +11209,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath371 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10702,6 +11223,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath370 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10712,6 +11237,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath369 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10722,6 +11251,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath368 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10732,6 +11265,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath367 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10742,6 +11279,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath366 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10752,6 +11293,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath365 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10762,6 +11307,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath364 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10772,6 +11321,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath363 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10782,6 +11335,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath362 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10792,6 +11349,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath361 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10802,6 +11363,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath360 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10812,6 +11377,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath359 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10822,6 +11391,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath358 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10832,6 +11405,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath357 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10842,6 +11419,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath356 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10852,6 +11433,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath355 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10862,6 +11447,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath354 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10872,6 +11461,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath353 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10882,6 +11475,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath352 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10892,6 +11489,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath351 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10902,6 +11503,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath350 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10912,6 +11517,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath349 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10922,6 +11531,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath348 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10932,6 +11545,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath347 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10942,6 +11559,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath346 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10952,6 +11573,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath345 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10962,6 +11587,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath344 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10972,6 +11601,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath343 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10982,6 +11615,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath342 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -10992,6 +11629,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath341 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11002,6 +11643,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath340 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11012,6 +11657,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath339 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11022,6 +11671,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath338 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11032,6 +11685,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath337 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11042,6 +11699,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath336 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11052,6 +11713,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath335 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11062,6 +11727,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath334 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11072,6 +11741,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath333 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11082,6 +11755,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath332 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11092,6 +11769,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath331 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11102,6 +11783,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath330 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11112,6 +11797,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath329 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11122,6 +11811,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath328 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11132,6 +11825,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath327 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11142,6 +11839,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath326 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11152,6 +11853,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath325 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11162,6 +11867,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath324 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11172,6 +11881,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath323 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11182,6 +11895,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath322 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11192,6 +11909,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath321 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11202,6 +11923,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath320 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11212,6 +11937,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath319 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11222,6 +11951,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath318 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11232,6 +11965,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath317 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11242,6 +11979,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath316 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11252,6 +11993,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath315 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11262,6 +12007,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath314 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11272,6 +12021,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath313 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11282,6 +12035,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath312 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11292,6 +12049,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath311 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11302,6 +12063,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath310 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11312,6 +12077,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath309 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11322,6 +12091,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath308 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11332,6 +12105,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath307 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11342,6 +12119,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath306 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11352,6 +12133,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath305 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11362,6 +12147,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath304 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11372,6 +12161,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath303 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11382,6 +12175,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath302 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11392,6 +12189,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath301 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11402,6 +12203,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath300 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11412,6 +12217,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath299 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11422,6 +12231,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath298 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11432,6 +12245,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath297 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11442,6 +12259,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath296 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11452,6 +12273,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath295 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11462,6 +12287,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath294 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11472,6 +12301,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath293 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11482,6 +12315,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath292 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11492,6 +12329,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath291 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11502,6 +12343,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath290 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11512,6 +12357,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath289 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11522,6 +12371,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath288 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11532,6 +12385,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath287 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11542,6 +12399,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath286 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11552,6 +12413,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath285 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11562,6 +12427,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath284 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11572,6 +12441,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath283 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11582,6 +12455,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath282 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11592,6 +12469,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath281 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11602,6 +12483,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath280 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11612,6 +12497,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath279 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11622,6 +12511,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath278 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11632,6 +12525,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath277 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11642,6 +12539,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath276 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11652,6 +12553,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath275 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11662,6 +12567,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath274 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11672,6 +12581,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath273 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11682,6 +12595,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath272 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11692,6 +12609,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath271 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11702,6 +12623,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath270 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11712,6 +12637,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath269 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11722,6 +12651,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath268 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11732,6 +12665,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath267 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11742,6 +12679,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath266 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11752,6 +12693,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath265 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11762,6 +12707,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath264 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11772,6 +12721,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath263 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11782,6 +12735,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath262 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11792,6 +12749,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath261 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11802,6 +12763,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath260 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11812,6 +12777,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath259 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11822,6 +12791,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath258 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11832,6 +12805,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath257 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11842,6 +12819,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath256 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11852,6 +12833,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath255 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11862,6 +12847,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath254 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11872,6 +12861,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath253 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11882,6 +12875,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath252 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11892,6 +12889,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath251 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11902,6 +12903,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath250 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11912,6 +12917,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath249 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11922,6 +12931,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath248 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11932,6 +12945,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath247 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11942,6 +12959,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath246 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11952,6 +12973,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath245 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11962,6 +12987,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath244 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11972,6 +13001,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath243 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11982,6 +13015,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath242 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -11992,6 +13029,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath241 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12002,6 +13043,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath240 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12012,6 +13057,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath239 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12022,6 +13071,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath238 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12032,6 +13085,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath237 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12042,6 +13099,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath236 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12052,6 +13113,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath235 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12062,6 +13127,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath234 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12072,6 +13141,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath233 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12082,6 +13155,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath232 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12092,6 +13169,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath231 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12102,6 +13183,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath230 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12112,6 +13197,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath229 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12122,6 +13211,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath228 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12132,6 +13225,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath227 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12142,6 +13239,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath226 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12152,6 +13253,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath225 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12162,6 +13267,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath224 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12172,6 +13281,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath223 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12182,6 +13295,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath222 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12192,6 +13309,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath221 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12202,6 +13323,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath220 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12212,6 +13337,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath219 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12222,6 +13351,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath218 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12232,6 +13365,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath217 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12242,6 +13379,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath216 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12252,6 +13393,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath215 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12262,6 +13407,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath214 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12272,6 +13421,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath213 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12282,6 +13435,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath212 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12292,6 +13449,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath211 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12302,6 +13463,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath210 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12312,6 +13477,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath209 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12322,6 +13491,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath208 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12332,6 +13505,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath207 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12342,6 +13519,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath206 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12352,6 +13533,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath205 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12362,6 +13547,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath204 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12372,6 +13561,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath203 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12382,6 +13575,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath202 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12392,6 +13589,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath201 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12402,6 +13603,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath200 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12412,6 +13617,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath199 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12422,6 +13631,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath198 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12432,6 +13645,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath197 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12442,6 +13659,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath196 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12452,6 +13673,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath195 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12462,6 +13687,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath194 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12472,6 +13701,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath193 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12482,6 +13715,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath192 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12492,6 +13729,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath191 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12502,6 +13743,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath190 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12512,6 +13757,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath189 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12522,6 +13771,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath188 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12532,6 +13785,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath187 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12542,6 +13799,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath186 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12552,6 +13813,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath185 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12562,6 +13827,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath184 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12572,6 +13841,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath183 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12582,6 +13855,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath182 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12592,6 +13869,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath181 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12602,6 +13883,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath180 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12612,6 +13897,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath179 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12622,6 +13911,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath178 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12632,6 +13925,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath177 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12642,6 +13939,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath176 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12652,6 +13953,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath175 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12662,6 +13967,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath174 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12672,6 +13981,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath173 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12682,6 +13995,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath172 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12692,6 +14009,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath171 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12702,6 +14023,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath170 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12712,6 +14037,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath169 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12722,6 +14051,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath168 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12732,6 +14065,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath167 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12742,6 +14079,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath166 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12752,6 +14093,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath165 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12762,6 +14107,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath164 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12772,6 +14121,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath163 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12782,6 +14135,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath162 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12792,6 +14149,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath161 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12802,6 +14163,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath160 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12812,6 +14177,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath159 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12822,6 +14191,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath158 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12832,6 +14205,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath157 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12842,6 +14219,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath156 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12852,6 +14233,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath155 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12862,6 +14247,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath154 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12872,6 +14261,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath153 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12882,6 +14275,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath152 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12892,6 +14289,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath151 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12902,6 +14303,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath150 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12912,6 +14317,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath149 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12922,6 +14331,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath148 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12932,6 +14345,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath147 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12942,6 +14359,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath146 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12952,6 +14373,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath145 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12962,6 +14387,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath144 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12972,6 +14401,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath143 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12982,6 +14415,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath142 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -12992,6 +14429,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath141 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13002,6 +14443,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath140 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13012,6 +14457,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath139 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13022,6 +14471,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath138 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13032,6 +14485,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath137 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13042,6 +14499,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath136 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13052,6 +14513,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath135 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13062,6 +14527,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath134 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13072,6 +14541,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath133 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13082,6 +14555,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath132 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13092,6 +14569,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath131 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13102,6 +14583,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath130 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13112,6 +14597,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath129 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13122,6 +14611,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath128 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13132,6 +14625,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath127 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13142,6 +14639,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath126 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13152,6 +14653,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath125 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13162,6 +14667,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath124 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13172,6 +14681,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath123 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13182,6 +14695,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath122 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13192,6 +14709,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath121 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13202,6 +14723,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath120 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13212,6 +14737,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath119 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13222,6 +14751,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath118 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13232,6 +14765,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath117 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13242,6 +14779,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath116 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13252,6 +14793,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath115 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13262,6 +14807,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath114 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13272,6 +14821,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath113 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13282,6 +14835,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath112 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13292,6 +14849,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath111 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13302,6 +14863,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath110 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13312,6 +14877,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath109 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13322,6 +14891,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath108 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13332,6 +14905,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath107 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13342,6 +14919,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath106 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13352,6 +14933,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath105 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13362,6 +14947,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath104 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13372,6 +14961,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath103 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13382,6 +14975,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath102 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13392,6 +14989,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath101 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13402,6 +15003,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath100 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13412,6 +15017,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath99 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13422,6 +15031,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath98 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13432,6 +15045,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath97 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13442,6 +15059,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath96 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13452,6 +15073,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath95 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13462,6 +15087,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath94 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13472,6 +15101,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath93 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13482,6 +15115,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath92 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13492,6 +15129,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath91 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13502,6 +15143,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath90 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13512,6 +15157,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath89 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13522,6 +15171,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath88 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13532,6 +15185,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath87 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13542,6 +15199,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath86 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13552,6 +15213,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath85 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13562,6 +15227,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath84 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13572,6 +15241,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath83 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13582,6 +15255,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath82 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13592,6 +15269,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath81 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13602,6 +15283,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath80 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13612,6 +15297,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath79 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13622,6 +15311,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath78 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13632,6 +15325,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath77 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13642,6 +15339,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath76 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13652,6 +15353,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath75 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13662,6 +15367,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath74 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13672,6 +15381,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath73 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13682,6 +15395,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath72 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13692,6 +15409,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath71 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13702,6 +15423,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath70 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13712,6 +15437,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath69 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13722,6 +15451,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath68 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13732,6 +15465,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath67 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13742,6 +15479,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath66 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13752,6 +15493,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath65 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13762,6 +15507,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath64 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13772,6 +15521,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath63 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13782,6 +15535,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath62 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13792,6 +15549,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath61 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13802,6 +15563,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath60 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13812,6 +15577,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath59 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13822,6 +15591,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath58 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13832,6 +15605,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath57 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13842,6 +15619,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath56 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13852,6 +15633,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath55 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13862,6 +15647,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath54 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13872,6 +15661,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath53 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13882,6 +15675,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath52 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13892,6 +15689,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath51 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13902,6 +15703,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath50 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13912,6 +15717,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath49 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13922,6 +15731,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath48 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13932,6 +15745,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath47 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13942,6 +15759,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath46 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13952,6 +15773,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath45 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13962,6 +15787,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath44 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13972,6 +15801,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath43 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13982,6 +15815,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath42 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -13992,6 +15829,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath41 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14002,6 +15843,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath40 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14012,6 +15857,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath39 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14022,6 +15871,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath38 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14032,6 +15885,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath37 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14042,6 +15899,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath36 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14052,6 +15913,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath35 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14062,6 +15927,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath34 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14072,6 +15941,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath33 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14082,6 +15955,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath32 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14092,6 +15969,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath31 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14102,6 +15983,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath30 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14112,6 +15997,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath29 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14122,6 +16011,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath28 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14132,6 +16025,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath27 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14142,6 +16039,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath26 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14152,6 +16053,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath25 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14162,6 +16067,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath24 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14172,6 +16081,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath23 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14182,6 +16095,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath22 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14192,6 +16109,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath21 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14202,6 +16123,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath20 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14212,6 +16137,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath19 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14222,6 +16151,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath18 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14232,6 +16165,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath17 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14242,6 +16179,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath16 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14252,6 +16193,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath15 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14262,6 +16207,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath14 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14272,6 +16221,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath13 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14282,6 +16235,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath12 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14292,6 +16249,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath11 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14302,6 +16263,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath10 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14312,6 +16277,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath9 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14322,6 +16291,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath8 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14332,6 +16305,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath7 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14342,6 +16319,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath6 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14352,6 +16333,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath5 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14362,6 +16347,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath4 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14372,6 +16361,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath3 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14382,6 +16375,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath2 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14392,6 +16389,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath1 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }
@@ -14400,6 +16401,10 @@ public class KingPathing extends BaseRobot {
                 
                 {
                     bugPath0 = currentBugPosition;
+                    
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    
+
                     pathLength++;
                 }
             }

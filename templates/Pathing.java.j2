@@ -1,7 +1,7 @@
 package current;
 import battlecode.common.*;
 
-public class KingPathing extends BaseRobot {
+public class {{ pathingClassName }}Pathing extends BaseRobot {
 
     {% set PATHING_ITERS = 10 %}
     {% set MAX_PATH_BACKUP = 50 * PATHING_ITERS %}
@@ -237,6 +237,16 @@ public class KingPathing extends BaseRobot {
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
 
+        {% if baby %}
+        if(rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            return (mi.isPassable() || loc.equals(currentTarget));
+        } else {
+            return true; // TODO: This is not really that great. We can use info in VisionManager
+        }
+        {% else %}
+
+        
         int dx = loc.x - myloc.x;
         int dy = loc.y - myloc.y;
         switch (dx) {
@@ -252,8 +262,10 @@ public class KingPathing extends BaseRobot {
                 break;
         {%- endfor %}
         }
+
         Debug.fail("Move is out of bounds");
         return false;
+        {% endif %}
     }
 
     public static void setCurrentPosition() {
@@ -278,7 +290,7 @@ public class KingPathing extends BaseRobot {
         }
     }
 
-    public static void appendCurrentPosition() {
+    public static void appendCurrentPosition() throws GameActionException {
         switch (pathLength) {
             {% for length in range(MAX_PATH_BACKUP - 1, -1, -1) %}
             case {{length}} ->  {
@@ -287,6 +299,10 @@ public class KingPathing extends BaseRobot {
                 {% endif %}
                 {
                     bugPath{{length}} = currentBugPosition;
+                    {% if not prod %}
+                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    {% endif %}
+
                     pathLength++;
                 }
             }

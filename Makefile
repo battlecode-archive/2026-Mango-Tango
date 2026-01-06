@@ -44,7 +44,6 @@ $(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS)
 	mkdir -p $(OUTPUT_DIR)
 	rm -f $@
 	uv run $(JINJA_SCRIPT) --input $< --output $@ --prod $(MODE)
-	chmod 444 $@
 
 MAP_FILE ?= maps.txt
 
