@@ -59,7 +59,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
         MapInfo[] infos = rc.senseNearbyMapInfos();
         MapLocation loc = infos[FastMath.rand256() % infos.length].getMapLocation();
-        if(rc.canBuildRobot(loc)) rc.buildRobot(loc);
+        if(rc.canBuildRat(loc)) rc.buildRat(loc);
     }
 
     static public void tryAttackKitty() throws GameActionException {
