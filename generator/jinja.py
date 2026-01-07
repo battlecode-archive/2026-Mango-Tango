@@ -197,48 +197,91 @@ dirPath[33] = ["NORTH", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHE
 dirPath[34] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
 dirPath[35] = ["NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTHEAST", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTHEAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTHWEST", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTHWEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "EAST", "EAST", "SOUTH", "SOUTH", "SOUTH", "SOUTH", "WEST", "WEST", "WEST", "NORTH", "NORTH", "NORTH", "EAST", "EAST", "SOUTH", "SOUTH", "WEST", "NORTH"]
 
-visited = {}
 KING_QUADRANT_SIZE = 6
 KING_VISION_RANGE_SQ = 25
 BABY_QUADRANT_SIZE = 5
 BABY_VISION_RANGE_SQ = 20
-loc_index = 0
+CAT_VISION_RANGE_SQ = 30
+CAT_QUADRANT_SIZE  = 6
 
 
 
-def getLocation(i, j, quadSize):
+
+
+
+def getLocation(i, j, quadSize, visited, loc_index):
     """
     Returns a dict representing a Location at coordinates (i,j).
     """
-    global visited, loc_index
 
     if i not in visited:
         visited[i] = {}
 
     if j not in visited[i]:
+        idx = loc_index["index"]
         visited[i][j] = {
-            "id": loc_index,
+            "id": idx,
             "loc": (i + quadSize, j + quadSize),
             "x": (i + quadSize-1),
             "y": (j + quadSize-1),
-            "loc_var": f"loc{loc_index}",
-            "value_var": f"value{loc_index}",
-            "dir_var": f"dir{loc_index}",
-            "pass_var": f"pass{loc_index}",
-            "map_var": f"map{loc_index}",
-            "dist_origin": i * i + j * j
+            "loc_var": f"loc{idx}",
+            "value_var": f"value{idx}",
+            "dir_var": f"dir{idx}",
+            "pass_var": f"pass{idx}",
+            "map_var": f"map{idx}",
+            "dist_origin": i * i + j * j,
+            "bfsNext": False
         }
-        loc_index += 1
+        loc_index["index"] += 1
 
     return visited[i][j]
 
-def getBabyLocation(i, j):
-    return getLocation(i,j, BABY_QUADRANT_SIZE)
+deltaDirection = [
+    ("NORTH",  0,  1),
+    ("NORTHEAST", 1,  1),
+    ("EAST",  1,  0),
+    ("SOUTHEAST", 1, -1),
+    ("SOUTH",  0, -1),
+    ("SOUTHWEST", -1, -1),
+    ("WEST", -1,  0),
+    ("NORTHWEST", -1,  1),
+]
 
-def getPapaLocation(i, j):
-    return getLocation(i,j, KING_QUADRANT_SIZE)
-
+directions = ['NORTH','NORTHEAST','EAST','SOUTHEAST','SOUTH','SOUTHWEST','WEST','NORTHWEST']
 shortDirections = [ 'N','NE','E','SE','S','SW','W','NW' ]
+
+
+# opposite_direction("NORTH") = SOUTH
+def oppositeDirection(name):
+    idx = directions.index(name)
+    return directions[(idx + 4) % 8]
+
+def getSortedDirs(loc):
+    """
+    Returns directions sorted by distance of loc + dir to origin (0,0).
+    """
+    x, y = loc["x"], loc["y"]
+
+    return sorted(
+        deltaDirection,
+        key=lambda d: (x + d[1])**2 + (y + d[2])**2
+    )
+
+babyVisited = {}
+babyLocIndex = {"index": 0} ## Send reference
+def getBabyLocation(i, j):
+    return getLocation(i,j, BABY_QUADRANT_SIZE, babyVisited, babyLocIndex)
+
+papaVisited = {}
+papaLocIndex = {"index": 0}
+def getPapaLocation(i, j):
+    return getLocation(i,j, KING_QUADRANT_SIZE, papaVisited, papaLocIndex)
+
+kittyVisited = {}
+kittyLocIndex = {"index": 0}
+def getKittyLocation(i, j):
+    return getLocation(i,j, KING_QUADRANT_SIZE, kittyVisited, kittyLocIndex)
+
 
 directionAngles = {
     "E": 0,
@@ -262,8 +305,41 @@ def angleDiff(a, b):
 
 
 
+# Now that I think of it, this could just the opposite direction and 360 - angle for the cone
+def generateAntiCone(getLocationFunc, quadrantSize, visionRangeSq, direction, coneAngleDeg):
+    """
+    Generates a 2D dict of locations behind the cone within the given vision range and cone_angle.
+    """
+    result = {}
 
-def generateVisibleCone(quadrantSize, visionRangeSq, direction, coneAngleDeg):
+    dirAngle = directionAngles[direction]
+    halfConeRad = math.radians(coneAngleDeg / 2)
+
+    width = quadrantSize*2 - 1
+    bitmaps = [0] * width
+
+    for row, y in enumerate(range(quadrantSize-1, -quadrantSize, -1)):
+        mask = 0
+        for col, x in enumerate(range(-quadrantSize+1, quadrantSize)):
+            loc = getLocationFunc(x, y)
+            if loc["dist_origin"] > visionRangeSq: 
+                continue
+
+            if coneAngleDeg < 360:
+                point_angle = math.atan2(y, x)
+                if abs(angleDiff(point_angle, dirAngle)) <= halfConeRad:
+                    continue
+            result[(x, y)] = loc
+            mask |= (1 << (col))
+
+    sorted_result = OrderedDict(
+        sorted(result.items(), key=lambda item: item[1]["dist_origin"])
+    )
+
+    return sorted_result
+
+
+def generateVisibleCone(getLocationFunc, quadrantSize, visionRangeSq, direction, coneAngleDeg):
     """
     Generates a 2D dict of visible locations within the given vision range and cone_angle.
     """
@@ -278,7 +354,7 @@ def generateVisibleCone(quadrantSize, visionRangeSq, direction, coneAngleDeg):
     for row, y in enumerate(range(quadrantSize-1, -quadrantSize, -1)):
         mask = 0
         for col, x in enumerate(range(-quadrantSize+1, quadrantSize)):
-            loc = getLocation(x, y, quadrantSize)
+            loc = getLocationFunc(x, y)
             if loc["dist_origin"] > visionRangeSq: 
                 continue
 
@@ -297,8 +373,8 @@ def generateVisibleCone(quadrantSize, visionRangeSq, direction, coneAngleDeg):
     return sorted_result, bitmaps
 
 
-def generateVisible(quadrantSize, visionRangeSq):
-    return generateVisibleCone(quadrantSize, visionRangeSq, "N", 360)
+def generateVisible(getLocationFunc, quadrantSize, visionRangeSq):
+    return generateVisibleCone(getLocationFunc, quadrantSize, visionRangeSq, "N", 360)
 
 
 
@@ -364,7 +440,9 @@ def main():
     env.globals['bitRightShift'] = bitRightShift
     env.globals['intDiv'] = intDiv
     env.globals['commsModel'] = commsModel
-
+    env.globals['getSortedDirs'] = getSortedDirs
+    env.globals['oppositeDirection'] = oppositeDirection
+    env.globals['deltaDirection'] = deltaDirection
     env.globals['directions'] = [
         'Direction.NORTH',
         'Direction.NORTHEAST',
@@ -380,15 +458,25 @@ def main():
     env.globals['shortDirections'] = shortDirections
 
 
-    
-    
+    catCones = [None] * 8
+    catBitmapCone = [None] * 8
+    for i, direction in enumerate(shortDirections):
+        catCones[i], catBitmapCone[i] = generateVisibleCone(getKittyLocation,
+            CAT_QUADRANT_SIZE,
+            CAT_VISION_RANGE_SQ,
+            direction,
+            180
+        )
+
+    env.globals['CAT_RADIUS'] = CAT_QUADRANT_SIZE-1
+    env.globals['catCones'] = catCones
 
     env.globals['prod'] = (args.prod == 'True')
 
     template_name = os.path.basename(args.input)
 
     if template_name == "Pathing.java.j2" or template_name == "Vision.java.j2":
-        visible25, bitmap25 = generateVisible(KING_QUADRANT_SIZE, KING_VISION_RANGE_SQ)
+        visible25, bitmap25 = generateVisible(getPapaLocation, KING_QUADRANT_SIZE, KING_VISION_RANGE_SQ)
         env.globals['visible25'] = visible25
         env.globals['bitmap25'] = bitmap25
         env.globals['getLocation'] = getPapaLocation
@@ -399,19 +487,24 @@ def main():
         writeFile(template, args.output, "Papa")
 
         visibleCones = [None] * 8
-        bitmapCone = [None] * 8
+        antiCones = [None] * 8
+        bitmapCones = [None] * 8
 
-        visited.clear()
-        generateVisible(BABY_QUADRANT_SIZE, BABY_VISION_RANGE_SQ)
+        visible20, bitmap20 = generateVisible(getBabyLocation, BABY_QUADRANT_SIZE, BABY_VISION_RANGE_SQ)
+        env.globals['visible20'] = visible20
         for i, direction in enumerate(shortDirections):
-            visibleCones[i], bitmapCone[i] = generateVisibleCone(
+            visibleCones[i], bitmapCones[i] = generateVisibleCone(getBabyLocation,
                 BABY_QUADRANT_SIZE,
                 BABY_VISION_RANGE_SQ,
                 direction,
                 90
             )
         env.globals['visibleCones'] = visibleCones
-        env.globals['bitmapCones'] = bitmapCone
+
+        for i, direction in enumerate(shortDirections):
+            antiCones[i] = generateAntiCone(getBabyLocation, 2, 2, direction, 90)
+        env.globals['antiCones'] = antiCones
+        env.globals['bitmapCones'] = bitmapCones
         env.globals['getLocation'] = getBabyLocation
         env.globals['QUAD_SIZE'] = BABY_QUADRANT_SIZE
         env.globals['VISION_WIDTH'] = BABY_QUADRANT_SIZE*2-1

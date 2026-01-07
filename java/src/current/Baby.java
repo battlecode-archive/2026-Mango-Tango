@@ -20,16 +20,21 @@ public class Baby extends BaseRobot {
             
 
             pullComms();
+            BabyVision.updateVision();
             
+
+Debug.addBytecodeMeasure("Update Vision ");
+
+            BabyVision.computeDists();
+            
+
+Debug.addBytecodeMeasure(" BFS ");
+
+            BabyVision.printBFS();
             
             tryAttackEnemyKing();
             tryAttackKitty();
 
-
-            BabyVision.updateVision();
-            
-
-Debug.addBytecodeMeasure("Update Vision");
 
             
 
@@ -65,7 +70,7 @@ Debug.addBytecodeMeasure("Update Vision");
                 target = r.location;
                 if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(target));
                 MapLocation loc = rc.getLocation().add(rc.getLocation().directionTo(target));
-                if(rc.canAttack(loc)) rc.attack(loc);
+                if(canAttack(r.location)) rc.attack(loc);
                 BabyPathing.pathTo(target);
             }
         }
@@ -76,7 +81,7 @@ Debug.addBytecodeMeasure("Update Vision");
             if(r.getType() == UnitType.CAT) {
                 Direction dir = rc.getLocation().directionTo(r.location);
                 if(rc.canPlaceDirt(rc.getLocation().add(dir))) rc.placeDirt(rc.getLocation().add(dir));
-                if(rc.canAttack(r.location, 5)) rc.attack(r.location, 5);
+                if(canAttack(r.location)) rc.attack(r.location);
             }
         }
     }

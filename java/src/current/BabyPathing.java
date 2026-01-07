@@ -7,7 +7,6 @@ public class BabyPathing extends BaseRobot {
     
     
     
-    
 
     public static MapLocation currentTarget;
 
@@ -530,6 +529,7 @@ public class BabyPathing extends BaseRobot {
 
     public static void pathTo(MapLocation target) throws GameActionException {
         if (!rc.isMovementReady()) return;
+
         rc.setIndicatorDot(target, 200,0,0);
         // Exit early in simple cases
         myloc = rc.getLocation();
@@ -611,7 +611,91 @@ public class BabyPathing extends BaseRobot {
         rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
         // 
-        move(BabyVision.bestDirection(currentBugPosition));
+        Direction bestDir = BabyVision.getBFS(currentBugPosition);
+
+
+        if(bestDir == null) bestDir = rc.getLocation().directionTo(currentBugPosition); // I can't think of case when this is true
+
+
+        if(canMoveNow(bestDir)) {
+            move(bestDir);
+            return;
+        }
+
+        // Rotate left until we find feasible move
+        Direction dirL = bestDir;
+        findLeft: {
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            return; // No Feasible direction
+        }
+        
+        // Rotate right until we find feasible move
+        Direction dirR = bestDir;
+        findRight: {
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+        }
+
+        MapLocation bestLoc = rc.getLocation().add(bestDir);
+        int dL = bestLoc.distanceSquaredTo(rc.getLocation().add(dirL));
+        int dR = bestLoc.distanceSquaredTo(rc.getLocation().add(dirR));
+
+        if(dL > dR) {
+            move(dirR);
+        } else if(dL < dR) {
+            move(dirL);
+        } else if(FastMath.rand8() > 3) {
+            move(dirL); // Random tie breakers
+        } else {
+            move(dirR);
+        }
     }
 
     public static void greedy() throws GameActionException {
@@ -1253,17 +1337,13 @@ public class BabyPathing extends BaseRobot {
     }
 
     public static void move(Direction dir) throws GameActionException {
-        MapLocation myloc = rc.getLocation();
-        MapLocation loc = myloc.add(dir);
+        MapLocation loc = rc.getLocation().add(dir);
         if(rc.canTurn()) rc.turn(dir);
         
-        if(rc.canSenseLocation(loc)) {
-            MapInfo mi = rc.senseMapInfo(loc);
-            if(mi.isDirt() && rc.canRemoveDirt(loc)) rc.removeDirt(loc);
-        }
+        if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
         
         rc.move(dir);
-        if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
+        if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }
     }
@@ -1278,6 +1358,20 @@ public class BabyPathing extends BaseRobot {
         } else {
             return !BabyVision.isSeenWall(loc);
         }
+        
+    }
+
+    public static boolean canMoveNow(Direction dir) throws GameActionException {
+        //if(!rc.onTheMap(loc)) return false;
+        
+
+        
+        if(rc.canMove(dir) || rc.canRemoveDirt(rc.getLocation().add(dir))) { // check if dirt: https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
+            return true;
+        }
+        
+        return false;
+
         
     }
 

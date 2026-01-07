@@ -7,7 +7,6 @@ public class PapaPathing extends BaseRobot {
     
     
     
-    
 
     public static MapLocation currentTarget;
 
@@ -530,6 +529,7 @@ public class PapaPathing extends BaseRobot {
 
     public static void pathTo(MapLocation target) throws GameActionException {
         if (!rc.isMovementReady()) return;
+
         rc.setIndicatorDot(target, 200,0,0);
         // Exit early in simple cases
         myloc = rc.getLocation();
@@ -611,7 +611,91 @@ public class PapaPathing extends BaseRobot {
         rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
         // 
-        move(PapaVision.bestDirection(currentBugPosition));
+        Direction bestDir = PapaVision.getBFS(currentBugPosition);
+
+
+        if(bestDir == null) bestDir = rc.getLocation().directionTo(currentBugPosition); // I can't think of case when this is true
+
+
+        if(canMoveNow(bestDir)) {
+            move(bestDir);
+            return;
+        }
+
+        // Rotate left until we find feasible move
+        Direction dirL = bestDir;
+        findLeft: {
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            dirL = dirL.rotateLeft();
+            if (canMoveNow(dirL)) break findLeft;
+        
+            return; // No Feasible direction
+        }
+        
+        // Rotate right until we find feasible move
+        Direction dirR = bestDir;
+        findRight: {
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+            dirR = dirR.rotateRight();
+            if (canMoveNow(dirR)) break findRight;
+        
+        }
+
+        MapLocation bestLoc = rc.getLocation().add(bestDir);
+        int dL = bestLoc.distanceSquaredTo(rc.getLocation().add(dirL));
+        int dR = bestLoc.distanceSquaredTo(rc.getLocation().add(dirR));
+
+        if(dL > dR) {
+            move(dirR);
+        } else if(dL < dR) {
+            move(dirL);
+        } else if(FastMath.rand8() > 3) {
+            move(dirL); // Random tie breakers
+        } else {
+            move(dirR);
+        }
     }
 
     public static void greedy() throws GameActionException {
@@ -1252,12 +1336,11 @@ public class PapaPathing extends BaseRobot {
     }
 
     public static void move(Direction dir) throws GameActionException {
-        MapLocation myloc = rc.getLocation();
-        MapLocation loc = myloc.add(dir);
+        MapLocation loc = rc.getLocation().add(dir);
         if(rc.canTurn()) rc.turn(dir);
         
         rc.move(dir);
-        if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
+        if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }
     }
@@ -1400,6 +1483,16 @@ public class PapaPathing extends BaseRobot {
 
         Debug.fail("Move is out of bounds");
         return false;
+        
+    }
+
+    public static boolean canMoveNow(Direction dir) throws GameActionException {
+        //if(!rc.onTheMap(loc)) return false;
+        
+
+        
+        // TODO: Remove one dirt block
+        return rc.canMove(dir);
         
     }
 

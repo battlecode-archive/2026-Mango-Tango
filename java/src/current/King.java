@@ -21,21 +21,28 @@ public class King extends BaseRobot {
             
             
             Comms.pull();
-            if(!tryRunKitty()) {
-                tryDigDirt();
-            }
-            tryAttackEnemyKing();
-
             PapaVision.updateVision();
             
 
 Debug.addBytecodeMeasure("Update Vision");
+
+            PapaVision.computeDists();
+            
+
+Debug.addBytecodeMeasure("BFS");
 
             
             PapaVision.countAdjacentDirt();
             
 
 Debug.addBytecodeMeasure("Adjacent Dirt");
+
+
+
+            if(!tryRunKitty()) {
+                tryDigDirt();
+            }
+            tryAttackEnemyKing();
 
 
             target = Explore.getExploreTarget();
@@ -58,21 +65,26 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
     }
 
     static public void trySpawn() throws GameActionException {
-        if(rc.getAllCheese() < 100) return;
+        if(rc.getAllCheese() < 100 || !rc.isActionReady()) return;
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
-        MapInfo[] infos = rc.senseNearbyMapInfos();
-        MapLocation loc = infos[FastMath.rand256() % infos.length].getMapLocation();
-        //PapaVision.printWalls();
-        rc.setIndicatorDot(loc, 0, PapaVision.isSeenWall(loc) ? 255 : 0, PapaVision.isSeenWall(loc) ? 255 : 100);
-        if(rc.canBuildRat(loc)) rc.buildRat(loc);
+        MapLocation bestLoc = null;
+        int bestScore = 100000;
+        for(MapInfo mi : rc.senseNearbyMapInfos(GameConstants.BUILD_ROBOT_RADIUS_SQUARED)) {
+            if(mi.isPassable()) {
+                if(rc.canBuildRat(mi.getMapLocation())) {
+                    rc.buildRat(mi.getMapLocation());
+                    return;
+                }
+            }
+        }
     }
 
     static public void tryAttackEnemyKing() throws GameActionException {
         for(RobotInfo r : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, rc.getTeam().opponent())) {
             if(r.getType() == UnitType.RAT_KING) {
                 PapaPathing.pathTo(r.location);
-                if(rc.canAttack(r.location)) rc.attack(r.location);
+                tryAttackRatKing(r.location);
             }
         }
     }
@@ -90,7 +102,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
                 Direction dir = rc.getLocation().directionTo(r.location);
                 if(rc.canPlaceDirt(rc.getLocation().add(dir).add(dir))) rc.placeDirt(rc.getLocation().add(dir).add(dir));
                 if(rc.canPlaceCatTrap(rc.getLocation().add(dir).add(dir))) rc.placeCatTrap(rc.getLocation().add(dir).add(dir));
-                if(rc.canAttack(r.location, 5)) rc.attack(r.location, 5);
+                if(canAttack(r.location)) rc.attack(r.location);
                 Direction away = r.location.directionTo(rc.getLocation());
                 target = rc.getLocation().add(away).add(away).add(away);
                 PapaPathing.pathTo(target);
