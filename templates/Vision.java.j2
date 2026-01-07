@@ -3,9 +3,12 @@ import battlecode.common.*;
 
 public class {{ robotName }}Vision extends BaseRobot {
 
+    {% set MIDDLE_OFFSET = intDiv(VISION_WIDTH, 2) %}
+
     // Local vision, dirtCount counts the number of dirt in a 3x3 grid, and 9999 if there is a wall
     {% for i in range(-QUAD_SIZE, QUAD_SIZE + 1) -%} {% for j in range(-QUAD_SIZE, QUAD_SIZE + 1) -%}{% set c = getLocation(i,j) -%}
     static MapLocation {{ c.loc_var }};
+    static Direction {{ c.dir_var }};
     static MapInfo {{ c.map_var }};
     static int passability{{ c.id }};
     static int dirtCount{{ c.id }};
@@ -51,7 +54,6 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% macro updateLoc(key, value)%}
         {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
-            rc.setIndicatorDot({{ value.loc_var }}, 255, 255, 0);
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
             if({{ value.map_var }}.isWall()) {
                 passability{{ value.id }} = 9999;
@@ -171,4 +173,61 @@ public class {{ robotName }}Vision extends BaseRobot {
         {%- endfor %}
     }
     {% endif %}
+
+
+    public static void computeDists() throws GameActionException {
+        {% if baby %}
+            switch(rc.getDirection()) {
+            {%- for d in range(8) %}
+                case {{ directions[d] }}:
+                {%- for i in range(VISION_WIDTH) %}
+                localSeen{{ i }} = 0b{{ "{:0{w}b}".format(bitmapCones[d][i], w=VISION_WIDTH) }};
+                {%- endfor %}
+
+                {%- for key, value in visibleCones[d].items() %}
+                {{ updateLoc(key,value) }}
+                {%- endfor %}
+                break;
+            {% endfor %}
+            }
+        {%- else %}
+            {%- for key, value in visible25.items() %}
+            {{ updateLoc(key,value) }}
+            {% endfor %}
+        {% endif %}
+    }
+    
+    public static Direction bestDirection(MapLocation target) {        
+        // Temporary, will be replaced with BFS
+        Direction dir = rc.getLocation().directionTo(target);
+        if(rc.canMove(dir)) return dir;
+
+        Direction bestDir = Direction.CENTER;
+        int bestScore = 1000;
+        for(int i = 8; i-- >= 0;) {
+            dir = dir.rotateLeft();
+            int score = rc.getLocation().add(dir).distanceSquaredTo(target);
+            if(rc.canMove(dir) && bestScore > score) {
+                bestDir = dir;
+                bestScore = score;
+            }
+        }
+        return bestDir;
+
+        /*int dx = target.x - {{ getLocation(0,0).loc_var }}.x;
+        int dy = target.y - {{ getLocation(0,0).loc_var }}.y;
+
+        switch(dx) {
+            {% for x in range(-MIDDLE_OFFSET, MIDDLE_OFFSET+1)%}
+            case {{ x }}:
+                switch(dy) {
+                    {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET+1)%}
+                    // 
+                    {% endfor %}
+                }
+            {% endfor %}
+        }
+        return rc.getLocation().directionTo(target);*/
+    }
+
 }

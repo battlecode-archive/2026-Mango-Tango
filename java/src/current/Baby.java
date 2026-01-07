@@ -20,8 +20,10 @@ public class Baby extends BaseRobot {
             
 
             pullComms();
+            
+            
+            tryAttackEnemyKing();
             tryAttackKitty();
-
 
 
             BabyVision.updateVision();
@@ -57,9 +59,23 @@ Debug.addBytecodeMeasure("Update Vision");
         }
     }
 
+    static public void tryAttackEnemyKing() throws GameActionException {
+        for(RobotInfo r : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, rc.getTeam().opponent())) {
+            if(r.getType() == UnitType.RAT_KING) {
+                target = r.location;
+                if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(target));
+                MapLocation loc = rc.getLocation().add(rc.getLocation().directionTo(target));
+                if(rc.canAttack(loc)) rc.attack(loc);
+                BabyPathing.pathTo(target);
+            }
+        }
+    }
+
     static public void tryAttackKitty() throws GameActionException {
         for(RobotInfo r : rc.senseNearbyRobots()) {
             if(r.getType() == UnitType.CAT) {
+                Direction dir = rc.getLocation().directionTo(r.location);
+                if(rc.canPlaceDirt(rc.getLocation().add(dir))) rc.placeDirt(rc.getLocation().add(dir));
                 if(rc.canAttack(r.location, 5)) rc.attack(r.location, 5);
             }
         }

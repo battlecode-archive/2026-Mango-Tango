@@ -21,8 +21,10 @@ public class King extends BaseRobot {
             {% endif %}
             
             Comms.pull();
-
-            tryAttackKitty();
+            if(!tryRunKitty()) {
+                tryDigDirt();
+            }
+            tryAttackEnemyKing();
 
             PapaVision.updateVision();
             {{ debug.addBytecodeMeasure('"Update Vision"') }}
@@ -60,11 +62,35 @@ public class King extends BaseRobot {
         if(rc.canBuildRat(loc)) rc.buildRat(loc);
     }
 
-    static public void tryAttackKitty() throws GameActionException {
-        for(RobotInfo r : rc.senseNearbyRobots()) {
-            if(r.getType() == UnitType.CAT) {
-                if(rc.canAttack(r.location, 5)) rc.attack(r.location, 5);
+    static public void tryAttackEnemyKing() throws GameActionException {
+        for(RobotInfo r : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, rc.getTeam().opponent())) {
+            if(r.getType() == UnitType.RAT_KING) {
+                PapaPathing.pathTo(r.location);
+                if(rc.canAttack(r.location)) rc.attack(r.location);
             }
         }
+    }
+
+    static public void tryDigDirt() throws GameActionException {
+        if(rc.getAllCheese() < 50 || rc.getDirt() > 5) return;
+        for(MapInfo mi : rc.senseNearbyMapInfos()) {
+            if(rc.canRemoveDirt(mi.getMapLocation())) rc.removeDirt(mi.getMapLocation());
+        }
+    }
+
+    static public boolean tryRunKitty() throws GameActionException {
+        for(RobotInfo r : rc.senseNearbyRobots()) {
+            if(r.getType() == UnitType.CAT) {
+                Direction dir = rc.getLocation().directionTo(r.location);
+                if(rc.canPlaceDirt(rc.getLocation().add(dir).add(dir))) rc.placeDirt(rc.getLocation().add(dir).add(dir));
+                if(rc.canPlaceCatTrap(rc.getLocation().add(dir).add(dir))) rc.placeCatTrap(rc.getLocation().add(dir).add(dir));
+                if(rc.canAttack(r.location, 5)) rc.attack(r.location, 5);
+                Direction away = r.location.directionTo(rc.getLocation());
+                target = rc.getLocation().add(away).add(away).add(away);
+                PapaPathing.pathTo(target);
+                return true;
+            }
+        }
+        return false;
     }
 }

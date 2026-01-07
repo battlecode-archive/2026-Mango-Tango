@@ -351,15 +351,43 @@ public class Comms extends BaseRobot {
     
     
         
+    public static int readEnemykingLoc(int idx) throws GameActionException {
+        switch (idx) {
+        case 0: return ((buf12 >>> 0)) | ((buf13 & 3) << 10);
+        case 1: return ((buf13 >>> 2)) | ((buf14 & 15) << 8);
+        
+            default: Debug.fail("Invalid idx in enemyking.loc"); return -1;
+        }
+    }
+    
+        
+    public static void writeEnemykingLoc(int idx, int value) throws GameActionException {
+        Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on enemyking.loc");
+        
+        switch (idx) {
+        case 0:
+             buf12 = (buf12 & 0) | ((value << 0) & 1023);buf13 = (buf13 & 1020) | ((value >> 10) & 1023);dirty12 = true;dirty13 = true;
+             break;
+        case 1:
+             buf13 = (buf13 & 3) | ((value << 2) & 1023);buf14 = (buf14 & 1008) | ((value >> 8) & 1023);dirty13 = true;dirty14 = true;
+             break;
+        
+            default: Debug.fail("Comms: invalid idx in enemyking.loc");
+        }
+    }
+    
+    
+    
+        
     public static int readSymmetrySym() throws GameActionException {
-        return (buf12 & 7);
+        return (buf14 >>> 4) & 7;
     }
         
     public static void writeSymmetrySym(int value) throws GameActionException {
         
         Debug.assertThat((0<= value) && (value <= 7), "Writing more than allowed on symmetry.sym");
         
-        buf12 = (buf12 & 1016) | value;dirty12 = true;
+        buf14 = (buf14 & 911) | (value << 4);dirty14 = true;
     }
     
     

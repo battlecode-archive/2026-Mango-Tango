@@ -7,6 +7,8 @@ import argparse
 from jinja2 import Environment, FileSystemLoader, nodes
 from jinja2.ext import Extension
 
+from collections import OrderedDict
+
 import math
 
 import os
@@ -52,6 +54,12 @@ SCHEMA = {
         }
     },
     'ratking': {
+        'slots': 2,
+        'bits': {
+            'loc': 12, # ver, hor, rot
+        }
+    },
+    'enemyking': {
         'slots': 2,
         'bits': {
             'loc': 12, # ver, hor, rot
@@ -282,7 +290,11 @@ def generateVisibleCone(quadrantSize, visionRangeSq, direction, coneAngleDeg):
             mask |= (1 << (col))
         bitmaps[row] = mask
 
-    return result, bitmaps
+    sorted_result = OrderedDict(
+        sorted(result.items(), key=lambda item: item[1]["dist_origin"])
+    )
+
+    return sorted_result, bitmaps
 
 
 def generateVisible(quadrantSize, visionRangeSq):

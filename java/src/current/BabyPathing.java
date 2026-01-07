@@ -551,7 +551,7 @@ public class BabyPathing extends BaseRobot {
         // We run greedy select first until we need bug
         bugLoop: {
             
-            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -562,7 +562,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
-            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -573,7 +573,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
-            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -584,7 +584,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
-            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -595,7 +595,7 @@ public class BabyPathing extends BaseRobot {
             }
             appendCurrentPosition();
             
-            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
             if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
             if (shouldBug) {
                 bug();
@@ -608,606 +608,10 @@ public class BabyPathing extends BaseRobot {
             
         }
 
-        // Stores the visited BFS nodes in masks
-        // Our largest grid is 11x11=121
-        long localMask0 = 0;
-        long localMask1 = 0;
-        int index = ((currentBugPosition.y - (myloc.y - 4)) * 9)
-                   + (currentBugPosition.x - (myloc.x - 4));
-        if (index >= 63) {
-            localMask1 = 1L << (index - 63);
-        } else {
-            localMask0 = 1L << index;
-        }
+        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
-        // 0b000000000
-        //   000111000
-        //   000111000
-        //   000111000
-        //   000000000
-        //   000000000
-        //   000000000L;
-
-        
-
-        
-        
-        
-            
-        
-            
-        
-            
-        
-            
-        
-            
-        
-            
-        
-            
-        
-            
-        
-            
-        
-
-        // Compute passible masks
-
-        
-        
-        
-
-        
-        
-            long passible0 = ~( ((long)(BabyVision.localWall0) << 0) | ((long)(BabyVision.localWall1) << 9) | ((long)(BabyVision.localWall2) << 18) | ((long)(BabyVision.localWall3) << 27) | ((long)(BabyVision.localWall4) << 36) | ((long)(BabyVision.localWall5) << 45) | ((long)(BabyVision.localWall6) << 54) | ((long)(BabyVision.localWall7) << 63) ) | localMask0;
-        
-            long passible1 = ~( ((long)(BabyVision.localWall8) << 8) ) | localMask1;
-        
-        int dist00 = 10000;
-        
-        int dist01 = 10000;
-        
-        int dist02 = 10000;
-        
-        
-        int dist10 = 10000;
-        
-        int dist11 = 10000;
-        
-        int dist12 = 10000;
-        
-        
-        int dist20 = 10000;
-        
-        int dist21 = 10000;
-        
-        int dist22 = 10000;
-        
-        
-
-        long loverflow = 0x7fbfdfeff7fbfdfeL;
-        long roverflow = 0x3fdfeff7fbfdfeffL;
-
-        bfsLoop: {
-            long temp;
-            long new0, new1, next0,next1;
-            
-            
-            int bitIndex00;
-            long bitMask00;
-            
-            int bitIndex01;
-            long bitMask01;
-            
-            int bitIndex02;
-            long bitMask02;
-            
-            
-            
-            int bitIndex10;
-            long bitMask10;
-            
-            int bitIndex11;
-            long bitMask11;
-            
-            int bitIndex12;
-            long bitMask12;
-            
-            
-            
-            int bitIndex20;
-            long bitMask20;
-            
-            int bitIndex21;
-            long bitMask21;
-            
-            int bitIndex22;
-            long bitMask22;
-            
-            
-            
-            
-            temp = localMask0;
-
-            // Horizontal shifts with overflow masks
-            next0 = localMask0 | ((localMask0 << 1) & roverflow) | ((localMask0 >>> 1) & loverflow);
-            next1 = localMask1 | ((localMask1 << 1) & roverflow) | ((localMask1 >>> 1) & loverflow);
-
-            // Vertical shifts
-            localMask0 = (next0 | (next0 << 9) | (next0 >>> 9) | (next1 << 54)) & passible0;
-            localMask1 = (next1 | (next1 << 9) | (next1 >>> 9) | (temp >>> 54)) & passible1;
-
-            
-            new0 = localMask0 & ~temp;
-            new1 = localMask1 & ~next1;  // note: next1 was based on old localMask1
-
-            
-            if (new0 == 0 && new1 == 0) break bfsLoop;
-
-            
-            
-            
-            bitIndex00 = (3) * 9 + (3);
-            bitMask00 = 1L << bitIndex00;
-            if ((new0 & bitMask00) != 0 || (new1 & bitMask00) != 0) {
-                dist00 = Math.min(dist00, 0 + 1);
-            }
-            
-            bitIndex01 = (4) * 9 + (3);
-            bitMask01 = 1L << bitIndex01;
-            if ((new0 & bitMask01) != 0 || (new1 & bitMask01) != 0) {
-                dist01 = Math.min(dist01, 0 + 1);
-            }
-            
-            bitIndex02 = (5) * 9 + (3);
-            bitMask02 = 1L << bitIndex02;
-            if ((new0 & bitMask02) != 0 || (new1 & bitMask02) != 0) {
-                dist02 = Math.min(dist02, 0 + 1);
-            }
-            
-            
-            
-            bitIndex10 = (3) * 9 + (4);
-            bitMask10 = 1L << bitIndex10;
-            if ((new0 & bitMask10) != 0 || (new1 & bitMask10) != 0) {
-                dist10 = Math.min(dist10, 0 + 1);
-            }
-            
-            bitIndex11 = (4) * 9 + (4);
-            bitMask11 = 1L << bitIndex11;
-            if ((new0 & bitMask11) != 0 || (new1 & bitMask11) != 0) {
-                dist11 = Math.min(dist11, 0 + 1);
-            }
-            
-            bitIndex12 = (5) * 9 + (4);
-            bitMask12 = 1L << bitIndex12;
-            if ((new0 & bitMask12) != 0 || (new1 & bitMask12) != 0) {
-                dist12 = Math.min(dist12, 0 + 1);
-            }
-            
-            
-            
-            bitIndex20 = (3) * 9 + (5);
-            bitMask20 = 1L << bitIndex20;
-            if ((new0 & bitMask20) != 0 || (new1 & bitMask20) != 0) {
-                dist20 = Math.min(dist20, 0 + 1);
-            }
-            
-            bitIndex21 = (4) * 9 + (5);
-            bitMask21 = 1L << bitIndex21;
-            if ((new0 & bitMask21) != 0 || (new1 & bitMask21) != 0) {
-                dist21 = Math.min(dist21, 0 + 1);
-            }
-            
-            bitIndex22 = (5) * 9 + (5);
-            bitMask22 = 1L << bitIndex22;
-            if ((new0 & bitMask22) != 0 || (new1 & bitMask22) != 0) {
-                dist22 = Math.min(dist22, 0 + 1);
-            }
-            
-            
-            
-            
-            temp = localMask0;
-
-            // Horizontal shifts with overflow masks
-            next0 = localMask0 | ((localMask0 << 1) & roverflow) | ((localMask0 >>> 1) & loverflow);
-            next1 = localMask1 | ((localMask1 << 1) & roverflow) | ((localMask1 >>> 1) & loverflow);
-
-            // Vertical shifts
-            localMask0 = (next0 | (next0 << 9) | (next0 >>> 9) | (next1 << 54)) & passible0;
-            localMask1 = (next1 | (next1 << 9) | (next1 >>> 9) | (temp >>> 54)) & passible1;
-
-            
-            new0 = localMask0 & ~temp;
-            new1 = localMask1 & ~next1;  // note: next1 was based on old localMask1
-
-            
-            if (new0 == 0 && new1 == 0) break bfsLoop;
-
-            
-            
-            
-            bitIndex00 = (3) * 9 + (3);
-            bitMask00 = 1L << bitIndex00;
-            if ((new0 & bitMask00) != 0 || (new1 & bitMask00) != 0) {
-                dist00 = Math.min(dist00, 1 + 1);
-            }
-            
-            bitIndex01 = (4) * 9 + (3);
-            bitMask01 = 1L << bitIndex01;
-            if ((new0 & bitMask01) != 0 || (new1 & bitMask01) != 0) {
-                dist01 = Math.min(dist01, 1 + 1);
-            }
-            
-            bitIndex02 = (5) * 9 + (3);
-            bitMask02 = 1L << bitIndex02;
-            if ((new0 & bitMask02) != 0 || (new1 & bitMask02) != 0) {
-                dist02 = Math.min(dist02, 1 + 1);
-            }
-            
-            
-            
-            bitIndex10 = (3) * 9 + (4);
-            bitMask10 = 1L << bitIndex10;
-            if ((new0 & bitMask10) != 0 || (new1 & bitMask10) != 0) {
-                dist10 = Math.min(dist10, 1 + 1);
-            }
-            
-            bitIndex11 = (4) * 9 + (4);
-            bitMask11 = 1L << bitIndex11;
-            if ((new0 & bitMask11) != 0 || (new1 & bitMask11) != 0) {
-                dist11 = Math.min(dist11, 1 + 1);
-            }
-            
-            bitIndex12 = (5) * 9 + (4);
-            bitMask12 = 1L << bitIndex12;
-            if ((new0 & bitMask12) != 0 || (new1 & bitMask12) != 0) {
-                dist12 = Math.min(dist12, 1 + 1);
-            }
-            
-            
-            
-            bitIndex20 = (3) * 9 + (5);
-            bitMask20 = 1L << bitIndex20;
-            if ((new0 & bitMask20) != 0 || (new1 & bitMask20) != 0) {
-                dist20 = Math.min(dist20, 1 + 1);
-            }
-            
-            bitIndex21 = (4) * 9 + (5);
-            bitMask21 = 1L << bitIndex21;
-            if ((new0 & bitMask21) != 0 || (new1 & bitMask21) != 0) {
-                dist21 = Math.min(dist21, 1 + 1);
-            }
-            
-            bitIndex22 = (5) * 9 + (5);
-            bitMask22 = 1L << bitIndex22;
-            if ((new0 & bitMask22) != 0 || (new1 & bitMask22) != 0) {
-                dist22 = Math.min(dist22, 1 + 1);
-            }
-            
-            
-            
-        }
-
-
-        
-        
-        Direction bestDir = null;
-        Direction backupDir = null;
-        int bestPenalty = 10000000;
-        int bestDist = 10000000;
-        int bestBugDist = 10000000;
-        int centerBugDist = myloc.distanceSquaredTo(currentBugPosition);
-
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.NORTH);
-            MapLocation nloc = myloc.add(Direction.NORTH);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.NORTH;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist12 > dist11) break updateLabel;
-                if (dist12 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist12 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.NORTH;
-            int dist = dist12;
-            if (shouldUpdate) {
-                bestDir = Direction.NORTH;
-                bestDist = dist12;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.NORTHEAST);
-            MapLocation nloc = myloc.add(Direction.NORTHEAST);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.NORTHEAST;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist22 > dist11) break updateLabel;
-                if (dist22 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist22 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.NORTHEAST;
-            int dist = dist22;
-            if (shouldUpdate) {
-                bestDir = Direction.NORTHEAST;
-                bestDist = dist22;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.EAST);
-            MapLocation nloc = myloc.add(Direction.EAST);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.EAST;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist21 > dist11) break updateLabel;
-                if (dist21 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist21 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.EAST;
-            int dist = dist21;
-            if (shouldUpdate) {
-                bestDir = Direction.EAST;
-                bestDist = dist21;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.SOUTHEAST);
-            MapLocation nloc = myloc.add(Direction.SOUTHEAST);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.SOUTHEAST;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist20 > dist11) break updateLabel;
-                if (dist20 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist20 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.SOUTHEAST;
-            int dist = dist20;
-            if (shouldUpdate) {
-                bestDir = Direction.SOUTHEAST;
-                bestDist = dist20;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.SOUTH);
-            MapLocation nloc = myloc.add(Direction.SOUTH);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.SOUTH;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist10 > dist11) break updateLabel;
-                if (dist10 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist10 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.SOUTH;
-            int dist = dist10;
-            if (shouldUpdate) {
-                bestDir = Direction.SOUTH;
-                bestDist = dist10;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.SOUTHWEST);
-            MapLocation nloc = myloc.add(Direction.SOUTHWEST);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.SOUTHWEST;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist00 > dist11) break updateLabel;
-                if (dist00 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist00 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.SOUTHWEST;
-            int dist = dist00;
-            if (shouldUpdate) {
-                bestDir = Direction.SOUTHWEST;
-                bestDist = dist00;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.WEST);
-            MapLocation nloc = myloc.add(Direction.WEST);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.WEST;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist01 > dist11) break updateLabel;
-                if (dist01 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist01 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.WEST;
-            int dist = dist01;
-            if (shouldUpdate) {
-                bestDir = Direction.WEST;
-                bestDist = dist01;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        {
-            boolean canMove = rc.canMove(Direction.NORTHWEST);
-            MapLocation nloc = myloc.add(Direction.NORTHWEST);
-            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
-            boolean shouldUpdate = false;
-            updateLabel: {
-                if (!canMove) break updateLabel;
-                backupDir = Direction.NORTHWEST;
-
-                // Only consider locations that improve the distance, to avoid cycles.
-                if (dist02 > dist11) break updateLabel;
-                if (dist02 == dist11 && bugDist >= centerBugDist) break updateLabel;
-
-                // Choose the location with lower BFS distance.
-                if (dist02 < bestDist) {
-                    shouldUpdate = true;
-                    break updateLabel;
-                }
-
-                // Choose the location with lower Bug distance.
-                if (bugDist != bestBugDist) {
-                    shouldUpdate = bugDist < bestBugDist;
-                    break updateLabel;
-                }
-            }
-
-            
-            Direction dir = Direction.NORTHWEST;
-            int dist = dist02;
-            if (shouldUpdate) {
-                bestDir = Direction.NORTHWEST;
-                bestDist = dist02;
-                bestBugDist = bugDist;
-            }
-        }
-        
-        
-        if (bestDir != null && bestDir != Direction.CENTER) {
-            move(bestDir);
-        }
-        
-        // No good moves, resort to backupMove
-        else if (backupDir != null) {
-            move(backupDir);
-        }
-        
+        // 
+        move(BabyVision.bestDirection(currentBugPosition));
     }
 
     public static void greedy() throws GameActionException {
@@ -1225,9 +629,9 @@ public class BabyPathing extends BaseRobot {
         }
         
 
-        MapInfo current_mi = rc.senseMapInfo(currentBugPosition);
+        MapInfo currentMi = rc.senseMapInfo(currentBugPosition);
 
-        boolean dirt = current_mi.isDirt(); // Prefer non dirt
+        boolean dirt = currentMi.isDirt(); // Prefer non dirt
 
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
@@ -1240,10 +644,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1256,10 +660,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1272,10 +676,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1288,10 +692,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1304,10 +708,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1320,10 +724,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1336,10 +740,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1352,10 +756,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1368,10 +772,10 @@ public class BabyPathing extends BaseRobot {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
-                                        || (d == closestDist && !current_mi.isDirt() && dirt);
+                                        || (d == closestDist && !currentMi.isDirt() && dirt);
                     if (shouldUpdate) {
                         closestDist = d;
-                        dirt = current_mi.isDirt();
+                        dirt = currentMi.isDirt();
                         bestLoc = newLoc;
                     }
                 }
@@ -1849,9 +1253,16 @@ public class BabyPathing extends BaseRobot {
     }
 
     public static void move(Direction dir) throws GameActionException {
-        rc.turn(dir);
-        rc.move(dir);
         MapLocation myloc = rc.getLocation();
+        MapLocation loc = myloc.add(dir);
+        if(rc.canTurn()) rc.turn(dir);
+        
+        if(rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(mi.isDirt() && rc.canRemoveDirt(loc)) rc.removeDirt(loc);
+        }
+        
+        rc.move(dir);
         if (myloc.distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }
@@ -5390,7 +4801,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath498.equals(currentBugPosition))
                 {
                     bugPath499 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5398,7 +4809,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath497.equals(currentBugPosition))
                 {
                     bugPath498 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5406,7 +4817,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath496.equals(currentBugPosition))
                 {
                     bugPath497 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5414,7 +4825,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath495.equals(currentBugPosition))
                 {
                     bugPath496 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5422,7 +4833,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath494.equals(currentBugPosition))
                 {
                     bugPath495 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5430,7 +4841,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath493.equals(currentBugPosition))
                 {
                     bugPath494 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5438,7 +4849,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath492.equals(currentBugPosition))
                 {
                     bugPath493 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5446,7 +4857,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath491.equals(currentBugPosition))
                 {
                     bugPath492 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5454,7 +4865,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath490.equals(currentBugPosition))
                 {
                     bugPath491 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5462,7 +4873,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath489.equals(currentBugPosition))
                 {
                     bugPath490 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5470,7 +4881,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath488.equals(currentBugPosition))
                 {
                     bugPath489 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5478,7 +4889,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath487.equals(currentBugPosition))
                 {
                     bugPath488 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5486,7 +4897,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath486.equals(currentBugPosition))
                 {
                     bugPath487 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5494,7 +4905,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath485.equals(currentBugPosition))
                 {
                     bugPath486 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5502,7 +4913,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath484.equals(currentBugPosition))
                 {
                     bugPath485 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5510,7 +4921,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath483.equals(currentBugPosition))
                 {
                     bugPath484 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5518,7 +4929,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath482.equals(currentBugPosition))
                 {
                     bugPath483 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5526,7 +4937,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath481.equals(currentBugPosition))
                 {
                     bugPath482 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5534,7 +4945,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath480.equals(currentBugPosition))
                 {
                     bugPath481 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5542,7 +4953,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath479.equals(currentBugPosition))
                 {
                     bugPath480 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5550,7 +4961,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath478.equals(currentBugPosition))
                 {
                     bugPath479 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5558,7 +4969,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath477.equals(currentBugPosition))
                 {
                     bugPath478 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5566,7 +4977,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath476.equals(currentBugPosition))
                 {
                     bugPath477 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5574,7 +4985,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath475.equals(currentBugPosition))
                 {
                     bugPath476 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5582,7 +4993,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath474.equals(currentBugPosition))
                 {
                     bugPath475 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5590,7 +5001,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath473.equals(currentBugPosition))
                 {
                     bugPath474 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5598,7 +5009,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath472.equals(currentBugPosition))
                 {
                     bugPath473 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5606,7 +5017,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath471.equals(currentBugPosition))
                 {
                     bugPath472 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5614,7 +5025,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath470.equals(currentBugPosition))
                 {
                     bugPath471 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5622,7 +5033,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath469.equals(currentBugPosition))
                 {
                     bugPath470 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5630,7 +5041,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath468.equals(currentBugPosition))
                 {
                     bugPath469 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5638,7 +5049,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath467.equals(currentBugPosition))
                 {
                     bugPath468 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5646,7 +5057,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath466.equals(currentBugPosition))
                 {
                     bugPath467 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5654,7 +5065,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath465.equals(currentBugPosition))
                 {
                     bugPath466 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5662,7 +5073,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath464.equals(currentBugPosition))
                 {
                     bugPath465 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5670,7 +5081,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath463.equals(currentBugPosition))
                 {
                     bugPath464 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5678,7 +5089,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath462.equals(currentBugPosition))
                 {
                     bugPath463 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5686,7 +5097,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath461.equals(currentBugPosition))
                 {
                     bugPath462 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5694,7 +5105,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath460.equals(currentBugPosition))
                 {
                     bugPath461 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5702,7 +5113,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath459.equals(currentBugPosition))
                 {
                     bugPath460 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5710,7 +5121,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath458.equals(currentBugPosition))
                 {
                     bugPath459 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5718,7 +5129,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath457.equals(currentBugPosition))
                 {
                     bugPath458 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5726,7 +5137,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath456.equals(currentBugPosition))
                 {
                     bugPath457 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5734,7 +5145,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath455.equals(currentBugPosition))
                 {
                     bugPath456 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5742,7 +5153,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath454.equals(currentBugPosition))
                 {
                     bugPath455 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5750,7 +5161,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath453.equals(currentBugPosition))
                 {
                     bugPath454 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5758,7 +5169,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath452.equals(currentBugPosition))
                 {
                     bugPath453 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5766,7 +5177,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath451.equals(currentBugPosition))
                 {
                     bugPath452 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5774,7 +5185,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath450.equals(currentBugPosition))
                 {
                     bugPath451 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5782,7 +5193,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath449.equals(currentBugPosition))
                 {
                     bugPath450 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5790,7 +5201,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath448.equals(currentBugPosition))
                 {
                     bugPath449 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5798,7 +5209,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath447.equals(currentBugPosition))
                 {
                     bugPath448 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5806,7 +5217,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath446.equals(currentBugPosition))
                 {
                     bugPath447 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5814,7 +5225,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath445.equals(currentBugPosition))
                 {
                     bugPath446 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5822,7 +5233,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath444.equals(currentBugPosition))
                 {
                     bugPath445 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5830,7 +5241,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath443.equals(currentBugPosition))
                 {
                     bugPath444 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5838,7 +5249,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath442.equals(currentBugPosition))
                 {
                     bugPath443 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5846,7 +5257,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath441.equals(currentBugPosition))
                 {
                     bugPath442 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5854,7 +5265,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath440.equals(currentBugPosition))
                 {
                     bugPath441 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5862,7 +5273,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath439.equals(currentBugPosition))
                 {
                     bugPath440 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5870,7 +5281,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath438.equals(currentBugPosition))
                 {
                     bugPath439 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5878,7 +5289,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath437.equals(currentBugPosition))
                 {
                     bugPath438 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5886,7 +5297,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath436.equals(currentBugPosition))
                 {
                     bugPath437 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5894,7 +5305,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath435.equals(currentBugPosition))
                 {
                     bugPath436 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5902,7 +5313,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath434.equals(currentBugPosition))
                 {
                     bugPath435 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5910,7 +5321,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath433.equals(currentBugPosition))
                 {
                     bugPath434 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5918,7 +5329,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath432.equals(currentBugPosition))
                 {
                     bugPath433 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5926,7 +5337,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath431.equals(currentBugPosition))
                 {
                     bugPath432 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5934,7 +5345,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath430.equals(currentBugPosition))
                 {
                     bugPath431 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5942,7 +5353,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath429.equals(currentBugPosition))
                 {
                     bugPath430 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5950,7 +5361,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath428.equals(currentBugPosition))
                 {
                     bugPath429 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5958,7 +5369,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath427.equals(currentBugPosition))
                 {
                     bugPath428 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5966,7 +5377,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath426.equals(currentBugPosition))
                 {
                     bugPath427 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5974,7 +5385,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath425.equals(currentBugPosition))
                 {
                     bugPath426 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5982,7 +5393,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath424.equals(currentBugPosition))
                 {
                     bugPath425 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5990,7 +5401,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath423.equals(currentBugPosition))
                 {
                     bugPath424 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -5998,7 +5409,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath422.equals(currentBugPosition))
                 {
                     bugPath423 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6006,7 +5417,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath421.equals(currentBugPosition))
                 {
                     bugPath422 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6014,7 +5425,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath420.equals(currentBugPosition))
                 {
                     bugPath421 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6022,7 +5433,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath419.equals(currentBugPosition))
                 {
                     bugPath420 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6030,7 +5441,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath418.equals(currentBugPosition))
                 {
                     bugPath419 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6038,7 +5449,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath417.equals(currentBugPosition))
                 {
                     bugPath418 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6046,7 +5457,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath416.equals(currentBugPosition))
                 {
                     bugPath417 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6054,7 +5465,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath415.equals(currentBugPosition))
                 {
                     bugPath416 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6062,7 +5473,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath414.equals(currentBugPosition))
                 {
                     bugPath415 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6070,7 +5481,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath413.equals(currentBugPosition))
                 {
                     bugPath414 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6078,7 +5489,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath412.equals(currentBugPosition))
                 {
                     bugPath413 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6086,7 +5497,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath411.equals(currentBugPosition))
                 {
                     bugPath412 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6094,7 +5505,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath410.equals(currentBugPosition))
                 {
                     bugPath411 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6102,7 +5513,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath409.equals(currentBugPosition))
                 {
                     bugPath410 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6110,7 +5521,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath408.equals(currentBugPosition))
                 {
                     bugPath409 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6118,7 +5529,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath407.equals(currentBugPosition))
                 {
                     bugPath408 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6126,7 +5537,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath406.equals(currentBugPosition))
                 {
                     bugPath407 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6134,7 +5545,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath405.equals(currentBugPosition))
                 {
                     bugPath406 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6142,7 +5553,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath404.equals(currentBugPosition))
                 {
                     bugPath405 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6150,7 +5561,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath403.equals(currentBugPosition))
                 {
                     bugPath404 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6158,7 +5569,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath402.equals(currentBugPosition))
                 {
                     bugPath403 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6166,7 +5577,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath401.equals(currentBugPosition))
                 {
                     bugPath402 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6174,7 +5585,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath400.equals(currentBugPosition))
                 {
                     bugPath401 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6182,7 +5593,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath399.equals(currentBugPosition))
                 {
                     bugPath400 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6190,7 +5601,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath398.equals(currentBugPosition))
                 {
                     bugPath399 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6198,7 +5609,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath397.equals(currentBugPosition))
                 {
                     bugPath398 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6206,7 +5617,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath396.equals(currentBugPosition))
                 {
                     bugPath397 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6214,7 +5625,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath395.equals(currentBugPosition))
                 {
                     bugPath396 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6222,7 +5633,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath394.equals(currentBugPosition))
                 {
                     bugPath395 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6230,7 +5641,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath393.equals(currentBugPosition))
                 {
                     bugPath394 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6238,7 +5649,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath392.equals(currentBugPosition))
                 {
                     bugPath393 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6246,7 +5657,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath391.equals(currentBugPosition))
                 {
                     bugPath392 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6254,7 +5665,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath390.equals(currentBugPosition))
                 {
                     bugPath391 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6262,7 +5673,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath389.equals(currentBugPosition))
                 {
                     bugPath390 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6270,7 +5681,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath388.equals(currentBugPosition))
                 {
                     bugPath389 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6278,7 +5689,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath387.equals(currentBugPosition))
                 {
                     bugPath388 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6286,7 +5697,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath386.equals(currentBugPosition))
                 {
                     bugPath387 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6294,7 +5705,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath385.equals(currentBugPosition))
                 {
                     bugPath386 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6302,7 +5713,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath384.equals(currentBugPosition))
                 {
                     bugPath385 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6310,7 +5721,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath383.equals(currentBugPosition))
                 {
                     bugPath384 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6318,7 +5729,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath382.equals(currentBugPosition))
                 {
                     bugPath383 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6326,7 +5737,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath381.equals(currentBugPosition))
                 {
                     bugPath382 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6334,7 +5745,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath380.equals(currentBugPosition))
                 {
                     bugPath381 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6342,7 +5753,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath379.equals(currentBugPosition))
                 {
                     bugPath380 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6350,7 +5761,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath378.equals(currentBugPosition))
                 {
                     bugPath379 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6358,7 +5769,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath377.equals(currentBugPosition))
                 {
                     bugPath378 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6366,7 +5777,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath376.equals(currentBugPosition))
                 {
                     bugPath377 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6374,7 +5785,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath375.equals(currentBugPosition))
                 {
                     bugPath376 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6382,7 +5793,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath374.equals(currentBugPosition))
                 {
                     bugPath375 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6390,7 +5801,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath373.equals(currentBugPosition))
                 {
                     bugPath374 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6398,7 +5809,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath372.equals(currentBugPosition))
                 {
                     bugPath373 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6406,7 +5817,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath371.equals(currentBugPosition))
                 {
                     bugPath372 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6414,7 +5825,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath370.equals(currentBugPosition))
                 {
                     bugPath371 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6422,7 +5833,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath369.equals(currentBugPosition))
                 {
                     bugPath370 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6430,7 +5841,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath368.equals(currentBugPosition))
                 {
                     bugPath369 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6438,7 +5849,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath367.equals(currentBugPosition))
                 {
                     bugPath368 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6446,7 +5857,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath366.equals(currentBugPosition))
                 {
                     bugPath367 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6454,7 +5865,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath365.equals(currentBugPosition))
                 {
                     bugPath366 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6462,7 +5873,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath364.equals(currentBugPosition))
                 {
                     bugPath365 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6470,7 +5881,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath363.equals(currentBugPosition))
                 {
                     bugPath364 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6478,7 +5889,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath362.equals(currentBugPosition))
                 {
                     bugPath363 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6486,7 +5897,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath361.equals(currentBugPosition))
                 {
                     bugPath362 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6494,7 +5905,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath360.equals(currentBugPosition))
                 {
                     bugPath361 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6502,7 +5913,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath359.equals(currentBugPosition))
                 {
                     bugPath360 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6510,7 +5921,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath358.equals(currentBugPosition))
                 {
                     bugPath359 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6518,7 +5929,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath357.equals(currentBugPosition))
                 {
                     bugPath358 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6526,7 +5937,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath356.equals(currentBugPosition))
                 {
                     bugPath357 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6534,7 +5945,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath355.equals(currentBugPosition))
                 {
                     bugPath356 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6542,7 +5953,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath354.equals(currentBugPosition))
                 {
                     bugPath355 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6550,7 +5961,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath353.equals(currentBugPosition))
                 {
                     bugPath354 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6558,7 +5969,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath352.equals(currentBugPosition))
                 {
                     bugPath353 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6566,7 +5977,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath351.equals(currentBugPosition))
                 {
                     bugPath352 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6574,7 +5985,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath350.equals(currentBugPosition))
                 {
                     bugPath351 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6582,7 +5993,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath349.equals(currentBugPosition))
                 {
                     bugPath350 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6590,7 +6001,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath348.equals(currentBugPosition))
                 {
                     bugPath349 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6598,7 +6009,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath347.equals(currentBugPosition))
                 {
                     bugPath348 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6606,7 +6017,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath346.equals(currentBugPosition))
                 {
                     bugPath347 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6614,7 +6025,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath345.equals(currentBugPosition))
                 {
                     bugPath346 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6622,7 +6033,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath344.equals(currentBugPosition))
                 {
                     bugPath345 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6630,7 +6041,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath343.equals(currentBugPosition))
                 {
                     bugPath344 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6638,7 +6049,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath342.equals(currentBugPosition))
                 {
                     bugPath343 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6646,7 +6057,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath341.equals(currentBugPosition))
                 {
                     bugPath342 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6654,7 +6065,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath340.equals(currentBugPosition))
                 {
                     bugPath341 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6662,7 +6073,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath339.equals(currentBugPosition))
                 {
                     bugPath340 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6670,7 +6081,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath338.equals(currentBugPosition))
                 {
                     bugPath339 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6678,7 +6089,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath337.equals(currentBugPosition))
                 {
                     bugPath338 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6686,7 +6097,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath336.equals(currentBugPosition))
                 {
                     bugPath337 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6694,7 +6105,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath335.equals(currentBugPosition))
                 {
                     bugPath336 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6702,7 +6113,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath334.equals(currentBugPosition))
                 {
                     bugPath335 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6710,7 +6121,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath333.equals(currentBugPosition))
                 {
                     bugPath334 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6718,7 +6129,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath332.equals(currentBugPosition))
                 {
                     bugPath333 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6726,7 +6137,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath331.equals(currentBugPosition))
                 {
                     bugPath332 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6734,7 +6145,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath330.equals(currentBugPosition))
                 {
                     bugPath331 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6742,7 +6153,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath329.equals(currentBugPosition))
                 {
                     bugPath330 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6750,7 +6161,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath328.equals(currentBugPosition))
                 {
                     bugPath329 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6758,7 +6169,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath327.equals(currentBugPosition))
                 {
                     bugPath328 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6766,7 +6177,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath326.equals(currentBugPosition))
                 {
                     bugPath327 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6774,7 +6185,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath325.equals(currentBugPosition))
                 {
                     bugPath326 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6782,7 +6193,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath324.equals(currentBugPosition))
                 {
                     bugPath325 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6790,7 +6201,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath323.equals(currentBugPosition))
                 {
                     bugPath324 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6798,7 +6209,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath322.equals(currentBugPosition))
                 {
                     bugPath323 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6806,7 +6217,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath321.equals(currentBugPosition))
                 {
                     bugPath322 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6814,7 +6225,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath320.equals(currentBugPosition))
                 {
                     bugPath321 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6822,7 +6233,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath319.equals(currentBugPosition))
                 {
                     bugPath320 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6830,7 +6241,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath318.equals(currentBugPosition))
                 {
                     bugPath319 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6838,7 +6249,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath317.equals(currentBugPosition))
                 {
                     bugPath318 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6846,7 +6257,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath316.equals(currentBugPosition))
                 {
                     bugPath317 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6854,7 +6265,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath315.equals(currentBugPosition))
                 {
                     bugPath316 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6862,7 +6273,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath314.equals(currentBugPosition))
                 {
                     bugPath315 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6870,7 +6281,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath313.equals(currentBugPosition))
                 {
                     bugPath314 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6878,7 +6289,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath312.equals(currentBugPosition))
                 {
                     bugPath313 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6886,7 +6297,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath311.equals(currentBugPosition))
                 {
                     bugPath312 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6894,7 +6305,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath310.equals(currentBugPosition))
                 {
                     bugPath311 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6902,7 +6313,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath309.equals(currentBugPosition))
                 {
                     bugPath310 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6910,7 +6321,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath308.equals(currentBugPosition))
                 {
                     bugPath309 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6918,7 +6329,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath307.equals(currentBugPosition))
                 {
                     bugPath308 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6926,7 +6337,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath306.equals(currentBugPosition))
                 {
                     bugPath307 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6934,7 +6345,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath305.equals(currentBugPosition))
                 {
                     bugPath306 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6942,7 +6353,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath304.equals(currentBugPosition))
                 {
                     bugPath305 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6950,7 +6361,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath303.equals(currentBugPosition))
                 {
                     bugPath304 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6958,7 +6369,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath302.equals(currentBugPosition))
                 {
                     bugPath303 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6966,7 +6377,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath301.equals(currentBugPosition))
                 {
                     bugPath302 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6974,7 +6385,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath300.equals(currentBugPosition))
                 {
                     bugPath301 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6982,7 +6393,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath299.equals(currentBugPosition))
                 {
                     bugPath300 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6990,7 +6401,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath298.equals(currentBugPosition))
                 {
                     bugPath299 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -6998,7 +6409,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath297.equals(currentBugPosition))
                 {
                     bugPath298 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7006,7 +6417,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath296.equals(currentBugPosition))
                 {
                     bugPath297 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7014,7 +6425,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath295.equals(currentBugPosition))
                 {
                     bugPath296 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7022,7 +6433,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath294.equals(currentBugPosition))
                 {
                     bugPath295 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7030,7 +6441,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath293.equals(currentBugPosition))
                 {
                     bugPath294 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7038,7 +6449,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath292.equals(currentBugPosition))
                 {
                     bugPath293 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7046,7 +6457,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath291.equals(currentBugPosition))
                 {
                     bugPath292 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7054,7 +6465,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath290.equals(currentBugPosition))
                 {
                     bugPath291 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7062,7 +6473,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath289.equals(currentBugPosition))
                 {
                     bugPath290 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7070,7 +6481,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath288.equals(currentBugPosition))
                 {
                     bugPath289 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7078,7 +6489,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath287.equals(currentBugPosition))
                 {
                     bugPath288 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7086,7 +6497,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath286.equals(currentBugPosition))
                 {
                     bugPath287 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7094,7 +6505,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath285.equals(currentBugPosition))
                 {
                     bugPath286 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7102,7 +6513,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath284.equals(currentBugPosition))
                 {
                     bugPath285 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7110,7 +6521,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath283.equals(currentBugPosition))
                 {
                     bugPath284 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7118,7 +6529,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath282.equals(currentBugPosition))
                 {
                     bugPath283 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7126,7 +6537,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath281.equals(currentBugPosition))
                 {
                     bugPath282 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7134,7 +6545,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath280.equals(currentBugPosition))
                 {
                     bugPath281 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7142,7 +6553,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath279.equals(currentBugPosition))
                 {
                     bugPath280 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7150,7 +6561,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath278.equals(currentBugPosition))
                 {
                     bugPath279 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7158,7 +6569,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath277.equals(currentBugPosition))
                 {
                     bugPath278 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7166,7 +6577,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath276.equals(currentBugPosition))
                 {
                     bugPath277 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7174,7 +6585,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath275.equals(currentBugPosition))
                 {
                     bugPath276 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7182,7 +6593,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath274.equals(currentBugPosition))
                 {
                     bugPath275 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7190,7 +6601,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath273.equals(currentBugPosition))
                 {
                     bugPath274 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7198,7 +6609,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath272.equals(currentBugPosition))
                 {
                     bugPath273 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7206,7 +6617,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath271.equals(currentBugPosition))
                 {
                     bugPath272 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7214,7 +6625,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath270.equals(currentBugPosition))
                 {
                     bugPath271 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7222,7 +6633,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath269.equals(currentBugPosition))
                 {
                     bugPath270 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7230,7 +6641,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath268.equals(currentBugPosition))
                 {
                     bugPath269 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7238,7 +6649,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath267.equals(currentBugPosition))
                 {
                     bugPath268 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7246,7 +6657,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath266.equals(currentBugPosition))
                 {
                     bugPath267 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7254,7 +6665,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath265.equals(currentBugPosition))
                 {
                     bugPath266 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7262,7 +6673,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath264.equals(currentBugPosition))
                 {
                     bugPath265 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7270,7 +6681,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath263.equals(currentBugPosition))
                 {
                     bugPath264 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7278,7 +6689,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath262.equals(currentBugPosition))
                 {
                     bugPath263 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7286,7 +6697,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath261.equals(currentBugPosition))
                 {
                     bugPath262 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7294,7 +6705,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath260.equals(currentBugPosition))
                 {
                     bugPath261 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7302,7 +6713,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath259.equals(currentBugPosition))
                 {
                     bugPath260 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7310,7 +6721,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath258.equals(currentBugPosition))
                 {
                     bugPath259 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7318,7 +6729,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath257.equals(currentBugPosition))
                 {
                     bugPath258 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7326,7 +6737,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath256.equals(currentBugPosition))
                 {
                     bugPath257 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7334,7 +6745,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath255.equals(currentBugPosition))
                 {
                     bugPath256 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7342,7 +6753,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath254.equals(currentBugPosition))
                 {
                     bugPath255 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7350,7 +6761,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath253.equals(currentBugPosition))
                 {
                     bugPath254 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7358,7 +6769,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath252.equals(currentBugPosition))
                 {
                     bugPath253 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7366,7 +6777,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath251.equals(currentBugPosition))
                 {
                     bugPath252 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7374,7 +6785,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath250.equals(currentBugPosition))
                 {
                     bugPath251 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7382,7 +6793,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath249.equals(currentBugPosition))
                 {
                     bugPath250 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7390,7 +6801,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath248.equals(currentBugPosition))
                 {
                     bugPath249 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7398,7 +6809,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath247.equals(currentBugPosition))
                 {
                     bugPath248 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7406,7 +6817,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath246.equals(currentBugPosition))
                 {
                     bugPath247 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7414,7 +6825,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath245.equals(currentBugPosition))
                 {
                     bugPath246 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7422,7 +6833,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath244.equals(currentBugPosition))
                 {
                     bugPath245 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7430,7 +6841,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath243.equals(currentBugPosition))
                 {
                     bugPath244 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7438,7 +6849,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath242.equals(currentBugPosition))
                 {
                     bugPath243 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7446,7 +6857,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath241.equals(currentBugPosition))
                 {
                     bugPath242 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7454,7 +6865,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath240.equals(currentBugPosition))
                 {
                     bugPath241 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7462,7 +6873,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath239.equals(currentBugPosition))
                 {
                     bugPath240 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7470,7 +6881,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath238.equals(currentBugPosition))
                 {
                     bugPath239 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7478,7 +6889,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath237.equals(currentBugPosition))
                 {
                     bugPath238 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7486,7 +6897,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath236.equals(currentBugPosition))
                 {
                     bugPath237 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7494,7 +6905,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath235.equals(currentBugPosition))
                 {
                     bugPath236 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7502,7 +6913,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath234.equals(currentBugPosition))
                 {
                     bugPath235 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7510,7 +6921,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath233.equals(currentBugPosition))
                 {
                     bugPath234 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7518,7 +6929,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath232.equals(currentBugPosition))
                 {
                     bugPath233 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7526,7 +6937,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath231.equals(currentBugPosition))
                 {
                     bugPath232 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7534,7 +6945,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath230.equals(currentBugPosition))
                 {
                     bugPath231 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7542,7 +6953,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath229.equals(currentBugPosition))
                 {
                     bugPath230 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7550,7 +6961,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath228.equals(currentBugPosition))
                 {
                     bugPath229 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7558,7 +6969,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath227.equals(currentBugPosition))
                 {
                     bugPath228 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7566,7 +6977,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath226.equals(currentBugPosition))
                 {
                     bugPath227 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7574,7 +6985,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath225.equals(currentBugPosition))
                 {
                     bugPath226 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7582,7 +6993,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath224.equals(currentBugPosition))
                 {
                     bugPath225 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7590,7 +7001,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath223.equals(currentBugPosition))
                 {
                     bugPath224 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7598,7 +7009,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath222.equals(currentBugPosition))
                 {
                     bugPath223 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7606,7 +7017,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath221.equals(currentBugPosition))
                 {
                     bugPath222 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7614,7 +7025,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath220.equals(currentBugPosition))
                 {
                     bugPath221 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7622,7 +7033,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath219.equals(currentBugPosition))
                 {
                     bugPath220 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7630,7 +7041,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath218.equals(currentBugPosition))
                 {
                     bugPath219 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7638,7 +7049,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath217.equals(currentBugPosition))
                 {
                     bugPath218 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7646,7 +7057,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath216.equals(currentBugPosition))
                 {
                     bugPath217 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7654,7 +7065,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath215.equals(currentBugPosition))
                 {
                     bugPath216 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7662,7 +7073,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath214.equals(currentBugPosition))
                 {
                     bugPath215 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7670,7 +7081,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath213.equals(currentBugPosition))
                 {
                     bugPath214 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7678,7 +7089,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath212.equals(currentBugPosition))
                 {
                     bugPath213 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7686,7 +7097,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath211.equals(currentBugPosition))
                 {
                     bugPath212 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7694,7 +7105,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath210.equals(currentBugPosition))
                 {
                     bugPath211 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7702,7 +7113,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath209.equals(currentBugPosition))
                 {
                     bugPath210 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7710,7 +7121,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath208.equals(currentBugPosition))
                 {
                     bugPath209 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7718,7 +7129,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath207.equals(currentBugPosition))
                 {
                     bugPath208 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7726,7 +7137,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath206.equals(currentBugPosition))
                 {
                     bugPath207 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7734,7 +7145,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath205.equals(currentBugPosition))
                 {
                     bugPath206 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7742,7 +7153,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath204.equals(currentBugPosition))
                 {
                     bugPath205 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7750,7 +7161,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath203.equals(currentBugPosition))
                 {
                     bugPath204 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7758,7 +7169,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath202.equals(currentBugPosition))
                 {
                     bugPath203 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7766,7 +7177,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath201.equals(currentBugPosition))
                 {
                     bugPath202 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7774,7 +7185,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath200.equals(currentBugPosition))
                 {
                     bugPath201 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7782,7 +7193,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath199.equals(currentBugPosition))
                 {
                     bugPath200 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7790,7 +7201,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath198.equals(currentBugPosition))
                 {
                     bugPath199 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7798,7 +7209,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath197.equals(currentBugPosition))
                 {
                     bugPath198 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7806,7 +7217,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath196.equals(currentBugPosition))
                 {
                     bugPath197 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7814,7 +7225,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath195.equals(currentBugPosition))
                 {
                     bugPath196 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7822,7 +7233,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath194.equals(currentBugPosition))
                 {
                     bugPath195 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7830,7 +7241,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath193.equals(currentBugPosition))
                 {
                     bugPath194 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7838,7 +7249,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath192.equals(currentBugPosition))
                 {
                     bugPath193 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7846,7 +7257,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath191.equals(currentBugPosition))
                 {
                     bugPath192 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7854,7 +7265,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath190.equals(currentBugPosition))
                 {
                     bugPath191 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7862,7 +7273,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath189.equals(currentBugPosition))
                 {
                     bugPath190 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7870,7 +7281,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath188.equals(currentBugPosition))
                 {
                     bugPath189 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7878,7 +7289,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath187.equals(currentBugPosition))
                 {
                     bugPath188 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7886,7 +7297,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath186.equals(currentBugPosition))
                 {
                     bugPath187 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7894,7 +7305,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath185.equals(currentBugPosition))
                 {
                     bugPath186 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7902,7 +7313,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath184.equals(currentBugPosition))
                 {
                     bugPath185 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7910,7 +7321,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath183.equals(currentBugPosition))
                 {
                     bugPath184 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7918,7 +7329,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath182.equals(currentBugPosition))
                 {
                     bugPath183 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7926,7 +7337,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath181.equals(currentBugPosition))
                 {
                     bugPath182 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7934,7 +7345,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath180.equals(currentBugPosition))
                 {
                     bugPath181 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7942,7 +7353,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath179.equals(currentBugPosition))
                 {
                     bugPath180 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7950,7 +7361,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath178.equals(currentBugPosition))
                 {
                     bugPath179 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7958,7 +7369,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath177.equals(currentBugPosition))
                 {
                     bugPath178 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7966,7 +7377,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath176.equals(currentBugPosition))
                 {
                     bugPath177 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7974,7 +7385,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath175.equals(currentBugPosition))
                 {
                     bugPath176 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7982,7 +7393,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath174.equals(currentBugPosition))
                 {
                     bugPath175 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7990,7 +7401,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath173.equals(currentBugPosition))
                 {
                     bugPath174 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -7998,7 +7409,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath172.equals(currentBugPosition))
                 {
                     bugPath173 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8006,7 +7417,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath171.equals(currentBugPosition))
                 {
                     bugPath172 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8014,7 +7425,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath170.equals(currentBugPosition))
                 {
                     bugPath171 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8022,7 +7433,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath169.equals(currentBugPosition))
                 {
                     bugPath170 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8030,7 +7441,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath168.equals(currentBugPosition))
                 {
                     bugPath169 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8038,7 +7449,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath167.equals(currentBugPosition))
                 {
                     bugPath168 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8046,7 +7457,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath166.equals(currentBugPosition))
                 {
                     bugPath167 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8054,7 +7465,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath165.equals(currentBugPosition))
                 {
                     bugPath166 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8062,7 +7473,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath164.equals(currentBugPosition))
                 {
                     bugPath165 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8070,7 +7481,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath163.equals(currentBugPosition))
                 {
                     bugPath164 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8078,7 +7489,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath162.equals(currentBugPosition))
                 {
                     bugPath163 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8086,7 +7497,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath161.equals(currentBugPosition))
                 {
                     bugPath162 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8094,7 +7505,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath160.equals(currentBugPosition))
                 {
                     bugPath161 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8102,7 +7513,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath159.equals(currentBugPosition))
                 {
                     bugPath160 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8110,7 +7521,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath158.equals(currentBugPosition))
                 {
                     bugPath159 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8118,7 +7529,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath157.equals(currentBugPosition))
                 {
                     bugPath158 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8126,7 +7537,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath156.equals(currentBugPosition))
                 {
                     bugPath157 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8134,7 +7545,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath155.equals(currentBugPosition))
                 {
                     bugPath156 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8142,7 +7553,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath154.equals(currentBugPosition))
                 {
                     bugPath155 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8150,7 +7561,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath153.equals(currentBugPosition))
                 {
                     bugPath154 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8158,7 +7569,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath152.equals(currentBugPosition))
                 {
                     bugPath153 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8166,7 +7577,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath151.equals(currentBugPosition))
                 {
                     bugPath152 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8174,7 +7585,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath150.equals(currentBugPosition))
                 {
                     bugPath151 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8182,7 +7593,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath149.equals(currentBugPosition))
                 {
                     bugPath150 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8190,7 +7601,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath148.equals(currentBugPosition))
                 {
                     bugPath149 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8198,7 +7609,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath147.equals(currentBugPosition))
                 {
                     bugPath148 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8206,7 +7617,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath146.equals(currentBugPosition))
                 {
                     bugPath147 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8214,7 +7625,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath145.equals(currentBugPosition))
                 {
                     bugPath146 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8222,7 +7633,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath144.equals(currentBugPosition))
                 {
                     bugPath145 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8230,7 +7641,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath143.equals(currentBugPosition))
                 {
                     bugPath144 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8238,7 +7649,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath142.equals(currentBugPosition))
                 {
                     bugPath143 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8246,7 +7657,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath141.equals(currentBugPosition))
                 {
                     bugPath142 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8254,7 +7665,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath140.equals(currentBugPosition))
                 {
                     bugPath141 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8262,7 +7673,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath139.equals(currentBugPosition))
                 {
                     bugPath140 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8270,7 +7681,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath138.equals(currentBugPosition))
                 {
                     bugPath139 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8278,7 +7689,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath137.equals(currentBugPosition))
                 {
                     bugPath138 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8286,7 +7697,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath136.equals(currentBugPosition))
                 {
                     bugPath137 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8294,7 +7705,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath135.equals(currentBugPosition))
                 {
                     bugPath136 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8302,7 +7713,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath134.equals(currentBugPosition))
                 {
                     bugPath135 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8310,7 +7721,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath133.equals(currentBugPosition))
                 {
                     bugPath134 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8318,7 +7729,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath132.equals(currentBugPosition))
                 {
                     bugPath133 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8326,7 +7737,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath131.equals(currentBugPosition))
                 {
                     bugPath132 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8334,7 +7745,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath130.equals(currentBugPosition))
                 {
                     bugPath131 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8342,7 +7753,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath129.equals(currentBugPosition))
                 {
                     bugPath130 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8350,7 +7761,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath128.equals(currentBugPosition))
                 {
                     bugPath129 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8358,7 +7769,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath127.equals(currentBugPosition))
                 {
                     bugPath128 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8366,7 +7777,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath126.equals(currentBugPosition))
                 {
                     bugPath127 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8374,7 +7785,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath125.equals(currentBugPosition))
                 {
                     bugPath126 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8382,7 +7793,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath124.equals(currentBugPosition))
                 {
                     bugPath125 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8390,7 +7801,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath123.equals(currentBugPosition))
                 {
                     bugPath124 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8398,7 +7809,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath122.equals(currentBugPosition))
                 {
                     bugPath123 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8406,7 +7817,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath121.equals(currentBugPosition))
                 {
                     bugPath122 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8414,7 +7825,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath120.equals(currentBugPosition))
                 {
                     bugPath121 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8422,7 +7833,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath119.equals(currentBugPosition))
                 {
                     bugPath120 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8430,7 +7841,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath118.equals(currentBugPosition))
                 {
                     bugPath119 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8438,7 +7849,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath117.equals(currentBugPosition))
                 {
                     bugPath118 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8446,7 +7857,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath116.equals(currentBugPosition))
                 {
                     bugPath117 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8454,7 +7865,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath115.equals(currentBugPosition))
                 {
                     bugPath116 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8462,7 +7873,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath114.equals(currentBugPosition))
                 {
                     bugPath115 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8470,7 +7881,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath113.equals(currentBugPosition))
                 {
                     bugPath114 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8478,7 +7889,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath112.equals(currentBugPosition))
                 {
                     bugPath113 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8486,7 +7897,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath111.equals(currentBugPosition))
                 {
                     bugPath112 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8494,7 +7905,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath110.equals(currentBugPosition))
                 {
                     bugPath111 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8502,7 +7913,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath109.equals(currentBugPosition))
                 {
                     bugPath110 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8510,7 +7921,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath108.equals(currentBugPosition))
                 {
                     bugPath109 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8518,7 +7929,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath107.equals(currentBugPosition))
                 {
                     bugPath108 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8526,7 +7937,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath106.equals(currentBugPosition))
                 {
                     bugPath107 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8534,7 +7945,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath105.equals(currentBugPosition))
                 {
                     bugPath106 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8542,7 +7953,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath104.equals(currentBugPosition))
                 {
                     bugPath105 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8550,7 +7961,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath103.equals(currentBugPosition))
                 {
                     bugPath104 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8558,7 +7969,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath102.equals(currentBugPosition))
                 {
                     bugPath103 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8566,7 +7977,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath101.equals(currentBugPosition))
                 {
                     bugPath102 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8574,7 +7985,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath100.equals(currentBugPosition))
                 {
                     bugPath101 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8582,7 +7993,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath99.equals(currentBugPosition))
                 {
                     bugPath100 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8590,7 +8001,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath98.equals(currentBugPosition))
                 {
                     bugPath99 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8598,7 +8009,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath97.equals(currentBugPosition))
                 {
                     bugPath98 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8606,7 +8017,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath96.equals(currentBugPosition))
                 {
                     bugPath97 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8614,7 +8025,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath95.equals(currentBugPosition))
                 {
                     bugPath96 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8622,7 +8033,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath94.equals(currentBugPosition))
                 {
                     bugPath95 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8630,7 +8041,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath93.equals(currentBugPosition))
                 {
                     bugPath94 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8638,7 +8049,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath92.equals(currentBugPosition))
                 {
                     bugPath93 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8646,7 +8057,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath91.equals(currentBugPosition))
                 {
                     bugPath92 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8654,7 +8065,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath90.equals(currentBugPosition))
                 {
                     bugPath91 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8662,7 +8073,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath89.equals(currentBugPosition))
                 {
                     bugPath90 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8670,7 +8081,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath88.equals(currentBugPosition))
                 {
                     bugPath89 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8678,7 +8089,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath87.equals(currentBugPosition))
                 {
                     bugPath88 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8686,7 +8097,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath86.equals(currentBugPosition))
                 {
                     bugPath87 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8694,7 +8105,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath85.equals(currentBugPosition))
                 {
                     bugPath86 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8702,7 +8113,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath84.equals(currentBugPosition))
                 {
                     bugPath85 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8710,7 +8121,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath83.equals(currentBugPosition))
                 {
                     bugPath84 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8718,7 +8129,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath82.equals(currentBugPosition))
                 {
                     bugPath83 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8726,7 +8137,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath81.equals(currentBugPosition))
                 {
                     bugPath82 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8734,7 +8145,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath80.equals(currentBugPosition))
                 {
                     bugPath81 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8742,7 +8153,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath79.equals(currentBugPosition))
                 {
                     bugPath80 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8750,7 +8161,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath78.equals(currentBugPosition))
                 {
                     bugPath79 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8758,7 +8169,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath77.equals(currentBugPosition))
                 {
                     bugPath78 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8766,7 +8177,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath76.equals(currentBugPosition))
                 {
                     bugPath77 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8774,7 +8185,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath75.equals(currentBugPosition))
                 {
                     bugPath76 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8782,7 +8193,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath74.equals(currentBugPosition))
                 {
                     bugPath75 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8790,7 +8201,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath73.equals(currentBugPosition))
                 {
                     bugPath74 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8798,7 +8209,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath72.equals(currentBugPosition))
                 {
                     bugPath73 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8806,7 +8217,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath71.equals(currentBugPosition))
                 {
                     bugPath72 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8814,7 +8225,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath70.equals(currentBugPosition))
                 {
                     bugPath71 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8822,7 +8233,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath69.equals(currentBugPosition))
                 {
                     bugPath70 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8830,7 +8241,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath68.equals(currentBugPosition))
                 {
                     bugPath69 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8838,7 +8249,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath67.equals(currentBugPosition))
                 {
                     bugPath68 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8846,7 +8257,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath66.equals(currentBugPosition))
                 {
                     bugPath67 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8854,7 +8265,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath65.equals(currentBugPosition))
                 {
                     bugPath66 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8862,7 +8273,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath64.equals(currentBugPosition))
                 {
                     bugPath65 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8870,7 +8281,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath63.equals(currentBugPosition))
                 {
                     bugPath64 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8878,7 +8289,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath62.equals(currentBugPosition))
                 {
                     bugPath63 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8886,7 +8297,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath61.equals(currentBugPosition))
                 {
                     bugPath62 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8894,7 +8305,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath60.equals(currentBugPosition))
                 {
                     bugPath61 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8902,7 +8313,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath59.equals(currentBugPosition))
                 {
                     bugPath60 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8910,7 +8321,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath58.equals(currentBugPosition))
                 {
                     bugPath59 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8918,7 +8329,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath57.equals(currentBugPosition))
                 {
                     bugPath58 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8926,7 +8337,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath56.equals(currentBugPosition))
                 {
                     bugPath57 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8934,7 +8345,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath55.equals(currentBugPosition))
                 {
                     bugPath56 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8942,7 +8353,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath54.equals(currentBugPosition))
                 {
                     bugPath55 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8950,7 +8361,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath53.equals(currentBugPosition))
                 {
                     bugPath54 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8958,7 +8369,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath52.equals(currentBugPosition))
                 {
                     bugPath53 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8966,7 +8377,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath51.equals(currentBugPosition))
                 {
                     bugPath52 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8974,7 +8385,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath50.equals(currentBugPosition))
                 {
                     bugPath51 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8982,7 +8393,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath49.equals(currentBugPosition))
                 {
                     bugPath50 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8990,7 +8401,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath48.equals(currentBugPosition))
                 {
                     bugPath49 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -8998,7 +8409,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath47.equals(currentBugPosition))
                 {
                     bugPath48 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9006,7 +8417,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath46.equals(currentBugPosition))
                 {
                     bugPath47 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9014,7 +8425,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath45.equals(currentBugPosition))
                 {
                     bugPath46 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9022,7 +8433,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath44.equals(currentBugPosition))
                 {
                     bugPath45 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9030,7 +8441,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath43.equals(currentBugPosition))
                 {
                     bugPath44 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9038,7 +8449,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath42.equals(currentBugPosition))
                 {
                     bugPath43 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9046,7 +8457,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath41.equals(currentBugPosition))
                 {
                     bugPath42 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9054,7 +8465,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath40.equals(currentBugPosition))
                 {
                     bugPath41 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9062,7 +8473,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath39.equals(currentBugPosition))
                 {
                     bugPath40 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9070,7 +8481,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath38.equals(currentBugPosition))
                 {
                     bugPath39 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9078,7 +8489,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath37.equals(currentBugPosition))
                 {
                     bugPath38 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9086,7 +8497,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath36.equals(currentBugPosition))
                 {
                     bugPath37 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9094,7 +8505,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath35.equals(currentBugPosition))
                 {
                     bugPath36 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9102,7 +8513,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath34.equals(currentBugPosition))
                 {
                     bugPath35 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9110,7 +8521,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath33.equals(currentBugPosition))
                 {
                     bugPath34 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9118,7 +8529,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath32.equals(currentBugPosition))
                 {
                     bugPath33 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9126,7 +8537,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath31.equals(currentBugPosition))
                 {
                     bugPath32 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9134,7 +8545,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath30.equals(currentBugPosition))
                 {
                     bugPath31 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9142,7 +8553,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath29.equals(currentBugPosition))
                 {
                     bugPath30 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9150,7 +8561,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath28.equals(currentBugPosition))
                 {
                     bugPath29 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9158,7 +8569,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath27.equals(currentBugPosition))
                 {
                     bugPath28 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9166,7 +8577,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath26.equals(currentBugPosition))
                 {
                     bugPath27 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9174,7 +8585,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath25.equals(currentBugPosition))
                 {
                     bugPath26 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9182,7 +8593,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath24.equals(currentBugPosition))
                 {
                     bugPath25 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9190,7 +8601,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath23.equals(currentBugPosition))
                 {
                     bugPath24 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9198,7 +8609,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath22.equals(currentBugPosition))
                 {
                     bugPath23 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9206,7 +8617,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath21.equals(currentBugPosition))
                 {
                     bugPath22 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9214,7 +8625,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath20.equals(currentBugPosition))
                 {
                     bugPath21 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9222,7 +8633,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath19.equals(currentBugPosition))
                 {
                     bugPath20 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9230,7 +8641,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath18.equals(currentBugPosition))
                 {
                     bugPath19 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9238,7 +8649,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath17.equals(currentBugPosition))
                 {
                     bugPath18 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9246,7 +8657,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath16.equals(currentBugPosition))
                 {
                     bugPath17 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9254,7 +8665,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath15.equals(currentBugPosition))
                 {
                     bugPath16 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9262,7 +8673,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath14.equals(currentBugPosition))
                 {
                     bugPath15 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9270,7 +8681,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath13.equals(currentBugPosition))
                 {
                     bugPath14 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9278,7 +8689,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath12.equals(currentBugPosition))
                 {
                     bugPath13 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9286,7 +8697,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath11.equals(currentBugPosition))
                 {
                     bugPath12 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9294,7 +8705,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath10.equals(currentBugPosition))
                 {
                     bugPath11 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9302,7 +8713,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath9.equals(currentBugPosition))
                 {
                     bugPath10 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9310,7 +8721,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath8.equals(currentBugPosition))
                 {
                     bugPath9 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9318,7 +8729,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath7.equals(currentBugPosition))
                 {
                     bugPath8 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9326,7 +8737,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath6.equals(currentBugPosition))
                 {
                     bugPath7 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9334,7 +8745,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath5.equals(currentBugPosition))
                 {
                     bugPath6 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9342,7 +8753,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath4.equals(currentBugPosition))
                 {
                     bugPath5 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9350,7 +8761,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath3.equals(currentBugPosition))
                 {
                     bugPath4 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9358,7 +8769,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath2.equals(currentBugPosition))
                 {
                     bugPath3 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9366,7 +8777,7 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath1.equals(currentBugPosition))
                 {
                     bugPath2 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
@@ -9374,14 +8785,14 @@ public class BabyPathing extends BaseRobot {
                 if (!bugPath0.equals(currentBugPosition))
                 {
                     bugPath1 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
             case 0 ->  {
                 {
                     bugPath0 = currentBugPosition;
-                    rc.setIndicatorDot(currentBugPosition, 255,255, 0);
+                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
                     pathLength++;
                 }
             }
