@@ -30,7 +30,7 @@ Debug.addBytecodeMeasure("Update Vision ");
 
 Debug.addBytecodeMeasure(" BFS ");
 
-            BabyVision.printBFS();
+            //BabyVision.printBFS();
             
             tryAttackEnemyKing();
             tryAttackKitty();

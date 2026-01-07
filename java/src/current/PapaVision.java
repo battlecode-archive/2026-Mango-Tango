@@ -9633,8 +9633,6 @@ public class PapaVision extends BaseRobot {
     
     // Get best direction based on BFS
     public static Direction getBFS(MapLocation target) {        
-        Direction dir = rc.getLocation().directionTo(target);
-        if(rc.getLocation().distanceSquaredTo(target) <= 2) return rc.canMove(dir) ? dir : Direction.CENTER;
 
         int dx = target.x - loc60.x;
         int dy = target.y - loc60.y;
@@ -9930,7 +9928,8 @@ public class PapaVision extends BaseRobot {
         
         }
 
-        return dir;
+        // If we can't find BFS DIR then just return towards target
+        return rc.getLocation().directionTo(target);
     }
 
 }
