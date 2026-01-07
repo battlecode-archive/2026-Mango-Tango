@@ -296,6 +296,9 @@ def bitLeftShift(value1, value2):
 def bitRightShift(value1, value2):
     return value1 >> value2
 
+def intDiv(value1, value2):
+    return value1 // value2
+
 def writeFile(template, output, rName = ""):
     template_name = os.path.basename(output)
     template_name = rName + template_name # Add prefix name
@@ -347,6 +350,7 @@ def main():
     env.globals['infty'] = 1000000
     env.globals['bitLeftShift'] = bitLeftShift
     env.globals['bitRightShift'] = bitRightShift
+    env.globals['intDiv'] = intDiv
     env.globals['commsModel'] = commsModel
 
     env.globals['directions'] = [

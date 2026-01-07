@@ -5,6 +5,9 @@ public class PapaPathing extends BaseRobot {
 
     
     
+    
+    
+    
 
     public static MapLocation currentTarget;
 
@@ -520,6 +523,7 @@ public class PapaPathing extends BaseRobot {
     
 
     
+    // Current simulation position
     public static MapLocation currentBugPosition = null;
     public static Direction currentBugDirection = null;
     
@@ -604,4511 +608,609 @@ public class PapaPathing extends BaseRobot {
             
         }
 
-        // Really just a shrek way, before we add the BFS code
-        findNextBugPosition: {
-            
-
-            if(pathLength > 499 && bugPath499 != null && myloc.distanceSquaredTo(bugPath499) <= 2) {
-                Direction dir = myloc.directionTo(bugPath499);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 498 && bugPath498 != null && myloc.distanceSquaredTo(bugPath498) <= 2) {
-                Direction dir = myloc.directionTo(bugPath498);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 497 && bugPath497 != null && myloc.distanceSquaredTo(bugPath497) <= 2) {
-                Direction dir = myloc.directionTo(bugPath497);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 496 && bugPath496 != null && myloc.distanceSquaredTo(bugPath496) <= 2) {
-                Direction dir = myloc.directionTo(bugPath496);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 495 && bugPath495 != null && myloc.distanceSquaredTo(bugPath495) <= 2) {
-                Direction dir = myloc.directionTo(bugPath495);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 494 && bugPath494 != null && myloc.distanceSquaredTo(bugPath494) <= 2) {
-                Direction dir = myloc.directionTo(bugPath494);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 493 && bugPath493 != null && myloc.distanceSquaredTo(bugPath493) <= 2) {
-                Direction dir = myloc.directionTo(bugPath493);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 492 && bugPath492 != null && myloc.distanceSquaredTo(bugPath492) <= 2) {
-                Direction dir = myloc.directionTo(bugPath492);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 491 && bugPath491 != null && myloc.distanceSquaredTo(bugPath491) <= 2) {
-                Direction dir = myloc.directionTo(bugPath491);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 490 && bugPath490 != null && myloc.distanceSquaredTo(bugPath490) <= 2) {
-                Direction dir = myloc.directionTo(bugPath490);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 489 && bugPath489 != null && myloc.distanceSquaredTo(bugPath489) <= 2) {
-                Direction dir = myloc.directionTo(bugPath489);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 488 && bugPath488 != null && myloc.distanceSquaredTo(bugPath488) <= 2) {
-                Direction dir = myloc.directionTo(bugPath488);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 487 && bugPath487 != null && myloc.distanceSquaredTo(bugPath487) <= 2) {
-                Direction dir = myloc.directionTo(bugPath487);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 486 && bugPath486 != null && myloc.distanceSquaredTo(bugPath486) <= 2) {
-                Direction dir = myloc.directionTo(bugPath486);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 485 && bugPath485 != null && myloc.distanceSquaredTo(bugPath485) <= 2) {
-                Direction dir = myloc.directionTo(bugPath485);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 484 && bugPath484 != null && myloc.distanceSquaredTo(bugPath484) <= 2) {
-                Direction dir = myloc.directionTo(bugPath484);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 483 && bugPath483 != null && myloc.distanceSquaredTo(bugPath483) <= 2) {
-                Direction dir = myloc.directionTo(bugPath483);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 482 && bugPath482 != null && myloc.distanceSquaredTo(bugPath482) <= 2) {
-                Direction dir = myloc.directionTo(bugPath482);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 481 && bugPath481 != null && myloc.distanceSquaredTo(bugPath481) <= 2) {
-                Direction dir = myloc.directionTo(bugPath481);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 480 && bugPath480 != null && myloc.distanceSquaredTo(bugPath480) <= 2) {
-                Direction dir = myloc.directionTo(bugPath480);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 479 && bugPath479 != null && myloc.distanceSquaredTo(bugPath479) <= 2) {
-                Direction dir = myloc.directionTo(bugPath479);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 478 && bugPath478 != null && myloc.distanceSquaredTo(bugPath478) <= 2) {
-                Direction dir = myloc.directionTo(bugPath478);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 477 && bugPath477 != null && myloc.distanceSquaredTo(bugPath477) <= 2) {
-                Direction dir = myloc.directionTo(bugPath477);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 476 && bugPath476 != null && myloc.distanceSquaredTo(bugPath476) <= 2) {
-                Direction dir = myloc.directionTo(bugPath476);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 475 && bugPath475 != null && myloc.distanceSquaredTo(bugPath475) <= 2) {
-                Direction dir = myloc.directionTo(bugPath475);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 474 && bugPath474 != null && myloc.distanceSquaredTo(bugPath474) <= 2) {
-                Direction dir = myloc.directionTo(bugPath474);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 473 && bugPath473 != null && myloc.distanceSquaredTo(bugPath473) <= 2) {
-                Direction dir = myloc.directionTo(bugPath473);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 472 && bugPath472 != null && myloc.distanceSquaredTo(bugPath472) <= 2) {
-                Direction dir = myloc.directionTo(bugPath472);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 471 && bugPath471 != null && myloc.distanceSquaredTo(bugPath471) <= 2) {
-                Direction dir = myloc.directionTo(bugPath471);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 470 && bugPath470 != null && myloc.distanceSquaredTo(bugPath470) <= 2) {
-                Direction dir = myloc.directionTo(bugPath470);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 469 && bugPath469 != null && myloc.distanceSquaredTo(bugPath469) <= 2) {
-                Direction dir = myloc.directionTo(bugPath469);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 468 && bugPath468 != null && myloc.distanceSquaredTo(bugPath468) <= 2) {
-                Direction dir = myloc.directionTo(bugPath468);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 467 && bugPath467 != null && myloc.distanceSquaredTo(bugPath467) <= 2) {
-                Direction dir = myloc.directionTo(bugPath467);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 466 && bugPath466 != null && myloc.distanceSquaredTo(bugPath466) <= 2) {
-                Direction dir = myloc.directionTo(bugPath466);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 465 && bugPath465 != null && myloc.distanceSquaredTo(bugPath465) <= 2) {
-                Direction dir = myloc.directionTo(bugPath465);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 464 && bugPath464 != null && myloc.distanceSquaredTo(bugPath464) <= 2) {
-                Direction dir = myloc.directionTo(bugPath464);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 463 && bugPath463 != null && myloc.distanceSquaredTo(bugPath463) <= 2) {
-                Direction dir = myloc.directionTo(bugPath463);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 462 && bugPath462 != null && myloc.distanceSquaredTo(bugPath462) <= 2) {
-                Direction dir = myloc.directionTo(bugPath462);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 461 && bugPath461 != null && myloc.distanceSquaredTo(bugPath461) <= 2) {
-                Direction dir = myloc.directionTo(bugPath461);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 460 && bugPath460 != null && myloc.distanceSquaredTo(bugPath460) <= 2) {
-                Direction dir = myloc.directionTo(bugPath460);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 459 && bugPath459 != null && myloc.distanceSquaredTo(bugPath459) <= 2) {
-                Direction dir = myloc.directionTo(bugPath459);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 458 && bugPath458 != null && myloc.distanceSquaredTo(bugPath458) <= 2) {
-                Direction dir = myloc.directionTo(bugPath458);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 457 && bugPath457 != null && myloc.distanceSquaredTo(bugPath457) <= 2) {
-                Direction dir = myloc.directionTo(bugPath457);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 456 && bugPath456 != null && myloc.distanceSquaredTo(bugPath456) <= 2) {
-                Direction dir = myloc.directionTo(bugPath456);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 455 && bugPath455 != null && myloc.distanceSquaredTo(bugPath455) <= 2) {
-                Direction dir = myloc.directionTo(bugPath455);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 454 && bugPath454 != null && myloc.distanceSquaredTo(bugPath454) <= 2) {
-                Direction dir = myloc.directionTo(bugPath454);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 453 && bugPath453 != null && myloc.distanceSquaredTo(bugPath453) <= 2) {
-                Direction dir = myloc.directionTo(bugPath453);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 452 && bugPath452 != null && myloc.distanceSquaredTo(bugPath452) <= 2) {
-                Direction dir = myloc.directionTo(bugPath452);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 451 && bugPath451 != null && myloc.distanceSquaredTo(bugPath451) <= 2) {
-                Direction dir = myloc.directionTo(bugPath451);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 450 && bugPath450 != null && myloc.distanceSquaredTo(bugPath450) <= 2) {
-                Direction dir = myloc.directionTo(bugPath450);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 449 && bugPath449 != null && myloc.distanceSquaredTo(bugPath449) <= 2) {
-                Direction dir = myloc.directionTo(bugPath449);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 448 && bugPath448 != null && myloc.distanceSquaredTo(bugPath448) <= 2) {
-                Direction dir = myloc.directionTo(bugPath448);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 447 && bugPath447 != null && myloc.distanceSquaredTo(bugPath447) <= 2) {
-                Direction dir = myloc.directionTo(bugPath447);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 446 && bugPath446 != null && myloc.distanceSquaredTo(bugPath446) <= 2) {
-                Direction dir = myloc.directionTo(bugPath446);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 445 && bugPath445 != null && myloc.distanceSquaredTo(bugPath445) <= 2) {
-                Direction dir = myloc.directionTo(bugPath445);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 444 && bugPath444 != null && myloc.distanceSquaredTo(bugPath444) <= 2) {
-                Direction dir = myloc.directionTo(bugPath444);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 443 && bugPath443 != null && myloc.distanceSquaredTo(bugPath443) <= 2) {
-                Direction dir = myloc.directionTo(bugPath443);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 442 && bugPath442 != null && myloc.distanceSquaredTo(bugPath442) <= 2) {
-                Direction dir = myloc.directionTo(bugPath442);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 441 && bugPath441 != null && myloc.distanceSquaredTo(bugPath441) <= 2) {
-                Direction dir = myloc.directionTo(bugPath441);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 440 && bugPath440 != null && myloc.distanceSquaredTo(bugPath440) <= 2) {
-                Direction dir = myloc.directionTo(bugPath440);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 439 && bugPath439 != null && myloc.distanceSquaredTo(bugPath439) <= 2) {
-                Direction dir = myloc.directionTo(bugPath439);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 438 && bugPath438 != null && myloc.distanceSquaredTo(bugPath438) <= 2) {
-                Direction dir = myloc.directionTo(bugPath438);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 437 && bugPath437 != null && myloc.distanceSquaredTo(bugPath437) <= 2) {
-                Direction dir = myloc.directionTo(bugPath437);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 436 && bugPath436 != null && myloc.distanceSquaredTo(bugPath436) <= 2) {
-                Direction dir = myloc.directionTo(bugPath436);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 435 && bugPath435 != null && myloc.distanceSquaredTo(bugPath435) <= 2) {
-                Direction dir = myloc.directionTo(bugPath435);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 434 && bugPath434 != null && myloc.distanceSquaredTo(bugPath434) <= 2) {
-                Direction dir = myloc.directionTo(bugPath434);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 433 && bugPath433 != null && myloc.distanceSquaredTo(bugPath433) <= 2) {
-                Direction dir = myloc.directionTo(bugPath433);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 432 && bugPath432 != null && myloc.distanceSquaredTo(bugPath432) <= 2) {
-                Direction dir = myloc.directionTo(bugPath432);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 431 && bugPath431 != null && myloc.distanceSquaredTo(bugPath431) <= 2) {
-                Direction dir = myloc.directionTo(bugPath431);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 430 && bugPath430 != null && myloc.distanceSquaredTo(bugPath430) <= 2) {
-                Direction dir = myloc.directionTo(bugPath430);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 429 && bugPath429 != null && myloc.distanceSquaredTo(bugPath429) <= 2) {
-                Direction dir = myloc.directionTo(bugPath429);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 428 && bugPath428 != null && myloc.distanceSquaredTo(bugPath428) <= 2) {
-                Direction dir = myloc.directionTo(bugPath428);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 427 && bugPath427 != null && myloc.distanceSquaredTo(bugPath427) <= 2) {
-                Direction dir = myloc.directionTo(bugPath427);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 426 && bugPath426 != null && myloc.distanceSquaredTo(bugPath426) <= 2) {
-                Direction dir = myloc.directionTo(bugPath426);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 425 && bugPath425 != null && myloc.distanceSquaredTo(bugPath425) <= 2) {
-                Direction dir = myloc.directionTo(bugPath425);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 424 && bugPath424 != null && myloc.distanceSquaredTo(bugPath424) <= 2) {
-                Direction dir = myloc.directionTo(bugPath424);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 423 && bugPath423 != null && myloc.distanceSquaredTo(bugPath423) <= 2) {
-                Direction dir = myloc.directionTo(bugPath423);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 422 && bugPath422 != null && myloc.distanceSquaredTo(bugPath422) <= 2) {
-                Direction dir = myloc.directionTo(bugPath422);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 421 && bugPath421 != null && myloc.distanceSquaredTo(bugPath421) <= 2) {
-                Direction dir = myloc.directionTo(bugPath421);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 420 && bugPath420 != null && myloc.distanceSquaredTo(bugPath420) <= 2) {
-                Direction dir = myloc.directionTo(bugPath420);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 419 && bugPath419 != null && myloc.distanceSquaredTo(bugPath419) <= 2) {
-                Direction dir = myloc.directionTo(bugPath419);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 418 && bugPath418 != null && myloc.distanceSquaredTo(bugPath418) <= 2) {
-                Direction dir = myloc.directionTo(bugPath418);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 417 && bugPath417 != null && myloc.distanceSquaredTo(bugPath417) <= 2) {
-                Direction dir = myloc.directionTo(bugPath417);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 416 && bugPath416 != null && myloc.distanceSquaredTo(bugPath416) <= 2) {
-                Direction dir = myloc.directionTo(bugPath416);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 415 && bugPath415 != null && myloc.distanceSquaredTo(bugPath415) <= 2) {
-                Direction dir = myloc.directionTo(bugPath415);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 414 && bugPath414 != null && myloc.distanceSquaredTo(bugPath414) <= 2) {
-                Direction dir = myloc.directionTo(bugPath414);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 413 && bugPath413 != null && myloc.distanceSquaredTo(bugPath413) <= 2) {
-                Direction dir = myloc.directionTo(bugPath413);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 412 && bugPath412 != null && myloc.distanceSquaredTo(bugPath412) <= 2) {
-                Direction dir = myloc.directionTo(bugPath412);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 411 && bugPath411 != null && myloc.distanceSquaredTo(bugPath411) <= 2) {
-                Direction dir = myloc.directionTo(bugPath411);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 410 && bugPath410 != null && myloc.distanceSquaredTo(bugPath410) <= 2) {
-                Direction dir = myloc.directionTo(bugPath410);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 409 && bugPath409 != null && myloc.distanceSquaredTo(bugPath409) <= 2) {
-                Direction dir = myloc.directionTo(bugPath409);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 408 && bugPath408 != null && myloc.distanceSquaredTo(bugPath408) <= 2) {
-                Direction dir = myloc.directionTo(bugPath408);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 407 && bugPath407 != null && myloc.distanceSquaredTo(bugPath407) <= 2) {
-                Direction dir = myloc.directionTo(bugPath407);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 406 && bugPath406 != null && myloc.distanceSquaredTo(bugPath406) <= 2) {
-                Direction dir = myloc.directionTo(bugPath406);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 405 && bugPath405 != null && myloc.distanceSquaredTo(bugPath405) <= 2) {
-                Direction dir = myloc.directionTo(bugPath405);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 404 && bugPath404 != null && myloc.distanceSquaredTo(bugPath404) <= 2) {
-                Direction dir = myloc.directionTo(bugPath404);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 403 && bugPath403 != null && myloc.distanceSquaredTo(bugPath403) <= 2) {
-                Direction dir = myloc.directionTo(bugPath403);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 402 && bugPath402 != null && myloc.distanceSquaredTo(bugPath402) <= 2) {
-                Direction dir = myloc.directionTo(bugPath402);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 401 && bugPath401 != null && myloc.distanceSquaredTo(bugPath401) <= 2) {
-                Direction dir = myloc.directionTo(bugPath401);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 400 && bugPath400 != null && myloc.distanceSquaredTo(bugPath400) <= 2) {
-                Direction dir = myloc.directionTo(bugPath400);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 399 && bugPath399 != null && myloc.distanceSquaredTo(bugPath399) <= 2) {
-                Direction dir = myloc.directionTo(bugPath399);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 398 && bugPath398 != null && myloc.distanceSquaredTo(bugPath398) <= 2) {
-                Direction dir = myloc.directionTo(bugPath398);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 397 && bugPath397 != null && myloc.distanceSquaredTo(bugPath397) <= 2) {
-                Direction dir = myloc.directionTo(bugPath397);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 396 && bugPath396 != null && myloc.distanceSquaredTo(bugPath396) <= 2) {
-                Direction dir = myloc.directionTo(bugPath396);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 395 && bugPath395 != null && myloc.distanceSquaredTo(bugPath395) <= 2) {
-                Direction dir = myloc.directionTo(bugPath395);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 394 && bugPath394 != null && myloc.distanceSquaredTo(bugPath394) <= 2) {
-                Direction dir = myloc.directionTo(bugPath394);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 393 && bugPath393 != null && myloc.distanceSquaredTo(bugPath393) <= 2) {
-                Direction dir = myloc.directionTo(bugPath393);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 392 && bugPath392 != null && myloc.distanceSquaredTo(bugPath392) <= 2) {
-                Direction dir = myloc.directionTo(bugPath392);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 391 && bugPath391 != null && myloc.distanceSquaredTo(bugPath391) <= 2) {
-                Direction dir = myloc.directionTo(bugPath391);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 390 && bugPath390 != null && myloc.distanceSquaredTo(bugPath390) <= 2) {
-                Direction dir = myloc.directionTo(bugPath390);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 389 && bugPath389 != null && myloc.distanceSquaredTo(bugPath389) <= 2) {
-                Direction dir = myloc.directionTo(bugPath389);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 388 && bugPath388 != null && myloc.distanceSquaredTo(bugPath388) <= 2) {
-                Direction dir = myloc.directionTo(bugPath388);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 387 && bugPath387 != null && myloc.distanceSquaredTo(bugPath387) <= 2) {
-                Direction dir = myloc.directionTo(bugPath387);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 386 && bugPath386 != null && myloc.distanceSquaredTo(bugPath386) <= 2) {
-                Direction dir = myloc.directionTo(bugPath386);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 385 && bugPath385 != null && myloc.distanceSquaredTo(bugPath385) <= 2) {
-                Direction dir = myloc.directionTo(bugPath385);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 384 && bugPath384 != null && myloc.distanceSquaredTo(bugPath384) <= 2) {
-                Direction dir = myloc.directionTo(bugPath384);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 383 && bugPath383 != null && myloc.distanceSquaredTo(bugPath383) <= 2) {
-                Direction dir = myloc.directionTo(bugPath383);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 382 && bugPath382 != null && myloc.distanceSquaredTo(bugPath382) <= 2) {
-                Direction dir = myloc.directionTo(bugPath382);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 381 && bugPath381 != null && myloc.distanceSquaredTo(bugPath381) <= 2) {
-                Direction dir = myloc.directionTo(bugPath381);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 380 && bugPath380 != null && myloc.distanceSquaredTo(bugPath380) <= 2) {
-                Direction dir = myloc.directionTo(bugPath380);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 379 && bugPath379 != null && myloc.distanceSquaredTo(bugPath379) <= 2) {
-                Direction dir = myloc.directionTo(bugPath379);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 378 && bugPath378 != null && myloc.distanceSquaredTo(bugPath378) <= 2) {
-                Direction dir = myloc.directionTo(bugPath378);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 377 && bugPath377 != null && myloc.distanceSquaredTo(bugPath377) <= 2) {
-                Direction dir = myloc.directionTo(bugPath377);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 376 && bugPath376 != null && myloc.distanceSquaredTo(bugPath376) <= 2) {
-                Direction dir = myloc.directionTo(bugPath376);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 375 && bugPath375 != null && myloc.distanceSquaredTo(bugPath375) <= 2) {
-                Direction dir = myloc.directionTo(bugPath375);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 374 && bugPath374 != null && myloc.distanceSquaredTo(bugPath374) <= 2) {
-                Direction dir = myloc.directionTo(bugPath374);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 373 && bugPath373 != null && myloc.distanceSquaredTo(bugPath373) <= 2) {
-                Direction dir = myloc.directionTo(bugPath373);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 372 && bugPath372 != null && myloc.distanceSquaredTo(bugPath372) <= 2) {
-                Direction dir = myloc.directionTo(bugPath372);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 371 && bugPath371 != null && myloc.distanceSquaredTo(bugPath371) <= 2) {
-                Direction dir = myloc.directionTo(bugPath371);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 370 && bugPath370 != null && myloc.distanceSquaredTo(bugPath370) <= 2) {
-                Direction dir = myloc.directionTo(bugPath370);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 369 && bugPath369 != null && myloc.distanceSquaredTo(bugPath369) <= 2) {
-                Direction dir = myloc.directionTo(bugPath369);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 368 && bugPath368 != null && myloc.distanceSquaredTo(bugPath368) <= 2) {
-                Direction dir = myloc.directionTo(bugPath368);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 367 && bugPath367 != null && myloc.distanceSquaredTo(bugPath367) <= 2) {
-                Direction dir = myloc.directionTo(bugPath367);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 366 && bugPath366 != null && myloc.distanceSquaredTo(bugPath366) <= 2) {
-                Direction dir = myloc.directionTo(bugPath366);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 365 && bugPath365 != null && myloc.distanceSquaredTo(bugPath365) <= 2) {
-                Direction dir = myloc.directionTo(bugPath365);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 364 && bugPath364 != null && myloc.distanceSquaredTo(bugPath364) <= 2) {
-                Direction dir = myloc.directionTo(bugPath364);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 363 && bugPath363 != null && myloc.distanceSquaredTo(bugPath363) <= 2) {
-                Direction dir = myloc.directionTo(bugPath363);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 362 && bugPath362 != null && myloc.distanceSquaredTo(bugPath362) <= 2) {
-                Direction dir = myloc.directionTo(bugPath362);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 361 && bugPath361 != null && myloc.distanceSquaredTo(bugPath361) <= 2) {
-                Direction dir = myloc.directionTo(bugPath361);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 360 && bugPath360 != null && myloc.distanceSquaredTo(bugPath360) <= 2) {
-                Direction dir = myloc.directionTo(bugPath360);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 359 && bugPath359 != null && myloc.distanceSquaredTo(bugPath359) <= 2) {
-                Direction dir = myloc.directionTo(bugPath359);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 358 && bugPath358 != null && myloc.distanceSquaredTo(bugPath358) <= 2) {
-                Direction dir = myloc.directionTo(bugPath358);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 357 && bugPath357 != null && myloc.distanceSquaredTo(bugPath357) <= 2) {
-                Direction dir = myloc.directionTo(bugPath357);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 356 && bugPath356 != null && myloc.distanceSquaredTo(bugPath356) <= 2) {
-                Direction dir = myloc.directionTo(bugPath356);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 355 && bugPath355 != null && myloc.distanceSquaredTo(bugPath355) <= 2) {
-                Direction dir = myloc.directionTo(bugPath355);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 354 && bugPath354 != null && myloc.distanceSquaredTo(bugPath354) <= 2) {
-                Direction dir = myloc.directionTo(bugPath354);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 353 && bugPath353 != null && myloc.distanceSquaredTo(bugPath353) <= 2) {
-                Direction dir = myloc.directionTo(bugPath353);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 352 && bugPath352 != null && myloc.distanceSquaredTo(bugPath352) <= 2) {
-                Direction dir = myloc.directionTo(bugPath352);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 351 && bugPath351 != null && myloc.distanceSquaredTo(bugPath351) <= 2) {
-                Direction dir = myloc.directionTo(bugPath351);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 350 && bugPath350 != null && myloc.distanceSquaredTo(bugPath350) <= 2) {
-                Direction dir = myloc.directionTo(bugPath350);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 349 && bugPath349 != null && myloc.distanceSquaredTo(bugPath349) <= 2) {
-                Direction dir = myloc.directionTo(bugPath349);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 348 && bugPath348 != null && myloc.distanceSquaredTo(bugPath348) <= 2) {
-                Direction dir = myloc.directionTo(bugPath348);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 347 && bugPath347 != null && myloc.distanceSquaredTo(bugPath347) <= 2) {
-                Direction dir = myloc.directionTo(bugPath347);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 346 && bugPath346 != null && myloc.distanceSquaredTo(bugPath346) <= 2) {
-                Direction dir = myloc.directionTo(bugPath346);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 345 && bugPath345 != null && myloc.distanceSquaredTo(bugPath345) <= 2) {
-                Direction dir = myloc.directionTo(bugPath345);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 344 && bugPath344 != null && myloc.distanceSquaredTo(bugPath344) <= 2) {
-                Direction dir = myloc.directionTo(bugPath344);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 343 && bugPath343 != null && myloc.distanceSquaredTo(bugPath343) <= 2) {
-                Direction dir = myloc.directionTo(bugPath343);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 342 && bugPath342 != null && myloc.distanceSquaredTo(bugPath342) <= 2) {
-                Direction dir = myloc.directionTo(bugPath342);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 341 && bugPath341 != null && myloc.distanceSquaredTo(bugPath341) <= 2) {
-                Direction dir = myloc.directionTo(bugPath341);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 340 && bugPath340 != null && myloc.distanceSquaredTo(bugPath340) <= 2) {
-                Direction dir = myloc.directionTo(bugPath340);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 339 && bugPath339 != null && myloc.distanceSquaredTo(bugPath339) <= 2) {
-                Direction dir = myloc.directionTo(bugPath339);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 338 && bugPath338 != null && myloc.distanceSquaredTo(bugPath338) <= 2) {
-                Direction dir = myloc.directionTo(bugPath338);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 337 && bugPath337 != null && myloc.distanceSquaredTo(bugPath337) <= 2) {
-                Direction dir = myloc.directionTo(bugPath337);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 336 && bugPath336 != null && myloc.distanceSquaredTo(bugPath336) <= 2) {
-                Direction dir = myloc.directionTo(bugPath336);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 335 && bugPath335 != null && myloc.distanceSquaredTo(bugPath335) <= 2) {
-                Direction dir = myloc.directionTo(bugPath335);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 334 && bugPath334 != null && myloc.distanceSquaredTo(bugPath334) <= 2) {
-                Direction dir = myloc.directionTo(bugPath334);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 333 && bugPath333 != null && myloc.distanceSquaredTo(bugPath333) <= 2) {
-                Direction dir = myloc.directionTo(bugPath333);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 332 && bugPath332 != null && myloc.distanceSquaredTo(bugPath332) <= 2) {
-                Direction dir = myloc.directionTo(bugPath332);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 331 && bugPath331 != null && myloc.distanceSquaredTo(bugPath331) <= 2) {
-                Direction dir = myloc.directionTo(bugPath331);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 330 && bugPath330 != null && myloc.distanceSquaredTo(bugPath330) <= 2) {
-                Direction dir = myloc.directionTo(bugPath330);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 329 && bugPath329 != null && myloc.distanceSquaredTo(bugPath329) <= 2) {
-                Direction dir = myloc.directionTo(bugPath329);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 328 && bugPath328 != null && myloc.distanceSquaredTo(bugPath328) <= 2) {
-                Direction dir = myloc.directionTo(bugPath328);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 327 && bugPath327 != null && myloc.distanceSquaredTo(bugPath327) <= 2) {
-                Direction dir = myloc.directionTo(bugPath327);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 326 && bugPath326 != null && myloc.distanceSquaredTo(bugPath326) <= 2) {
-                Direction dir = myloc.directionTo(bugPath326);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 325 && bugPath325 != null && myloc.distanceSquaredTo(bugPath325) <= 2) {
-                Direction dir = myloc.directionTo(bugPath325);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 324 && bugPath324 != null && myloc.distanceSquaredTo(bugPath324) <= 2) {
-                Direction dir = myloc.directionTo(bugPath324);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 323 && bugPath323 != null && myloc.distanceSquaredTo(bugPath323) <= 2) {
-                Direction dir = myloc.directionTo(bugPath323);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 322 && bugPath322 != null && myloc.distanceSquaredTo(bugPath322) <= 2) {
-                Direction dir = myloc.directionTo(bugPath322);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 321 && bugPath321 != null && myloc.distanceSquaredTo(bugPath321) <= 2) {
-                Direction dir = myloc.directionTo(bugPath321);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 320 && bugPath320 != null && myloc.distanceSquaredTo(bugPath320) <= 2) {
-                Direction dir = myloc.directionTo(bugPath320);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 319 && bugPath319 != null && myloc.distanceSquaredTo(bugPath319) <= 2) {
-                Direction dir = myloc.directionTo(bugPath319);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 318 && bugPath318 != null && myloc.distanceSquaredTo(bugPath318) <= 2) {
-                Direction dir = myloc.directionTo(bugPath318);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 317 && bugPath317 != null && myloc.distanceSquaredTo(bugPath317) <= 2) {
-                Direction dir = myloc.directionTo(bugPath317);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 316 && bugPath316 != null && myloc.distanceSquaredTo(bugPath316) <= 2) {
-                Direction dir = myloc.directionTo(bugPath316);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 315 && bugPath315 != null && myloc.distanceSquaredTo(bugPath315) <= 2) {
-                Direction dir = myloc.directionTo(bugPath315);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 314 && bugPath314 != null && myloc.distanceSquaredTo(bugPath314) <= 2) {
-                Direction dir = myloc.directionTo(bugPath314);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 313 && bugPath313 != null && myloc.distanceSquaredTo(bugPath313) <= 2) {
-                Direction dir = myloc.directionTo(bugPath313);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 312 && bugPath312 != null && myloc.distanceSquaredTo(bugPath312) <= 2) {
-                Direction dir = myloc.directionTo(bugPath312);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 311 && bugPath311 != null && myloc.distanceSquaredTo(bugPath311) <= 2) {
-                Direction dir = myloc.directionTo(bugPath311);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 310 && bugPath310 != null && myloc.distanceSquaredTo(bugPath310) <= 2) {
-                Direction dir = myloc.directionTo(bugPath310);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 309 && bugPath309 != null && myloc.distanceSquaredTo(bugPath309) <= 2) {
-                Direction dir = myloc.directionTo(bugPath309);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 308 && bugPath308 != null && myloc.distanceSquaredTo(bugPath308) <= 2) {
-                Direction dir = myloc.directionTo(bugPath308);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 307 && bugPath307 != null && myloc.distanceSquaredTo(bugPath307) <= 2) {
-                Direction dir = myloc.directionTo(bugPath307);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 306 && bugPath306 != null && myloc.distanceSquaredTo(bugPath306) <= 2) {
-                Direction dir = myloc.directionTo(bugPath306);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 305 && bugPath305 != null && myloc.distanceSquaredTo(bugPath305) <= 2) {
-                Direction dir = myloc.directionTo(bugPath305);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 304 && bugPath304 != null && myloc.distanceSquaredTo(bugPath304) <= 2) {
-                Direction dir = myloc.directionTo(bugPath304);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 303 && bugPath303 != null && myloc.distanceSquaredTo(bugPath303) <= 2) {
-                Direction dir = myloc.directionTo(bugPath303);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 302 && bugPath302 != null && myloc.distanceSquaredTo(bugPath302) <= 2) {
-                Direction dir = myloc.directionTo(bugPath302);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 301 && bugPath301 != null && myloc.distanceSquaredTo(bugPath301) <= 2) {
-                Direction dir = myloc.directionTo(bugPath301);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 300 && bugPath300 != null && myloc.distanceSquaredTo(bugPath300) <= 2) {
-                Direction dir = myloc.directionTo(bugPath300);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 299 && bugPath299 != null && myloc.distanceSquaredTo(bugPath299) <= 2) {
-                Direction dir = myloc.directionTo(bugPath299);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 298 && bugPath298 != null && myloc.distanceSquaredTo(bugPath298) <= 2) {
-                Direction dir = myloc.directionTo(bugPath298);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 297 && bugPath297 != null && myloc.distanceSquaredTo(bugPath297) <= 2) {
-                Direction dir = myloc.directionTo(bugPath297);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 296 && bugPath296 != null && myloc.distanceSquaredTo(bugPath296) <= 2) {
-                Direction dir = myloc.directionTo(bugPath296);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 295 && bugPath295 != null && myloc.distanceSquaredTo(bugPath295) <= 2) {
-                Direction dir = myloc.directionTo(bugPath295);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 294 && bugPath294 != null && myloc.distanceSquaredTo(bugPath294) <= 2) {
-                Direction dir = myloc.directionTo(bugPath294);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 293 && bugPath293 != null && myloc.distanceSquaredTo(bugPath293) <= 2) {
-                Direction dir = myloc.directionTo(bugPath293);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 292 && bugPath292 != null && myloc.distanceSquaredTo(bugPath292) <= 2) {
-                Direction dir = myloc.directionTo(bugPath292);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 291 && bugPath291 != null && myloc.distanceSquaredTo(bugPath291) <= 2) {
-                Direction dir = myloc.directionTo(bugPath291);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 290 && bugPath290 != null && myloc.distanceSquaredTo(bugPath290) <= 2) {
-                Direction dir = myloc.directionTo(bugPath290);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 289 && bugPath289 != null && myloc.distanceSquaredTo(bugPath289) <= 2) {
-                Direction dir = myloc.directionTo(bugPath289);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 288 && bugPath288 != null && myloc.distanceSquaredTo(bugPath288) <= 2) {
-                Direction dir = myloc.directionTo(bugPath288);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 287 && bugPath287 != null && myloc.distanceSquaredTo(bugPath287) <= 2) {
-                Direction dir = myloc.directionTo(bugPath287);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 286 && bugPath286 != null && myloc.distanceSquaredTo(bugPath286) <= 2) {
-                Direction dir = myloc.directionTo(bugPath286);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 285 && bugPath285 != null && myloc.distanceSquaredTo(bugPath285) <= 2) {
-                Direction dir = myloc.directionTo(bugPath285);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 284 && bugPath284 != null && myloc.distanceSquaredTo(bugPath284) <= 2) {
-                Direction dir = myloc.directionTo(bugPath284);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 283 && bugPath283 != null && myloc.distanceSquaredTo(bugPath283) <= 2) {
-                Direction dir = myloc.directionTo(bugPath283);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 282 && bugPath282 != null && myloc.distanceSquaredTo(bugPath282) <= 2) {
-                Direction dir = myloc.directionTo(bugPath282);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 281 && bugPath281 != null && myloc.distanceSquaredTo(bugPath281) <= 2) {
-                Direction dir = myloc.directionTo(bugPath281);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 280 && bugPath280 != null && myloc.distanceSquaredTo(bugPath280) <= 2) {
-                Direction dir = myloc.directionTo(bugPath280);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 279 && bugPath279 != null && myloc.distanceSquaredTo(bugPath279) <= 2) {
-                Direction dir = myloc.directionTo(bugPath279);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 278 && bugPath278 != null && myloc.distanceSquaredTo(bugPath278) <= 2) {
-                Direction dir = myloc.directionTo(bugPath278);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 277 && bugPath277 != null && myloc.distanceSquaredTo(bugPath277) <= 2) {
-                Direction dir = myloc.directionTo(bugPath277);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 276 && bugPath276 != null && myloc.distanceSquaredTo(bugPath276) <= 2) {
-                Direction dir = myloc.directionTo(bugPath276);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 275 && bugPath275 != null && myloc.distanceSquaredTo(bugPath275) <= 2) {
-                Direction dir = myloc.directionTo(bugPath275);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 274 && bugPath274 != null && myloc.distanceSquaredTo(bugPath274) <= 2) {
-                Direction dir = myloc.directionTo(bugPath274);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 273 && bugPath273 != null && myloc.distanceSquaredTo(bugPath273) <= 2) {
-                Direction dir = myloc.directionTo(bugPath273);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 272 && bugPath272 != null && myloc.distanceSquaredTo(bugPath272) <= 2) {
-                Direction dir = myloc.directionTo(bugPath272);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 271 && bugPath271 != null && myloc.distanceSquaredTo(bugPath271) <= 2) {
-                Direction dir = myloc.directionTo(bugPath271);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 270 && bugPath270 != null && myloc.distanceSquaredTo(bugPath270) <= 2) {
-                Direction dir = myloc.directionTo(bugPath270);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 269 && bugPath269 != null && myloc.distanceSquaredTo(bugPath269) <= 2) {
-                Direction dir = myloc.directionTo(bugPath269);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 268 && bugPath268 != null && myloc.distanceSquaredTo(bugPath268) <= 2) {
-                Direction dir = myloc.directionTo(bugPath268);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 267 && bugPath267 != null && myloc.distanceSquaredTo(bugPath267) <= 2) {
-                Direction dir = myloc.directionTo(bugPath267);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 266 && bugPath266 != null && myloc.distanceSquaredTo(bugPath266) <= 2) {
-                Direction dir = myloc.directionTo(bugPath266);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 265 && bugPath265 != null && myloc.distanceSquaredTo(bugPath265) <= 2) {
-                Direction dir = myloc.directionTo(bugPath265);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 264 && bugPath264 != null && myloc.distanceSquaredTo(bugPath264) <= 2) {
-                Direction dir = myloc.directionTo(bugPath264);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 263 && bugPath263 != null && myloc.distanceSquaredTo(bugPath263) <= 2) {
-                Direction dir = myloc.directionTo(bugPath263);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 262 && bugPath262 != null && myloc.distanceSquaredTo(bugPath262) <= 2) {
-                Direction dir = myloc.directionTo(bugPath262);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 261 && bugPath261 != null && myloc.distanceSquaredTo(bugPath261) <= 2) {
-                Direction dir = myloc.directionTo(bugPath261);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 260 && bugPath260 != null && myloc.distanceSquaredTo(bugPath260) <= 2) {
-                Direction dir = myloc.directionTo(bugPath260);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 259 && bugPath259 != null && myloc.distanceSquaredTo(bugPath259) <= 2) {
-                Direction dir = myloc.directionTo(bugPath259);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 258 && bugPath258 != null && myloc.distanceSquaredTo(bugPath258) <= 2) {
-                Direction dir = myloc.directionTo(bugPath258);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 257 && bugPath257 != null && myloc.distanceSquaredTo(bugPath257) <= 2) {
-                Direction dir = myloc.directionTo(bugPath257);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 256 && bugPath256 != null && myloc.distanceSquaredTo(bugPath256) <= 2) {
-                Direction dir = myloc.directionTo(bugPath256);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 255 && bugPath255 != null && myloc.distanceSquaredTo(bugPath255) <= 2) {
-                Direction dir = myloc.directionTo(bugPath255);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 254 && bugPath254 != null && myloc.distanceSquaredTo(bugPath254) <= 2) {
-                Direction dir = myloc.directionTo(bugPath254);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 253 && bugPath253 != null && myloc.distanceSquaredTo(bugPath253) <= 2) {
-                Direction dir = myloc.directionTo(bugPath253);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 252 && bugPath252 != null && myloc.distanceSquaredTo(bugPath252) <= 2) {
-                Direction dir = myloc.directionTo(bugPath252);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 251 && bugPath251 != null && myloc.distanceSquaredTo(bugPath251) <= 2) {
-                Direction dir = myloc.directionTo(bugPath251);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 250 && bugPath250 != null && myloc.distanceSquaredTo(bugPath250) <= 2) {
-                Direction dir = myloc.directionTo(bugPath250);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 249 && bugPath249 != null && myloc.distanceSquaredTo(bugPath249) <= 2) {
-                Direction dir = myloc.directionTo(bugPath249);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 248 && bugPath248 != null && myloc.distanceSquaredTo(bugPath248) <= 2) {
-                Direction dir = myloc.directionTo(bugPath248);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 247 && bugPath247 != null && myloc.distanceSquaredTo(bugPath247) <= 2) {
-                Direction dir = myloc.directionTo(bugPath247);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 246 && bugPath246 != null && myloc.distanceSquaredTo(bugPath246) <= 2) {
-                Direction dir = myloc.directionTo(bugPath246);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 245 && bugPath245 != null && myloc.distanceSquaredTo(bugPath245) <= 2) {
-                Direction dir = myloc.directionTo(bugPath245);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 244 && bugPath244 != null && myloc.distanceSquaredTo(bugPath244) <= 2) {
-                Direction dir = myloc.directionTo(bugPath244);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 243 && bugPath243 != null && myloc.distanceSquaredTo(bugPath243) <= 2) {
-                Direction dir = myloc.directionTo(bugPath243);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 242 && bugPath242 != null && myloc.distanceSquaredTo(bugPath242) <= 2) {
-                Direction dir = myloc.directionTo(bugPath242);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 241 && bugPath241 != null && myloc.distanceSquaredTo(bugPath241) <= 2) {
-                Direction dir = myloc.directionTo(bugPath241);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 240 && bugPath240 != null && myloc.distanceSquaredTo(bugPath240) <= 2) {
-                Direction dir = myloc.directionTo(bugPath240);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 239 && bugPath239 != null && myloc.distanceSquaredTo(bugPath239) <= 2) {
-                Direction dir = myloc.directionTo(bugPath239);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 238 && bugPath238 != null && myloc.distanceSquaredTo(bugPath238) <= 2) {
-                Direction dir = myloc.directionTo(bugPath238);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 237 && bugPath237 != null && myloc.distanceSquaredTo(bugPath237) <= 2) {
-                Direction dir = myloc.directionTo(bugPath237);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 236 && bugPath236 != null && myloc.distanceSquaredTo(bugPath236) <= 2) {
-                Direction dir = myloc.directionTo(bugPath236);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 235 && bugPath235 != null && myloc.distanceSquaredTo(bugPath235) <= 2) {
-                Direction dir = myloc.directionTo(bugPath235);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 234 && bugPath234 != null && myloc.distanceSquaredTo(bugPath234) <= 2) {
-                Direction dir = myloc.directionTo(bugPath234);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 233 && bugPath233 != null && myloc.distanceSquaredTo(bugPath233) <= 2) {
-                Direction dir = myloc.directionTo(bugPath233);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 232 && bugPath232 != null && myloc.distanceSquaredTo(bugPath232) <= 2) {
-                Direction dir = myloc.directionTo(bugPath232);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 231 && bugPath231 != null && myloc.distanceSquaredTo(bugPath231) <= 2) {
-                Direction dir = myloc.directionTo(bugPath231);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 230 && bugPath230 != null && myloc.distanceSquaredTo(bugPath230) <= 2) {
-                Direction dir = myloc.directionTo(bugPath230);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 229 && bugPath229 != null && myloc.distanceSquaredTo(bugPath229) <= 2) {
-                Direction dir = myloc.directionTo(bugPath229);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 228 && bugPath228 != null && myloc.distanceSquaredTo(bugPath228) <= 2) {
-                Direction dir = myloc.directionTo(bugPath228);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 227 && bugPath227 != null && myloc.distanceSquaredTo(bugPath227) <= 2) {
-                Direction dir = myloc.directionTo(bugPath227);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 226 && bugPath226 != null && myloc.distanceSquaredTo(bugPath226) <= 2) {
-                Direction dir = myloc.directionTo(bugPath226);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 225 && bugPath225 != null && myloc.distanceSquaredTo(bugPath225) <= 2) {
-                Direction dir = myloc.directionTo(bugPath225);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 224 && bugPath224 != null && myloc.distanceSquaredTo(bugPath224) <= 2) {
-                Direction dir = myloc.directionTo(bugPath224);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 223 && bugPath223 != null && myloc.distanceSquaredTo(bugPath223) <= 2) {
-                Direction dir = myloc.directionTo(bugPath223);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 222 && bugPath222 != null && myloc.distanceSquaredTo(bugPath222) <= 2) {
-                Direction dir = myloc.directionTo(bugPath222);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 221 && bugPath221 != null && myloc.distanceSquaredTo(bugPath221) <= 2) {
-                Direction dir = myloc.directionTo(bugPath221);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 220 && bugPath220 != null && myloc.distanceSquaredTo(bugPath220) <= 2) {
-                Direction dir = myloc.directionTo(bugPath220);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 219 && bugPath219 != null && myloc.distanceSquaredTo(bugPath219) <= 2) {
-                Direction dir = myloc.directionTo(bugPath219);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 218 && bugPath218 != null && myloc.distanceSquaredTo(bugPath218) <= 2) {
-                Direction dir = myloc.directionTo(bugPath218);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 217 && bugPath217 != null && myloc.distanceSquaredTo(bugPath217) <= 2) {
-                Direction dir = myloc.directionTo(bugPath217);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 216 && bugPath216 != null && myloc.distanceSquaredTo(bugPath216) <= 2) {
-                Direction dir = myloc.directionTo(bugPath216);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 215 && bugPath215 != null && myloc.distanceSquaredTo(bugPath215) <= 2) {
-                Direction dir = myloc.directionTo(bugPath215);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 214 && bugPath214 != null && myloc.distanceSquaredTo(bugPath214) <= 2) {
-                Direction dir = myloc.directionTo(bugPath214);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 213 && bugPath213 != null && myloc.distanceSquaredTo(bugPath213) <= 2) {
-                Direction dir = myloc.directionTo(bugPath213);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 212 && bugPath212 != null && myloc.distanceSquaredTo(bugPath212) <= 2) {
-                Direction dir = myloc.directionTo(bugPath212);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 211 && bugPath211 != null && myloc.distanceSquaredTo(bugPath211) <= 2) {
-                Direction dir = myloc.directionTo(bugPath211);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 210 && bugPath210 != null && myloc.distanceSquaredTo(bugPath210) <= 2) {
-                Direction dir = myloc.directionTo(bugPath210);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 209 && bugPath209 != null && myloc.distanceSquaredTo(bugPath209) <= 2) {
-                Direction dir = myloc.directionTo(bugPath209);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 208 && bugPath208 != null && myloc.distanceSquaredTo(bugPath208) <= 2) {
-                Direction dir = myloc.directionTo(bugPath208);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 207 && bugPath207 != null && myloc.distanceSquaredTo(bugPath207) <= 2) {
-                Direction dir = myloc.directionTo(bugPath207);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 206 && bugPath206 != null && myloc.distanceSquaredTo(bugPath206) <= 2) {
-                Direction dir = myloc.directionTo(bugPath206);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 205 && bugPath205 != null && myloc.distanceSquaredTo(bugPath205) <= 2) {
-                Direction dir = myloc.directionTo(bugPath205);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 204 && bugPath204 != null && myloc.distanceSquaredTo(bugPath204) <= 2) {
-                Direction dir = myloc.directionTo(bugPath204);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 203 && bugPath203 != null && myloc.distanceSquaredTo(bugPath203) <= 2) {
-                Direction dir = myloc.directionTo(bugPath203);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 202 && bugPath202 != null && myloc.distanceSquaredTo(bugPath202) <= 2) {
-                Direction dir = myloc.directionTo(bugPath202);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 201 && bugPath201 != null && myloc.distanceSquaredTo(bugPath201) <= 2) {
-                Direction dir = myloc.directionTo(bugPath201);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 200 && bugPath200 != null && myloc.distanceSquaredTo(bugPath200) <= 2) {
-                Direction dir = myloc.directionTo(bugPath200);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 199 && bugPath199 != null && myloc.distanceSquaredTo(bugPath199) <= 2) {
-                Direction dir = myloc.directionTo(bugPath199);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 198 && bugPath198 != null && myloc.distanceSquaredTo(bugPath198) <= 2) {
-                Direction dir = myloc.directionTo(bugPath198);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 197 && bugPath197 != null && myloc.distanceSquaredTo(bugPath197) <= 2) {
-                Direction dir = myloc.directionTo(bugPath197);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 196 && bugPath196 != null && myloc.distanceSquaredTo(bugPath196) <= 2) {
-                Direction dir = myloc.directionTo(bugPath196);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 195 && bugPath195 != null && myloc.distanceSquaredTo(bugPath195) <= 2) {
-                Direction dir = myloc.directionTo(bugPath195);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 194 && bugPath194 != null && myloc.distanceSquaredTo(bugPath194) <= 2) {
-                Direction dir = myloc.directionTo(bugPath194);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 193 && bugPath193 != null && myloc.distanceSquaredTo(bugPath193) <= 2) {
-                Direction dir = myloc.directionTo(bugPath193);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 192 && bugPath192 != null && myloc.distanceSquaredTo(bugPath192) <= 2) {
-                Direction dir = myloc.directionTo(bugPath192);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 191 && bugPath191 != null && myloc.distanceSquaredTo(bugPath191) <= 2) {
-                Direction dir = myloc.directionTo(bugPath191);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 190 && bugPath190 != null && myloc.distanceSquaredTo(bugPath190) <= 2) {
-                Direction dir = myloc.directionTo(bugPath190);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 189 && bugPath189 != null && myloc.distanceSquaredTo(bugPath189) <= 2) {
-                Direction dir = myloc.directionTo(bugPath189);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 188 && bugPath188 != null && myloc.distanceSquaredTo(bugPath188) <= 2) {
-                Direction dir = myloc.directionTo(bugPath188);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 187 && bugPath187 != null && myloc.distanceSquaredTo(bugPath187) <= 2) {
-                Direction dir = myloc.directionTo(bugPath187);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 186 && bugPath186 != null && myloc.distanceSquaredTo(bugPath186) <= 2) {
-                Direction dir = myloc.directionTo(bugPath186);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 185 && bugPath185 != null && myloc.distanceSquaredTo(bugPath185) <= 2) {
-                Direction dir = myloc.directionTo(bugPath185);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 184 && bugPath184 != null && myloc.distanceSquaredTo(bugPath184) <= 2) {
-                Direction dir = myloc.directionTo(bugPath184);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 183 && bugPath183 != null && myloc.distanceSquaredTo(bugPath183) <= 2) {
-                Direction dir = myloc.directionTo(bugPath183);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 182 && bugPath182 != null && myloc.distanceSquaredTo(bugPath182) <= 2) {
-                Direction dir = myloc.directionTo(bugPath182);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 181 && bugPath181 != null && myloc.distanceSquaredTo(bugPath181) <= 2) {
-                Direction dir = myloc.directionTo(bugPath181);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 180 && bugPath180 != null && myloc.distanceSquaredTo(bugPath180) <= 2) {
-                Direction dir = myloc.directionTo(bugPath180);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 179 && bugPath179 != null && myloc.distanceSquaredTo(bugPath179) <= 2) {
-                Direction dir = myloc.directionTo(bugPath179);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 178 && bugPath178 != null && myloc.distanceSquaredTo(bugPath178) <= 2) {
-                Direction dir = myloc.directionTo(bugPath178);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 177 && bugPath177 != null && myloc.distanceSquaredTo(bugPath177) <= 2) {
-                Direction dir = myloc.directionTo(bugPath177);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 176 && bugPath176 != null && myloc.distanceSquaredTo(bugPath176) <= 2) {
-                Direction dir = myloc.directionTo(bugPath176);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 175 && bugPath175 != null && myloc.distanceSquaredTo(bugPath175) <= 2) {
-                Direction dir = myloc.directionTo(bugPath175);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 174 && bugPath174 != null && myloc.distanceSquaredTo(bugPath174) <= 2) {
-                Direction dir = myloc.directionTo(bugPath174);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 173 && bugPath173 != null && myloc.distanceSquaredTo(bugPath173) <= 2) {
-                Direction dir = myloc.directionTo(bugPath173);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 172 && bugPath172 != null && myloc.distanceSquaredTo(bugPath172) <= 2) {
-                Direction dir = myloc.directionTo(bugPath172);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 171 && bugPath171 != null && myloc.distanceSquaredTo(bugPath171) <= 2) {
-                Direction dir = myloc.directionTo(bugPath171);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 170 && bugPath170 != null && myloc.distanceSquaredTo(bugPath170) <= 2) {
-                Direction dir = myloc.directionTo(bugPath170);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 169 && bugPath169 != null && myloc.distanceSquaredTo(bugPath169) <= 2) {
-                Direction dir = myloc.directionTo(bugPath169);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 168 && bugPath168 != null && myloc.distanceSquaredTo(bugPath168) <= 2) {
-                Direction dir = myloc.directionTo(bugPath168);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 167 && bugPath167 != null && myloc.distanceSquaredTo(bugPath167) <= 2) {
-                Direction dir = myloc.directionTo(bugPath167);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 166 && bugPath166 != null && myloc.distanceSquaredTo(bugPath166) <= 2) {
-                Direction dir = myloc.directionTo(bugPath166);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 165 && bugPath165 != null && myloc.distanceSquaredTo(bugPath165) <= 2) {
-                Direction dir = myloc.directionTo(bugPath165);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 164 && bugPath164 != null && myloc.distanceSquaredTo(bugPath164) <= 2) {
-                Direction dir = myloc.directionTo(bugPath164);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 163 && bugPath163 != null && myloc.distanceSquaredTo(bugPath163) <= 2) {
-                Direction dir = myloc.directionTo(bugPath163);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 162 && bugPath162 != null && myloc.distanceSquaredTo(bugPath162) <= 2) {
-                Direction dir = myloc.directionTo(bugPath162);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 161 && bugPath161 != null && myloc.distanceSquaredTo(bugPath161) <= 2) {
-                Direction dir = myloc.directionTo(bugPath161);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 160 && bugPath160 != null && myloc.distanceSquaredTo(bugPath160) <= 2) {
-                Direction dir = myloc.directionTo(bugPath160);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 159 && bugPath159 != null && myloc.distanceSquaredTo(bugPath159) <= 2) {
-                Direction dir = myloc.directionTo(bugPath159);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 158 && bugPath158 != null && myloc.distanceSquaredTo(bugPath158) <= 2) {
-                Direction dir = myloc.directionTo(bugPath158);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 157 && bugPath157 != null && myloc.distanceSquaredTo(bugPath157) <= 2) {
-                Direction dir = myloc.directionTo(bugPath157);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 156 && bugPath156 != null && myloc.distanceSquaredTo(bugPath156) <= 2) {
-                Direction dir = myloc.directionTo(bugPath156);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 155 && bugPath155 != null && myloc.distanceSquaredTo(bugPath155) <= 2) {
-                Direction dir = myloc.directionTo(bugPath155);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 154 && bugPath154 != null && myloc.distanceSquaredTo(bugPath154) <= 2) {
-                Direction dir = myloc.directionTo(bugPath154);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 153 && bugPath153 != null && myloc.distanceSquaredTo(bugPath153) <= 2) {
-                Direction dir = myloc.directionTo(bugPath153);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 152 && bugPath152 != null && myloc.distanceSquaredTo(bugPath152) <= 2) {
-                Direction dir = myloc.directionTo(bugPath152);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 151 && bugPath151 != null && myloc.distanceSquaredTo(bugPath151) <= 2) {
-                Direction dir = myloc.directionTo(bugPath151);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 150 && bugPath150 != null && myloc.distanceSquaredTo(bugPath150) <= 2) {
-                Direction dir = myloc.directionTo(bugPath150);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 149 && bugPath149 != null && myloc.distanceSquaredTo(bugPath149) <= 2) {
-                Direction dir = myloc.directionTo(bugPath149);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 148 && bugPath148 != null && myloc.distanceSquaredTo(bugPath148) <= 2) {
-                Direction dir = myloc.directionTo(bugPath148);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 147 && bugPath147 != null && myloc.distanceSquaredTo(bugPath147) <= 2) {
-                Direction dir = myloc.directionTo(bugPath147);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 146 && bugPath146 != null && myloc.distanceSquaredTo(bugPath146) <= 2) {
-                Direction dir = myloc.directionTo(bugPath146);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 145 && bugPath145 != null && myloc.distanceSquaredTo(bugPath145) <= 2) {
-                Direction dir = myloc.directionTo(bugPath145);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 144 && bugPath144 != null && myloc.distanceSquaredTo(bugPath144) <= 2) {
-                Direction dir = myloc.directionTo(bugPath144);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 143 && bugPath143 != null && myloc.distanceSquaredTo(bugPath143) <= 2) {
-                Direction dir = myloc.directionTo(bugPath143);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 142 && bugPath142 != null && myloc.distanceSquaredTo(bugPath142) <= 2) {
-                Direction dir = myloc.directionTo(bugPath142);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 141 && bugPath141 != null && myloc.distanceSquaredTo(bugPath141) <= 2) {
-                Direction dir = myloc.directionTo(bugPath141);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 140 && bugPath140 != null && myloc.distanceSquaredTo(bugPath140) <= 2) {
-                Direction dir = myloc.directionTo(bugPath140);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 139 && bugPath139 != null && myloc.distanceSquaredTo(bugPath139) <= 2) {
-                Direction dir = myloc.directionTo(bugPath139);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 138 && bugPath138 != null && myloc.distanceSquaredTo(bugPath138) <= 2) {
-                Direction dir = myloc.directionTo(bugPath138);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 137 && bugPath137 != null && myloc.distanceSquaredTo(bugPath137) <= 2) {
-                Direction dir = myloc.directionTo(bugPath137);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 136 && bugPath136 != null && myloc.distanceSquaredTo(bugPath136) <= 2) {
-                Direction dir = myloc.directionTo(bugPath136);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 135 && bugPath135 != null && myloc.distanceSquaredTo(bugPath135) <= 2) {
-                Direction dir = myloc.directionTo(bugPath135);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 134 && bugPath134 != null && myloc.distanceSquaredTo(bugPath134) <= 2) {
-                Direction dir = myloc.directionTo(bugPath134);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 133 && bugPath133 != null && myloc.distanceSquaredTo(bugPath133) <= 2) {
-                Direction dir = myloc.directionTo(bugPath133);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 132 && bugPath132 != null && myloc.distanceSquaredTo(bugPath132) <= 2) {
-                Direction dir = myloc.directionTo(bugPath132);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 131 && bugPath131 != null && myloc.distanceSquaredTo(bugPath131) <= 2) {
-                Direction dir = myloc.directionTo(bugPath131);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 130 && bugPath130 != null && myloc.distanceSquaredTo(bugPath130) <= 2) {
-                Direction dir = myloc.directionTo(bugPath130);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 129 && bugPath129 != null && myloc.distanceSquaredTo(bugPath129) <= 2) {
-                Direction dir = myloc.directionTo(bugPath129);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 128 && bugPath128 != null && myloc.distanceSquaredTo(bugPath128) <= 2) {
-                Direction dir = myloc.directionTo(bugPath128);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 127 && bugPath127 != null && myloc.distanceSquaredTo(bugPath127) <= 2) {
-                Direction dir = myloc.directionTo(bugPath127);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 126 && bugPath126 != null && myloc.distanceSquaredTo(bugPath126) <= 2) {
-                Direction dir = myloc.directionTo(bugPath126);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 125 && bugPath125 != null && myloc.distanceSquaredTo(bugPath125) <= 2) {
-                Direction dir = myloc.directionTo(bugPath125);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 124 && bugPath124 != null && myloc.distanceSquaredTo(bugPath124) <= 2) {
-                Direction dir = myloc.directionTo(bugPath124);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 123 && bugPath123 != null && myloc.distanceSquaredTo(bugPath123) <= 2) {
-                Direction dir = myloc.directionTo(bugPath123);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 122 && bugPath122 != null && myloc.distanceSquaredTo(bugPath122) <= 2) {
-                Direction dir = myloc.directionTo(bugPath122);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 121 && bugPath121 != null && myloc.distanceSquaredTo(bugPath121) <= 2) {
-                Direction dir = myloc.directionTo(bugPath121);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        // Stores the visited BFS nodes in masks
+        // Our largest grid is 11x11=121
+        long localMask0 = 0;
+        long localMask1 = 0;
+        int index = ((currentBugPosition.y - (myloc.y - 5)) * 11)
+                   + (currentBugPosition.x - (myloc.x - 5));
+        if (index >= 77) {
+            localMask1 = 1L << (index - 77);
+        } else {
+            localMask0 = 1L << index;
+        }
 
-            if(pathLength > 120 && bugPath120 != null && myloc.distanceSquaredTo(bugPath120) <= 2) {
-                Direction dir = myloc.directionTo(bugPath120);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 119 && bugPath119 != null && myloc.distanceSquaredTo(bugPath119) <= 2) {
-                Direction dir = myloc.directionTo(bugPath119);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 118 && bugPath118 != null && myloc.distanceSquaredTo(bugPath118) <= 2) {
-                Direction dir = myloc.directionTo(bugPath118);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 117 && bugPath117 != null && myloc.distanceSquaredTo(bugPath117) <= 2) {
-                Direction dir = myloc.directionTo(bugPath117);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 116 && bugPath116 != null && myloc.distanceSquaredTo(bugPath116) <= 2) {
-                Direction dir = myloc.directionTo(bugPath116);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 115 && bugPath115 != null && myloc.distanceSquaredTo(bugPath115) <= 2) {
-                Direction dir = myloc.directionTo(bugPath115);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 114 && bugPath114 != null && myloc.distanceSquaredTo(bugPath114) <= 2) {
-                Direction dir = myloc.directionTo(bugPath114);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 113 && bugPath113 != null && myloc.distanceSquaredTo(bugPath113) <= 2) {
-                Direction dir = myloc.directionTo(bugPath113);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 112 && bugPath112 != null && myloc.distanceSquaredTo(bugPath112) <= 2) {
-                Direction dir = myloc.directionTo(bugPath112);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 111 && bugPath111 != null && myloc.distanceSquaredTo(bugPath111) <= 2) {
-                Direction dir = myloc.directionTo(bugPath111);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 110 && bugPath110 != null && myloc.distanceSquaredTo(bugPath110) <= 2) {
-                Direction dir = myloc.directionTo(bugPath110);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 109 && bugPath109 != null && myloc.distanceSquaredTo(bugPath109) <= 2) {
-                Direction dir = myloc.directionTo(bugPath109);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 108 && bugPath108 != null && myloc.distanceSquaredTo(bugPath108) <= 2) {
-                Direction dir = myloc.directionTo(bugPath108);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 107 && bugPath107 != null && myloc.distanceSquaredTo(bugPath107) <= 2) {
-                Direction dir = myloc.directionTo(bugPath107);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 106 && bugPath106 != null && myloc.distanceSquaredTo(bugPath106) <= 2) {
-                Direction dir = myloc.directionTo(bugPath106);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 105 && bugPath105 != null && myloc.distanceSquaredTo(bugPath105) <= 2) {
-                Direction dir = myloc.directionTo(bugPath105);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 104 && bugPath104 != null && myloc.distanceSquaredTo(bugPath104) <= 2) {
-                Direction dir = myloc.directionTo(bugPath104);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 103 && bugPath103 != null && myloc.distanceSquaredTo(bugPath103) <= 2) {
-                Direction dir = myloc.directionTo(bugPath103);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 102 && bugPath102 != null && myloc.distanceSquaredTo(bugPath102) <= 2) {
-                Direction dir = myloc.directionTo(bugPath102);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 101 && bugPath101 != null && myloc.distanceSquaredTo(bugPath101) <= 2) {
-                Direction dir = myloc.directionTo(bugPath101);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 100 && bugPath100 != null && myloc.distanceSquaredTo(bugPath100) <= 2) {
-                Direction dir = myloc.directionTo(bugPath100);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 99 && bugPath99 != null && myloc.distanceSquaredTo(bugPath99) <= 2) {
-                Direction dir = myloc.directionTo(bugPath99);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 98 && bugPath98 != null && myloc.distanceSquaredTo(bugPath98) <= 2) {
-                Direction dir = myloc.directionTo(bugPath98);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 97 && bugPath97 != null && myloc.distanceSquaredTo(bugPath97) <= 2) {
-                Direction dir = myloc.directionTo(bugPath97);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 96 && bugPath96 != null && myloc.distanceSquaredTo(bugPath96) <= 2) {
-                Direction dir = myloc.directionTo(bugPath96);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 95 && bugPath95 != null && myloc.distanceSquaredTo(bugPath95) <= 2) {
-                Direction dir = myloc.directionTo(bugPath95);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 94 && bugPath94 != null && myloc.distanceSquaredTo(bugPath94) <= 2) {
-                Direction dir = myloc.directionTo(bugPath94);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 93 && bugPath93 != null && myloc.distanceSquaredTo(bugPath93) <= 2) {
-                Direction dir = myloc.directionTo(bugPath93);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 92 && bugPath92 != null && myloc.distanceSquaredTo(bugPath92) <= 2) {
-                Direction dir = myloc.directionTo(bugPath92);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 91 && bugPath91 != null && myloc.distanceSquaredTo(bugPath91) <= 2) {
-                Direction dir = myloc.directionTo(bugPath91);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 90 && bugPath90 != null && myloc.distanceSquaredTo(bugPath90) <= 2) {
-                Direction dir = myloc.directionTo(bugPath90);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 89 && bugPath89 != null && myloc.distanceSquaredTo(bugPath89) <= 2) {
-                Direction dir = myloc.directionTo(bugPath89);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 88 && bugPath88 != null && myloc.distanceSquaredTo(bugPath88) <= 2) {
-                Direction dir = myloc.directionTo(bugPath88);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 87 && bugPath87 != null && myloc.distanceSquaredTo(bugPath87) <= 2) {
-                Direction dir = myloc.directionTo(bugPath87);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 86 && bugPath86 != null && myloc.distanceSquaredTo(bugPath86) <= 2) {
-                Direction dir = myloc.directionTo(bugPath86);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 85 && bugPath85 != null && myloc.distanceSquaredTo(bugPath85) <= 2) {
-                Direction dir = myloc.directionTo(bugPath85);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 84 && bugPath84 != null && myloc.distanceSquaredTo(bugPath84) <= 2) {
-                Direction dir = myloc.directionTo(bugPath84);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 83 && bugPath83 != null && myloc.distanceSquaredTo(bugPath83) <= 2) {
-                Direction dir = myloc.directionTo(bugPath83);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 82 && bugPath82 != null && myloc.distanceSquaredTo(bugPath82) <= 2) {
-                Direction dir = myloc.directionTo(bugPath82);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 81 && bugPath81 != null && myloc.distanceSquaredTo(bugPath81) <= 2) {
-                Direction dir = myloc.directionTo(bugPath81);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 80 && bugPath80 != null && myloc.distanceSquaredTo(bugPath80) <= 2) {
-                Direction dir = myloc.directionTo(bugPath80);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
-
-            if(pathLength > 79 && bugPath79 != null && myloc.distanceSquaredTo(bugPath79) <= 2) {
-                Direction dir = myloc.directionTo(bugPath79);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        // 0b000000000
+        //   000111000
+        //   000111000
+        //   000111000
+        //   000000000
+        //   000000000
+        //   000000000L;
 
-            if(pathLength > 78 && bugPath78 != null && myloc.distanceSquaredTo(bugPath78) <= 2) {
-                Direction dir = myloc.directionTo(bugPath78);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        
 
-            if(pathLength > 77 && bugPath77 != null && myloc.distanceSquaredTo(bugPath77) <= 2) {
-                Direction dir = myloc.directionTo(bugPath77);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
+        
+        
             
-
-            if(pathLength > 76 && bugPath76 != null && myloc.distanceSquaredTo(bugPath76) <= 2) {
-                Direction dir = myloc.directionTo(bugPath76);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 75 && bugPath75 != null && myloc.distanceSquaredTo(bugPath75) <= 2) {
-                Direction dir = myloc.directionTo(bugPath75);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 74 && bugPath74 != null && myloc.distanceSquaredTo(bugPath74) <= 2) {
-                Direction dir = myloc.directionTo(bugPath74);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 73 && bugPath73 != null && myloc.distanceSquaredTo(bugPath73) <= 2) {
-                Direction dir = myloc.directionTo(bugPath73);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 72 && bugPath72 != null && myloc.distanceSquaredTo(bugPath72) <= 2) {
-                Direction dir = myloc.directionTo(bugPath72);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 71 && bugPath71 != null && myloc.distanceSquaredTo(bugPath71) <= 2) {
-                Direction dir = myloc.directionTo(bugPath71);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 70 && bugPath70 != null && myloc.distanceSquaredTo(bugPath70) <= 2) {
-                Direction dir = myloc.directionTo(bugPath70);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 69 && bugPath69 != null && myloc.distanceSquaredTo(bugPath69) <= 2) {
-                Direction dir = myloc.directionTo(bugPath69);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 68 && bugPath68 != null && myloc.distanceSquaredTo(bugPath68) <= 2) {
-                Direction dir = myloc.directionTo(bugPath68);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
-
-            if(pathLength > 67 && bugPath67 != null && myloc.distanceSquaredTo(bugPath67) <= 2) {
-                Direction dir = myloc.directionTo(bugPath67);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        
             
+        
 
-            if(pathLength > 66 && bugPath66 != null && myloc.distanceSquaredTo(bugPath66) <= 2) {
-                Direction dir = myloc.directionTo(bugPath66);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        // Compute passible masks
 
-            if(pathLength > 65 && bugPath65 != null && myloc.distanceSquaredTo(bugPath65) <= 2) {
-                Direction dir = myloc.directionTo(bugPath65);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        
+        
+        
 
-            if(pathLength > 64 && bugPath64 != null && myloc.distanceSquaredTo(bugPath64) <= 2) {
-                Direction dir = myloc.directionTo(bugPath64);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        
+        
+            long passible0 = ~( ((long)(PapaVision.localWall0) << 0) | ((long)(PapaVision.localWall1) << 11) | ((long)(PapaVision.localWall2) << 22) | ((long)(PapaVision.localWall3) << 33) | ((long)(PapaVision.localWall4) << 44) | ((long)(PapaVision.localWall5) << 55) ) | localMask0;
+        
+            long passible1 = ~( ((long)(PapaVision.localWall6) << 2) | ((long)(PapaVision.localWall7) << 13) | ((long)(PapaVision.localWall8) << 24) | ((long)(PapaVision.localWall9) << 35) | ((long)(PapaVision.localWall10) << 46) ) | localMask1;
+        
+        int dist00 = 10000;
+        
+        int dist01 = 10000;
+        
+        int dist02 = 10000;
+        
+        
+        int dist10 = 10000;
+        
+        int dist11 = 10000;
+        
+        int dist12 = 10000;
+        
+        
+        int dist20 = 10000;
+        
+        int dist21 = 10000;
+        
+        int dist22 = 10000;
+        
+        
 
-            if(pathLength > 63 && bugPath63 != null && myloc.distanceSquaredTo(bugPath63) <= 2) {
-                Direction dir = myloc.directionTo(bugPath63);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+        long loverflow = 0x7fbfdfeff7fbfdfeL;
+        long roverflow = 0x3fdfeff7fbfdfeffL;
 
-            if(pathLength > 62 && bugPath62 != null && myloc.distanceSquaredTo(bugPath62) <= 2) {
-                Direction dir = myloc.directionTo(bugPath62);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+        bfsLoop: {
+            long temp;
+            long new0, new1, next0,next1;
             
-
-            if(pathLength > 61 && bugPath61 != null && myloc.distanceSquaredTo(bugPath61) <= 2) {
-                Direction dir = myloc.directionTo(bugPath61);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 60 && bugPath60 != null && myloc.distanceSquaredTo(bugPath60) <= 2) {
-                Direction dir = myloc.directionTo(bugPath60);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex00;
+            long bitMask00;
             
-
-            if(pathLength > 59 && bugPath59 != null && myloc.distanceSquaredTo(bugPath59) <= 2) {
-                Direction dir = myloc.directionTo(bugPath59);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex01;
+            long bitMask01;
             
-
-            if(pathLength > 58 && bugPath58 != null && myloc.distanceSquaredTo(bugPath58) <= 2) {
-                Direction dir = myloc.directionTo(bugPath58);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex02;
+            long bitMask02;
             
-
-            if(pathLength > 57 && bugPath57 != null && myloc.distanceSquaredTo(bugPath57) <= 2) {
-                Direction dir = myloc.directionTo(bugPath57);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 56 && bugPath56 != null && myloc.distanceSquaredTo(bugPath56) <= 2) {
-                Direction dir = myloc.directionTo(bugPath56);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 55 && bugPath55 != null && myloc.distanceSquaredTo(bugPath55) <= 2) {
-                Direction dir = myloc.directionTo(bugPath55);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex10;
+            long bitMask10;
             
-
-            if(pathLength > 54 && bugPath54 != null && myloc.distanceSquaredTo(bugPath54) <= 2) {
-                Direction dir = myloc.directionTo(bugPath54);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex11;
+            long bitMask11;
             
-
-            if(pathLength > 53 && bugPath53 != null && myloc.distanceSquaredTo(bugPath53) <= 2) {
-                Direction dir = myloc.directionTo(bugPath53);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex12;
+            long bitMask12;
             
-
-            if(pathLength > 52 && bugPath52 != null && myloc.distanceSquaredTo(bugPath52) <= 2) {
-                Direction dir = myloc.directionTo(bugPath52);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 51 && bugPath51 != null && myloc.distanceSquaredTo(bugPath51) <= 2) {
-                Direction dir = myloc.directionTo(bugPath51);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 50 && bugPath50 != null && myloc.distanceSquaredTo(bugPath50) <= 2) {
-                Direction dir = myloc.directionTo(bugPath50);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex20;
+            long bitMask20;
             
-
-            if(pathLength > 49 && bugPath49 != null && myloc.distanceSquaredTo(bugPath49) <= 2) {
-                Direction dir = myloc.directionTo(bugPath49);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex21;
+            long bitMask21;
             
-
-            if(pathLength > 48 && bugPath48 != null && myloc.distanceSquaredTo(bugPath48) <= 2) {
-                Direction dir = myloc.directionTo(bugPath48);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
+            int bitIndex22;
+            long bitMask22;
             
-
-            if(pathLength > 47 && bugPath47 != null && myloc.distanceSquaredTo(bugPath47) <= 2) {
-                Direction dir = myloc.directionTo(bugPath47);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 46 && bugPath46 != null && myloc.distanceSquaredTo(bugPath46) <= 2) {
-                Direction dir = myloc.directionTo(bugPath46);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 45 && bugPath45 != null && myloc.distanceSquaredTo(bugPath45) <= 2) {
-                Direction dir = myloc.directionTo(bugPath45);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
+            temp = localMask0;
 
-            if(pathLength > 44 && bugPath44 != null && myloc.distanceSquaredTo(bugPath44) <= 2) {
-                Direction dir = myloc.directionTo(bugPath44);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+            // Horizontal shifts with overflow masks
+            next0 = localMask0 | ((localMask0 << 1) & roverflow) | ((localMask0 >>> 1) & loverflow);
+            next1 = localMask1 | ((localMask1 << 1) & roverflow) | ((localMask1 >>> 1) & loverflow);
 
-            if(pathLength > 43 && bugPath43 != null && myloc.distanceSquaredTo(bugPath43) <= 2) {
-                Direction dir = myloc.directionTo(bugPath43);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+            // Vertical shifts
+            localMask0 = (next0 | (next0 << 11) | (next0 >>> 11) | (next1 << 66)) & passible0;
+            localMask1 = (next1 | (next1 << 11) | (next1 >>> 11) | (temp >>> 66)) & passible1;
 
-            if(pathLength > 42 && bugPath42 != null && myloc.distanceSquaredTo(bugPath42) <= 2) {
-                Direction dir = myloc.directionTo(bugPath42);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
+            new0 = localMask0 & ~temp;
+            new1 = localMask1 & ~next1;  // note: next1 was based on old localMask1
 
-            if(pathLength > 41 && bugPath41 != null && myloc.distanceSquaredTo(bugPath41) <= 2) {
-                Direction dir = myloc.directionTo(bugPath41);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
+            if (new0 == 0 && new1 == 0) break bfsLoop;
 
-            if(pathLength > 40 && bugPath40 != null && myloc.distanceSquaredTo(bugPath40) <= 2) {
-                Direction dir = myloc.directionTo(bugPath40);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 39 && bugPath39 != null && myloc.distanceSquaredTo(bugPath39) <= 2) {
-                Direction dir = myloc.directionTo(bugPath39);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 38 && bugPath38 != null && myloc.distanceSquaredTo(bugPath38) <= 2) {
-                Direction dir = myloc.directionTo(bugPath38);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 37 && bugPath37 != null && myloc.distanceSquaredTo(bugPath37) <= 2) {
-                Direction dir = myloc.directionTo(bugPath37);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex00 = (4) * 11 + (4);
+            bitMask00 = 1L << bitIndex00;
+            if ((new0 & bitMask00) != 0 || (new1 & bitMask00) != 0) {
+                dist00 = Math.min(dist00, 0 + 1);
             }
             
-
-            if(pathLength > 36 && bugPath36 != null && myloc.distanceSquaredTo(bugPath36) <= 2) {
-                Direction dir = myloc.directionTo(bugPath36);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex01 = (5) * 11 + (4);
+            bitMask01 = 1L << bitIndex01;
+            if ((new0 & bitMask01) != 0 || (new1 & bitMask01) != 0) {
+                dist01 = Math.min(dist01, 0 + 1);
             }
             
-
-            if(pathLength > 35 && bugPath35 != null && myloc.distanceSquaredTo(bugPath35) <= 2) {
-                Direction dir = myloc.directionTo(bugPath35);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex02 = (6) * 11 + (4);
+            bitMask02 = 1L << bitIndex02;
+            if ((new0 & bitMask02) != 0 || (new1 & bitMask02) != 0) {
+                dist02 = Math.min(dist02, 0 + 1);
             }
             
-
-            if(pathLength > 34 && bugPath34 != null && myloc.distanceSquaredTo(bugPath34) <= 2) {
-                Direction dir = myloc.directionTo(bugPath34);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 33 && bugPath33 != null && myloc.distanceSquaredTo(bugPath33) <= 2) {
-                Direction dir = myloc.directionTo(bugPath33);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 32 && bugPath32 != null && myloc.distanceSquaredTo(bugPath32) <= 2) {
-                Direction dir = myloc.directionTo(bugPath32);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex10 = (4) * 11 + (5);
+            bitMask10 = 1L << bitIndex10;
+            if ((new0 & bitMask10) != 0 || (new1 & bitMask10) != 0) {
+                dist10 = Math.min(dist10, 0 + 1);
             }
             
-
-            if(pathLength > 31 && bugPath31 != null && myloc.distanceSquaredTo(bugPath31) <= 2) {
-                Direction dir = myloc.directionTo(bugPath31);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex11 = (5) * 11 + (5);
+            bitMask11 = 1L << bitIndex11;
+            if ((new0 & bitMask11) != 0 || (new1 & bitMask11) != 0) {
+                dist11 = Math.min(dist11, 0 + 1);
             }
             
-
-            if(pathLength > 30 && bugPath30 != null && myloc.distanceSquaredTo(bugPath30) <= 2) {
-                Direction dir = myloc.directionTo(bugPath30);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex12 = (6) * 11 + (5);
+            bitMask12 = 1L << bitIndex12;
+            if ((new0 & bitMask12) != 0 || (new1 & bitMask12) != 0) {
+                dist12 = Math.min(dist12, 0 + 1);
             }
             
-
-            if(pathLength > 29 && bugPath29 != null && myloc.distanceSquaredTo(bugPath29) <= 2) {
-                Direction dir = myloc.directionTo(bugPath29);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 28 && bugPath28 != null && myloc.distanceSquaredTo(bugPath28) <= 2) {
-                Direction dir = myloc.directionTo(bugPath28);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 27 && bugPath27 != null && myloc.distanceSquaredTo(bugPath27) <= 2) {
-                Direction dir = myloc.directionTo(bugPath27);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex20 = (4) * 11 + (6);
+            bitMask20 = 1L << bitIndex20;
+            if ((new0 & bitMask20) != 0 || (new1 & bitMask20) != 0) {
+                dist20 = Math.min(dist20, 0 + 1);
             }
             
-
-            if(pathLength > 26 && bugPath26 != null && myloc.distanceSquaredTo(bugPath26) <= 2) {
-                Direction dir = myloc.directionTo(bugPath26);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex21 = (5) * 11 + (6);
+            bitMask21 = 1L << bitIndex21;
+            if ((new0 & bitMask21) != 0 || (new1 & bitMask21) != 0) {
+                dist21 = Math.min(dist21, 0 + 1);
             }
             
-
-            if(pathLength > 25 && bugPath25 != null && myloc.distanceSquaredTo(bugPath25) <= 2) {
-                Direction dir = myloc.directionTo(bugPath25);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex22 = (6) * 11 + (6);
+            bitMask22 = 1L << bitIndex22;
+            if ((new0 & bitMask22) != 0 || (new1 & bitMask22) != 0) {
+                dist22 = Math.min(dist22, 0 + 1);
             }
             
-
-            if(pathLength > 24 && bugPath24 != null && myloc.distanceSquaredTo(bugPath24) <= 2) {
-                Direction dir = myloc.directionTo(bugPath24);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 23 && bugPath23 != null && myloc.distanceSquaredTo(bugPath23) <= 2) {
-                Direction dir = myloc.directionTo(bugPath23);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 22 && bugPath22 != null && myloc.distanceSquaredTo(bugPath22) <= 2) {
-                Direction dir = myloc.directionTo(bugPath22);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
+            temp = localMask0;
 
-            if(pathLength > 21 && bugPath21 != null && myloc.distanceSquaredTo(bugPath21) <= 2) {
-                Direction dir = myloc.directionTo(bugPath21);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+            // Horizontal shifts with overflow masks
+            next0 = localMask0 | ((localMask0 << 1) & roverflow) | ((localMask0 >>> 1) & loverflow);
+            next1 = localMask1 | ((localMask1 << 1) & roverflow) | ((localMask1 >>> 1) & loverflow);
 
-            if(pathLength > 20 && bugPath20 != null && myloc.distanceSquaredTo(bugPath20) <= 2) {
-                Direction dir = myloc.directionTo(bugPath20);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
-            
+            // Vertical shifts
+            localMask0 = (next0 | (next0 << 11) | (next0 >>> 11) | (next1 << 66)) & passible0;
+            localMask1 = (next1 | (next1 << 11) | (next1 >>> 11) | (temp >>> 66)) & passible1;
 
-            if(pathLength > 19 && bugPath19 != null && myloc.distanceSquaredTo(bugPath19) <= 2) {
-                Direction dir = myloc.directionTo(bugPath19);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
+            new0 = localMask0 & ~temp;
+            new1 = localMask1 & ~next1;  // note: next1 was based on old localMask1
 
-            if(pathLength > 18 && bugPath18 != null && myloc.distanceSquaredTo(bugPath18) <= 2) {
-                Direction dir = myloc.directionTo(bugPath18);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
+            if (new0 == 0 && new1 == 0) break bfsLoop;
 
-            if(pathLength > 17 && bugPath17 != null && myloc.distanceSquaredTo(bugPath17) <= 2) {
-                Direction dir = myloc.directionTo(bugPath17);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 16 && bugPath16 != null && myloc.distanceSquaredTo(bugPath16) <= 2) {
-                Direction dir = myloc.directionTo(bugPath16);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 15 && bugPath15 != null && myloc.distanceSquaredTo(bugPath15) <= 2) {
-                Direction dir = myloc.directionTo(bugPath15);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 14 && bugPath14 != null && myloc.distanceSquaredTo(bugPath14) <= 2) {
-                Direction dir = myloc.directionTo(bugPath14);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex00 = (4) * 11 + (4);
+            bitMask00 = 1L << bitIndex00;
+            if ((new0 & bitMask00) != 0 || (new1 & bitMask00) != 0) {
+                dist00 = Math.min(dist00, 1 + 1);
             }
             
-
-            if(pathLength > 13 && bugPath13 != null && myloc.distanceSquaredTo(bugPath13) <= 2) {
-                Direction dir = myloc.directionTo(bugPath13);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex01 = (5) * 11 + (4);
+            bitMask01 = 1L << bitIndex01;
+            if ((new0 & bitMask01) != 0 || (new1 & bitMask01) != 0) {
+                dist01 = Math.min(dist01, 1 + 1);
             }
             
-
-            if(pathLength > 12 && bugPath12 != null && myloc.distanceSquaredTo(bugPath12) <= 2) {
-                Direction dir = myloc.directionTo(bugPath12);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex02 = (6) * 11 + (4);
+            bitMask02 = 1L << bitIndex02;
+            if ((new0 & bitMask02) != 0 || (new1 & bitMask02) != 0) {
+                dist02 = Math.min(dist02, 1 + 1);
             }
             
-
-            if(pathLength > 11 && bugPath11 != null && myloc.distanceSquaredTo(bugPath11) <= 2) {
-                Direction dir = myloc.directionTo(bugPath11);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 10 && bugPath10 != null && myloc.distanceSquaredTo(bugPath10) <= 2) {
-                Direction dir = myloc.directionTo(bugPath10);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 9 && bugPath9 != null && myloc.distanceSquaredTo(bugPath9) <= 2) {
-                Direction dir = myloc.directionTo(bugPath9);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex10 = (4) * 11 + (5);
+            bitMask10 = 1L << bitIndex10;
+            if ((new0 & bitMask10) != 0 || (new1 & bitMask10) != 0) {
+                dist10 = Math.min(dist10, 1 + 1);
             }
             
-
-            if(pathLength > 8 && bugPath8 != null && myloc.distanceSquaredTo(bugPath8) <= 2) {
-                Direction dir = myloc.directionTo(bugPath8);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex11 = (5) * 11 + (5);
+            bitMask11 = 1L << bitIndex11;
+            if ((new0 & bitMask11) != 0 || (new1 & bitMask11) != 0) {
+                dist11 = Math.min(dist11, 1 + 1);
             }
             
-
-            if(pathLength > 7 && bugPath7 != null && myloc.distanceSquaredTo(bugPath7) <= 2) {
-                Direction dir = myloc.directionTo(bugPath7);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex12 = (6) * 11 + (5);
+            bitMask12 = 1L << bitIndex12;
+            if ((new0 & bitMask12) != 0 || (new1 & bitMask12) != 0) {
+                dist12 = Math.min(dist12, 1 + 1);
             }
             
-
-            if(pathLength > 6 && bugPath6 != null && myloc.distanceSquaredTo(bugPath6) <= 2) {
-                Direction dir = myloc.directionTo(bugPath6);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 5 && bugPath5 != null && myloc.distanceSquaredTo(bugPath5) <= 2) {
-                Direction dir = myloc.directionTo(bugPath5);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 4 && bugPath4 != null && myloc.distanceSquaredTo(bugPath4) <= 2) {
-                Direction dir = myloc.directionTo(bugPath4);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex20 = (4) * 11 + (6);
+            bitMask20 = 1L << bitIndex20;
+            if ((new0 & bitMask20) != 0 || (new1 & bitMask20) != 0) {
+                dist20 = Math.min(dist20, 1 + 1);
             }
             
-
-            if(pathLength > 3 && bugPath3 != null && myloc.distanceSquaredTo(bugPath3) <= 2) {
-                Direction dir = myloc.directionTo(bugPath3);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex21 = (5) * 11 + (6);
+            bitMask21 = 1L << bitIndex21;
+            if ((new0 & bitMask21) != 0 || (new1 & bitMask21) != 0) {
+                dist21 = Math.min(dist21, 1 + 1);
             }
             
-
-            if(pathLength > 2 && bugPath2 != null && myloc.distanceSquaredTo(bugPath2) <= 2) {
-                Direction dir = myloc.directionTo(bugPath2);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+            bitIndex22 = (6) * 11 + (6);
+            bitMask22 = 1L << bitIndex22;
+            if ((new0 & bitMask22) != 0 || (new1 & bitMask22) != 0) {
+                dist22 = Math.min(dist22, 1 + 1);
             }
             
-
-            if(pathLength > 1 && bugPath1 != null && myloc.distanceSquaredTo(bugPath1) <= 2) {
-                Direction dir = myloc.directionTo(bugPath1);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
-
-            if(pathLength > 0 && bugPath0 != null && myloc.distanceSquaredTo(bugPath0) <= 2) {
-                Direction dir = myloc.directionTo(bugPath0);
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
-            }
             
         }
 
+
+        
+        
+        Direction bestDir = null;
+        Direction backupDir = null;
+        int bestPenalty = 10000000;
+        int bestDist = 10000000;
+        int bestBugDist = 10000000;
+        int centerBugDist = myloc.distanceSquaredTo(currentBugPosition);
+
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.NORTH);
+            MapLocation nloc = myloc.add(Direction.NORTH);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.NORTH;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist12 > dist11) break updateLabel;
+                if (dist12 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist12 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.NORTH;
+            int dist = dist12;
+            if (shouldUpdate) {
+                bestDir = Direction.NORTH;
+                bestDist = dist12;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.NORTHEAST);
+            MapLocation nloc = myloc.add(Direction.NORTHEAST);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.NORTHEAST;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist22 > dist11) break updateLabel;
+                if (dist22 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist22 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.NORTHEAST;
+            int dist = dist22;
+            if (shouldUpdate) {
+                bestDir = Direction.NORTHEAST;
+                bestDist = dist22;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.EAST);
+            MapLocation nloc = myloc.add(Direction.EAST);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.EAST;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist21 > dist11) break updateLabel;
+                if (dist21 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist21 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.EAST;
+            int dist = dist21;
+            if (shouldUpdate) {
+                bestDir = Direction.EAST;
+                bestDist = dist21;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.SOUTHEAST);
+            MapLocation nloc = myloc.add(Direction.SOUTHEAST);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.SOUTHEAST;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist20 > dist11) break updateLabel;
+                if (dist20 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist20 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.SOUTHEAST;
+            int dist = dist20;
+            if (shouldUpdate) {
+                bestDir = Direction.SOUTHEAST;
+                bestDist = dist20;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.SOUTH);
+            MapLocation nloc = myloc.add(Direction.SOUTH);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.SOUTH;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist10 > dist11) break updateLabel;
+                if (dist10 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist10 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.SOUTH;
+            int dist = dist10;
+            if (shouldUpdate) {
+                bestDir = Direction.SOUTH;
+                bestDist = dist10;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.SOUTHWEST);
+            MapLocation nloc = myloc.add(Direction.SOUTHWEST);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.SOUTHWEST;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist00 > dist11) break updateLabel;
+                if (dist00 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist00 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.SOUTHWEST;
+            int dist = dist00;
+            if (shouldUpdate) {
+                bestDir = Direction.SOUTHWEST;
+                bestDist = dist00;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.WEST);
+            MapLocation nloc = myloc.add(Direction.WEST);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.WEST;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist01 > dist11) break updateLabel;
+                if (dist01 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist01 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.WEST;
+            int dist = dist01;
+            if (shouldUpdate) {
+                bestDir = Direction.WEST;
+                bestDist = dist01;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        {
+            boolean canMove = rc.canMove(Direction.NORTHWEST);
+            MapLocation nloc = myloc.add(Direction.NORTHWEST);
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = Direction.NORTHWEST;
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist02 > dist11) break updateLabel;
+                if (dist02 == dist11 && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist02 < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = Direction.NORTHWEST;
+            int dist = dist02;
+            if (shouldUpdate) {
+                bestDir = Direction.NORTHWEST;
+                bestDist = dist02;
+                bestBugDist = bugDist;
+            }
+        }
+        
+        
+        if (bestDir != null && bestDir != Direction.CENTER) {
+            move(bestDir);
+        }
+        
+        // No good moves, resort to backupMove
+        else if (backupDir != null) {
+            move(backupDir);
+        }
         
     }
 
@@ -5760,7 +1862,7 @@ public class PapaPathing extends BaseRobot {
 
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
-
+    
         
 
         
@@ -5903,7 +2005,6 @@ public class PapaPathing extends BaseRobot {
         currentBugPosition = null;
         findCurrentBugPosition: {
             switch (pathLength - 1) {
-                
                 case 499: {
                     if (bugPath499.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
                         currentBugPosition = bugPath499;
@@ -9416,7005 +5517,4005 @@ public class PapaPathing extends BaseRobot {
 
     public static void appendCurrentPosition() throws GameActionException {
         switch (pathLength) {
-            
             case 499 ->  {
-                
                 if (!bugPath498.equals(currentBugPosition))
-                
                 {
                     bugPath499 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 498 ->  {
-                
                 if (!bugPath497.equals(currentBugPosition))
-                
                 {
                     bugPath498 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 497 ->  {
-                
                 if (!bugPath496.equals(currentBugPosition))
-                
                 {
                     bugPath497 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 496 ->  {
-                
                 if (!bugPath495.equals(currentBugPosition))
-                
                 {
                     bugPath496 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 495 ->  {
-                
                 if (!bugPath494.equals(currentBugPosition))
-                
                 {
                     bugPath495 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 494 ->  {
-                
                 if (!bugPath493.equals(currentBugPosition))
-                
                 {
                     bugPath494 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 493 ->  {
-                
                 if (!bugPath492.equals(currentBugPosition))
-                
                 {
                     bugPath493 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 492 ->  {
-                
                 if (!bugPath491.equals(currentBugPosition))
-                
                 {
                     bugPath492 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 491 ->  {
-                
                 if (!bugPath490.equals(currentBugPosition))
-                
                 {
                     bugPath491 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 490 ->  {
-                
                 if (!bugPath489.equals(currentBugPosition))
-                
                 {
                     bugPath490 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 489 ->  {
-                
                 if (!bugPath488.equals(currentBugPosition))
-                
                 {
                     bugPath489 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 488 ->  {
-                
                 if (!bugPath487.equals(currentBugPosition))
-                
                 {
                     bugPath488 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 487 ->  {
-                
                 if (!bugPath486.equals(currentBugPosition))
-                
                 {
                     bugPath487 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 486 ->  {
-                
                 if (!bugPath485.equals(currentBugPosition))
-                
                 {
                     bugPath486 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 485 ->  {
-                
                 if (!bugPath484.equals(currentBugPosition))
-                
                 {
                     bugPath485 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 484 ->  {
-                
                 if (!bugPath483.equals(currentBugPosition))
-                
                 {
                     bugPath484 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 483 ->  {
-                
                 if (!bugPath482.equals(currentBugPosition))
-                
                 {
                     bugPath483 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 482 ->  {
-                
                 if (!bugPath481.equals(currentBugPosition))
-                
                 {
                     bugPath482 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 481 ->  {
-                
                 if (!bugPath480.equals(currentBugPosition))
-                
                 {
                     bugPath481 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 480 ->  {
-                
                 if (!bugPath479.equals(currentBugPosition))
-                
                 {
                     bugPath480 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 479 ->  {
-                
                 if (!bugPath478.equals(currentBugPosition))
-                
                 {
                     bugPath479 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 478 ->  {
-                
                 if (!bugPath477.equals(currentBugPosition))
-                
                 {
                     bugPath478 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 477 ->  {
-                
                 if (!bugPath476.equals(currentBugPosition))
-                
                 {
                     bugPath477 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 476 ->  {
-                
                 if (!bugPath475.equals(currentBugPosition))
-                
                 {
                     bugPath476 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 475 ->  {
-                
                 if (!bugPath474.equals(currentBugPosition))
-                
                 {
                     bugPath475 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 474 ->  {
-                
                 if (!bugPath473.equals(currentBugPosition))
-                
                 {
                     bugPath474 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 473 ->  {
-                
                 if (!bugPath472.equals(currentBugPosition))
-                
                 {
                     bugPath473 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 472 ->  {
-                
                 if (!bugPath471.equals(currentBugPosition))
-                
                 {
                     bugPath472 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 471 ->  {
-                
                 if (!bugPath470.equals(currentBugPosition))
-                
                 {
                     bugPath471 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 470 ->  {
-                
                 if (!bugPath469.equals(currentBugPosition))
-                
                 {
                     bugPath470 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 469 ->  {
-                
                 if (!bugPath468.equals(currentBugPosition))
-                
                 {
                     bugPath469 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 468 ->  {
-                
                 if (!bugPath467.equals(currentBugPosition))
-                
                 {
                     bugPath468 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 467 ->  {
-                
                 if (!bugPath466.equals(currentBugPosition))
-                
                 {
                     bugPath467 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 466 ->  {
-                
                 if (!bugPath465.equals(currentBugPosition))
-                
                 {
                     bugPath466 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 465 ->  {
-                
                 if (!bugPath464.equals(currentBugPosition))
-                
                 {
                     bugPath465 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 464 ->  {
-                
                 if (!bugPath463.equals(currentBugPosition))
-                
                 {
                     bugPath464 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 463 ->  {
-                
                 if (!bugPath462.equals(currentBugPosition))
-                
                 {
                     bugPath463 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 462 ->  {
-                
                 if (!bugPath461.equals(currentBugPosition))
-                
                 {
                     bugPath462 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 461 ->  {
-                
                 if (!bugPath460.equals(currentBugPosition))
-                
                 {
                     bugPath461 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 460 ->  {
-                
                 if (!bugPath459.equals(currentBugPosition))
-                
                 {
                     bugPath460 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 459 ->  {
-                
                 if (!bugPath458.equals(currentBugPosition))
-                
                 {
                     bugPath459 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 458 ->  {
-                
                 if (!bugPath457.equals(currentBugPosition))
-                
                 {
                     bugPath458 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 457 ->  {
-                
                 if (!bugPath456.equals(currentBugPosition))
-                
                 {
                     bugPath457 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 456 ->  {
-                
                 if (!bugPath455.equals(currentBugPosition))
-                
                 {
                     bugPath456 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 455 ->  {
-                
                 if (!bugPath454.equals(currentBugPosition))
-                
                 {
                     bugPath455 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 454 ->  {
-                
                 if (!bugPath453.equals(currentBugPosition))
-                
                 {
                     bugPath454 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 453 ->  {
-                
                 if (!bugPath452.equals(currentBugPosition))
-                
                 {
                     bugPath453 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 452 ->  {
-                
                 if (!bugPath451.equals(currentBugPosition))
-                
                 {
                     bugPath452 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 451 ->  {
-                
                 if (!bugPath450.equals(currentBugPosition))
-                
                 {
                     bugPath451 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 450 ->  {
-                
                 if (!bugPath449.equals(currentBugPosition))
-                
                 {
                     bugPath450 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 449 ->  {
-                
                 if (!bugPath448.equals(currentBugPosition))
-                
                 {
                     bugPath449 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 448 ->  {
-                
                 if (!bugPath447.equals(currentBugPosition))
-                
                 {
                     bugPath448 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 447 ->  {
-                
                 if (!bugPath446.equals(currentBugPosition))
-                
                 {
                     bugPath447 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 446 ->  {
-                
                 if (!bugPath445.equals(currentBugPosition))
-                
                 {
                     bugPath446 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 445 ->  {
-                
                 if (!bugPath444.equals(currentBugPosition))
-                
                 {
                     bugPath445 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 444 ->  {
-                
                 if (!bugPath443.equals(currentBugPosition))
-                
                 {
                     bugPath444 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 443 ->  {
-                
                 if (!bugPath442.equals(currentBugPosition))
-                
                 {
                     bugPath443 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 442 ->  {
-                
                 if (!bugPath441.equals(currentBugPosition))
-                
                 {
                     bugPath442 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 441 ->  {
-                
                 if (!bugPath440.equals(currentBugPosition))
-                
                 {
                     bugPath441 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 440 ->  {
-                
                 if (!bugPath439.equals(currentBugPosition))
-                
                 {
                     bugPath440 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 439 ->  {
-                
                 if (!bugPath438.equals(currentBugPosition))
-                
                 {
                     bugPath439 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 438 ->  {
-                
                 if (!bugPath437.equals(currentBugPosition))
-                
                 {
                     bugPath438 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 437 ->  {
-                
                 if (!bugPath436.equals(currentBugPosition))
-                
                 {
                     bugPath437 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 436 ->  {
-                
                 if (!bugPath435.equals(currentBugPosition))
-                
                 {
                     bugPath436 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 435 ->  {
-                
                 if (!bugPath434.equals(currentBugPosition))
-                
                 {
                     bugPath435 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 434 ->  {
-                
                 if (!bugPath433.equals(currentBugPosition))
-                
                 {
                     bugPath434 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 433 ->  {
-                
                 if (!bugPath432.equals(currentBugPosition))
-                
                 {
                     bugPath433 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 432 ->  {
-                
                 if (!bugPath431.equals(currentBugPosition))
-                
                 {
                     bugPath432 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 431 ->  {
-                
                 if (!bugPath430.equals(currentBugPosition))
-                
                 {
                     bugPath431 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 430 ->  {
-                
                 if (!bugPath429.equals(currentBugPosition))
-                
                 {
                     bugPath430 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 429 ->  {
-                
                 if (!bugPath428.equals(currentBugPosition))
-                
                 {
                     bugPath429 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 428 ->  {
-                
                 if (!bugPath427.equals(currentBugPosition))
-                
                 {
                     bugPath428 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 427 ->  {
-                
                 if (!bugPath426.equals(currentBugPosition))
-                
                 {
                     bugPath427 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 426 ->  {
-                
                 if (!bugPath425.equals(currentBugPosition))
-                
                 {
                     bugPath426 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 425 ->  {
-                
                 if (!bugPath424.equals(currentBugPosition))
-                
                 {
                     bugPath425 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 424 ->  {
-                
                 if (!bugPath423.equals(currentBugPosition))
-                
                 {
                     bugPath424 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 423 ->  {
-                
                 if (!bugPath422.equals(currentBugPosition))
-                
                 {
                     bugPath423 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 422 ->  {
-                
                 if (!bugPath421.equals(currentBugPosition))
-                
                 {
                     bugPath422 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 421 ->  {
-                
                 if (!bugPath420.equals(currentBugPosition))
-                
                 {
                     bugPath421 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 420 ->  {
-                
                 if (!bugPath419.equals(currentBugPosition))
-                
                 {
                     bugPath420 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 419 ->  {
-                
                 if (!bugPath418.equals(currentBugPosition))
-                
                 {
                     bugPath419 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 418 ->  {
-                
                 if (!bugPath417.equals(currentBugPosition))
-                
                 {
                     bugPath418 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 417 ->  {
-                
                 if (!bugPath416.equals(currentBugPosition))
-                
                 {
                     bugPath417 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 416 ->  {
-                
                 if (!bugPath415.equals(currentBugPosition))
-                
                 {
                     bugPath416 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 415 ->  {
-                
                 if (!bugPath414.equals(currentBugPosition))
-                
                 {
                     bugPath415 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 414 ->  {
-                
                 if (!bugPath413.equals(currentBugPosition))
-                
                 {
                     bugPath414 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 413 ->  {
-                
                 if (!bugPath412.equals(currentBugPosition))
-                
                 {
                     bugPath413 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 412 ->  {
-                
                 if (!bugPath411.equals(currentBugPosition))
-                
                 {
                     bugPath412 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 411 ->  {
-                
                 if (!bugPath410.equals(currentBugPosition))
-                
                 {
                     bugPath411 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 410 ->  {
-                
                 if (!bugPath409.equals(currentBugPosition))
-                
                 {
                     bugPath410 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 409 ->  {
-                
                 if (!bugPath408.equals(currentBugPosition))
-                
                 {
                     bugPath409 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 408 ->  {
-                
                 if (!bugPath407.equals(currentBugPosition))
-                
                 {
                     bugPath408 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 407 ->  {
-                
                 if (!bugPath406.equals(currentBugPosition))
-                
                 {
                     bugPath407 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 406 ->  {
-                
                 if (!bugPath405.equals(currentBugPosition))
-                
                 {
                     bugPath406 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 405 ->  {
-                
                 if (!bugPath404.equals(currentBugPosition))
-                
                 {
                     bugPath405 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 404 ->  {
-                
                 if (!bugPath403.equals(currentBugPosition))
-                
                 {
                     bugPath404 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 403 ->  {
-                
                 if (!bugPath402.equals(currentBugPosition))
-                
                 {
                     bugPath403 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 402 ->  {
-                
                 if (!bugPath401.equals(currentBugPosition))
-                
                 {
                     bugPath402 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 401 ->  {
-                
                 if (!bugPath400.equals(currentBugPosition))
-                
                 {
                     bugPath401 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 400 ->  {
-                
                 if (!bugPath399.equals(currentBugPosition))
-                
                 {
                     bugPath400 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 399 ->  {
-                
                 if (!bugPath398.equals(currentBugPosition))
-                
                 {
                     bugPath399 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 398 ->  {
-                
                 if (!bugPath397.equals(currentBugPosition))
-                
                 {
                     bugPath398 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 397 ->  {
-                
                 if (!bugPath396.equals(currentBugPosition))
-                
                 {
                     bugPath397 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 396 ->  {
-                
                 if (!bugPath395.equals(currentBugPosition))
-                
                 {
                     bugPath396 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 395 ->  {
-                
                 if (!bugPath394.equals(currentBugPosition))
-                
                 {
                     bugPath395 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 394 ->  {
-                
                 if (!bugPath393.equals(currentBugPosition))
-                
                 {
                     bugPath394 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 393 ->  {
-                
                 if (!bugPath392.equals(currentBugPosition))
-                
                 {
                     bugPath393 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 392 ->  {
-                
                 if (!bugPath391.equals(currentBugPosition))
-                
                 {
                     bugPath392 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 391 ->  {
-                
                 if (!bugPath390.equals(currentBugPosition))
-                
                 {
                     bugPath391 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 390 ->  {
-                
                 if (!bugPath389.equals(currentBugPosition))
-                
                 {
                     bugPath390 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 389 ->  {
-                
                 if (!bugPath388.equals(currentBugPosition))
-                
                 {
                     bugPath389 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 388 ->  {
-                
                 if (!bugPath387.equals(currentBugPosition))
-                
                 {
                     bugPath388 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 387 ->  {
-                
                 if (!bugPath386.equals(currentBugPosition))
-                
                 {
                     bugPath387 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 386 ->  {
-                
                 if (!bugPath385.equals(currentBugPosition))
-                
                 {
                     bugPath386 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 385 ->  {
-                
                 if (!bugPath384.equals(currentBugPosition))
-                
                 {
                     bugPath385 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 384 ->  {
-                
                 if (!bugPath383.equals(currentBugPosition))
-                
                 {
                     bugPath384 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 383 ->  {
-                
                 if (!bugPath382.equals(currentBugPosition))
-                
                 {
                     bugPath383 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 382 ->  {
-                
                 if (!bugPath381.equals(currentBugPosition))
-                
                 {
                     bugPath382 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 381 ->  {
-                
                 if (!bugPath380.equals(currentBugPosition))
-                
                 {
                     bugPath381 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 380 ->  {
-                
                 if (!bugPath379.equals(currentBugPosition))
-                
                 {
                     bugPath380 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 379 ->  {
-                
                 if (!bugPath378.equals(currentBugPosition))
-                
                 {
                     bugPath379 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 378 ->  {
-                
                 if (!bugPath377.equals(currentBugPosition))
-                
                 {
                     bugPath378 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 377 ->  {
-                
                 if (!bugPath376.equals(currentBugPosition))
-                
                 {
                     bugPath377 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 376 ->  {
-                
                 if (!bugPath375.equals(currentBugPosition))
-                
                 {
                     bugPath376 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 375 ->  {
-                
                 if (!bugPath374.equals(currentBugPosition))
-                
                 {
                     bugPath375 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 374 ->  {
-                
                 if (!bugPath373.equals(currentBugPosition))
-                
                 {
                     bugPath374 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 373 ->  {
-                
                 if (!bugPath372.equals(currentBugPosition))
-                
                 {
                     bugPath373 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 372 ->  {
-                
                 if (!bugPath371.equals(currentBugPosition))
-                
                 {
                     bugPath372 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 371 ->  {
-                
                 if (!bugPath370.equals(currentBugPosition))
-                
                 {
                     bugPath371 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 370 ->  {
-                
                 if (!bugPath369.equals(currentBugPosition))
-                
                 {
                     bugPath370 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 369 ->  {
-                
                 if (!bugPath368.equals(currentBugPosition))
-                
                 {
                     bugPath369 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 368 ->  {
-                
                 if (!bugPath367.equals(currentBugPosition))
-                
                 {
                     bugPath368 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 367 ->  {
-                
                 if (!bugPath366.equals(currentBugPosition))
-                
                 {
                     bugPath367 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 366 ->  {
-                
                 if (!bugPath365.equals(currentBugPosition))
-                
                 {
                     bugPath366 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 365 ->  {
-                
                 if (!bugPath364.equals(currentBugPosition))
-                
                 {
                     bugPath365 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 364 ->  {
-                
                 if (!bugPath363.equals(currentBugPosition))
-                
                 {
                     bugPath364 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 363 ->  {
-                
                 if (!bugPath362.equals(currentBugPosition))
-                
                 {
                     bugPath363 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 362 ->  {
-                
                 if (!bugPath361.equals(currentBugPosition))
-                
                 {
                     bugPath362 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 361 ->  {
-                
                 if (!bugPath360.equals(currentBugPosition))
-                
                 {
                     bugPath361 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 360 ->  {
-                
                 if (!bugPath359.equals(currentBugPosition))
-                
                 {
                     bugPath360 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 359 ->  {
-                
                 if (!bugPath358.equals(currentBugPosition))
-                
                 {
                     bugPath359 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 358 ->  {
-                
                 if (!bugPath357.equals(currentBugPosition))
-                
                 {
                     bugPath358 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 357 ->  {
-                
                 if (!bugPath356.equals(currentBugPosition))
-                
                 {
                     bugPath357 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 356 ->  {
-                
                 if (!bugPath355.equals(currentBugPosition))
-                
                 {
                     bugPath356 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 355 ->  {
-                
                 if (!bugPath354.equals(currentBugPosition))
-                
                 {
                     bugPath355 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 354 ->  {
-                
                 if (!bugPath353.equals(currentBugPosition))
-                
                 {
                     bugPath354 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 353 ->  {
-                
                 if (!bugPath352.equals(currentBugPosition))
-                
                 {
                     bugPath353 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 352 ->  {
-                
                 if (!bugPath351.equals(currentBugPosition))
-                
                 {
                     bugPath352 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 351 ->  {
-                
                 if (!bugPath350.equals(currentBugPosition))
-                
                 {
                     bugPath351 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 350 ->  {
-                
                 if (!bugPath349.equals(currentBugPosition))
-                
                 {
                     bugPath350 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 349 ->  {
-                
                 if (!bugPath348.equals(currentBugPosition))
-                
                 {
                     bugPath349 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 348 ->  {
-                
                 if (!bugPath347.equals(currentBugPosition))
-                
                 {
                     bugPath348 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 347 ->  {
-                
                 if (!bugPath346.equals(currentBugPosition))
-                
                 {
                     bugPath347 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 346 ->  {
-                
                 if (!bugPath345.equals(currentBugPosition))
-                
                 {
                     bugPath346 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 345 ->  {
-                
                 if (!bugPath344.equals(currentBugPosition))
-                
                 {
                     bugPath345 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 344 ->  {
-                
                 if (!bugPath343.equals(currentBugPosition))
-                
                 {
                     bugPath344 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 343 ->  {
-                
                 if (!bugPath342.equals(currentBugPosition))
-                
                 {
                     bugPath343 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 342 ->  {
-                
                 if (!bugPath341.equals(currentBugPosition))
-                
                 {
                     bugPath342 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 341 ->  {
-                
                 if (!bugPath340.equals(currentBugPosition))
-                
                 {
                     bugPath341 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 340 ->  {
-                
                 if (!bugPath339.equals(currentBugPosition))
-                
                 {
                     bugPath340 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 339 ->  {
-                
                 if (!bugPath338.equals(currentBugPosition))
-                
                 {
                     bugPath339 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 338 ->  {
-                
                 if (!bugPath337.equals(currentBugPosition))
-                
                 {
                     bugPath338 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 337 ->  {
-                
                 if (!bugPath336.equals(currentBugPosition))
-                
                 {
                     bugPath337 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 336 ->  {
-                
                 if (!bugPath335.equals(currentBugPosition))
-                
                 {
                     bugPath336 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 335 ->  {
-                
                 if (!bugPath334.equals(currentBugPosition))
-                
                 {
                     bugPath335 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 334 ->  {
-                
                 if (!bugPath333.equals(currentBugPosition))
-                
                 {
                     bugPath334 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 333 ->  {
-                
                 if (!bugPath332.equals(currentBugPosition))
-                
                 {
                     bugPath333 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 332 ->  {
-                
                 if (!bugPath331.equals(currentBugPosition))
-                
                 {
                     bugPath332 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 331 ->  {
-                
                 if (!bugPath330.equals(currentBugPosition))
-                
                 {
                     bugPath331 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 330 ->  {
-                
                 if (!bugPath329.equals(currentBugPosition))
-                
                 {
                     bugPath330 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 329 ->  {
-                
                 if (!bugPath328.equals(currentBugPosition))
-                
                 {
                     bugPath329 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 328 ->  {
-                
                 if (!bugPath327.equals(currentBugPosition))
-                
                 {
                     bugPath328 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 327 ->  {
-                
                 if (!bugPath326.equals(currentBugPosition))
-                
                 {
                     bugPath327 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 326 ->  {
-                
                 if (!bugPath325.equals(currentBugPosition))
-                
                 {
                     bugPath326 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 325 ->  {
-                
                 if (!bugPath324.equals(currentBugPosition))
-                
                 {
                     bugPath325 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 324 ->  {
-                
                 if (!bugPath323.equals(currentBugPosition))
-                
                 {
                     bugPath324 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 323 ->  {
-                
                 if (!bugPath322.equals(currentBugPosition))
-                
                 {
                     bugPath323 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 322 ->  {
-                
                 if (!bugPath321.equals(currentBugPosition))
-                
                 {
                     bugPath322 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 321 ->  {
-                
                 if (!bugPath320.equals(currentBugPosition))
-                
                 {
                     bugPath321 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 320 ->  {
-                
                 if (!bugPath319.equals(currentBugPosition))
-                
                 {
                     bugPath320 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 319 ->  {
-                
                 if (!bugPath318.equals(currentBugPosition))
-                
                 {
                     bugPath319 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 318 ->  {
-                
                 if (!bugPath317.equals(currentBugPosition))
-                
                 {
                     bugPath318 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 317 ->  {
-                
                 if (!bugPath316.equals(currentBugPosition))
-                
                 {
                     bugPath317 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 316 ->  {
-                
                 if (!bugPath315.equals(currentBugPosition))
-                
                 {
                     bugPath316 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 315 ->  {
-                
                 if (!bugPath314.equals(currentBugPosition))
-                
                 {
                     bugPath315 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 314 ->  {
-                
                 if (!bugPath313.equals(currentBugPosition))
-                
                 {
                     bugPath314 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 313 ->  {
-                
                 if (!bugPath312.equals(currentBugPosition))
-                
                 {
                     bugPath313 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 312 ->  {
-                
                 if (!bugPath311.equals(currentBugPosition))
-                
                 {
                     bugPath312 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 311 ->  {
-                
                 if (!bugPath310.equals(currentBugPosition))
-                
                 {
                     bugPath311 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 310 ->  {
-                
                 if (!bugPath309.equals(currentBugPosition))
-                
                 {
                     bugPath310 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 309 ->  {
-                
                 if (!bugPath308.equals(currentBugPosition))
-                
                 {
                     bugPath309 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 308 ->  {
-                
                 if (!bugPath307.equals(currentBugPosition))
-                
                 {
                     bugPath308 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 307 ->  {
-                
                 if (!bugPath306.equals(currentBugPosition))
-                
                 {
                     bugPath307 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 306 ->  {
-                
                 if (!bugPath305.equals(currentBugPosition))
-                
                 {
                     bugPath306 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 305 ->  {
-                
                 if (!bugPath304.equals(currentBugPosition))
-                
                 {
                     bugPath305 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 304 ->  {
-                
                 if (!bugPath303.equals(currentBugPosition))
-                
                 {
                     bugPath304 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 303 ->  {
-                
                 if (!bugPath302.equals(currentBugPosition))
-                
                 {
                     bugPath303 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 302 ->  {
-                
                 if (!bugPath301.equals(currentBugPosition))
-                
                 {
                     bugPath302 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 301 ->  {
-                
                 if (!bugPath300.equals(currentBugPosition))
-                
                 {
                     bugPath301 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 300 ->  {
-                
                 if (!bugPath299.equals(currentBugPosition))
-                
                 {
                     bugPath300 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 299 ->  {
-                
                 if (!bugPath298.equals(currentBugPosition))
-                
                 {
                     bugPath299 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 298 ->  {
-                
                 if (!bugPath297.equals(currentBugPosition))
-                
                 {
                     bugPath298 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 297 ->  {
-                
                 if (!bugPath296.equals(currentBugPosition))
-                
                 {
                     bugPath297 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 296 ->  {
-                
                 if (!bugPath295.equals(currentBugPosition))
-                
                 {
                     bugPath296 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 295 ->  {
-                
                 if (!bugPath294.equals(currentBugPosition))
-                
                 {
                     bugPath295 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 294 ->  {
-                
                 if (!bugPath293.equals(currentBugPosition))
-                
                 {
                     bugPath294 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 293 ->  {
-                
                 if (!bugPath292.equals(currentBugPosition))
-                
                 {
                     bugPath293 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 292 ->  {
-                
                 if (!bugPath291.equals(currentBugPosition))
-                
                 {
                     bugPath292 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 291 ->  {
-                
                 if (!bugPath290.equals(currentBugPosition))
-                
                 {
                     bugPath291 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 290 ->  {
-                
                 if (!bugPath289.equals(currentBugPosition))
-                
                 {
                     bugPath290 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 289 ->  {
-                
                 if (!bugPath288.equals(currentBugPosition))
-                
                 {
                     bugPath289 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 288 ->  {
-                
                 if (!bugPath287.equals(currentBugPosition))
-                
                 {
                     bugPath288 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 287 ->  {
-                
                 if (!bugPath286.equals(currentBugPosition))
-                
                 {
                     bugPath287 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 286 ->  {
-                
                 if (!bugPath285.equals(currentBugPosition))
-                
                 {
                     bugPath286 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 285 ->  {
-                
                 if (!bugPath284.equals(currentBugPosition))
-                
                 {
                     bugPath285 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 284 ->  {
-                
                 if (!bugPath283.equals(currentBugPosition))
-                
                 {
                     bugPath284 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 283 ->  {
-                
                 if (!bugPath282.equals(currentBugPosition))
-                
                 {
                     bugPath283 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 282 ->  {
-                
                 if (!bugPath281.equals(currentBugPosition))
-                
                 {
                     bugPath282 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 281 ->  {
-                
                 if (!bugPath280.equals(currentBugPosition))
-                
                 {
                     bugPath281 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 280 ->  {
-                
                 if (!bugPath279.equals(currentBugPosition))
-                
                 {
                     bugPath280 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 279 ->  {
-                
                 if (!bugPath278.equals(currentBugPosition))
-                
                 {
                     bugPath279 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 278 ->  {
-                
                 if (!bugPath277.equals(currentBugPosition))
-                
                 {
                     bugPath278 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 277 ->  {
-                
                 if (!bugPath276.equals(currentBugPosition))
-                
                 {
                     bugPath277 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 276 ->  {
-                
                 if (!bugPath275.equals(currentBugPosition))
-                
                 {
                     bugPath276 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 275 ->  {
-                
                 if (!bugPath274.equals(currentBugPosition))
-                
                 {
                     bugPath275 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 274 ->  {
-                
                 if (!bugPath273.equals(currentBugPosition))
-                
                 {
                     bugPath274 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 273 ->  {
-                
                 if (!bugPath272.equals(currentBugPosition))
-                
                 {
                     bugPath273 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 272 ->  {
-                
                 if (!bugPath271.equals(currentBugPosition))
-                
                 {
                     bugPath272 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 271 ->  {
-                
                 if (!bugPath270.equals(currentBugPosition))
-                
                 {
                     bugPath271 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 270 ->  {
-                
                 if (!bugPath269.equals(currentBugPosition))
-                
                 {
                     bugPath270 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 269 ->  {
-                
                 if (!bugPath268.equals(currentBugPosition))
-                
                 {
                     bugPath269 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 268 ->  {
-                
                 if (!bugPath267.equals(currentBugPosition))
-                
                 {
                     bugPath268 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 267 ->  {
-                
                 if (!bugPath266.equals(currentBugPosition))
-                
                 {
                     bugPath267 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 266 ->  {
-                
                 if (!bugPath265.equals(currentBugPosition))
-                
                 {
                     bugPath266 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 265 ->  {
-                
                 if (!bugPath264.equals(currentBugPosition))
-                
                 {
                     bugPath265 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 264 ->  {
-                
                 if (!bugPath263.equals(currentBugPosition))
-                
                 {
                     bugPath264 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 263 ->  {
-                
                 if (!bugPath262.equals(currentBugPosition))
-                
                 {
                     bugPath263 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 262 ->  {
-                
                 if (!bugPath261.equals(currentBugPosition))
-                
                 {
                     bugPath262 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 261 ->  {
-                
                 if (!bugPath260.equals(currentBugPosition))
-                
                 {
                     bugPath261 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 260 ->  {
-                
                 if (!bugPath259.equals(currentBugPosition))
-                
                 {
                     bugPath260 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 259 ->  {
-                
                 if (!bugPath258.equals(currentBugPosition))
-                
                 {
                     bugPath259 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 258 ->  {
-                
                 if (!bugPath257.equals(currentBugPosition))
-                
                 {
                     bugPath258 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 257 ->  {
-                
                 if (!bugPath256.equals(currentBugPosition))
-                
                 {
                     bugPath257 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 256 ->  {
-                
                 if (!bugPath255.equals(currentBugPosition))
-                
                 {
                     bugPath256 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 255 ->  {
-                
                 if (!bugPath254.equals(currentBugPosition))
-                
                 {
                     bugPath255 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 254 ->  {
-                
                 if (!bugPath253.equals(currentBugPosition))
-                
                 {
                     bugPath254 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 253 ->  {
-                
                 if (!bugPath252.equals(currentBugPosition))
-                
                 {
                     bugPath253 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 252 ->  {
-                
                 if (!bugPath251.equals(currentBugPosition))
-                
                 {
                     bugPath252 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 251 ->  {
-                
                 if (!bugPath250.equals(currentBugPosition))
-                
                 {
                     bugPath251 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 250 ->  {
-                
                 if (!bugPath249.equals(currentBugPosition))
-                
                 {
                     bugPath250 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 249 ->  {
-                
                 if (!bugPath248.equals(currentBugPosition))
-                
                 {
                     bugPath249 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 248 ->  {
-                
                 if (!bugPath247.equals(currentBugPosition))
-                
                 {
                     bugPath248 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 247 ->  {
-                
                 if (!bugPath246.equals(currentBugPosition))
-                
                 {
                     bugPath247 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 246 ->  {
-                
                 if (!bugPath245.equals(currentBugPosition))
-                
                 {
                     bugPath246 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 245 ->  {
-                
                 if (!bugPath244.equals(currentBugPosition))
-                
                 {
                     bugPath245 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 244 ->  {
-                
                 if (!bugPath243.equals(currentBugPosition))
-                
                 {
                     bugPath244 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 243 ->  {
-                
                 if (!bugPath242.equals(currentBugPosition))
-                
                 {
                     bugPath243 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 242 ->  {
-                
                 if (!bugPath241.equals(currentBugPosition))
-                
                 {
                     bugPath242 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 241 ->  {
-                
                 if (!bugPath240.equals(currentBugPosition))
-                
                 {
                     bugPath241 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 240 ->  {
-                
                 if (!bugPath239.equals(currentBugPosition))
-                
                 {
                     bugPath240 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 239 ->  {
-                
                 if (!bugPath238.equals(currentBugPosition))
-                
                 {
                     bugPath239 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 238 ->  {
-                
                 if (!bugPath237.equals(currentBugPosition))
-                
                 {
                     bugPath238 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 237 ->  {
-                
                 if (!bugPath236.equals(currentBugPosition))
-                
                 {
                     bugPath237 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 236 ->  {
-                
                 if (!bugPath235.equals(currentBugPosition))
-                
                 {
                     bugPath236 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 235 ->  {
-                
                 if (!bugPath234.equals(currentBugPosition))
-                
                 {
                     bugPath235 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 234 ->  {
-                
                 if (!bugPath233.equals(currentBugPosition))
-                
                 {
                     bugPath234 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 233 ->  {
-                
                 if (!bugPath232.equals(currentBugPosition))
-                
                 {
                     bugPath233 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 232 ->  {
-                
                 if (!bugPath231.equals(currentBugPosition))
-                
                 {
                     bugPath232 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 231 ->  {
-                
                 if (!bugPath230.equals(currentBugPosition))
-                
                 {
                     bugPath231 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 230 ->  {
-                
                 if (!bugPath229.equals(currentBugPosition))
-                
                 {
                     bugPath230 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 229 ->  {
-                
                 if (!bugPath228.equals(currentBugPosition))
-                
                 {
                     bugPath229 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 228 ->  {
-                
                 if (!bugPath227.equals(currentBugPosition))
-                
                 {
                     bugPath228 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 227 ->  {
-                
                 if (!bugPath226.equals(currentBugPosition))
-                
                 {
                     bugPath227 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 226 ->  {
-                
                 if (!bugPath225.equals(currentBugPosition))
-                
                 {
                     bugPath226 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 225 ->  {
-                
                 if (!bugPath224.equals(currentBugPosition))
-                
                 {
                     bugPath225 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 224 ->  {
-                
                 if (!bugPath223.equals(currentBugPosition))
-                
                 {
                     bugPath224 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 223 ->  {
-                
                 if (!bugPath222.equals(currentBugPosition))
-                
                 {
                     bugPath223 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 222 ->  {
-                
                 if (!bugPath221.equals(currentBugPosition))
-                
                 {
                     bugPath222 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 221 ->  {
-                
                 if (!bugPath220.equals(currentBugPosition))
-                
                 {
                     bugPath221 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 220 ->  {
-                
                 if (!bugPath219.equals(currentBugPosition))
-                
                 {
                     bugPath220 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 219 ->  {
-                
                 if (!bugPath218.equals(currentBugPosition))
-                
                 {
                     bugPath219 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 218 ->  {
-                
                 if (!bugPath217.equals(currentBugPosition))
-                
                 {
                     bugPath218 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 217 ->  {
-                
                 if (!bugPath216.equals(currentBugPosition))
-                
                 {
                     bugPath217 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 216 ->  {
-                
                 if (!bugPath215.equals(currentBugPosition))
-                
                 {
                     bugPath216 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 215 ->  {
-                
                 if (!bugPath214.equals(currentBugPosition))
-                
                 {
                     bugPath215 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 214 ->  {
-                
                 if (!bugPath213.equals(currentBugPosition))
-                
                 {
                     bugPath214 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 213 ->  {
-                
                 if (!bugPath212.equals(currentBugPosition))
-                
                 {
                     bugPath213 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 212 ->  {
-                
                 if (!bugPath211.equals(currentBugPosition))
-                
                 {
                     bugPath212 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 211 ->  {
-                
                 if (!bugPath210.equals(currentBugPosition))
-                
                 {
                     bugPath211 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 210 ->  {
-                
                 if (!bugPath209.equals(currentBugPosition))
-                
                 {
                     bugPath210 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 209 ->  {
-                
                 if (!bugPath208.equals(currentBugPosition))
-                
                 {
                     bugPath209 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 208 ->  {
-                
                 if (!bugPath207.equals(currentBugPosition))
-                
                 {
                     bugPath208 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 207 ->  {
-                
                 if (!bugPath206.equals(currentBugPosition))
-                
                 {
                     bugPath207 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 206 ->  {
-                
                 if (!bugPath205.equals(currentBugPosition))
-                
                 {
                     bugPath206 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 205 ->  {
-                
                 if (!bugPath204.equals(currentBugPosition))
-                
                 {
                     bugPath205 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 204 ->  {
-                
                 if (!bugPath203.equals(currentBugPosition))
-                
                 {
                     bugPath204 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 203 ->  {
-                
                 if (!bugPath202.equals(currentBugPosition))
-                
                 {
                     bugPath203 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 202 ->  {
-                
                 if (!bugPath201.equals(currentBugPosition))
-                
                 {
                     bugPath202 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 201 ->  {
-                
                 if (!bugPath200.equals(currentBugPosition))
-                
                 {
                     bugPath201 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 200 ->  {
-                
                 if (!bugPath199.equals(currentBugPosition))
-                
                 {
                     bugPath200 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 199 ->  {
-                
                 if (!bugPath198.equals(currentBugPosition))
-                
                 {
                     bugPath199 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 198 ->  {
-                
                 if (!bugPath197.equals(currentBugPosition))
-                
                 {
                     bugPath198 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 197 ->  {
-                
                 if (!bugPath196.equals(currentBugPosition))
-                
                 {
                     bugPath197 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 196 ->  {
-                
                 if (!bugPath195.equals(currentBugPosition))
-                
                 {
                     bugPath196 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 195 ->  {
-                
                 if (!bugPath194.equals(currentBugPosition))
-                
                 {
                     bugPath195 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 194 ->  {
-                
                 if (!bugPath193.equals(currentBugPosition))
-                
                 {
                     bugPath194 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 193 ->  {
-                
                 if (!bugPath192.equals(currentBugPosition))
-                
                 {
                     bugPath193 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 192 ->  {
-                
                 if (!bugPath191.equals(currentBugPosition))
-                
                 {
                     bugPath192 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 191 ->  {
-                
                 if (!bugPath190.equals(currentBugPosition))
-                
                 {
                     bugPath191 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 190 ->  {
-                
                 if (!bugPath189.equals(currentBugPosition))
-                
                 {
                     bugPath190 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 189 ->  {
-                
                 if (!bugPath188.equals(currentBugPosition))
-                
                 {
                     bugPath189 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 188 ->  {
-                
                 if (!bugPath187.equals(currentBugPosition))
-                
                 {
                     bugPath188 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 187 ->  {
-                
                 if (!bugPath186.equals(currentBugPosition))
-                
                 {
                     bugPath187 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 186 ->  {
-                
                 if (!bugPath185.equals(currentBugPosition))
-                
                 {
                     bugPath186 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 185 ->  {
-                
                 if (!bugPath184.equals(currentBugPosition))
-                
                 {
                     bugPath185 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 184 ->  {
-                
                 if (!bugPath183.equals(currentBugPosition))
-                
                 {
                     bugPath184 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 183 ->  {
-                
                 if (!bugPath182.equals(currentBugPosition))
-                
                 {
                     bugPath183 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 182 ->  {
-                
                 if (!bugPath181.equals(currentBugPosition))
-                
                 {
                     bugPath182 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 181 ->  {
-                
                 if (!bugPath180.equals(currentBugPosition))
-                
                 {
                     bugPath181 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 180 ->  {
-                
                 if (!bugPath179.equals(currentBugPosition))
-                
                 {
                     bugPath180 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 179 ->  {
-                
                 if (!bugPath178.equals(currentBugPosition))
-                
                 {
                     bugPath179 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 178 ->  {
-                
                 if (!bugPath177.equals(currentBugPosition))
-                
                 {
                     bugPath178 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 177 ->  {
-                
                 if (!bugPath176.equals(currentBugPosition))
-                
                 {
                     bugPath177 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 176 ->  {
-                
                 if (!bugPath175.equals(currentBugPosition))
-                
                 {
                     bugPath176 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 175 ->  {
-                
                 if (!bugPath174.equals(currentBugPosition))
-                
                 {
                     bugPath175 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 174 ->  {
-                
                 if (!bugPath173.equals(currentBugPosition))
-                
                 {
                     bugPath174 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 173 ->  {
-                
                 if (!bugPath172.equals(currentBugPosition))
-                
                 {
                     bugPath173 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 172 ->  {
-                
                 if (!bugPath171.equals(currentBugPosition))
-                
                 {
                     bugPath172 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 171 ->  {
-                
                 if (!bugPath170.equals(currentBugPosition))
-                
                 {
                     bugPath171 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 170 ->  {
-                
                 if (!bugPath169.equals(currentBugPosition))
-                
                 {
                     bugPath170 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 169 ->  {
-                
                 if (!bugPath168.equals(currentBugPosition))
-                
                 {
                     bugPath169 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 168 ->  {
-                
                 if (!bugPath167.equals(currentBugPosition))
-                
                 {
                     bugPath168 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 167 ->  {
-                
                 if (!bugPath166.equals(currentBugPosition))
-                
                 {
                     bugPath167 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 166 ->  {
-                
                 if (!bugPath165.equals(currentBugPosition))
-                
                 {
                     bugPath166 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 165 ->  {
-                
                 if (!bugPath164.equals(currentBugPosition))
-                
                 {
                     bugPath165 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 164 ->  {
-                
                 if (!bugPath163.equals(currentBugPosition))
-                
                 {
                     bugPath164 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 163 ->  {
-                
                 if (!bugPath162.equals(currentBugPosition))
-                
                 {
                     bugPath163 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 162 ->  {
-                
                 if (!bugPath161.equals(currentBugPosition))
-                
                 {
                     bugPath162 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 161 ->  {
-                
                 if (!bugPath160.equals(currentBugPosition))
-                
                 {
                     bugPath161 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 160 ->  {
-                
                 if (!bugPath159.equals(currentBugPosition))
-                
                 {
                     bugPath160 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 159 ->  {
-                
                 if (!bugPath158.equals(currentBugPosition))
-                
                 {
                     bugPath159 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 158 ->  {
-                
                 if (!bugPath157.equals(currentBugPosition))
-                
                 {
                     bugPath158 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 157 ->  {
-                
                 if (!bugPath156.equals(currentBugPosition))
-                
                 {
                     bugPath157 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 156 ->  {
-                
                 if (!bugPath155.equals(currentBugPosition))
-                
                 {
                     bugPath156 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 155 ->  {
-                
                 if (!bugPath154.equals(currentBugPosition))
-                
                 {
                     bugPath155 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 154 ->  {
-                
                 if (!bugPath153.equals(currentBugPosition))
-                
                 {
                     bugPath154 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 153 ->  {
-                
                 if (!bugPath152.equals(currentBugPosition))
-                
                 {
                     bugPath153 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 152 ->  {
-                
                 if (!bugPath151.equals(currentBugPosition))
-                
                 {
                     bugPath152 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 151 ->  {
-                
                 if (!bugPath150.equals(currentBugPosition))
-                
                 {
                     bugPath151 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 150 ->  {
-                
                 if (!bugPath149.equals(currentBugPosition))
-                
                 {
                     bugPath150 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 149 ->  {
-                
                 if (!bugPath148.equals(currentBugPosition))
-                
                 {
                     bugPath149 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 148 ->  {
-                
                 if (!bugPath147.equals(currentBugPosition))
-                
                 {
                     bugPath148 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 147 ->  {
-                
                 if (!bugPath146.equals(currentBugPosition))
-                
                 {
                     bugPath147 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 146 ->  {
-                
                 if (!bugPath145.equals(currentBugPosition))
-                
                 {
                     bugPath146 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 145 ->  {
-                
                 if (!bugPath144.equals(currentBugPosition))
-                
                 {
                     bugPath145 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 144 ->  {
-                
                 if (!bugPath143.equals(currentBugPosition))
-                
                 {
                     bugPath144 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 143 ->  {
-                
                 if (!bugPath142.equals(currentBugPosition))
-                
                 {
                     bugPath143 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 142 ->  {
-                
                 if (!bugPath141.equals(currentBugPosition))
-                
                 {
                     bugPath142 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 141 ->  {
-                
                 if (!bugPath140.equals(currentBugPosition))
-                
                 {
                     bugPath141 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 140 ->  {
-                
                 if (!bugPath139.equals(currentBugPosition))
-                
                 {
                     bugPath140 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 139 ->  {
-                
                 if (!bugPath138.equals(currentBugPosition))
-                
                 {
                     bugPath139 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 138 ->  {
-                
                 if (!bugPath137.equals(currentBugPosition))
-                
                 {
                     bugPath138 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 137 ->  {
-                
                 if (!bugPath136.equals(currentBugPosition))
-                
                 {
                     bugPath137 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 136 ->  {
-                
                 if (!bugPath135.equals(currentBugPosition))
-                
                 {
                     bugPath136 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 135 ->  {
-                
                 if (!bugPath134.equals(currentBugPosition))
-                
                 {
                     bugPath135 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 134 ->  {
-                
                 if (!bugPath133.equals(currentBugPosition))
-                
                 {
                     bugPath134 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 133 ->  {
-                
                 if (!bugPath132.equals(currentBugPosition))
-                
                 {
                     bugPath133 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 132 ->  {
-                
                 if (!bugPath131.equals(currentBugPosition))
-                
                 {
                     bugPath132 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 131 ->  {
-                
                 if (!bugPath130.equals(currentBugPosition))
-                
                 {
                     bugPath131 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 130 ->  {
-                
                 if (!bugPath129.equals(currentBugPosition))
-                
                 {
                     bugPath130 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 129 ->  {
-                
                 if (!bugPath128.equals(currentBugPosition))
-                
                 {
                     bugPath129 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 128 ->  {
-                
                 if (!bugPath127.equals(currentBugPosition))
-                
                 {
                     bugPath128 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 127 ->  {
-                
                 if (!bugPath126.equals(currentBugPosition))
-                
                 {
                     bugPath127 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 126 ->  {
-                
                 if (!bugPath125.equals(currentBugPosition))
-                
                 {
                     bugPath126 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 125 ->  {
-                
                 if (!bugPath124.equals(currentBugPosition))
-                
                 {
                     bugPath125 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 124 ->  {
-                
                 if (!bugPath123.equals(currentBugPosition))
-                
                 {
                     bugPath124 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 123 ->  {
-                
                 if (!bugPath122.equals(currentBugPosition))
-                
                 {
                     bugPath123 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 122 ->  {
-                
                 if (!bugPath121.equals(currentBugPosition))
-                
                 {
                     bugPath122 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 121 ->  {
-                
                 if (!bugPath120.equals(currentBugPosition))
-                
                 {
                     bugPath121 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 120 ->  {
-                
                 if (!bugPath119.equals(currentBugPosition))
-                
                 {
                     bugPath120 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 119 ->  {
-                
                 if (!bugPath118.equals(currentBugPosition))
-                
                 {
                     bugPath119 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 118 ->  {
-                
                 if (!bugPath117.equals(currentBugPosition))
-                
                 {
                     bugPath118 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 117 ->  {
-                
                 if (!bugPath116.equals(currentBugPosition))
-                
                 {
                     bugPath117 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 116 ->  {
-                
                 if (!bugPath115.equals(currentBugPosition))
-                
                 {
                     bugPath116 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 115 ->  {
-                
                 if (!bugPath114.equals(currentBugPosition))
-                
                 {
                     bugPath115 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 114 ->  {
-                
                 if (!bugPath113.equals(currentBugPosition))
-                
                 {
                     bugPath114 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 113 ->  {
-                
                 if (!bugPath112.equals(currentBugPosition))
-                
                 {
                     bugPath113 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 112 ->  {
-                
                 if (!bugPath111.equals(currentBugPosition))
-                
                 {
                     bugPath112 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 111 ->  {
-                
                 if (!bugPath110.equals(currentBugPosition))
-                
                 {
                     bugPath111 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 110 ->  {
-                
                 if (!bugPath109.equals(currentBugPosition))
-                
                 {
                     bugPath110 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 109 ->  {
-                
                 if (!bugPath108.equals(currentBugPosition))
-                
                 {
                     bugPath109 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 108 ->  {
-                
                 if (!bugPath107.equals(currentBugPosition))
-                
                 {
                     bugPath108 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 107 ->  {
-                
                 if (!bugPath106.equals(currentBugPosition))
-                
                 {
                     bugPath107 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 106 ->  {
-                
                 if (!bugPath105.equals(currentBugPosition))
-                
                 {
                     bugPath106 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 105 ->  {
-                
                 if (!bugPath104.equals(currentBugPosition))
-                
                 {
                     bugPath105 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 104 ->  {
-                
                 if (!bugPath103.equals(currentBugPosition))
-                
                 {
                     bugPath104 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 103 ->  {
-                
                 if (!bugPath102.equals(currentBugPosition))
-                
                 {
                     bugPath103 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 102 ->  {
-                
                 if (!bugPath101.equals(currentBugPosition))
-                
                 {
                     bugPath102 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 101 ->  {
-                
                 if (!bugPath100.equals(currentBugPosition))
-                
                 {
                     bugPath101 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 100 ->  {
-                
                 if (!bugPath99.equals(currentBugPosition))
-                
                 {
                     bugPath100 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 99 ->  {
-                
                 if (!bugPath98.equals(currentBugPosition))
-                
                 {
                     bugPath99 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 98 ->  {
-                
                 if (!bugPath97.equals(currentBugPosition))
-                
                 {
                     bugPath98 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 97 ->  {
-                
                 if (!bugPath96.equals(currentBugPosition))
-                
                 {
                     bugPath97 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 96 ->  {
-                
                 if (!bugPath95.equals(currentBugPosition))
-                
                 {
                     bugPath96 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 95 ->  {
-                
                 if (!bugPath94.equals(currentBugPosition))
-                
                 {
                     bugPath95 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 94 ->  {
-                
                 if (!bugPath93.equals(currentBugPosition))
-                
                 {
                     bugPath94 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 93 ->  {
-                
                 if (!bugPath92.equals(currentBugPosition))
-                
                 {
                     bugPath93 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 92 ->  {
-                
                 if (!bugPath91.equals(currentBugPosition))
-                
                 {
                     bugPath92 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 91 ->  {
-                
                 if (!bugPath90.equals(currentBugPosition))
-                
                 {
                     bugPath91 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 90 ->  {
-                
                 if (!bugPath89.equals(currentBugPosition))
-                
                 {
                     bugPath90 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 89 ->  {
-                
                 if (!bugPath88.equals(currentBugPosition))
-                
                 {
                     bugPath89 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 88 ->  {
-                
                 if (!bugPath87.equals(currentBugPosition))
-                
                 {
                     bugPath88 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 87 ->  {
-                
                 if (!bugPath86.equals(currentBugPosition))
-                
                 {
                     bugPath87 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 86 ->  {
-                
                 if (!bugPath85.equals(currentBugPosition))
-                
                 {
                     bugPath86 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 85 ->  {
-                
                 if (!bugPath84.equals(currentBugPosition))
-                
                 {
                     bugPath85 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 84 ->  {
-                
                 if (!bugPath83.equals(currentBugPosition))
-                
                 {
                     bugPath84 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 83 ->  {
-                
                 if (!bugPath82.equals(currentBugPosition))
-                
                 {
                     bugPath83 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 82 ->  {
-                
                 if (!bugPath81.equals(currentBugPosition))
-                
                 {
                     bugPath82 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 81 ->  {
-                
                 if (!bugPath80.equals(currentBugPosition))
-                
                 {
                     bugPath81 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 80 ->  {
-                
                 if (!bugPath79.equals(currentBugPosition))
-                
                 {
                     bugPath80 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 79 ->  {
-                
                 if (!bugPath78.equals(currentBugPosition))
-                
                 {
                     bugPath79 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 78 ->  {
-                
                 if (!bugPath77.equals(currentBugPosition))
-                
                 {
                     bugPath78 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 77 ->  {
-                
                 if (!bugPath76.equals(currentBugPosition))
-                
                 {
                     bugPath77 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 76 ->  {
-                
                 if (!bugPath75.equals(currentBugPosition))
-                
                 {
                     bugPath76 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 75 ->  {
-                
                 if (!bugPath74.equals(currentBugPosition))
-                
                 {
                     bugPath75 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 74 ->  {
-                
                 if (!bugPath73.equals(currentBugPosition))
-                
                 {
                     bugPath74 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 73 ->  {
-                
                 if (!bugPath72.equals(currentBugPosition))
-                
                 {
                     bugPath73 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 72 ->  {
-                
                 if (!bugPath71.equals(currentBugPosition))
-                
                 {
                     bugPath72 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 71 ->  {
-                
                 if (!bugPath70.equals(currentBugPosition))
-                
                 {
                     bugPath71 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 70 ->  {
-                
                 if (!bugPath69.equals(currentBugPosition))
-                
                 {
                     bugPath70 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 69 ->  {
-                
                 if (!bugPath68.equals(currentBugPosition))
-                
                 {
                     bugPath69 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 68 ->  {
-                
                 if (!bugPath67.equals(currentBugPosition))
-                
                 {
                     bugPath68 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 67 ->  {
-                
                 if (!bugPath66.equals(currentBugPosition))
-                
                 {
                     bugPath67 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 66 ->  {
-                
                 if (!bugPath65.equals(currentBugPosition))
-                
                 {
                     bugPath66 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 65 ->  {
-                
                 if (!bugPath64.equals(currentBugPosition))
-                
                 {
                     bugPath65 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 64 ->  {
-                
                 if (!bugPath63.equals(currentBugPosition))
-                
                 {
                     bugPath64 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 63 ->  {
-                
                 if (!bugPath62.equals(currentBugPosition))
-                
                 {
                     bugPath63 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 62 ->  {
-                
                 if (!bugPath61.equals(currentBugPosition))
-                
                 {
                     bugPath62 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 61 ->  {
-                
                 if (!bugPath60.equals(currentBugPosition))
-                
                 {
                     bugPath61 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 60 ->  {
-                
                 if (!bugPath59.equals(currentBugPosition))
-                
                 {
                     bugPath60 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 59 ->  {
-                
                 if (!bugPath58.equals(currentBugPosition))
-                
                 {
                     bugPath59 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 58 ->  {
-                
                 if (!bugPath57.equals(currentBugPosition))
-                
                 {
                     bugPath58 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 57 ->  {
-                
                 if (!bugPath56.equals(currentBugPosition))
-                
                 {
                     bugPath57 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 56 ->  {
-                
                 if (!bugPath55.equals(currentBugPosition))
-                
                 {
                     bugPath56 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 55 ->  {
-                
                 if (!bugPath54.equals(currentBugPosition))
-                
                 {
                     bugPath55 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 54 ->  {
-                
                 if (!bugPath53.equals(currentBugPosition))
-                
                 {
                     bugPath54 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 53 ->  {
-                
                 if (!bugPath52.equals(currentBugPosition))
-                
                 {
                     bugPath53 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 52 ->  {
-                
                 if (!bugPath51.equals(currentBugPosition))
-                
                 {
                     bugPath52 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 51 ->  {
-                
                 if (!bugPath50.equals(currentBugPosition))
-                
                 {
                     bugPath51 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 50 ->  {
-                
                 if (!bugPath49.equals(currentBugPosition))
-                
                 {
                     bugPath50 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 49 ->  {
-                
                 if (!bugPath48.equals(currentBugPosition))
-                
                 {
                     bugPath49 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 48 ->  {
-                
                 if (!bugPath47.equals(currentBugPosition))
-                
                 {
                     bugPath48 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 47 ->  {
-                
                 if (!bugPath46.equals(currentBugPosition))
-                
                 {
                     bugPath47 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 46 ->  {
-                
                 if (!bugPath45.equals(currentBugPosition))
-                
                 {
                     bugPath46 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 45 ->  {
-                
                 if (!bugPath44.equals(currentBugPosition))
-                
                 {
                     bugPath45 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 44 ->  {
-                
                 if (!bugPath43.equals(currentBugPosition))
-                
                 {
                     bugPath44 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 43 ->  {
-                
                 if (!bugPath42.equals(currentBugPosition))
-                
                 {
                     bugPath43 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 42 ->  {
-                
                 if (!bugPath41.equals(currentBugPosition))
-                
                 {
                     bugPath42 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 41 ->  {
-                
                 if (!bugPath40.equals(currentBugPosition))
-                
                 {
                     bugPath41 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 40 ->  {
-                
                 if (!bugPath39.equals(currentBugPosition))
-                
                 {
                     bugPath40 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 39 ->  {
-                
                 if (!bugPath38.equals(currentBugPosition))
-                
                 {
                     bugPath39 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 38 ->  {
-                
                 if (!bugPath37.equals(currentBugPosition))
-                
                 {
                     bugPath38 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 37 ->  {
-                
                 if (!bugPath36.equals(currentBugPosition))
-                
                 {
                     bugPath37 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 36 ->  {
-                
                 if (!bugPath35.equals(currentBugPosition))
-                
                 {
                     bugPath36 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 35 ->  {
-                
                 if (!bugPath34.equals(currentBugPosition))
-                
                 {
                     bugPath35 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 34 ->  {
-                
                 if (!bugPath33.equals(currentBugPosition))
-                
                 {
                     bugPath34 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 33 ->  {
-                
                 if (!bugPath32.equals(currentBugPosition))
-                
                 {
                     bugPath33 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 32 ->  {
-                
                 if (!bugPath31.equals(currentBugPosition))
-                
                 {
                     bugPath32 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 31 ->  {
-                
                 if (!bugPath30.equals(currentBugPosition))
-                
                 {
                     bugPath31 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 30 ->  {
-                
                 if (!bugPath29.equals(currentBugPosition))
-                
                 {
                     bugPath30 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 29 ->  {
-                
                 if (!bugPath28.equals(currentBugPosition))
-                
                 {
                     bugPath29 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 28 ->  {
-                
                 if (!bugPath27.equals(currentBugPosition))
-                
                 {
                     bugPath28 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 27 ->  {
-                
                 if (!bugPath26.equals(currentBugPosition))
-                
                 {
                     bugPath27 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 26 ->  {
-                
                 if (!bugPath25.equals(currentBugPosition))
-                
                 {
                     bugPath26 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 25 ->  {
-                
                 if (!bugPath24.equals(currentBugPosition))
-                
                 {
                     bugPath25 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 24 ->  {
-                
                 if (!bugPath23.equals(currentBugPosition))
-                
                 {
                     bugPath24 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 23 ->  {
-                
                 if (!bugPath22.equals(currentBugPosition))
-                
                 {
                     bugPath23 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 22 ->  {
-                
                 if (!bugPath21.equals(currentBugPosition))
-                
                 {
                     bugPath22 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 21 ->  {
-                
                 if (!bugPath20.equals(currentBugPosition))
-                
                 {
                     bugPath21 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 20 ->  {
-                
                 if (!bugPath19.equals(currentBugPosition))
-                
                 {
                     bugPath20 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 19 ->  {
-                
                 if (!bugPath18.equals(currentBugPosition))
-                
                 {
                     bugPath19 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 18 ->  {
-                
                 if (!bugPath17.equals(currentBugPosition))
-                
                 {
                     bugPath18 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 17 ->  {
-                
                 if (!bugPath16.equals(currentBugPosition))
-                
                 {
                     bugPath17 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 16 ->  {
-                
                 if (!bugPath15.equals(currentBugPosition))
-                
                 {
                     bugPath16 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 15 ->  {
-                
                 if (!bugPath14.equals(currentBugPosition))
-                
                 {
                     bugPath15 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 14 ->  {
-                
                 if (!bugPath13.equals(currentBugPosition))
-                
                 {
                     bugPath14 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 13 ->  {
-                
                 if (!bugPath12.equals(currentBugPosition))
-                
                 {
                     bugPath13 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 12 ->  {
-                
                 if (!bugPath11.equals(currentBugPosition))
-                
                 {
                     bugPath12 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 11 ->  {
-                
                 if (!bugPath10.equals(currentBugPosition))
-                
                 {
                     bugPath11 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 10 ->  {
-                
                 if (!bugPath9.equals(currentBugPosition))
-                
                 {
                     bugPath10 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 9 ->  {
-                
                 if (!bugPath8.equals(currentBugPosition))
-                
                 {
                     bugPath9 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 8 ->  {
-                
                 if (!bugPath7.equals(currentBugPosition))
-                
                 {
                     bugPath8 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 7 ->  {
-                
                 if (!bugPath6.equals(currentBugPosition))
-                
                 {
                     bugPath7 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 6 ->  {
-                
                 if (!bugPath5.equals(currentBugPosition))
-                
                 {
                     bugPath6 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 5 ->  {
-                
                 if (!bugPath4.equals(currentBugPosition))
-                
                 {
                     bugPath5 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 4 ->  {
-                
                 if (!bugPath3.equals(currentBugPosition))
-                
                 {
                     bugPath4 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 3 ->  {
-                
                 if (!bugPath2.equals(currentBugPosition))
-                
                 {
                     bugPath3 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 2 ->  {
-                
                 if (!bugPath1.equals(currentBugPosition))
-                
                 {
                     bugPath2 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 1 ->  {
-                
                 if (!bugPath0.equals(currentBugPosition))
-                
                 {
                     bugPath1 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             case 0 ->  {
-                
                 {
                     bugPath0 = currentBugPosition;
-                    
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    
-
                     pathLength++;
                 }
             }
-            
             default -> { assert(pathLength <= 500); }
         }
     }

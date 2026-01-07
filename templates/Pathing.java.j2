@@ -3,8 +3,11 @@ import battlecode.common.*;
 
 public class {{ robotName }}Pathing extends BaseRobot {
 
-    {% set PATHING_ITERS = 10 %}
-    {% set MAX_PATH_BACKUP = 50 * PATHING_ITERS %}
+    {% set BFS_ITERS = 2 %}
+    {% set MAX_PATH_BACKUP = 50 * 10 %}
+    {% set MIDDLE_OFFSET = intDiv(VISION_WIDTH, 2) %}
+    {% set BOTTOM_MASK_ROWS = 7 %}
+    {% set BOTTOM_MASK_BITS = BOTTOM_MASK_ROWS * VISION_WIDTH %}
 
     public static MapLocation currentTarget;
 
@@ -22,6 +25,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
     {% endfor %}
 
     
+    // Current simulation position
     public static MapLocation currentBugPosition = null;
     public static Direction currentBugDirection = null;
     
@@ -62,20 +66,150 @@ public class {{ robotName }}Pathing extends BaseRobot {
             {% endfor %}
         }
 
-        // Really just a shrek way, before we add the BFS code
-        findNextBugPosition: {
-            {% for i in range(MAX_PATH_BACKUP-1, -1, -1) %}
+        // Stores the visited BFS nodes in masks
+        // Our largest grid is 11x11=121
+        long localMask0 = 0;
+        long localMask1 = 0;
+        int index = ((currentBugPosition.y - (myloc.y - {{QUAD_SIZE-1}})) * {{VISION_WIDTH}})
+                   + (currentBugPosition.x - (myloc.x - {{QUAD_SIZE-1}}));
+        if (index >= {{ BOTTOM_MASK_BITS }}) {
+            localMask1 = 1L << (index - {{ BOTTOM_MASK_BITS }});
+        } else {
+            localMask0 = 1L << index;
+        }
+        
 
-            if(pathLength > {{ i }} && bugPath{{ i }} != null && myloc.distanceSquaredTo(bugPath{{ i }}) <= 2) {
-                Direction dir = myloc.directionTo(bugPath{{ i }});
-                if(rc.canMove(dir)) {
-                    move(dir);
-                    break findNextBugPosition;
-                }
+        {# Combine all wall+ruin rows into a list #}
+        {% set all_rows = [] %}
+        {% for i in range(VISION_WIDTH) %}
+            {% set _ = all_rows.append(robotName ~ 'Vision.localWall' ~ i) %}
+        {% endfor %}
+
+        // Compute passible masks
+
+        {% set BITS_PER_LONG = 64 %}
+        {% set total_bits = all_rows|length * VISION_WIDTH %}
+        {% set num_longs = (intDiv(total_bits, BITS_PER_LONG)) + 1 %}
+
+        {# Split into multiple longs dynamically #}
+        {% for l in range(num_longs) %}
+            {%- set terms = [] %}
+            {%- for r in range(all_rows|length) %}
+                {%- set shift = r * VISION_WIDTH - l * BITS_PER_LONG %}
+                {%- if shift >= 0 and shift < BITS_PER_LONG %}
+                    {%- set _ = terms.append('((long)(' ~ all_rows[r] ~ ') << ' ~ shift ~ ')') %}
+                {%- endif %}
+            {%- endfor %}
+            long passible{{ l }} = ~( {{ terms | join(' | ') }} ) | localMask{{ l }};
+        {% endfor %}
+
+        {%- for dx in range(-1, 2) %}
+        {%- for dy in range(-1, 2) %}
+        int dist{{dx+1}}{{dy+1}} = 10000;
+        {% endfor %}
+        {% endfor %}
+
+        long loverflow = 0x7fbfdfeff7fbfdfeL;
+        long roverflow = 0x3fdfeff7fbfdfeffL;
+
+        bfsLoop: {
+            long temp;
+            long new0, new1, next0,next1;
+            {% for dx in range(-1, 2) %}
+            {% for dy in range(-1, 2) %}
+            int bitIndex{{ dx+1 }}{{ dy+1 }};
+            long bitMask{{ dx+1 }}{{ dy+1 }};
+            {% endfor %}
+            {% endfor %}
+            {% for iter in range(BFS_ITERS) %}
+            {# Expand in 8 directions with overflow masks #}
+            temp = localMask0;
+
+            // Horizontal shifts with overflow masks
+            next0 = localMask0 | ((localMask0 << 1) & roverflow) | ((localMask0 >>> 1) & loverflow);
+            next1 = localMask1 | ((localMask1 << 1) & roverflow) | ((localMask1 >>> 1) & loverflow);
+
+            // Vertical shifts
+            localMask0 = (next0 | (next0 << {{ VISION_WIDTH }}) | (next0 >>> {{ VISION_WIDTH }}) | (next1 << {{ VISION_WIDTH * (BOTTOM_MASK_ROWS - 1) }})) & passible0;
+            localMask1 = (next1 | (next1 << {{ VISION_WIDTH }}) | (next1 >>> {{ VISION_WIDTH }}) | (temp >>> {{ VISION_WIDTH * (BOTTOM_MASK_ROWS - 1) }})) & passible1;
+
+            {# Compute newly reached tiles #}
+            new0 = localMask0 & ~temp;
+            new1 = localMask1 & ~next1;  // note: next1 was based on old localMask1
+
+            {# Break if BFS finished #}
+            if (new0 == 0 && new1 == 0) break bfsLoop;
+
+            {# Update distances for all 3x3 central tiles #}
+            {% for dx in range(-1, 2) %}
+            {% for dy in range(-1, 2) %}
+            bitIndex{{ dx+1 }}{{ dy+1 }} = ({{ dy+MIDDLE_OFFSET }}) * {{ VISION_WIDTH }} + ({{ dx+MIDDLE_OFFSET }});
+            bitMask{{ dx+1 }}{{ dy+1 }} = 1L << bitIndex{{ dx+1 }}{{ dy+1 }};
+            if ((new0 & bitMask{{ dx+1 }}{{ dy+1 }}) != 0 || (new1 & bitMask{{ dx+1 }}{{ dy+1 }}) != 0) {
+                dist{{ dx+1 }}{{ dy+1 }} = Math.min(dist{{ dx+1 }}{{ dy+1 }}, {{ iter }} + 1);
             }
+            {% endfor %}
+            {% endfor %}
             {% endfor %}
         }
 
+
+        {% set dirY = [1, 1, 0, -1, -1, -1,  0,  1, 0] %}
+        {% set dirX = [0, 1, 1,  1,  0, -1, -1, -1, 0] %}
+        Direction bestDir = null;
+        Direction backupDir = null;
+        int bestPenalty = 10000000;
+        int bestDist = 10000000;
+        int bestBugDist = 10000000;
+        int centerBugDist = myloc.distanceSquaredTo(currentBugPosition);
+
+        {% for i in range(8) %}
+        {% set dir = directions[i] %}
+        {
+            boolean canMove = rc.canMove({{ dir }});
+            MapLocation nloc = myloc.add({{dir}});
+            int bugDist = nloc.distanceSquaredTo(currentBugPosition);
+            boolean shouldUpdate = false;
+            updateLabel: {
+                if (!canMove) break updateLabel;
+                backupDir = {{dir}};
+
+                // Only consider locations that improve the distance, to avoid cycles.
+                if (dist{{dirX[i]+1}}{{dirY[i]+1}} > dist{{1}}{{1}}) break updateLabel;
+                if (dist{{dirX[i]+1}}{{dirY[i]+1}} == dist{{1}}{{1}} && bugDist >= centerBugDist) break updateLabel;
+
+                // Choose the location with lower BFS distance.
+                if (dist{{dirX[i]+1}}{{dirY[i]+1}} < bestDist) {
+                    shouldUpdate = true;
+                    break updateLabel;
+                }
+
+                // Choose the location with lower Bug distance.
+                if (bugDist != bestBugDist) {
+                    shouldUpdate = bugDist < bestBugDist;
+                    break updateLabel;
+                }
+            }
+
+            
+            Direction dir = {{dir}};
+            int dist = dist{{dirX[i]+1}}{{dirY[i]+1}};
+            if (shouldUpdate) {
+                bestDir = {{dir}};
+                bestDist = dist{{dirX[i]+1}}{{dirY[i]+1}};
+                bestBugDist = bugDist;
+            }
+        }
+        {% endfor %}
+        
+        if (bestDir != null && bestDir != Direction.CENTER) {
+            move(bestDir);
+        }
+        
+        // No good moves, resort to backupMove
+        else if (backupDir != null) {
+            move(backupDir);
+        }
         
     }
 
@@ -244,13 +378,13 @@ public class {{ robotName }}Pathing extends BaseRobot {
 
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
-
+    
         {% if baby %}
         if(rc.canSenseLocation(loc)) {
             MapInfo mi = rc.senseMapInfo(loc);
             return (mi.isPassable() || loc.equals(currentTarget));
         } else {
-            return true; // TODO: This is not really that great. We can use info in BabyVision
+            return !BabyVision.isSeenWall(loc);
         }
         {% else %}
 
@@ -263,7 +397,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 switch (dy) {
                 {%- for ny in range(-5, 6) %}
                     {%- if (nx, ny) in visible25 %}
-                    case {{ ny }}:  return PapaVision.dirtCount{{ visible25[(nx,ny)].id }} > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case {{ ny }}:  return {{ robotName }}Vision.dirtCount{{ visible25[(nx,ny)].id }} > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
                     {%- endif %}
                 {%- endfor %}
                 }
@@ -280,7 +414,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
         currentBugPosition = null;
         findCurrentBugPosition: {
             switch (pathLength - 1) {
-                {% for i in range(MAX_PATH_BACKUP - 1, -1, -1) %}
+                {%- for i in range(MAX_PATH_BACKUP - 1, -1, -1) %}
                 case {{i}}: {
                     if (bugPath{{i}}.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
                         currentBugPosition = bugPath{{i}};
@@ -300,21 +434,20 @@ public class {{ robotName }}Pathing extends BaseRobot {
 
     public static void appendCurrentPosition() throws GameActionException {
         switch (pathLength) {
-            {% for length in range(MAX_PATH_BACKUP - 1, -1, -1) %}
+            {%- for length in range(MAX_PATH_BACKUP - 1, -1, -1) %}
             case {{length}} ->  {
-                {% if length != 0 %}
+                {%- if length != 0 %}
                 if (!bugPath{{length-1}}.equals(currentBugPosition))
-                {% endif %}
+                {%- endif %}
                 {
                     bugPath{{length}} = currentBugPosition;
-                    {% if not prod %}
+                    {%- if not prod %}
                     rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    {% endif %}
-
+                    {%- endif %}
                     pathLength++;
                 }
             }
-            {% endfor %}
+            {%- endfor %}
             default -> { assert(pathLength <= {{MAX_PATH_BACKUP}}); }
         }
     }

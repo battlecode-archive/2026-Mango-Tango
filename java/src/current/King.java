@@ -61,6 +61,8 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
         MapInfo[] infos = rc.senseNearbyMapInfos();
         MapLocation loc = infos[FastMath.rand256() % infos.length].getMapLocation();
+        //PapaVision.printWalls();
+        rc.setIndicatorDot(loc, 0, PapaVision.isSeenWall(loc) ? 255 : 0, PapaVision.isSeenWall(loc) ? 255 : 100);
         if(rc.canBuildRat(loc)) rc.buildRat(loc);
     }
 

@@ -96,7 +96,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
     
     private static void updateGlobalVisionLo(int topY) {
-        int shift = 60 - rc.getLocation().x - {{ QUAD_SIZE-1 }};
+        int shift = {{ 60 - QUAD_SIZE+2 }} - rc.getLocation().x;
         switch(topY) {
             {% for ny in range(0, 31)%}
             case {{ ny }}:
@@ -104,6 +104,10 @@ public class {{ robotName }}Vision extends BaseRobot {
                 {%- if (ny-dy >= 0) and (ny-dy < 60) %} {# Ensures we only add stuff inside the map #}
                 seen{{ ny-dy }} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
                 wall{{ ny-dy }} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
+                {%- if baby %} {# Add seen things and walls to local vision, mostly for pathfinder #}
+                localSeen{{ dy }} |= (shift >= 0) ? seen{{ ny-dy }} >>> shift : seen{{ ny-dy }} << -shift;
+                localWall{{ dy }} |= (shift >= 0) ? wall{{ ny-dy }} >>> shift : wall{{ ny-dy }} << -shift;
+                {% endif %}
                 {%- endif %}
             {%- endfor%}
             break;
@@ -112,7 +116,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
 
     private static void updateGlobalVisionHi(int topY) {
-        int shift = 60 - rc.getLocation().x - {{ QUAD_SIZE-1 }};
+        int shift = {{ 60 - QUAD_SIZE+2 }} - rc.getLocation().x;
         switch(topY) {
             {% for ny in range(31, 60 + QUAD_SIZE)%}
             case {{ ny }}:
@@ -128,19 +132,22 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
 
     public static boolean isSeenWall(MapLocation loc) {
-
-        /*switch(loc.y) {
+        int shift = W-loc.x-1;
+        //System.out.println(shift + ", " + (60 - loc.y - 1));
+        switch(60 - loc.y - 1) {
             {% for ny in range(60) %}
-            case ny:
-            seen
+            case {{ ny }}:
+            //return (((seen{{ ny }} >>> shift) & 1) > 0) || !(((wall{{ ny }} >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
+            return (((wall{{ 60-ny-1 }} >>> shift) & 1) > 0);
             {% endfor %}
-        }*/
+        }
         return false;
     }
 
     public static void printWalls() {
         {% for ny in range(60) %}
-            System.out.println(String.format("%60s", Long.toBinaryString(wall{{ 60- ny-1 }})).replace(' ', '0'));
+            System.out.println({{ ny }} + ": " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
         {% endfor %}
     }
 

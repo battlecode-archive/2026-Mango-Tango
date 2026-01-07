@@ -2090,7 +2090,7 @@ public class PapaVision extends BaseRobot {
     }
     
     private static void updateGlobalVisionLo(int topY) {
-        int shift = 60 - rc.getLocation().x - 5;
+        int shift = 56 - rc.getLocation().x;
         switch(topY) {
             
             case 0: 
@@ -2762,7 +2762,7 @@ public class PapaVision extends BaseRobot {
     }
 
     private static void updateGlobalVisionHi(int topY) {
-        int shift = 60 - rc.getLocation().x - 5;
+        int shift = 56 - rc.getLocation().x;
         switch(topY) {
             
             case 31: 
@@ -3602,314 +3602,435 @@ public class PapaVision extends BaseRobot {
     }
 
     public static boolean isSeenWall(MapLocation loc) {
-
-        /*switch(loc.y) {
+        int shift = W-loc.x-1;
+        //System.out.println(shift + ", " + (60 - loc.y - 1));
+        switch(60 - loc.y - 1) {
             
-            case ny:
-            seen
+            case 0:
+            //return (((seen0 >>> shift) & 1) > 0) || !(((wall0 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
+            return (((wall59 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 1:
+            //return (((seen1 >>> shift) & 1) > 0) || !(((wall1 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
+            return (((wall58 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 2:
+            //return (((seen2 >>> shift) & 1) > 0) || !(((wall2 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
+            return (((wall57 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 3:
+            //return (((seen3 >>> shift) & 1) > 0) || !(((wall3 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
+            return (((wall56 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 4:
+            //return (((seen4 >>> shift) & 1) > 0) || !(((wall4 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
+            return (((wall55 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 5:
+            //return (((seen5 >>> shift) & 1) > 0) || !(((wall5 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
+            return (((wall54 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 6:
+            //return (((seen6 >>> shift) & 1) > 0) || !(((wall6 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
+            return (((wall53 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 7:
+            //return (((seen7 >>> shift) & 1) > 0) || !(((wall7 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
+            return (((wall52 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 8:
+            //return (((seen8 >>> shift) & 1) > 0) || !(((wall8 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
+            return (((wall51 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 9:
+            //return (((seen9 >>> shift) & 1) > 0) || !(((wall9 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
+            return (((wall50 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 10:
+            //return (((seen10 >>> shift) & 1) > 0) || !(((wall10 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
+            return (((wall49 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 11:
+            //return (((seen11 >>> shift) & 1) > 0) || !(((wall11 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
+            return (((wall48 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 12:
+            //return (((seen12 >>> shift) & 1) > 0) || !(((wall12 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
+            return (((wall47 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 13:
+            //return (((seen13 >>> shift) & 1) > 0) || !(((wall13 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
+            return (((wall46 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 14:
+            //return (((seen14 >>> shift) & 1) > 0) || !(((wall14 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
+            return (((wall45 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 15:
+            //return (((seen15 >>> shift) & 1) > 0) || !(((wall15 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
+            return (((wall44 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 16:
+            //return (((seen16 >>> shift) & 1) > 0) || !(((wall16 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
+            return (((wall43 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 17:
+            //return (((seen17 >>> shift) & 1) > 0) || !(((wall17 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
+            return (((wall42 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 18:
+            //return (((seen18 >>> shift) & 1) > 0) || !(((wall18 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
+            return (((wall41 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 19:
+            //return (((seen19 >>> shift) & 1) > 0) || !(((wall19 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
+            return (((wall40 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 20:
+            //return (((seen20 >>> shift) & 1) > 0) || !(((wall20 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
+            return (((wall39 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 21:
+            //return (((seen21 >>> shift) & 1) > 0) || !(((wall21 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
+            return (((wall38 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 22:
+            //return (((seen22 >>> shift) & 1) > 0) || !(((wall22 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
+            return (((wall37 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 23:
+            //return (((seen23 >>> shift) & 1) > 0) || !(((wall23 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
+            return (((wall36 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 24:
+            //return (((seen24 >>> shift) & 1) > 0) || !(((wall24 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
+            return (((wall35 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 25:
+            //return (((seen25 >>> shift) & 1) > 0) || !(((wall25 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
+            return (((wall34 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 26:
+            //return (((seen26 >>> shift) & 1) > 0) || !(((wall26 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
+            return (((wall33 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 27:
+            //return (((seen27 >>> shift) & 1) > 0) || !(((wall27 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
+            return (((wall32 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 28:
+            //return (((seen28 >>> shift) & 1) > 0) || !(((wall28 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
+            return (((wall31 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 29:
+            //return (((seen29 >>> shift) & 1) > 0) || !(((wall29 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
+            return (((wall30 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 30:
+            //return (((seen30 >>> shift) & 1) > 0) || !(((wall30 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
+            return (((wall29 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 31:
+            //return (((seen31 >>> shift) & 1) > 0) || !(((wall31 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
+            return (((wall28 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 32:
+            //return (((seen32 >>> shift) & 1) > 0) || !(((wall32 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
+            return (((wall27 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 33:
+            //return (((seen33 >>> shift) & 1) > 0) || !(((wall33 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
+            return (((wall26 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 34:
+            //return (((seen34 >>> shift) & 1) > 0) || !(((wall34 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
+            return (((wall25 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 35:
+            //return (((seen35 >>> shift) & 1) > 0) || !(((wall35 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
+            return (((wall24 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 36:
+            //return (((seen36 >>> shift) & 1) > 0) || !(((wall36 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
+            return (((wall23 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 37:
+            //return (((seen37 >>> shift) & 1) > 0) || !(((wall37 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
+            return (((wall22 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 38:
+            //return (((seen38 >>> shift) & 1) > 0) || !(((wall38 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
+            return (((wall21 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 39:
+            //return (((seen39 >>> shift) & 1) > 0) || !(((wall39 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
+            return (((wall20 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 40:
+            //return (((seen40 >>> shift) & 1) > 0) || !(((wall40 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
+            return (((wall19 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 41:
+            //return (((seen41 >>> shift) & 1) > 0) || !(((wall41 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
+            return (((wall18 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 42:
+            //return (((seen42 >>> shift) & 1) > 0) || !(((wall42 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
+            return (((wall17 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 43:
+            //return (((seen43 >>> shift) & 1) > 0) || !(((wall43 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
+            return (((wall16 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 44:
+            //return (((seen44 >>> shift) & 1) > 0) || !(((wall44 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
+            return (((wall15 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 45:
+            //return (((seen45 >>> shift) & 1) > 0) || !(((wall45 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
+            return (((wall14 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 46:
+            //return (((seen46 >>> shift) & 1) > 0) || !(((wall46 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
+            return (((wall13 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 47:
+            //return (((seen47 >>> shift) & 1) > 0) || !(((wall47 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
+            return (((wall12 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 48:
+            //return (((seen48 >>> shift) & 1) > 0) || !(((wall48 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
+            return (((wall11 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 49:
+            //return (((seen49 >>> shift) & 1) > 0) || !(((wall49 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
+            return (((wall10 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 50:
+            //return (((seen50 >>> shift) & 1) > 0) || !(((wall50 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
+            return (((wall9 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 51:
+            //return (((seen51 >>> shift) & 1) > 0) || !(((wall51 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
+            return (((wall8 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 52:
+            //return (((seen52 >>> shift) & 1) > 0) || !(((wall52 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
+            return (((wall7 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 53:
+            //return (((seen53 >>> shift) & 1) > 0) || !(((wall53 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
+            return (((wall6 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 54:
+            //return (((seen54 >>> shift) & 1) > 0) || !(((wall54 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
+            return (((wall5 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 55:
+            //return (((seen55 >>> shift) & 1) > 0) || !(((wall55 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
+            return (((wall4 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 56:
+            //return (((seen56 >>> shift) & 1) > 0) || !(((wall56 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
+            return (((wall3 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 57:
+            //return (((seen57 >>> shift) & 1) > 0) || !(((wall57 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
+            return (((wall2 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 58:
+            //return (((seen58 >>> shift) & 1) > 0) || !(((wall58 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
+            return (((wall1 >>> shift) & 1) > 0);
             
-            case ny:
-            seen
+            case 59:
+            //return (((seen59 >>> shift) & 1) > 0) || !(((wall59 >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
+            return (((wall0 >>> shift) & 1) > 0);
             
-        }*/
+        }
         return false;
     }
 
     public static void printWalls() {
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
+            System.out.println(0 + ": " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
+            System.out.println(1 + ": " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
+            System.out.println(2 + ": " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
+            System.out.println(3 + ": " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
+            System.out.println(4 + ": " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
+            System.out.println(5 + ": " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
+            System.out.println(6 + ": " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
+            System.out.println(7 + ": " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
+            System.out.println(8 + ": " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
+            System.out.println(9 + ": " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
+            System.out.println(10 + ": " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
+            System.out.println(11 + ": " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
+            System.out.println(12 + ": " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
+            System.out.println(13 + ": " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
+            System.out.println(14 + ": " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
+            System.out.println(15 + ": " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
+            System.out.println(16 + ": " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
+            System.out.println(17 + ": " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
+            System.out.println(18 + ": " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
+            System.out.println(19 + ": " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
+            System.out.println(20 + ": " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
+            System.out.println(21 + ": " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
+            System.out.println(22 + ": " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
+            System.out.println(23 + ": " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
+            System.out.println(24 + ": " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
+            System.out.println(25 + ": " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
+            System.out.println(26 + ": " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
+            System.out.println(27 + ": " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
+            System.out.println(28 + ": " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
+            System.out.println(29 + ": " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
+            System.out.println(30 + ": " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
+            System.out.println(31 + ": " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
+            System.out.println(32 + ": " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
+            System.out.println(33 + ": " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
+            System.out.println(34 + ": " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
+            System.out.println(35 + ": " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
+            System.out.println(36 + ": " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
+            System.out.println(37 + ": " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
+            System.out.println(38 + ": " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
+            System.out.println(39 + ": " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
+            System.out.println(40 + ": " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
+            System.out.println(41 + ": " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
+            System.out.println(42 + ": " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
+            System.out.println(43 + ": " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
+            System.out.println(44 + ": " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
+            System.out.println(45 + ": " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
+            System.out.println(46 + ": " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
+            System.out.println(47 + ": " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
+            System.out.println(48 + ": " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
+            System.out.println(49 + ": " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
+            System.out.println(50 + ": " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
+            System.out.println(51 + ": " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
+            System.out.println(52 + ": " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
+            System.out.println(53 + ": " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
+            System.out.println(54 + ": " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
+            System.out.println(55 + ": " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
+            System.out.println(56 + ": " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
+            System.out.println(57 + ": " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
+            System.out.println(58 + ": " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
         
-            System.out.println(String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
+            System.out.println(59 + ": " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
         
     }
 
