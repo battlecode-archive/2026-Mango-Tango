@@ -9,6 +9,8 @@ public class BaseRobot {
     static Team team;
     static Team opponent;
 
+    public static MapLocation target;
+
     public static void init(RobotController rc) {
         BaseRobot.rc = rc;
         H = rc.getMapHeight(); W = rc.getMapWidth();
@@ -18,24 +20,28 @@ public class BaseRobot {
         FastMath.init();
     }
 
-    // This is really just temporary while, teh devs fix attack bugs
-    public static boolean canAttack(MapLocation loc) throws GameActionException {
-        if(!rc.canAttack(loc)) return false;
-        if(rc.getType() == UnitType.BABY_RAT && rc.getLocation().distanceSquaredTo(loc) > 5) return false;
-        rc.setIndicatorDot(loc, 255, 0,255);
-        //if(rc.getLocation().distanceSquaredTo(loc))
-        return true;
+    static public void tryAttackEnemyKing() throws GameActionException {
+        for(RobotInfo r : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, rc.getTeam().opponent())) {
+            if(r.getType() == UnitType.RAT_KING) {
+                target = r.location;
+                if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(target));
+                MapLocation loc = rc.getLocation().add(rc.getLocation().directionTo(target));
+                rc.setIndicatorDot(loc, 255, 0,255);
+                if(rc.canAttack(loc)) rc.attack(loc);
+                BabyPathing.pathTo(target);
+            }
+        }
     }
 
-    /*
-        Takes in the center location of a cat and tries to attack the nearest location of it
-    */
-    public static boolean tryAttackRatKing(MapLocation loc) throws GameActionException {
-        MapLocation nearestLoc = loc.add(loc.directionTo(rc.getLocation()));
-        if(!rc.canAttack(nearestLoc)) return false;
-        if(rc.getType() == UnitType.BABY_RAT && rc.getLocation().distanceSquaredTo(nearestLoc) > 2) return false;
-        rc.setIndicatorDot(loc, 255, 0,255);
-        //if(rc.getLocation().distanceSquaredTo(loc))
-        return true;
+    public static void tryExplore() throws GameActionException {
+
+        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
+        if(target == null || target.distanceSquaredTo(rc.getLocation()) < 10) {
+            target = Explore.getExploreTarget();
+        }
+        rc.setIndicatorDot(target, 0, 255, 0);
+
+        if(rc.getType() == UnitType.RAT_KING) PapaPathing.pathTo(target);
+        else BabyPathing.pathTo(target);
     }
 }

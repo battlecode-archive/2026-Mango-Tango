@@ -616,7 +616,7 @@ public class PapaPathing extends BaseRobot {
 
         if(bestDir == null) bestDir = rc.getLocation().directionTo(currentBugPosition); // I can't think of case when this is true
 
-
+        //if(!rc.canSenseLocation(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
         if(canMoveNow(bestDir)) {
             move(bestDir);
             return;
@@ -949,7 +949,7 @@ public class PapaPathing extends BaseRobot {
             int rDist = currentTarget.distanceSquaredTo(locR);
 
             // TODO: should we set currentBugDirection in here?
-            if (lDist < rDist) {
+            if(lDist < rDist) {
                 clockwise = false;
             } else {
                 clockwise = true;
@@ -958,8 +958,10 @@ public class PapaPathing extends BaseRobot {
 
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
-        if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-            if (rc.onTheMap(newLoc)) {
+         // TODO: This should be dirtadjacent from PapaVision
+        if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+        
+            if(rc.onTheMap(newLoc)) {
                 if (canMove(newLoc)) {
                     currentLoc = newLoc;
                 }
@@ -978,9 +980,8 @@ public class PapaPathing extends BaseRobot {
                 
             leftLoop: {
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -999,9 +1000,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1020,9 +1020,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1041,9 +1040,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1062,9 +1060,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1083,9 +1080,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1104,9 +1100,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1125,9 +1120,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1152,9 +1146,8 @@ public class PapaPathing extends BaseRobot {
                 
             leftLoop: {
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1173,9 +1166,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1194,9 +1186,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1215,9 +1206,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1236,9 +1226,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1257,9 +1246,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1278,9 +1266,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1299,9 +1286,8 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
+                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;

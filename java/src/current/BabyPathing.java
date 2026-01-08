@@ -616,7 +616,7 @@ public class BabyPathing extends BaseRobot {
 
         if(bestDir == null) bestDir = rc.getLocation().directionTo(currentBugPosition); // I can't think of case when this is true
 
-
+        //if(!rc.canSenseLocation(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
         if(canMoveNow(bestDir)) {
             move(bestDir);
             return;
@@ -950,7 +950,7 @@ public class BabyPathing extends BaseRobot {
             int rDist = currentTarget.distanceSquaredTo(locR);
 
             // TODO: should we set currentBugDirection in here?
-            if (lDist < rDist) {
+            if(lDist < rDist) {
                 clockwise = false;
             } else {
                 clockwise = true;
@@ -959,8 +959,10 @@ public class BabyPathing extends BaseRobot {
 
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
-        if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-            if (rc.onTheMap(newLoc)) {
+        
+        if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {
+        
+            if(rc.onTheMap(newLoc)) {
                 if (canMove(newLoc)) {
                     currentLoc = newLoc;
                 }
@@ -979,9 +981,7 @@ public class BabyPathing extends BaseRobot {
                 
             leftLoop: {
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1000,9 +1000,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1021,9 +1019,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1042,9 +1038,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1063,9 +1057,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1084,9 +1076,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1105,9 +1095,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1126,9 +1114,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1153,9 +1139,7 @@ public class BabyPathing extends BaseRobot {
                 
             leftLoop: {
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1174,9 +1158,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1195,9 +1177,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1216,9 +1196,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1237,9 +1215,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1258,9 +1234,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1279,9 +1253,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1300,9 +1272,7 @@ public class BabyPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) { // TODO: Update to GameConstant
-                    if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.distanceSquaredTo(myloc) <= 2 || BabyVision.isSeen(newLoc)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1354,9 +1324,11 @@ public class BabyPathing extends BaseRobot {
         
         if(rc.canSenseLocation(loc)) {
             MapInfo mi = rc.senseMapInfo(loc);
-            return (mi.isPassable() || loc.equals(currentTarget));
+            return (mi.isPassable() || mi.isDirt() || loc.equals(currentTarget));
         } else {
-            return !BabyVision.isSeenWall(loc);
+            if(rc.getLocation().isAdjacentTo(loc)) return rc.canMove(rc.getLocation().directionTo(loc));
+            rc.setIndicatorDot(loc, 0, 0, 255);
+            return !BabyVision.isWall(loc) && BabyVision.isSeen(loc);
         }
         
     }

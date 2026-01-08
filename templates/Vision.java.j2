@@ -176,15 +176,27 @@ public class {{ robotName }}Vision extends BaseRobot {
         }
     }
 
-    public static boolean isSeenWall(MapLocation loc) {
+    public static boolean isWall(MapLocation loc) {
         int shift = W-loc.x-1;
         //System.out.println(shift + ", " + (60 - loc.y - 1));
         switch(60 - loc.y - 1) {
             {% for ny in range(60) %}
             case {{ ny }}:
-            //return (((seen{{ ny }} >>> shift) & 1) > 0) || !(((wall{{ ny }} >>> shift) & 1) > 0);
             //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
             return (((wall{{ 60-ny-1 }} >>> shift) & 1) > 0);
+            {% endfor %}
+        }
+        return false;
+    }
+
+    public static boolean isSeen(MapLocation loc) {
+        int shift = W-loc.x-1;
+        //System.out.println(shift + ", " + (60 - loc.y - 1));
+        switch(60 - loc.y - 1) {
+            {% for ny in range(60) %}
+            case {{ ny }}:
+            return (((seen{{ 60-ny-1 }} >>> shift) & 1) > 0);
+            //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
             {% endfor %}
         }
         return false;
@@ -293,7 +305,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     
     // Get best direction based on BFS
     public static Direction getBFS(MapLocation target) {        
-
+        //if(rc.getLocation().isAdjacentTo(target)) return rc.getLocation().directionTo(target);
         int dx = target.x - {{ getLocation(0,0).loc_var }}.x;
         int dy = target.y - {{ getLocation(0,0).loc_var }}.y;
 
