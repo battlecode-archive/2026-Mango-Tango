@@ -1030,7 +1030,7 @@ public class BabyVision extends BaseRobot {
         
 
         
-            switch(rc.getDirection()) {
+            switch (rc.getDirection()) {
                 case Direction.NORTH:
                 localSeen0 = 0b001111100;
                 localSeen1 = 0b011111110;
@@ -1041,492 +1041,12 @@ public class BabyVision extends BaseRobot {
                 localSeen6 = 0b000000000;
                 localSeen7 = 0b000000000;
                 localSeen8 = 0b000000000;
-                
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-            map31 = rc.senseMapInfo(loc31);
-            if(map31.isWall()) {
-                passability31 = 1000000;
-                localWall3 |= (1 << 4);
-                isDirt31 = 0;
-            } else if(map31.isDirt()) {
-                passability31 = 1000000;
-                isDirt31 = 1;
-            }
-            else if(!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
-            } else {
-                passability31 = 0;
-                isDirt31 = 0;
-            }
-        } else {
-            map31 = null;
-            passability31 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-            map30 = rc.senseMapInfo(loc30);
-            if(map30.isWall()) {
-                passability30 = 1000000;
-                localWall3 |= (1 << 5);
-                isDirt30 = 0;
-            } else if(map30.isDirt()) {
-                passability30 = 1000000;
-                isDirt30 = 1;
-            }
-            else if(!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
-            } else {
-                passability30 = 0;
-                isDirt30 = 0;
-            }
-        } else {
-            map30 = null;
-            passability30 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-            map32 = rc.senseMapInfo(loc32);
-            if(map32.isWall()) {
-                passability32 = 1000000;
-                localWall3 |= (1 << 3);
-                isDirt32 = 0;
-            } else if(map32.isDirt()) {
-                passability32 = 1000000;
-                isDirt32 = 1;
-            }
-            else if(!map32.isPassable()) { // Not sure if this every happens
-                passability32 = 1000000;
-                isDirt32 = 0;
-            } else {
-                passability32 = 0;
-                isDirt32 = 0;
-            }
-        } else {
-            map32 = null;
-            passability32 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc22 = rc.getLocation().translate(0, 2);
-        if (rc.onTheMap(loc22)) {
-            map22 = rc.senseMapInfo(loc22);
-            if(map22.isWall()) {
-                passability22 = 1000000;
-                localWall2 |= (1 << 4);
-                isDirt22 = 0;
-            } else if(map22.isDirt()) {
-                passability22 = 1000000;
-                isDirt22 = 1;
-            }
-            else if(!map22.isPassable()) { // Not sure if this every happens
-                passability22 = 1000000;
-                isDirt22 = 0;
-            } else {
-                passability22 = 0;
-                isDirt22 = 0;
-            }
-        } else {
-            map22 = null;
-            passability22 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc21 = rc.getLocation().translate(-1, 2);
-        if (rc.onTheMap(loc21)) {
-            map21 = rc.senseMapInfo(loc21);
-            if(map21.isWall()) {
-                passability21 = 1000000;
-                localWall2 |= (1 << 5);
-                isDirt21 = 0;
-            } else if(map21.isDirt()) {
-                passability21 = 1000000;
-                isDirt21 = 1;
-            }
-            else if(!map21.isPassable()) { // Not sure if this every happens
-                passability21 = 1000000;
-                isDirt21 = 0;
-            } else {
-                passability21 = 0;
-                isDirt21 = 0;
-            }
-        } else {
-            map21 = null;
-            passability21 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc23 = rc.getLocation().translate(1, 2);
-        if (rc.onTheMap(loc23)) {
-            map23 = rc.senseMapInfo(loc23);
-            if(map23.isWall()) {
-                passability23 = 1000000;
-                localWall2 |= (1 << 3);
-                isDirt23 = 0;
-            } else if(map23.isDirt()) {
-                passability23 = 1000000;
-                isDirt23 = 1;
-            }
-            else if(!map23.isPassable()) { // Not sure if this every happens
-                passability23 = 1000000;
-                isDirt23 = 0;
-            } else {
-                passability23 = 0;
-                isDirt23 = 0;
-            }
-        } else {
-            map23 = null;
-            passability23 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc20 = rc.getLocation().translate(-2, 2);
-        if (rc.onTheMap(loc20)) {
-            map20 = rc.senseMapInfo(loc20);
-            if(map20.isWall()) {
-                passability20 = 1000000;
-                localWall2 |= (1 << 6);
-                isDirt20 = 0;
-            } else if(map20.isDirt()) {
-                passability20 = 1000000;
-                isDirt20 = 1;
-            }
-            else if(!map20.isPassable()) { // Not sure if this every happens
-                passability20 = 1000000;
-                isDirt20 = 0;
-            } else {
-                passability20 = 0;
-                isDirt20 = 0;
-            }
-        } else {
-            map20 = null;
-            passability20 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc24 = rc.getLocation().translate(2, 2);
-        if (rc.onTheMap(loc24)) {
-            map24 = rc.senseMapInfo(loc24);
-            if(map24.isWall()) {
-                passability24 = 1000000;
-                localWall2 |= (1 << 2);
-                isDirt24 = 0;
-            } else if(map24.isDirt()) {
-                passability24 = 1000000;
-                isDirt24 = 1;
-            }
-            else if(!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
-            } else {
-                passability24 = 0;
-                isDirt24 = 0;
-            }
-        } else {
-            map24 = null;
-            passability24 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc13 = rc.getLocation().translate(0, 3);
-        if (rc.onTheMap(loc13)) {
-            map13 = rc.senseMapInfo(loc13);
-            if(map13.isWall()) {
-                passability13 = 1000000;
-                localWall1 |= (1 << 4);
-                isDirt13 = 0;
-            } else if(map13.isDirt()) {
-                passability13 = 1000000;
-                isDirt13 = 1;
-            }
-            else if(!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
-            } else {
-                passability13 = 0;
-                isDirt13 = 0;
-            }
-        } else {
-            map13 = null;
-            passability13 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc12 = rc.getLocation().translate(-1, 3);
-        if (rc.onTheMap(loc12)) {
-            map12 = rc.senseMapInfo(loc12);
-            if(map12.isWall()) {
-                passability12 = 1000000;
-                localWall1 |= (1 << 5);
-                isDirt12 = 0;
-            } else if(map12.isDirt()) {
-                passability12 = 1000000;
-                isDirt12 = 1;
-            }
-            else if(!map12.isPassable()) { // Not sure if this every happens
-                passability12 = 1000000;
-                isDirt12 = 0;
-            } else {
-                passability12 = 0;
-                isDirt12 = 0;
-            }
-        } else {
-            map12 = null;
-            passability12 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc14 = rc.getLocation().translate(1, 3);
-        if (rc.onTheMap(loc14)) {
-            map14 = rc.senseMapInfo(loc14);
-            if(map14.isWall()) {
-                passability14 = 1000000;
-                localWall1 |= (1 << 3);
-                isDirt14 = 0;
-            } else if(map14.isDirt()) {
-                passability14 = 1000000;
-                isDirt14 = 1;
-            }
-            else if(!map14.isPassable()) { // Not sure if this every happens
-                passability14 = 1000000;
-                isDirt14 = 0;
-            } else {
-                passability14 = 0;
-                isDirt14 = 0;
-            }
-        } else {
-            map14 = null;
-            passability14 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc11 = rc.getLocation().translate(-2, 3);
-        if (rc.onTheMap(loc11)) {
-            map11 = rc.senseMapInfo(loc11);
-            if(map11.isWall()) {
-                passability11 = 1000000;
-                localWall1 |= (1 << 6);
-                isDirt11 = 0;
-            } else if(map11.isDirt()) {
-                passability11 = 1000000;
-                isDirt11 = 1;
-            }
-            else if(!map11.isPassable()) { // Not sure if this every happens
-                passability11 = 1000000;
-                isDirt11 = 0;
-            } else {
-                passability11 = 0;
-                isDirt11 = 0;
-            }
-        } else {
-            map11 = null;
-            passability11 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc15 = rc.getLocation().translate(2, 3);
-        if (rc.onTheMap(loc15)) {
-            map15 = rc.senseMapInfo(loc15);
-            if(map15.isWall()) {
-                passability15 = 1000000;
-                localWall1 |= (1 << 2);
-                isDirt15 = 0;
-            } else if(map15.isDirt()) {
-                passability15 = 1000000;
-                isDirt15 = 1;
-            }
-            else if(!map15.isPassable()) { // Not sure if this every happens
-                passability15 = 1000000;
-                isDirt15 = 0;
-            } else {
-                passability15 = 0;
-                isDirt15 = 0;
-            }
-        } else {
-            map15 = null;
-            passability15 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc4 = rc.getLocation().translate(0, 4);
-        if (rc.onTheMap(loc4)) {
-            map4 = rc.senseMapInfo(loc4);
-            if(map4.isWall()) {
-                passability4 = 1000000;
-                localWall0 |= (1 << 4);
-                isDirt4 = 0;
-            } else if(map4.isDirt()) {
-                passability4 = 1000000;
-                isDirt4 = 1;
-            }
-            else if(!map4.isPassable()) { // Not sure if this every happens
-                passability4 = 1000000;
-                isDirt4 = 0;
-            } else {
-                passability4 = 0;
-                isDirt4 = 0;
-            }
-        } else {
-            map4 = null;
-            passability4 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc3 = rc.getLocation().translate(-1, 4);
-        if (rc.onTheMap(loc3)) {
-            map3 = rc.senseMapInfo(loc3);
-            if(map3.isWall()) {
-                passability3 = 1000000;
-                localWall0 |= (1 << 5);
-                isDirt3 = 0;
-            } else if(map3.isDirt()) {
-                passability3 = 1000000;
-                isDirt3 = 1;
-            }
-            else if(!map3.isPassable()) { // Not sure if this every happens
-                passability3 = 1000000;
-                isDirt3 = 0;
-            } else {
-                passability3 = 0;
-                isDirt3 = 0;
-            }
-        } else {
-            map3 = null;
-            passability3 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc5 = rc.getLocation().translate(1, 4);
-        if (rc.onTheMap(loc5)) {
-            map5 = rc.senseMapInfo(loc5);
-            if(map5.isWall()) {
-                passability5 = 1000000;
-                localWall0 |= (1 << 3);
-                isDirt5 = 0;
-            } else if(map5.isDirt()) {
-                passability5 = 1000000;
-                isDirt5 = 1;
-            }
-            else if(!map5.isPassable()) { // Not sure if this every happens
-                passability5 = 1000000;
-                isDirt5 = 0;
-            } else {
-                passability5 = 0;
-                isDirt5 = 0;
-            }
-        } else {
-            map5 = null;
-            passability5 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc10 = rc.getLocation().translate(-3, 3);
-        if (rc.onTheMap(loc10)) {
-            map10 = rc.senseMapInfo(loc10);
-            if(map10.isWall()) {
-                passability10 = 1000000;
-                localWall1 |= (1 << 7);
-                isDirt10 = 0;
-            } else if(map10.isDirt()) {
-                passability10 = 1000000;
-                isDirt10 = 1;
-            }
-            else if(!map10.isPassable()) { // Not sure if this every happens
-                passability10 = 1000000;
-                isDirt10 = 0;
-            } else {
-                passability10 = 0;
-                isDirt10 = 0;
-            }
-        } else {
-            map10 = null;
-            passability10 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc16 = rc.getLocation().translate(3, 3);
-        if (rc.onTheMap(loc16)) {
-            map16 = rc.senseMapInfo(loc16);
-            if(map16.isWall()) {
-                passability16 = 1000000;
-                localWall1 |= (1 << 1);
-                isDirt16 = 0;
-            } else if(map16.isDirt()) {
-                passability16 = 1000000;
-                isDirt16 = 1;
-            }
-            else if(!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
-            } else {
-                passability16 = 0;
-                isDirt16 = 0;
-            }
-        } else {
-            map16 = null;
-            passability16 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc2 = rc.getLocation().translate(-2, 4);
-        if (rc.onTheMap(loc2)) {
-            map2 = rc.senseMapInfo(loc2);
-            if(map2.isWall()) {
-                passability2 = 1000000;
-                localWall0 |= (1 << 6);
-                isDirt2 = 0;
-            } else if(map2.isDirt()) {
-                passability2 = 1000000;
-                isDirt2 = 1;
-            }
-            else if(!map2.isPassable()) { // Not sure if this every happens
-                passability2 = 1000000;
-                isDirt2 = 0;
-            } else {
-                passability2 = 0;
-                isDirt2 = 0;
-            }
-        } else {
-            map2 = null;
-            passability2 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc6 = rc.getLocation().translate(2, 4);
-        if (rc.onTheMap(loc6)) {
-            map6 = rc.senseMapInfo(loc6);
-            if(map6.isWall()) {
-                passability6 = 1000000;
-                localWall0 |= (1 << 2);
-                isDirt6 = 0;
-            } else if(map6.isDirt()) {
-                passability6 = 1000000;
-                isDirt6 = 1;
-            }
-            else if(!map6.isPassable()) { // Not sure if this every happens
-                passability6 = 1000000;
-                isDirt6 = 0;
-            } else {
-                passability6 = 0;
-                isDirt6 = 0;
-            }
-        } else {
-            map6 = null;
-            passability6 = 1000000; // TODO: This can be optimized
-        }
-        
-
+                updateGlobalVisionN();
                 
                 
         loc41 = rc.getLocation().translate(1, 0);
-        if(rc.onTheMap(loc41)) {
-            if(rc.canMove(Direction.NORTH)) passability41 = 0;
+        if (rc.onTheMap(loc41)) {
+            if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
             else passability41 = 1000000;
         } else {
             map41 = null;
@@ -1535,8 +1055,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc50 = rc.getLocation().translate(1, -1);
-        if(rc.onTheMap(loc50)) {
-            if(rc.canMove(Direction.NORTH)) passability50 = 0;
+        if (rc.onTheMap(loc50)) {
+            if (rc.canMove(Direction.SOUTH)) passability50 = 0;
             else passability50 = 1000000;
         } else {
             map50 = null;
@@ -1545,8 +1065,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc49 = rc.getLocation().translate(0, -1);
-        if(rc.onTheMap(loc49)) {
-            if(rc.canMove(Direction.NORTH)) passability49 = 0;
+        if (rc.onTheMap(loc49)) {
+            if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
             else passability49 = 1000000;
         } else {
             map49 = null;
@@ -1555,8 +1075,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc48 = rc.getLocation().translate(-1, -1);
-        if(rc.onTheMap(loc48)) {
-            if(rc.canMove(Direction.NORTH)) passability48 = 0;
+        if (rc.onTheMap(loc48)) {
+            if (rc.canMove(Direction.WEST)) passability48 = 0;
             else passability48 = 1000000;
         } else {
             map48 = null;
@@ -1565,1128 +1085,98 @@ public class BabyVision extends BaseRobot {
         
                 
         loc39 = rc.getLocation().translate(-1, 0);
-        if(rc.onTheMap(loc39)) {
-            if(rc.canMove(Direction.NORTH)) passability39 = 0;
+        if (rc.onTheMap(loc39)) {
+            if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
             else passability39 = 1000000;
         } else {
             map39 = null;
             passability39 = 1000000;
         }
         
+                
                 break;
             
                 case Direction.NORTHEAST:
-                localSeen0 = 0b001110000;
-                localSeen1 = 0b011110000;
-                localSeen2 = 0b111110000;
-                localSeen3 = 0b111110000;
-                localSeen4 = 0b111110000;
+                localSeen0 = 0b000011100;
+                localSeen1 = 0b000011110;
+                localSeen2 = 0b000011111;
+                localSeen3 = 0b000011111;
+                localSeen4 = 0b000011111;
                 localSeen5 = 0b000000000;
                 localSeen6 = 0b000000000;
                 localSeen7 = 0b000000000;
                 localSeen8 = 0b000000000;
-                
-        loc40 = rc.getLocation().translate(0, 0);
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-            if(map40.isWall()) {
-                passability40 = 1000000;
-                localWall4 |= (1 << 4);
-                isDirt40 = 0;
-            } else if(map40.isDirt()) {
-                passability40 = 1000000;
-                isDirt40 = 1;
-            }
-            else if(!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
-            } else {
-                passability40 = 0;
-                isDirt40 = 0;
-            }
-        } else {
-            map40 = null;
-            passability40 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-            map31 = rc.senseMapInfo(loc31);
-            if(map31.isWall()) {
-                passability31 = 1000000;
-                localWall3 |= (1 << 4);
-                isDirt31 = 0;
-            } else if(map31.isDirt()) {
-                passability31 = 1000000;
-                isDirt31 = 1;
-            }
-            else if(!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
-            } else {
-                passability31 = 0;
-                isDirt31 = 0;
-            }
-        } else {
-            map31 = null;
-            passability31 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-            map41 = rc.senseMapInfo(loc41);
-            if(map41.isWall()) {
-                passability41 = 1000000;
-                localWall4 |= (1 << 3);
-                isDirt41 = 0;
-            } else if(map41.isDirt()) {
-                passability41 = 1000000;
-                isDirt41 = 1;
-            }
-            else if(!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
-            } else {
-                passability41 = 0;
-                isDirt41 = 0;
-            }
-        } else {
-            map41 = null;
-            passability41 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-            map32 = rc.senseMapInfo(loc32);
-            if(map32.isWall()) {
-                passability32 = 1000000;
-                localWall3 |= (1 << 3);
-                isDirt32 = 0;
-            } else if(map32.isDirt()) {
-                passability32 = 1000000;
-                isDirt32 = 1;
-            }
-            else if(!map32.isPassable()) { // Not sure if this every happens
-                passability32 = 1000000;
-                isDirt32 = 0;
-            } else {
-                passability32 = 0;
-                isDirt32 = 0;
-            }
-        } else {
-            map32 = null;
-            passability32 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc22 = rc.getLocation().translate(0, 2);
-        if (rc.onTheMap(loc22)) {
-            map22 = rc.senseMapInfo(loc22);
-            if(map22.isWall()) {
-                passability22 = 1000000;
-                localWall2 |= (1 << 4);
-                isDirt22 = 0;
-            } else if(map22.isDirt()) {
-                passability22 = 1000000;
-                isDirt22 = 1;
-            }
-            else if(!map22.isPassable()) { // Not sure if this every happens
-                passability22 = 1000000;
-                isDirt22 = 0;
-            } else {
-                passability22 = 0;
-                isDirt22 = 0;
-            }
-        } else {
-            map22 = null;
-            passability22 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc42 = rc.getLocation().translate(2, 0);
-        if (rc.onTheMap(loc42)) {
-            map42 = rc.senseMapInfo(loc42);
-            if(map42.isWall()) {
-                passability42 = 1000000;
-                localWall4 |= (1 << 2);
-                isDirt42 = 0;
-            } else if(map42.isDirt()) {
-                passability42 = 1000000;
-                isDirt42 = 1;
-            }
-            else if(!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
-            } else {
-                passability42 = 0;
-                isDirt42 = 0;
-            }
-        } else {
-            map42 = null;
-            passability42 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc23 = rc.getLocation().translate(1, 2);
-        if (rc.onTheMap(loc23)) {
-            map23 = rc.senseMapInfo(loc23);
-            if(map23.isWall()) {
-                passability23 = 1000000;
-                localWall2 |= (1 << 3);
-                isDirt23 = 0;
-            } else if(map23.isDirt()) {
-                passability23 = 1000000;
-                isDirt23 = 1;
-            }
-            else if(!map23.isPassable()) { // Not sure if this every happens
-                passability23 = 1000000;
-                isDirt23 = 0;
-            } else {
-                passability23 = 0;
-                isDirt23 = 0;
-            }
-        } else {
-            map23 = null;
-            passability23 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc33 = rc.getLocation().translate(2, 1);
-        if (rc.onTheMap(loc33)) {
-            map33 = rc.senseMapInfo(loc33);
-            if(map33.isWall()) {
-                passability33 = 1000000;
-                localWall3 |= (1 << 2);
-                isDirt33 = 0;
-            } else if(map33.isDirt()) {
-                passability33 = 1000000;
-                isDirt33 = 1;
-            }
-            else if(!map33.isPassable()) { // Not sure if this every happens
-                passability33 = 1000000;
-                isDirt33 = 0;
-            } else {
-                passability33 = 0;
-                isDirt33 = 0;
-            }
-        } else {
-            map33 = null;
-            passability33 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc24 = rc.getLocation().translate(2, 2);
-        if (rc.onTheMap(loc24)) {
-            map24 = rc.senseMapInfo(loc24);
-            if(map24.isWall()) {
-                passability24 = 1000000;
-                localWall2 |= (1 << 2);
-                isDirt24 = 0;
-            } else if(map24.isDirt()) {
-                passability24 = 1000000;
-                isDirt24 = 1;
-            }
-            else if(!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
-            } else {
-                passability24 = 0;
-                isDirt24 = 0;
-            }
-        } else {
-            map24 = null;
-            passability24 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc13 = rc.getLocation().translate(0, 3);
-        if (rc.onTheMap(loc13)) {
-            map13 = rc.senseMapInfo(loc13);
-            if(map13.isWall()) {
-                passability13 = 1000000;
-                localWall1 |= (1 << 4);
-                isDirt13 = 0;
-            } else if(map13.isDirt()) {
-                passability13 = 1000000;
-                isDirt13 = 1;
-            }
-            else if(!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
-            } else {
-                passability13 = 0;
-                isDirt13 = 0;
-            }
-        } else {
-            map13 = null;
-            passability13 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc43 = rc.getLocation().translate(3, 0);
-        if (rc.onTheMap(loc43)) {
-            map43 = rc.senseMapInfo(loc43);
-            if(map43.isWall()) {
-                passability43 = 1000000;
-                localWall4 |= (1 << 1);
-                isDirt43 = 0;
-            } else if(map43.isDirt()) {
-                passability43 = 1000000;
-                isDirt43 = 1;
-            }
-            else if(!map43.isPassable()) { // Not sure if this every happens
-                passability43 = 1000000;
-                isDirt43 = 0;
-            } else {
-                passability43 = 0;
-                isDirt43 = 0;
-            }
-        } else {
-            map43 = null;
-            passability43 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc14 = rc.getLocation().translate(1, 3);
-        if (rc.onTheMap(loc14)) {
-            map14 = rc.senseMapInfo(loc14);
-            if(map14.isWall()) {
-                passability14 = 1000000;
-                localWall1 |= (1 << 3);
-                isDirt14 = 0;
-            } else if(map14.isDirt()) {
-                passability14 = 1000000;
-                isDirt14 = 1;
-            }
-            else if(!map14.isPassable()) { // Not sure if this every happens
-                passability14 = 1000000;
-                isDirt14 = 0;
-            } else {
-                passability14 = 0;
-                isDirt14 = 0;
-            }
-        } else {
-            map14 = null;
-            passability14 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc34 = rc.getLocation().translate(3, 1);
-        if (rc.onTheMap(loc34)) {
-            map34 = rc.senseMapInfo(loc34);
-            if(map34.isWall()) {
-                passability34 = 1000000;
-                localWall3 |= (1 << 1);
-                isDirt34 = 0;
-            } else if(map34.isDirt()) {
-                passability34 = 1000000;
-                isDirt34 = 1;
-            }
-            else if(!map34.isPassable()) { // Not sure if this every happens
-                passability34 = 1000000;
-                isDirt34 = 0;
-            } else {
-                passability34 = 0;
-                isDirt34 = 0;
-            }
-        } else {
-            map34 = null;
-            passability34 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc15 = rc.getLocation().translate(2, 3);
-        if (rc.onTheMap(loc15)) {
-            map15 = rc.senseMapInfo(loc15);
-            if(map15.isWall()) {
-                passability15 = 1000000;
-                localWall1 |= (1 << 2);
-                isDirt15 = 0;
-            } else if(map15.isDirt()) {
-                passability15 = 1000000;
-                isDirt15 = 1;
-            }
-            else if(!map15.isPassable()) { // Not sure if this every happens
-                passability15 = 1000000;
-                isDirt15 = 0;
-            } else {
-                passability15 = 0;
-                isDirt15 = 0;
-            }
-        } else {
-            map15 = null;
-            passability15 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc25 = rc.getLocation().translate(3, 2);
-        if (rc.onTheMap(loc25)) {
-            map25 = rc.senseMapInfo(loc25);
-            if(map25.isWall()) {
-                passability25 = 1000000;
-                localWall2 |= (1 << 1);
-                isDirt25 = 0;
-            } else if(map25.isDirt()) {
-                passability25 = 1000000;
-                isDirt25 = 1;
-            }
-            else if(!map25.isPassable()) { // Not sure if this every happens
-                passability25 = 1000000;
-                isDirt25 = 0;
-            } else {
-                passability25 = 0;
-                isDirt25 = 0;
-            }
-        } else {
-            map25 = null;
-            passability25 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc4 = rc.getLocation().translate(0, 4);
-        if (rc.onTheMap(loc4)) {
-            map4 = rc.senseMapInfo(loc4);
-            if(map4.isWall()) {
-                passability4 = 1000000;
-                localWall0 |= (1 << 4);
-                isDirt4 = 0;
-            } else if(map4.isDirt()) {
-                passability4 = 1000000;
-                isDirt4 = 1;
-            }
-            else if(!map4.isPassable()) { // Not sure if this every happens
-                passability4 = 1000000;
-                isDirt4 = 0;
-            } else {
-                passability4 = 0;
-                isDirt4 = 0;
-            }
-        } else {
-            map4 = null;
-            passability4 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc44 = rc.getLocation().translate(4, 0);
-        if (rc.onTheMap(loc44)) {
-            map44 = rc.senseMapInfo(loc44);
-            if(map44.isWall()) {
-                passability44 = 1000000;
-                localWall4 |= (1 << 0);
-                isDirt44 = 0;
-            } else if(map44.isDirt()) {
-                passability44 = 1000000;
-                isDirt44 = 1;
-            }
-            else if(!map44.isPassable()) { // Not sure if this every happens
-                passability44 = 1000000;
-                isDirt44 = 0;
-            } else {
-                passability44 = 0;
-                isDirt44 = 0;
-            }
-        } else {
-            map44 = null;
-            passability44 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc5 = rc.getLocation().translate(1, 4);
-        if (rc.onTheMap(loc5)) {
-            map5 = rc.senseMapInfo(loc5);
-            if(map5.isWall()) {
-                passability5 = 1000000;
-                localWall0 |= (1 << 3);
-                isDirt5 = 0;
-            } else if(map5.isDirt()) {
-                passability5 = 1000000;
-                isDirt5 = 1;
-            }
-            else if(!map5.isPassable()) { // Not sure if this every happens
-                passability5 = 1000000;
-                isDirt5 = 0;
-            } else {
-                passability5 = 0;
-                isDirt5 = 0;
-            }
-        } else {
-            map5 = null;
-            passability5 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc35 = rc.getLocation().translate(4, 1);
-        if (rc.onTheMap(loc35)) {
-            map35 = rc.senseMapInfo(loc35);
-            if(map35.isWall()) {
-                passability35 = 1000000;
-                localWall3 |= (1 << 0);
-                isDirt35 = 0;
-            } else if(map35.isDirt()) {
-                passability35 = 1000000;
-                isDirt35 = 1;
-            }
-            else if(!map35.isPassable()) { // Not sure if this every happens
-                passability35 = 1000000;
-                isDirt35 = 0;
-            } else {
-                passability35 = 0;
-                isDirt35 = 0;
-            }
-        } else {
-            map35 = null;
-            passability35 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc16 = rc.getLocation().translate(3, 3);
-        if (rc.onTheMap(loc16)) {
-            map16 = rc.senseMapInfo(loc16);
-            if(map16.isWall()) {
-                passability16 = 1000000;
-                localWall1 |= (1 << 1);
-                isDirt16 = 0;
-            } else if(map16.isDirt()) {
-                passability16 = 1000000;
-                isDirt16 = 1;
-            }
-            else if(!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
-            } else {
-                passability16 = 0;
-                isDirt16 = 0;
-            }
-        } else {
-            map16 = null;
-            passability16 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc6 = rc.getLocation().translate(2, 4);
-        if (rc.onTheMap(loc6)) {
-            map6 = rc.senseMapInfo(loc6);
-            if(map6.isWall()) {
-                passability6 = 1000000;
-                localWall0 |= (1 << 2);
-                isDirt6 = 0;
-            } else if(map6.isDirt()) {
-                passability6 = 1000000;
-                isDirt6 = 1;
-            }
-            else if(!map6.isPassable()) { // Not sure if this every happens
-                passability6 = 1000000;
-                isDirt6 = 0;
-            } else {
-                passability6 = 0;
-                isDirt6 = 0;
-            }
-        } else {
-            map6 = null;
-            passability6 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc26 = rc.getLocation().translate(4, 2);
-        if (rc.onTheMap(loc26)) {
-            map26 = rc.senseMapInfo(loc26);
-            if(map26.isWall()) {
-                passability26 = 1000000;
-                localWall2 |= (1 << 0);
-                isDirt26 = 0;
-            } else if(map26.isDirt()) {
-                passability26 = 1000000;
-                isDirt26 = 1;
-            }
-            else if(!map26.isPassable()) { // Not sure if this every happens
-                passability26 = 1000000;
-                isDirt26 = 0;
-            } else {
-                passability26 = 0;
-                isDirt26 = 0;
-            }
-        } else {
-            map26 = null;
-            passability26 = 1000000; // TODO: This can be optimized
-        }
-        
-
+                updateGlobalVisionNE();
                 
                 
         loc30 = rc.getLocation().translate(-1, 1);
-        if(rc.onTheMap(loc30)) {
-            if(rc.canMove(Direction.NORTHEAST)) passability30 = 0;
+        if (rc.onTheMap(loc30)) {
+            if (rc.canMove(Direction.NORTH)) passability30 = 0;
             else passability30 = 1000000;
         } else {
             map30 = null;
             passability30 = 1000000;
-        }
-        
-                
-        loc50 = rc.getLocation().translate(1, -1);
-        if(rc.onTheMap(loc50)) {
-            if(rc.canMove(Direction.NORTHEAST)) passability50 = 0;
-            else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
-                
-        loc49 = rc.getLocation().translate(0, -1);
-        if(rc.onTheMap(loc49)) {
-            if(rc.canMove(Direction.NORTHEAST)) passability49 = 0;
-            else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
-                
-        loc48 = rc.getLocation().translate(-1, -1);
-        if(rc.onTheMap(loc48)) {
-            if(rc.canMove(Direction.NORTHEAST)) passability48 = 0;
-            else passability48 = 1000000;
-        } else {
-            map48 = null;
-            passability48 = 1000000;
-        }
-        
-                
-        loc39 = rc.getLocation().translate(-1, 0);
-        if(rc.onTheMap(loc39)) {
-            if(rc.canMove(Direction.NORTHEAST)) passability39 = 0;
-            else passability39 = 1000000;
-        } else {
-            map39 = null;
-            passability39 = 1000000;
-        }
-        
-                break;
-            
-                case Direction.EAST:
-                localSeen0 = 0b000000000;
-                localSeen1 = 0b010000000;
-                localSeen2 = 0b111000000;
-                localSeen3 = 0b111100000;
-                localSeen4 = 0b111110000;
-                localSeen5 = 0b111100000;
-                localSeen6 = 0b111000000;
-                localSeen7 = 0b010000000;
-                localSeen8 = 0b000000000;
-                
-        loc40 = rc.getLocation().translate(0, 0);
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-            if(map40.isWall()) {
-                passability40 = 1000000;
-                localWall4 |= (1 << 4);
-                isDirt40 = 0;
-            } else if(map40.isDirt()) {
-                passability40 = 1000000;
-                isDirt40 = 1;
-            }
-            else if(!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
-            } else {
-                passability40 = 0;
-                isDirt40 = 0;
-            }
-        } else {
-            map40 = null;
-            passability40 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-            map41 = rc.senseMapInfo(loc41);
-            if(map41.isWall()) {
-                passability41 = 1000000;
-                localWall4 |= (1 << 3);
-                isDirt41 = 0;
-            } else if(map41.isDirt()) {
-                passability41 = 1000000;
-                isDirt41 = 1;
-            }
-            else if(!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
-            } else {
-                passability41 = 0;
-                isDirt41 = 0;
-            }
-        } else {
-            map41 = null;
-            passability41 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-            map32 = rc.senseMapInfo(loc32);
-            if(map32.isWall()) {
-                passability32 = 1000000;
-                localWall3 |= (1 << 3);
-                isDirt32 = 0;
-            } else if(map32.isDirt()) {
-                passability32 = 1000000;
-                isDirt32 = 1;
-            }
-            else if(!map32.isPassable()) { // Not sure if this every happens
-                passability32 = 1000000;
-                isDirt32 = 0;
-            } else {
-                passability32 = 0;
-                isDirt32 = 0;
-            }
-        } else {
-            map32 = null;
-            passability32 = 1000000; // TODO: This can be optimized
         }
         
                 
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {
-            map50 = rc.senseMapInfo(loc50);
-            if(map50.isWall()) {
-                passability50 = 1000000;
-                localWall5 |= (1 << 3);
-                isDirt50 = 0;
-            } else if(map50.isDirt()) {
-                passability50 = 1000000;
-                isDirt50 = 1;
-            }
-            else if(!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
-            } else {
-                passability50 = 0;
-                isDirt50 = 0;
-            }
+            if (rc.canMove(Direction.SOUTH)) passability50 = 0;
+            else passability50 = 1000000;
         } else {
             map50 = null;
-            passability50 = 1000000; // TODO: This can be optimized
+            passability50 = 1000000;
         }
         
                 
-        loc42 = rc.getLocation().translate(2, 0);
-        if (rc.onTheMap(loc42)) {
-            map42 = rc.senseMapInfo(loc42);
-            if(map42.isWall()) {
-                passability42 = 1000000;
-                localWall4 |= (1 << 2);
-                isDirt42 = 0;
-            } else if(map42.isDirt()) {
-                passability42 = 1000000;
-                isDirt42 = 1;
-            }
-            else if(!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
-            } else {
-                passability42 = 0;
-                isDirt42 = 0;
-            }
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
+            else passability49 = 1000000;
         } else {
-            map42 = null;
-            passability42 = 1000000; // TODO: This can be optimized
+            map49 = null;
+            passability49 = 1000000;
         }
         
                 
-        loc33 = rc.getLocation().translate(2, 1);
-        if (rc.onTheMap(loc33)) {
-            map33 = rc.senseMapInfo(loc33);
-            if(map33.isWall()) {
-                passability33 = 1000000;
-                localWall3 |= (1 << 2);
-                isDirt33 = 0;
-            } else if(map33.isDirt()) {
-                passability33 = 1000000;
-                isDirt33 = 1;
-            }
-            else if(!map33.isPassable()) { // Not sure if this every happens
-                passability33 = 1000000;
-                isDirt33 = 0;
-            } else {
-                passability33 = 0;
-                isDirt33 = 0;
-            }
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {
+            if (rc.canMove(Direction.WEST)) passability48 = 0;
+            else passability48 = 1000000;
         } else {
-            map33 = null;
-            passability33 = 1000000; // TODO: This can be optimized
+            map48 = null;
+            passability48 = 1000000;
         }
         
                 
-        loc51 = rc.getLocation().translate(2, -1);
-        if (rc.onTheMap(loc51)) {
-            map51 = rc.senseMapInfo(loc51);
-            if(map51.isWall()) {
-                passability51 = 1000000;
-                localWall5 |= (1 << 2);
-                isDirt51 = 0;
-            } else if(map51.isDirt()) {
-                passability51 = 1000000;
-                isDirt51 = 1;
-            }
-            else if(!map51.isPassable()) { // Not sure if this every happens
-                passability51 = 1000000;
-                isDirt51 = 0;
-            } else {
-                passability51 = 0;
-                isDirt51 = 0;
-            }
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {
+            if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
+            else passability39 = 1000000;
         } else {
-            map51 = null;
-            passability51 = 1000000; // TODO: This can be optimized
+            map39 = null;
+            passability39 = 1000000;
         }
         
                 
-        loc24 = rc.getLocation().translate(2, 2);
-        if (rc.onTheMap(loc24)) {
-            map24 = rc.senseMapInfo(loc24);
-            if(map24.isWall()) {
-                passability24 = 1000000;
-                localWall2 |= (1 << 2);
-                isDirt24 = 0;
-            } else if(map24.isDirt()) {
-                passability24 = 1000000;
-                isDirt24 = 1;
-            }
-            else if(!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
-            } else {
-                passability24 = 0;
-                isDirt24 = 0;
-            }
-        } else {
-            map24 = null;
-            passability24 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc60 = rc.getLocation().translate(2, -2);
-        if (rc.onTheMap(loc60)) {
-            map60 = rc.senseMapInfo(loc60);
-            if(map60.isWall()) {
-                passability60 = 1000000;
-                localWall6 |= (1 << 2);
-                isDirt60 = 0;
-            } else if(map60.isDirt()) {
-                passability60 = 1000000;
-                isDirt60 = 1;
-            }
-            else if(!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
-            } else {
-                passability60 = 0;
-                isDirt60 = 0;
-            }
-        } else {
-            map60 = null;
-            passability60 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc43 = rc.getLocation().translate(3, 0);
-        if (rc.onTheMap(loc43)) {
-            map43 = rc.senseMapInfo(loc43);
-            if(map43.isWall()) {
-                passability43 = 1000000;
-                localWall4 |= (1 << 1);
-                isDirt43 = 0;
-            } else if(map43.isDirt()) {
-                passability43 = 1000000;
-                isDirt43 = 1;
-            }
-            else if(!map43.isPassable()) { // Not sure if this every happens
-                passability43 = 1000000;
-                isDirt43 = 0;
-            } else {
-                passability43 = 0;
-                isDirt43 = 0;
-            }
-        } else {
-            map43 = null;
-            passability43 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc34 = rc.getLocation().translate(3, 1);
-        if (rc.onTheMap(loc34)) {
-            map34 = rc.senseMapInfo(loc34);
-            if(map34.isWall()) {
-                passability34 = 1000000;
-                localWall3 |= (1 << 1);
-                isDirt34 = 0;
-            } else if(map34.isDirt()) {
-                passability34 = 1000000;
-                isDirt34 = 1;
-            }
-            else if(!map34.isPassable()) { // Not sure if this every happens
-                passability34 = 1000000;
-                isDirt34 = 0;
-            } else {
-                passability34 = 0;
-                isDirt34 = 0;
-            }
-        } else {
-            map34 = null;
-            passability34 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc52 = rc.getLocation().translate(3, -1);
-        if (rc.onTheMap(loc52)) {
-            map52 = rc.senseMapInfo(loc52);
-            if(map52.isWall()) {
-                passability52 = 1000000;
-                localWall5 |= (1 << 1);
-                isDirt52 = 0;
-            } else if(map52.isDirt()) {
-                passability52 = 1000000;
-                isDirt52 = 1;
-            }
-            else if(!map52.isPassable()) { // Not sure if this every happens
-                passability52 = 1000000;
-                isDirt52 = 0;
-            } else {
-                passability52 = 0;
-                isDirt52 = 0;
-            }
-        } else {
-            map52 = null;
-            passability52 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc25 = rc.getLocation().translate(3, 2);
-        if (rc.onTheMap(loc25)) {
-            map25 = rc.senseMapInfo(loc25);
-            if(map25.isWall()) {
-                passability25 = 1000000;
-                localWall2 |= (1 << 1);
-                isDirt25 = 0;
-            } else if(map25.isDirt()) {
-                passability25 = 1000000;
-                isDirt25 = 1;
-            }
-            else if(!map25.isPassable()) { // Not sure if this every happens
-                passability25 = 1000000;
-                isDirt25 = 0;
-            } else {
-                passability25 = 0;
-                isDirt25 = 0;
-            }
-        } else {
-            map25 = null;
-            passability25 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc61 = rc.getLocation().translate(3, -2);
-        if (rc.onTheMap(loc61)) {
-            map61 = rc.senseMapInfo(loc61);
-            if(map61.isWall()) {
-                passability61 = 1000000;
-                localWall6 |= (1 << 1);
-                isDirt61 = 0;
-            } else if(map61.isDirt()) {
-                passability61 = 1000000;
-                isDirt61 = 1;
-            }
-            else if(!map61.isPassable()) { // Not sure if this every happens
-                passability61 = 1000000;
-                isDirt61 = 0;
-            } else {
-                passability61 = 0;
-                isDirt61 = 0;
-            }
-        } else {
-            map61 = null;
-            passability61 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc44 = rc.getLocation().translate(4, 0);
-        if (rc.onTheMap(loc44)) {
-            map44 = rc.senseMapInfo(loc44);
-            if(map44.isWall()) {
-                passability44 = 1000000;
-                localWall4 |= (1 << 0);
-                isDirt44 = 0;
-            } else if(map44.isDirt()) {
-                passability44 = 1000000;
-                isDirt44 = 1;
-            }
-            else if(!map44.isPassable()) { // Not sure if this every happens
-                passability44 = 1000000;
-                isDirt44 = 0;
-            } else {
-                passability44 = 0;
-                isDirt44 = 0;
-            }
-        } else {
-            map44 = null;
-            passability44 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc35 = rc.getLocation().translate(4, 1);
-        if (rc.onTheMap(loc35)) {
-            map35 = rc.senseMapInfo(loc35);
-            if(map35.isWall()) {
-                passability35 = 1000000;
-                localWall3 |= (1 << 0);
-                isDirt35 = 0;
-            } else if(map35.isDirt()) {
-                passability35 = 1000000;
-                isDirt35 = 1;
-            }
-            else if(!map35.isPassable()) { // Not sure if this every happens
-                passability35 = 1000000;
-                isDirt35 = 0;
-            } else {
-                passability35 = 0;
-                isDirt35 = 0;
-            }
-        } else {
-            map35 = null;
-            passability35 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc53 = rc.getLocation().translate(4, -1);
-        if (rc.onTheMap(loc53)) {
-            map53 = rc.senseMapInfo(loc53);
-            if(map53.isWall()) {
-                passability53 = 1000000;
-                localWall5 |= (1 << 0);
-                isDirt53 = 0;
-            } else if(map53.isDirt()) {
-                passability53 = 1000000;
-                isDirt53 = 1;
-            }
-            else if(!map53.isPassable()) { // Not sure if this every happens
-                passability53 = 1000000;
-                isDirt53 = 0;
-            } else {
-                passability53 = 0;
-                isDirt53 = 0;
-            }
-        } else {
-            map53 = null;
-            passability53 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc16 = rc.getLocation().translate(3, 3);
-        if (rc.onTheMap(loc16)) {
-            map16 = rc.senseMapInfo(loc16);
-            if(map16.isWall()) {
-                passability16 = 1000000;
-                localWall1 |= (1 << 1);
-                isDirt16 = 0;
-            } else if(map16.isDirt()) {
-                passability16 = 1000000;
-                isDirt16 = 1;
-            }
-            else if(!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
-            } else {
-                passability16 = 0;
-                isDirt16 = 0;
-            }
-        } else {
-            map16 = null;
-            passability16 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc70 = rc.getLocation().translate(3, -3);
-        if (rc.onTheMap(loc70)) {
-            map70 = rc.senseMapInfo(loc70);
-            if(map70.isWall()) {
-                passability70 = 1000000;
-                localWall7 |= (1 << 1);
-                isDirt70 = 0;
-            } else if(map70.isDirt()) {
-                passability70 = 1000000;
-                isDirt70 = 1;
-            }
-            else if(!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
-            } else {
-                passability70 = 0;
-                isDirt70 = 0;
-            }
-        } else {
-            map70 = null;
-            passability70 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc26 = rc.getLocation().translate(4, 2);
-        if (rc.onTheMap(loc26)) {
-            map26 = rc.senseMapInfo(loc26);
-            if(map26.isWall()) {
-                passability26 = 1000000;
-                localWall2 |= (1 << 0);
-                isDirt26 = 0;
-            } else if(map26.isDirt()) {
-                passability26 = 1000000;
-                isDirt26 = 1;
-            }
-            else if(!map26.isPassable()) { // Not sure if this every happens
-                passability26 = 1000000;
-                isDirt26 = 0;
-            } else {
-                passability26 = 0;
-                isDirt26 = 0;
-            }
-        } else {
-            map26 = null;
-            passability26 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc62 = rc.getLocation().translate(4, -2);
-        if (rc.onTheMap(loc62)) {
-            map62 = rc.senseMapInfo(loc62);
-            if(map62.isWall()) {
-                passability62 = 1000000;
-                localWall6 |= (1 << 0);
-                isDirt62 = 0;
-            } else if(map62.isDirt()) {
-                passability62 = 1000000;
-                isDirt62 = 1;
-            }
-            else if(!map62.isPassable()) { // Not sure if this every happens
-                passability62 = 1000000;
-                isDirt62 = 0;
-            } else {
-                passability62 = 0;
-                isDirt62 = 0;
-            }
-        } else {
-            map62 = null;
-            passability62 = 1000000; // TODO: This can be optimized
-        }
-        
-
+                break;
+            
+                case Direction.EAST:
+                localSeen0 = 0b000000000;
+                localSeen1 = 0b000000010;
+                localSeen2 = 0b000000111;
+                localSeen3 = 0b000001111;
+                localSeen4 = 0b000011111;
+                localSeen5 = 0b000001111;
+                localSeen6 = 0b000000111;
+                localSeen7 = 0b000000010;
+                localSeen8 = 0b000000000;
+                updateGlobalVisionE();
                 
                 
         loc30 = rc.getLocation().translate(-1, 1);
-        if(rc.onTheMap(loc30)) {
-            if(rc.canMove(Direction.EAST)) passability30 = 0;
+        if (rc.onTheMap(loc30)) {
+            if (rc.canMove(Direction.NORTH)) passability30 = 0;
             else passability30 = 1000000;
         } else {
             map30 = null;
@@ -2695,8 +1185,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc31 = rc.getLocation().translate(0, 1);
-        if(rc.onTheMap(loc31)) {
-            if(rc.canMove(Direction.EAST)) passability31 = 0;
+        if (rc.onTheMap(loc31)) {
+            if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
             else passability31 = 1000000;
         } else {
             map31 = null;
@@ -2705,8 +1195,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc49 = rc.getLocation().translate(0, -1);
-        if(rc.onTheMap(loc49)) {
-            if(rc.canMove(Direction.EAST)) passability49 = 0;
+        if (rc.onTheMap(loc49)) {
+            if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
             else passability49 = 1000000;
         } else {
             map49 = null;
@@ -2715,8 +1205,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc48 = rc.getLocation().translate(-1, -1);
-        if(rc.onTheMap(loc48)) {
-            if(rc.canMove(Direction.EAST)) passability48 = 0;
+        if (rc.onTheMap(loc48)) {
+            if (rc.canMove(Direction.WEST)) passability48 = 0;
             else passability48 = 1000000;
         } else {
             map48 = null;
@@ -2725,14 +1215,15 @@ public class BabyVision extends BaseRobot {
         
                 
         loc39 = rc.getLocation().translate(-1, 0);
-        if(rc.onTheMap(loc39)) {
-            if(rc.canMove(Direction.EAST)) passability39 = 0;
+        if (rc.onTheMap(loc39)) {
+            if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
             else passability39 = 1000000;
         } else {
             map39 = null;
             passability39 = 1000000;
         }
         
+                
                 break;
             
                 case Direction.SOUTHEAST:
@@ -2740,545 +1231,17 @@ public class BabyVision extends BaseRobot {
                 localSeen1 = 0b000000000;
                 localSeen2 = 0b000000000;
                 localSeen3 = 0b000000000;
-                localSeen4 = 0b111110000;
-                localSeen5 = 0b111110000;
-                localSeen6 = 0b111110000;
-                localSeen7 = 0b011110000;
-                localSeen8 = 0b001110000;
-                
-        loc40 = rc.getLocation().translate(0, 0);
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-            if(map40.isWall()) {
-                passability40 = 1000000;
-                localWall4 |= (1 << 4);
-                isDirt40 = 0;
-            } else if(map40.isDirt()) {
-                passability40 = 1000000;
-                isDirt40 = 1;
-            }
-            else if(!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
-            } else {
-                passability40 = 0;
-                isDirt40 = 0;
-            }
-        } else {
-            map40 = null;
-            passability40 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-            map41 = rc.senseMapInfo(loc41);
-            if(map41.isWall()) {
-                passability41 = 1000000;
-                localWall4 |= (1 << 3);
-                isDirt41 = 0;
-            } else if(map41.isDirt()) {
-                passability41 = 1000000;
-                isDirt41 = 1;
-            }
-            else if(!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
-            } else {
-                passability41 = 0;
-                isDirt41 = 0;
-            }
-        } else {
-            map41 = null;
-            passability41 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-            map49 = rc.senseMapInfo(loc49);
-            if(map49.isWall()) {
-                passability49 = 1000000;
-                localWall5 |= (1 << 4);
-                isDirt49 = 0;
-            } else if(map49.isDirt()) {
-                passability49 = 1000000;
-                isDirt49 = 1;
-            }
-            else if(!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
-            } else {
-                passability49 = 0;
-                isDirt49 = 0;
-            }
-        } else {
-            map49 = null;
-            passability49 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-            map50 = rc.senseMapInfo(loc50);
-            if(map50.isWall()) {
-                passability50 = 1000000;
-                localWall5 |= (1 << 3);
-                isDirt50 = 0;
-            } else if(map50.isDirt()) {
-                passability50 = 1000000;
-                isDirt50 = 1;
-            }
-            else if(!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
-            } else {
-                passability50 = 0;
-                isDirt50 = 0;
-            }
-        } else {
-            map50 = null;
-            passability50 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc42 = rc.getLocation().translate(2, 0);
-        if (rc.onTheMap(loc42)) {
-            map42 = rc.senseMapInfo(loc42);
-            if(map42.isWall()) {
-                passability42 = 1000000;
-                localWall4 |= (1 << 2);
-                isDirt42 = 0;
-            } else if(map42.isDirt()) {
-                passability42 = 1000000;
-                isDirt42 = 1;
-            }
-            else if(!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
-            } else {
-                passability42 = 0;
-                isDirt42 = 0;
-            }
-        } else {
-            map42 = null;
-            passability42 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc58 = rc.getLocation().translate(0, -2);
-        if (rc.onTheMap(loc58)) {
-            map58 = rc.senseMapInfo(loc58);
-            if(map58.isWall()) {
-                passability58 = 1000000;
-                localWall6 |= (1 << 4);
-                isDirt58 = 0;
-            } else if(map58.isDirt()) {
-                passability58 = 1000000;
-                isDirt58 = 1;
-            }
-            else if(!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
-            } else {
-                passability58 = 0;
-                isDirt58 = 0;
-            }
-        } else {
-            map58 = null;
-            passability58 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc51 = rc.getLocation().translate(2, -1);
-        if (rc.onTheMap(loc51)) {
-            map51 = rc.senseMapInfo(loc51);
-            if(map51.isWall()) {
-                passability51 = 1000000;
-                localWall5 |= (1 << 2);
-                isDirt51 = 0;
-            } else if(map51.isDirt()) {
-                passability51 = 1000000;
-                isDirt51 = 1;
-            }
-            else if(!map51.isPassable()) { // Not sure if this every happens
-                passability51 = 1000000;
-                isDirt51 = 0;
-            } else {
-                passability51 = 0;
-                isDirt51 = 0;
-            }
-        } else {
-            map51 = null;
-            passability51 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc59 = rc.getLocation().translate(1, -2);
-        if (rc.onTheMap(loc59)) {
-            map59 = rc.senseMapInfo(loc59);
-            if(map59.isWall()) {
-                passability59 = 1000000;
-                localWall6 |= (1 << 3);
-                isDirt59 = 0;
-            } else if(map59.isDirt()) {
-                passability59 = 1000000;
-                isDirt59 = 1;
-            }
-            else if(!map59.isPassable()) { // Not sure if this every happens
-                passability59 = 1000000;
-                isDirt59 = 0;
-            } else {
-                passability59 = 0;
-                isDirt59 = 0;
-            }
-        } else {
-            map59 = null;
-            passability59 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc60 = rc.getLocation().translate(2, -2);
-        if (rc.onTheMap(loc60)) {
-            map60 = rc.senseMapInfo(loc60);
-            if(map60.isWall()) {
-                passability60 = 1000000;
-                localWall6 |= (1 << 2);
-                isDirt60 = 0;
-            } else if(map60.isDirt()) {
-                passability60 = 1000000;
-                isDirt60 = 1;
-            }
-            else if(!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
-            } else {
-                passability60 = 0;
-                isDirt60 = 0;
-            }
-        } else {
-            map60 = null;
-            passability60 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc43 = rc.getLocation().translate(3, 0);
-        if (rc.onTheMap(loc43)) {
-            map43 = rc.senseMapInfo(loc43);
-            if(map43.isWall()) {
-                passability43 = 1000000;
-                localWall4 |= (1 << 1);
-                isDirt43 = 0;
-            } else if(map43.isDirt()) {
-                passability43 = 1000000;
-                isDirt43 = 1;
-            }
-            else if(!map43.isPassable()) { // Not sure if this every happens
-                passability43 = 1000000;
-                isDirt43 = 0;
-            } else {
-                passability43 = 0;
-                isDirt43 = 0;
-            }
-        } else {
-            map43 = null;
-            passability43 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc67 = rc.getLocation().translate(0, -3);
-        if (rc.onTheMap(loc67)) {
-            map67 = rc.senseMapInfo(loc67);
-            if(map67.isWall()) {
-                passability67 = 1000000;
-                localWall7 |= (1 << 4);
-                isDirt67 = 0;
-            } else if(map67.isDirt()) {
-                passability67 = 1000000;
-                isDirt67 = 1;
-            }
-            else if(!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
-            } else {
-                passability67 = 0;
-                isDirt67 = 0;
-            }
-        } else {
-            map67 = null;
-            passability67 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc52 = rc.getLocation().translate(3, -1);
-        if (rc.onTheMap(loc52)) {
-            map52 = rc.senseMapInfo(loc52);
-            if(map52.isWall()) {
-                passability52 = 1000000;
-                localWall5 |= (1 << 1);
-                isDirt52 = 0;
-            } else if(map52.isDirt()) {
-                passability52 = 1000000;
-                isDirt52 = 1;
-            }
-            else if(!map52.isPassable()) { // Not sure if this every happens
-                passability52 = 1000000;
-                isDirt52 = 0;
-            } else {
-                passability52 = 0;
-                isDirt52 = 0;
-            }
-        } else {
-            map52 = null;
-            passability52 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc68 = rc.getLocation().translate(1, -3);
-        if (rc.onTheMap(loc68)) {
-            map68 = rc.senseMapInfo(loc68);
-            if(map68.isWall()) {
-                passability68 = 1000000;
-                localWall7 |= (1 << 3);
-                isDirt68 = 0;
-            } else if(map68.isDirt()) {
-                passability68 = 1000000;
-                isDirt68 = 1;
-            }
-            else if(!map68.isPassable()) { // Not sure if this every happens
-                passability68 = 1000000;
-                isDirt68 = 0;
-            } else {
-                passability68 = 0;
-                isDirt68 = 0;
-            }
-        } else {
-            map68 = null;
-            passability68 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc61 = rc.getLocation().translate(3, -2);
-        if (rc.onTheMap(loc61)) {
-            map61 = rc.senseMapInfo(loc61);
-            if(map61.isWall()) {
-                passability61 = 1000000;
-                localWall6 |= (1 << 1);
-                isDirt61 = 0;
-            } else if(map61.isDirt()) {
-                passability61 = 1000000;
-                isDirt61 = 1;
-            }
-            else if(!map61.isPassable()) { // Not sure if this every happens
-                passability61 = 1000000;
-                isDirt61 = 0;
-            } else {
-                passability61 = 0;
-                isDirt61 = 0;
-            }
-        } else {
-            map61 = null;
-            passability61 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc69 = rc.getLocation().translate(2, -3);
-        if (rc.onTheMap(loc69)) {
-            map69 = rc.senseMapInfo(loc69);
-            if(map69.isWall()) {
-                passability69 = 1000000;
-                localWall7 |= (1 << 2);
-                isDirt69 = 0;
-            } else if(map69.isDirt()) {
-                passability69 = 1000000;
-                isDirt69 = 1;
-            }
-            else if(!map69.isPassable()) { // Not sure if this every happens
-                passability69 = 1000000;
-                isDirt69 = 0;
-            } else {
-                passability69 = 0;
-                isDirt69 = 0;
-            }
-        } else {
-            map69 = null;
-            passability69 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc44 = rc.getLocation().translate(4, 0);
-        if (rc.onTheMap(loc44)) {
-            map44 = rc.senseMapInfo(loc44);
-            if(map44.isWall()) {
-                passability44 = 1000000;
-                localWall4 |= (1 << 0);
-                isDirt44 = 0;
-            } else if(map44.isDirt()) {
-                passability44 = 1000000;
-                isDirt44 = 1;
-            }
-            else if(!map44.isPassable()) { // Not sure if this every happens
-                passability44 = 1000000;
-                isDirt44 = 0;
-            } else {
-                passability44 = 0;
-                isDirt44 = 0;
-            }
-        } else {
-            map44 = null;
-            passability44 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc76 = rc.getLocation().translate(0, -4);
-        if (rc.onTheMap(loc76)) {
-            map76 = rc.senseMapInfo(loc76);
-            if(map76.isWall()) {
-                passability76 = 1000000;
-                localWall8 |= (1 << 4);
-                isDirt76 = 0;
-            } else if(map76.isDirt()) {
-                passability76 = 1000000;
-                isDirt76 = 1;
-            }
-            else if(!map76.isPassable()) { // Not sure if this every happens
-                passability76 = 1000000;
-                isDirt76 = 0;
-            } else {
-                passability76 = 0;
-                isDirt76 = 0;
-            }
-        } else {
-            map76 = null;
-            passability76 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc53 = rc.getLocation().translate(4, -1);
-        if (rc.onTheMap(loc53)) {
-            map53 = rc.senseMapInfo(loc53);
-            if(map53.isWall()) {
-                passability53 = 1000000;
-                localWall5 |= (1 << 0);
-                isDirt53 = 0;
-            } else if(map53.isDirt()) {
-                passability53 = 1000000;
-                isDirt53 = 1;
-            }
-            else if(!map53.isPassable()) { // Not sure if this every happens
-                passability53 = 1000000;
-                isDirt53 = 0;
-            } else {
-                passability53 = 0;
-                isDirt53 = 0;
-            }
-        } else {
-            map53 = null;
-            passability53 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc77 = rc.getLocation().translate(1, -4);
-        if (rc.onTheMap(loc77)) {
-            map77 = rc.senseMapInfo(loc77);
-            if(map77.isWall()) {
-                passability77 = 1000000;
-                localWall8 |= (1 << 3);
-                isDirt77 = 0;
-            } else if(map77.isDirt()) {
-                passability77 = 1000000;
-                isDirt77 = 1;
-            }
-            else if(!map77.isPassable()) { // Not sure if this every happens
-                passability77 = 1000000;
-                isDirt77 = 0;
-            } else {
-                passability77 = 0;
-                isDirt77 = 0;
-            }
-        } else {
-            map77 = null;
-            passability77 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc70 = rc.getLocation().translate(3, -3);
-        if (rc.onTheMap(loc70)) {
-            map70 = rc.senseMapInfo(loc70);
-            if(map70.isWall()) {
-                passability70 = 1000000;
-                localWall7 |= (1 << 1);
-                isDirt70 = 0;
-            } else if(map70.isDirt()) {
-                passability70 = 1000000;
-                isDirt70 = 1;
-            }
-            else if(!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
-            } else {
-                passability70 = 0;
-                isDirt70 = 0;
-            }
-        } else {
-            map70 = null;
-            passability70 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc62 = rc.getLocation().translate(4, -2);
-        if (rc.onTheMap(loc62)) {
-            map62 = rc.senseMapInfo(loc62);
-            if(map62.isWall()) {
-                passability62 = 1000000;
-                localWall6 |= (1 << 0);
-                isDirt62 = 0;
-            } else if(map62.isDirt()) {
-                passability62 = 1000000;
-                isDirt62 = 1;
-            }
-            else if(!map62.isPassable()) { // Not sure if this every happens
-                passability62 = 1000000;
-                isDirt62 = 0;
-            } else {
-                passability62 = 0;
-                isDirt62 = 0;
-            }
-        } else {
-            map62 = null;
-            passability62 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc78 = rc.getLocation().translate(2, -4);
-        if (rc.onTheMap(loc78)) {
-            map78 = rc.senseMapInfo(loc78);
-            if(map78.isWall()) {
-                passability78 = 1000000;
-                localWall8 |= (1 << 2);
-                isDirt78 = 0;
-            } else if(map78.isDirt()) {
-                passability78 = 1000000;
-                isDirt78 = 1;
-            }
-            else if(!map78.isPassable()) { // Not sure if this every happens
-                passability78 = 1000000;
-                isDirt78 = 0;
-            } else {
-                passability78 = 0;
-                isDirt78 = 0;
-            }
-        } else {
-            map78 = null;
-            passability78 = 1000000; // TODO: This can be optimized
-        }
-        
-
+                localSeen4 = 0b000011111;
+                localSeen5 = 0b000011111;
+                localSeen6 = 0b000011111;
+                localSeen7 = 0b000011110;
+                localSeen8 = 0b000011100;
+                updateGlobalVisionSE();
                 
                 
         loc30 = rc.getLocation().translate(-1, 1);
-        if(rc.onTheMap(loc30)) {
-            if(rc.canMove(Direction.SOUTHEAST)) passability30 = 0;
+        if (rc.onTheMap(loc30)) {
+            if (rc.canMove(Direction.NORTH)) passability30 = 0;
             else passability30 = 1000000;
         } else {
             map30 = null;
@@ -3287,8 +1250,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc31 = rc.getLocation().translate(0, 1);
-        if(rc.onTheMap(loc31)) {
-            if(rc.canMove(Direction.SOUTHEAST)) passability31 = 0;
+        if (rc.onTheMap(loc31)) {
+            if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
             else passability31 = 1000000;
         } else {
             map31 = null;
@@ -3297,8 +1260,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc32 = rc.getLocation().translate(1, 1);
-        if(rc.onTheMap(loc32)) {
-            if(rc.canMove(Direction.SOUTHEAST)) passability32 = 0;
+        if (rc.onTheMap(loc32)) {
+            if (rc.canMove(Direction.EAST)) passability32 = 0;
             else passability32 = 1000000;
         } else {
             map32 = null;
@@ -3307,8 +1270,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc48 = rc.getLocation().translate(-1, -1);
-        if(rc.onTheMap(loc48)) {
-            if(rc.canMove(Direction.SOUTHEAST)) passability48 = 0;
+        if (rc.onTheMap(loc48)) {
+            if (rc.canMove(Direction.WEST)) passability48 = 0;
             else passability48 = 1000000;
         } else {
             map48 = null;
@@ -3317,14 +1280,15 @@ public class BabyVision extends BaseRobot {
         
                 
         loc39 = rc.getLocation().translate(-1, 0);
-        if(rc.onTheMap(loc39)) {
-            if(rc.canMove(Direction.SOUTHEAST)) passability39 = 0;
+        if (rc.onTheMap(loc39)) {
+            if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
             else passability39 = 1000000;
         } else {
             map39 = null;
             passability39 = 1000000;
         }
         
+                
                 break;
             
                 case Direction.SOUTH:
@@ -3337,492 +1301,12 @@ public class BabyVision extends BaseRobot {
                 localSeen6 = 0b001111100;
                 localSeen7 = 0b011111110;
                 localSeen8 = 0b001111100;
-                
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-            map49 = rc.senseMapInfo(loc49);
-            if(map49.isWall()) {
-                passability49 = 1000000;
-                localWall5 |= (1 << 4);
-                isDirt49 = 0;
-            } else if(map49.isDirt()) {
-                passability49 = 1000000;
-                isDirt49 = 1;
-            }
-            else if(!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
-            } else {
-                passability49 = 0;
-                isDirt49 = 0;
-            }
-        } else {
-            map49 = null;
-            passability49 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-            map48 = rc.senseMapInfo(loc48);
-            if(map48.isWall()) {
-                passability48 = 1000000;
-                localWall5 |= (1 << 5);
-                isDirt48 = 0;
-            } else if(map48.isDirt()) {
-                passability48 = 1000000;
-                isDirt48 = 1;
-            }
-            else if(!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
-            } else {
-                passability48 = 0;
-                isDirt48 = 0;
-            }
-        } else {
-            map48 = null;
-            passability48 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-            map50 = rc.senseMapInfo(loc50);
-            if(map50.isWall()) {
-                passability50 = 1000000;
-                localWall5 |= (1 << 3);
-                isDirt50 = 0;
-            } else if(map50.isDirt()) {
-                passability50 = 1000000;
-                isDirt50 = 1;
-            }
-            else if(!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
-            } else {
-                passability50 = 0;
-                isDirt50 = 0;
-            }
-        } else {
-            map50 = null;
-            passability50 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc58 = rc.getLocation().translate(0, -2);
-        if (rc.onTheMap(loc58)) {
-            map58 = rc.senseMapInfo(loc58);
-            if(map58.isWall()) {
-                passability58 = 1000000;
-                localWall6 |= (1 << 4);
-                isDirt58 = 0;
-            } else if(map58.isDirt()) {
-                passability58 = 1000000;
-                isDirt58 = 1;
-            }
-            else if(!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
-            } else {
-                passability58 = 0;
-                isDirt58 = 0;
-            }
-        } else {
-            map58 = null;
-            passability58 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc57 = rc.getLocation().translate(-1, -2);
-        if (rc.onTheMap(loc57)) {
-            map57 = rc.senseMapInfo(loc57);
-            if(map57.isWall()) {
-                passability57 = 1000000;
-                localWall6 |= (1 << 5);
-                isDirt57 = 0;
-            } else if(map57.isDirt()) {
-                passability57 = 1000000;
-                isDirt57 = 1;
-            }
-            else if(!map57.isPassable()) { // Not sure if this every happens
-                passability57 = 1000000;
-                isDirt57 = 0;
-            } else {
-                passability57 = 0;
-                isDirt57 = 0;
-            }
-        } else {
-            map57 = null;
-            passability57 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc59 = rc.getLocation().translate(1, -2);
-        if (rc.onTheMap(loc59)) {
-            map59 = rc.senseMapInfo(loc59);
-            if(map59.isWall()) {
-                passability59 = 1000000;
-                localWall6 |= (1 << 3);
-                isDirt59 = 0;
-            } else if(map59.isDirt()) {
-                passability59 = 1000000;
-                isDirt59 = 1;
-            }
-            else if(!map59.isPassable()) { // Not sure if this every happens
-                passability59 = 1000000;
-                isDirt59 = 0;
-            } else {
-                passability59 = 0;
-                isDirt59 = 0;
-            }
-        } else {
-            map59 = null;
-            passability59 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc56 = rc.getLocation().translate(-2, -2);
-        if (rc.onTheMap(loc56)) {
-            map56 = rc.senseMapInfo(loc56);
-            if(map56.isWall()) {
-                passability56 = 1000000;
-                localWall6 |= (1 << 6);
-                isDirt56 = 0;
-            } else if(map56.isDirt()) {
-                passability56 = 1000000;
-                isDirt56 = 1;
-            }
-            else if(!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
-            } else {
-                passability56 = 0;
-                isDirt56 = 0;
-            }
-        } else {
-            map56 = null;
-            passability56 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc60 = rc.getLocation().translate(2, -2);
-        if (rc.onTheMap(loc60)) {
-            map60 = rc.senseMapInfo(loc60);
-            if(map60.isWall()) {
-                passability60 = 1000000;
-                localWall6 |= (1 << 2);
-                isDirt60 = 0;
-            } else if(map60.isDirt()) {
-                passability60 = 1000000;
-                isDirt60 = 1;
-            }
-            else if(!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
-            } else {
-                passability60 = 0;
-                isDirt60 = 0;
-            }
-        } else {
-            map60 = null;
-            passability60 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc67 = rc.getLocation().translate(0, -3);
-        if (rc.onTheMap(loc67)) {
-            map67 = rc.senseMapInfo(loc67);
-            if(map67.isWall()) {
-                passability67 = 1000000;
-                localWall7 |= (1 << 4);
-                isDirt67 = 0;
-            } else if(map67.isDirt()) {
-                passability67 = 1000000;
-                isDirt67 = 1;
-            }
-            else if(!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
-            } else {
-                passability67 = 0;
-                isDirt67 = 0;
-            }
-        } else {
-            map67 = null;
-            passability67 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc66 = rc.getLocation().translate(-1, -3);
-        if (rc.onTheMap(loc66)) {
-            map66 = rc.senseMapInfo(loc66);
-            if(map66.isWall()) {
-                passability66 = 1000000;
-                localWall7 |= (1 << 5);
-                isDirt66 = 0;
-            } else if(map66.isDirt()) {
-                passability66 = 1000000;
-                isDirt66 = 1;
-            }
-            else if(!map66.isPassable()) { // Not sure if this every happens
-                passability66 = 1000000;
-                isDirt66 = 0;
-            } else {
-                passability66 = 0;
-                isDirt66 = 0;
-            }
-        } else {
-            map66 = null;
-            passability66 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc68 = rc.getLocation().translate(1, -3);
-        if (rc.onTheMap(loc68)) {
-            map68 = rc.senseMapInfo(loc68);
-            if(map68.isWall()) {
-                passability68 = 1000000;
-                localWall7 |= (1 << 3);
-                isDirt68 = 0;
-            } else if(map68.isDirt()) {
-                passability68 = 1000000;
-                isDirt68 = 1;
-            }
-            else if(!map68.isPassable()) { // Not sure if this every happens
-                passability68 = 1000000;
-                isDirt68 = 0;
-            } else {
-                passability68 = 0;
-                isDirt68 = 0;
-            }
-        } else {
-            map68 = null;
-            passability68 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc65 = rc.getLocation().translate(-2, -3);
-        if (rc.onTheMap(loc65)) {
-            map65 = rc.senseMapInfo(loc65);
-            if(map65.isWall()) {
-                passability65 = 1000000;
-                localWall7 |= (1 << 6);
-                isDirt65 = 0;
-            } else if(map65.isDirt()) {
-                passability65 = 1000000;
-                isDirt65 = 1;
-            }
-            else if(!map65.isPassable()) { // Not sure if this every happens
-                passability65 = 1000000;
-                isDirt65 = 0;
-            } else {
-                passability65 = 0;
-                isDirt65 = 0;
-            }
-        } else {
-            map65 = null;
-            passability65 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc69 = rc.getLocation().translate(2, -3);
-        if (rc.onTheMap(loc69)) {
-            map69 = rc.senseMapInfo(loc69);
-            if(map69.isWall()) {
-                passability69 = 1000000;
-                localWall7 |= (1 << 2);
-                isDirt69 = 0;
-            } else if(map69.isDirt()) {
-                passability69 = 1000000;
-                isDirt69 = 1;
-            }
-            else if(!map69.isPassable()) { // Not sure if this every happens
-                passability69 = 1000000;
-                isDirt69 = 0;
-            } else {
-                passability69 = 0;
-                isDirt69 = 0;
-            }
-        } else {
-            map69 = null;
-            passability69 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc76 = rc.getLocation().translate(0, -4);
-        if (rc.onTheMap(loc76)) {
-            map76 = rc.senseMapInfo(loc76);
-            if(map76.isWall()) {
-                passability76 = 1000000;
-                localWall8 |= (1 << 4);
-                isDirt76 = 0;
-            } else if(map76.isDirt()) {
-                passability76 = 1000000;
-                isDirt76 = 1;
-            }
-            else if(!map76.isPassable()) { // Not sure if this every happens
-                passability76 = 1000000;
-                isDirt76 = 0;
-            } else {
-                passability76 = 0;
-                isDirt76 = 0;
-            }
-        } else {
-            map76 = null;
-            passability76 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc75 = rc.getLocation().translate(-1, -4);
-        if (rc.onTheMap(loc75)) {
-            map75 = rc.senseMapInfo(loc75);
-            if(map75.isWall()) {
-                passability75 = 1000000;
-                localWall8 |= (1 << 5);
-                isDirt75 = 0;
-            } else if(map75.isDirt()) {
-                passability75 = 1000000;
-                isDirt75 = 1;
-            }
-            else if(!map75.isPassable()) { // Not sure if this every happens
-                passability75 = 1000000;
-                isDirt75 = 0;
-            } else {
-                passability75 = 0;
-                isDirt75 = 0;
-            }
-        } else {
-            map75 = null;
-            passability75 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc77 = rc.getLocation().translate(1, -4);
-        if (rc.onTheMap(loc77)) {
-            map77 = rc.senseMapInfo(loc77);
-            if(map77.isWall()) {
-                passability77 = 1000000;
-                localWall8 |= (1 << 3);
-                isDirt77 = 0;
-            } else if(map77.isDirt()) {
-                passability77 = 1000000;
-                isDirt77 = 1;
-            }
-            else if(!map77.isPassable()) { // Not sure if this every happens
-                passability77 = 1000000;
-                isDirt77 = 0;
-            } else {
-                passability77 = 0;
-                isDirt77 = 0;
-            }
-        } else {
-            map77 = null;
-            passability77 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc64 = rc.getLocation().translate(-3, -3);
-        if (rc.onTheMap(loc64)) {
-            map64 = rc.senseMapInfo(loc64);
-            if(map64.isWall()) {
-                passability64 = 1000000;
-                localWall7 |= (1 << 7);
-                isDirt64 = 0;
-            } else if(map64.isDirt()) {
-                passability64 = 1000000;
-                isDirt64 = 1;
-            }
-            else if(!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
-            } else {
-                passability64 = 0;
-                isDirt64 = 0;
-            }
-        } else {
-            map64 = null;
-            passability64 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc70 = rc.getLocation().translate(3, -3);
-        if (rc.onTheMap(loc70)) {
-            map70 = rc.senseMapInfo(loc70);
-            if(map70.isWall()) {
-                passability70 = 1000000;
-                localWall7 |= (1 << 1);
-                isDirt70 = 0;
-            } else if(map70.isDirt()) {
-                passability70 = 1000000;
-                isDirt70 = 1;
-            }
-            else if(!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
-            } else {
-                passability70 = 0;
-                isDirt70 = 0;
-            }
-        } else {
-            map70 = null;
-            passability70 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc74 = rc.getLocation().translate(-2, -4);
-        if (rc.onTheMap(loc74)) {
-            map74 = rc.senseMapInfo(loc74);
-            if(map74.isWall()) {
-                passability74 = 1000000;
-                localWall8 |= (1 << 6);
-                isDirt74 = 0;
-            } else if(map74.isDirt()) {
-                passability74 = 1000000;
-                isDirt74 = 1;
-            }
-            else if(!map74.isPassable()) { // Not sure if this every happens
-                passability74 = 1000000;
-                isDirt74 = 0;
-            } else {
-                passability74 = 0;
-                isDirt74 = 0;
-            }
-        } else {
-            map74 = null;
-            passability74 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc78 = rc.getLocation().translate(2, -4);
-        if (rc.onTheMap(loc78)) {
-            map78 = rc.senseMapInfo(loc78);
-            if(map78.isWall()) {
-                passability78 = 1000000;
-                localWall8 |= (1 << 2);
-                isDirt78 = 0;
-            } else if(map78.isDirt()) {
-                passability78 = 1000000;
-                isDirt78 = 1;
-            }
-            else if(!map78.isPassable()) { // Not sure if this every happens
-                passability78 = 1000000;
-                isDirt78 = 0;
-            } else {
-                passability78 = 0;
-                isDirt78 = 0;
-            }
-        } else {
-            map78 = null;
-            passability78 = 1000000; // TODO: This can be optimized
-        }
-        
-
+                updateGlobalVisionS();
                 
                 
         loc30 = rc.getLocation().translate(-1, 1);
-        if(rc.onTheMap(loc30)) {
-            if(rc.canMove(Direction.SOUTH)) passability30 = 0;
+        if (rc.onTheMap(loc30)) {
+            if (rc.canMove(Direction.NORTH)) passability30 = 0;
             else passability30 = 1000000;
         } else {
             map30 = null;
@@ -3831,8 +1315,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc31 = rc.getLocation().translate(0, 1);
-        if(rc.onTheMap(loc31)) {
-            if(rc.canMove(Direction.SOUTH)) passability31 = 0;
+        if (rc.onTheMap(loc31)) {
+            if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
             else passability31 = 1000000;
         } else {
             map31 = null;
@@ -3841,8 +1325,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc32 = rc.getLocation().translate(1, 1);
-        if(rc.onTheMap(loc32)) {
-            if(rc.canMove(Direction.SOUTH)) passability32 = 0;
+        if (rc.onTheMap(loc32)) {
+            if (rc.canMove(Direction.EAST)) passability32 = 0;
             else passability32 = 1000000;
         } else {
             map32 = null;
@@ -3851,8 +1335,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc41 = rc.getLocation().translate(1, 0);
-        if(rc.onTheMap(loc41)) {
-            if(rc.canMove(Direction.SOUTH)) passability41 = 0;
+        if (rc.onTheMap(loc41)) {
+            if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
             else passability41 = 1000000;
         } else {
             map41 = null;
@@ -3861,14 +1345,15 @@ public class BabyVision extends BaseRobot {
         
                 
         loc39 = rc.getLocation().translate(-1, 0);
-        if(rc.onTheMap(loc39)) {
-            if(rc.canMove(Direction.SOUTH)) passability39 = 0;
+        if (rc.onTheMap(loc39)) {
+            if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
             else passability39 = 1000000;
         } else {
             map39 = null;
             passability39 = 1000000;
         }
         
+                
                 break;
             
                 case Direction.SOUTHWEST:
@@ -3876,521 +1361,17 @@ public class BabyVision extends BaseRobot {
                 localSeen1 = 0b000000000;
                 localSeen2 = 0b000000000;
                 localSeen3 = 0b000000000;
-                localSeen4 = 0b000001111;
-                localSeen5 = 0b000011111;
-                localSeen6 = 0b000011111;
-                localSeen7 = 0b000011110;
-                localSeen8 = 0b000011100;
-                
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-            map39 = rc.senseMapInfo(loc39);
-            if(map39.isWall()) {
-                passability39 = 1000000;
-                localWall4 |= (1 << 5);
-                isDirt39 = 0;
-            } else if(map39.isDirt()) {
-                passability39 = 1000000;
-                isDirt39 = 1;
-            }
-            else if(!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
-            } else {
-                passability39 = 0;
-                isDirt39 = 0;
-            }
-        } else {
-            map39 = null;
-            passability39 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-            map49 = rc.senseMapInfo(loc49);
-            if(map49.isWall()) {
-                passability49 = 1000000;
-                localWall5 |= (1 << 4);
-                isDirt49 = 0;
-            } else if(map49.isDirt()) {
-                passability49 = 1000000;
-                isDirt49 = 1;
-            }
-            else if(!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
-            } else {
-                passability49 = 0;
-                isDirt49 = 0;
-            }
-        } else {
-            map49 = null;
-            passability49 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-            map48 = rc.senseMapInfo(loc48);
-            if(map48.isWall()) {
-                passability48 = 1000000;
-                localWall5 |= (1 << 5);
-                isDirt48 = 0;
-            } else if(map48.isDirt()) {
-                passability48 = 1000000;
-                isDirt48 = 1;
-            }
-            else if(!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
-            } else {
-                passability48 = 0;
-                isDirt48 = 0;
-            }
-        } else {
-            map48 = null;
-            passability48 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc38 = rc.getLocation().translate(-2, 0);
-        if (rc.onTheMap(loc38)) {
-            map38 = rc.senseMapInfo(loc38);
-            if(map38.isWall()) {
-                passability38 = 1000000;
-                localWall4 |= (1 << 6);
-                isDirt38 = 0;
-            } else if(map38.isDirt()) {
-                passability38 = 1000000;
-                isDirt38 = 1;
-            }
-            else if(!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
-            } else {
-                passability38 = 0;
-                isDirt38 = 0;
-            }
-        } else {
-            map38 = null;
-            passability38 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc58 = rc.getLocation().translate(0, -2);
-        if (rc.onTheMap(loc58)) {
-            map58 = rc.senseMapInfo(loc58);
-            if(map58.isWall()) {
-                passability58 = 1000000;
-                localWall6 |= (1 << 4);
-                isDirt58 = 0;
-            } else if(map58.isDirt()) {
-                passability58 = 1000000;
-                isDirt58 = 1;
-            }
-            else if(!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
-            } else {
-                passability58 = 0;
-                isDirt58 = 0;
-            }
-        } else {
-            map58 = null;
-            passability58 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc47 = rc.getLocation().translate(-2, -1);
-        if (rc.onTheMap(loc47)) {
-            map47 = rc.senseMapInfo(loc47);
-            if(map47.isWall()) {
-                passability47 = 1000000;
-                localWall5 |= (1 << 6);
-                isDirt47 = 0;
-            } else if(map47.isDirt()) {
-                passability47 = 1000000;
-                isDirt47 = 1;
-            }
-            else if(!map47.isPassable()) { // Not sure if this every happens
-                passability47 = 1000000;
-                isDirt47 = 0;
-            } else {
-                passability47 = 0;
-                isDirt47 = 0;
-            }
-        } else {
-            map47 = null;
-            passability47 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc57 = rc.getLocation().translate(-1, -2);
-        if (rc.onTheMap(loc57)) {
-            map57 = rc.senseMapInfo(loc57);
-            if(map57.isWall()) {
-                passability57 = 1000000;
-                localWall6 |= (1 << 5);
-                isDirt57 = 0;
-            } else if(map57.isDirt()) {
-                passability57 = 1000000;
-                isDirt57 = 1;
-            }
-            else if(!map57.isPassable()) { // Not sure if this every happens
-                passability57 = 1000000;
-                isDirt57 = 0;
-            } else {
-                passability57 = 0;
-                isDirt57 = 0;
-            }
-        } else {
-            map57 = null;
-            passability57 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc56 = rc.getLocation().translate(-2, -2);
-        if (rc.onTheMap(loc56)) {
-            map56 = rc.senseMapInfo(loc56);
-            if(map56.isWall()) {
-                passability56 = 1000000;
-                localWall6 |= (1 << 6);
-                isDirt56 = 0;
-            } else if(map56.isDirt()) {
-                passability56 = 1000000;
-                isDirt56 = 1;
-            }
-            else if(!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
-            } else {
-                passability56 = 0;
-                isDirt56 = 0;
-            }
-        } else {
-            map56 = null;
-            passability56 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc37 = rc.getLocation().translate(-3, 0);
-        if (rc.onTheMap(loc37)) {
-            map37 = rc.senseMapInfo(loc37);
-            if(map37.isWall()) {
-                passability37 = 1000000;
-                localWall4 |= (1 << 7);
-                isDirt37 = 0;
-            } else if(map37.isDirt()) {
-                passability37 = 1000000;
-                isDirt37 = 1;
-            }
-            else if(!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
-            } else {
-                passability37 = 0;
-                isDirt37 = 0;
-            }
-        } else {
-            map37 = null;
-            passability37 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc67 = rc.getLocation().translate(0, -3);
-        if (rc.onTheMap(loc67)) {
-            map67 = rc.senseMapInfo(loc67);
-            if(map67.isWall()) {
-                passability67 = 1000000;
-                localWall7 |= (1 << 4);
-                isDirt67 = 0;
-            } else if(map67.isDirt()) {
-                passability67 = 1000000;
-                isDirt67 = 1;
-            }
-            else if(!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
-            } else {
-                passability67 = 0;
-                isDirt67 = 0;
-            }
-        } else {
-            map67 = null;
-            passability67 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc46 = rc.getLocation().translate(-3, -1);
-        if (rc.onTheMap(loc46)) {
-            map46 = rc.senseMapInfo(loc46);
-            if(map46.isWall()) {
-                passability46 = 1000000;
-                localWall5 |= (1 << 7);
-                isDirt46 = 0;
-            } else if(map46.isDirt()) {
-                passability46 = 1000000;
-                isDirt46 = 1;
-            }
-            else if(!map46.isPassable()) { // Not sure if this every happens
-                passability46 = 1000000;
-                isDirt46 = 0;
-            } else {
-                passability46 = 0;
-                isDirt46 = 0;
-            }
-        } else {
-            map46 = null;
-            passability46 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc66 = rc.getLocation().translate(-1, -3);
-        if (rc.onTheMap(loc66)) {
-            map66 = rc.senseMapInfo(loc66);
-            if(map66.isWall()) {
-                passability66 = 1000000;
-                localWall7 |= (1 << 5);
-                isDirt66 = 0;
-            } else if(map66.isDirt()) {
-                passability66 = 1000000;
-                isDirt66 = 1;
-            }
-            else if(!map66.isPassable()) { // Not sure if this every happens
-                passability66 = 1000000;
-                isDirt66 = 0;
-            } else {
-                passability66 = 0;
-                isDirt66 = 0;
-            }
-        } else {
-            map66 = null;
-            passability66 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc55 = rc.getLocation().translate(-3, -2);
-        if (rc.onTheMap(loc55)) {
-            map55 = rc.senseMapInfo(loc55);
-            if(map55.isWall()) {
-                passability55 = 1000000;
-                localWall6 |= (1 << 7);
-                isDirt55 = 0;
-            } else if(map55.isDirt()) {
-                passability55 = 1000000;
-                isDirt55 = 1;
-            }
-            else if(!map55.isPassable()) { // Not sure if this every happens
-                passability55 = 1000000;
-                isDirt55 = 0;
-            } else {
-                passability55 = 0;
-                isDirt55 = 0;
-            }
-        } else {
-            map55 = null;
-            passability55 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc65 = rc.getLocation().translate(-2, -3);
-        if (rc.onTheMap(loc65)) {
-            map65 = rc.senseMapInfo(loc65);
-            if(map65.isWall()) {
-                passability65 = 1000000;
-                localWall7 |= (1 << 6);
-                isDirt65 = 0;
-            } else if(map65.isDirt()) {
-                passability65 = 1000000;
-                isDirt65 = 1;
-            }
-            else if(!map65.isPassable()) { // Not sure if this every happens
-                passability65 = 1000000;
-                isDirt65 = 0;
-            } else {
-                passability65 = 0;
-                isDirt65 = 0;
-            }
-        } else {
-            map65 = null;
-            passability65 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc36 = rc.getLocation().translate(-4, 0);
-        if (rc.onTheMap(loc36)) {
-            map36 = rc.senseMapInfo(loc36);
-            if(map36.isWall()) {
-                passability36 = 1000000;
-                localWall4 |= (1 << 8);
-                isDirt36 = 0;
-            } else if(map36.isDirt()) {
-                passability36 = 1000000;
-                isDirt36 = 1;
-            }
-            else if(!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
-            } else {
-                passability36 = 0;
-                isDirt36 = 0;
-            }
-        } else {
-            map36 = null;
-            passability36 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc76 = rc.getLocation().translate(0, -4);
-        if (rc.onTheMap(loc76)) {
-            map76 = rc.senseMapInfo(loc76);
-            if(map76.isWall()) {
-                passability76 = 1000000;
-                localWall8 |= (1 << 4);
-                isDirt76 = 0;
-            } else if(map76.isDirt()) {
-                passability76 = 1000000;
-                isDirt76 = 1;
-            }
-            else if(!map76.isPassable()) { // Not sure if this every happens
-                passability76 = 1000000;
-                isDirt76 = 0;
-            } else {
-                passability76 = 0;
-                isDirt76 = 0;
-            }
-        } else {
-            map76 = null;
-            passability76 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc45 = rc.getLocation().translate(-4, -1);
-        if (rc.onTheMap(loc45)) {
-            map45 = rc.senseMapInfo(loc45);
-            if(map45.isWall()) {
-                passability45 = 1000000;
-                localWall5 |= (1 << 8);
-                isDirt45 = 0;
-            } else if(map45.isDirt()) {
-                passability45 = 1000000;
-                isDirt45 = 1;
-            }
-            else if(!map45.isPassable()) { // Not sure if this every happens
-                passability45 = 1000000;
-                isDirt45 = 0;
-            } else {
-                passability45 = 0;
-                isDirt45 = 0;
-            }
-        } else {
-            map45 = null;
-            passability45 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc75 = rc.getLocation().translate(-1, -4);
-        if (rc.onTheMap(loc75)) {
-            map75 = rc.senseMapInfo(loc75);
-            if(map75.isWall()) {
-                passability75 = 1000000;
-                localWall8 |= (1 << 5);
-                isDirt75 = 0;
-            } else if(map75.isDirt()) {
-                passability75 = 1000000;
-                isDirt75 = 1;
-            }
-            else if(!map75.isPassable()) { // Not sure if this every happens
-                passability75 = 1000000;
-                isDirt75 = 0;
-            } else {
-                passability75 = 0;
-                isDirt75 = 0;
-            }
-        } else {
-            map75 = null;
-            passability75 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc64 = rc.getLocation().translate(-3, -3);
-        if (rc.onTheMap(loc64)) {
-            map64 = rc.senseMapInfo(loc64);
-            if(map64.isWall()) {
-                passability64 = 1000000;
-                localWall7 |= (1 << 7);
-                isDirt64 = 0;
-            } else if(map64.isDirt()) {
-                passability64 = 1000000;
-                isDirt64 = 1;
-            }
-            else if(!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
-            } else {
-                passability64 = 0;
-                isDirt64 = 0;
-            }
-        } else {
-            map64 = null;
-            passability64 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc54 = rc.getLocation().translate(-4, -2);
-        if (rc.onTheMap(loc54)) {
-            map54 = rc.senseMapInfo(loc54);
-            if(map54.isWall()) {
-                passability54 = 1000000;
-                localWall6 |= (1 << 8);
-                isDirt54 = 0;
-            } else if(map54.isDirt()) {
-                passability54 = 1000000;
-                isDirt54 = 1;
-            }
-            else if(!map54.isPassable()) { // Not sure if this every happens
-                passability54 = 1000000;
-                isDirt54 = 0;
-            } else {
-                passability54 = 0;
-                isDirt54 = 0;
-            }
-        } else {
-            map54 = null;
-            passability54 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc74 = rc.getLocation().translate(-2, -4);
-        if (rc.onTheMap(loc74)) {
-            map74 = rc.senseMapInfo(loc74);
-            if(map74.isWall()) {
-                passability74 = 1000000;
-                localWall8 |= (1 << 6);
-                isDirt74 = 0;
-            } else if(map74.isDirt()) {
-                passability74 = 1000000;
-                isDirt74 = 1;
-            }
-            else if(!map74.isPassable()) { // Not sure if this every happens
-                passability74 = 1000000;
-                isDirt74 = 0;
-            } else {
-                passability74 = 0;
-                isDirt74 = 0;
-            }
-        } else {
-            map74 = null;
-            passability74 = 1000000; // TODO: This can be optimized
-        }
-        
-
+                localSeen4 = 0b111100000;
+                localSeen5 = 0b111110000;
+                localSeen6 = 0b111110000;
+                localSeen7 = 0b011110000;
+                localSeen8 = 0b001110000;
+                updateGlobalVisionSW();
                 
                 
         loc30 = rc.getLocation().translate(-1, 1);
-        if(rc.onTheMap(loc30)) {
-            if(rc.canMove(Direction.SOUTHWEST)) passability30 = 0;
+        if (rc.onTheMap(loc30)) {
+            if (rc.canMove(Direction.NORTH)) passability30 = 0;
             else passability30 = 1000000;
         } else {
             map30 = null;
@@ -4399,8 +1380,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc31 = rc.getLocation().translate(0, 1);
-        if(rc.onTheMap(loc31)) {
-            if(rc.canMove(Direction.SOUTHWEST)) passability31 = 0;
+        if (rc.onTheMap(loc31)) {
+            if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
             else passability31 = 1000000;
         } else {
             map31 = null;
@@ -4409,8 +1390,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc32 = rc.getLocation().translate(1, 1);
-        if(rc.onTheMap(loc32)) {
-            if(rc.canMove(Direction.SOUTHWEST)) passability32 = 0;
+        if (rc.onTheMap(loc32)) {
+            if (rc.canMove(Direction.EAST)) passability32 = 0;
             else passability32 = 1000000;
         } else {
             map32 = null;
@@ -4419,8 +1400,8 @@ public class BabyVision extends BaseRobot {
         
                 
         loc41 = rc.getLocation().translate(1, 0);
-        if(rc.onTheMap(loc41)) {
-            if(rc.canMove(Direction.SOUTHWEST)) passability41 = 0;
+        if (rc.onTheMap(loc41)) {
+            if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
             else passability41 = 1000000;
         } else {
             map41 = null;
@@ -4429,1126 +1410,145 @@ public class BabyVision extends BaseRobot {
         
                 
         loc50 = rc.getLocation().translate(1, -1);
-        if(rc.onTheMap(loc50)) {
-            if(rc.canMove(Direction.SOUTHWEST)) passability50 = 0;
+        if (rc.onTheMap(loc50)) {
+            if (rc.canMove(Direction.SOUTH)) passability50 = 0;
             else passability50 = 1000000;
         } else {
             map50 = null;
             passability50 = 1000000;
         }
         
+                
                 break;
             
                 case Direction.WEST:
                 localSeen0 = 0b000000000;
-                localSeen1 = 0b000000010;
-                localSeen2 = 0b000000111;
-                localSeen3 = 0b000001111;
-                localSeen4 = 0b000001111;
-                localSeen5 = 0b000001111;
-                localSeen6 = 0b000000111;
-                localSeen7 = 0b000000010;
+                localSeen1 = 0b010000000;
+                localSeen2 = 0b111000000;
+                localSeen3 = 0b111100000;
+                localSeen4 = 0b111100000;
+                localSeen5 = 0b111100000;
+                localSeen6 = 0b111000000;
+                localSeen7 = 0b010000000;
                 localSeen8 = 0b000000000;
+                updateGlobalVisionW();
                 
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-            map39 = rc.senseMapInfo(loc39);
-            if(map39.isWall()) {
-                passability39 = 1000000;
-                localWall4 |= (1 << 5);
-                isDirt39 = 0;
-            } else if(map39.isDirt()) {
-                passability39 = 1000000;
-                isDirt39 = 1;
-            }
-            else if(!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
-            } else {
-                passability39 = 0;
-                isDirt39 = 0;
-            }
+                
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {
+            if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
+            else passability31 = 1000000;
         } else {
-            map39 = null;
-            passability39 = 1000000; // TODO: This can be optimized
+            map31 = null;
+            passability31 = 1000000;
         }
         
                 
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-            map30 = rc.senseMapInfo(loc30);
-            if(map30.isWall()) {
-                passability30 = 1000000;
-                localWall3 |= (1 << 5);
-                isDirt30 = 0;
-            } else if(map30.isDirt()) {
-                passability30 = 1000000;
-                isDirt30 = 1;
-            }
-            else if(!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
-            } else {
-                passability30 = 0;
-                isDirt30 = 0;
-            }
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (rc.canMove(Direction.EAST)) passability32 = 0;
+            else passability32 = 1000000;
         } else {
-            map30 = null;
-            passability30 = 1000000; // TODO: This can be optimized
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+                
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
+            else passability41 = 1000000;
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+                
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (rc.canMove(Direction.SOUTH)) passability50 = 0;
+            else passability50 = 1000000;
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+                
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
+            else passability49 = 1000000;
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+                
+                break;
+            
+                case Direction.NORTHWEST:
+                localSeen0 = 0b001110000;
+                localSeen1 = 0b011110000;
+                localSeen2 = 0b111110000;
+                localSeen3 = 0b111110000;
+                localSeen4 = 0b111100000;
+                localSeen5 = 0b000000000;
+                localSeen6 = 0b000000000;
+                localSeen7 = 0b000000000;
+                localSeen8 = 0b000000000;
+                updateGlobalVisionNW();
+                
+                
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (rc.canMove(Direction.EAST)) passability32 = 0;
+            else passability32 = 1000000;
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+                
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
+            else passability41 = 1000000;
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+                
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (rc.canMove(Direction.SOUTH)) passability50 = 0;
+            else passability50 = 1000000;
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+                
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
+            else passability49 = 1000000;
+        } else {
+            map49 = null;
+            passability49 = 1000000;
         }
         
                 
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {
-            map48 = rc.senseMapInfo(loc48);
-            if(map48.isWall()) {
-                passability48 = 1000000;
-                localWall5 |= (1 << 5);
-                isDirt48 = 0;
-            } else if(map48.isDirt()) {
-                passability48 = 1000000;
-                isDirt48 = 1;
-            }
-            else if(!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
-            } else {
-                passability48 = 0;
-                isDirt48 = 0;
-            }
-        } else {
-            map48 = null;
-            passability48 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc38 = rc.getLocation().translate(-2, 0);
-        if (rc.onTheMap(loc38)) {
-            map38 = rc.senseMapInfo(loc38);
-            if(map38.isWall()) {
-                passability38 = 1000000;
-                localWall4 |= (1 << 6);
-                isDirt38 = 0;
-            } else if(map38.isDirt()) {
-                passability38 = 1000000;
-                isDirt38 = 1;
-            }
-            else if(!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
-            } else {
-                passability38 = 0;
-                isDirt38 = 0;
-            }
-        } else {
-            map38 = null;
-            passability38 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc29 = rc.getLocation().translate(-2, 1);
-        if (rc.onTheMap(loc29)) {
-            map29 = rc.senseMapInfo(loc29);
-            if(map29.isWall()) {
-                passability29 = 1000000;
-                localWall3 |= (1 << 6);
-                isDirt29 = 0;
-            } else if(map29.isDirt()) {
-                passability29 = 1000000;
-                isDirt29 = 1;
-            }
-            else if(!map29.isPassable()) { // Not sure if this every happens
-                passability29 = 1000000;
-                isDirt29 = 0;
-            } else {
-                passability29 = 0;
-                isDirt29 = 0;
-            }
-        } else {
-            map29 = null;
-            passability29 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc47 = rc.getLocation().translate(-2, -1);
-        if (rc.onTheMap(loc47)) {
-            map47 = rc.senseMapInfo(loc47);
-            if(map47.isWall()) {
-                passability47 = 1000000;
-                localWall5 |= (1 << 6);
-                isDirt47 = 0;
-            } else if(map47.isDirt()) {
-                passability47 = 1000000;
-                isDirt47 = 1;
-            }
-            else if(!map47.isPassable()) { // Not sure if this every happens
-                passability47 = 1000000;
-                isDirt47 = 0;
-            } else {
-                passability47 = 0;
-                isDirt47 = 0;
-            }
-        } else {
-            map47 = null;
-            passability47 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc20 = rc.getLocation().translate(-2, 2);
-        if (rc.onTheMap(loc20)) {
-            map20 = rc.senseMapInfo(loc20);
-            if(map20.isWall()) {
-                passability20 = 1000000;
-                localWall2 |= (1 << 6);
-                isDirt20 = 0;
-            } else if(map20.isDirt()) {
-                passability20 = 1000000;
-                isDirt20 = 1;
-            }
-            else if(!map20.isPassable()) { // Not sure if this every happens
-                passability20 = 1000000;
-                isDirt20 = 0;
-            } else {
-                passability20 = 0;
-                isDirt20 = 0;
-            }
-        } else {
-            map20 = null;
-            passability20 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc56 = rc.getLocation().translate(-2, -2);
-        if (rc.onTheMap(loc56)) {
-            map56 = rc.senseMapInfo(loc56);
-            if(map56.isWall()) {
-                passability56 = 1000000;
-                localWall6 |= (1 << 6);
-                isDirt56 = 0;
-            } else if(map56.isDirt()) {
-                passability56 = 1000000;
-                isDirt56 = 1;
-            }
-            else if(!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
-            } else {
-                passability56 = 0;
-                isDirt56 = 0;
-            }
-        } else {
-            map56 = null;
-            passability56 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc37 = rc.getLocation().translate(-3, 0);
-        if (rc.onTheMap(loc37)) {
-            map37 = rc.senseMapInfo(loc37);
-            if(map37.isWall()) {
-                passability37 = 1000000;
-                localWall4 |= (1 << 7);
-                isDirt37 = 0;
-            } else if(map37.isDirt()) {
-                passability37 = 1000000;
-                isDirt37 = 1;
-            }
-            else if(!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
-            } else {
-                passability37 = 0;
-                isDirt37 = 0;
-            }
-        } else {
-            map37 = null;
-            passability37 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc28 = rc.getLocation().translate(-3, 1);
-        if (rc.onTheMap(loc28)) {
-            map28 = rc.senseMapInfo(loc28);
-            if(map28.isWall()) {
-                passability28 = 1000000;
-                localWall3 |= (1 << 7);
-                isDirt28 = 0;
-            } else if(map28.isDirt()) {
-                passability28 = 1000000;
-                isDirt28 = 1;
-            }
-            else if(!map28.isPassable()) { // Not sure if this every happens
-                passability28 = 1000000;
-                isDirt28 = 0;
-            } else {
-                passability28 = 0;
-                isDirt28 = 0;
-            }
-        } else {
-            map28 = null;
-            passability28 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc46 = rc.getLocation().translate(-3, -1);
-        if (rc.onTheMap(loc46)) {
-            map46 = rc.senseMapInfo(loc46);
-            if(map46.isWall()) {
-                passability46 = 1000000;
-                localWall5 |= (1 << 7);
-                isDirt46 = 0;
-            } else if(map46.isDirt()) {
-                passability46 = 1000000;
-                isDirt46 = 1;
-            }
-            else if(!map46.isPassable()) { // Not sure if this every happens
-                passability46 = 1000000;
-                isDirt46 = 0;
-            } else {
-                passability46 = 0;
-                isDirt46 = 0;
-            }
-        } else {
-            map46 = null;
-            passability46 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc19 = rc.getLocation().translate(-3, 2);
-        if (rc.onTheMap(loc19)) {
-            map19 = rc.senseMapInfo(loc19);
-            if(map19.isWall()) {
-                passability19 = 1000000;
-                localWall2 |= (1 << 7);
-                isDirt19 = 0;
-            } else if(map19.isDirt()) {
-                passability19 = 1000000;
-                isDirt19 = 1;
-            }
-            else if(!map19.isPassable()) { // Not sure if this every happens
-                passability19 = 1000000;
-                isDirt19 = 0;
-            } else {
-                passability19 = 0;
-                isDirt19 = 0;
-            }
-        } else {
-            map19 = null;
-            passability19 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc55 = rc.getLocation().translate(-3, -2);
-        if (rc.onTheMap(loc55)) {
-            map55 = rc.senseMapInfo(loc55);
-            if(map55.isWall()) {
-                passability55 = 1000000;
-                localWall6 |= (1 << 7);
-                isDirt55 = 0;
-            } else if(map55.isDirt()) {
-                passability55 = 1000000;
-                isDirt55 = 1;
-            }
-            else if(!map55.isPassable()) { // Not sure if this every happens
-                passability55 = 1000000;
-                isDirt55 = 0;
-            } else {
-                passability55 = 0;
-                isDirt55 = 0;
-            }
-        } else {
-            map55 = null;
-            passability55 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc36 = rc.getLocation().translate(-4, 0);
-        if (rc.onTheMap(loc36)) {
-            map36 = rc.senseMapInfo(loc36);
-            if(map36.isWall()) {
-                passability36 = 1000000;
-                localWall4 |= (1 << 8);
-                isDirt36 = 0;
-            } else if(map36.isDirt()) {
-                passability36 = 1000000;
-                isDirt36 = 1;
-            }
-            else if(!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
-            } else {
-                passability36 = 0;
-                isDirt36 = 0;
-            }
-        } else {
-            map36 = null;
-            passability36 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc27 = rc.getLocation().translate(-4, 1);
-        if (rc.onTheMap(loc27)) {
-            map27 = rc.senseMapInfo(loc27);
-            if(map27.isWall()) {
-                passability27 = 1000000;
-                localWall3 |= (1 << 8);
-                isDirt27 = 0;
-            } else if(map27.isDirt()) {
-                passability27 = 1000000;
-                isDirt27 = 1;
-            }
-            else if(!map27.isPassable()) { // Not sure if this every happens
-                passability27 = 1000000;
-                isDirt27 = 0;
-            } else {
-                passability27 = 0;
-                isDirt27 = 0;
-            }
-        } else {
-            map27 = null;
-            passability27 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc45 = rc.getLocation().translate(-4, -1);
-        if (rc.onTheMap(loc45)) {
-            map45 = rc.senseMapInfo(loc45);
-            if(map45.isWall()) {
-                passability45 = 1000000;
-                localWall5 |= (1 << 8);
-                isDirt45 = 0;
-            } else if(map45.isDirt()) {
-                passability45 = 1000000;
-                isDirt45 = 1;
-            }
-            else if(!map45.isPassable()) { // Not sure if this every happens
-                passability45 = 1000000;
-                isDirt45 = 0;
-            } else {
-                passability45 = 0;
-                isDirt45 = 0;
-            }
-        } else {
-            map45 = null;
-            passability45 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc10 = rc.getLocation().translate(-3, 3);
-        if (rc.onTheMap(loc10)) {
-            map10 = rc.senseMapInfo(loc10);
-            if(map10.isWall()) {
-                passability10 = 1000000;
-                localWall1 |= (1 << 7);
-                isDirt10 = 0;
-            } else if(map10.isDirt()) {
-                passability10 = 1000000;
-                isDirt10 = 1;
-            }
-            else if(!map10.isPassable()) { // Not sure if this every happens
-                passability10 = 1000000;
-                isDirt10 = 0;
-            } else {
-                passability10 = 0;
-                isDirt10 = 0;
-            }
-        } else {
-            map10 = null;
-            passability10 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc64 = rc.getLocation().translate(-3, -3);
-        if (rc.onTheMap(loc64)) {
-            map64 = rc.senseMapInfo(loc64);
-            if(map64.isWall()) {
-                passability64 = 1000000;
-                localWall7 |= (1 << 7);
-                isDirt64 = 0;
-            } else if(map64.isDirt()) {
-                passability64 = 1000000;
-                isDirt64 = 1;
-            }
-            else if(!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
-            } else {
-                passability64 = 0;
-                isDirt64 = 0;
-            }
-        } else {
-            map64 = null;
-            passability64 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc18 = rc.getLocation().translate(-4, 2);
-        if (rc.onTheMap(loc18)) {
-            map18 = rc.senseMapInfo(loc18);
-            if(map18.isWall()) {
-                passability18 = 1000000;
-                localWall2 |= (1 << 8);
-                isDirt18 = 0;
-            } else if(map18.isDirt()) {
-                passability18 = 1000000;
-                isDirt18 = 1;
-            }
-            else if(!map18.isPassable()) { // Not sure if this every happens
-                passability18 = 1000000;
-                isDirt18 = 0;
-            } else {
-                passability18 = 0;
-                isDirt18 = 0;
-            }
-        } else {
-            map18 = null;
-            passability18 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc54 = rc.getLocation().translate(-4, -2);
-        if (rc.onTheMap(loc54)) {
-            map54 = rc.senseMapInfo(loc54);
-            if(map54.isWall()) {
-                passability54 = 1000000;
-                localWall6 |= (1 << 8);
-                isDirt54 = 0;
-            } else if(map54.isDirt()) {
-                passability54 = 1000000;
-                isDirt54 = 1;
-            }
-            else if(!map54.isPassable()) { // Not sure if this every happens
-                passability54 = 1000000;
-                isDirt54 = 0;
-            } else {
-                passability54 = 0;
-                isDirt54 = 0;
-            }
-        } else {
-            map54 = null;
-            passability54 = 1000000; // TODO: This can be optimized
-        }
-        
-
-                
-                
-        loc31 = rc.getLocation().translate(0, 1);
-        if(rc.onTheMap(loc31)) {
-            if(rc.canMove(Direction.WEST)) passability31 = 0;
-            else passability31 = 1000000;
-        } else {
-            map31 = null;
-            passability31 = 1000000;
-        }
-        
-                
-        loc32 = rc.getLocation().translate(1, 1);
-        if(rc.onTheMap(loc32)) {
-            if(rc.canMove(Direction.WEST)) passability32 = 0;
-            else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
-                
-        loc41 = rc.getLocation().translate(1, 0);
-        if(rc.onTheMap(loc41)) {
-            if(rc.canMove(Direction.WEST)) passability41 = 0;
-            else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
-                
-        loc50 = rc.getLocation().translate(1, -1);
-        if(rc.onTheMap(loc50)) {
-            if(rc.canMove(Direction.WEST)) passability50 = 0;
-            else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
-                
-        loc49 = rc.getLocation().translate(0, -1);
-        if(rc.onTheMap(loc49)) {
-            if(rc.canMove(Direction.WEST)) passability49 = 0;
-            else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
-                break;
-            
-                case Direction.NORTHWEST:
-                localSeen0 = 0b000011100;
-                localSeen1 = 0b000011110;
-                localSeen2 = 0b000011111;
-                localSeen3 = 0b000011111;
-                localSeen4 = 0b000001111;
-                localSeen5 = 0b000000000;
-                localSeen6 = 0b000000000;
-                localSeen7 = 0b000000000;
-                localSeen8 = 0b000000000;
-                
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-            map31 = rc.senseMapInfo(loc31);
-            if(map31.isWall()) {
-                passability31 = 1000000;
-                localWall3 |= (1 << 4);
-                isDirt31 = 0;
-            } else if(map31.isDirt()) {
-                passability31 = 1000000;
-                isDirt31 = 1;
-            }
-            else if(!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
-            } else {
-                passability31 = 0;
-                isDirt31 = 0;
-            }
-        } else {
-            map31 = null;
-            passability31 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-            map39 = rc.senseMapInfo(loc39);
-            if(map39.isWall()) {
-                passability39 = 1000000;
-                localWall4 |= (1 << 5);
-                isDirt39 = 0;
-            } else if(map39.isDirt()) {
-                passability39 = 1000000;
-                isDirt39 = 1;
-            }
-            else if(!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
-            } else {
-                passability39 = 0;
-                isDirt39 = 0;
-            }
-        } else {
-            map39 = null;
-            passability39 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-            map30 = rc.senseMapInfo(loc30);
-            if(map30.isWall()) {
-                passability30 = 1000000;
-                localWall3 |= (1 << 5);
-                isDirt30 = 0;
-            } else if(map30.isDirt()) {
-                passability30 = 1000000;
-                isDirt30 = 1;
-            }
-            else if(!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
-            } else {
-                passability30 = 0;
-                isDirt30 = 0;
-            }
-        } else {
-            map30 = null;
-            passability30 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc22 = rc.getLocation().translate(0, 2);
-        if (rc.onTheMap(loc22)) {
-            map22 = rc.senseMapInfo(loc22);
-            if(map22.isWall()) {
-                passability22 = 1000000;
-                localWall2 |= (1 << 4);
-                isDirt22 = 0;
-            } else if(map22.isDirt()) {
-                passability22 = 1000000;
-                isDirt22 = 1;
-            }
-            else if(!map22.isPassable()) { // Not sure if this every happens
-                passability22 = 1000000;
-                isDirt22 = 0;
-            } else {
-                passability22 = 0;
-                isDirt22 = 0;
-            }
-        } else {
-            map22 = null;
-            passability22 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc38 = rc.getLocation().translate(-2, 0);
-        if (rc.onTheMap(loc38)) {
-            map38 = rc.senseMapInfo(loc38);
-            if(map38.isWall()) {
-                passability38 = 1000000;
-                localWall4 |= (1 << 6);
-                isDirt38 = 0;
-            } else if(map38.isDirt()) {
-                passability38 = 1000000;
-                isDirt38 = 1;
-            }
-            else if(!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
-            } else {
-                passability38 = 0;
-                isDirt38 = 0;
-            }
-        } else {
-            map38 = null;
-            passability38 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc21 = rc.getLocation().translate(-1, 2);
-        if (rc.onTheMap(loc21)) {
-            map21 = rc.senseMapInfo(loc21);
-            if(map21.isWall()) {
-                passability21 = 1000000;
-                localWall2 |= (1 << 5);
-                isDirt21 = 0;
-            } else if(map21.isDirt()) {
-                passability21 = 1000000;
-                isDirt21 = 1;
-            }
-            else if(!map21.isPassable()) { // Not sure if this every happens
-                passability21 = 1000000;
-                isDirt21 = 0;
-            } else {
-                passability21 = 0;
-                isDirt21 = 0;
-            }
-        } else {
-            map21 = null;
-            passability21 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc29 = rc.getLocation().translate(-2, 1);
-        if (rc.onTheMap(loc29)) {
-            map29 = rc.senseMapInfo(loc29);
-            if(map29.isWall()) {
-                passability29 = 1000000;
-                localWall3 |= (1 << 6);
-                isDirt29 = 0;
-            } else if(map29.isDirt()) {
-                passability29 = 1000000;
-                isDirt29 = 1;
-            }
-            else if(!map29.isPassable()) { // Not sure if this every happens
-                passability29 = 1000000;
-                isDirt29 = 0;
-            } else {
-                passability29 = 0;
-                isDirt29 = 0;
-            }
-        } else {
-            map29 = null;
-            passability29 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc20 = rc.getLocation().translate(-2, 2);
-        if (rc.onTheMap(loc20)) {
-            map20 = rc.senseMapInfo(loc20);
-            if(map20.isWall()) {
-                passability20 = 1000000;
-                localWall2 |= (1 << 6);
-                isDirt20 = 0;
-            } else if(map20.isDirt()) {
-                passability20 = 1000000;
-                isDirt20 = 1;
-            }
-            else if(!map20.isPassable()) { // Not sure if this every happens
-                passability20 = 1000000;
-                isDirt20 = 0;
-            } else {
-                passability20 = 0;
-                isDirt20 = 0;
-            }
-        } else {
-            map20 = null;
-            passability20 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc13 = rc.getLocation().translate(0, 3);
-        if (rc.onTheMap(loc13)) {
-            map13 = rc.senseMapInfo(loc13);
-            if(map13.isWall()) {
-                passability13 = 1000000;
-                localWall1 |= (1 << 4);
-                isDirt13 = 0;
-            } else if(map13.isDirt()) {
-                passability13 = 1000000;
-                isDirt13 = 1;
-            }
-            else if(!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
-            } else {
-                passability13 = 0;
-                isDirt13 = 0;
-            }
-        } else {
-            map13 = null;
-            passability13 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc37 = rc.getLocation().translate(-3, 0);
-        if (rc.onTheMap(loc37)) {
-            map37 = rc.senseMapInfo(loc37);
-            if(map37.isWall()) {
-                passability37 = 1000000;
-                localWall4 |= (1 << 7);
-                isDirt37 = 0;
-            } else if(map37.isDirt()) {
-                passability37 = 1000000;
-                isDirt37 = 1;
-            }
-            else if(!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
-            } else {
-                passability37 = 0;
-                isDirt37 = 0;
-            }
-        } else {
-            map37 = null;
-            passability37 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc12 = rc.getLocation().translate(-1, 3);
-        if (rc.onTheMap(loc12)) {
-            map12 = rc.senseMapInfo(loc12);
-            if(map12.isWall()) {
-                passability12 = 1000000;
-                localWall1 |= (1 << 5);
-                isDirt12 = 0;
-            } else if(map12.isDirt()) {
-                passability12 = 1000000;
-                isDirt12 = 1;
-            }
-            else if(!map12.isPassable()) { // Not sure if this every happens
-                passability12 = 1000000;
-                isDirt12 = 0;
-            } else {
-                passability12 = 0;
-                isDirt12 = 0;
-            }
-        } else {
-            map12 = null;
-            passability12 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc28 = rc.getLocation().translate(-3, 1);
-        if (rc.onTheMap(loc28)) {
-            map28 = rc.senseMapInfo(loc28);
-            if(map28.isWall()) {
-                passability28 = 1000000;
-                localWall3 |= (1 << 7);
-                isDirt28 = 0;
-            } else if(map28.isDirt()) {
-                passability28 = 1000000;
-                isDirt28 = 1;
-            }
-            else if(!map28.isPassable()) { // Not sure if this every happens
-                passability28 = 1000000;
-                isDirt28 = 0;
-            } else {
-                passability28 = 0;
-                isDirt28 = 0;
-            }
-        } else {
-            map28 = null;
-            passability28 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc11 = rc.getLocation().translate(-2, 3);
-        if (rc.onTheMap(loc11)) {
-            map11 = rc.senseMapInfo(loc11);
-            if(map11.isWall()) {
-                passability11 = 1000000;
-                localWall1 |= (1 << 6);
-                isDirt11 = 0;
-            } else if(map11.isDirt()) {
-                passability11 = 1000000;
-                isDirt11 = 1;
-            }
-            else if(!map11.isPassable()) { // Not sure if this every happens
-                passability11 = 1000000;
-                isDirt11 = 0;
-            } else {
-                passability11 = 0;
-                isDirt11 = 0;
-            }
-        } else {
-            map11 = null;
-            passability11 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc19 = rc.getLocation().translate(-3, 2);
-        if (rc.onTheMap(loc19)) {
-            map19 = rc.senseMapInfo(loc19);
-            if(map19.isWall()) {
-                passability19 = 1000000;
-                localWall2 |= (1 << 7);
-                isDirt19 = 0;
-            } else if(map19.isDirt()) {
-                passability19 = 1000000;
-                isDirt19 = 1;
-            }
-            else if(!map19.isPassable()) { // Not sure if this every happens
-                passability19 = 1000000;
-                isDirt19 = 0;
-            } else {
-                passability19 = 0;
-                isDirt19 = 0;
-            }
-        } else {
-            map19 = null;
-            passability19 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc4 = rc.getLocation().translate(0, 4);
-        if (rc.onTheMap(loc4)) {
-            map4 = rc.senseMapInfo(loc4);
-            if(map4.isWall()) {
-                passability4 = 1000000;
-                localWall0 |= (1 << 4);
-                isDirt4 = 0;
-            } else if(map4.isDirt()) {
-                passability4 = 1000000;
-                isDirt4 = 1;
-            }
-            else if(!map4.isPassable()) { // Not sure if this every happens
-                passability4 = 1000000;
-                isDirt4 = 0;
-            } else {
-                passability4 = 0;
-                isDirt4 = 0;
-            }
-        } else {
-            map4 = null;
-            passability4 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc36 = rc.getLocation().translate(-4, 0);
-        if (rc.onTheMap(loc36)) {
-            map36 = rc.senseMapInfo(loc36);
-            if(map36.isWall()) {
-                passability36 = 1000000;
-                localWall4 |= (1 << 8);
-                isDirt36 = 0;
-            } else if(map36.isDirt()) {
-                passability36 = 1000000;
-                isDirt36 = 1;
-            }
-            else if(!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
-            } else {
-                passability36 = 0;
-                isDirt36 = 0;
-            }
-        } else {
-            map36 = null;
-            passability36 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc3 = rc.getLocation().translate(-1, 4);
-        if (rc.onTheMap(loc3)) {
-            map3 = rc.senseMapInfo(loc3);
-            if(map3.isWall()) {
-                passability3 = 1000000;
-                localWall0 |= (1 << 5);
-                isDirt3 = 0;
-            } else if(map3.isDirt()) {
-                passability3 = 1000000;
-                isDirt3 = 1;
-            }
-            else if(!map3.isPassable()) { // Not sure if this every happens
-                passability3 = 1000000;
-                isDirt3 = 0;
-            } else {
-                passability3 = 0;
-                isDirt3 = 0;
-            }
-        } else {
-            map3 = null;
-            passability3 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc27 = rc.getLocation().translate(-4, 1);
-        if (rc.onTheMap(loc27)) {
-            map27 = rc.senseMapInfo(loc27);
-            if(map27.isWall()) {
-                passability27 = 1000000;
-                localWall3 |= (1 << 8);
-                isDirt27 = 0;
-            } else if(map27.isDirt()) {
-                passability27 = 1000000;
-                isDirt27 = 1;
-            }
-            else if(!map27.isPassable()) { // Not sure if this every happens
-                passability27 = 1000000;
-                isDirt27 = 0;
-            } else {
-                passability27 = 0;
-                isDirt27 = 0;
-            }
-        } else {
-            map27 = null;
-            passability27 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc10 = rc.getLocation().translate(-3, 3);
-        if (rc.onTheMap(loc10)) {
-            map10 = rc.senseMapInfo(loc10);
-            if(map10.isWall()) {
-                passability10 = 1000000;
-                localWall1 |= (1 << 7);
-                isDirt10 = 0;
-            } else if(map10.isDirt()) {
-                passability10 = 1000000;
-                isDirt10 = 1;
-            }
-            else if(!map10.isPassable()) { // Not sure if this every happens
-                passability10 = 1000000;
-                isDirt10 = 0;
-            } else {
-                passability10 = 0;
-                isDirt10 = 0;
-            }
-        } else {
-            map10 = null;
-            passability10 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc2 = rc.getLocation().translate(-2, 4);
-        if (rc.onTheMap(loc2)) {
-            map2 = rc.senseMapInfo(loc2);
-            if(map2.isWall()) {
-                passability2 = 1000000;
-                localWall0 |= (1 << 6);
-                isDirt2 = 0;
-            } else if(map2.isDirt()) {
-                passability2 = 1000000;
-                isDirt2 = 1;
-            }
-            else if(!map2.isPassable()) { // Not sure if this every happens
-                passability2 = 1000000;
-                isDirt2 = 0;
-            } else {
-                passability2 = 0;
-                isDirt2 = 0;
-            }
-        } else {
-            map2 = null;
-            passability2 = 1000000; // TODO: This can be optimized
-        }
-        
-                
-        loc18 = rc.getLocation().translate(-4, 2);
-        if (rc.onTheMap(loc18)) {
-            map18 = rc.senseMapInfo(loc18);
-            if(map18.isWall()) {
-                passability18 = 1000000;
-                localWall2 |= (1 << 8);
-                isDirt18 = 0;
-            } else if(map18.isDirt()) {
-                passability18 = 1000000;
-                isDirt18 = 1;
-            }
-            else if(!map18.isPassable()) { // Not sure if this every happens
-                passability18 = 1000000;
-                isDirt18 = 0;
-            } else {
-                passability18 = 0;
-                isDirt18 = 0;
-            }
-        } else {
-            map18 = null;
-            passability18 = 1000000; // TODO: This can be optimized
-        }
-        
-
-                
-                
-        loc32 = rc.getLocation().translate(1, 1);
-        if(rc.onTheMap(loc32)) {
-            if(rc.canMove(Direction.NORTHWEST)) passability32 = 0;
-            else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
-                
-        loc41 = rc.getLocation().translate(1, 0);
-        if(rc.onTheMap(loc41)) {
-            if(rc.canMove(Direction.NORTHWEST)) passability41 = 0;
-            else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
-                
-        loc50 = rc.getLocation().translate(1, -1);
-        if(rc.onTheMap(loc50)) {
-            if(rc.canMove(Direction.NORTHWEST)) passability50 = 0;
-            else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
-                
-        loc49 = rc.getLocation().translate(0, -1);
-        if(rc.onTheMap(loc49)) {
-            if(rc.canMove(Direction.NORTHWEST)) passability49 = 0;
-            else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
-                
-        loc48 = rc.getLocation().translate(-1, -1);
-        if(rc.onTheMap(loc48)) {
-            if(rc.canMove(Direction.NORTHWEST)) passability48 = 0;
+            if (rc.canMove(Direction.WEST)) passability48 = 0;
             else passability48 = 1000000;
         } else {
             map48 = null;
             passability48 = 1000000;
         }
         
+                
                 break;
             
             }
@@ -5564,6 +1564,8664 @@ public class BabyVision extends BaseRobot {
             updateGlobalVisionHi(topY);
         }
     }
+
+
+    
+    // Function is too large unless we split it up
+    private static void updateGlobalVisionN() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {
+            if (isWall(loc40)) passability40 = 1000000;
+            else if(isSeen(loc40)) passability40 = 0;
+            else passability40 = 1000000;
+            
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
+            if (map31.isWall()) {
+                passability31 = 1000000;
+                localWall3 |= (1 << 4);
+                isDirt31 = 0;
+            } else if (map31.isDirt()) {
+                passability31 = 1000000;
+                //passability31 = 0;
+                isDirt31 = 1;
+            }
+            else if (!map31.isPassable()) { // Not sure if this every happens
+                passability31 = 1000000;
+                isDirt31 = 0;
+            } else {
+                passability31 = 0;
+                isDirt31 = 0;
+            }
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {
+            if (isWall(loc39)) passability39 = 1000000;
+            else if(isSeen(loc39)) passability39 = 0;
+            else passability39 = 1000000;
+            
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (isWall(loc41)) passability41 = 1000000;
+            else if(isSeen(loc41)) passability41 = 0;
+            else passability41 = 1000000;
+            
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (isWall(loc49)) passability49 = 1000000;
+            else if(isSeen(loc49)) passability49 = 0;
+            else passability49 = 1000000;
+            
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
+            if (map30.isWall()) {
+                passability30 = 1000000;
+                localWall3 |= (1 << 5);
+                isDirt30 = 0;
+            } else if (map30.isDirt()) {
+                passability30 = 1000000;
+                //passability30 = 0;
+                isDirt30 = 1;
+            }
+            else if (!map30.isPassable()) { // Not sure if this every happens
+                passability30 = 1000000;
+                isDirt30 = 0;
+            } else {
+                passability30 = 0;
+                isDirt30 = 0;
+            }
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {map32 = rc.senseMapInfo(loc32);
+            if (map32.isWall()) {
+                passability32 = 1000000;
+                localWall3 |= (1 << 3);
+                isDirt32 = 0;
+            } else if (map32.isDirt()) {
+                passability32 = 1000000;
+                //passability32 = 0;
+                isDirt32 = 1;
+            }
+            else if (!map32.isPassable()) { // Not sure if this every happens
+                passability32 = 1000000;
+                isDirt32 = 0;
+            } else {
+                passability32 = 0;
+                isDirt32 = 0;
+            }
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {
+            if (isWall(loc48)) passability48 = 1000000;
+            else if(isSeen(loc48)) passability48 = 0;
+            else passability48 = 1000000;
+            
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (isWall(loc50)) passability50 = 1000000;
+            else if(isSeen(loc50)) passability50 = 0;
+            else passability50 = 1000000;
+            
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {map22 = rc.senseMapInfo(loc22);
+            if (map22.isWall()) {
+                passability22 = 1000000;
+                localWall2 |= (1 << 4);
+                isDirt22 = 0;
+            } else if (map22.isDirt()) {
+                passability22 = 1000000;
+                //passability22 = 0;
+                isDirt22 = 1;
+            }
+            else if (!map22.isPassable()) { // Not sure if this every happens
+                passability22 = 1000000;
+                isDirt22 = 0;
+            } else {
+                passability22 = 0;
+                isDirt22 = 0;
+            }
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {
+            if (isWall(loc38)) passability38 = 1000000;
+            else if(isSeen(loc38)) passability38 = 0;
+            else passability38 = 1000000;
+            
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {
+            if (isWall(loc42)) passability42 = 1000000;
+            else if(isSeen(loc42)) passability42 = 0;
+            else passability42 = 1000000;
+            
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {
+            if (isWall(loc58)) passability58 = 1000000;
+            else if(isSeen(loc58)) passability58 = 0;
+            else passability58 = 1000000;
+            
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {map21 = rc.senseMapInfo(loc21);
+            if (map21.isWall()) {
+                passability21 = 1000000;
+                localWall2 |= (1 << 5);
+                isDirt21 = 0;
+            } else if (map21.isDirt()) {
+                passability21 = 1000000;
+                //passability21 = 0;
+                isDirt21 = 1;
+            }
+            else if (!map21.isPassable()) { // Not sure if this every happens
+                passability21 = 1000000;
+                isDirt21 = 0;
+            } else {
+                passability21 = 0;
+                isDirt21 = 0;
+            }
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
+            if (map23.isWall()) {
+                passability23 = 1000000;
+                localWall2 |= (1 << 3);
+                isDirt23 = 0;
+            } else if (map23.isDirt()) {
+                passability23 = 1000000;
+                //passability23 = 0;
+                isDirt23 = 1;
+            }
+            else if (!map23.isPassable()) { // Not sure if this every happens
+                passability23 = 1000000;
+                isDirt23 = 0;
+            } else {
+                passability23 = 0;
+                isDirt23 = 0;
+            }
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {
+            if (isWall(loc29)) passability29 = 1000000;
+            else if(isSeen(loc29)) passability29 = 0;
+            else passability29 = 1000000;
+            
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {
+            if (isWall(loc33)) passability33 = 1000000;
+            else if(isSeen(loc33)) passability33 = 0;
+            else passability33 = 1000000;
+            
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {
+            if (isWall(loc47)) passability47 = 1000000;
+            else if(isSeen(loc47)) passability47 = 0;
+            else passability47 = 1000000;
+            
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {
+            if (isWall(loc51)) passability51 = 1000000;
+            else if(isSeen(loc51)) passability51 = 0;
+            else passability51 = 1000000;
+            
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {
+            if (isWall(loc57)) passability57 = 1000000;
+            else if(isSeen(loc57)) passability57 = 0;
+            else passability57 = 1000000;
+            
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {
+            if (isWall(loc59)) passability59 = 1000000;
+            else if(isSeen(loc59)) passability59 = 0;
+            else passability59 = 1000000;
+            
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {map20 = rc.senseMapInfo(loc20);
+            if (map20.isWall()) {
+                passability20 = 1000000;
+                localWall2 |= (1 << 6);
+                isDirt20 = 0;
+            } else if (map20.isDirt()) {
+                passability20 = 1000000;
+                //passability20 = 0;
+                isDirt20 = 1;
+            }
+            else if (!map20.isPassable()) { // Not sure if this every happens
+                passability20 = 1000000;
+                isDirt20 = 0;
+            } else {
+                passability20 = 0;
+                isDirt20 = 0;
+            }
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
+            if (map24.isWall()) {
+                passability24 = 1000000;
+                localWall2 |= (1 << 2);
+                isDirt24 = 0;
+            } else if (map24.isDirt()) {
+                passability24 = 1000000;
+                //passability24 = 0;
+                isDirt24 = 1;
+            }
+            else if (!map24.isPassable()) { // Not sure if this every happens
+                passability24 = 1000000;
+                isDirt24 = 0;
+            } else {
+                passability24 = 0;
+                isDirt24 = 0;
+            }
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {
+            if (isWall(loc56)) passability56 = 1000000;
+            else if(isSeen(loc56)) passability56 = 0;
+            else passability56 = 1000000;
+            
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {
+            if (isWall(loc60)) passability60 = 1000000;
+            else if(isSeen(loc60)) passability60 = 0;
+            else passability60 = 1000000;
+            
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
+            if (map13.isWall()) {
+                passability13 = 1000000;
+                localWall1 |= (1 << 4);
+                isDirt13 = 0;
+            } else if (map13.isDirt()) {
+                passability13 = 1000000;
+                //passability13 = 0;
+                isDirt13 = 1;
+            }
+            else if (!map13.isPassable()) { // Not sure if this every happens
+                passability13 = 1000000;
+                isDirt13 = 0;
+            } else {
+                passability13 = 0;
+                isDirt13 = 0;
+            }
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {
+            if (isWall(loc37)) passability37 = 1000000;
+            else if(isSeen(loc37)) passability37 = 0;
+            else passability37 = 1000000;
+            
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {
+            if (isWall(loc43)) passability43 = 1000000;
+            else if(isSeen(loc43)) passability43 = 0;
+            else passability43 = 1000000;
+            
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {
+            if (isWall(loc67)) passability67 = 1000000;
+            else if(isSeen(loc67)) passability67 = 0;
+            else passability67 = 1000000;
+            
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {map12 = rc.senseMapInfo(loc12);
+            if (map12.isWall()) {
+                passability12 = 1000000;
+                localWall1 |= (1 << 5);
+                isDirt12 = 0;
+            } else if (map12.isDirt()) {
+                passability12 = 1000000;
+                //passability12 = 0;
+                isDirt12 = 1;
+            }
+            else if (!map12.isPassable()) { // Not sure if this every happens
+                passability12 = 1000000;
+                isDirt12 = 0;
+            } else {
+                passability12 = 0;
+                isDirt12 = 0;
+            }
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
+            if (map14.isWall()) {
+                passability14 = 1000000;
+                localWall1 |= (1 << 3);
+                isDirt14 = 0;
+            } else if (map14.isDirt()) {
+                passability14 = 1000000;
+                //passability14 = 0;
+                isDirt14 = 1;
+            }
+            else if (!map14.isPassable()) { // Not sure if this every happens
+                passability14 = 1000000;
+                isDirt14 = 0;
+            } else {
+                passability14 = 0;
+                isDirt14 = 0;
+            }
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {
+            if (isWall(loc28)) passability28 = 1000000;
+            else if(isSeen(loc28)) passability28 = 0;
+            else passability28 = 1000000;
+            
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {
+            if (isWall(loc34)) passability34 = 1000000;
+            else if(isSeen(loc34)) passability34 = 0;
+            else passability34 = 1000000;
+            
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {
+            if (isWall(loc46)) passability46 = 1000000;
+            else if(isSeen(loc46)) passability46 = 0;
+            else passability46 = 1000000;
+            
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {
+            if (isWall(loc52)) passability52 = 1000000;
+            else if(isSeen(loc52)) passability52 = 0;
+            else passability52 = 1000000;
+            
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {
+            if (isWall(loc66)) passability66 = 1000000;
+            else if(isSeen(loc66)) passability66 = 0;
+            else passability66 = 1000000;
+            
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {
+            if (isWall(loc68)) passability68 = 1000000;
+            else if(isSeen(loc68)) passability68 = 0;
+            else passability68 = 1000000;
+            
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {map11 = rc.senseMapInfo(loc11);
+            if (map11.isWall()) {
+                passability11 = 1000000;
+                localWall1 |= (1 << 6);
+                isDirt11 = 0;
+            } else if (map11.isDirt()) {
+                passability11 = 1000000;
+                //passability11 = 0;
+                isDirt11 = 1;
+            }
+            else if (!map11.isPassable()) { // Not sure if this every happens
+                passability11 = 1000000;
+                isDirt11 = 0;
+            } else {
+                passability11 = 0;
+                isDirt11 = 0;
+            }
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
+            if (map15.isWall()) {
+                passability15 = 1000000;
+                localWall1 |= (1 << 2);
+                isDirt15 = 0;
+            } else if (map15.isDirt()) {
+                passability15 = 1000000;
+                //passability15 = 0;
+                isDirt15 = 1;
+            }
+            else if (!map15.isPassable()) { // Not sure if this every happens
+                passability15 = 1000000;
+                isDirt15 = 0;
+            } else {
+                passability15 = 0;
+                isDirt15 = 0;
+            }
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {
+            if (isWall(loc19)) passability19 = 1000000;
+            else if(isSeen(loc19)) passability19 = 0;
+            else passability19 = 1000000;
+            
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {
+            if (isWall(loc25)) passability25 = 1000000;
+            else if(isSeen(loc25)) passability25 = 0;
+            else passability25 = 1000000;
+            
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {
+            if (isWall(loc55)) passability55 = 1000000;
+            else if(isSeen(loc55)) passability55 = 0;
+            else passability55 = 1000000;
+            
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {
+            if (isWall(loc61)) passability61 = 1000000;
+            else if(isSeen(loc61)) passability61 = 0;
+            else passability61 = 1000000;
+            
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {
+            if (isWall(loc65)) passability65 = 1000000;
+            else if(isSeen(loc65)) passability65 = 0;
+            else passability65 = 1000000;
+            
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {
+            if (isWall(loc69)) passability69 = 1000000;
+            else if(isSeen(loc69)) passability69 = 0;
+            else passability69 = 1000000;
+            
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {map4 = rc.senseMapInfo(loc4);
+            if (map4.isWall()) {
+                passability4 = 1000000;
+                localWall0 |= (1 << 4);
+                isDirt4 = 0;
+            } else if (map4.isDirt()) {
+                passability4 = 1000000;
+                //passability4 = 0;
+                isDirt4 = 1;
+            }
+            else if (!map4.isPassable()) { // Not sure if this every happens
+                passability4 = 1000000;
+                isDirt4 = 0;
+            } else {
+                passability4 = 0;
+                isDirt4 = 0;
+            }
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {
+            if (isWall(loc36)) passability36 = 1000000;
+            else if(isSeen(loc36)) passability36 = 0;
+            else passability36 = 1000000;
+            
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {
+            if (isWall(loc44)) passability44 = 1000000;
+            else if(isSeen(loc44)) passability44 = 0;
+            else passability44 = 1000000;
+            
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {
+            if (isWall(loc76)) passability76 = 1000000;
+            else if(isSeen(loc76)) passability76 = 0;
+            else passability76 = 1000000;
+            
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {map3 = rc.senseMapInfo(loc3);
+            if (map3.isWall()) {
+                passability3 = 1000000;
+                localWall0 |= (1 << 5);
+                isDirt3 = 0;
+            } else if (map3.isDirt()) {
+                passability3 = 1000000;
+                //passability3 = 0;
+                isDirt3 = 1;
+            }
+            else if (!map3.isPassable()) { // Not sure if this every happens
+                passability3 = 1000000;
+                isDirt3 = 0;
+            } else {
+                passability3 = 0;
+                isDirt3 = 0;
+            }
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
+            if (map5.isWall()) {
+                passability5 = 1000000;
+                localWall0 |= (1 << 3);
+                isDirt5 = 0;
+            } else if (map5.isDirt()) {
+                passability5 = 1000000;
+                //passability5 = 0;
+                isDirt5 = 1;
+            }
+            else if (!map5.isPassable()) { // Not sure if this every happens
+                passability5 = 1000000;
+                isDirt5 = 0;
+            } else {
+                passability5 = 0;
+                isDirt5 = 0;
+            }
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {
+            if (isWall(loc27)) passability27 = 1000000;
+            else if(isSeen(loc27)) passability27 = 0;
+            else passability27 = 1000000;
+            
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {
+            if (isWall(loc35)) passability35 = 1000000;
+            else if(isSeen(loc35)) passability35 = 0;
+            else passability35 = 1000000;
+            
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {
+            if (isWall(loc45)) passability45 = 1000000;
+            else if(isSeen(loc45)) passability45 = 0;
+            else passability45 = 1000000;
+            
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {
+            if (isWall(loc53)) passability53 = 1000000;
+            else if(isSeen(loc53)) passability53 = 0;
+            else passability53 = 1000000;
+            
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {
+            if (isWall(loc75)) passability75 = 1000000;
+            else if(isSeen(loc75)) passability75 = 0;
+            else passability75 = 1000000;
+            
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {
+            if (isWall(loc77)) passability77 = 1000000;
+            else if(isSeen(loc77)) passability77 = 0;
+            else passability77 = 1000000;
+            
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {map10 = rc.senseMapInfo(loc10);
+            if (map10.isWall()) {
+                passability10 = 1000000;
+                localWall1 |= (1 << 7);
+                isDirt10 = 0;
+            } else if (map10.isDirt()) {
+                passability10 = 1000000;
+                //passability10 = 0;
+                isDirt10 = 1;
+            }
+            else if (!map10.isPassable()) { // Not sure if this every happens
+                passability10 = 1000000;
+                isDirt10 = 0;
+            } else {
+                passability10 = 0;
+                isDirt10 = 0;
+            }
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
+            if (map16.isWall()) {
+                passability16 = 1000000;
+                localWall1 |= (1 << 1);
+                isDirt16 = 0;
+            } else if (map16.isDirt()) {
+                passability16 = 1000000;
+                //passability16 = 0;
+                isDirt16 = 1;
+            }
+            else if (!map16.isPassable()) { // Not sure if this every happens
+                passability16 = 1000000;
+                isDirt16 = 0;
+            } else {
+                passability16 = 0;
+                isDirt16 = 0;
+            }
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {
+            if (isWall(loc64)) passability64 = 1000000;
+            else if(isSeen(loc64)) passability64 = 0;
+            else passability64 = 1000000;
+            
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {
+            if (isWall(loc70)) passability70 = 1000000;
+            else if(isSeen(loc70)) passability70 = 0;
+            else passability70 = 1000000;
+            
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {map2 = rc.senseMapInfo(loc2);
+            if (map2.isWall()) {
+                passability2 = 1000000;
+                localWall0 |= (1 << 6);
+                isDirt2 = 0;
+            } else if (map2.isDirt()) {
+                passability2 = 1000000;
+                //passability2 = 0;
+                isDirt2 = 1;
+            }
+            else if (!map2.isPassable()) { // Not sure if this every happens
+                passability2 = 1000000;
+                isDirt2 = 0;
+            } else {
+                passability2 = 0;
+                isDirt2 = 0;
+            }
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {map6 = rc.senseMapInfo(loc6);
+            if (map6.isWall()) {
+                passability6 = 1000000;
+                localWall0 |= (1 << 2);
+                isDirt6 = 0;
+            } else if (map6.isDirt()) {
+                passability6 = 1000000;
+                //passability6 = 0;
+                isDirt6 = 1;
+            }
+            else if (!map6.isPassable()) { // Not sure if this every happens
+                passability6 = 1000000;
+                isDirt6 = 0;
+            } else {
+                passability6 = 0;
+                isDirt6 = 0;
+            }
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {
+            if (isWall(loc18)) passability18 = 1000000;
+            else if(isSeen(loc18)) passability18 = 0;
+            else passability18 = 1000000;
+            
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {
+            if (isWall(loc26)) passability26 = 1000000;
+            else if(isSeen(loc26)) passability26 = 0;
+            else passability26 = 1000000;
+            
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {
+            if (isWall(loc54)) passability54 = 1000000;
+            else if(isSeen(loc54)) passability54 = 0;
+            else passability54 = 1000000;
+            
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {
+            if (isWall(loc62)) passability62 = 1000000;
+            else if(isSeen(loc62)) passability62 = 0;
+            else passability62 = 1000000;
+            
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {
+            if (isWall(loc74)) passability74 = 1000000;
+            else if(isSeen(loc74)) passability74 = 0;
+            else passability74 = 1000000;
+            
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {
+            if (isWall(loc78)) passability78 = 1000000;
+            else if(isSeen(loc78)) passability78 = 0;
+            else passability78 = 1000000;
+            
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionNE() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
+            if (map40.isWall()) {
+                passability40 = 1000000;
+                localWall4 |= (1 << 4);
+                isDirt40 = 0;
+            } else if (map40.isDirt()) {
+                passability40 = 1000000;
+                //passability40 = 0;
+                isDirt40 = 1;
+            }
+            else if (!map40.isPassable()) { // Not sure if this every happens
+                passability40 = 1000000;
+                isDirt40 = 0;
+            } else {
+                passability40 = 0;
+                isDirt40 = 0;
+            }
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
+            if (map31.isWall()) {
+                passability31 = 1000000;
+                localWall3 |= (1 << 4);
+                isDirt31 = 0;
+            } else if (map31.isDirt()) {
+                passability31 = 1000000;
+                //passability31 = 0;
+                isDirt31 = 1;
+            }
+            else if (!map31.isPassable()) { // Not sure if this every happens
+                passability31 = 1000000;
+                isDirt31 = 0;
+            } else {
+                passability31 = 0;
+                isDirt31 = 0;
+            }
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {
+            if (isWall(loc39)) passability39 = 1000000;
+            else if(isSeen(loc39)) passability39 = 0;
+            else passability39 = 1000000;
+            
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
+            if (map41.isWall()) {
+                passability41 = 1000000;
+                localWall4 |= (1 << 3);
+                isDirt41 = 0;
+            } else if (map41.isDirt()) {
+                passability41 = 1000000;
+                //passability41 = 0;
+                isDirt41 = 1;
+            }
+            else if (!map41.isPassable()) { // Not sure if this every happens
+                passability41 = 1000000;
+                isDirt41 = 0;
+            } else {
+                passability41 = 0;
+                isDirt41 = 0;
+            }
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (isWall(loc49)) passability49 = 1000000;
+            else if(isSeen(loc49)) passability49 = 0;
+            else passability49 = 1000000;
+            
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {
+            if (isWall(loc30)) passability30 = 1000000;
+            else if(isSeen(loc30)) passability30 = 0;
+            else passability30 = 1000000;
+            
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {map32 = rc.senseMapInfo(loc32);
+            if (map32.isWall()) {
+                passability32 = 1000000;
+                localWall3 |= (1 << 3);
+                isDirt32 = 0;
+            } else if (map32.isDirt()) {
+                passability32 = 1000000;
+                //passability32 = 0;
+                isDirt32 = 1;
+            }
+            else if (!map32.isPassable()) { // Not sure if this every happens
+                passability32 = 1000000;
+                isDirt32 = 0;
+            } else {
+                passability32 = 0;
+                isDirt32 = 0;
+            }
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {
+            if (isWall(loc48)) passability48 = 1000000;
+            else if(isSeen(loc48)) passability48 = 0;
+            else passability48 = 1000000;
+            
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (isWall(loc50)) passability50 = 1000000;
+            else if(isSeen(loc50)) passability50 = 0;
+            else passability50 = 1000000;
+            
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {map22 = rc.senseMapInfo(loc22);
+            if (map22.isWall()) {
+                passability22 = 1000000;
+                localWall2 |= (1 << 4);
+                isDirt22 = 0;
+            } else if (map22.isDirt()) {
+                passability22 = 1000000;
+                //passability22 = 0;
+                isDirt22 = 1;
+            }
+            else if (!map22.isPassable()) { // Not sure if this every happens
+                passability22 = 1000000;
+                isDirt22 = 0;
+            } else {
+                passability22 = 0;
+                isDirt22 = 0;
+            }
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {
+            if (isWall(loc38)) passability38 = 1000000;
+            else if(isSeen(loc38)) passability38 = 0;
+            else passability38 = 1000000;
+            
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
+            if (map42.isWall()) {
+                passability42 = 1000000;
+                localWall4 |= (1 << 2);
+                isDirt42 = 0;
+            } else if (map42.isDirt()) {
+                passability42 = 1000000;
+                //passability42 = 0;
+                isDirt42 = 1;
+            }
+            else if (!map42.isPassable()) { // Not sure if this every happens
+                passability42 = 1000000;
+                isDirt42 = 0;
+            } else {
+                passability42 = 0;
+                isDirt42 = 0;
+            }
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {
+            if (isWall(loc58)) passability58 = 1000000;
+            else if(isSeen(loc58)) passability58 = 0;
+            else passability58 = 1000000;
+            
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {
+            if (isWall(loc21)) passability21 = 1000000;
+            else if(isSeen(loc21)) passability21 = 0;
+            else passability21 = 1000000;
+            
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
+            if (map23.isWall()) {
+                passability23 = 1000000;
+                localWall2 |= (1 << 3);
+                isDirt23 = 0;
+            } else if (map23.isDirt()) {
+                passability23 = 1000000;
+                //passability23 = 0;
+                isDirt23 = 1;
+            }
+            else if (!map23.isPassable()) { // Not sure if this every happens
+                passability23 = 1000000;
+                isDirt23 = 0;
+            } else {
+                passability23 = 0;
+                isDirt23 = 0;
+            }
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {
+            if (isWall(loc29)) passability29 = 1000000;
+            else if(isSeen(loc29)) passability29 = 0;
+            else passability29 = 1000000;
+            
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {map33 = rc.senseMapInfo(loc33);
+            if (map33.isWall()) {
+                passability33 = 1000000;
+                localWall3 |= (1 << 2);
+                isDirt33 = 0;
+            } else if (map33.isDirt()) {
+                passability33 = 1000000;
+                //passability33 = 0;
+                isDirt33 = 1;
+            }
+            else if (!map33.isPassable()) { // Not sure if this every happens
+                passability33 = 1000000;
+                isDirt33 = 0;
+            } else {
+                passability33 = 0;
+                isDirt33 = 0;
+            }
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {
+            if (isWall(loc47)) passability47 = 1000000;
+            else if(isSeen(loc47)) passability47 = 0;
+            else passability47 = 1000000;
+            
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {
+            if (isWall(loc51)) passability51 = 1000000;
+            else if(isSeen(loc51)) passability51 = 0;
+            else passability51 = 1000000;
+            
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {
+            if (isWall(loc57)) passability57 = 1000000;
+            else if(isSeen(loc57)) passability57 = 0;
+            else passability57 = 1000000;
+            
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {
+            if (isWall(loc59)) passability59 = 1000000;
+            else if(isSeen(loc59)) passability59 = 0;
+            else passability59 = 1000000;
+            
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {
+            if (isWall(loc20)) passability20 = 1000000;
+            else if(isSeen(loc20)) passability20 = 0;
+            else passability20 = 1000000;
+            
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
+            if (map24.isWall()) {
+                passability24 = 1000000;
+                localWall2 |= (1 << 2);
+                isDirt24 = 0;
+            } else if (map24.isDirt()) {
+                passability24 = 1000000;
+                //passability24 = 0;
+                isDirt24 = 1;
+            }
+            else if (!map24.isPassable()) { // Not sure if this every happens
+                passability24 = 1000000;
+                isDirt24 = 0;
+            } else {
+                passability24 = 0;
+                isDirt24 = 0;
+            }
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {
+            if (isWall(loc56)) passability56 = 1000000;
+            else if(isSeen(loc56)) passability56 = 0;
+            else passability56 = 1000000;
+            
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {
+            if (isWall(loc60)) passability60 = 1000000;
+            else if(isSeen(loc60)) passability60 = 0;
+            else passability60 = 1000000;
+            
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
+            if (map13.isWall()) {
+                passability13 = 1000000;
+                localWall1 |= (1 << 4);
+                isDirt13 = 0;
+            } else if (map13.isDirt()) {
+                passability13 = 1000000;
+                //passability13 = 0;
+                isDirt13 = 1;
+            }
+            else if (!map13.isPassable()) { // Not sure if this every happens
+                passability13 = 1000000;
+                isDirt13 = 0;
+            } else {
+                passability13 = 0;
+                isDirt13 = 0;
+            }
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {
+            if (isWall(loc37)) passability37 = 1000000;
+            else if(isSeen(loc37)) passability37 = 0;
+            else passability37 = 1000000;
+            
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {map43 = rc.senseMapInfo(loc43);
+            if (map43.isWall()) {
+                passability43 = 1000000;
+                localWall4 |= (1 << 1);
+                isDirt43 = 0;
+            } else if (map43.isDirt()) {
+                passability43 = 1000000;
+                //passability43 = 0;
+                isDirt43 = 1;
+            }
+            else if (!map43.isPassable()) { // Not sure if this every happens
+                passability43 = 1000000;
+                isDirt43 = 0;
+            } else {
+                passability43 = 0;
+                isDirt43 = 0;
+            }
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {
+            if (isWall(loc67)) passability67 = 1000000;
+            else if(isSeen(loc67)) passability67 = 0;
+            else passability67 = 1000000;
+            
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {
+            if (isWall(loc12)) passability12 = 1000000;
+            else if(isSeen(loc12)) passability12 = 0;
+            else passability12 = 1000000;
+            
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
+            if (map14.isWall()) {
+                passability14 = 1000000;
+                localWall1 |= (1 << 3);
+                isDirt14 = 0;
+            } else if (map14.isDirt()) {
+                passability14 = 1000000;
+                //passability14 = 0;
+                isDirt14 = 1;
+            }
+            else if (!map14.isPassable()) { // Not sure if this every happens
+                passability14 = 1000000;
+                isDirt14 = 0;
+            } else {
+                passability14 = 0;
+                isDirt14 = 0;
+            }
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {
+            if (isWall(loc28)) passability28 = 1000000;
+            else if(isSeen(loc28)) passability28 = 0;
+            else passability28 = 1000000;
+            
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
+            if (map34.isWall()) {
+                passability34 = 1000000;
+                localWall3 |= (1 << 1);
+                isDirt34 = 0;
+            } else if (map34.isDirt()) {
+                passability34 = 1000000;
+                //passability34 = 0;
+                isDirt34 = 1;
+            }
+            else if (!map34.isPassable()) { // Not sure if this every happens
+                passability34 = 1000000;
+                isDirt34 = 0;
+            } else {
+                passability34 = 0;
+                isDirt34 = 0;
+            }
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {
+            if (isWall(loc46)) passability46 = 1000000;
+            else if(isSeen(loc46)) passability46 = 0;
+            else passability46 = 1000000;
+            
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {
+            if (isWall(loc52)) passability52 = 1000000;
+            else if(isSeen(loc52)) passability52 = 0;
+            else passability52 = 1000000;
+            
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {
+            if (isWall(loc66)) passability66 = 1000000;
+            else if(isSeen(loc66)) passability66 = 0;
+            else passability66 = 1000000;
+            
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {
+            if (isWall(loc68)) passability68 = 1000000;
+            else if(isSeen(loc68)) passability68 = 0;
+            else passability68 = 1000000;
+            
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {
+            if (isWall(loc11)) passability11 = 1000000;
+            else if(isSeen(loc11)) passability11 = 0;
+            else passability11 = 1000000;
+            
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
+            if (map15.isWall()) {
+                passability15 = 1000000;
+                localWall1 |= (1 << 2);
+                isDirt15 = 0;
+            } else if (map15.isDirt()) {
+                passability15 = 1000000;
+                //passability15 = 0;
+                isDirt15 = 1;
+            }
+            else if (!map15.isPassable()) { // Not sure if this every happens
+                passability15 = 1000000;
+                isDirt15 = 0;
+            } else {
+                passability15 = 0;
+                isDirt15 = 0;
+            }
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {
+            if (isWall(loc19)) passability19 = 1000000;
+            else if(isSeen(loc19)) passability19 = 0;
+            else passability19 = 1000000;
+            
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
+            if (map25.isWall()) {
+                passability25 = 1000000;
+                localWall2 |= (1 << 1);
+                isDirt25 = 0;
+            } else if (map25.isDirt()) {
+                passability25 = 1000000;
+                //passability25 = 0;
+                isDirt25 = 1;
+            }
+            else if (!map25.isPassable()) { // Not sure if this every happens
+                passability25 = 1000000;
+                isDirt25 = 0;
+            } else {
+                passability25 = 0;
+                isDirt25 = 0;
+            }
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {
+            if (isWall(loc55)) passability55 = 1000000;
+            else if(isSeen(loc55)) passability55 = 0;
+            else passability55 = 1000000;
+            
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {
+            if (isWall(loc61)) passability61 = 1000000;
+            else if(isSeen(loc61)) passability61 = 0;
+            else passability61 = 1000000;
+            
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {
+            if (isWall(loc65)) passability65 = 1000000;
+            else if(isSeen(loc65)) passability65 = 0;
+            else passability65 = 1000000;
+            
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {
+            if (isWall(loc69)) passability69 = 1000000;
+            else if(isSeen(loc69)) passability69 = 0;
+            else passability69 = 1000000;
+            
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {map4 = rc.senseMapInfo(loc4);
+            if (map4.isWall()) {
+                passability4 = 1000000;
+                localWall0 |= (1 << 4);
+                isDirt4 = 0;
+            } else if (map4.isDirt()) {
+                passability4 = 1000000;
+                //passability4 = 0;
+                isDirt4 = 1;
+            }
+            else if (!map4.isPassable()) { // Not sure if this every happens
+                passability4 = 1000000;
+                isDirt4 = 0;
+            } else {
+                passability4 = 0;
+                isDirt4 = 0;
+            }
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {
+            if (isWall(loc36)) passability36 = 1000000;
+            else if(isSeen(loc36)) passability36 = 0;
+            else passability36 = 1000000;
+            
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {map44 = rc.senseMapInfo(loc44);
+            if (map44.isWall()) {
+                passability44 = 1000000;
+                localWall4 |= (1 << 0);
+                isDirt44 = 0;
+            } else if (map44.isDirt()) {
+                passability44 = 1000000;
+                //passability44 = 0;
+                isDirt44 = 1;
+            }
+            else if (!map44.isPassable()) { // Not sure if this every happens
+                passability44 = 1000000;
+                isDirt44 = 0;
+            } else {
+                passability44 = 0;
+                isDirt44 = 0;
+            }
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {
+            if (isWall(loc76)) passability76 = 1000000;
+            else if(isSeen(loc76)) passability76 = 0;
+            else passability76 = 1000000;
+            
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {
+            if (isWall(loc3)) passability3 = 1000000;
+            else if(isSeen(loc3)) passability3 = 0;
+            else passability3 = 1000000;
+            
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
+            if (map5.isWall()) {
+                passability5 = 1000000;
+                localWall0 |= (1 << 3);
+                isDirt5 = 0;
+            } else if (map5.isDirt()) {
+                passability5 = 1000000;
+                //passability5 = 0;
+                isDirt5 = 1;
+            }
+            else if (!map5.isPassable()) { // Not sure if this every happens
+                passability5 = 1000000;
+                isDirt5 = 0;
+            } else {
+                passability5 = 0;
+                isDirt5 = 0;
+            }
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {
+            if (isWall(loc27)) passability27 = 1000000;
+            else if(isSeen(loc27)) passability27 = 0;
+            else passability27 = 1000000;
+            
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
+            if (map35.isWall()) {
+                passability35 = 1000000;
+                localWall3 |= (1 << 0);
+                isDirt35 = 0;
+            } else if (map35.isDirt()) {
+                passability35 = 1000000;
+                //passability35 = 0;
+                isDirt35 = 1;
+            }
+            else if (!map35.isPassable()) { // Not sure if this every happens
+                passability35 = 1000000;
+                isDirt35 = 0;
+            } else {
+                passability35 = 0;
+                isDirt35 = 0;
+            }
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {
+            if (isWall(loc45)) passability45 = 1000000;
+            else if(isSeen(loc45)) passability45 = 0;
+            else passability45 = 1000000;
+            
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {
+            if (isWall(loc53)) passability53 = 1000000;
+            else if(isSeen(loc53)) passability53 = 0;
+            else passability53 = 1000000;
+            
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {
+            if (isWall(loc75)) passability75 = 1000000;
+            else if(isSeen(loc75)) passability75 = 0;
+            else passability75 = 1000000;
+            
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {
+            if (isWall(loc77)) passability77 = 1000000;
+            else if(isSeen(loc77)) passability77 = 0;
+            else passability77 = 1000000;
+            
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {
+            if (isWall(loc10)) passability10 = 1000000;
+            else if(isSeen(loc10)) passability10 = 0;
+            else passability10 = 1000000;
+            
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
+            if (map16.isWall()) {
+                passability16 = 1000000;
+                localWall1 |= (1 << 1);
+                isDirt16 = 0;
+            } else if (map16.isDirt()) {
+                passability16 = 1000000;
+                //passability16 = 0;
+                isDirt16 = 1;
+            }
+            else if (!map16.isPassable()) { // Not sure if this every happens
+                passability16 = 1000000;
+                isDirt16 = 0;
+            } else {
+                passability16 = 0;
+                isDirt16 = 0;
+            }
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {
+            if (isWall(loc64)) passability64 = 1000000;
+            else if(isSeen(loc64)) passability64 = 0;
+            else passability64 = 1000000;
+            
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {
+            if (isWall(loc70)) passability70 = 1000000;
+            else if(isSeen(loc70)) passability70 = 0;
+            else passability70 = 1000000;
+            
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {
+            if (isWall(loc2)) passability2 = 1000000;
+            else if(isSeen(loc2)) passability2 = 0;
+            else passability2 = 1000000;
+            
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {map6 = rc.senseMapInfo(loc6);
+            if (map6.isWall()) {
+                passability6 = 1000000;
+                localWall0 |= (1 << 2);
+                isDirt6 = 0;
+            } else if (map6.isDirt()) {
+                passability6 = 1000000;
+                //passability6 = 0;
+                isDirt6 = 1;
+            }
+            else if (!map6.isPassable()) { // Not sure if this every happens
+                passability6 = 1000000;
+                isDirt6 = 0;
+            } else {
+                passability6 = 0;
+                isDirt6 = 0;
+            }
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {
+            if (isWall(loc18)) passability18 = 1000000;
+            else if(isSeen(loc18)) passability18 = 0;
+            else passability18 = 1000000;
+            
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
+            if (map26.isWall()) {
+                passability26 = 1000000;
+                localWall2 |= (1 << 0);
+                isDirt26 = 0;
+            } else if (map26.isDirt()) {
+                passability26 = 1000000;
+                //passability26 = 0;
+                isDirt26 = 1;
+            }
+            else if (!map26.isPassable()) { // Not sure if this every happens
+                passability26 = 1000000;
+                isDirt26 = 0;
+            } else {
+                passability26 = 0;
+                isDirt26 = 0;
+            }
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {
+            if (isWall(loc54)) passability54 = 1000000;
+            else if(isSeen(loc54)) passability54 = 0;
+            else passability54 = 1000000;
+            
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {
+            if (isWall(loc62)) passability62 = 1000000;
+            else if(isSeen(loc62)) passability62 = 0;
+            else passability62 = 1000000;
+            
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {
+            if (isWall(loc74)) passability74 = 1000000;
+            else if(isSeen(loc74)) passability74 = 0;
+            else passability74 = 1000000;
+            
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {
+            if (isWall(loc78)) passability78 = 1000000;
+            else if(isSeen(loc78)) passability78 = 0;
+            else passability78 = 1000000;
+            
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionE() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
+            if (map40.isWall()) {
+                passability40 = 1000000;
+                localWall4 |= (1 << 4);
+                isDirt40 = 0;
+            } else if (map40.isDirt()) {
+                passability40 = 1000000;
+                //passability40 = 0;
+                isDirt40 = 1;
+            }
+            else if (!map40.isPassable()) { // Not sure if this every happens
+                passability40 = 1000000;
+                isDirt40 = 0;
+            } else {
+                passability40 = 0;
+                isDirt40 = 0;
+            }
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {
+            if (isWall(loc31)) passability31 = 1000000;
+            else if(isSeen(loc31)) passability31 = 0;
+            else passability31 = 1000000;
+            
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {
+            if (isWall(loc39)) passability39 = 1000000;
+            else if(isSeen(loc39)) passability39 = 0;
+            else passability39 = 1000000;
+            
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
+            if (map41.isWall()) {
+                passability41 = 1000000;
+                localWall4 |= (1 << 3);
+                isDirt41 = 0;
+            } else if (map41.isDirt()) {
+                passability41 = 1000000;
+                //passability41 = 0;
+                isDirt41 = 1;
+            }
+            else if (!map41.isPassable()) { // Not sure if this every happens
+                passability41 = 1000000;
+                isDirt41 = 0;
+            } else {
+                passability41 = 0;
+                isDirt41 = 0;
+            }
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (isWall(loc49)) passability49 = 1000000;
+            else if(isSeen(loc49)) passability49 = 0;
+            else passability49 = 1000000;
+            
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {
+            if (isWall(loc30)) passability30 = 1000000;
+            else if(isSeen(loc30)) passability30 = 0;
+            else passability30 = 1000000;
+            
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {map32 = rc.senseMapInfo(loc32);
+            if (map32.isWall()) {
+                passability32 = 1000000;
+                localWall3 |= (1 << 3);
+                isDirt32 = 0;
+            } else if (map32.isDirt()) {
+                passability32 = 1000000;
+                //passability32 = 0;
+                isDirt32 = 1;
+            }
+            else if (!map32.isPassable()) { // Not sure if this every happens
+                passability32 = 1000000;
+                isDirt32 = 0;
+            } else {
+                passability32 = 0;
+                isDirt32 = 0;
+            }
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {
+            if (isWall(loc48)) passability48 = 1000000;
+            else if(isSeen(loc48)) passability48 = 0;
+            else passability48 = 1000000;
+            
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
+            if (map50.isWall()) {
+                passability50 = 1000000;
+                localWall5 |= (1 << 3);
+                isDirt50 = 0;
+            } else if (map50.isDirt()) {
+                passability50 = 1000000;
+                //passability50 = 0;
+                isDirt50 = 1;
+            }
+            else if (!map50.isPassable()) { // Not sure if this every happens
+                passability50 = 1000000;
+                isDirt50 = 0;
+            } else {
+                passability50 = 0;
+                isDirt50 = 0;
+            }
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {
+            if (isWall(loc22)) passability22 = 1000000;
+            else if(isSeen(loc22)) passability22 = 0;
+            else passability22 = 1000000;
+            
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {
+            if (isWall(loc38)) passability38 = 1000000;
+            else if(isSeen(loc38)) passability38 = 0;
+            else passability38 = 1000000;
+            
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
+            if (map42.isWall()) {
+                passability42 = 1000000;
+                localWall4 |= (1 << 2);
+                isDirt42 = 0;
+            } else if (map42.isDirt()) {
+                passability42 = 1000000;
+                //passability42 = 0;
+                isDirt42 = 1;
+            }
+            else if (!map42.isPassable()) { // Not sure if this every happens
+                passability42 = 1000000;
+                isDirt42 = 0;
+            } else {
+                passability42 = 0;
+                isDirt42 = 0;
+            }
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {
+            if (isWall(loc58)) passability58 = 1000000;
+            else if(isSeen(loc58)) passability58 = 0;
+            else passability58 = 1000000;
+            
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {
+            if (isWall(loc21)) passability21 = 1000000;
+            else if(isSeen(loc21)) passability21 = 0;
+            else passability21 = 1000000;
+            
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {
+            if (isWall(loc23)) passability23 = 1000000;
+            else if(isSeen(loc23)) passability23 = 0;
+            else passability23 = 1000000;
+            
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {
+            if (isWall(loc29)) passability29 = 1000000;
+            else if(isSeen(loc29)) passability29 = 0;
+            else passability29 = 1000000;
+            
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {map33 = rc.senseMapInfo(loc33);
+            if (map33.isWall()) {
+                passability33 = 1000000;
+                localWall3 |= (1 << 2);
+                isDirt33 = 0;
+            } else if (map33.isDirt()) {
+                passability33 = 1000000;
+                //passability33 = 0;
+                isDirt33 = 1;
+            }
+            else if (!map33.isPassable()) { // Not sure if this every happens
+                passability33 = 1000000;
+                isDirt33 = 0;
+            } else {
+                passability33 = 0;
+                isDirt33 = 0;
+            }
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {
+            if (isWall(loc47)) passability47 = 1000000;
+            else if(isSeen(loc47)) passability47 = 0;
+            else passability47 = 1000000;
+            
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
+            if (map51.isWall()) {
+                passability51 = 1000000;
+                localWall5 |= (1 << 2);
+                isDirt51 = 0;
+            } else if (map51.isDirt()) {
+                passability51 = 1000000;
+                //passability51 = 0;
+                isDirt51 = 1;
+            }
+            else if (!map51.isPassable()) { // Not sure if this every happens
+                passability51 = 1000000;
+                isDirt51 = 0;
+            } else {
+                passability51 = 0;
+                isDirt51 = 0;
+            }
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {
+            if (isWall(loc57)) passability57 = 1000000;
+            else if(isSeen(loc57)) passability57 = 0;
+            else passability57 = 1000000;
+            
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {
+            if (isWall(loc59)) passability59 = 1000000;
+            else if(isSeen(loc59)) passability59 = 0;
+            else passability59 = 1000000;
+            
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {
+            if (isWall(loc20)) passability20 = 1000000;
+            else if(isSeen(loc20)) passability20 = 0;
+            else passability20 = 1000000;
+            
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
+            if (map24.isWall()) {
+                passability24 = 1000000;
+                localWall2 |= (1 << 2);
+                isDirt24 = 0;
+            } else if (map24.isDirt()) {
+                passability24 = 1000000;
+                //passability24 = 0;
+                isDirt24 = 1;
+            }
+            else if (!map24.isPassable()) { // Not sure if this every happens
+                passability24 = 1000000;
+                isDirt24 = 0;
+            } else {
+                passability24 = 0;
+                isDirt24 = 0;
+            }
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {
+            if (isWall(loc56)) passability56 = 1000000;
+            else if(isSeen(loc56)) passability56 = 0;
+            else passability56 = 1000000;
+            
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
+            if (map60.isWall()) {
+                passability60 = 1000000;
+                localWall6 |= (1 << 2);
+                isDirt60 = 0;
+            } else if (map60.isDirt()) {
+                passability60 = 1000000;
+                //passability60 = 0;
+                isDirt60 = 1;
+            }
+            else if (!map60.isPassable()) { // Not sure if this every happens
+                passability60 = 1000000;
+                isDirt60 = 0;
+            } else {
+                passability60 = 0;
+                isDirt60 = 0;
+            }
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {
+            if (isWall(loc13)) passability13 = 1000000;
+            else if(isSeen(loc13)) passability13 = 0;
+            else passability13 = 1000000;
+            
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {
+            if (isWall(loc37)) passability37 = 1000000;
+            else if(isSeen(loc37)) passability37 = 0;
+            else passability37 = 1000000;
+            
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {map43 = rc.senseMapInfo(loc43);
+            if (map43.isWall()) {
+                passability43 = 1000000;
+                localWall4 |= (1 << 1);
+                isDirt43 = 0;
+            } else if (map43.isDirt()) {
+                passability43 = 1000000;
+                //passability43 = 0;
+                isDirt43 = 1;
+            }
+            else if (!map43.isPassable()) { // Not sure if this every happens
+                passability43 = 1000000;
+                isDirt43 = 0;
+            } else {
+                passability43 = 0;
+                isDirt43 = 0;
+            }
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {
+            if (isWall(loc67)) passability67 = 1000000;
+            else if(isSeen(loc67)) passability67 = 0;
+            else passability67 = 1000000;
+            
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {
+            if (isWall(loc12)) passability12 = 1000000;
+            else if(isSeen(loc12)) passability12 = 0;
+            else passability12 = 1000000;
+            
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {
+            if (isWall(loc14)) passability14 = 1000000;
+            else if(isSeen(loc14)) passability14 = 0;
+            else passability14 = 1000000;
+            
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {
+            if (isWall(loc28)) passability28 = 1000000;
+            else if(isSeen(loc28)) passability28 = 0;
+            else passability28 = 1000000;
+            
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
+            if (map34.isWall()) {
+                passability34 = 1000000;
+                localWall3 |= (1 << 1);
+                isDirt34 = 0;
+            } else if (map34.isDirt()) {
+                passability34 = 1000000;
+                //passability34 = 0;
+                isDirt34 = 1;
+            }
+            else if (!map34.isPassable()) { // Not sure if this every happens
+                passability34 = 1000000;
+                isDirt34 = 0;
+            } else {
+                passability34 = 0;
+                isDirt34 = 0;
+            }
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {
+            if (isWall(loc46)) passability46 = 1000000;
+            else if(isSeen(loc46)) passability46 = 0;
+            else passability46 = 1000000;
+            
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
+            if (map52.isWall()) {
+                passability52 = 1000000;
+                localWall5 |= (1 << 1);
+                isDirt52 = 0;
+            } else if (map52.isDirt()) {
+                passability52 = 1000000;
+                //passability52 = 0;
+                isDirt52 = 1;
+            }
+            else if (!map52.isPassable()) { // Not sure if this every happens
+                passability52 = 1000000;
+                isDirt52 = 0;
+            } else {
+                passability52 = 0;
+                isDirt52 = 0;
+            }
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {
+            if (isWall(loc66)) passability66 = 1000000;
+            else if(isSeen(loc66)) passability66 = 0;
+            else passability66 = 1000000;
+            
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {
+            if (isWall(loc68)) passability68 = 1000000;
+            else if(isSeen(loc68)) passability68 = 0;
+            else passability68 = 1000000;
+            
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {
+            if (isWall(loc11)) passability11 = 1000000;
+            else if(isSeen(loc11)) passability11 = 0;
+            else passability11 = 1000000;
+            
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {
+            if (isWall(loc15)) passability15 = 1000000;
+            else if(isSeen(loc15)) passability15 = 0;
+            else passability15 = 1000000;
+            
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {
+            if (isWall(loc19)) passability19 = 1000000;
+            else if(isSeen(loc19)) passability19 = 0;
+            else passability19 = 1000000;
+            
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
+            if (map25.isWall()) {
+                passability25 = 1000000;
+                localWall2 |= (1 << 1);
+                isDirt25 = 0;
+            } else if (map25.isDirt()) {
+                passability25 = 1000000;
+                //passability25 = 0;
+                isDirt25 = 1;
+            }
+            else if (!map25.isPassable()) { // Not sure if this every happens
+                passability25 = 1000000;
+                isDirt25 = 0;
+            } else {
+                passability25 = 0;
+                isDirt25 = 0;
+            }
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {
+            if (isWall(loc55)) passability55 = 1000000;
+            else if(isSeen(loc55)) passability55 = 0;
+            else passability55 = 1000000;
+            
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
+            if (map61.isWall()) {
+                passability61 = 1000000;
+                localWall6 |= (1 << 1);
+                isDirt61 = 0;
+            } else if (map61.isDirt()) {
+                passability61 = 1000000;
+                //passability61 = 0;
+                isDirt61 = 1;
+            }
+            else if (!map61.isPassable()) { // Not sure if this every happens
+                passability61 = 1000000;
+                isDirt61 = 0;
+            } else {
+                passability61 = 0;
+                isDirt61 = 0;
+            }
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {
+            if (isWall(loc65)) passability65 = 1000000;
+            else if(isSeen(loc65)) passability65 = 0;
+            else passability65 = 1000000;
+            
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {
+            if (isWall(loc69)) passability69 = 1000000;
+            else if(isSeen(loc69)) passability69 = 0;
+            else passability69 = 1000000;
+            
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {
+            if (isWall(loc4)) passability4 = 1000000;
+            else if(isSeen(loc4)) passability4 = 0;
+            else passability4 = 1000000;
+            
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {
+            if (isWall(loc36)) passability36 = 1000000;
+            else if(isSeen(loc36)) passability36 = 0;
+            else passability36 = 1000000;
+            
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {map44 = rc.senseMapInfo(loc44);
+            if (map44.isWall()) {
+                passability44 = 1000000;
+                localWall4 |= (1 << 0);
+                isDirt44 = 0;
+            } else if (map44.isDirt()) {
+                passability44 = 1000000;
+                //passability44 = 0;
+                isDirt44 = 1;
+            }
+            else if (!map44.isPassable()) { // Not sure if this every happens
+                passability44 = 1000000;
+                isDirt44 = 0;
+            } else {
+                passability44 = 0;
+                isDirt44 = 0;
+            }
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {
+            if (isWall(loc76)) passability76 = 1000000;
+            else if(isSeen(loc76)) passability76 = 0;
+            else passability76 = 1000000;
+            
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {
+            if (isWall(loc3)) passability3 = 1000000;
+            else if(isSeen(loc3)) passability3 = 0;
+            else passability3 = 1000000;
+            
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {
+            if (isWall(loc5)) passability5 = 1000000;
+            else if(isSeen(loc5)) passability5 = 0;
+            else passability5 = 1000000;
+            
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {
+            if (isWall(loc27)) passability27 = 1000000;
+            else if(isSeen(loc27)) passability27 = 0;
+            else passability27 = 1000000;
+            
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
+            if (map35.isWall()) {
+                passability35 = 1000000;
+                localWall3 |= (1 << 0);
+                isDirt35 = 0;
+            } else if (map35.isDirt()) {
+                passability35 = 1000000;
+                //passability35 = 0;
+                isDirt35 = 1;
+            }
+            else if (!map35.isPassable()) { // Not sure if this every happens
+                passability35 = 1000000;
+                isDirt35 = 0;
+            } else {
+                passability35 = 0;
+                isDirt35 = 0;
+            }
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {
+            if (isWall(loc45)) passability45 = 1000000;
+            else if(isSeen(loc45)) passability45 = 0;
+            else passability45 = 1000000;
+            
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
+            if (map53.isWall()) {
+                passability53 = 1000000;
+                localWall5 |= (1 << 0);
+                isDirt53 = 0;
+            } else if (map53.isDirt()) {
+                passability53 = 1000000;
+                //passability53 = 0;
+                isDirt53 = 1;
+            }
+            else if (!map53.isPassable()) { // Not sure if this every happens
+                passability53 = 1000000;
+                isDirt53 = 0;
+            } else {
+                passability53 = 0;
+                isDirt53 = 0;
+            }
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {
+            if (isWall(loc75)) passability75 = 1000000;
+            else if(isSeen(loc75)) passability75 = 0;
+            else passability75 = 1000000;
+            
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {
+            if (isWall(loc77)) passability77 = 1000000;
+            else if(isSeen(loc77)) passability77 = 0;
+            else passability77 = 1000000;
+            
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {
+            if (isWall(loc10)) passability10 = 1000000;
+            else if(isSeen(loc10)) passability10 = 0;
+            else passability10 = 1000000;
+            
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
+            if (map16.isWall()) {
+                passability16 = 1000000;
+                localWall1 |= (1 << 1);
+                isDirt16 = 0;
+            } else if (map16.isDirt()) {
+                passability16 = 1000000;
+                //passability16 = 0;
+                isDirt16 = 1;
+            }
+            else if (!map16.isPassable()) { // Not sure if this every happens
+                passability16 = 1000000;
+                isDirt16 = 0;
+            } else {
+                passability16 = 0;
+                isDirt16 = 0;
+            }
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {
+            if (isWall(loc64)) passability64 = 1000000;
+            else if(isSeen(loc64)) passability64 = 0;
+            else passability64 = 1000000;
+            
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
+            if (map70.isWall()) {
+                passability70 = 1000000;
+                localWall7 |= (1 << 1);
+                isDirt70 = 0;
+            } else if (map70.isDirt()) {
+                passability70 = 1000000;
+                //passability70 = 0;
+                isDirt70 = 1;
+            }
+            else if (!map70.isPassable()) { // Not sure if this every happens
+                passability70 = 1000000;
+                isDirt70 = 0;
+            } else {
+                passability70 = 0;
+                isDirt70 = 0;
+            }
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {
+            if (isWall(loc2)) passability2 = 1000000;
+            else if(isSeen(loc2)) passability2 = 0;
+            else passability2 = 1000000;
+            
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {
+            if (isWall(loc6)) passability6 = 1000000;
+            else if(isSeen(loc6)) passability6 = 0;
+            else passability6 = 1000000;
+            
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {
+            if (isWall(loc18)) passability18 = 1000000;
+            else if(isSeen(loc18)) passability18 = 0;
+            else passability18 = 1000000;
+            
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
+            if (map26.isWall()) {
+                passability26 = 1000000;
+                localWall2 |= (1 << 0);
+                isDirt26 = 0;
+            } else if (map26.isDirt()) {
+                passability26 = 1000000;
+                //passability26 = 0;
+                isDirt26 = 1;
+            }
+            else if (!map26.isPassable()) { // Not sure if this every happens
+                passability26 = 1000000;
+                isDirt26 = 0;
+            } else {
+                passability26 = 0;
+                isDirt26 = 0;
+            }
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {
+            if (isWall(loc54)) passability54 = 1000000;
+            else if(isSeen(loc54)) passability54 = 0;
+            else passability54 = 1000000;
+            
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
+            if (map62.isWall()) {
+                passability62 = 1000000;
+                localWall6 |= (1 << 0);
+                isDirt62 = 0;
+            } else if (map62.isDirt()) {
+                passability62 = 1000000;
+                //passability62 = 0;
+                isDirt62 = 1;
+            }
+            else if (!map62.isPassable()) { // Not sure if this every happens
+                passability62 = 1000000;
+                isDirt62 = 0;
+            } else {
+                passability62 = 0;
+                isDirt62 = 0;
+            }
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {
+            if (isWall(loc74)) passability74 = 1000000;
+            else if(isSeen(loc74)) passability74 = 0;
+            else passability74 = 1000000;
+            
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {
+            if (isWall(loc78)) passability78 = 1000000;
+            else if(isSeen(loc78)) passability78 = 0;
+            else passability78 = 1000000;
+            
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionSE() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
+            if (map40.isWall()) {
+                passability40 = 1000000;
+                localWall4 |= (1 << 4);
+                isDirt40 = 0;
+            } else if (map40.isDirt()) {
+                passability40 = 1000000;
+                //passability40 = 0;
+                isDirt40 = 1;
+            }
+            else if (!map40.isPassable()) { // Not sure if this every happens
+                passability40 = 1000000;
+                isDirt40 = 0;
+            } else {
+                passability40 = 0;
+                isDirt40 = 0;
+            }
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {
+            if (isWall(loc31)) passability31 = 1000000;
+            else if(isSeen(loc31)) passability31 = 0;
+            else passability31 = 1000000;
+            
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {
+            if (isWall(loc39)) passability39 = 1000000;
+            else if(isSeen(loc39)) passability39 = 0;
+            else passability39 = 1000000;
+            
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
+            if (map41.isWall()) {
+                passability41 = 1000000;
+                localWall4 |= (1 << 3);
+                isDirt41 = 0;
+            } else if (map41.isDirt()) {
+                passability41 = 1000000;
+                //passability41 = 0;
+                isDirt41 = 1;
+            }
+            else if (!map41.isPassable()) { // Not sure if this every happens
+                passability41 = 1000000;
+                isDirt41 = 0;
+            } else {
+                passability41 = 0;
+                isDirt41 = 0;
+            }
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
+            if (map49.isWall()) {
+                passability49 = 1000000;
+                localWall5 |= (1 << 4);
+                isDirt49 = 0;
+            } else if (map49.isDirt()) {
+                passability49 = 1000000;
+                //passability49 = 0;
+                isDirt49 = 1;
+            }
+            else if (!map49.isPassable()) { // Not sure if this every happens
+                passability49 = 1000000;
+                isDirt49 = 0;
+            } else {
+                passability49 = 0;
+                isDirt49 = 0;
+            }
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {
+            if (isWall(loc30)) passability30 = 1000000;
+            else if(isSeen(loc30)) passability30 = 0;
+            else passability30 = 1000000;
+            
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (isWall(loc32)) passability32 = 1000000;
+            else if(isSeen(loc32)) passability32 = 0;
+            else passability32 = 1000000;
+            
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {
+            if (isWall(loc48)) passability48 = 1000000;
+            else if(isSeen(loc48)) passability48 = 0;
+            else passability48 = 1000000;
+            
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
+            if (map50.isWall()) {
+                passability50 = 1000000;
+                localWall5 |= (1 << 3);
+                isDirt50 = 0;
+            } else if (map50.isDirt()) {
+                passability50 = 1000000;
+                //passability50 = 0;
+                isDirt50 = 1;
+            }
+            else if (!map50.isPassable()) { // Not sure if this every happens
+                passability50 = 1000000;
+                isDirt50 = 0;
+            } else {
+                passability50 = 0;
+                isDirt50 = 0;
+            }
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {
+            if (isWall(loc22)) passability22 = 1000000;
+            else if(isSeen(loc22)) passability22 = 0;
+            else passability22 = 1000000;
+            
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {
+            if (isWall(loc38)) passability38 = 1000000;
+            else if(isSeen(loc38)) passability38 = 0;
+            else passability38 = 1000000;
+            
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
+            if (map42.isWall()) {
+                passability42 = 1000000;
+                localWall4 |= (1 << 2);
+                isDirt42 = 0;
+            } else if (map42.isDirt()) {
+                passability42 = 1000000;
+                //passability42 = 0;
+                isDirt42 = 1;
+            }
+            else if (!map42.isPassable()) { // Not sure if this every happens
+                passability42 = 1000000;
+                isDirt42 = 0;
+            } else {
+                passability42 = 0;
+                isDirt42 = 0;
+            }
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
+            if (map58.isWall()) {
+                passability58 = 1000000;
+                localWall6 |= (1 << 4);
+                isDirt58 = 0;
+            } else if (map58.isDirt()) {
+                passability58 = 1000000;
+                //passability58 = 0;
+                isDirt58 = 1;
+            }
+            else if (!map58.isPassable()) { // Not sure if this every happens
+                passability58 = 1000000;
+                isDirt58 = 0;
+            } else {
+                passability58 = 0;
+                isDirt58 = 0;
+            }
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {
+            if (isWall(loc21)) passability21 = 1000000;
+            else if(isSeen(loc21)) passability21 = 0;
+            else passability21 = 1000000;
+            
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {
+            if (isWall(loc23)) passability23 = 1000000;
+            else if(isSeen(loc23)) passability23 = 0;
+            else passability23 = 1000000;
+            
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {
+            if (isWall(loc29)) passability29 = 1000000;
+            else if(isSeen(loc29)) passability29 = 0;
+            else passability29 = 1000000;
+            
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {
+            if (isWall(loc33)) passability33 = 1000000;
+            else if(isSeen(loc33)) passability33 = 0;
+            else passability33 = 1000000;
+            
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {
+            if (isWall(loc47)) passability47 = 1000000;
+            else if(isSeen(loc47)) passability47 = 0;
+            else passability47 = 1000000;
+            
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
+            if (map51.isWall()) {
+                passability51 = 1000000;
+                localWall5 |= (1 << 2);
+                isDirt51 = 0;
+            } else if (map51.isDirt()) {
+                passability51 = 1000000;
+                //passability51 = 0;
+                isDirt51 = 1;
+            }
+            else if (!map51.isPassable()) { // Not sure if this every happens
+                passability51 = 1000000;
+                isDirt51 = 0;
+            } else {
+                passability51 = 0;
+                isDirt51 = 0;
+            }
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {
+            if (isWall(loc57)) passability57 = 1000000;
+            else if(isSeen(loc57)) passability57 = 0;
+            else passability57 = 1000000;
+            
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
+            if (map59.isWall()) {
+                passability59 = 1000000;
+                localWall6 |= (1 << 3);
+                isDirt59 = 0;
+            } else if (map59.isDirt()) {
+                passability59 = 1000000;
+                //passability59 = 0;
+                isDirt59 = 1;
+            }
+            else if (!map59.isPassable()) { // Not sure if this every happens
+                passability59 = 1000000;
+                isDirt59 = 0;
+            } else {
+                passability59 = 0;
+                isDirt59 = 0;
+            }
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {
+            if (isWall(loc20)) passability20 = 1000000;
+            else if(isSeen(loc20)) passability20 = 0;
+            else passability20 = 1000000;
+            
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {
+            if (isWall(loc24)) passability24 = 1000000;
+            else if(isSeen(loc24)) passability24 = 0;
+            else passability24 = 1000000;
+            
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {
+            if (isWall(loc56)) passability56 = 1000000;
+            else if(isSeen(loc56)) passability56 = 0;
+            else passability56 = 1000000;
+            
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
+            if (map60.isWall()) {
+                passability60 = 1000000;
+                localWall6 |= (1 << 2);
+                isDirt60 = 0;
+            } else if (map60.isDirt()) {
+                passability60 = 1000000;
+                //passability60 = 0;
+                isDirt60 = 1;
+            }
+            else if (!map60.isPassable()) { // Not sure if this every happens
+                passability60 = 1000000;
+                isDirt60 = 0;
+            } else {
+                passability60 = 0;
+                isDirt60 = 0;
+            }
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {
+            if (isWall(loc13)) passability13 = 1000000;
+            else if(isSeen(loc13)) passability13 = 0;
+            else passability13 = 1000000;
+            
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {
+            if (isWall(loc37)) passability37 = 1000000;
+            else if(isSeen(loc37)) passability37 = 0;
+            else passability37 = 1000000;
+            
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {map43 = rc.senseMapInfo(loc43);
+            if (map43.isWall()) {
+                passability43 = 1000000;
+                localWall4 |= (1 << 1);
+                isDirt43 = 0;
+            } else if (map43.isDirt()) {
+                passability43 = 1000000;
+                //passability43 = 0;
+                isDirt43 = 1;
+            }
+            else if (!map43.isPassable()) { // Not sure if this every happens
+                passability43 = 1000000;
+                isDirt43 = 0;
+            } else {
+                passability43 = 0;
+                isDirt43 = 0;
+            }
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
+            if (map67.isWall()) {
+                passability67 = 1000000;
+                localWall7 |= (1 << 4);
+                isDirt67 = 0;
+            } else if (map67.isDirt()) {
+                passability67 = 1000000;
+                //passability67 = 0;
+                isDirt67 = 1;
+            }
+            else if (!map67.isPassable()) { // Not sure if this every happens
+                passability67 = 1000000;
+                isDirt67 = 0;
+            } else {
+                passability67 = 0;
+                isDirt67 = 0;
+            }
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {
+            if (isWall(loc12)) passability12 = 1000000;
+            else if(isSeen(loc12)) passability12 = 0;
+            else passability12 = 1000000;
+            
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {
+            if (isWall(loc14)) passability14 = 1000000;
+            else if(isSeen(loc14)) passability14 = 0;
+            else passability14 = 1000000;
+            
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {
+            if (isWall(loc28)) passability28 = 1000000;
+            else if(isSeen(loc28)) passability28 = 0;
+            else passability28 = 1000000;
+            
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {
+            if (isWall(loc34)) passability34 = 1000000;
+            else if(isSeen(loc34)) passability34 = 0;
+            else passability34 = 1000000;
+            
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {
+            if (isWall(loc46)) passability46 = 1000000;
+            else if(isSeen(loc46)) passability46 = 0;
+            else passability46 = 1000000;
+            
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
+            if (map52.isWall()) {
+                passability52 = 1000000;
+                localWall5 |= (1 << 1);
+                isDirt52 = 0;
+            } else if (map52.isDirt()) {
+                passability52 = 1000000;
+                //passability52 = 0;
+                isDirt52 = 1;
+            }
+            else if (!map52.isPassable()) { // Not sure if this every happens
+                passability52 = 1000000;
+                isDirt52 = 0;
+            } else {
+                passability52 = 0;
+                isDirt52 = 0;
+            }
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {
+            if (isWall(loc66)) passability66 = 1000000;
+            else if(isSeen(loc66)) passability66 = 0;
+            else passability66 = 1000000;
+            
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
+            if (map68.isWall()) {
+                passability68 = 1000000;
+                localWall7 |= (1 << 3);
+                isDirt68 = 0;
+            } else if (map68.isDirt()) {
+                passability68 = 1000000;
+                //passability68 = 0;
+                isDirt68 = 1;
+            }
+            else if (!map68.isPassable()) { // Not sure if this every happens
+                passability68 = 1000000;
+                isDirt68 = 0;
+            } else {
+                passability68 = 0;
+                isDirt68 = 0;
+            }
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {
+            if (isWall(loc11)) passability11 = 1000000;
+            else if(isSeen(loc11)) passability11 = 0;
+            else passability11 = 1000000;
+            
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {
+            if (isWall(loc15)) passability15 = 1000000;
+            else if(isSeen(loc15)) passability15 = 0;
+            else passability15 = 1000000;
+            
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {
+            if (isWall(loc19)) passability19 = 1000000;
+            else if(isSeen(loc19)) passability19 = 0;
+            else passability19 = 1000000;
+            
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {
+            if (isWall(loc25)) passability25 = 1000000;
+            else if(isSeen(loc25)) passability25 = 0;
+            else passability25 = 1000000;
+            
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {
+            if (isWall(loc55)) passability55 = 1000000;
+            else if(isSeen(loc55)) passability55 = 0;
+            else passability55 = 1000000;
+            
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
+            if (map61.isWall()) {
+                passability61 = 1000000;
+                localWall6 |= (1 << 1);
+                isDirt61 = 0;
+            } else if (map61.isDirt()) {
+                passability61 = 1000000;
+                //passability61 = 0;
+                isDirt61 = 1;
+            }
+            else if (!map61.isPassable()) { // Not sure if this every happens
+                passability61 = 1000000;
+                isDirt61 = 0;
+            } else {
+                passability61 = 0;
+                isDirt61 = 0;
+            }
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {
+            if (isWall(loc65)) passability65 = 1000000;
+            else if(isSeen(loc65)) passability65 = 0;
+            else passability65 = 1000000;
+            
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
+            if (map69.isWall()) {
+                passability69 = 1000000;
+                localWall7 |= (1 << 2);
+                isDirt69 = 0;
+            } else if (map69.isDirt()) {
+                passability69 = 1000000;
+                //passability69 = 0;
+                isDirt69 = 1;
+            }
+            else if (!map69.isPassable()) { // Not sure if this every happens
+                passability69 = 1000000;
+                isDirt69 = 0;
+            } else {
+                passability69 = 0;
+                isDirt69 = 0;
+            }
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {
+            if (isWall(loc4)) passability4 = 1000000;
+            else if(isSeen(loc4)) passability4 = 0;
+            else passability4 = 1000000;
+            
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {
+            if (isWall(loc36)) passability36 = 1000000;
+            else if(isSeen(loc36)) passability36 = 0;
+            else passability36 = 1000000;
+            
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {map44 = rc.senseMapInfo(loc44);
+            if (map44.isWall()) {
+                passability44 = 1000000;
+                localWall4 |= (1 << 0);
+                isDirt44 = 0;
+            } else if (map44.isDirt()) {
+                passability44 = 1000000;
+                //passability44 = 0;
+                isDirt44 = 1;
+            }
+            else if (!map44.isPassable()) { // Not sure if this every happens
+                passability44 = 1000000;
+                isDirt44 = 0;
+            } else {
+                passability44 = 0;
+                isDirt44 = 0;
+            }
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {map76 = rc.senseMapInfo(loc76);
+            if (map76.isWall()) {
+                passability76 = 1000000;
+                localWall8 |= (1 << 4);
+                isDirt76 = 0;
+            } else if (map76.isDirt()) {
+                passability76 = 1000000;
+                //passability76 = 0;
+                isDirt76 = 1;
+            }
+            else if (!map76.isPassable()) { // Not sure if this every happens
+                passability76 = 1000000;
+                isDirt76 = 0;
+            } else {
+                passability76 = 0;
+                isDirt76 = 0;
+            }
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {
+            if (isWall(loc3)) passability3 = 1000000;
+            else if(isSeen(loc3)) passability3 = 0;
+            else passability3 = 1000000;
+            
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {
+            if (isWall(loc5)) passability5 = 1000000;
+            else if(isSeen(loc5)) passability5 = 0;
+            else passability5 = 1000000;
+            
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {
+            if (isWall(loc27)) passability27 = 1000000;
+            else if(isSeen(loc27)) passability27 = 0;
+            else passability27 = 1000000;
+            
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {
+            if (isWall(loc35)) passability35 = 1000000;
+            else if(isSeen(loc35)) passability35 = 0;
+            else passability35 = 1000000;
+            
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {
+            if (isWall(loc45)) passability45 = 1000000;
+            else if(isSeen(loc45)) passability45 = 0;
+            else passability45 = 1000000;
+            
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
+            if (map53.isWall()) {
+                passability53 = 1000000;
+                localWall5 |= (1 << 0);
+                isDirt53 = 0;
+            } else if (map53.isDirt()) {
+                passability53 = 1000000;
+                //passability53 = 0;
+                isDirt53 = 1;
+            }
+            else if (!map53.isPassable()) { // Not sure if this every happens
+                passability53 = 1000000;
+                isDirt53 = 0;
+            } else {
+                passability53 = 0;
+                isDirt53 = 0;
+            }
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {
+            if (isWall(loc75)) passability75 = 1000000;
+            else if(isSeen(loc75)) passability75 = 0;
+            else passability75 = 1000000;
+            
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {map77 = rc.senseMapInfo(loc77);
+            if (map77.isWall()) {
+                passability77 = 1000000;
+                localWall8 |= (1 << 3);
+                isDirt77 = 0;
+            } else if (map77.isDirt()) {
+                passability77 = 1000000;
+                //passability77 = 0;
+                isDirt77 = 1;
+            }
+            else if (!map77.isPassable()) { // Not sure if this every happens
+                passability77 = 1000000;
+                isDirt77 = 0;
+            } else {
+                passability77 = 0;
+                isDirt77 = 0;
+            }
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {
+            if (isWall(loc10)) passability10 = 1000000;
+            else if(isSeen(loc10)) passability10 = 0;
+            else passability10 = 1000000;
+            
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {
+            if (isWall(loc16)) passability16 = 1000000;
+            else if(isSeen(loc16)) passability16 = 0;
+            else passability16 = 1000000;
+            
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {
+            if (isWall(loc64)) passability64 = 1000000;
+            else if(isSeen(loc64)) passability64 = 0;
+            else passability64 = 1000000;
+            
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
+            if (map70.isWall()) {
+                passability70 = 1000000;
+                localWall7 |= (1 << 1);
+                isDirt70 = 0;
+            } else if (map70.isDirt()) {
+                passability70 = 1000000;
+                //passability70 = 0;
+                isDirt70 = 1;
+            }
+            else if (!map70.isPassable()) { // Not sure if this every happens
+                passability70 = 1000000;
+                isDirt70 = 0;
+            } else {
+                passability70 = 0;
+                isDirt70 = 0;
+            }
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {
+            if (isWall(loc2)) passability2 = 1000000;
+            else if(isSeen(loc2)) passability2 = 0;
+            else passability2 = 1000000;
+            
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {
+            if (isWall(loc6)) passability6 = 1000000;
+            else if(isSeen(loc6)) passability6 = 0;
+            else passability6 = 1000000;
+            
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {
+            if (isWall(loc18)) passability18 = 1000000;
+            else if(isSeen(loc18)) passability18 = 0;
+            else passability18 = 1000000;
+            
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {
+            if (isWall(loc26)) passability26 = 1000000;
+            else if(isSeen(loc26)) passability26 = 0;
+            else passability26 = 1000000;
+            
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {
+            if (isWall(loc54)) passability54 = 1000000;
+            else if(isSeen(loc54)) passability54 = 0;
+            else passability54 = 1000000;
+            
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
+            if (map62.isWall()) {
+                passability62 = 1000000;
+                localWall6 |= (1 << 0);
+                isDirt62 = 0;
+            } else if (map62.isDirt()) {
+                passability62 = 1000000;
+                //passability62 = 0;
+                isDirt62 = 1;
+            }
+            else if (!map62.isPassable()) { // Not sure if this every happens
+                passability62 = 1000000;
+                isDirt62 = 0;
+            } else {
+                passability62 = 0;
+                isDirt62 = 0;
+            }
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {
+            if (isWall(loc74)) passability74 = 1000000;
+            else if(isSeen(loc74)) passability74 = 0;
+            else passability74 = 1000000;
+            
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
+            if (map78.isWall()) {
+                passability78 = 1000000;
+                localWall8 |= (1 << 2);
+                isDirt78 = 0;
+            } else if (map78.isDirt()) {
+                passability78 = 1000000;
+                //passability78 = 0;
+                isDirt78 = 1;
+            }
+            else if (!map78.isPassable()) { // Not sure if this every happens
+                passability78 = 1000000;
+                isDirt78 = 0;
+            } else {
+                passability78 = 0;
+                isDirt78 = 0;
+            }
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionS() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {
+            if (isWall(loc40)) passability40 = 1000000;
+            else if(isSeen(loc40)) passability40 = 0;
+            else passability40 = 1000000;
+            
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {
+            if (isWall(loc31)) passability31 = 1000000;
+            else if(isSeen(loc31)) passability31 = 0;
+            else passability31 = 1000000;
+            
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {
+            if (isWall(loc39)) passability39 = 1000000;
+            else if(isSeen(loc39)) passability39 = 0;
+            else passability39 = 1000000;
+            
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (isWall(loc41)) passability41 = 1000000;
+            else if(isSeen(loc41)) passability41 = 0;
+            else passability41 = 1000000;
+            
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
+            if (map49.isWall()) {
+                passability49 = 1000000;
+                localWall5 |= (1 << 4);
+                isDirt49 = 0;
+            } else if (map49.isDirt()) {
+                passability49 = 1000000;
+                //passability49 = 0;
+                isDirt49 = 1;
+            }
+            else if (!map49.isPassable()) { // Not sure if this every happens
+                passability49 = 1000000;
+                isDirt49 = 0;
+            } else {
+                passability49 = 0;
+                isDirt49 = 0;
+            }
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {
+            if (isWall(loc30)) passability30 = 1000000;
+            else if(isSeen(loc30)) passability30 = 0;
+            else passability30 = 1000000;
+            
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (isWall(loc32)) passability32 = 1000000;
+            else if(isSeen(loc32)) passability32 = 0;
+            else passability32 = 1000000;
+            
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
+            if (map48.isWall()) {
+                passability48 = 1000000;
+                localWall5 |= (1 << 5);
+                isDirt48 = 0;
+            } else if (map48.isDirt()) {
+                passability48 = 1000000;
+                //passability48 = 0;
+                isDirt48 = 1;
+            }
+            else if (!map48.isPassable()) { // Not sure if this every happens
+                passability48 = 1000000;
+                isDirt48 = 0;
+            } else {
+                passability48 = 0;
+                isDirt48 = 0;
+            }
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
+            if (map50.isWall()) {
+                passability50 = 1000000;
+                localWall5 |= (1 << 3);
+                isDirt50 = 0;
+            } else if (map50.isDirt()) {
+                passability50 = 1000000;
+                //passability50 = 0;
+                isDirt50 = 1;
+            }
+            else if (!map50.isPassable()) { // Not sure if this every happens
+                passability50 = 1000000;
+                isDirt50 = 0;
+            } else {
+                passability50 = 0;
+                isDirt50 = 0;
+            }
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {
+            if (isWall(loc22)) passability22 = 1000000;
+            else if(isSeen(loc22)) passability22 = 0;
+            else passability22 = 1000000;
+            
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {
+            if (isWall(loc38)) passability38 = 1000000;
+            else if(isSeen(loc38)) passability38 = 0;
+            else passability38 = 1000000;
+            
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {
+            if (isWall(loc42)) passability42 = 1000000;
+            else if(isSeen(loc42)) passability42 = 0;
+            else passability42 = 1000000;
+            
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
+            if (map58.isWall()) {
+                passability58 = 1000000;
+                localWall6 |= (1 << 4);
+                isDirt58 = 0;
+            } else if (map58.isDirt()) {
+                passability58 = 1000000;
+                //passability58 = 0;
+                isDirt58 = 1;
+            }
+            else if (!map58.isPassable()) { // Not sure if this every happens
+                passability58 = 1000000;
+                isDirt58 = 0;
+            } else {
+                passability58 = 0;
+                isDirt58 = 0;
+            }
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {
+            if (isWall(loc21)) passability21 = 1000000;
+            else if(isSeen(loc21)) passability21 = 0;
+            else passability21 = 1000000;
+            
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {
+            if (isWall(loc23)) passability23 = 1000000;
+            else if(isSeen(loc23)) passability23 = 0;
+            else passability23 = 1000000;
+            
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {
+            if (isWall(loc29)) passability29 = 1000000;
+            else if(isSeen(loc29)) passability29 = 0;
+            else passability29 = 1000000;
+            
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {
+            if (isWall(loc33)) passability33 = 1000000;
+            else if(isSeen(loc33)) passability33 = 0;
+            else passability33 = 1000000;
+            
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {
+            if (isWall(loc47)) passability47 = 1000000;
+            else if(isSeen(loc47)) passability47 = 0;
+            else passability47 = 1000000;
+            
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {
+            if (isWall(loc51)) passability51 = 1000000;
+            else if(isSeen(loc51)) passability51 = 0;
+            else passability51 = 1000000;
+            
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
+            if (map57.isWall()) {
+                passability57 = 1000000;
+                localWall6 |= (1 << 5);
+                isDirt57 = 0;
+            } else if (map57.isDirt()) {
+                passability57 = 1000000;
+                //passability57 = 0;
+                isDirt57 = 1;
+            }
+            else if (!map57.isPassable()) { // Not sure if this every happens
+                passability57 = 1000000;
+                isDirt57 = 0;
+            } else {
+                passability57 = 0;
+                isDirt57 = 0;
+            }
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
+            if (map59.isWall()) {
+                passability59 = 1000000;
+                localWall6 |= (1 << 3);
+                isDirt59 = 0;
+            } else if (map59.isDirt()) {
+                passability59 = 1000000;
+                //passability59 = 0;
+                isDirt59 = 1;
+            }
+            else if (!map59.isPassable()) { // Not sure if this every happens
+                passability59 = 1000000;
+                isDirt59 = 0;
+            } else {
+                passability59 = 0;
+                isDirt59 = 0;
+            }
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {
+            if (isWall(loc20)) passability20 = 1000000;
+            else if(isSeen(loc20)) passability20 = 0;
+            else passability20 = 1000000;
+            
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {
+            if (isWall(loc24)) passability24 = 1000000;
+            else if(isSeen(loc24)) passability24 = 0;
+            else passability24 = 1000000;
+            
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
+            if (map56.isWall()) {
+                passability56 = 1000000;
+                localWall6 |= (1 << 6);
+                isDirt56 = 0;
+            } else if (map56.isDirt()) {
+                passability56 = 1000000;
+                //passability56 = 0;
+                isDirt56 = 1;
+            }
+            else if (!map56.isPassable()) { // Not sure if this every happens
+                passability56 = 1000000;
+                isDirt56 = 0;
+            } else {
+                passability56 = 0;
+                isDirt56 = 0;
+            }
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
+            if (map60.isWall()) {
+                passability60 = 1000000;
+                localWall6 |= (1 << 2);
+                isDirt60 = 0;
+            } else if (map60.isDirt()) {
+                passability60 = 1000000;
+                //passability60 = 0;
+                isDirt60 = 1;
+            }
+            else if (!map60.isPassable()) { // Not sure if this every happens
+                passability60 = 1000000;
+                isDirt60 = 0;
+            } else {
+                passability60 = 0;
+                isDirt60 = 0;
+            }
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {
+            if (isWall(loc13)) passability13 = 1000000;
+            else if(isSeen(loc13)) passability13 = 0;
+            else passability13 = 1000000;
+            
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {
+            if (isWall(loc37)) passability37 = 1000000;
+            else if(isSeen(loc37)) passability37 = 0;
+            else passability37 = 1000000;
+            
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {
+            if (isWall(loc43)) passability43 = 1000000;
+            else if(isSeen(loc43)) passability43 = 0;
+            else passability43 = 1000000;
+            
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
+            if (map67.isWall()) {
+                passability67 = 1000000;
+                localWall7 |= (1 << 4);
+                isDirt67 = 0;
+            } else if (map67.isDirt()) {
+                passability67 = 1000000;
+                //passability67 = 0;
+                isDirt67 = 1;
+            }
+            else if (!map67.isPassable()) { // Not sure if this every happens
+                passability67 = 1000000;
+                isDirt67 = 0;
+            } else {
+                passability67 = 0;
+                isDirt67 = 0;
+            }
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {
+            if (isWall(loc12)) passability12 = 1000000;
+            else if(isSeen(loc12)) passability12 = 0;
+            else passability12 = 1000000;
+            
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {
+            if (isWall(loc14)) passability14 = 1000000;
+            else if(isSeen(loc14)) passability14 = 0;
+            else passability14 = 1000000;
+            
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {
+            if (isWall(loc28)) passability28 = 1000000;
+            else if(isSeen(loc28)) passability28 = 0;
+            else passability28 = 1000000;
+            
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {
+            if (isWall(loc34)) passability34 = 1000000;
+            else if(isSeen(loc34)) passability34 = 0;
+            else passability34 = 1000000;
+            
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {
+            if (isWall(loc46)) passability46 = 1000000;
+            else if(isSeen(loc46)) passability46 = 0;
+            else passability46 = 1000000;
+            
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {
+            if (isWall(loc52)) passability52 = 1000000;
+            else if(isSeen(loc52)) passability52 = 0;
+            else passability52 = 1000000;
+            
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {map66 = rc.senseMapInfo(loc66);
+            if (map66.isWall()) {
+                passability66 = 1000000;
+                localWall7 |= (1 << 5);
+                isDirt66 = 0;
+            } else if (map66.isDirt()) {
+                passability66 = 1000000;
+                //passability66 = 0;
+                isDirt66 = 1;
+            }
+            else if (!map66.isPassable()) { // Not sure if this every happens
+                passability66 = 1000000;
+                isDirt66 = 0;
+            } else {
+                passability66 = 0;
+                isDirt66 = 0;
+            }
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
+            if (map68.isWall()) {
+                passability68 = 1000000;
+                localWall7 |= (1 << 3);
+                isDirt68 = 0;
+            } else if (map68.isDirt()) {
+                passability68 = 1000000;
+                //passability68 = 0;
+                isDirt68 = 1;
+            }
+            else if (!map68.isPassable()) { // Not sure if this every happens
+                passability68 = 1000000;
+                isDirt68 = 0;
+            } else {
+                passability68 = 0;
+                isDirt68 = 0;
+            }
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {
+            if (isWall(loc11)) passability11 = 1000000;
+            else if(isSeen(loc11)) passability11 = 0;
+            else passability11 = 1000000;
+            
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {
+            if (isWall(loc15)) passability15 = 1000000;
+            else if(isSeen(loc15)) passability15 = 0;
+            else passability15 = 1000000;
+            
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {
+            if (isWall(loc19)) passability19 = 1000000;
+            else if(isSeen(loc19)) passability19 = 0;
+            else passability19 = 1000000;
+            
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {
+            if (isWall(loc25)) passability25 = 1000000;
+            else if(isSeen(loc25)) passability25 = 0;
+            else passability25 = 1000000;
+            
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {
+            if (isWall(loc55)) passability55 = 1000000;
+            else if(isSeen(loc55)) passability55 = 0;
+            else passability55 = 1000000;
+            
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {
+            if (isWall(loc61)) passability61 = 1000000;
+            else if(isSeen(loc61)) passability61 = 0;
+            else passability61 = 1000000;
+            
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
+            if (map65.isWall()) {
+                passability65 = 1000000;
+                localWall7 |= (1 << 6);
+                isDirt65 = 0;
+            } else if (map65.isDirt()) {
+                passability65 = 1000000;
+                //passability65 = 0;
+                isDirt65 = 1;
+            }
+            else if (!map65.isPassable()) { // Not sure if this every happens
+                passability65 = 1000000;
+                isDirt65 = 0;
+            } else {
+                passability65 = 0;
+                isDirt65 = 0;
+            }
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
+            if (map69.isWall()) {
+                passability69 = 1000000;
+                localWall7 |= (1 << 2);
+                isDirt69 = 0;
+            } else if (map69.isDirt()) {
+                passability69 = 1000000;
+                //passability69 = 0;
+                isDirt69 = 1;
+            }
+            else if (!map69.isPassable()) { // Not sure if this every happens
+                passability69 = 1000000;
+                isDirt69 = 0;
+            } else {
+                passability69 = 0;
+                isDirt69 = 0;
+            }
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {
+            if (isWall(loc4)) passability4 = 1000000;
+            else if(isSeen(loc4)) passability4 = 0;
+            else passability4 = 1000000;
+            
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {
+            if (isWall(loc36)) passability36 = 1000000;
+            else if(isSeen(loc36)) passability36 = 0;
+            else passability36 = 1000000;
+            
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {
+            if (isWall(loc44)) passability44 = 1000000;
+            else if(isSeen(loc44)) passability44 = 0;
+            else passability44 = 1000000;
+            
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {map76 = rc.senseMapInfo(loc76);
+            if (map76.isWall()) {
+                passability76 = 1000000;
+                localWall8 |= (1 << 4);
+                isDirt76 = 0;
+            } else if (map76.isDirt()) {
+                passability76 = 1000000;
+                //passability76 = 0;
+                isDirt76 = 1;
+            }
+            else if (!map76.isPassable()) { // Not sure if this every happens
+                passability76 = 1000000;
+                isDirt76 = 0;
+            } else {
+                passability76 = 0;
+                isDirt76 = 0;
+            }
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {
+            if (isWall(loc3)) passability3 = 1000000;
+            else if(isSeen(loc3)) passability3 = 0;
+            else passability3 = 1000000;
+            
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {
+            if (isWall(loc5)) passability5 = 1000000;
+            else if(isSeen(loc5)) passability5 = 0;
+            else passability5 = 1000000;
+            
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {
+            if (isWall(loc27)) passability27 = 1000000;
+            else if(isSeen(loc27)) passability27 = 0;
+            else passability27 = 1000000;
+            
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {
+            if (isWall(loc35)) passability35 = 1000000;
+            else if(isSeen(loc35)) passability35 = 0;
+            else passability35 = 1000000;
+            
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {
+            if (isWall(loc45)) passability45 = 1000000;
+            else if(isSeen(loc45)) passability45 = 0;
+            else passability45 = 1000000;
+            
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {
+            if (isWall(loc53)) passability53 = 1000000;
+            else if(isSeen(loc53)) passability53 = 0;
+            else passability53 = 1000000;
+            
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
+            if (map75.isWall()) {
+                passability75 = 1000000;
+                localWall8 |= (1 << 5);
+                isDirt75 = 0;
+            } else if (map75.isDirt()) {
+                passability75 = 1000000;
+                //passability75 = 0;
+                isDirt75 = 1;
+            }
+            else if (!map75.isPassable()) { // Not sure if this every happens
+                passability75 = 1000000;
+                isDirt75 = 0;
+            } else {
+                passability75 = 0;
+                isDirt75 = 0;
+            }
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {map77 = rc.senseMapInfo(loc77);
+            if (map77.isWall()) {
+                passability77 = 1000000;
+                localWall8 |= (1 << 3);
+                isDirt77 = 0;
+            } else if (map77.isDirt()) {
+                passability77 = 1000000;
+                //passability77 = 0;
+                isDirt77 = 1;
+            }
+            else if (!map77.isPassable()) { // Not sure if this every happens
+                passability77 = 1000000;
+                isDirt77 = 0;
+            } else {
+                passability77 = 0;
+                isDirt77 = 0;
+            }
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {
+            if (isWall(loc10)) passability10 = 1000000;
+            else if(isSeen(loc10)) passability10 = 0;
+            else passability10 = 1000000;
+            
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {
+            if (isWall(loc16)) passability16 = 1000000;
+            else if(isSeen(loc16)) passability16 = 0;
+            else passability16 = 1000000;
+            
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
+            if (map64.isWall()) {
+                passability64 = 1000000;
+                localWall7 |= (1 << 7);
+                isDirt64 = 0;
+            } else if (map64.isDirt()) {
+                passability64 = 1000000;
+                //passability64 = 0;
+                isDirt64 = 1;
+            }
+            else if (!map64.isPassable()) { // Not sure if this every happens
+                passability64 = 1000000;
+                isDirt64 = 0;
+            } else {
+                passability64 = 0;
+                isDirt64 = 0;
+            }
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
+            if (map70.isWall()) {
+                passability70 = 1000000;
+                localWall7 |= (1 << 1);
+                isDirt70 = 0;
+            } else if (map70.isDirt()) {
+                passability70 = 1000000;
+                //passability70 = 0;
+                isDirt70 = 1;
+            }
+            else if (!map70.isPassable()) { // Not sure if this every happens
+                passability70 = 1000000;
+                isDirt70 = 0;
+            } else {
+                passability70 = 0;
+                isDirt70 = 0;
+            }
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {
+            if (isWall(loc2)) passability2 = 1000000;
+            else if(isSeen(loc2)) passability2 = 0;
+            else passability2 = 1000000;
+            
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {
+            if (isWall(loc6)) passability6 = 1000000;
+            else if(isSeen(loc6)) passability6 = 0;
+            else passability6 = 1000000;
+            
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {
+            if (isWall(loc18)) passability18 = 1000000;
+            else if(isSeen(loc18)) passability18 = 0;
+            else passability18 = 1000000;
+            
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {
+            if (isWall(loc26)) passability26 = 1000000;
+            else if(isSeen(loc26)) passability26 = 0;
+            else passability26 = 1000000;
+            
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {
+            if (isWall(loc54)) passability54 = 1000000;
+            else if(isSeen(loc54)) passability54 = 0;
+            else passability54 = 1000000;
+            
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {
+            if (isWall(loc62)) passability62 = 1000000;
+            else if(isSeen(loc62)) passability62 = 0;
+            else passability62 = 1000000;
+            
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
+            if (map74.isWall()) {
+                passability74 = 1000000;
+                localWall8 |= (1 << 6);
+                isDirt74 = 0;
+            } else if (map74.isDirt()) {
+                passability74 = 1000000;
+                //passability74 = 0;
+                isDirt74 = 1;
+            }
+            else if (!map74.isPassable()) { // Not sure if this every happens
+                passability74 = 1000000;
+                isDirt74 = 0;
+            } else {
+                passability74 = 0;
+                isDirt74 = 0;
+            }
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
+            if (map78.isWall()) {
+                passability78 = 1000000;
+                localWall8 |= (1 << 2);
+                isDirt78 = 0;
+            } else if (map78.isDirt()) {
+                passability78 = 1000000;
+                //passability78 = 0;
+                isDirt78 = 1;
+            }
+            else if (!map78.isPassable()) { // Not sure if this every happens
+                passability78 = 1000000;
+                isDirt78 = 0;
+            } else {
+                passability78 = 0;
+                isDirt78 = 0;
+            }
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionSW() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {
+            if (isWall(loc40)) passability40 = 1000000;
+            else if(isSeen(loc40)) passability40 = 0;
+            else passability40 = 1000000;
+            
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {
+            if (isWall(loc31)) passability31 = 1000000;
+            else if(isSeen(loc31)) passability31 = 0;
+            else passability31 = 1000000;
+            
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
+            if (map39.isWall()) {
+                passability39 = 1000000;
+                localWall4 |= (1 << 5);
+                isDirt39 = 0;
+            } else if (map39.isDirt()) {
+                passability39 = 1000000;
+                //passability39 = 0;
+                isDirt39 = 1;
+            }
+            else if (!map39.isPassable()) { // Not sure if this every happens
+                passability39 = 1000000;
+                isDirt39 = 0;
+            } else {
+                passability39 = 0;
+                isDirt39 = 0;
+            }
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (isWall(loc41)) passability41 = 1000000;
+            else if(isSeen(loc41)) passability41 = 0;
+            else passability41 = 1000000;
+            
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
+            if (map49.isWall()) {
+                passability49 = 1000000;
+                localWall5 |= (1 << 4);
+                isDirt49 = 0;
+            } else if (map49.isDirt()) {
+                passability49 = 1000000;
+                //passability49 = 0;
+                isDirt49 = 1;
+            }
+            else if (!map49.isPassable()) { // Not sure if this every happens
+                passability49 = 1000000;
+                isDirt49 = 0;
+            } else {
+                passability49 = 0;
+                isDirt49 = 0;
+            }
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {
+            if (isWall(loc30)) passability30 = 1000000;
+            else if(isSeen(loc30)) passability30 = 0;
+            else passability30 = 1000000;
+            
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (isWall(loc32)) passability32 = 1000000;
+            else if(isSeen(loc32)) passability32 = 0;
+            else passability32 = 1000000;
+            
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
+            if (map48.isWall()) {
+                passability48 = 1000000;
+                localWall5 |= (1 << 5);
+                isDirt48 = 0;
+            } else if (map48.isDirt()) {
+                passability48 = 1000000;
+                //passability48 = 0;
+                isDirt48 = 1;
+            }
+            else if (!map48.isPassable()) { // Not sure if this every happens
+                passability48 = 1000000;
+                isDirt48 = 0;
+            } else {
+                passability48 = 0;
+                isDirt48 = 0;
+            }
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (isWall(loc50)) passability50 = 1000000;
+            else if(isSeen(loc50)) passability50 = 0;
+            else passability50 = 1000000;
+            
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {
+            if (isWall(loc22)) passability22 = 1000000;
+            else if(isSeen(loc22)) passability22 = 0;
+            else passability22 = 1000000;
+            
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
+            if (map38.isWall()) {
+                passability38 = 1000000;
+                localWall4 |= (1 << 6);
+                isDirt38 = 0;
+            } else if (map38.isDirt()) {
+                passability38 = 1000000;
+                //passability38 = 0;
+                isDirt38 = 1;
+            }
+            else if (!map38.isPassable()) { // Not sure if this every happens
+                passability38 = 1000000;
+                isDirt38 = 0;
+            } else {
+                passability38 = 0;
+                isDirt38 = 0;
+            }
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {
+            if (isWall(loc42)) passability42 = 1000000;
+            else if(isSeen(loc42)) passability42 = 0;
+            else passability42 = 1000000;
+            
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
+            if (map58.isWall()) {
+                passability58 = 1000000;
+                localWall6 |= (1 << 4);
+                isDirt58 = 0;
+            } else if (map58.isDirt()) {
+                passability58 = 1000000;
+                //passability58 = 0;
+                isDirt58 = 1;
+            }
+            else if (!map58.isPassable()) { // Not sure if this every happens
+                passability58 = 1000000;
+                isDirt58 = 0;
+            } else {
+                passability58 = 0;
+                isDirt58 = 0;
+            }
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {
+            if (isWall(loc21)) passability21 = 1000000;
+            else if(isSeen(loc21)) passability21 = 0;
+            else passability21 = 1000000;
+            
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {
+            if (isWall(loc23)) passability23 = 1000000;
+            else if(isSeen(loc23)) passability23 = 0;
+            else passability23 = 1000000;
+            
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {
+            if (isWall(loc29)) passability29 = 1000000;
+            else if(isSeen(loc29)) passability29 = 0;
+            else passability29 = 1000000;
+            
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {
+            if (isWall(loc33)) passability33 = 1000000;
+            else if(isSeen(loc33)) passability33 = 0;
+            else passability33 = 1000000;
+            
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
+            if (map47.isWall()) {
+                passability47 = 1000000;
+                localWall5 |= (1 << 6);
+                isDirt47 = 0;
+            } else if (map47.isDirt()) {
+                passability47 = 1000000;
+                //passability47 = 0;
+                isDirt47 = 1;
+            }
+            else if (!map47.isPassable()) { // Not sure if this every happens
+                passability47 = 1000000;
+                isDirt47 = 0;
+            } else {
+                passability47 = 0;
+                isDirt47 = 0;
+            }
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {
+            if (isWall(loc51)) passability51 = 1000000;
+            else if(isSeen(loc51)) passability51 = 0;
+            else passability51 = 1000000;
+            
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
+            if (map57.isWall()) {
+                passability57 = 1000000;
+                localWall6 |= (1 << 5);
+                isDirt57 = 0;
+            } else if (map57.isDirt()) {
+                passability57 = 1000000;
+                //passability57 = 0;
+                isDirt57 = 1;
+            }
+            else if (!map57.isPassable()) { // Not sure if this every happens
+                passability57 = 1000000;
+                isDirt57 = 0;
+            } else {
+                passability57 = 0;
+                isDirt57 = 0;
+            }
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {
+            if (isWall(loc59)) passability59 = 1000000;
+            else if(isSeen(loc59)) passability59 = 0;
+            else passability59 = 1000000;
+            
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {
+            if (isWall(loc20)) passability20 = 1000000;
+            else if(isSeen(loc20)) passability20 = 0;
+            else passability20 = 1000000;
+            
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {
+            if (isWall(loc24)) passability24 = 1000000;
+            else if(isSeen(loc24)) passability24 = 0;
+            else passability24 = 1000000;
+            
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
+            if (map56.isWall()) {
+                passability56 = 1000000;
+                localWall6 |= (1 << 6);
+                isDirt56 = 0;
+            } else if (map56.isDirt()) {
+                passability56 = 1000000;
+                //passability56 = 0;
+                isDirt56 = 1;
+            }
+            else if (!map56.isPassable()) { // Not sure if this every happens
+                passability56 = 1000000;
+                isDirt56 = 0;
+            } else {
+                passability56 = 0;
+                isDirt56 = 0;
+            }
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {
+            if (isWall(loc60)) passability60 = 1000000;
+            else if(isSeen(loc60)) passability60 = 0;
+            else passability60 = 1000000;
+            
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {
+            if (isWall(loc13)) passability13 = 1000000;
+            else if(isSeen(loc13)) passability13 = 0;
+            else passability13 = 1000000;
+            
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
+            if (map37.isWall()) {
+                passability37 = 1000000;
+                localWall4 |= (1 << 7);
+                isDirt37 = 0;
+            } else if (map37.isDirt()) {
+                passability37 = 1000000;
+                //passability37 = 0;
+                isDirt37 = 1;
+            }
+            else if (!map37.isPassable()) { // Not sure if this every happens
+                passability37 = 1000000;
+                isDirt37 = 0;
+            } else {
+                passability37 = 0;
+                isDirt37 = 0;
+            }
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {
+            if (isWall(loc43)) passability43 = 1000000;
+            else if(isSeen(loc43)) passability43 = 0;
+            else passability43 = 1000000;
+            
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
+            if (map67.isWall()) {
+                passability67 = 1000000;
+                localWall7 |= (1 << 4);
+                isDirt67 = 0;
+            } else if (map67.isDirt()) {
+                passability67 = 1000000;
+                //passability67 = 0;
+                isDirt67 = 1;
+            }
+            else if (!map67.isPassable()) { // Not sure if this every happens
+                passability67 = 1000000;
+                isDirt67 = 0;
+            } else {
+                passability67 = 0;
+                isDirt67 = 0;
+            }
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {
+            if (isWall(loc12)) passability12 = 1000000;
+            else if(isSeen(loc12)) passability12 = 0;
+            else passability12 = 1000000;
+            
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {
+            if (isWall(loc14)) passability14 = 1000000;
+            else if(isSeen(loc14)) passability14 = 0;
+            else passability14 = 1000000;
+            
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {
+            if (isWall(loc28)) passability28 = 1000000;
+            else if(isSeen(loc28)) passability28 = 0;
+            else passability28 = 1000000;
+            
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {
+            if (isWall(loc34)) passability34 = 1000000;
+            else if(isSeen(loc34)) passability34 = 0;
+            else passability34 = 1000000;
+            
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
+            if (map46.isWall()) {
+                passability46 = 1000000;
+                localWall5 |= (1 << 7);
+                isDirt46 = 0;
+            } else if (map46.isDirt()) {
+                passability46 = 1000000;
+                //passability46 = 0;
+                isDirt46 = 1;
+            }
+            else if (!map46.isPassable()) { // Not sure if this every happens
+                passability46 = 1000000;
+                isDirt46 = 0;
+            } else {
+                passability46 = 0;
+                isDirt46 = 0;
+            }
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {
+            if (isWall(loc52)) passability52 = 1000000;
+            else if(isSeen(loc52)) passability52 = 0;
+            else passability52 = 1000000;
+            
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {map66 = rc.senseMapInfo(loc66);
+            if (map66.isWall()) {
+                passability66 = 1000000;
+                localWall7 |= (1 << 5);
+                isDirt66 = 0;
+            } else if (map66.isDirt()) {
+                passability66 = 1000000;
+                //passability66 = 0;
+                isDirt66 = 1;
+            }
+            else if (!map66.isPassable()) { // Not sure if this every happens
+                passability66 = 1000000;
+                isDirt66 = 0;
+            } else {
+                passability66 = 0;
+                isDirt66 = 0;
+            }
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {
+            if (isWall(loc68)) passability68 = 1000000;
+            else if(isSeen(loc68)) passability68 = 0;
+            else passability68 = 1000000;
+            
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {
+            if (isWall(loc11)) passability11 = 1000000;
+            else if(isSeen(loc11)) passability11 = 0;
+            else passability11 = 1000000;
+            
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {
+            if (isWall(loc15)) passability15 = 1000000;
+            else if(isSeen(loc15)) passability15 = 0;
+            else passability15 = 1000000;
+            
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {
+            if (isWall(loc19)) passability19 = 1000000;
+            else if(isSeen(loc19)) passability19 = 0;
+            else passability19 = 1000000;
+            
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {
+            if (isWall(loc25)) passability25 = 1000000;
+            else if(isSeen(loc25)) passability25 = 0;
+            else passability25 = 1000000;
+            
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
+            if (map55.isWall()) {
+                passability55 = 1000000;
+                localWall6 |= (1 << 7);
+                isDirt55 = 0;
+            } else if (map55.isDirt()) {
+                passability55 = 1000000;
+                //passability55 = 0;
+                isDirt55 = 1;
+            }
+            else if (!map55.isPassable()) { // Not sure if this every happens
+                passability55 = 1000000;
+                isDirt55 = 0;
+            } else {
+                passability55 = 0;
+                isDirt55 = 0;
+            }
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {
+            if (isWall(loc61)) passability61 = 1000000;
+            else if(isSeen(loc61)) passability61 = 0;
+            else passability61 = 1000000;
+            
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
+            if (map65.isWall()) {
+                passability65 = 1000000;
+                localWall7 |= (1 << 6);
+                isDirt65 = 0;
+            } else if (map65.isDirt()) {
+                passability65 = 1000000;
+                //passability65 = 0;
+                isDirt65 = 1;
+            }
+            else if (!map65.isPassable()) { // Not sure if this every happens
+                passability65 = 1000000;
+                isDirt65 = 0;
+            } else {
+                passability65 = 0;
+                isDirt65 = 0;
+            }
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {
+            if (isWall(loc69)) passability69 = 1000000;
+            else if(isSeen(loc69)) passability69 = 0;
+            else passability69 = 1000000;
+            
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {
+            if (isWall(loc4)) passability4 = 1000000;
+            else if(isSeen(loc4)) passability4 = 0;
+            else passability4 = 1000000;
+            
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
+            if (map36.isWall()) {
+                passability36 = 1000000;
+                localWall4 |= (1 << 8);
+                isDirt36 = 0;
+            } else if (map36.isDirt()) {
+                passability36 = 1000000;
+                //passability36 = 0;
+                isDirt36 = 1;
+            }
+            else if (!map36.isPassable()) { // Not sure if this every happens
+                passability36 = 1000000;
+                isDirt36 = 0;
+            } else {
+                passability36 = 0;
+                isDirt36 = 0;
+            }
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {
+            if (isWall(loc44)) passability44 = 1000000;
+            else if(isSeen(loc44)) passability44 = 0;
+            else passability44 = 1000000;
+            
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {map76 = rc.senseMapInfo(loc76);
+            if (map76.isWall()) {
+                passability76 = 1000000;
+                localWall8 |= (1 << 4);
+                isDirt76 = 0;
+            } else if (map76.isDirt()) {
+                passability76 = 1000000;
+                //passability76 = 0;
+                isDirt76 = 1;
+            }
+            else if (!map76.isPassable()) { // Not sure if this every happens
+                passability76 = 1000000;
+                isDirt76 = 0;
+            } else {
+                passability76 = 0;
+                isDirt76 = 0;
+            }
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {
+            if (isWall(loc3)) passability3 = 1000000;
+            else if(isSeen(loc3)) passability3 = 0;
+            else passability3 = 1000000;
+            
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {
+            if (isWall(loc5)) passability5 = 1000000;
+            else if(isSeen(loc5)) passability5 = 0;
+            else passability5 = 1000000;
+            
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {
+            if (isWall(loc27)) passability27 = 1000000;
+            else if(isSeen(loc27)) passability27 = 0;
+            else passability27 = 1000000;
+            
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {
+            if (isWall(loc35)) passability35 = 1000000;
+            else if(isSeen(loc35)) passability35 = 0;
+            else passability35 = 1000000;
+            
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
+            if (map45.isWall()) {
+                passability45 = 1000000;
+                localWall5 |= (1 << 8);
+                isDirt45 = 0;
+            } else if (map45.isDirt()) {
+                passability45 = 1000000;
+                //passability45 = 0;
+                isDirt45 = 1;
+            }
+            else if (!map45.isPassable()) { // Not sure if this every happens
+                passability45 = 1000000;
+                isDirt45 = 0;
+            } else {
+                passability45 = 0;
+                isDirt45 = 0;
+            }
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {
+            if (isWall(loc53)) passability53 = 1000000;
+            else if(isSeen(loc53)) passability53 = 0;
+            else passability53 = 1000000;
+            
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
+            if (map75.isWall()) {
+                passability75 = 1000000;
+                localWall8 |= (1 << 5);
+                isDirt75 = 0;
+            } else if (map75.isDirt()) {
+                passability75 = 1000000;
+                //passability75 = 0;
+                isDirt75 = 1;
+            }
+            else if (!map75.isPassable()) { // Not sure if this every happens
+                passability75 = 1000000;
+                isDirt75 = 0;
+            } else {
+                passability75 = 0;
+                isDirt75 = 0;
+            }
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {
+            if (isWall(loc77)) passability77 = 1000000;
+            else if(isSeen(loc77)) passability77 = 0;
+            else passability77 = 1000000;
+            
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {
+            if (isWall(loc10)) passability10 = 1000000;
+            else if(isSeen(loc10)) passability10 = 0;
+            else passability10 = 1000000;
+            
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {
+            if (isWall(loc16)) passability16 = 1000000;
+            else if(isSeen(loc16)) passability16 = 0;
+            else passability16 = 1000000;
+            
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
+            if (map64.isWall()) {
+                passability64 = 1000000;
+                localWall7 |= (1 << 7);
+                isDirt64 = 0;
+            } else if (map64.isDirt()) {
+                passability64 = 1000000;
+                //passability64 = 0;
+                isDirt64 = 1;
+            }
+            else if (!map64.isPassable()) { // Not sure if this every happens
+                passability64 = 1000000;
+                isDirt64 = 0;
+            } else {
+                passability64 = 0;
+                isDirt64 = 0;
+            }
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {
+            if (isWall(loc70)) passability70 = 1000000;
+            else if(isSeen(loc70)) passability70 = 0;
+            else passability70 = 1000000;
+            
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {
+            if (isWall(loc2)) passability2 = 1000000;
+            else if(isSeen(loc2)) passability2 = 0;
+            else passability2 = 1000000;
+            
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {
+            if (isWall(loc6)) passability6 = 1000000;
+            else if(isSeen(loc6)) passability6 = 0;
+            else passability6 = 1000000;
+            
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {
+            if (isWall(loc18)) passability18 = 1000000;
+            else if(isSeen(loc18)) passability18 = 0;
+            else passability18 = 1000000;
+            
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {
+            if (isWall(loc26)) passability26 = 1000000;
+            else if(isSeen(loc26)) passability26 = 0;
+            else passability26 = 1000000;
+            
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {map54 = rc.senseMapInfo(loc54);
+            if (map54.isWall()) {
+                passability54 = 1000000;
+                localWall6 |= (1 << 8);
+                isDirt54 = 0;
+            } else if (map54.isDirt()) {
+                passability54 = 1000000;
+                //passability54 = 0;
+                isDirt54 = 1;
+            }
+            else if (!map54.isPassable()) { // Not sure if this every happens
+                passability54 = 1000000;
+                isDirt54 = 0;
+            } else {
+                passability54 = 0;
+                isDirt54 = 0;
+            }
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {
+            if (isWall(loc62)) passability62 = 1000000;
+            else if(isSeen(loc62)) passability62 = 0;
+            else passability62 = 1000000;
+            
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
+            if (map74.isWall()) {
+                passability74 = 1000000;
+                localWall8 |= (1 << 6);
+                isDirt74 = 0;
+            } else if (map74.isDirt()) {
+                passability74 = 1000000;
+                //passability74 = 0;
+                isDirt74 = 1;
+            }
+            else if (!map74.isPassable()) { // Not sure if this every happens
+                passability74 = 1000000;
+                isDirt74 = 0;
+            } else {
+                passability74 = 0;
+                isDirt74 = 0;
+            }
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {
+            if (isWall(loc78)) passability78 = 1000000;
+            else if(isSeen(loc78)) passability78 = 0;
+            else passability78 = 1000000;
+            
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionW() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {
+            if (isWall(loc40)) passability40 = 1000000;
+            else if(isSeen(loc40)) passability40 = 0;
+            else passability40 = 1000000;
+            
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {
+            if (isWall(loc31)) passability31 = 1000000;
+            else if(isSeen(loc31)) passability31 = 0;
+            else passability31 = 1000000;
+            
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
+            if (map39.isWall()) {
+                passability39 = 1000000;
+                localWall4 |= (1 << 5);
+                isDirt39 = 0;
+            } else if (map39.isDirt()) {
+                passability39 = 1000000;
+                //passability39 = 0;
+                isDirt39 = 1;
+            }
+            else if (!map39.isPassable()) { // Not sure if this every happens
+                passability39 = 1000000;
+                isDirt39 = 0;
+            } else {
+                passability39 = 0;
+                isDirt39 = 0;
+            }
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (isWall(loc41)) passability41 = 1000000;
+            else if(isSeen(loc41)) passability41 = 0;
+            else passability41 = 1000000;
+            
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (isWall(loc49)) passability49 = 1000000;
+            else if(isSeen(loc49)) passability49 = 0;
+            else passability49 = 1000000;
+            
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
+            if (map30.isWall()) {
+                passability30 = 1000000;
+                localWall3 |= (1 << 5);
+                isDirt30 = 0;
+            } else if (map30.isDirt()) {
+                passability30 = 1000000;
+                //passability30 = 0;
+                isDirt30 = 1;
+            }
+            else if (!map30.isPassable()) { // Not sure if this every happens
+                passability30 = 1000000;
+                isDirt30 = 0;
+            } else {
+                passability30 = 0;
+                isDirt30 = 0;
+            }
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (isWall(loc32)) passability32 = 1000000;
+            else if(isSeen(loc32)) passability32 = 0;
+            else passability32 = 1000000;
+            
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
+            if (map48.isWall()) {
+                passability48 = 1000000;
+                localWall5 |= (1 << 5);
+                isDirt48 = 0;
+            } else if (map48.isDirt()) {
+                passability48 = 1000000;
+                //passability48 = 0;
+                isDirt48 = 1;
+            }
+            else if (!map48.isPassable()) { // Not sure if this every happens
+                passability48 = 1000000;
+                isDirt48 = 0;
+            } else {
+                passability48 = 0;
+                isDirt48 = 0;
+            }
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (isWall(loc50)) passability50 = 1000000;
+            else if(isSeen(loc50)) passability50 = 0;
+            else passability50 = 1000000;
+            
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {
+            if (isWall(loc22)) passability22 = 1000000;
+            else if(isSeen(loc22)) passability22 = 0;
+            else passability22 = 1000000;
+            
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
+            if (map38.isWall()) {
+                passability38 = 1000000;
+                localWall4 |= (1 << 6);
+                isDirt38 = 0;
+            } else if (map38.isDirt()) {
+                passability38 = 1000000;
+                //passability38 = 0;
+                isDirt38 = 1;
+            }
+            else if (!map38.isPassable()) { // Not sure if this every happens
+                passability38 = 1000000;
+                isDirt38 = 0;
+            } else {
+                passability38 = 0;
+                isDirt38 = 0;
+            }
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {
+            if (isWall(loc42)) passability42 = 1000000;
+            else if(isSeen(loc42)) passability42 = 0;
+            else passability42 = 1000000;
+            
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {
+            if (isWall(loc58)) passability58 = 1000000;
+            else if(isSeen(loc58)) passability58 = 0;
+            else passability58 = 1000000;
+            
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {
+            if (isWall(loc21)) passability21 = 1000000;
+            else if(isSeen(loc21)) passability21 = 0;
+            else passability21 = 1000000;
+            
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {
+            if (isWall(loc23)) passability23 = 1000000;
+            else if(isSeen(loc23)) passability23 = 0;
+            else passability23 = 1000000;
+            
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
+            if (map29.isWall()) {
+                passability29 = 1000000;
+                localWall3 |= (1 << 6);
+                isDirt29 = 0;
+            } else if (map29.isDirt()) {
+                passability29 = 1000000;
+                //passability29 = 0;
+                isDirt29 = 1;
+            }
+            else if (!map29.isPassable()) { // Not sure if this every happens
+                passability29 = 1000000;
+                isDirt29 = 0;
+            } else {
+                passability29 = 0;
+                isDirt29 = 0;
+            }
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {
+            if (isWall(loc33)) passability33 = 1000000;
+            else if(isSeen(loc33)) passability33 = 0;
+            else passability33 = 1000000;
+            
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
+            if (map47.isWall()) {
+                passability47 = 1000000;
+                localWall5 |= (1 << 6);
+                isDirt47 = 0;
+            } else if (map47.isDirt()) {
+                passability47 = 1000000;
+                //passability47 = 0;
+                isDirt47 = 1;
+            }
+            else if (!map47.isPassable()) { // Not sure if this every happens
+                passability47 = 1000000;
+                isDirt47 = 0;
+            } else {
+                passability47 = 0;
+                isDirt47 = 0;
+            }
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {
+            if (isWall(loc51)) passability51 = 1000000;
+            else if(isSeen(loc51)) passability51 = 0;
+            else passability51 = 1000000;
+            
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {
+            if (isWall(loc57)) passability57 = 1000000;
+            else if(isSeen(loc57)) passability57 = 0;
+            else passability57 = 1000000;
+            
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {
+            if (isWall(loc59)) passability59 = 1000000;
+            else if(isSeen(loc59)) passability59 = 0;
+            else passability59 = 1000000;
+            
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {map20 = rc.senseMapInfo(loc20);
+            if (map20.isWall()) {
+                passability20 = 1000000;
+                localWall2 |= (1 << 6);
+                isDirt20 = 0;
+            } else if (map20.isDirt()) {
+                passability20 = 1000000;
+                //passability20 = 0;
+                isDirt20 = 1;
+            }
+            else if (!map20.isPassable()) { // Not sure if this every happens
+                passability20 = 1000000;
+                isDirt20 = 0;
+            } else {
+                passability20 = 0;
+                isDirt20 = 0;
+            }
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {
+            if (isWall(loc24)) passability24 = 1000000;
+            else if(isSeen(loc24)) passability24 = 0;
+            else passability24 = 1000000;
+            
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
+            if (map56.isWall()) {
+                passability56 = 1000000;
+                localWall6 |= (1 << 6);
+                isDirt56 = 0;
+            } else if (map56.isDirt()) {
+                passability56 = 1000000;
+                //passability56 = 0;
+                isDirt56 = 1;
+            }
+            else if (!map56.isPassable()) { // Not sure if this every happens
+                passability56 = 1000000;
+                isDirt56 = 0;
+            } else {
+                passability56 = 0;
+                isDirt56 = 0;
+            }
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {
+            if (isWall(loc60)) passability60 = 1000000;
+            else if(isSeen(loc60)) passability60 = 0;
+            else passability60 = 1000000;
+            
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {
+            if (isWall(loc13)) passability13 = 1000000;
+            else if(isSeen(loc13)) passability13 = 0;
+            else passability13 = 1000000;
+            
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
+            if (map37.isWall()) {
+                passability37 = 1000000;
+                localWall4 |= (1 << 7);
+                isDirt37 = 0;
+            } else if (map37.isDirt()) {
+                passability37 = 1000000;
+                //passability37 = 0;
+                isDirt37 = 1;
+            }
+            else if (!map37.isPassable()) { // Not sure if this every happens
+                passability37 = 1000000;
+                isDirt37 = 0;
+            } else {
+                passability37 = 0;
+                isDirt37 = 0;
+            }
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {
+            if (isWall(loc43)) passability43 = 1000000;
+            else if(isSeen(loc43)) passability43 = 0;
+            else passability43 = 1000000;
+            
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {
+            if (isWall(loc67)) passability67 = 1000000;
+            else if(isSeen(loc67)) passability67 = 0;
+            else passability67 = 1000000;
+            
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {
+            if (isWall(loc12)) passability12 = 1000000;
+            else if(isSeen(loc12)) passability12 = 0;
+            else passability12 = 1000000;
+            
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {
+            if (isWall(loc14)) passability14 = 1000000;
+            else if(isSeen(loc14)) passability14 = 0;
+            else passability14 = 1000000;
+            
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
+            if (map28.isWall()) {
+                passability28 = 1000000;
+                localWall3 |= (1 << 7);
+                isDirt28 = 0;
+            } else if (map28.isDirt()) {
+                passability28 = 1000000;
+                //passability28 = 0;
+                isDirt28 = 1;
+            }
+            else if (!map28.isPassable()) { // Not sure if this every happens
+                passability28 = 1000000;
+                isDirt28 = 0;
+            } else {
+                passability28 = 0;
+                isDirt28 = 0;
+            }
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {
+            if (isWall(loc34)) passability34 = 1000000;
+            else if(isSeen(loc34)) passability34 = 0;
+            else passability34 = 1000000;
+            
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
+            if (map46.isWall()) {
+                passability46 = 1000000;
+                localWall5 |= (1 << 7);
+                isDirt46 = 0;
+            } else if (map46.isDirt()) {
+                passability46 = 1000000;
+                //passability46 = 0;
+                isDirt46 = 1;
+            }
+            else if (!map46.isPassable()) { // Not sure if this every happens
+                passability46 = 1000000;
+                isDirt46 = 0;
+            } else {
+                passability46 = 0;
+                isDirt46 = 0;
+            }
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {
+            if (isWall(loc52)) passability52 = 1000000;
+            else if(isSeen(loc52)) passability52 = 0;
+            else passability52 = 1000000;
+            
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {
+            if (isWall(loc66)) passability66 = 1000000;
+            else if(isSeen(loc66)) passability66 = 0;
+            else passability66 = 1000000;
+            
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {
+            if (isWall(loc68)) passability68 = 1000000;
+            else if(isSeen(loc68)) passability68 = 0;
+            else passability68 = 1000000;
+            
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {
+            if (isWall(loc11)) passability11 = 1000000;
+            else if(isSeen(loc11)) passability11 = 0;
+            else passability11 = 1000000;
+            
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {
+            if (isWall(loc15)) passability15 = 1000000;
+            else if(isSeen(loc15)) passability15 = 0;
+            else passability15 = 1000000;
+            
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
+            if (map19.isWall()) {
+                passability19 = 1000000;
+                localWall2 |= (1 << 7);
+                isDirt19 = 0;
+            } else if (map19.isDirt()) {
+                passability19 = 1000000;
+                //passability19 = 0;
+                isDirt19 = 1;
+            }
+            else if (!map19.isPassable()) { // Not sure if this every happens
+                passability19 = 1000000;
+                isDirt19 = 0;
+            } else {
+                passability19 = 0;
+                isDirt19 = 0;
+            }
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {
+            if (isWall(loc25)) passability25 = 1000000;
+            else if(isSeen(loc25)) passability25 = 0;
+            else passability25 = 1000000;
+            
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
+            if (map55.isWall()) {
+                passability55 = 1000000;
+                localWall6 |= (1 << 7);
+                isDirt55 = 0;
+            } else if (map55.isDirt()) {
+                passability55 = 1000000;
+                //passability55 = 0;
+                isDirt55 = 1;
+            }
+            else if (!map55.isPassable()) { // Not sure if this every happens
+                passability55 = 1000000;
+                isDirt55 = 0;
+            } else {
+                passability55 = 0;
+                isDirt55 = 0;
+            }
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {
+            if (isWall(loc61)) passability61 = 1000000;
+            else if(isSeen(loc61)) passability61 = 0;
+            else passability61 = 1000000;
+            
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {
+            if (isWall(loc65)) passability65 = 1000000;
+            else if(isSeen(loc65)) passability65 = 0;
+            else passability65 = 1000000;
+            
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {
+            if (isWall(loc69)) passability69 = 1000000;
+            else if(isSeen(loc69)) passability69 = 0;
+            else passability69 = 1000000;
+            
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {
+            if (isWall(loc4)) passability4 = 1000000;
+            else if(isSeen(loc4)) passability4 = 0;
+            else passability4 = 1000000;
+            
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
+            if (map36.isWall()) {
+                passability36 = 1000000;
+                localWall4 |= (1 << 8);
+                isDirt36 = 0;
+            } else if (map36.isDirt()) {
+                passability36 = 1000000;
+                //passability36 = 0;
+                isDirt36 = 1;
+            }
+            else if (!map36.isPassable()) { // Not sure if this every happens
+                passability36 = 1000000;
+                isDirt36 = 0;
+            } else {
+                passability36 = 0;
+                isDirt36 = 0;
+            }
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {
+            if (isWall(loc44)) passability44 = 1000000;
+            else if(isSeen(loc44)) passability44 = 0;
+            else passability44 = 1000000;
+            
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {
+            if (isWall(loc76)) passability76 = 1000000;
+            else if(isSeen(loc76)) passability76 = 0;
+            else passability76 = 1000000;
+            
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {
+            if (isWall(loc3)) passability3 = 1000000;
+            else if(isSeen(loc3)) passability3 = 0;
+            else passability3 = 1000000;
+            
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {
+            if (isWall(loc5)) passability5 = 1000000;
+            else if(isSeen(loc5)) passability5 = 0;
+            else passability5 = 1000000;
+            
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
+            if (map27.isWall()) {
+                passability27 = 1000000;
+                localWall3 |= (1 << 8);
+                isDirt27 = 0;
+            } else if (map27.isDirt()) {
+                passability27 = 1000000;
+                //passability27 = 0;
+                isDirt27 = 1;
+            }
+            else if (!map27.isPassable()) { // Not sure if this every happens
+                passability27 = 1000000;
+                isDirt27 = 0;
+            } else {
+                passability27 = 0;
+                isDirt27 = 0;
+            }
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {
+            if (isWall(loc35)) passability35 = 1000000;
+            else if(isSeen(loc35)) passability35 = 0;
+            else passability35 = 1000000;
+            
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
+            if (map45.isWall()) {
+                passability45 = 1000000;
+                localWall5 |= (1 << 8);
+                isDirt45 = 0;
+            } else if (map45.isDirt()) {
+                passability45 = 1000000;
+                //passability45 = 0;
+                isDirt45 = 1;
+            }
+            else if (!map45.isPassable()) { // Not sure if this every happens
+                passability45 = 1000000;
+                isDirt45 = 0;
+            } else {
+                passability45 = 0;
+                isDirt45 = 0;
+            }
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {
+            if (isWall(loc53)) passability53 = 1000000;
+            else if(isSeen(loc53)) passability53 = 0;
+            else passability53 = 1000000;
+            
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {
+            if (isWall(loc75)) passability75 = 1000000;
+            else if(isSeen(loc75)) passability75 = 0;
+            else passability75 = 1000000;
+            
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {
+            if (isWall(loc77)) passability77 = 1000000;
+            else if(isSeen(loc77)) passability77 = 0;
+            else passability77 = 1000000;
+            
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {map10 = rc.senseMapInfo(loc10);
+            if (map10.isWall()) {
+                passability10 = 1000000;
+                localWall1 |= (1 << 7);
+                isDirt10 = 0;
+            } else if (map10.isDirt()) {
+                passability10 = 1000000;
+                //passability10 = 0;
+                isDirt10 = 1;
+            }
+            else if (!map10.isPassable()) { // Not sure if this every happens
+                passability10 = 1000000;
+                isDirt10 = 0;
+            } else {
+                passability10 = 0;
+                isDirt10 = 0;
+            }
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {
+            if (isWall(loc16)) passability16 = 1000000;
+            else if(isSeen(loc16)) passability16 = 0;
+            else passability16 = 1000000;
+            
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
+            if (map64.isWall()) {
+                passability64 = 1000000;
+                localWall7 |= (1 << 7);
+                isDirt64 = 0;
+            } else if (map64.isDirt()) {
+                passability64 = 1000000;
+                //passability64 = 0;
+                isDirt64 = 1;
+            }
+            else if (!map64.isPassable()) { // Not sure if this every happens
+                passability64 = 1000000;
+                isDirt64 = 0;
+            } else {
+                passability64 = 0;
+                isDirt64 = 0;
+            }
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {
+            if (isWall(loc70)) passability70 = 1000000;
+            else if(isSeen(loc70)) passability70 = 0;
+            else passability70 = 1000000;
+            
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {
+            if (isWall(loc2)) passability2 = 1000000;
+            else if(isSeen(loc2)) passability2 = 0;
+            else passability2 = 1000000;
+            
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {
+            if (isWall(loc6)) passability6 = 1000000;
+            else if(isSeen(loc6)) passability6 = 0;
+            else passability6 = 1000000;
+            
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
+            if (map18.isWall()) {
+                passability18 = 1000000;
+                localWall2 |= (1 << 8);
+                isDirt18 = 0;
+            } else if (map18.isDirt()) {
+                passability18 = 1000000;
+                //passability18 = 0;
+                isDirt18 = 1;
+            }
+            else if (!map18.isPassable()) { // Not sure if this every happens
+                passability18 = 1000000;
+                isDirt18 = 0;
+            } else {
+                passability18 = 0;
+                isDirt18 = 0;
+            }
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {
+            if (isWall(loc26)) passability26 = 1000000;
+            else if(isSeen(loc26)) passability26 = 0;
+            else passability26 = 1000000;
+            
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {map54 = rc.senseMapInfo(loc54);
+            if (map54.isWall()) {
+                passability54 = 1000000;
+                localWall6 |= (1 << 8);
+                isDirt54 = 0;
+            } else if (map54.isDirt()) {
+                passability54 = 1000000;
+                //passability54 = 0;
+                isDirt54 = 1;
+            }
+            else if (!map54.isPassable()) { // Not sure if this every happens
+                passability54 = 1000000;
+                isDirt54 = 0;
+            } else {
+                passability54 = 0;
+                isDirt54 = 0;
+            }
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {
+            if (isWall(loc62)) passability62 = 1000000;
+            else if(isSeen(loc62)) passability62 = 0;
+            else passability62 = 1000000;
+            
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {
+            if (isWall(loc74)) passability74 = 1000000;
+            else if(isSeen(loc74)) passability74 = 0;
+            else passability74 = 1000000;
+            
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {
+            if (isWall(loc78)) passability78 = 1000000;
+            else if(isSeen(loc78)) passability78 = 0;
+            else passability78 = 1000000;
+            
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    private static void updateGlobalVisionNW() throws GameActionException {
+            
+        loc40 = rc.getLocation().translate(0, 0);
+        if (rc.onTheMap(loc40)) {
+            if (isWall(loc40)) passability40 = 1000000;
+            else if(isSeen(loc40)) passability40 = 0;
+            else passability40 = 1000000;
+            
+        } else {
+            map40 = null;
+            passability40 = 1000000;
+        }
+        
+            
+        loc31 = rc.getLocation().translate(0, 1);
+        if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
+            if (map31.isWall()) {
+                passability31 = 1000000;
+                localWall3 |= (1 << 4);
+                isDirt31 = 0;
+            } else if (map31.isDirt()) {
+                passability31 = 1000000;
+                //passability31 = 0;
+                isDirt31 = 1;
+            }
+            else if (!map31.isPassable()) { // Not sure if this every happens
+                passability31 = 1000000;
+                isDirt31 = 0;
+            } else {
+                passability31 = 0;
+                isDirt31 = 0;
+            }
+        } else {
+            map31 = null;
+            passability31 = 1000000;
+        }
+        
+            
+        loc39 = rc.getLocation().translate(-1, 0);
+        if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
+            if (map39.isWall()) {
+                passability39 = 1000000;
+                localWall4 |= (1 << 5);
+                isDirt39 = 0;
+            } else if (map39.isDirt()) {
+                passability39 = 1000000;
+                //passability39 = 0;
+                isDirt39 = 1;
+            }
+            else if (!map39.isPassable()) { // Not sure if this every happens
+                passability39 = 1000000;
+                isDirt39 = 0;
+            } else {
+                passability39 = 0;
+                isDirt39 = 0;
+            }
+        } else {
+            map39 = null;
+            passability39 = 1000000;
+        }
+        
+            
+        loc41 = rc.getLocation().translate(1, 0);
+        if (rc.onTheMap(loc41)) {
+            if (isWall(loc41)) passability41 = 1000000;
+            else if(isSeen(loc41)) passability41 = 0;
+            else passability41 = 1000000;
+            
+        } else {
+            map41 = null;
+            passability41 = 1000000;
+        }
+        
+            
+        loc49 = rc.getLocation().translate(0, -1);
+        if (rc.onTheMap(loc49)) {
+            if (isWall(loc49)) passability49 = 1000000;
+            else if(isSeen(loc49)) passability49 = 0;
+            else passability49 = 1000000;
+            
+        } else {
+            map49 = null;
+            passability49 = 1000000;
+        }
+        
+            
+        loc30 = rc.getLocation().translate(-1, 1);
+        if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
+            if (map30.isWall()) {
+                passability30 = 1000000;
+                localWall3 |= (1 << 5);
+                isDirt30 = 0;
+            } else if (map30.isDirt()) {
+                passability30 = 1000000;
+                //passability30 = 0;
+                isDirt30 = 1;
+            }
+            else if (!map30.isPassable()) { // Not sure if this every happens
+                passability30 = 1000000;
+                isDirt30 = 0;
+            } else {
+                passability30 = 0;
+                isDirt30 = 0;
+            }
+        } else {
+            map30 = null;
+            passability30 = 1000000;
+        }
+        
+            
+        loc32 = rc.getLocation().translate(1, 1);
+        if (rc.onTheMap(loc32)) {
+            if (isWall(loc32)) passability32 = 1000000;
+            else if(isSeen(loc32)) passability32 = 0;
+            else passability32 = 1000000;
+            
+        } else {
+            map32 = null;
+            passability32 = 1000000;
+        }
+        
+            
+        loc48 = rc.getLocation().translate(-1, -1);
+        if (rc.onTheMap(loc48)) {
+            if (isWall(loc48)) passability48 = 1000000;
+            else if(isSeen(loc48)) passability48 = 0;
+            else passability48 = 1000000;
+            
+        } else {
+            map48 = null;
+            passability48 = 1000000;
+        }
+        
+            
+        loc50 = rc.getLocation().translate(1, -1);
+        if (rc.onTheMap(loc50)) {
+            if (isWall(loc50)) passability50 = 1000000;
+            else if(isSeen(loc50)) passability50 = 0;
+            else passability50 = 1000000;
+            
+        } else {
+            map50 = null;
+            passability50 = 1000000;
+        }
+        
+            
+        loc22 = rc.getLocation().translate(0, 2);
+        if (rc.onTheMap(loc22)) {map22 = rc.senseMapInfo(loc22);
+            if (map22.isWall()) {
+                passability22 = 1000000;
+                localWall2 |= (1 << 4);
+                isDirt22 = 0;
+            } else if (map22.isDirt()) {
+                passability22 = 1000000;
+                //passability22 = 0;
+                isDirt22 = 1;
+            }
+            else if (!map22.isPassable()) { // Not sure if this every happens
+                passability22 = 1000000;
+                isDirt22 = 0;
+            } else {
+                passability22 = 0;
+                isDirt22 = 0;
+            }
+        } else {
+            map22 = null;
+            passability22 = 1000000;
+        }
+        
+            
+        loc38 = rc.getLocation().translate(-2, 0);
+        if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
+            if (map38.isWall()) {
+                passability38 = 1000000;
+                localWall4 |= (1 << 6);
+                isDirt38 = 0;
+            } else if (map38.isDirt()) {
+                passability38 = 1000000;
+                //passability38 = 0;
+                isDirt38 = 1;
+            }
+            else if (!map38.isPassable()) { // Not sure if this every happens
+                passability38 = 1000000;
+                isDirt38 = 0;
+            } else {
+                passability38 = 0;
+                isDirt38 = 0;
+            }
+        } else {
+            map38 = null;
+            passability38 = 1000000;
+        }
+        
+            
+        loc42 = rc.getLocation().translate(2, 0);
+        if (rc.onTheMap(loc42)) {
+            if (isWall(loc42)) passability42 = 1000000;
+            else if(isSeen(loc42)) passability42 = 0;
+            else passability42 = 1000000;
+            
+        } else {
+            map42 = null;
+            passability42 = 1000000;
+        }
+        
+            
+        loc58 = rc.getLocation().translate(0, -2);
+        if (rc.onTheMap(loc58)) {
+            if (isWall(loc58)) passability58 = 1000000;
+            else if(isSeen(loc58)) passability58 = 0;
+            else passability58 = 1000000;
+            
+        } else {
+            map58 = null;
+            passability58 = 1000000;
+        }
+        
+            
+        loc21 = rc.getLocation().translate(-1, 2);
+        if (rc.onTheMap(loc21)) {map21 = rc.senseMapInfo(loc21);
+            if (map21.isWall()) {
+                passability21 = 1000000;
+                localWall2 |= (1 << 5);
+                isDirt21 = 0;
+            } else if (map21.isDirt()) {
+                passability21 = 1000000;
+                //passability21 = 0;
+                isDirt21 = 1;
+            }
+            else if (!map21.isPassable()) { // Not sure if this every happens
+                passability21 = 1000000;
+                isDirt21 = 0;
+            } else {
+                passability21 = 0;
+                isDirt21 = 0;
+            }
+        } else {
+            map21 = null;
+            passability21 = 1000000;
+        }
+        
+            
+        loc23 = rc.getLocation().translate(1, 2);
+        if (rc.onTheMap(loc23)) {
+            if (isWall(loc23)) passability23 = 1000000;
+            else if(isSeen(loc23)) passability23 = 0;
+            else passability23 = 1000000;
+            
+        } else {
+            map23 = null;
+            passability23 = 1000000;
+        }
+        
+            
+        loc29 = rc.getLocation().translate(-2, 1);
+        if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
+            if (map29.isWall()) {
+                passability29 = 1000000;
+                localWall3 |= (1 << 6);
+                isDirt29 = 0;
+            } else if (map29.isDirt()) {
+                passability29 = 1000000;
+                //passability29 = 0;
+                isDirt29 = 1;
+            }
+            else if (!map29.isPassable()) { // Not sure if this every happens
+                passability29 = 1000000;
+                isDirt29 = 0;
+            } else {
+                passability29 = 0;
+                isDirt29 = 0;
+            }
+        } else {
+            map29 = null;
+            passability29 = 1000000;
+        }
+        
+            
+        loc33 = rc.getLocation().translate(2, 1);
+        if (rc.onTheMap(loc33)) {
+            if (isWall(loc33)) passability33 = 1000000;
+            else if(isSeen(loc33)) passability33 = 0;
+            else passability33 = 1000000;
+            
+        } else {
+            map33 = null;
+            passability33 = 1000000;
+        }
+        
+            
+        loc47 = rc.getLocation().translate(-2, -1);
+        if (rc.onTheMap(loc47)) {
+            if (isWall(loc47)) passability47 = 1000000;
+            else if(isSeen(loc47)) passability47 = 0;
+            else passability47 = 1000000;
+            
+        } else {
+            map47 = null;
+            passability47 = 1000000;
+        }
+        
+            
+        loc51 = rc.getLocation().translate(2, -1);
+        if (rc.onTheMap(loc51)) {
+            if (isWall(loc51)) passability51 = 1000000;
+            else if(isSeen(loc51)) passability51 = 0;
+            else passability51 = 1000000;
+            
+        } else {
+            map51 = null;
+            passability51 = 1000000;
+        }
+        
+            
+        loc57 = rc.getLocation().translate(-1, -2);
+        if (rc.onTheMap(loc57)) {
+            if (isWall(loc57)) passability57 = 1000000;
+            else if(isSeen(loc57)) passability57 = 0;
+            else passability57 = 1000000;
+            
+        } else {
+            map57 = null;
+            passability57 = 1000000;
+        }
+        
+            
+        loc59 = rc.getLocation().translate(1, -2);
+        if (rc.onTheMap(loc59)) {
+            if (isWall(loc59)) passability59 = 1000000;
+            else if(isSeen(loc59)) passability59 = 0;
+            else passability59 = 1000000;
+            
+        } else {
+            map59 = null;
+            passability59 = 1000000;
+        }
+        
+            
+        loc20 = rc.getLocation().translate(-2, 2);
+        if (rc.onTheMap(loc20)) {map20 = rc.senseMapInfo(loc20);
+            if (map20.isWall()) {
+                passability20 = 1000000;
+                localWall2 |= (1 << 6);
+                isDirt20 = 0;
+            } else if (map20.isDirt()) {
+                passability20 = 1000000;
+                //passability20 = 0;
+                isDirt20 = 1;
+            }
+            else if (!map20.isPassable()) { // Not sure if this every happens
+                passability20 = 1000000;
+                isDirt20 = 0;
+            } else {
+                passability20 = 0;
+                isDirt20 = 0;
+            }
+        } else {
+            map20 = null;
+            passability20 = 1000000;
+        }
+        
+            
+        loc24 = rc.getLocation().translate(2, 2);
+        if (rc.onTheMap(loc24)) {
+            if (isWall(loc24)) passability24 = 1000000;
+            else if(isSeen(loc24)) passability24 = 0;
+            else passability24 = 1000000;
+            
+        } else {
+            map24 = null;
+            passability24 = 1000000;
+        }
+        
+            
+        loc56 = rc.getLocation().translate(-2, -2);
+        if (rc.onTheMap(loc56)) {
+            if (isWall(loc56)) passability56 = 1000000;
+            else if(isSeen(loc56)) passability56 = 0;
+            else passability56 = 1000000;
+            
+        } else {
+            map56 = null;
+            passability56 = 1000000;
+        }
+        
+            
+        loc60 = rc.getLocation().translate(2, -2);
+        if (rc.onTheMap(loc60)) {
+            if (isWall(loc60)) passability60 = 1000000;
+            else if(isSeen(loc60)) passability60 = 0;
+            else passability60 = 1000000;
+            
+        } else {
+            map60 = null;
+            passability60 = 1000000;
+        }
+        
+            
+        loc13 = rc.getLocation().translate(0, 3);
+        if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
+            if (map13.isWall()) {
+                passability13 = 1000000;
+                localWall1 |= (1 << 4);
+                isDirt13 = 0;
+            } else if (map13.isDirt()) {
+                passability13 = 1000000;
+                //passability13 = 0;
+                isDirt13 = 1;
+            }
+            else if (!map13.isPassable()) { // Not sure if this every happens
+                passability13 = 1000000;
+                isDirt13 = 0;
+            } else {
+                passability13 = 0;
+                isDirt13 = 0;
+            }
+        } else {
+            map13 = null;
+            passability13 = 1000000;
+        }
+        
+            
+        loc37 = rc.getLocation().translate(-3, 0);
+        if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
+            if (map37.isWall()) {
+                passability37 = 1000000;
+                localWall4 |= (1 << 7);
+                isDirt37 = 0;
+            } else if (map37.isDirt()) {
+                passability37 = 1000000;
+                //passability37 = 0;
+                isDirt37 = 1;
+            }
+            else if (!map37.isPassable()) { // Not sure if this every happens
+                passability37 = 1000000;
+                isDirt37 = 0;
+            } else {
+                passability37 = 0;
+                isDirt37 = 0;
+            }
+        } else {
+            map37 = null;
+            passability37 = 1000000;
+        }
+        
+            
+        loc43 = rc.getLocation().translate(3, 0);
+        if (rc.onTheMap(loc43)) {
+            if (isWall(loc43)) passability43 = 1000000;
+            else if(isSeen(loc43)) passability43 = 0;
+            else passability43 = 1000000;
+            
+        } else {
+            map43 = null;
+            passability43 = 1000000;
+        }
+        
+            
+        loc67 = rc.getLocation().translate(0, -3);
+        if (rc.onTheMap(loc67)) {
+            if (isWall(loc67)) passability67 = 1000000;
+            else if(isSeen(loc67)) passability67 = 0;
+            else passability67 = 1000000;
+            
+        } else {
+            map67 = null;
+            passability67 = 1000000;
+        }
+        
+            
+        loc12 = rc.getLocation().translate(-1, 3);
+        if (rc.onTheMap(loc12)) {map12 = rc.senseMapInfo(loc12);
+            if (map12.isWall()) {
+                passability12 = 1000000;
+                localWall1 |= (1 << 5);
+                isDirt12 = 0;
+            } else if (map12.isDirt()) {
+                passability12 = 1000000;
+                //passability12 = 0;
+                isDirt12 = 1;
+            }
+            else if (!map12.isPassable()) { // Not sure if this every happens
+                passability12 = 1000000;
+                isDirt12 = 0;
+            } else {
+                passability12 = 0;
+                isDirt12 = 0;
+            }
+        } else {
+            map12 = null;
+            passability12 = 1000000;
+        }
+        
+            
+        loc14 = rc.getLocation().translate(1, 3);
+        if (rc.onTheMap(loc14)) {
+            if (isWall(loc14)) passability14 = 1000000;
+            else if(isSeen(loc14)) passability14 = 0;
+            else passability14 = 1000000;
+            
+        } else {
+            map14 = null;
+            passability14 = 1000000;
+        }
+        
+            
+        loc28 = rc.getLocation().translate(-3, 1);
+        if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
+            if (map28.isWall()) {
+                passability28 = 1000000;
+                localWall3 |= (1 << 7);
+                isDirt28 = 0;
+            } else if (map28.isDirt()) {
+                passability28 = 1000000;
+                //passability28 = 0;
+                isDirt28 = 1;
+            }
+            else if (!map28.isPassable()) { // Not sure if this every happens
+                passability28 = 1000000;
+                isDirt28 = 0;
+            } else {
+                passability28 = 0;
+                isDirt28 = 0;
+            }
+        } else {
+            map28 = null;
+            passability28 = 1000000;
+        }
+        
+            
+        loc34 = rc.getLocation().translate(3, 1);
+        if (rc.onTheMap(loc34)) {
+            if (isWall(loc34)) passability34 = 1000000;
+            else if(isSeen(loc34)) passability34 = 0;
+            else passability34 = 1000000;
+            
+        } else {
+            map34 = null;
+            passability34 = 1000000;
+        }
+        
+            
+        loc46 = rc.getLocation().translate(-3, -1);
+        if (rc.onTheMap(loc46)) {
+            if (isWall(loc46)) passability46 = 1000000;
+            else if(isSeen(loc46)) passability46 = 0;
+            else passability46 = 1000000;
+            
+        } else {
+            map46 = null;
+            passability46 = 1000000;
+        }
+        
+            
+        loc52 = rc.getLocation().translate(3, -1);
+        if (rc.onTheMap(loc52)) {
+            if (isWall(loc52)) passability52 = 1000000;
+            else if(isSeen(loc52)) passability52 = 0;
+            else passability52 = 1000000;
+            
+        } else {
+            map52 = null;
+            passability52 = 1000000;
+        }
+        
+            
+        loc66 = rc.getLocation().translate(-1, -3);
+        if (rc.onTheMap(loc66)) {
+            if (isWall(loc66)) passability66 = 1000000;
+            else if(isSeen(loc66)) passability66 = 0;
+            else passability66 = 1000000;
+            
+        } else {
+            map66 = null;
+            passability66 = 1000000;
+        }
+        
+            
+        loc68 = rc.getLocation().translate(1, -3);
+        if (rc.onTheMap(loc68)) {
+            if (isWall(loc68)) passability68 = 1000000;
+            else if(isSeen(loc68)) passability68 = 0;
+            else passability68 = 1000000;
+            
+        } else {
+            map68 = null;
+            passability68 = 1000000;
+        }
+        
+            
+        loc11 = rc.getLocation().translate(-2, 3);
+        if (rc.onTheMap(loc11)) {map11 = rc.senseMapInfo(loc11);
+            if (map11.isWall()) {
+                passability11 = 1000000;
+                localWall1 |= (1 << 6);
+                isDirt11 = 0;
+            } else if (map11.isDirt()) {
+                passability11 = 1000000;
+                //passability11 = 0;
+                isDirt11 = 1;
+            }
+            else if (!map11.isPassable()) { // Not sure if this every happens
+                passability11 = 1000000;
+                isDirt11 = 0;
+            } else {
+                passability11 = 0;
+                isDirt11 = 0;
+            }
+        } else {
+            map11 = null;
+            passability11 = 1000000;
+        }
+        
+            
+        loc15 = rc.getLocation().translate(2, 3);
+        if (rc.onTheMap(loc15)) {
+            if (isWall(loc15)) passability15 = 1000000;
+            else if(isSeen(loc15)) passability15 = 0;
+            else passability15 = 1000000;
+            
+        } else {
+            map15 = null;
+            passability15 = 1000000;
+        }
+        
+            
+        loc19 = rc.getLocation().translate(-3, 2);
+        if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
+            if (map19.isWall()) {
+                passability19 = 1000000;
+                localWall2 |= (1 << 7);
+                isDirt19 = 0;
+            } else if (map19.isDirt()) {
+                passability19 = 1000000;
+                //passability19 = 0;
+                isDirt19 = 1;
+            }
+            else if (!map19.isPassable()) { // Not sure if this every happens
+                passability19 = 1000000;
+                isDirt19 = 0;
+            } else {
+                passability19 = 0;
+                isDirt19 = 0;
+            }
+        } else {
+            map19 = null;
+            passability19 = 1000000;
+        }
+        
+            
+        loc25 = rc.getLocation().translate(3, 2);
+        if (rc.onTheMap(loc25)) {
+            if (isWall(loc25)) passability25 = 1000000;
+            else if(isSeen(loc25)) passability25 = 0;
+            else passability25 = 1000000;
+            
+        } else {
+            map25 = null;
+            passability25 = 1000000;
+        }
+        
+            
+        loc55 = rc.getLocation().translate(-3, -2);
+        if (rc.onTheMap(loc55)) {
+            if (isWall(loc55)) passability55 = 1000000;
+            else if(isSeen(loc55)) passability55 = 0;
+            else passability55 = 1000000;
+            
+        } else {
+            map55 = null;
+            passability55 = 1000000;
+        }
+        
+            
+        loc61 = rc.getLocation().translate(3, -2);
+        if (rc.onTheMap(loc61)) {
+            if (isWall(loc61)) passability61 = 1000000;
+            else if(isSeen(loc61)) passability61 = 0;
+            else passability61 = 1000000;
+            
+        } else {
+            map61 = null;
+            passability61 = 1000000;
+        }
+        
+            
+        loc65 = rc.getLocation().translate(-2, -3);
+        if (rc.onTheMap(loc65)) {
+            if (isWall(loc65)) passability65 = 1000000;
+            else if(isSeen(loc65)) passability65 = 0;
+            else passability65 = 1000000;
+            
+        } else {
+            map65 = null;
+            passability65 = 1000000;
+        }
+        
+            
+        loc69 = rc.getLocation().translate(2, -3);
+        if (rc.onTheMap(loc69)) {
+            if (isWall(loc69)) passability69 = 1000000;
+            else if(isSeen(loc69)) passability69 = 0;
+            else passability69 = 1000000;
+            
+        } else {
+            map69 = null;
+            passability69 = 1000000;
+        }
+        
+            
+        loc4 = rc.getLocation().translate(0, 4);
+        if (rc.onTheMap(loc4)) {map4 = rc.senseMapInfo(loc4);
+            if (map4.isWall()) {
+                passability4 = 1000000;
+                localWall0 |= (1 << 4);
+                isDirt4 = 0;
+            } else if (map4.isDirt()) {
+                passability4 = 1000000;
+                //passability4 = 0;
+                isDirt4 = 1;
+            }
+            else if (!map4.isPassable()) { // Not sure if this every happens
+                passability4 = 1000000;
+                isDirt4 = 0;
+            } else {
+                passability4 = 0;
+                isDirt4 = 0;
+            }
+        } else {
+            map4 = null;
+            passability4 = 1000000;
+        }
+        
+            
+        loc36 = rc.getLocation().translate(-4, 0);
+        if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
+            if (map36.isWall()) {
+                passability36 = 1000000;
+                localWall4 |= (1 << 8);
+                isDirt36 = 0;
+            } else if (map36.isDirt()) {
+                passability36 = 1000000;
+                //passability36 = 0;
+                isDirt36 = 1;
+            }
+            else if (!map36.isPassable()) { // Not sure if this every happens
+                passability36 = 1000000;
+                isDirt36 = 0;
+            } else {
+                passability36 = 0;
+                isDirt36 = 0;
+            }
+        } else {
+            map36 = null;
+            passability36 = 1000000;
+        }
+        
+            
+        loc44 = rc.getLocation().translate(4, 0);
+        if (rc.onTheMap(loc44)) {
+            if (isWall(loc44)) passability44 = 1000000;
+            else if(isSeen(loc44)) passability44 = 0;
+            else passability44 = 1000000;
+            
+        } else {
+            map44 = null;
+            passability44 = 1000000;
+        }
+        
+            
+        loc76 = rc.getLocation().translate(0, -4);
+        if (rc.onTheMap(loc76)) {
+            if (isWall(loc76)) passability76 = 1000000;
+            else if(isSeen(loc76)) passability76 = 0;
+            else passability76 = 1000000;
+            
+        } else {
+            map76 = null;
+            passability76 = 1000000;
+        }
+        
+            
+        loc3 = rc.getLocation().translate(-1, 4);
+        if (rc.onTheMap(loc3)) {map3 = rc.senseMapInfo(loc3);
+            if (map3.isWall()) {
+                passability3 = 1000000;
+                localWall0 |= (1 << 5);
+                isDirt3 = 0;
+            } else if (map3.isDirt()) {
+                passability3 = 1000000;
+                //passability3 = 0;
+                isDirt3 = 1;
+            }
+            else if (!map3.isPassable()) { // Not sure if this every happens
+                passability3 = 1000000;
+                isDirt3 = 0;
+            } else {
+                passability3 = 0;
+                isDirt3 = 0;
+            }
+        } else {
+            map3 = null;
+            passability3 = 1000000;
+        }
+        
+            
+        loc5 = rc.getLocation().translate(1, 4);
+        if (rc.onTheMap(loc5)) {
+            if (isWall(loc5)) passability5 = 1000000;
+            else if(isSeen(loc5)) passability5 = 0;
+            else passability5 = 1000000;
+            
+        } else {
+            map5 = null;
+            passability5 = 1000000;
+        }
+        
+            
+        loc27 = rc.getLocation().translate(-4, 1);
+        if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
+            if (map27.isWall()) {
+                passability27 = 1000000;
+                localWall3 |= (1 << 8);
+                isDirt27 = 0;
+            } else if (map27.isDirt()) {
+                passability27 = 1000000;
+                //passability27 = 0;
+                isDirt27 = 1;
+            }
+            else if (!map27.isPassable()) { // Not sure if this every happens
+                passability27 = 1000000;
+                isDirt27 = 0;
+            } else {
+                passability27 = 0;
+                isDirt27 = 0;
+            }
+        } else {
+            map27 = null;
+            passability27 = 1000000;
+        }
+        
+            
+        loc35 = rc.getLocation().translate(4, 1);
+        if (rc.onTheMap(loc35)) {
+            if (isWall(loc35)) passability35 = 1000000;
+            else if(isSeen(loc35)) passability35 = 0;
+            else passability35 = 1000000;
+            
+        } else {
+            map35 = null;
+            passability35 = 1000000;
+        }
+        
+            
+        loc45 = rc.getLocation().translate(-4, -1);
+        if (rc.onTheMap(loc45)) {
+            if (isWall(loc45)) passability45 = 1000000;
+            else if(isSeen(loc45)) passability45 = 0;
+            else passability45 = 1000000;
+            
+        } else {
+            map45 = null;
+            passability45 = 1000000;
+        }
+        
+            
+        loc53 = rc.getLocation().translate(4, -1);
+        if (rc.onTheMap(loc53)) {
+            if (isWall(loc53)) passability53 = 1000000;
+            else if(isSeen(loc53)) passability53 = 0;
+            else passability53 = 1000000;
+            
+        } else {
+            map53 = null;
+            passability53 = 1000000;
+        }
+        
+            
+        loc75 = rc.getLocation().translate(-1, -4);
+        if (rc.onTheMap(loc75)) {
+            if (isWall(loc75)) passability75 = 1000000;
+            else if(isSeen(loc75)) passability75 = 0;
+            else passability75 = 1000000;
+            
+        } else {
+            map75 = null;
+            passability75 = 1000000;
+        }
+        
+            
+        loc77 = rc.getLocation().translate(1, -4);
+        if (rc.onTheMap(loc77)) {
+            if (isWall(loc77)) passability77 = 1000000;
+            else if(isSeen(loc77)) passability77 = 0;
+            else passability77 = 1000000;
+            
+        } else {
+            map77 = null;
+            passability77 = 1000000;
+        }
+        
+            
+        loc10 = rc.getLocation().translate(-3, 3);
+        if (rc.onTheMap(loc10)) {map10 = rc.senseMapInfo(loc10);
+            if (map10.isWall()) {
+                passability10 = 1000000;
+                localWall1 |= (1 << 7);
+                isDirt10 = 0;
+            } else if (map10.isDirt()) {
+                passability10 = 1000000;
+                //passability10 = 0;
+                isDirt10 = 1;
+            }
+            else if (!map10.isPassable()) { // Not sure if this every happens
+                passability10 = 1000000;
+                isDirt10 = 0;
+            } else {
+                passability10 = 0;
+                isDirt10 = 0;
+            }
+        } else {
+            map10 = null;
+            passability10 = 1000000;
+        }
+        
+            
+        loc16 = rc.getLocation().translate(3, 3);
+        if (rc.onTheMap(loc16)) {
+            if (isWall(loc16)) passability16 = 1000000;
+            else if(isSeen(loc16)) passability16 = 0;
+            else passability16 = 1000000;
+            
+        } else {
+            map16 = null;
+            passability16 = 1000000;
+        }
+        
+            
+        loc64 = rc.getLocation().translate(-3, -3);
+        if (rc.onTheMap(loc64)) {
+            if (isWall(loc64)) passability64 = 1000000;
+            else if(isSeen(loc64)) passability64 = 0;
+            else passability64 = 1000000;
+            
+        } else {
+            map64 = null;
+            passability64 = 1000000;
+        }
+        
+            
+        loc70 = rc.getLocation().translate(3, -3);
+        if (rc.onTheMap(loc70)) {
+            if (isWall(loc70)) passability70 = 1000000;
+            else if(isSeen(loc70)) passability70 = 0;
+            else passability70 = 1000000;
+            
+        } else {
+            map70 = null;
+            passability70 = 1000000;
+        }
+        
+            
+        loc2 = rc.getLocation().translate(-2, 4);
+        if (rc.onTheMap(loc2)) {map2 = rc.senseMapInfo(loc2);
+            if (map2.isWall()) {
+                passability2 = 1000000;
+                localWall0 |= (1 << 6);
+                isDirt2 = 0;
+            } else if (map2.isDirt()) {
+                passability2 = 1000000;
+                //passability2 = 0;
+                isDirt2 = 1;
+            }
+            else if (!map2.isPassable()) { // Not sure if this every happens
+                passability2 = 1000000;
+                isDirt2 = 0;
+            } else {
+                passability2 = 0;
+                isDirt2 = 0;
+            }
+        } else {
+            map2 = null;
+            passability2 = 1000000;
+        }
+        
+            
+        loc6 = rc.getLocation().translate(2, 4);
+        if (rc.onTheMap(loc6)) {
+            if (isWall(loc6)) passability6 = 1000000;
+            else if(isSeen(loc6)) passability6 = 0;
+            else passability6 = 1000000;
+            
+        } else {
+            map6 = null;
+            passability6 = 1000000;
+        }
+        
+            
+        loc18 = rc.getLocation().translate(-4, 2);
+        if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
+            if (map18.isWall()) {
+                passability18 = 1000000;
+                localWall2 |= (1 << 8);
+                isDirt18 = 0;
+            } else if (map18.isDirt()) {
+                passability18 = 1000000;
+                //passability18 = 0;
+                isDirt18 = 1;
+            }
+            else if (!map18.isPassable()) { // Not sure if this every happens
+                passability18 = 1000000;
+                isDirt18 = 0;
+            } else {
+                passability18 = 0;
+                isDirt18 = 0;
+            }
+        } else {
+            map18 = null;
+            passability18 = 1000000;
+        }
+        
+            
+        loc26 = rc.getLocation().translate(4, 2);
+        if (rc.onTheMap(loc26)) {
+            if (isWall(loc26)) passability26 = 1000000;
+            else if(isSeen(loc26)) passability26 = 0;
+            else passability26 = 1000000;
+            
+        } else {
+            map26 = null;
+            passability26 = 1000000;
+        }
+        
+            
+        loc54 = rc.getLocation().translate(-4, -2);
+        if (rc.onTheMap(loc54)) {
+            if (isWall(loc54)) passability54 = 1000000;
+            else if(isSeen(loc54)) passability54 = 0;
+            else passability54 = 1000000;
+            
+        } else {
+            map54 = null;
+            passability54 = 1000000;
+        }
+        
+            
+        loc62 = rc.getLocation().translate(4, -2);
+        if (rc.onTheMap(loc62)) {
+            if (isWall(loc62)) passability62 = 1000000;
+            else if(isSeen(loc62)) passability62 = 0;
+            else passability62 = 1000000;
+            
+        } else {
+            map62 = null;
+            passability62 = 1000000;
+        }
+        
+            
+        loc74 = rc.getLocation().translate(-2, -4);
+        if (rc.onTheMap(loc74)) {
+            if (isWall(loc74)) passability74 = 1000000;
+            else if(isSeen(loc74)) passability74 = 0;
+            else passability74 = 1000000;
+            
+        } else {
+            map74 = null;
+            passability74 = 1000000;
+        }
+        
+            
+        loc78 = rc.getLocation().translate(2, -4);
+        if (rc.onTheMap(loc78)) {
+            if (isWall(loc78)) passability78 = 1000000;
+            else if(isSeen(loc78)) passability78 = 0;
+            else passability78 = 1000000;
+            
+        } else {
+            map78 = null;
+            passability78 = 1000000;
+        }
+        
+    }
+    
+    
+
     
     private static void updateGlobalVisionLo(int topY) {
         int shift = 57 - rc.getLocation().x;
@@ -8069,267 +12727,568 @@ public class BabyVision extends BaseRobot {
         return false;
     }
 
-    public static void printWalls() {
-            System.out.println(0 + ": " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
+
+    public static void printBFS() throws GameActionException {
+        if(rc.onTheMap(loc40)) rc.setIndicatorDot(loc40, value40, 0, 0);
         
-            System.out.println(1 + ": " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
+        if(rc.onTheMap(loc31)) rc.setIndicatorDot(loc31, value31, 0, 0);
         
-            System.out.println(2 + ": " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
+        if(rc.onTheMap(loc39)) rc.setIndicatorDot(loc39, value39, 0, 0);
         
-            System.out.println(3 + ": " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
+        if(rc.onTheMap(loc41)) rc.setIndicatorDot(loc41, value41, 0, 0);
         
-            System.out.println(4 + ": " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
+        if(rc.onTheMap(loc49)) rc.setIndicatorDot(loc49, value49, 0, 0);
         
-            System.out.println(5 + ": " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
+        if(rc.onTheMap(loc30)) rc.setIndicatorDot(loc30, value30, 0, 0);
         
-            System.out.println(6 + ": " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
+        if(rc.onTheMap(loc32)) rc.setIndicatorDot(loc32, value32, 0, 0);
         
-            System.out.println(7 + ": " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
+        if(rc.onTheMap(loc48)) rc.setIndicatorDot(loc48, value48, 0, 0);
         
-            System.out.println(8 + ": " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
+        if(rc.onTheMap(loc50)) rc.setIndicatorDot(loc50, value50, 0, 0);
         
-            System.out.println(9 + ": " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
+        if(rc.onTheMap(loc22)) rc.setIndicatorDot(loc22, value22, 0, 0);
         
-            System.out.println(10 + ": " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
+        if(rc.onTheMap(loc38)) rc.setIndicatorDot(loc38, value38, 0, 0);
         
-            System.out.println(11 + ": " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
+        if(rc.onTheMap(loc42)) rc.setIndicatorDot(loc42, value42, 0, 0);
         
-            System.out.println(12 + ": " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
+        if(rc.onTheMap(loc58)) rc.setIndicatorDot(loc58, value58, 0, 0);
         
-            System.out.println(13 + ": " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
+        if(rc.onTheMap(loc21)) rc.setIndicatorDot(loc21, value21, 0, 0);
         
-            System.out.println(14 + ": " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
+        if(rc.onTheMap(loc23)) rc.setIndicatorDot(loc23, value23, 0, 0);
         
-            System.out.println(15 + ": " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
+        if(rc.onTheMap(loc29)) rc.setIndicatorDot(loc29, value29, 0, 0);
         
-            System.out.println(16 + ": " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
+        if(rc.onTheMap(loc33)) rc.setIndicatorDot(loc33, value33, 0, 0);
         
-            System.out.println(17 + ": " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
+        if(rc.onTheMap(loc47)) rc.setIndicatorDot(loc47, value47, 0, 0);
         
-            System.out.println(18 + ": " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
+        if(rc.onTheMap(loc51)) rc.setIndicatorDot(loc51, value51, 0, 0);
         
-            System.out.println(19 + ": " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
+        if(rc.onTheMap(loc57)) rc.setIndicatorDot(loc57, value57, 0, 0);
         
-            System.out.println(20 + ": " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
+        if(rc.onTheMap(loc59)) rc.setIndicatorDot(loc59, value59, 0, 0);
         
-            System.out.println(21 + ": " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
+        if(rc.onTheMap(loc20)) rc.setIndicatorDot(loc20, value20, 0, 0);
         
-            System.out.println(22 + ": " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
+        if(rc.onTheMap(loc24)) rc.setIndicatorDot(loc24, value24, 0, 0);
         
-            System.out.println(23 + ": " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
+        if(rc.onTheMap(loc56)) rc.setIndicatorDot(loc56, value56, 0, 0);
         
-            System.out.println(24 + ": " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
+        if(rc.onTheMap(loc60)) rc.setIndicatorDot(loc60, value60, 0, 0);
         
-            System.out.println(25 + ": " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
+        if(rc.onTheMap(loc13)) rc.setIndicatorDot(loc13, value13, 0, 0);
         
-            System.out.println(26 + ": " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
+        if(rc.onTheMap(loc37)) rc.setIndicatorDot(loc37, value37, 0, 0);
         
-            System.out.println(27 + ": " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
+        if(rc.onTheMap(loc43)) rc.setIndicatorDot(loc43, value43, 0, 0);
         
-            System.out.println(28 + ": " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
+        if(rc.onTheMap(loc67)) rc.setIndicatorDot(loc67, value67, 0, 0);
         
-            System.out.println(29 + ": " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
+        if(rc.onTheMap(loc12)) rc.setIndicatorDot(loc12, value12, 0, 0);
         
-            System.out.println(30 + ": " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
+        if(rc.onTheMap(loc14)) rc.setIndicatorDot(loc14, value14, 0, 0);
         
-            System.out.println(31 + ": " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
+        if(rc.onTheMap(loc28)) rc.setIndicatorDot(loc28, value28, 0, 0);
         
-            System.out.println(32 + ": " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
+        if(rc.onTheMap(loc34)) rc.setIndicatorDot(loc34, value34, 0, 0);
         
-            System.out.println(33 + ": " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
+        if(rc.onTheMap(loc46)) rc.setIndicatorDot(loc46, value46, 0, 0);
         
-            System.out.println(34 + ": " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
+        if(rc.onTheMap(loc52)) rc.setIndicatorDot(loc52, value52, 0, 0);
         
-            System.out.println(35 + ": " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
+        if(rc.onTheMap(loc66)) rc.setIndicatorDot(loc66, value66, 0, 0);
         
-            System.out.println(36 + ": " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
+        if(rc.onTheMap(loc68)) rc.setIndicatorDot(loc68, value68, 0, 0);
         
-            System.out.println(37 + ": " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
+        if(rc.onTheMap(loc11)) rc.setIndicatorDot(loc11, value11, 0, 0);
         
-            System.out.println(38 + ": " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
+        if(rc.onTheMap(loc15)) rc.setIndicatorDot(loc15, value15, 0, 0);
         
-            System.out.println(39 + ": " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
+        if(rc.onTheMap(loc19)) rc.setIndicatorDot(loc19, value19, 0, 0);
         
-            System.out.println(40 + ": " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
+        if(rc.onTheMap(loc25)) rc.setIndicatorDot(loc25, value25, 0, 0);
         
-            System.out.println(41 + ": " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
+        if(rc.onTheMap(loc55)) rc.setIndicatorDot(loc55, value55, 0, 0);
         
-            System.out.println(42 + ": " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
+        if(rc.onTheMap(loc61)) rc.setIndicatorDot(loc61, value61, 0, 0);
         
-            System.out.println(43 + ": " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
+        if(rc.onTheMap(loc65)) rc.setIndicatorDot(loc65, value65, 0, 0);
         
-            System.out.println(44 + ": " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
+        if(rc.onTheMap(loc69)) rc.setIndicatorDot(loc69, value69, 0, 0);
         
-            System.out.println(45 + ": " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
+        if(rc.onTheMap(loc4)) rc.setIndicatorDot(loc4, value4, 0, 0);
         
-            System.out.println(46 + ": " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
+        if(rc.onTheMap(loc36)) rc.setIndicatorDot(loc36, value36, 0, 0);
         
-            System.out.println(47 + ": " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
+        if(rc.onTheMap(loc44)) rc.setIndicatorDot(loc44, value44, 0, 0);
         
-            System.out.println(48 + ": " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
+        if(rc.onTheMap(loc76)) rc.setIndicatorDot(loc76, value76, 0, 0);
         
-            System.out.println(49 + ": " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
+        if(rc.onTheMap(loc3)) rc.setIndicatorDot(loc3, value3, 0, 0);
         
-            System.out.println(50 + ": " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
+        if(rc.onTheMap(loc5)) rc.setIndicatorDot(loc5, value5, 0, 0);
         
-            System.out.println(51 + ": " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
+        if(rc.onTheMap(loc27)) rc.setIndicatorDot(loc27, value27, 0, 0);
         
-            System.out.println(52 + ": " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
+        if(rc.onTheMap(loc35)) rc.setIndicatorDot(loc35, value35, 0, 0);
         
-            System.out.println(53 + ": " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
+        if(rc.onTheMap(loc45)) rc.setIndicatorDot(loc45, value45, 0, 0);
         
-            System.out.println(54 + ": " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
+        if(rc.onTheMap(loc53)) rc.setIndicatorDot(loc53, value53, 0, 0);
         
-            System.out.println(55 + ": " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
+        if(rc.onTheMap(loc75)) rc.setIndicatorDot(loc75, value75, 0, 0);
         
-            System.out.println(56 + ": " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
+        if(rc.onTheMap(loc77)) rc.setIndicatorDot(loc77, value77, 0, 0);
         
-            System.out.println(57 + ": " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
+        if(rc.onTheMap(loc10)) rc.setIndicatorDot(loc10, value10, 0, 0);
         
-            System.out.println(58 + ": " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
+        if(rc.onTheMap(loc16)) rc.setIndicatorDot(loc16, value16, 0, 0);
         
-            System.out.println(59 + ": " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
+        if(rc.onTheMap(loc64)) rc.setIndicatorDot(loc64, value64, 0, 0);
+        
+        if(rc.onTheMap(loc70)) rc.setIndicatorDot(loc70, value70, 0, 0);
+        
+        if(rc.onTheMap(loc2)) rc.setIndicatorDot(loc2, value2, 0, 0);
+        
+        if(rc.onTheMap(loc6)) rc.setIndicatorDot(loc6, value6, 0, 0);
+        
+        if(rc.onTheMap(loc18)) rc.setIndicatorDot(loc18, value18, 0, 0);
+        
+        if(rc.onTheMap(loc26)) rc.setIndicatorDot(loc26, value26, 0, 0);
+        
+        if(rc.onTheMap(loc54)) rc.setIndicatorDot(loc54, value54, 0, 0);
+        
+        if(rc.onTheMap(loc62)) rc.setIndicatorDot(loc62, value62, 0, 0);
+        
+        if(rc.onTheMap(loc74)) rc.setIndicatorDot(loc74, value74, 0, 0);
+        
+        if(rc.onTheMap(loc78)) rc.setIndicatorDot(loc78, value78, 0, 0);
         
     }
 
-    public static void printBFS() throws GameActionException {
-        if(map40 != null) rc.setIndicatorDot(loc40, value40, 0, 0);
+    public static void printWalls() throws GameActionException {
+        if(rc.onTheMap(loc40) && isWall(loc40)) rc.setIndicatorDot(loc40, 255, 255, 255);
         
-        if(map31 != null) rc.setIndicatorDot(loc31, value31, 0, 0);
+        if(rc.onTheMap(loc31) && isWall(loc31)) rc.setIndicatorDot(loc31, 255, 255, 255);
         
-        if(map39 != null) rc.setIndicatorDot(loc39, value39, 0, 0);
+        if(rc.onTheMap(loc39) && isWall(loc39)) rc.setIndicatorDot(loc39, 255, 255, 255);
         
-        if(map41 != null) rc.setIndicatorDot(loc41, value41, 0, 0);
+        if(rc.onTheMap(loc41) && isWall(loc41)) rc.setIndicatorDot(loc41, 255, 255, 255);
         
-        if(map49 != null) rc.setIndicatorDot(loc49, value49, 0, 0);
+        if(rc.onTheMap(loc49) && isWall(loc49)) rc.setIndicatorDot(loc49, 255, 255, 255);
         
-        if(map30 != null) rc.setIndicatorDot(loc30, value30, 0, 0);
+        if(rc.onTheMap(loc30) && isWall(loc30)) rc.setIndicatorDot(loc30, 255, 255, 255);
         
-        if(map32 != null) rc.setIndicatorDot(loc32, value32, 0, 0);
+        if(rc.onTheMap(loc32) && isWall(loc32)) rc.setIndicatorDot(loc32, 255, 255, 255);
         
-        if(map48 != null) rc.setIndicatorDot(loc48, value48, 0, 0);
+        if(rc.onTheMap(loc48) && isWall(loc48)) rc.setIndicatorDot(loc48, 255, 255, 255);
         
-        if(map50 != null) rc.setIndicatorDot(loc50, value50, 0, 0);
+        if(rc.onTheMap(loc50) && isWall(loc50)) rc.setIndicatorDot(loc50, 255, 255, 255);
         
-        if(map22 != null) rc.setIndicatorDot(loc22, value22, 0, 0);
+        if(rc.onTheMap(loc22) && isWall(loc22)) rc.setIndicatorDot(loc22, 255, 255, 255);
         
-        if(map38 != null) rc.setIndicatorDot(loc38, value38, 0, 0);
+        if(rc.onTheMap(loc38) && isWall(loc38)) rc.setIndicatorDot(loc38, 255, 255, 255);
         
-        if(map42 != null) rc.setIndicatorDot(loc42, value42, 0, 0);
+        if(rc.onTheMap(loc42) && isWall(loc42)) rc.setIndicatorDot(loc42, 255, 255, 255);
         
-        if(map58 != null) rc.setIndicatorDot(loc58, value58, 0, 0);
+        if(rc.onTheMap(loc58) && isWall(loc58)) rc.setIndicatorDot(loc58, 255, 255, 255);
         
-        if(map21 != null) rc.setIndicatorDot(loc21, value21, 0, 0);
+        if(rc.onTheMap(loc21) && isWall(loc21)) rc.setIndicatorDot(loc21, 255, 255, 255);
         
-        if(map23 != null) rc.setIndicatorDot(loc23, value23, 0, 0);
+        if(rc.onTheMap(loc23) && isWall(loc23)) rc.setIndicatorDot(loc23, 255, 255, 255);
         
-        if(map29 != null) rc.setIndicatorDot(loc29, value29, 0, 0);
+        if(rc.onTheMap(loc29) && isWall(loc29)) rc.setIndicatorDot(loc29, 255, 255, 255);
         
-        if(map33 != null) rc.setIndicatorDot(loc33, value33, 0, 0);
+        if(rc.onTheMap(loc33) && isWall(loc33)) rc.setIndicatorDot(loc33, 255, 255, 255);
         
-        if(map47 != null) rc.setIndicatorDot(loc47, value47, 0, 0);
+        if(rc.onTheMap(loc47) && isWall(loc47)) rc.setIndicatorDot(loc47, 255, 255, 255);
         
-        if(map51 != null) rc.setIndicatorDot(loc51, value51, 0, 0);
+        if(rc.onTheMap(loc51) && isWall(loc51)) rc.setIndicatorDot(loc51, 255, 255, 255);
         
-        if(map57 != null) rc.setIndicatorDot(loc57, value57, 0, 0);
+        if(rc.onTheMap(loc57) && isWall(loc57)) rc.setIndicatorDot(loc57, 255, 255, 255);
         
-        if(map59 != null) rc.setIndicatorDot(loc59, value59, 0, 0);
+        if(rc.onTheMap(loc59) && isWall(loc59)) rc.setIndicatorDot(loc59, 255, 255, 255);
         
-        if(map20 != null) rc.setIndicatorDot(loc20, value20, 0, 0);
+        if(rc.onTheMap(loc20) && isWall(loc20)) rc.setIndicatorDot(loc20, 255, 255, 255);
         
-        if(map24 != null) rc.setIndicatorDot(loc24, value24, 0, 0);
+        if(rc.onTheMap(loc24) && isWall(loc24)) rc.setIndicatorDot(loc24, 255, 255, 255);
         
-        if(map56 != null) rc.setIndicatorDot(loc56, value56, 0, 0);
+        if(rc.onTheMap(loc56) && isWall(loc56)) rc.setIndicatorDot(loc56, 255, 255, 255);
         
-        if(map60 != null) rc.setIndicatorDot(loc60, value60, 0, 0);
+        if(rc.onTheMap(loc60) && isWall(loc60)) rc.setIndicatorDot(loc60, 255, 255, 255);
         
-        if(map13 != null) rc.setIndicatorDot(loc13, value13, 0, 0);
+        if(rc.onTheMap(loc13) && isWall(loc13)) rc.setIndicatorDot(loc13, 255, 255, 255);
         
-        if(map37 != null) rc.setIndicatorDot(loc37, value37, 0, 0);
+        if(rc.onTheMap(loc37) && isWall(loc37)) rc.setIndicatorDot(loc37, 255, 255, 255);
         
-        if(map43 != null) rc.setIndicatorDot(loc43, value43, 0, 0);
+        if(rc.onTheMap(loc43) && isWall(loc43)) rc.setIndicatorDot(loc43, 255, 255, 255);
         
-        if(map67 != null) rc.setIndicatorDot(loc67, value67, 0, 0);
+        if(rc.onTheMap(loc67) && isWall(loc67)) rc.setIndicatorDot(loc67, 255, 255, 255);
         
-        if(map12 != null) rc.setIndicatorDot(loc12, value12, 0, 0);
+        if(rc.onTheMap(loc12) && isWall(loc12)) rc.setIndicatorDot(loc12, 255, 255, 255);
         
-        if(map14 != null) rc.setIndicatorDot(loc14, value14, 0, 0);
+        if(rc.onTheMap(loc14) && isWall(loc14)) rc.setIndicatorDot(loc14, 255, 255, 255);
         
-        if(map28 != null) rc.setIndicatorDot(loc28, value28, 0, 0);
+        if(rc.onTheMap(loc28) && isWall(loc28)) rc.setIndicatorDot(loc28, 255, 255, 255);
         
-        if(map34 != null) rc.setIndicatorDot(loc34, value34, 0, 0);
+        if(rc.onTheMap(loc34) && isWall(loc34)) rc.setIndicatorDot(loc34, 255, 255, 255);
         
-        if(map46 != null) rc.setIndicatorDot(loc46, value46, 0, 0);
+        if(rc.onTheMap(loc46) && isWall(loc46)) rc.setIndicatorDot(loc46, 255, 255, 255);
         
-        if(map52 != null) rc.setIndicatorDot(loc52, value52, 0, 0);
+        if(rc.onTheMap(loc52) && isWall(loc52)) rc.setIndicatorDot(loc52, 255, 255, 255);
         
-        if(map66 != null) rc.setIndicatorDot(loc66, value66, 0, 0);
+        if(rc.onTheMap(loc66) && isWall(loc66)) rc.setIndicatorDot(loc66, 255, 255, 255);
         
-        if(map68 != null) rc.setIndicatorDot(loc68, value68, 0, 0);
+        if(rc.onTheMap(loc68) && isWall(loc68)) rc.setIndicatorDot(loc68, 255, 255, 255);
         
-        if(map11 != null) rc.setIndicatorDot(loc11, value11, 0, 0);
+        if(rc.onTheMap(loc11) && isWall(loc11)) rc.setIndicatorDot(loc11, 255, 255, 255);
         
-        if(map15 != null) rc.setIndicatorDot(loc15, value15, 0, 0);
+        if(rc.onTheMap(loc15) && isWall(loc15)) rc.setIndicatorDot(loc15, 255, 255, 255);
         
-        if(map19 != null) rc.setIndicatorDot(loc19, value19, 0, 0);
+        if(rc.onTheMap(loc19) && isWall(loc19)) rc.setIndicatorDot(loc19, 255, 255, 255);
         
-        if(map25 != null) rc.setIndicatorDot(loc25, value25, 0, 0);
+        if(rc.onTheMap(loc25) && isWall(loc25)) rc.setIndicatorDot(loc25, 255, 255, 255);
         
-        if(map55 != null) rc.setIndicatorDot(loc55, value55, 0, 0);
+        if(rc.onTheMap(loc55) && isWall(loc55)) rc.setIndicatorDot(loc55, 255, 255, 255);
         
-        if(map61 != null) rc.setIndicatorDot(loc61, value61, 0, 0);
+        if(rc.onTheMap(loc61) && isWall(loc61)) rc.setIndicatorDot(loc61, 255, 255, 255);
         
-        if(map65 != null) rc.setIndicatorDot(loc65, value65, 0, 0);
+        if(rc.onTheMap(loc65) && isWall(loc65)) rc.setIndicatorDot(loc65, 255, 255, 255);
         
-        if(map69 != null) rc.setIndicatorDot(loc69, value69, 0, 0);
+        if(rc.onTheMap(loc69) && isWall(loc69)) rc.setIndicatorDot(loc69, 255, 255, 255);
         
-        if(map4 != null) rc.setIndicatorDot(loc4, value4, 0, 0);
+        if(rc.onTheMap(loc4) && isWall(loc4)) rc.setIndicatorDot(loc4, 255, 255, 255);
         
-        if(map36 != null) rc.setIndicatorDot(loc36, value36, 0, 0);
+        if(rc.onTheMap(loc36) && isWall(loc36)) rc.setIndicatorDot(loc36, 255, 255, 255);
         
-        if(map44 != null) rc.setIndicatorDot(loc44, value44, 0, 0);
+        if(rc.onTheMap(loc44) && isWall(loc44)) rc.setIndicatorDot(loc44, 255, 255, 255);
         
-        if(map76 != null) rc.setIndicatorDot(loc76, value76, 0, 0);
+        if(rc.onTheMap(loc76) && isWall(loc76)) rc.setIndicatorDot(loc76, 255, 255, 255);
         
-        if(map3 != null) rc.setIndicatorDot(loc3, value3, 0, 0);
+        if(rc.onTheMap(loc3) && isWall(loc3)) rc.setIndicatorDot(loc3, 255, 255, 255);
         
-        if(map5 != null) rc.setIndicatorDot(loc5, value5, 0, 0);
+        if(rc.onTheMap(loc5) && isWall(loc5)) rc.setIndicatorDot(loc5, 255, 255, 255);
         
-        if(map27 != null) rc.setIndicatorDot(loc27, value27, 0, 0);
+        if(rc.onTheMap(loc27) && isWall(loc27)) rc.setIndicatorDot(loc27, 255, 255, 255);
         
-        if(map35 != null) rc.setIndicatorDot(loc35, value35, 0, 0);
+        if(rc.onTheMap(loc35) && isWall(loc35)) rc.setIndicatorDot(loc35, 255, 255, 255);
         
-        if(map45 != null) rc.setIndicatorDot(loc45, value45, 0, 0);
+        if(rc.onTheMap(loc45) && isWall(loc45)) rc.setIndicatorDot(loc45, 255, 255, 255);
         
-        if(map53 != null) rc.setIndicatorDot(loc53, value53, 0, 0);
+        if(rc.onTheMap(loc53) && isWall(loc53)) rc.setIndicatorDot(loc53, 255, 255, 255);
         
-        if(map75 != null) rc.setIndicatorDot(loc75, value75, 0, 0);
+        if(rc.onTheMap(loc75) && isWall(loc75)) rc.setIndicatorDot(loc75, 255, 255, 255);
         
-        if(map77 != null) rc.setIndicatorDot(loc77, value77, 0, 0);
+        if(rc.onTheMap(loc77) && isWall(loc77)) rc.setIndicatorDot(loc77, 255, 255, 255);
         
-        if(map10 != null) rc.setIndicatorDot(loc10, value10, 0, 0);
+        if(rc.onTheMap(loc10) && isWall(loc10)) rc.setIndicatorDot(loc10, 255, 255, 255);
         
-        if(map16 != null) rc.setIndicatorDot(loc16, value16, 0, 0);
+        if(rc.onTheMap(loc16) && isWall(loc16)) rc.setIndicatorDot(loc16, 255, 255, 255);
         
-        if(map64 != null) rc.setIndicatorDot(loc64, value64, 0, 0);
+        if(rc.onTheMap(loc64) && isWall(loc64)) rc.setIndicatorDot(loc64, 255, 255, 255);
         
-        if(map70 != null) rc.setIndicatorDot(loc70, value70, 0, 0);
+        if(rc.onTheMap(loc70) && isWall(loc70)) rc.setIndicatorDot(loc70, 255, 255, 255);
         
-        if(map2 != null) rc.setIndicatorDot(loc2, value2, 0, 0);
+        if(rc.onTheMap(loc2) && isWall(loc2)) rc.setIndicatorDot(loc2, 255, 255, 255);
         
-        if(map6 != null) rc.setIndicatorDot(loc6, value6, 0, 0);
+        if(rc.onTheMap(loc6) && isWall(loc6)) rc.setIndicatorDot(loc6, 255, 255, 255);
         
-        if(map18 != null) rc.setIndicatorDot(loc18, value18, 0, 0);
+        if(rc.onTheMap(loc18) && isWall(loc18)) rc.setIndicatorDot(loc18, 255, 255, 255);
         
-        if(map26 != null) rc.setIndicatorDot(loc26, value26, 0, 0);
+        if(rc.onTheMap(loc26) && isWall(loc26)) rc.setIndicatorDot(loc26, 255, 255, 255);
         
-        if(map54 != null) rc.setIndicatorDot(loc54, value54, 0, 0);
+        if(rc.onTheMap(loc54) && isWall(loc54)) rc.setIndicatorDot(loc54, 255, 255, 255);
         
-        if(map62 != null) rc.setIndicatorDot(loc62, value62, 0, 0);
+        if(rc.onTheMap(loc62) && isWall(loc62)) rc.setIndicatorDot(loc62, 255, 255, 255);
         
-        if(map74 != null) rc.setIndicatorDot(loc74, value74, 0, 0);
+        if(rc.onTheMap(loc74) && isWall(loc74)) rc.setIndicatorDot(loc74, 255, 255, 255);
         
-        if(map78 != null) rc.setIndicatorDot(loc78, value78, 0, 0);
+        if(rc.onTheMap(loc78) && isWall(loc78)) rc.setIndicatorDot(loc78, 255, 255, 255);
+        
+    }
+
+    public static void printSeen() throws GameActionException {
+        if(rc.onTheMap(loc40) && isSeen(loc40)) rc.setIndicatorDot(loc40, 255, 255, 255);
+        
+        if(rc.onTheMap(loc31) && isSeen(loc31)) rc.setIndicatorDot(loc31, 255, 255, 255);
+        
+        if(rc.onTheMap(loc39) && isSeen(loc39)) rc.setIndicatorDot(loc39, 255, 255, 255);
+        
+        if(rc.onTheMap(loc41) && isSeen(loc41)) rc.setIndicatorDot(loc41, 255, 255, 255);
+        
+        if(rc.onTheMap(loc49) && isSeen(loc49)) rc.setIndicatorDot(loc49, 255, 255, 255);
+        
+        if(rc.onTheMap(loc30) && isSeen(loc30)) rc.setIndicatorDot(loc30, 255, 255, 255);
+        
+        if(rc.onTheMap(loc32) && isSeen(loc32)) rc.setIndicatorDot(loc32, 255, 255, 255);
+        
+        if(rc.onTheMap(loc48) && isSeen(loc48)) rc.setIndicatorDot(loc48, 255, 255, 255);
+        
+        if(rc.onTheMap(loc50) && isSeen(loc50)) rc.setIndicatorDot(loc50, 255, 255, 255);
+        
+        if(rc.onTheMap(loc22) && isSeen(loc22)) rc.setIndicatorDot(loc22, 255, 255, 255);
+        
+        if(rc.onTheMap(loc38) && isSeen(loc38)) rc.setIndicatorDot(loc38, 255, 255, 255);
+        
+        if(rc.onTheMap(loc42) && isSeen(loc42)) rc.setIndicatorDot(loc42, 255, 255, 255);
+        
+        if(rc.onTheMap(loc58) && isSeen(loc58)) rc.setIndicatorDot(loc58, 255, 255, 255);
+        
+        if(rc.onTheMap(loc21) && isSeen(loc21)) rc.setIndicatorDot(loc21, 255, 255, 255);
+        
+        if(rc.onTheMap(loc23) && isSeen(loc23)) rc.setIndicatorDot(loc23, 255, 255, 255);
+        
+        if(rc.onTheMap(loc29) && isSeen(loc29)) rc.setIndicatorDot(loc29, 255, 255, 255);
+        
+        if(rc.onTheMap(loc33) && isSeen(loc33)) rc.setIndicatorDot(loc33, 255, 255, 255);
+        
+        if(rc.onTheMap(loc47) && isSeen(loc47)) rc.setIndicatorDot(loc47, 255, 255, 255);
+        
+        if(rc.onTheMap(loc51) && isSeen(loc51)) rc.setIndicatorDot(loc51, 255, 255, 255);
+        
+        if(rc.onTheMap(loc57) && isSeen(loc57)) rc.setIndicatorDot(loc57, 255, 255, 255);
+        
+        if(rc.onTheMap(loc59) && isSeen(loc59)) rc.setIndicatorDot(loc59, 255, 255, 255);
+        
+        if(rc.onTheMap(loc20) && isSeen(loc20)) rc.setIndicatorDot(loc20, 255, 255, 255);
+        
+        if(rc.onTheMap(loc24) && isSeen(loc24)) rc.setIndicatorDot(loc24, 255, 255, 255);
+        
+        if(rc.onTheMap(loc56) && isSeen(loc56)) rc.setIndicatorDot(loc56, 255, 255, 255);
+        
+        if(rc.onTheMap(loc60) && isSeen(loc60)) rc.setIndicatorDot(loc60, 255, 255, 255);
+        
+        if(rc.onTheMap(loc13) && isSeen(loc13)) rc.setIndicatorDot(loc13, 255, 255, 255);
+        
+        if(rc.onTheMap(loc37) && isSeen(loc37)) rc.setIndicatorDot(loc37, 255, 255, 255);
+        
+        if(rc.onTheMap(loc43) && isSeen(loc43)) rc.setIndicatorDot(loc43, 255, 255, 255);
+        
+        if(rc.onTheMap(loc67) && isSeen(loc67)) rc.setIndicatorDot(loc67, 255, 255, 255);
+        
+        if(rc.onTheMap(loc12) && isSeen(loc12)) rc.setIndicatorDot(loc12, 255, 255, 255);
+        
+        if(rc.onTheMap(loc14) && isSeen(loc14)) rc.setIndicatorDot(loc14, 255, 255, 255);
+        
+        if(rc.onTheMap(loc28) && isSeen(loc28)) rc.setIndicatorDot(loc28, 255, 255, 255);
+        
+        if(rc.onTheMap(loc34) && isSeen(loc34)) rc.setIndicatorDot(loc34, 255, 255, 255);
+        
+        if(rc.onTheMap(loc46) && isSeen(loc46)) rc.setIndicatorDot(loc46, 255, 255, 255);
+        
+        if(rc.onTheMap(loc52) && isSeen(loc52)) rc.setIndicatorDot(loc52, 255, 255, 255);
+        
+        if(rc.onTheMap(loc66) && isSeen(loc66)) rc.setIndicatorDot(loc66, 255, 255, 255);
+        
+        if(rc.onTheMap(loc68) && isSeen(loc68)) rc.setIndicatorDot(loc68, 255, 255, 255);
+        
+        if(rc.onTheMap(loc11) && isSeen(loc11)) rc.setIndicatorDot(loc11, 255, 255, 255);
+        
+        if(rc.onTheMap(loc15) && isSeen(loc15)) rc.setIndicatorDot(loc15, 255, 255, 255);
+        
+        if(rc.onTheMap(loc19) && isSeen(loc19)) rc.setIndicatorDot(loc19, 255, 255, 255);
+        
+        if(rc.onTheMap(loc25) && isSeen(loc25)) rc.setIndicatorDot(loc25, 255, 255, 255);
+        
+        if(rc.onTheMap(loc55) && isSeen(loc55)) rc.setIndicatorDot(loc55, 255, 255, 255);
+        
+        if(rc.onTheMap(loc61) && isSeen(loc61)) rc.setIndicatorDot(loc61, 255, 255, 255);
+        
+        if(rc.onTheMap(loc65) && isSeen(loc65)) rc.setIndicatorDot(loc65, 255, 255, 255);
+        
+        if(rc.onTheMap(loc69) && isSeen(loc69)) rc.setIndicatorDot(loc69, 255, 255, 255);
+        
+        if(rc.onTheMap(loc4) && isSeen(loc4)) rc.setIndicatorDot(loc4, 255, 255, 255);
+        
+        if(rc.onTheMap(loc36) && isSeen(loc36)) rc.setIndicatorDot(loc36, 255, 255, 255);
+        
+        if(rc.onTheMap(loc44) && isSeen(loc44)) rc.setIndicatorDot(loc44, 255, 255, 255);
+        
+        if(rc.onTheMap(loc76) && isSeen(loc76)) rc.setIndicatorDot(loc76, 255, 255, 255);
+        
+        if(rc.onTheMap(loc3) && isSeen(loc3)) rc.setIndicatorDot(loc3, 255, 255, 255);
+        
+        if(rc.onTheMap(loc5) && isSeen(loc5)) rc.setIndicatorDot(loc5, 255, 255, 255);
+        
+        if(rc.onTheMap(loc27) && isSeen(loc27)) rc.setIndicatorDot(loc27, 255, 255, 255);
+        
+        if(rc.onTheMap(loc35) && isSeen(loc35)) rc.setIndicatorDot(loc35, 255, 255, 255);
+        
+        if(rc.onTheMap(loc45) && isSeen(loc45)) rc.setIndicatorDot(loc45, 255, 255, 255);
+        
+        if(rc.onTheMap(loc53) && isSeen(loc53)) rc.setIndicatorDot(loc53, 255, 255, 255);
+        
+        if(rc.onTheMap(loc75) && isSeen(loc75)) rc.setIndicatorDot(loc75, 255, 255, 255);
+        
+        if(rc.onTheMap(loc77) && isSeen(loc77)) rc.setIndicatorDot(loc77, 255, 255, 255);
+        
+        if(rc.onTheMap(loc10) && isSeen(loc10)) rc.setIndicatorDot(loc10, 255, 255, 255);
+        
+        if(rc.onTheMap(loc16) && isSeen(loc16)) rc.setIndicatorDot(loc16, 255, 255, 255);
+        
+        if(rc.onTheMap(loc64) && isSeen(loc64)) rc.setIndicatorDot(loc64, 255, 255, 255);
+        
+        if(rc.onTheMap(loc70) && isSeen(loc70)) rc.setIndicatorDot(loc70, 255, 255, 255);
+        
+        if(rc.onTheMap(loc2) && isSeen(loc2)) rc.setIndicatorDot(loc2, 255, 255, 255);
+        
+        if(rc.onTheMap(loc6) && isSeen(loc6)) rc.setIndicatorDot(loc6, 255, 255, 255);
+        
+        if(rc.onTheMap(loc18) && isSeen(loc18)) rc.setIndicatorDot(loc18, 255, 255, 255);
+        
+        if(rc.onTheMap(loc26) && isSeen(loc26)) rc.setIndicatorDot(loc26, 255, 255, 255);
+        
+        if(rc.onTheMap(loc54) && isSeen(loc54)) rc.setIndicatorDot(loc54, 255, 255, 255);
+        
+        if(rc.onTheMap(loc62) && isSeen(loc62)) rc.setIndicatorDot(loc62, 255, 255, 255);
+        
+        if(rc.onTheMap(loc74) && isSeen(loc74)) rc.setIndicatorDot(loc74, 255, 255, 255);
+        
+        if(rc.onTheMap(loc78) && isSeen(loc78)) rc.setIndicatorDot(loc78, 255, 255, 255);
+        
+    }
+
+    public static void printPassibility() throws GameActionException {
+        if(rc.onTheMap(loc40)) rc.setIndicatorDot(loc40, 10 * passability40, 10 * passability40, 10 * passability40);
+        
+        if(rc.onTheMap(loc31)) rc.setIndicatorDot(loc31, 10 * passability31, 10 * passability31, 10 * passability31);
+        
+        if(rc.onTheMap(loc39)) rc.setIndicatorDot(loc39, 10 * passability39, 10 * passability39, 10 * passability39);
+        
+        if(rc.onTheMap(loc41)) rc.setIndicatorDot(loc41, 10 * passability41, 10 * passability41, 10 * passability41);
+        
+        if(rc.onTheMap(loc49)) rc.setIndicatorDot(loc49, 10 * passability49, 10 * passability49, 10 * passability49);
+        
+        if(rc.onTheMap(loc30)) rc.setIndicatorDot(loc30, 10 * passability30, 10 * passability30, 10 * passability30);
+        
+        if(rc.onTheMap(loc32)) rc.setIndicatorDot(loc32, 10 * passability32, 10 * passability32, 10 * passability32);
+        
+        if(rc.onTheMap(loc48)) rc.setIndicatorDot(loc48, 10 * passability48, 10 * passability48, 10 * passability48);
+        
+        if(rc.onTheMap(loc50)) rc.setIndicatorDot(loc50, 10 * passability50, 10 * passability50, 10 * passability50);
+        
+        if(rc.onTheMap(loc22)) rc.setIndicatorDot(loc22, 10 * passability22, 10 * passability22, 10 * passability22);
+        
+        if(rc.onTheMap(loc38)) rc.setIndicatorDot(loc38, 10 * passability38, 10 * passability38, 10 * passability38);
+        
+        if(rc.onTheMap(loc42)) rc.setIndicatorDot(loc42, 10 * passability42, 10 * passability42, 10 * passability42);
+        
+        if(rc.onTheMap(loc58)) rc.setIndicatorDot(loc58, 10 * passability58, 10 * passability58, 10 * passability58);
+        
+        if(rc.onTheMap(loc21)) rc.setIndicatorDot(loc21, 10 * passability21, 10 * passability21, 10 * passability21);
+        
+        if(rc.onTheMap(loc23)) rc.setIndicatorDot(loc23, 10 * passability23, 10 * passability23, 10 * passability23);
+        
+        if(rc.onTheMap(loc29)) rc.setIndicatorDot(loc29, 10 * passability29, 10 * passability29, 10 * passability29);
+        
+        if(rc.onTheMap(loc33)) rc.setIndicatorDot(loc33, 10 * passability33, 10 * passability33, 10 * passability33);
+        
+        if(rc.onTheMap(loc47)) rc.setIndicatorDot(loc47, 10 * passability47, 10 * passability47, 10 * passability47);
+        
+        if(rc.onTheMap(loc51)) rc.setIndicatorDot(loc51, 10 * passability51, 10 * passability51, 10 * passability51);
+        
+        if(rc.onTheMap(loc57)) rc.setIndicatorDot(loc57, 10 * passability57, 10 * passability57, 10 * passability57);
+        
+        if(rc.onTheMap(loc59)) rc.setIndicatorDot(loc59, 10 * passability59, 10 * passability59, 10 * passability59);
+        
+        if(rc.onTheMap(loc20)) rc.setIndicatorDot(loc20, 10 * passability20, 10 * passability20, 10 * passability20);
+        
+        if(rc.onTheMap(loc24)) rc.setIndicatorDot(loc24, 10 * passability24, 10 * passability24, 10 * passability24);
+        
+        if(rc.onTheMap(loc56)) rc.setIndicatorDot(loc56, 10 * passability56, 10 * passability56, 10 * passability56);
+        
+        if(rc.onTheMap(loc60)) rc.setIndicatorDot(loc60, 10 * passability60, 10 * passability60, 10 * passability60);
+        
+        if(rc.onTheMap(loc13)) rc.setIndicatorDot(loc13, 10 * passability13, 10 * passability13, 10 * passability13);
+        
+        if(rc.onTheMap(loc37)) rc.setIndicatorDot(loc37, 10 * passability37, 10 * passability37, 10 * passability37);
+        
+        if(rc.onTheMap(loc43)) rc.setIndicatorDot(loc43, 10 * passability43, 10 * passability43, 10 * passability43);
+        
+        if(rc.onTheMap(loc67)) rc.setIndicatorDot(loc67, 10 * passability67, 10 * passability67, 10 * passability67);
+        
+        if(rc.onTheMap(loc12)) rc.setIndicatorDot(loc12, 10 * passability12, 10 * passability12, 10 * passability12);
+        
+        if(rc.onTheMap(loc14)) rc.setIndicatorDot(loc14, 10 * passability14, 10 * passability14, 10 * passability14);
+        
+        if(rc.onTheMap(loc28)) rc.setIndicatorDot(loc28, 10 * passability28, 10 * passability28, 10 * passability28);
+        
+        if(rc.onTheMap(loc34)) rc.setIndicatorDot(loc34, 10 * passability34, 10 * passability34, 10 * passability34);
+        
+        if(rc.onTheMap(loc46)) rc.setIndicatorDot(loc46, 10 * passability46, 10 * passability46, 10 * passability46);
+        
+        if(rc.onTheMap(loc52)) rc.setIndicatorDot(loc52, 10 * passability52, 10 * passability52, 10 * passability52);
+        
+        if(rc.onTheMap(loc66)) rc.setIndicatorDot(loc66, 10 * passability66, 10 * passability66, 10 * passability66);
+        
+        if(rc.onTheMap(loc68)) rc.setIndicatorDot(loc68, 10 * passability68, 10 * passability68, 10 * passability68);
+        
+        if(rc.onTheMap(loc11)) rc.setIndicatorDot(loc11, 10 * passability11, 10 * passability11, 10 * passability11);
+        
+        if(rc.onTheMap(loc15)) rc.setIndicatorDot(loc15, 10 * passability15, 10 * passability15, 10 * passability15);
+        
+        if(rc.onTheMap(loc19)) rc.setIndicatorDot(loc19, 10 * passability19, 10 * passability19, 10 * passability19);
+        
+        if(rc.onTheMap(loc25)) rc.setIndicatorDot(loc25, 10 * passability25, 10 * passability25, 10 * passability25);
+        
+        if(rc.onTheMap(loc55)) rc.setIndicatorDot(loc55, 10 * passability55, 10 * passability55, 10 * passability55);
+        
+        if(rc.onTheMap(loc61)) rc.setIndicatorDot(loc61, 10 * passability61, 10 * passability61, 10 * passability61);
+        
+        if(rc.onTheMap(loc65)) rc.setIndicatorDot(loc65, 10 * passability65, 10 * passability65, 10 * passability65);
+        
+        if(rc.onTheMap(loc69)) rc.setIndicatorDot(loc69, 10 * passability69, 10 * passability69, 10 * passability69);
+        
+        if(rc.onTheMap(loc4)) rc.setIndicatorDot(loc4, 10 * passability4, 10 * passability4, 10 * passability4);
+        
+        if(rc.onTheMap(loc36)) rc.setIndicatorDot(loc36, 10 * passability36, 10 * passability36, 10 * passability36);
+        
+        if(rc.onTheMap(loc44)) rc.setIndicatorDot(loc44, 10 * passability44, 10 * passability44, 10 * passability44);
+        
+        if(rc.onTheMap(loc76)) rc.setIndicatorDot(loc76, 10 * passability76, 10 * passability76, 10 * passability76);
+        
+        if(rc.onTheMap(loc3)) rc.setIndicatorDot(loc3, 10 * passability3, 10 * passability3, 10 * passability3);
+        
+        if(rc.onTheMap(loc5)) rc.setIndicatorDot(loc5, 10 * passability5, 10 * passability5, 10 * passability5);
+        
+        if(rc.onTheMap(loc27)) rc.setIndicatorDot(loc27, 10 * passability27, 10 * passability27, 10 * passability27);
+        
+        if(rc.onTheMap(loc35)) rc.setIndicatorDot(loc35, 10 * passability35, 10 * passability35, 10 * passability35);
+        
+        if(rc.onTheMap(loc45)) rc.setIndicatorDot(loc45, 10 * passability45, 10 * passability45, 10 * passability45);
+        
+        if(rc.onTheMap(loc53)) rc.setIndicatorDot(loc53, 10 * passability53, 10 * passability53, 10 * passability53);
+        
+        if(rc.onTheMap(loc75)) rc.setIndicatorDot(loc75, 10 * passability75, 10 * passability75, 10 * passability75);
+        
+        if(rc.onTheMap(loc77)) rc.setIndicatorDot(loc77, 10 * passability77, 10 * passability77, 10 * passability77);
+        
+        if(rc.onTheMap(loc10)) rc.setIndicatorDot(loc10, 10 * passability10, 10 * passability10, 10 * passability10);
+        
+        if(rc.onTheMap(loc16)) rc.setIndicatorDot(loc16, 10 * passability16, 10 * passability16, 10 * passability16);
+        
+        if(rc.onTheMap(loc64)) rc.setIndicatorDot(loc64, 10 * passability64, 10 * passability64, 10 * passability64);
+        
+        if(rc.onTheMap(loc70)) rc.setIndicatorDot(loc70, 10 * passability70, 10 * passability70, 10 * passability70);
+        
+        if(rc.onTheMap(loc2)) rc.setIndicatorDot(loc2, 10 * passability2, 10 * passability2, 10 * passability2);
+        
+        if(rc.onTheMap(loc6)) rc.setIndicatorDot(loc6, 10 * passability6, 10 * passability6, 10 * passability6);
+        
+        if(rc.onTheMap(loc18)) rc.setIndicatorDot(loc18, 10 * passability18, 10 * passability18, 10 * passability18);
+        
+        if(rc.onTheMap(loc26)) rc.setIndicatorDot(loc26, 10 * passability26, 10 * passability26, 10 * passability26);
+        
+        if(rc.onTheMap(loc54)) rc.setIndicatorDot(loc54, 10 * passability54, 10 * passability54, 10 * passability54);
+        
+        if(rc.onTheMap(loc62)) rc.setIndicatorDot(loc62, 10 * passability62, 10 * passability62, 10 * passability62);
+        
+        if(rc.onTheMap(loc74)) rc.setIndicatorDot(loc74, 10 * passability74, 10 * passability74, 10 * passability74);
+        
+        if(rc.onTheMap(loc78)) rc.setIndicatorDot(loc78, 10 * passability78, 10 * passability78, 10 * passability78);
         
     }
 
@@ -11187,8 +16146,8 @@ public class BabyVision extends BaseRobot {
     // Get best direction based on BFS
     public static Direction getBFS(MapLocation target) {        
         //if(rc.getLocation().isAdjacentTo(target)) return rc.getLocation().directionTo(target);
-        int dx = target.x - loc40.x;
-        int dy = target.y - loc40.y;
+        int dx = target.x - rc.getLocation().x;
+        int dy = target.y - rc.getLocation().y;
 
         Direction bestDir = null;
         switch(dx) {

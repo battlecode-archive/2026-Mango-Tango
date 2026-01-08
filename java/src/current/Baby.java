@@ -47,7 +47,10 @@ Debug.addBytecodeMeasure(" BFS ");
 
             tryExplore();
 
-            
+            //BabyVision.printSeen();
+            //BabyVision.printWalls();
+            //BabyVision.printPassibility();
+
             Comms.push();
             
             Debug.flush();

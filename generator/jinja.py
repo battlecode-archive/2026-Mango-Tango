@@ -363,7 +363,7 @@ def generateVisibleCone(getLocationFunc, quadrantSize, visionRangeSq, direction,
                 if abs(angleDiff(point_angle, dirAngle)) > halfConeRad:
                     continue
             result[(x, y)] = loc
-            mask |= (1 << (col))
+            mask |= (1 << (quadrantSize*2-2-col))
         bitmaps[row] = mask
 
     sorted_result = OrderedDict(

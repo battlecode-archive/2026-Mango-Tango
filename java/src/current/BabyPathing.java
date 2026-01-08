@@ -1327,7 +1327,7 @@ public class BabyPathing extends BaseRobot {
             return (mi.isPassable() || mi.isDirt() || loc.equals(currentTarget));
         } else {
             if(rc.getLocation().isAdjacentTo(loc)) return rc.canMove(rc.getLocation().directionTo(loc));
-            rc.setIndicatorDot(loc, 0, 0, 255);
+            if(!BabyVision.isWall(loc) && BabyVision.isSeen(loc)) rc.setIndicatorDot(loc, 0, 0, 255);
             return !BabyVision.isWall(loc) && BabyVision.isSeen(loc);
         }
         
