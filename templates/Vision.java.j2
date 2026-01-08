@@ -68,7 +68,8 @@ public class {{ robotName }}Vision extends BaseRobot {
                 localWall{{ VISION_WIDTH - value.y-1 }} |= (1 << {{ VISION_WIDTH - value.x - 1 }});
                 isDirt{{ value.id }} = 0;
             } else if ({{ value.map_var }}.isDirt()) {
-                passability{{ value.id }} = {{ infty }};
+                //passability{{ value.id }} = {{ infty }};
+                passability{{ value.id }} = 1;
                 //passability{{ value.id }} = 0;
                 isDirt{{ value.id }} = 1;
             }
@@ -337,7 +338,6 @@ public class {{ robotName }}Vision extends BaseRobot {
     
     // Get best direction based on BFS
     public static Direction getBFS(MapLocation target) {        
-        //if(rc.getLocation().isAdjacentTo(target)) return rc.getLocation().directionTo(target);
         int dx = target.x - rc.getLocation().x;
         int dy = target.y - rc.getLocation().y;
 
@@ -355,7 +355,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% endfor %}
         }
 
-        // If we can't find BFS DIR then just return towards target
+        // TODO: we need to do better here
         return rc.getLocation().directionTo(target);
     }
 

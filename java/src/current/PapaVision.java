@@ -1380,7 +1380,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 5);
                 isDirt60 = 0;
             } else if (map60.isDirt()) {
-                passability60 = 1000000;
+                //passability60 = 1000000;
+                passability60 = 1;
                 //passability60 = 0;
                 isDirt60 = 1;
             }
@@ -1405,7 +1406,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 5);
                 isDirt49 = 0;
             } else if (map49.isDirt()) {
-                passability49 = 1000000;
+                //passability49 = 1000000;
+                passability49 = 1;
                 //passability49 = 0;
                 isDirt49 = 1;
             }
@@ -1430,7 +1432,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 6);
                 isDirt59 = 0;
             } else if (map59.isDirt()) {
-                passability59 = 1000000;
+                //passability59 = 1000000;
+                passability59 = 1;
                 //passability59 = 0;
                 isDirt59 = 1;
             }
@@ -1455,7 +1458,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 4);
                 isDirt61 = 0;
             } else if (map61.isDirt()) {
-                passability61 = 1000000;
+                //passability61 = 1000000;
+                passability61 = 1;
                 //passability61 = 0;
                 isDirt61 = 1;
             }
@@ -1480,7 +1484,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 5);
                 isDirt71 = 0;
             } else if (map71.isDirt()) {
-                passability71 = 1000000;
+                //passability71 = 1000000;
+                passability71 = 1;
                 //passability71 = 0;
                 isDirt71 = 1;
             }
@@ -1505,7 +1510,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 6);
                 isDirt48 = 0;
             } else if (map48.isDirt()) {
-                passability48 = 1000000;
+                //passability48 = 1000000;
+                passability48 = 1;
                 //passability48 = 0;
                 isDirt48 = 1;
             }
@@ -1530,7 +1536,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 4);
                 isDirt50 = 0;
             } else if (map50.isDirt()) {
-                passability50 = 1000000;
+                //passability50 = 1000000;
+                passability50 = 1;
                 //passability50 = 0;
                 isDirt50 = 1;
             }
@@ -1555,7 +1562,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 6);
                 isDirt70 = 0;
             } else if (map70.isDirt()) {
-                passability70 = 1000000;
+                //passability70 = 1000000;
+                passability70 = 1;
                 //passability70 = 0;
                 isDirt70 = 1;
             }
@@ -1580,7 +1588,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 4);
                 isDirt72 = 0;
             } else if (map72.isDirt()) {
-                passability72 = 1000000;
+                //passability72 = 1000000;
+                passability72 = 1;
                 //passability72 = 0;
                 isDirt72 = 1;
             }
@@ -1605,7 +1614,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 5);
                 isDirt38 = 0;
             } else if (map38.isDirt()) {
-                passability38 = 1000000;
+                //passability38 = 1000000;
+                passability38 = 1;
                 //passability38 = 0;
                 isDirt38 = 1;
             }
@@ -1630,7 +1640,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 7);
                 isDirt58 = 0;
             } else if (map58.isDirt()) {
-                passability58 = 1000000;
+                //passability58 = 1000000;
+                passability58 = 1;
                 //passability58 = 0;
                 isDirt58 = 1;
             }
@@ -1655,7 +1666,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 3);
                 isDirt62 = 0;
             } else if (map62.isDirt()) {
-                passability62 = 1000000;
+                //passability62 = 1000000;
+                passability62 = 1;
                 //passability62 = 0;
                 isDirt62 = 1;
             }
@@ -1680,7 +1692,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 5);
                 isDirt82 = 0;
             } else if (map82.isDirt()) {
-                passability82 = 1000000;
+                //passability82 = 1000000;
+                passability82 = 1;
                 //passability82 = 0;
                 isDirt82 = 1;
             }
@@ -1705,7 +1718,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 6);
                 isDirt37 = 0;
             } else if (map37.isDirt()) {
-                passability37 = 1000000;
+                //passability37 = 1000000;
+                passability37 = 1;
                 //passability37 = 0;
                 isDirt37 = 1;
             }
@@ -1730,7 +1744,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 4);
                 isDirt39 = 0;
             } else if (map39.isDirt()) {
-                passability39 = 1000000;
+                //passability39 = 1000000;
+                passability39 = 1;
                 //passability39 = 0;
                 isDirt39 = 1;
             }
@@ -1755,7 +1770,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 7);
                 isDirt47 = 0;
             } else if (map47.isDirt()) {
-                passability47 = 1000000;
+                //passability47 = 1000000;
+                passability47 = 1;
                 //passability47 = 0;
                 isDirt47 = 1;
             }
@@ -1780,7 +1796,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 3);
                 isDirt51 = 0;
             } else if (map51.isDirt()) {
-                passability51 = 1000000;
+                //passability51 = 1000000;
+                passability51 = 1;
                 //passability51 = 0;
                 isDirt51 = 1;
             }
@@ -1805,7 +1822,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 7);
                 isDirt69 = 0;
             } else if (map69.isDirt()) {
-                passability69 = 1000000;
+                //passability69 = 1000000;
+                passability69 = 1;
                 //passability69 = 0;
                 isDirt69 = 1;
             }
@@ -1830,7 +1848,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 3);
                 isDirt73 = 0;
             } else if (map73.isDirt()) {
-                passability73 = 1000000;
+                //passability73 = 1000000;
+                passability73 = 1;
                 //passability73 = 0;
                 isDirt73 = 1;
             }
@@ -1855,7 +1874,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 6);
                 isDirt81 = 0;
             } else if (map81.isDirt()) {
-                passability81 = 1000000;
+                //passability81 = 1000000;
+                passability81 = 1;
                 //passability81 = 0;
                 isDirt81 = 1;
             }
@@ -1880,7 +1900,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 4);
                 isDirt83 = 0;
             } else if (map83.isDirt()) {
-                passability83 = 1000000;
+                //passability83 = 1000000;
+                passability83 = 1;
                 //passability83 = 0;
                 isDirt83 = 1;
             }
@@ -1905,7 +1926,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 7);
                 isDirt36 = 0;
             } else if (map36.isDirt()) {
-                passability36 = 1000000;
+                //passability36 = 1000000;
+                passability36 = 1;
                 //passability36 = 0;
                 isDirt36 = 1;
             }
@@ -1930,7 +1952,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 3);
                 isDirt40 = 0;
             } else if (map40.isDirt()) {
-                passability40 = 1000000;
+                //passability40 = 1000000;
+                passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
             }
@@ -1955,7 +1978,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 7);
                 isDirt80 = 0;
             } else if (map80.isDirt()) {
-                passability80 = 1000000;
+                //passability80 = 1000000;
+                passability80 = 1;
                 //passability80 = 0;
                 isDirt80 = 1;
             }
@@ -1980,7 +2004,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 3);
                 isDirt84 = 0;
             } else if (map84.isDirt()) {
-                passability84 = 1000000;
+                //passability84 = 1000000;
+                passability84 = 1;
                 //passability84 = 0;
                 isDirt84 = 1;
             }
@@ -2005,7 +2030,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 5);
                 isDirt27 = 0;
             } else if (map27.isDirt()) {
-                passability27 = 1000000;
+                //passability27 = 1000000;
+                passability27 = 1;
                 //passability27 = 0;
                 isDirt27 = 1;
             }
@@ -2030,7 +2056,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 8);
                 isDirt57 = 0;
             } else if (map57.isDirt()) {
-                passability57 = 1000000;
+                //passability57 = 1000000;
+                passability57 = 1;
                 //passability57 = 0;
                 isDirt57 = 1;
             }
@@ -2055,7 +2082,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 2);
                 isDirt63 = 0;
             } else if (map63.isDirt()) {
-                passability63 = 1000000;
+                //passability63 = 1000000;
+                passability63 = 1;
                 //passability63 = 0;
                 isDirt63 = 1;
             }
@@ -2080,7 +2108,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 5);
                 isDirt93 = 0;
             } else if (map93.isDirt()) {
-                passability93 = 1000000;
+                //passability93 = 1000000;
+                passability93 = 1;
                 //passability93 = 0;
                 isDirt93 = 1;
             }
@@ -2105,7 +2134,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 6);
                 isDirt26 = 0;
             } else if (map26.isDirt()) {
-                passability26 = 1000000;
+                //passability26 = 1000000;
+                passability26 = 1;
                 //passability26 = 0;
                 isDirt26 = 1;
             }
@@ -2130,7 +2160,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 4);
                 isDirt28 = 0;
             } else if (map28.isDirt()) {
-                passability28 = 1000000;
+                //passability28 = 1000000;
+                passability28 = 1;
                 //passability28 = 0;
                 isDirt28 = 1;
             }
@@ -2155,7 +2186,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 8);
                 isDirt46 = 0;
             } else if (map46.isDirt()) {
-                passability46 = 1000000;
+                //passability46 = 1000000;
+                passability46 = 1;
                 //passability46 = 0;
                 isDirt46 = 1;
             }
@@ -2180,7 +2212,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 2);
                 isDirt52 = 0;
             } else if (map52.isDirt()) {
-                passability52 = 1000000;
+                //passability52 = 1000000;
+                passability52 = 1;
                 //passability52 = 0;
                 isDirt52 = 1;
             }
@@ -2205,7 +2238,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 8);
                 isDirt68 = 0;
             } else if (map68.isDirt()) {
-                passability68 = 1000000;
+                //passability68 = 1000000;
+                passability68 = 1;
                 //passability68 = 0;
                 isDirt68 = 1;
             }
@@ -2230,7 +2264,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 2);
                 isDirt74 = 0;
             } else if (map74.isDirt()) {
-                passability74 = 1000000;
+                //passability74 = 1000000;
+                passability74 = 1;
                 //passability74 = 0;
                 isDirt74 = 1;
             }
@@ -2255,7 +2290,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 6);
                 isDirt92 = 0;
             } else if (map92.isDirt()) {
-                passability92 = 1000000;
+                //passability92 = 1000000;
+                passability92 = 1;
                 //passability92 = 0;
                 isDirt92 = 1;
             }
@@ -2280,7 +2316,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 4);
                 isDirt94 = 0;
             } else if (map94.isDirt()) {
-                passability94 = 1000000;
+                //passability94 = 1000000;
+                passability94 = 1;
                 //passability94 = 0;
                 isDirt94 = 1;
             }
@@ -2305,7 +2342,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 7);
                 isDirt25 = 0;
             } else if (map25.isDirt()) {
-                passability25 = 1000000;
+                //passability25 = 1000000;
+                passability25 = 1;
                 //passability25 = 0;
                 isDirt25 = 1;
             }
@@ -2330,7 +2368,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 3);
                 isDirt29 = 0;
             } else if (map29.isDirt()) {
-                passability29 = 1000000;
+                //passability29 = 1000000;
+                passability29 = 1;
                 //passability29 = 0;
                 isDirt29 = 1;
             }
@@ -2355,7 +2394,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 8);
                 isDirt35 = 0;
             } else if (map35.isDirt()) {
-                passability35 = 1000000;
+                //passability35 = 1000000;
+                passability35 = 1;
                 //passability35 = 0;
                 isDirt35 = 1;
             }
@@ -2380,7 +2420,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 2);
                 isDirt41 = 0;
             } else if (map41.isDirt()) {
-                passability41 = 1000000;
+                //passability41 = 1000000;
+                passability41 = 1;
                 //passability41 = 0;
                 isDirt41 = 1;
             }
@@ -2405,7 +2446,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 8);
                 isDirt79 = 0;
             } else if (map79.isDirt()) {
-                passability79 = 1000000;
+                //passability79 = 1000000;
+                passability79 = 1;
                 //passability79 = 0;
                 isDirt79 = 1;
             }
@@ -2430,7 +2472,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 2);
                 isDirt85 = 0;
             } else if (map85.isDirt()) {
-                passability85 = 1000000;
+                //passability85 = 1000000;
+                passability85 = 1;
                 //passability85 = 0;
                 isDirt85 = 1;
             }
@@ -2455,7 +2498,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 7);
                 isDirt91 = 0;
             } else if (map91.isDirt()) {
-                passability91 = 1000000;
+                //passability91 = 1000000;
+                passability91 = 1;
                 //passability91 = 0;
                 isDirt91 = 1;
             }
@@ -2480,7 +2524,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 3);
                 isDirt95 = 0;
             } else if (map95.isDirt()) {
-                passability95 = 1000000;
+                //passability95 = 1000000;
+                passability95 = 1;
                 //passability95 = 0;
                 isDirt95 = 1;
             }
@@ -2505,7 +2550,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 5);
                 isDirt16 = 0;
             } else if (map16.isDirt()) {
-                passability16 = 1000000;
+                //passability16 = 1000000;
+                passability16 = 1;
                 //passability16 = 0;
                 isDirt16 = 1;
             }
@@ -2530,7 +2576,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 9);
                 isDirt56 = 0;
             } else if (map56.isDirt()) {
-                passability56 = 1000000;
+                //passability56 = 1000000;
+                passability56 = 1;
                 //passability56 = 0;
                 isDirt56 = 1;
             }
@@ -2555,7 +2602,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 1);
                 isDirt64 = 0;
             } else if (map64.isDirt()) {
-                passability64 = 1000000;
+                //passability64 = 1000000;
+                passability64 = 1;
                 //passability64 = 0;
                 isDirt64 = 1;
             }
@@ -2580,7 +2628,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 5);
                 isDirt104 = 0;
             } else if (map104.isDirt()) {
-                passability104 = 1000000;
+                //passability104 = 1000000;
+                passability104 = 1;
                 //passability104 = 0;
                 isDirt104 = 1;
             }
@@ -2605,7 +2654,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 6);
                 isDirt15 = 0;
             } else if (map15.isDirt()) {
-                passability15 = 1000000;
+                //passability15 = 1000000;
+                passability15 = 1;
                 //passability15 = 0;
                 isDirt15 = 1;
             }
@@ -2630,7 +2680,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 4);
                 isDirt17 = 0;
             } else if (map17.isDirt()) {
-                passability17 = 1000000;
+                //passability17 = 1000000;
+                passability17 = 1;
                 //passability17 = 0;
                 isDirt17 = 1;
             }
@@ -2655,7 +2706,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 9);
                 isDirt45 = 0;
             } else if (map45.isDirt()) {
-                passability45 = 1000000;
+                //passability45 = 1000000;
+                passability45 = 1;
                 //passability45 = 0;
                 isDirt45 = 1;
             }
@@ -2680,7 +2732,8 @@ public class PapaVision extends BaseRobot {
                 localWall4 |= (1 << 1);
                 isDirt53 = 0;
             } else if (map53.isDirt()) {
-                passability53 = 1000000;
+                //passability53 = 1000000;
+                passability53 = 1;
                 //passability53 = 0;
                 isDirt53 = 1;
             }
@@ -2705,7 +2758,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 9);
                 isDirt67 = 0;
             } else if (map67.isDirt()) {
-                passability67 = 1000000;
+                //passability67 = 1000000;
+                passability67 = 1;
                 //passability67 = 0;
                 isDirt67 = 1;
             }
@@ -2730,7 +2784,8 @@ public class PapaVision extends BaseRobot {
                 localWall6 |= (1 << 1);
                 isDirt75 = 0;
             } else if (map75.isDirt()) {
-                passability75 = 1000000;
+                //passability75 = 1000000;
+                passability75 = 1;
                 //passability75 = 0;
                 isDirt75 = 1;
             }
@@ -2755,7 +2810,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 6);
                 isDirt103 = 0;
             } else if (map103.isDirt()) {
-                passability103 = 1000000;
+                //passability103 = 1000000;
+                passability103 = 1;
                 //passability103 = 0;
                 isDirt103 = 1;
             }
@@ -2780,7 +2836,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 4);
                 isDirt105 = 0;
             } else if (map105.isDirt()) {
-                passability105 = 1000000;
+                //passability105 = 1000000;
+                passability105 = 1;
                 //passability105 = 0;
                 isDirt105 = 1;
             }
@@ -2805,7 +2862,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 8);
                 isDirt24 = 0;
             } else if (map24.isDirt()) {
-                passability24 = 1000000;
+                //passability24 = 1000000;
+                passability24 = 1;
                 //passability24 = 0;
                 isDirt24 = 1;
             }
@@ -2830,7 +2888,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 2);
                 isDirt30 = 0;
             } else if (map30.isDirt()) {
-                passability30 = 1000000;
+                //passability30 = 1000000;
+                passability30 = 1;
                 //passability30 = 0;
                 isDirt30 = 1;
             }
@@ -2855,7 +2914,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 8);
                 isDirt90 = 0;
             } else if (map90.isDirt()) {
-                passability90 = 1000000;
+                //passability90 = 1000000;
+                passability90 = 1;
                 //passability90 = 0;
                 isDirt90 = 1;
             }
@@ -2880,7 +2940,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 2);
                 isDirt96 = 0;
             } else if (map96.isDirt()) {
-                passability96 = 1000000;
+                //passability96 = 1000000;
+                passability96 = 1;
                 //passability96 = 0;
                 isDirt96 = 1;
             }
@@ -2905,7 +2966,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 7);
                 isDirt14 = 0;
             } else if (map14.isDirt()) {
-                passability14 = 1000000;
+                //passability14 = 1000000;
+                passability14 = 1;
                 //passability14 = 0;
                 isDirt14 = 1;
             }
@@ -2930,7 +2992,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 3);
                 isDirt18 = 0;
             } else if (map18.isDirt()) {
-                passability18 = 1000000;
+                //passability18 = 1000000;
+                passability18 = 1;
                 //passability18 = 0;
                 isDirt18 = 1;
             }
@@ -2955,7 +3018,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 9);
                 isDirt34 = 0;
             } else if (map34.isDirt()) {
-                passability34 = 1000000;
+                //passability34 = 1000000;
+                passability34 = 1;
                 //passability34 = 0;
                 isDirt34 = 1;
             }
@@ -2980,7 +3044,8 @@ public class PapaVision extends BaseRobot {
                 localWall3 |= (1 << 1);
                 isDirt42 = 0;
             } else if (map42.isDirt()) {
-                passability42 = 1000000;
+                //passability42 = 1000000;
+                passability42 = 1;
                 //passability42 = 0;
                 isDirt42 = 1;
             }
@@ -3005,7 +3070,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 9);
                 isDirt78 = 0;
             } else if (map78.isDirt()) {
-                passability78 = 1000000;
+                //passability78 = 1000000;
+                passability78 = 1;
                 //passability78 = 0;
                 isDirt78 = 1;
             }
@@ -3030,7 +3096,8 @@ public class PapaVision extends BaseRobot {
                 localWall7 |= (1 << 1);
                 isDirt86 = 0;
             } else if (map86.isDirt()) {
-                passability86 = 1000000;
+                //passability86 = 1000000;
+                passability86 = 1;
                 //passability86 = 0;
                 isDirt86 = 1;
             }
@@ -3055,7 +3122,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 7);
                 isDirt102 = 0;
             } else if (map102.isDirt()) {
-                passability102 = 1000000;
+                //passability102 = 1000000;
+                passability102 = 1;
                 //passability102 = 0;
                 isDirt102 = 1;
             }
@@ -3080,7 +3148,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 3);
                 isDirt106 = 0;
             } else if (map106.isDirt()) {
-                passability106 = 1000000;
+                //passability106 = 1000000;
+                passability106 = 1;
                 //passability106 = 0;
                 isDirt106 = 1;
             }
@@ -3105,7 +3174,8 @@ public class PapaVision extends BaseRobot {
                 localWall0 |= (1 << 5);
                 isDirt5 = 0;
             } else if (map5.isDirt()) {
-                passability5 = 1000000;
+                //passability5 = 1000000;
+                passability5 = 1;
                 //passability5 = 0;
                 isDirt5 = 1;
             }
@@ -3130,7 +3200,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 8);
                 isDirt13 = 0;
             } else if (map13.isDirt()) {
-                passability13 = 1000000;
+                //passability13 = 1000000;
+                passability13 = 1;
                 //passability13 = 0;
                 isDirt13 = 1;
             }
@@ -3155,7 +3226,8 @@ public class PapaVision extends BaseRobot {
                 localWall1 |= (1 << 2);
                 isDirt19 = 0;
             } else if (map19.isDirt()) {
-                passability19 = 1000000;
+                //passability19 = 1000000;
+                passability19 = 1;
                 //passability19 = 0;
                 isDirt19 = 1;
             }
@@ -3180,7 +3252,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 9);
                 isDirt23 = 0;
             } else if (map23.isDirt()) {
-                passability23 = 1000000;
+                //passability23 = 1000000;
+                passability23 = 1;
                 //passability23 = 0;
                 isDirt23 = 1;
             }
@@ -3205,7 +3278,8 @@ public class PapaVision extends BaseRobot {
                 localWall2 |= (1 << 1);
                 isDirt31 = 0;
             } else if (map31.isDirt()) {
-                passability31 = 1000000;
+                //passability31 = 1000000;
+                passability31 = 1;
                 //passability31 = 0;
                 isDirt31 = 1;
             }
@@ -3230,7 +3304,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 10);
                 isDirt55 = 0;
             } else if (map55.isDirt()) {
-                passability55 = 1000000;
+                //passability55 = 1000000;
+                passability55 = 1;
                 //passability55 = 0;
                 isDirt55 = 1;
             }
@@ -3255,7 +3330,8 @@ public class PapaVision extends BaseRobot {
                 localWall5 |= (1 << 0);
                 isDirt65 = 0;
             } else if (map65.isDirt()) {
-                passability65 = 1000000;
+                //passability65 = 1000000;
+                passability65 = 1;
                 //passability65 = 0;
                 isDirt65 = 1;
             }
@@ -3280,7 +3356,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 9);
                 isDirt89 = 0;
             } else if (map89.isDirt()) {
-                passability89 = 1000000;
+                //passability89 = 1000000;
+                passability89 = 1;
                 //passability89 = 0;
                 isDirt89 = 1;
             }
@@ -3305,7 +3382,8 @@ public class PapaVision extends BaseRobot {
                 localWall8 |= (1 << 1);
                 isDirt97 = 0;
             } else if (map97.isDirt()) {
-                passability97 = 1000000;
+                //passability97 = 1000000;
+                passability97 = 1;
                 //passability97 = 0;
                 isDirt97 = 1;
             }
@@ -3330,7 +3408,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 8);
                 isDirt101 = 0;
             } else if (map101.isDirt()) {
-                passability101 = 1000000;
+                //passability101 = 1000000;
+                passability101 = 1;
                 //passability101 = 0;
                 isDirt101 = 1;
             }
@@ -3355,7 +3434,8 @@ public class PapaVision extends BaseRobot {
                 localWall9 |= (1 << 2);
                 isDirt107 = 0;
             } else if (map107.isDirt()) {
-                passability107 = 1000000;
+                //passability107 = 1000000;
+                passability107 = 1;
                 //passability107 = 0;
                 isDirt107 = 1;
             }
@@ -3380,7 +3460,8 @@ public class PapaVision extends BaseRobot {
                 localWall10 |= (1 << 5);
                 isDirt115 = 0;
             } else if (map115.isDirt()) {
-                passability115 = 1000000;
+                //passability115 = 1000000;
+                passability115 = 1;
                 //passability115 = 0;
                 isDirt115 = 1;
             }
@@ -10199,7 +10280,6 @@ public class PapaVision extends BaseRobot {
     
     // Get best direction based on BFS
     public static Direction getBFS(MapLocation target) {        
-        //if(rc.getLocation().isAdjacentTo(target)) return rc.getLocation().directionTo(target);
         int dx = target.x - rc.getLocation().x;
         int dy = target.y - rc.getLocation().y;
 
@@ -10494,7 +10574,7 @@ public class PapaVision extends BaseRobot {
         
         }
 
-        // If we can't find BFS DIR then just return towards target
+        // TODO: we need to do better here
         return rc.getLocation().directionTo(target);
     }
 

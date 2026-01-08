@@ -615,8 +615,15 @@ public class PapaPathing extends BaseRobot {
 
 
         if(bestDir == null) bestDir = rc.getLocation().directionTo(currentBugPosition); // I can't think of case when this is true
+        if(bestDir == Direction.CENTER) return;
 
-        //if(!rc.canSenseLocation(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+
+        MapLocation bestLoc = rc.getLocation().add(bestDir);
+
+        // If we know very little about bestLoc we should look at it
+        if(!rc.canSenseLocation(bestLoc) && !PapaVision.isSeen(bestLoc) && rc.canTurn()) rc.turn(bestDir);
+
+
         if(canMoveNow(bestDir)) {
             move(bestDir);
             return;
@@ -683,7 +690,6 @@ public class PapaPathing extends BaseRobot {
         
         }
 
-        MapLocation bestLoc = rc.getLocation().add(bestDir);
         int dL = bestLoc.distanceSquaredTo(rc.getLocation().add(dirL));
         int dR = bestLoc.distanceSquaredTo(rc.getLocation().add(dirR));
 
