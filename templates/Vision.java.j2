@@ -59,6 +59,8 @@ public class {{ robotName }}Vision extends BaseRobot {
 
         // Read local vision
         {% macro updateLoc(key, value, visibleCone)%}
+        {{ value.value_var }} = 0;
+        {{ value.dir_var }} = null;
         {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
             {%- if key in visibleCone -%}
@@ -94,8 +96,8 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% macro checkAdjacent(dir, key, value)%}
         {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
-            if (rc.canMove({{ dir }})) passability{{ value.id }} = 0;
-            else passability{{ value.id }} = {{ infty }};
+           // if (rc.canMove({{ dir }})) passability{{ value.id }} = 0;
+            //else passability{{ value.id }} = {{ infty }};
         } else {
             {{ value.map_var }} = null;
             passability{{ value.id }} = {{ infty }};
@@ -224,7 +226,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     public static void printBFS() throws GameActionException {
 
         {%- for key, value in visible.items() %}
-        if(rc.onTheMap({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, {{value.value_var}}, 0, 0);
+        if(rc.onTheMap({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, Math.min({{value.value_var}}, 255), 0, 0);
         {% endfor %}
     }
 
@@ -244,7 +246,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     public static void printPassibility() throws GameActionException {
 
         {%- for key, value in visible.items() %}
-        if(rc.onTheMap({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, 10 * passability{{ value.id }}, 10 * passability{{ value.id }}, 10 * passability{{ value.id }});
+        if(rc.onTheMap({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, passability{{ value.id }}, 0, 0);
         {% endfor %}
     }
 
@@ -337,11 +339,12 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
     
     // Get best direction based on BFS
-    public static Direction getBFS(MapLocation target) {        
+    public static Direction getBFSDir(MapLocation target) throws GameActionException {        
         int dx = target.x - rc.getLocation().x;
         int dy = target.y - rc.getLocation().y;
 
         Direction bestDir = null;
+        int val = 0;
         switch(dx) {
         {% for x in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%} 
         case {{ x }}:
@@ -349,14 +352,30 @@ public class {{ robotName }}Vision extends BaseRobot {
             {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
             {% set loc = getLocation(x,y) -%}
                 case {{ y }}: 
-                    return {{ loc.dir_var }};
+                    bestDir = {{ loc.dir_var }};
+                    val = {{ loc.value_var }};
+                    break;
             {% endfor %}
             }
+            break;
         {% endfor %}
         }
+        if(val < {{ infty }} && bestDir != null) return bestDir;
 
-        // TODO: we need to do better here
-        return rc.getLocation().directionTo(target);
+        // BFS did not reach destination, so try to estimate it
+        int bestScore = {{ infty }};
+        int score = 0;
+        {%- for key, value in visible.items() %}
+        if ({{ value.value_var }} < {{ infty }}) { // BFS has found path here
+            int dist{{ value.id }} = {{ value.loc_var }}.distanceSquaredTo(target);
+            if (dist{{ value.id }} < bestScore) {
+                bestScore = dist{{ value.id }};
+                bestDir = {{ value.dir_var }};
+            }
+        }
+        {% endfor %}
+        if(bestDir != null) rc.setIndicatorDot(rc.getLocation().add(bestDir), 255,255,0);
+        return bestDir;
     }
 
 }

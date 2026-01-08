@@ -610,18 +610,25 @@ public class BabyPathing extends BaseRobot {
 
         rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
-        // 
-        Direction bestDir = BabyVision.getBFS(currentBugPosition);
+        if(currentBugPosition.equals(rc.getLocation())) return;
+
+        // Finally get the best direction from semi-BFS (greedy select nearest bfs)
+        Direction bestDir = BabyVision.getBFSDir(currentBugPosition);
 
 
-        if(bestDir == null) bestDir = rc.getLocation().directionTo(currentBugPosition); // I can't think of case when this is true
+        if(bestDir == null) {
+            // If we know very little about bestLoc we should look at it
+            bestDir = rc.getLocation().directionTo(currentBugPosition);
+            if(rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+        } else {
+            
+        }
         if(bestDir == Direction.CENTER) return;
 
 
         MapLocation bestLoc = rc.getLocation().add(bestDir);
 
-        // If we know very little about bestLoc we should look at it
-        if(!rc.canSenseLocation(bestLoc) && !BabyVision.isSeen(bestLoc) && rc.canTurn()) rc.turn(bestDir);
+
 
 
         if(canMoveNow(bestDir)) {
