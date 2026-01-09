@@ -13,13 +13,14 @@ public class BabyMicro extends BaseRobot {
         // If any enemy is within attacking range
         for(RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();
-            if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
+            //if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
+            if(enemy.getType() == UnitType.RAT_KING) continue;
             if(rc.getLocation().distanceSquaredTo(loc) <= 8) return true;
         }
 
-        if(nearestEnemyKing != null 
+        /*if(nearestEnemyKing != null 
         && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(nearestEnemyKing)) <= 8 
-        && !rc.canSenseLocation(nearestEnemyKing)) return true;
+        && !rc.canSenseLocation(nearestEnemyKing)) return true;*/
 
         return false;
     }
@@ -111,14 +112,14 @@ public class BabyMicro extends BaseRobot {
 
         // Attack a rat king if we can
         if(microInfos[8].canAttackRatKing) {
-            Baby.tryAttackEnemy();
+            Baby.tryAttackBabyEnemy();
         }
         
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
             rc.turn(bestMicro.dir);
             rc.move(bestMicro.dir);
         }
-        Baby.tryAttackEnemy();
+        Baby.tryAttackBabyEnemy();
     }
 
 
@@ -173,10 +174,9 @@ public class BabyMicro extends BaseRobot {
         boolean isBetterThan(MicroInfo M) {
             if (!canReach) return false;
             if (!M.canReach) return true;
-            if (canAttackRatKing && !M.canAttackRatKing) return true;
-            if (!canAttackRatKing && M.canAttackRatKing) return false;
+            //if (canAttackRatKing && !M.canAttackRatKing) return true;
+            //if (!canAttackRatKing && M.canAttackRatKing) return false;
 
-            return dir == Direction.CENTER;
             /*if (inCatsVision > M.inCatsVision) return false;
             if (M.inCatsVision > inCatsVision) return true;
 
@@ -185,6 +185,7 @@ public class BabyMicro extends BaseRobot {
 
             if(closestDistKing < M.closestDistKing) return true;
             if(closestDistKing > M.closestDistKing) return false;*/
+            return dir == Direction.CENTER;
 
         }
     }

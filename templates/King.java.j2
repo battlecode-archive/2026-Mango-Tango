@@ -19,6 +19,7 @@ public class King extends BaseRobot {
             Debug.start();
             {% endif %}
             
+            startTurn();
             Comms.pull();
             PapaVision.updateVision();
             {{ debug.addBytecodeMeasure('"Update Vision"') }}
@@ -28,8 +29,10 @@ public class King extends BaseRobot {
             PapaVision.countAdjacentDirt();
             {{ debug.addBytecodeMeasure('"Adjacent Dirt"') }}
 
-            run();
+            
             CatManager.update();
+
+            
             CatManager.tryBlockCat();
 
             tryDigDirt();

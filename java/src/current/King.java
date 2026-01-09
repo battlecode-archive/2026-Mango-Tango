@@ -19,6 +19,7 @@ public class King extends BaseRobot {
             Debug.start();
             
             
+            startTurn();
             Comms.pull();
             PapaVision.updateVision();
             
@@ -37,8 +38,10 @@ Debug.addBytecodeMeasure("BFS");
 Debug.addBytecodeMeasure("Adjacent Dirt");
 
 
-            run();
+            
             CatManager.update();
+
+            
             CatManager.tryBlockCat();
 
             tryDigDirt();

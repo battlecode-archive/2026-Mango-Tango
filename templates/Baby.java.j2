@@ -6,6 +6,8 @@ import battlecode.common.*;
 public class Baby extends BaseRobot {
 
     public static MapLocation nearestRatKing;
+    public static MapLocation nearestCheeseLoc;
+    public static boolean returningHome = false;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
@@ -17,39 +19,38 @@ public class Baby extends BaseRobot {
             Debug.start();
             {% endif %}
 
+            startTurn();
             pullComms();
             BabyVision.updateVision();
             {{ debug.addBytecodeMeasure('"Update Vision "') }}
             BabyVision.computeDists();
             {{ debug.addBytecodeMeasure('" BFS "') }}
             
-            run();
             CatManager.update();
 
+            attackEnemyKing();
+
+            if(rc.getRawCheese() > Constants.CHEESE_RETURN_THRESHOLD) returningHome = true;
+            else returningHome = false;
             //BabyVision.printSeen();
             //BabyVision.printWalls();
             //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
             //if(roundNum == 20) rc.resign();
-            //BabyMicro.tryMicro();
+            BabyMicro.tryMicro();
 
             //BabyVision.printBFS();
             
-            if(nearestEnemyKing != null) target = nearestEnemyKing;
-            tryAttackEnemy();
 
             CatManager.tryAttackKitty();
 
             pickUpCheese();
 
-            if(rc.getRawCheese() > 10) {
-                Debug.addIndicatorString("Transferring");
-                tryTransferCheese();
-            }
+            tryTransferCheese();
+
 
             
-
-            tryExplore();
-
+            BabyPathing.pathTo(getTarget());
+            attackEnemyKing();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
 
@@ -62,17 +63,33 @@ public class Baby extends BaseRobot {
         }
     }
 
-    public static void tryAttackEnemy() throws GameActionException {
+    public static void attackEnemyKing() throws GameActionException {
+        if(!rc.isActionReady()) return;
+
+        RobotInfo bestEnemy = null;
+        for(RobotInfo enemy : enemies) {
+            if(enemy.getType() != UnitType.RAT_KING) continue;
+            if(rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(enemy.getLocation())) > 2) continue;
+            if (bestEnemy == null) bestEnemy = enemy;
+            else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
+        }
+
+        if(bestEnemy == null) return;
+        MapLocation loc = bestEnemy.getLocation();
+        if(bestEnemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
+        
+        rc.setIndicatorDot(loc, 255, 255, 0);
+        // TODO: determine how many cheese we should spend on an attack
+        if(rc.canAttack(loc)) rc.attack(loc);
+    }
+
+    public static void tryAttackBabyEnemy() throws GameActionException {
         if(!rc.isActionReady()) return;
 
         // Determine best enemy to attack
         RobotInfo bestEnemy = null;
         for(RobotInfo enemy : enemies) {
-            if(enemy.getType() == UnitType.RAT_KING) {
-                if(rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(enemy.getLocation())) > 2) continue;
-                if (bestEnemy == null) bestEnemy = enemy;
-                else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
-            } else {
+            if(enemy.getType() == UnitType.BABY_RAT) {
                 if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) > 2) continue;
                 if(bestEnemy.getType() == UnitType.RAT_KING) continue;
                 else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
@@ -96,42 +113,34 @@ public class Baby extends BaseRobot {
 
     public static void pickUpCheese() throws GameActionException {
         int bestDist = 9999;
-        MapLocation cheeseLoc = null;
+        nearestCheeseLoc = null;
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() == 0) continue;
             int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
             if(dist < bestDist) {
                 bestDist = dist;
-                cheeseLoc = info.getMapLocation();
+                nearestCheeseLoc = info.getMapLocation();
             }
         }
         
-        if(cheeseLoc == null) return;
+        if(nearestCheeseLoc == null) return;
 
-        if(rc.canPickUpCheese(cheeseLoc)) {
-            rc.pickUpCheese(cheeseLoc);
-        } else {
-            BabyPathing.pathTo(cheeseLoc);
+        if(rc.canPickUpCheese(nearestCheeseLoc)) {
+            rc.pickUpCheese(nearestCheeseLoc);
         }
     }
 
-    public static void tryExplore() throws GameActionException {
-
-        // Find the best target
-
-        target = null;
-        if(rc.getRawCheese() > 50) target = nearestRatKing;
-        else if(nearestEnemyKing != null) target = nearestEnemyKing;
-        
-        
-        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
-        if(target == null || exploreTarget.equals(target) && target.distanceSquaredTo(rc.getLocation()) < 10) {
-            exploreTarget = Explore.getExploreTarget();
-            target = exploreTarget;
+    public static MapLocation getTarget() throws GameActionException {
+        if(returningHome) {
+            Debug.debugStr.append("Returing ");
+            return nearestRatKing;
         }
-        
-        
-        BabyPathing.pathTo(target);
+
+        if(nearestEnemyKing != null) return nearestEnemyKing;
+        if(nearestCheeseLoc != null) return nearestCheeseLoc;
+
+        // No target, return explore target
+        return Explore.getExploreTarget();
     }
 
     public static void pullComms() throws GameActionException {

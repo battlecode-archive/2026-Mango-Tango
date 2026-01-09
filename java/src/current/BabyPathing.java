@@ -628,9 +628,6 @@ public class BabyPathing extends BaseRobot {
 
         MapLocation bestLoc = rc.getLocation().add(bestDir);
 
-
-
-
         if(canMoveNow(bestDir)) {
             move(bestDir);
             return;
