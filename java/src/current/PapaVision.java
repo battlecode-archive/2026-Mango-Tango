@@ -10992,14 +10992,18 @@ public class PapaVision extends BaseRobot {
         }
         if(val < 1000000 && bestDir != null) return bestDir;
 
+        //return null;
+        
         // BFS did not reach destination, so try to estimate it
         int bestScore = 1000000;
         int score = 0;
+        MapLocation bestEstLoc = null;
         if (value60 < 1000000) { // BFS has found path here
             int dist60 = loc60.distanceSquaredTo(target);
             if (dist60 < bestScore) {
                 bestScore = dist60;
                 bestDir = dir60;
+                bestEstLoc = loc60;;
             }
         }
         
@@ -11008,6 +11012,7 @@ public class PapaVision extends BaseRobot {
             if (dist49 < bestScore) {
                 bestScore = dist49;
                 bestDir = dir49;
+                bestEstLoc = loc49;;
             }
         }
         
@@ -11016,6 +11021,7 @@ public class PapaVision extends BaseRobot {
             if (dist59 < bestScore) {
                 bestScore = dist59;
                 bestDir = dir59;
+                bestEstLoc = loc59;;
             }
         }
         
@@ -11024,6 +11030,7 @@ public class PapaVision extends BaseRobot {
             if (dist61 < bestScore) {
                 bestScore = dist61;
                 bestDir = dir61;
+                bestEstLoc = loc61;;
             }
         }
         
@@ -11032,6 +11039,7 @@ public class PapaVision extends BaseRobot {
             if (dist71 < bestScore) {
                 bestScore = dist71;
                 bestDir = dir71;
+                bestEstLoc = loc71;;
             }
         }
         
@@ -11040,6 +11048,7 @@ public class PapaVision extends BaseRobot {
             if (dist48 < bestScore) {
                 bestScore = dist48;
                 bestDir = dir48;
+                bestEstLoc = loc48;;
             }
         }
         
@@ -11048,6 +11057,7 @@ public class PapaVision extends BaseRobot {
             if (dist50 < bestScore) {
                 bestScore = dist50;
                 bestDir = dir50;
+                bestEstLoc = loc50;;
             }
         }
         
@@ -11056,6 +11066,7 @@ public class PapaVision extends BaseRobot {
             if (dist70 < bestScore) {
                 bestScore = dist70;
                 bestDir = dir70;
+                bestEstLoc = loc70;;
             }
         }
         
@@ -11064,6 +11075,7 @@ public class PapaVision extends BaseRobot {
             if (dist72 < bestScore) {
                 bestScore = dist72;
                 bestDir = dir72;
+                bestEstLoc = loc72;;
             }
         }
         
@@ -11072,6 +11084,7 @@ public class PapaVision extends BaseRobot {
             if (dist38 < bestScore) {
                 bestScore = dist38;
                 bestDir = dir38;
+                bestEstLoc = loc38;;
             }
         }
         
@@ -11080,6 +11093,7 @@ public class PapaVision extends BaseRobot {
             if (dist58 < bestScore) {
                 bestScore = dist58;
                 bestDir = dir58;
+                bestEstLoc = loc58;;
             }
         }
         
@@ -11088,6 +11102,7 @@ public class PapaVision extends BaseRobot {
             if (dist62 < bestScore) {
                 bestScore = dist62;
                 bestDir = dir62;
+                bestEstLoc = loc62;;
             }
         }
         
@@ -11096,6 +11111,7 @@ public class PapaVision extends BaseRobot {
             if (dist82 < bestScore) {
                 bestScore = dist82;
                 bestDir = dir82;
+                bestEstLoc = loc82;;
             }
         }
         
@@ -11104,6 +11120,7 @@ public class PapaVision extends BaseRobot {
             if (dist37 < bestScore) {
                 bestScore = dist37;
                 bestDir = dir37;
+                bestEstLoc = loc37;;
             }
         }
         
@@ -11112,6 +11129,7 @@ public class PapaVision extends BaseRobot {
             if (dist39 < bestScore) {
                 bestScore = dist39;
                 bestDir = dir39;
+                bestEstLoc = loc39;;
             }
         }
         
@@ -11120,6 +11138,7 @@ public class PapaVision extends BaseRobot {
             if (dist47 < bestScore) {
                 bestScore = dist47;
                 bestDir = dir47;
+                bestEstLoc = loc47;;
             }
         }
         
@@ -11128,6 +11147,7 @@ public class PapaVision extends BaseRobot {
             if (dist51 < bestScore) {
                 bestScore = dist51;
                 bestDir = dir51;
+                bestEstLoc = loc51;;
             }
         }
         
@@ -11136,6 +11156,7 @@ public class PapaVision extends BaseRobot {
             if (dist69 < bestScore) {
                 bestScore = dist69;
                 bestDir = dir69;
+                bestEstLoc = loc69;;
             }
         }
         
@@ -11144,6 +11165,7 @@ public class PapaVision extends BaseRobot {
             if (dist73 < bestScore) {
                 bestScore = dist73;
                 bestDir = dir73;
+                bestEstLoc = loc73;;
             }
         }
         
@@ -11152,6 +11174,7 @@ public class PapaVision extends BaseRobot {
             if (dist81 < bestScore) {
                 bestScore = dist81;
                 bestDir = dir81;
+                bestEstLoc = loc81;;
             }
         }
         
@@ -11160,6 +11183,7 @@ public class PapaVision extends BaseRobot {
             if (dist83 < bestScore) {
                 bestScore = dist83;
                 bestDir = dir83;
+                bestEstLoc = loc83;;
             }
         }
         
@@ -11168,6 +11192,7 @@ public class PapaVision extends BaseRobot {
             if (dist36 < bestScore) {
                 bestScore = dist36;
                 bestDir = dir36;
+                bestEstLoc = loc36;;
             }
         }
         
@@ -11176,6 +11201,7 @@ public class PapaVision extends BaseRobot {
             if (dist40 < bestScore) {
                 bestScore = dist40;
                 bestDir = dir40;
+                bestEstLoc = loc40;;
             }
         }
         
@@ -11184,6 +11210,7 @@ public class PapaVision extends BaseRobot {
             if (dist80 < bestScore) {
                 bestScore = dist80;
                 bestDir = dir80;
+                bestEstLoc = loc80;;
             }
         }
         
@@ -11192,6 +11219,7 @@ public class PapaVision extends BaseRobot {
             if (dist84 < bestScore) {
                 bestScore = dist84;
                 bestDir = dir84;
+                bestEstLoc = loc84;;
             }
         }
         
@@ -11200,6 +11228,7 @@ public class PapaVision extends BaseRobot {
             if (dist27 < bestScore) {
                 bestScore = dist27;
                 bestDir = dir27;
+                bestEstLoc = loc27;;
             }
         }
         
@@ -11208,6 +11237,7 @@ public class PapaVision extends BaseRobot {
             if (dist57 < bestScore) {
                 bestScore = dist57;
                 bestDir = dir57;
+                bestEstLoc = loc57;;
             }
         }
         
@@ -11216,6 +11246,7 @@ public class PapaVision extends BaseRobot {
             if (dist63 < bestScore) {
                 bestScore = dist63;
                 bestDir = dir63;
+                bestEstLoc = loc63;;
             }
         }
         
@@ -11224,6 +11255,7 @@ public class PapaVision extends BaseRobot {
             if (dist93 < bestScore) {
                 bestScore = dist93;
                 bestDir = dir93;
+                bestEstLoc = loc93;;
             }
         }
         
@@ -11232,6 +11264,7 @@ public class PapaVision extends BaseRobot {
             if (dist26 < bestScore) {
                 bestScore = dist26;
                 bestDir = dir26;
+                bestEstLoc = loc26;;
             }
         }
         
@@ -11240,6 +11273,7 @@ public class PapaVision extends BaseRobot {
             if (dist28 < bestScore) {
                 bestScore = dist28;
                 bestDir = dir28;
+                bestEstLoc = loc28;;
             }
         }
         
@@ -11248,6 +11282,7 @@ public class PapaVision extends BaseRobot {
             if (dist46 < bestScore) {
                 bestScore = dist46;
                 bestDir = dir46;
+                bestEstLoc = loc46;;
             }
         }
         
@@ -11256,6 +11291,7 @@ public class PapaVision extends BaseRobot {
             if (dist52 < bestScore) {
                 bestScore = dist52;
                 bestDir = dir52;
+                bestEstLoc = loc52;;
             }
         }
         
@@ -11264,6 +11300,7 @@ public class PapaVision extends BaseRobot {
             if (dist68 < bestScore) {
                 bestScore = dist68;
                 bestDir = dir68;
+                bestEstLoc = loc68;;
             }
         }
         
@@ -11272,6 +11309,7 @@ public class PapaVision extends BaseRobot {
             if (dist74 < bestScore) {
                 bestScore = dist74;
                 bestDir = dir74;
+                bestEstLoc = loc74;;
             }
         }
         
@@ -11280,6 +11318,7 @@ public class PapaVision extends BaseRobot {
             if (dist92 < bestScore) {
                 bestScore = dist92;
                 bestDir = dir92;
+                bestEstLoc = loc92;;
             }
         }
         
@@ -11288,6 +11327,7 @@ public class PapaVision extends BaseRobot {
             if (dist94 < bestScore) {
                 bestScore = dist94;
                 bestDir = dir94;
+                bestEstLoc = loc94;;
             }
         }
         
@@ -11296,6 +11336,7 @@ public class PapaVision extends BaseRobot {
             if (dist25 < bestScore) {
                 bestScore = dist25;
                 bestDir = dir25;
+                bestEstLoc = loc25;;
             }
         }
         
@@ -11304,6 +11345,7 @@ public class PapaVision extends BaseRobot {
             if (dist29 < bestScore) {
                 bestScore = dist29;
                 bestDir = dir29;
+                bestEstLoc = loc29;;
             }
         }
         
@@ -11312,6 +11354,7 @@ public class PapaVision extends BaseRobot {
             if (dist35 < bestScore) {
                 bestScore = dist35;
                 bestDir = dir35;
+                bestEstLoc = loc35;;
             }
         }
         
@@ -11320,6 +11363,7 @@ public class PapaVision extends BaseRobot {
             if (dist41 < bestScore) {
                 bestScore = dist41;
                 bestDir = dir41;
+                bestEstLoc = loc41;;
             }
         }
         
@@ -11328,6 +11372,7 @@ public class PapaVision extends BaseRobot {
             if (dist79 < bestScore) {
                 bestScore = dist79;
                 bestDir = dir79;
+                bestEstLoc = loc79;;
             }
         }
         
@@ -11336,6 +11381,7 @@ public class PapaVision extends BaseRobot {
             if (dist85 < bestScore) {
                 bestScore = dist85;
                 bestDir = dir85;
+                bestEstLoc = loc85;;
             }
         }
         
@@ -11344,6 +11390,7 @@ public class PapaVision extends BaseRobot {
             if (dist91 < bestScore) {
                 bestScore = dist91;
                 bestDir = dir91;
+                bestEstLoc = loc91;;
             }
         }
         
@@ -11352,6 +11399,7 @@ public class PapaVision extends BaseRobot {
             if (dist95 < bestScore) {
                 bestScore = dist95;
                 bestDir = dir95;
+                bestEstLoc = loc95;;
             }
         }
         
@@ -11360,6 +11408,7 @@ public class PapaVision extends BaseRobot {
             if (dist16 < bestScore) {
                 bestScore = dist16;
                 bestDir = dir16;
+                bestEstLoc = loc16;;
             }
         }
         
@@ -11368,6 +11417,7 @@ public class PapaVision extends BaseRobot {
             if (dist56 < bestScore) {
                 bestScore = dist56;
                 bestDir = dir56;
+                bestEstLoc = loc56;;
             }
         }
         
@@ -11376,6 +11426,7 @@ public class PapaVision extends BaseRobot {
             if (dist64 < bestScore) {
                 bestScore = dist64;
                 bestDir = dir64;
+                bestEstLoc = loc64;;
             }
         }
         
@@ -11384,6 +11435,7 @@ public class PapaVision extends BaseRobot {
             if (dist104 < bestScore) {
                 bestScore = dist104;
                 bestDir = dir104;
+                bestEstLoc = loc104;;
             }
         }
         
@@ -11392,6 +11444,7 @@ public class PapaVision extends BaseRobot {
             if (dist15 < bestScore) {
                 bestScore = dist15;
                 bestDir = dir15;
+                bestEstLoc = loc15;;
             }
         }
         
@@ -11400,6 +11453,7 @@ public class PapaVision extends BaseRobot {
             if (dist17 < bestScore) {
                 bestScore = dist17;
                 bestDir = dir17;
+                bestEstLoc = loc17;;
             }
         }
         
@@ -11408,6 +11462,7 @@ public class PapaVision extends BaseRobot {
             if (dist45 < bestScore) {
                 bestScore = dist45;
                 bestDir = dir45;
+                bestEstLoc = loc45;;
             }
         }
         
@@ -11416,6 +11471,7 @@ public class PapaVision extends BaseRobot {
             if (dist53 < bestScore) {
                 bestScore = dist53;
                 bestDir = dir53;
+                bestEstLoc = loc53;;
             }
         }
         
@@ -11424,6 +11480,7 @@ public class PapaVision extends BaseRobot {
             if (dist67 < bestScore) {
                 bestScore = dist67;
                 bestDir = dir67;
+                bestEstLoc = loc67;;
             }
         }
         
@@ -11432,6 +11489,7 @@ public class PapaVision extends BaseRobot {
             if (dist75 < bestScore) {
                 bestScore = dist75;
                 bestDir = dir75;
+                bestEstLoc = loc75;;
             }
         }
         
@@ -11440,6 +11498,7 @@ public class PapaVision extends BaseRobot {
             if (dist103 < bestScore) {
                 bestScore = dist103;
                 bestDir = dir103;
+                bestEstLoc = loc103;;
             }
         }
         
@@ -11448,6 +11507,7 @@ public class PapaVision extends BaseRobot {
             if (dist105 < bestScore) {
                 bestScore = dist105;
                 bestDir = dir105;
+                bestEstLoc = loc105;;
             }
         }
         
@@ -11456,6 +11516,7 @@ public class PapaVision extends BaseRobot {
             if (dist24 < bestScore) {
                 bestScore = dist24;
                 bestDir = dir24;
+                bestEstLoc = loc24;;
             }
         }
         
@@ -11464,6 +11525,7 @@ public class PapaVision extends BaseRobot {
             if (dist30 < bestScore) {
                 bestScore = dist30;
                 bestDir = dir30;
+                bestEstLoc = loc30;;
             }
         }
         
@@ -11472,6 +11534,7 @@ public class PapaVision extends BaseRobot {
             if (dist90 < bestScore) {
                 bestScore = dist90;
                 bestDir = dir90;
+                bestEstLoc = loc90;;
             }
         }
         
@@ -11480,6 +11543,7 @@ public class PapaVision extends BaseRobot {
             if (dist96 < bestScore) {
                 bestScore = dist96;
                 bestDir = dir96;
+                bestEstLoc = loc96;;
             }
         }
         
@@ -11488,6 +11552,7 @@ public class PapaVision extends BaseRobot {
             if (dist14 < bestScore) {
                 bestScore = dist14;
                 bestDir = dir14;
+                bestEstLoc = loc14;;
             }
         }
         
@@ -11496,6 +11561,7 @@ public class PapaVision extends BaseRobot {
             if (dist18 < bestScore) {
                 bestScore = dist18;
                 bestDir = dir18;
+                bestEstLoc = loc18;;
             }
         }
         
@@ -11504,6 +11570,7 @@ public class PapaVision extends BaseRobot {
             if (dist34 < bestScore) {
                 bestScore = dist34;
                 bestDir = dir34;
+                bestEstLoc = loc34;;
             }
         }
         
@@ -11512,6 +11579,7 @@ public class PapaVision extends BaseRobot {
             if (dist42 < bestScore) {
                 bestScore = dist42;
                 bestDir = dir42;
+                bestEstLoc = loc42;;
             }
         }
         
@@ -11520,6 +11588,7 @@ public class PapaVision extends BaseRobot {
             if (dist78 < bestScore) {
                 bestScore = dist78;
                 bestDir = dir78;
+                bestEstLoc = loc78;;
             }
         }
         
@@ -11528,6 +11597,7 @@ public class PapaVision extends BaseRobot {
             if (dist86 < bestScore) {
                 bestScore = dist86;
                 bestDir = dir86;
+                bestEstLoc = loc86;;
             }
         }
         
@@ -11536,6 +11606,7 @@ public class PapaVision extends BaseRobot {
             if (dist102 < bestScore) {
                 bestScore = dist102;
                 bestDir = dir102;
+                bestEstLoc = loc102;;
             }
         }
         
@@ -11544,6 +11615,7 @@ public class PapaVision extends BaseRobot {
             if (dist106 < bestScore) {
                 bestScore = dist106;
                 bestDir = dir106;
+                bestEstLoc = loc106;;
             }
         }
         
@@ -11552,6 +11624,7 @@ public class PapaVision extends BaseRobot {
             if (dist5 < bestScore) {
                 bestScore = dist5;
                 bestDir = dir5;
+                bestEstLoc = loc5;;
             }
         }
         
@@ -11560,6 +11633,7 @@ public class PapaVision extends BaseRobot {
             if (dist13 < bestScore) {
                 bestScore = dist13;
                 bestDir = dir13;
+                bestEstLoc = loc13;;
             }
         }
         
@@ -11568,6 +11642,7 @@ public class PapaVision extends BaseRobot {
             if (dist19 < bestScore) {
                 bestScore = dist19;
                 bestDir = dir19;
+                bestEstLoc = loc19;;
             }
         }
         
@@ -11576,6 +11651,7 @@ public class PapaVision extends BaseRobot {
             if (dist23 < bestScore) {
                 bestScore = dist23;
                 bestDir = dir23;
+                bestEstLoc = loc23;;
             }
         }
         
@@ -11584,6 +11660,7 @@ public class PapaVision extends BaseRobot {
             if (dist31 < bestScore) {
                 bestScore = dist31;
                 bestDir = dir31;
+                bestEstLoc = loc31;;
             }
         }
         
@@ -11592,6 +11669,7 @@ public class PapaVision extends BaseRobot {
             if (dist55 < bestScore) {
                 bestScore = dist55;
                 bestDir = dir55;
+                bestEstLoc = loc55;;
             }
         }
         
@@ -11600,6 +11678,7 @@ public class PapaVision extends BaseRobot {
             if (dist65 < bestScore) {
                 bestScore = dist65;
                 bestDir = dir65;
+                bestEstLoc = loc65;;
             }
         }
         
@@ -11608,6 +11687,7 @@ public class PapaVision extends BaseRobot {
             if (dist89 < bestScore) {
                 bestScore = dist89;
                 bestDir = dir89;
+                bestEstLoc = loc89;;
             }
         }
         
@@ -11616,6 +11696,7 @@ public class PapaVision extends BaseRobot {
             if (dist97 < bestScore) {
                 bestScore = dist97;
                 bestDir = dir97;
+                bestEstLoc = loc97;;
             }
         }
         
@@ -11624,6 +11705,7 @@ public class PapaVision extends BaseRobot {
             if (dist101 < bestScore) {
                 bestScore = dist101;
                 bestDir = dir101;
+                bestEstLoc = loc101;;
             }
         }
         
@@ -11632,6 +11714,7 @@ public class PapaVision extends BaseRobot {
             if (dist107 < bestScore) {
                 bestScore = dist107;
                 bestDir = dir107;
+                bestEstLoc = loc107;;
             }
         }
         
@@ -11640,11 +11723,319 @@ public class PapaVision extends BaseRobot {
             if (dist115 < bestScore) {
                 bestScore = dist115;
                 bestDir = dir115;
+                bestEstLoc = loc115;;
             }
         }
         
-        if(bestDir != null) rc.setIndicatorDot(rc.getLocation().add(bestDir), 255,255,0);
+        if(bestDir != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
         return bestDir;
+    }
+
+    public static int getBFSValue(MapLocation target) throws GameActionException {        
+        int dx = target.x - rc.getLocation().x;
+        int dy = target.y - rc.getLocation().y;
+
+        switch(dx) {
+        case -5:
+            switch(dy) {
+            case -5: 
+                    return value110;
+            case -4: 
+                    return value99;
+            case -3: 
+                    return value88;
+            case -2: 
+                    return value77;
+            case -1: 
+                    return value66;
+            case 0: 
+                    return value55;
+            case 1: 
+                    return value44;
+            case 2: 
+                    return value33;
+            case 3: 
+                    return value22;
+            case 4: 
+                    return value11;
+            case 5: 
+                    return value0;
+            
+            }
+            break;
+        case -4:
+            switch(dy) {
+            case -5: 
+                    return value111;
+            case -4: 
+                    return value100;
+            case -3: 
+                    return value89;
+            case -2: 
+                    return value78;
+            case -1: 
+                    return value67;
+            case 0: 
+                    return value56;
+            case 1: 
+                    return value45;
+            case 2: 
+                    return value34;
+            case 3: 
+                    return value23;
+            case 4: 
+                    return value12;
+            case 5: 
+                    return value1;
+            
+            }
+            break;
+        case -3:
+            switch(dy) {
+            case -5: 
+                    return value112;
+            case -4: 
+                    return value101;
+            case -3: 
+                    return value90;
+            case -2: 
+                    return value79;
+            case -1: 
+                    return value68;
+            case 0: 
+                    return value57;
+            case 1: 
+                    return value46;
+            case 2: 
+                    return value35;
+            case 3: 
+                    return value24;
+            case 4: 
+                    return value13;
+            case 5: 
+                    return value2;
+            
+            }
+            break;
+        case -2:
+            switch(dy) {
+            case -5: 
+                    return value113;
+            case -4: 
+                    return value102;
+            case -3: 
+                    return value91;
+            case -2: 
+                    return value80;
+            case -1: 
+                    return value69;
+            case 0: 
+                    return value58;
+            case 1: 
+                    return value47;
+            case 2: 
+                    return value36;
+            case 3: 
+                    return value25;
+            case 4: 
+                    return value14;
+            case 5: 
+                    return value3;
+            
+            }
+            break;
+        case -1:
+            switch(dy) {
+            case -5: 
+                    return value114;
+            case -4: 
+                    return value103;
+            case -3: 
+                    return value92;
+            case -2: 
+                    return value81;
+            case -1: 
+                    return value70;
+            case 0: 
+                    return value59;
+            case 1: 
+                    return value48;
+            case 2: 
+                    return value37;
+            case 3: 
+                    return value26;
+            case 4: 
+                    return value15;
+            case 5: 
+                    return value4;
+            
+            }
+            break;
+        case 0:
+            switch(dy) {
+            case -5: 
+                    return value115;
+            case -4: 
+                    return value104;
+            case -3: 
+                    return value93;
+            case -2: 
+                    return value82;
+            case -1: 
+                    return value71;
+            case 0: 
+                    return value60;
+            case 1: 
+                    return value49;
+            case 2: 
+                    return value38;
+            case 3: 
+                    return value27;
+            case 4: 
+                    return value16;
+            case 5: 
+                    return value5;
+            
+            }
+            break;
+        case 1:
+            switch(dy) {
+            case -5: 
+                    return value116;
+            case -4: 
+                    return value105;
+            case -3: 
+                    return value94;
+            case -2: 
+                    return value83;
+            case -1: 
+                    return value72;
+            case 0: 
+                    return value61;
+            case 1: 
+                    return value50;
+            case 2: 
+                    return value39;
+            case 3: 
+                    return value28;
+            case 4: 
+                    return value17;
+            case 5: 
+                    return value6;
+            
+            }
+            break;
+        case 2:
+            switch(dy) {
+            case -5: 
+                    return value117;
+            case -4: 
+                    return value106;
+            case -3: 
+                    return value95;
+            case -2: 
+                    return value84;
+            case -1: 
+                    return value73;
+            case 0: 
+                    return value62;
+            case 1: 
+                    return value51;
+            case 2: 
+                    return value40;
+            case 3: 
+                    return value29;
+            case 4: 
+                    return value18;
+            case 5: 
+                    return value7;
+            
+            }
+            break;
+        case 3:
+            switch(dy) {
+            case -5: 
+                    return value118;
+            case -4: 
+                    return value107;
+            case -3: 
+                    return value96;
+            case -2: 
+                    return value85;
+            case -1: 
+                    return value74;
+            case 0: 
+                    return value63;
+            case 1: 
+                    return value52;
+            case 2: 
+                    return value41;
+            case 3: 
+                    return value30;
+            case 4: 
+                    return value19;
+            case 5: 
+                    return value8;
+            
+            }
+            break;
+        case 4:
+            switch(dy) {
+            case -5: 
+                    return value119;
+            case -4: 
+                    return value108;
+            case -3: 
+                    return value97;
+            case -2: 
+                    return value86;
+            case -1: 
+                    return value75;
+            case 0: 
+                    return value64;
+            case 1: 
+                    return value53;
+            case 2: 
+                    return value42;
+            case 3: 
+                    return value31;
+            case 4: 
+                    return value20;
+            case 5: 
+                    return value9;
+            
+            }
+            break;
+        case 5:
+            switch(dy) {
+            case -5: 
+                    return value120;
+            case -4: 
+                    return value109;
+            case -3: 
+                    return value98;
+            case -2: 
+                    return value87;
+            case -1: 
+                    return value76;
+            case 0: 
+                    return value65;
+            case 1: 
+                    return value54;
+            case 2: 
+                    return value43;
+            case 3: 
+                    return value32;
+            case 4: 
+                    return value21;
+            case 5: 
+                    return value10;
+            
+            }
+            break;
+        
+        }
+        return 1000000;
     }
 
 }

@@ -359,20 +359,44 @@ public class {{ robotName }}Vision extends BaseRobot {
         }
         if(val < {{ infty }} && bestDir != null) return bestDir;
 
+        //return null;
+        
         // BFS did not reach destination, so try to estimate it
         int bestScore = {{ infty }};
         int score = 0;
+        MapLocation bestEstLoc = null;
         {%- for key, value in visible.items() %}
         if ({{ value.value_var }} < {{ infty }}) { // BFS has found path here
             int dist{{ value.id }} = {{ value.loc_var }}.distanceSquaredTo(target);
             if (dist{{ value.id }} < bestScore) {
                 bestScore = dist{{ value.id }};
                 bestDir = {{ value.dir_var }};
+                bestEstLoc = {{ value.loc_var }};;
             }
         }
         {% endfor %}
-        if(bestDir != null) rc.setIndicatorDot(rc.getLocation().add(bestDir), 255,255,0);
+        if(bestDir != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
         return bestDir;
+    }
+
+    public static int getBFSValue(MapLocation target) throws GameActionException {        
+        int dx = target.x - rc.getLocation().x;
+        int dy = target.y - rc.getLocation().y;
+
+        switch(dx) {
+        {% for x in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%} 
+        case {{ x }}:
+            switch(dy) {
+            {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
+            {% set loc = getLocation(x,y) -%}
+                case {{ y }}: 
+                    return {{ loc.value_var }};
+            {% endfor %}
+            }
+            break;
+        {% endfor %}
+        }
+        return {{ infty }};
     }
 
 }

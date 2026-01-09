@@ -17132,14 +17132,18 @@ public class BabyVision extends BaseRobot {
         }
         if(val < 1000000 && bestDir != null) return bestDir;
 
+        //return null;
+        
         // BFS did not reach destination, so try to estimate it
         int bestScore = 1000000;
         int score = 0;
+        MapLocation bestEstLoc = null;
         if (value40 < 1000000) { // BFS has found path here
             int dist40 = loc40.distanceSquaredTo(target);
             if (dist40 < bestScore) {
                 bestScore = dist40;
                 bestDir = dir40;
+                bestEstLoc = loc40;;
             }
         }
         
@@ -17148,6 +17152,7 @@ public class BabyVision extends BaseRobot {
             if (dist31 < bestScore) {
                 bestScore = dist31;
                 bestDir = dir31;
+                bestEstLoc = loc31;;
             }
         }
         
@@ -17156,6 +17161,7 @@ public class BabyVision extends BaseRobot {
             if (dist39 < bestScore) {
                 bestScore = dist39;
                 bestDir = dir39;
+                bestEstLoc = loc39;;
             }
         }
         
@@ -17164,6 +17170,7 @@ public class BabyVision extends BaseRobot {
             if (dist41 < bestScore) {
                 bestScore = dist41;
                 bestDir = dir41;
+                bestEstLoc = loc41;;
             }
         }
         
@@ -17172,6 +17179,7 @@ public class BabyVision extends BaseRobot {
             if (dist49 < bestScore) {
                 bestScore = dist49;
                 bestDir = dir49;
+                bestEstLoc = loc49;;
             }
         }
         
@@ -17180,6 +17188,7 @@ public class BabyVision extends BaseRobot {
             if (dist30 < bestScore) {
                 bestScore = dist30;
                 bestDir = dir30;
+                bestEstLoc = loc30;;
             }
         }
         
@@ -17188,6 +17197,7 @@ public class BabyVision extends BaseRobot {
             if (dist32 < bestScore) {
                 bestScore = dist32;
                 bestDir = dir32;
+                bestEstLoc = loc32;;
             }
         }
         
@@ -17196,6 +17206,7 @@ public class BabyVision extends BaseRobot {
             if (dist48 < bestScore) {
                 bestScore = dist48;
                 bestDir = dir48;
+                bestEstLoc = loc48;;
             }
         }
         
@@ -17204,6 +17215,7 @@ public class BabyVision extends BaseRobot {
             if (dist50 < bestScore) {
                 bestScore = dist50;
                 bestDir = dir50;
+                bestEstLoc = loc50;;
             }
         }
         
@@ -17212,6 +17224,7 @@ public class BabyVision extends BaseRobot {
             if (dist22 < bestScore) {
                 bestScore = dist22;
                 bestDir = dir22;
+                bestEstLoc = loc22;;
             }
         }
         
@@ -17220,6 +17233,7 @@ public class BabyVision extends BaseRobot {
             if (dist38 < bestScore) {
                 bestScore = dist38;
                 bestDir = dir38;
+                bestEstLoc = loc38;;
             }
         }
         
@@ -17228,6 +17242,7 @@ public class BabyVision extends BaseRobot {
             if (dist42 < bestScore) {
                 bestScore = dist42;
                 bestDir = dir42;
+                bestEstLoc = loc42;;
             }
         }
         
@@ -17236,6 +17251,7 @@ public class BabyVision extends BaseRobot {
             if (dist58 < bestScore) {
                 bestScore = dist58;
                 bestDir = dir58;
+                bestEstLoc = loc58;;
             }
         }
         
@@ -17244,6 +17260,7 @@ public class BabyVision extends BaseRobot {
             if (dist21 < bestScore) {
                 bestScore = dist21;
                 bestDir = dir21;
+                bestEstLoc = loc21;;
             }
         }
         
@@ -17252,6 +17269,7 @@ public class BabyVision extends BaseRobot {
             if (dist23 < bestScore) {
                 bestScore = dist23;
                 bestDir = dir23;
+                bestEstLoc = loc23;;
             }
         }
         
@@ -17260,6 +17278,7 @@ public class BabyVision extends BaseRobot {
             if (dist29 < bestScore) {
                 bestScore = dist29;
                 bestDir = dir29;
+                bestEstLoc = loc29;;
             }
         }
         
@@ -17268,6 +17287,7 @@ public class BabyVision extends BaseRobot {
             if (dist33 < bestScore) {
                 bestScore = dist33;
                 bestDir = dir33;
+                bestEstLoc = loc33;;
             }
         }
         
@@ -17276,6 +17296,7 @@ public class BabyVision extends BaseRobot {
             if (dist47 < bestScore) {
                 bestScore = dist47;
                 bestDir = dir47;
+                bestEstLoc = loc47;;
             }
         }
         
@@ -17284,6 +17305,7 @@ public class BabyVision extends BaseRobot {
             if (dist51 < bestScore) {
                 bestScore = dist51;
                 bestDir = dir51;
+                bestEstLoc = loc51;;
             }
         }
         
@@ -17292,6 +17314,7 @@ public class BabyVision extends BaseRobot {
             if (dist57 < bestScore) {
                 bestScore = dist57;
                 bestDir = dir57;
+                bestEstLoc = loc57;;
             }
         }
         
@@ -17300,6 +17323,7 @@ public class BabyVision extends BaseRobot {
             if (dist59 < bestScore) {
                 bestScore = dist59;
                 bestDir = dir59;
+                bestEstLoc = loc59;;
             }
         }
         
@@ -17308,6 +17332,7 @@ public class BabyVision extends BaseRobot {
             if (dist20 < bestScore) {
                 bestScore = dist20;
                 bestDir = dir20;
+                bestEstLoc = loc20;;
             }
         }
         
@@ -17316,6 +17341,7 @@ public class BabyVision extends BaseRobot {
             if (dist24 < bestScore) {
                 bestScore = dist24;
                 bestDir = dir24;
+                bestEstLoc = loc24;;
             }
         }
         
@@ -17324,6 +17350,7 @@ public class BabyVision extends BaseRobot {
             if (dist56 < bestScore) {
                 bestScore = dist56;
                 bestDir = dir56;
+                bestEstLoc = loc56;;
             }
         }
         
@@ -17332,6 +17359,7 @@ public class BabyVision extends BaseRobot {
             if (dist60 < bestScore) {
                 bestScore = dist60;
                 bestDir = dir60;
+                bestEstLoc = loc60;;
             }
         }
         
@@ -17340,6 +17368,7 @@ public class BabyVision extends BaseRobot {
             if (dist13 < bestScore) {
                 bestScore = dist13;
                 bestDir = dir13;
+                bestEstLoc = loc13;;
             }
         }
         
@@ -17348,6 +17377,7 @@ public class BabyVision extends BaseRobot {
             if (dist37 < bestScore) {
                 bestScore = dist37;
                 bestDir = dir37;
+                bestEstLoc = loc37;;
             }
         }
         
@@ -17356,6 +17386,7 @@ public class BabyVision extends BaseRobot {
             if (dist43 < bestScore) {
                 bestScore = dist43;
                 bestDir = dir43;
+                bestEstLoc = loc43;;
             }
         }
         
@@ -17364,6 +17395,7 @@ public class BabyVision extends BaseRobot {
             if (dist67 < bestScore) {
                 bestScore = dist67;
                 bestDir = dir67;
+                bestEstLoc = loc67;;
             }
         }
         
@@ -17372,6 +17404,7 @@ public class BabyVision extends BaseRobot {
             if (dist12 < bestScore) {
                 bestScore = dist12;
                 bestDir = dir12;
+                bestEstLoc = loc12;;
             }
         }
         
@@ -17380,6 +17413,7 @@ public class BabyVision extends BaseRobot {
             if (dist14 < bestScore) {
                 bestScore = dist14;
                 bestDir = dir14;
+                bestEstLoc = loc14;;
             }
         }
         
@@ -17388,6 +17422,7 @@ public class BabyVision extends BaseRobot {
             if (dist28 < bestScore) {
                 bestScore = dist28;
                 bestDir = dir28;
+                bestEstLoc = loc28;;
             }
         }
         
@@ -17396,6 +17431,7 @@ public class BabyVision extends BaseRobot {
             if (dist34 < bestScore) {
                 bestScore = dist34;
                 bestDir = dir34;
+                bestEstLoc = loc34;;
             }
         }
         
@@ -17404,6 +17440,7 @@ public class BabyVision extends BaseRobot {
             if (dist46 < bestScore) {
                 bestScore = dist46;
                 bestDir = dir46;
+                bestEstLoc = loc46;;
             }
         }
         
@@ -17412,6 +17449,7 @@ public class BabyVision extends BaseRobot {
             if (dist52 < bestScore) {
                 bestScore = dist52;
                 bestDir = dir52;
+                bestEstLoc = loc52;;
             }
         }
         
@@ -17420,6 +17458,7 @@ public class BabyVision extends BaseRobot {
             if (dist66 < bestScore) {
                 bestScore = dist66;
                 bestDir = dir66;
+                bestEstLoc = loc66;;
             }
         }
         
@@ -17428,6 +17467,7 @@ public class BabyVision extends BaseRobot {
             if (dist68 < bestScore) {
                 bestScore = dist68;
                 bestDir = dir68;
+                bestEstLoc = loc68;;
             }
         }
         
@@ -17436,6 +17476,7 @@ public class BabyVision extends BaseRobot {
             if (dist11 < bestScore) {
                 bestScore = dist11;
                 bestDir = dir11;
+                bestEstLoc = loc11;;
             }
         }
         
@@ -17444,6 +17485,7 @@ public class BabyVision extends BaseRobot {
             if (dist15 < bestScore) {
                 bestScore = dist15;
                 bestDir = dir15;
+                bestEstLoc = loc15;;
             }
         }
         
@@ -17452,6 +17494,7 @@ public class BabyVision extends BaseRobot {
             if (dist19 < bestScore) {
                 bestScore = dist19;
                 bestDir = dir19;
+                bestEstLoc = loc19;;
             }
         }
         
@@ -17460,6 +17503,7 @@ public class BabyVision extends BaseRobot {
             if (dist25 < bestScore) {
                 bestScore = dist25;
                 bestDir = dir25;
+                bestEstLoc = loc25;;
             }
         }
         
@@ -17468,6 +17512,7 @@ public class BabyVision extends BaseRobot {
             if (dist55 < bestScore) {
                 bestScore = dist55;
                 bestDir = dir55;
+                bestEstLoc = loc55;;
             }
         }
         
@@ -17476,6 +17521,7 @@ public class BabyVision extends BaseRobot {
             if (dist61 < bestScore) {
                 bestScore = dist61;
                 bestDir = dir61;
+                bestEstLoc = loc61;;
             }
         }
         
@@ -17484,6 +17530,7 @@ public class BabyVision extends BaseRobot {
             if (dist65 < bestScore) {
                 bestScore = dist65;
                 bestDir = dir65;
+                bestEstLoc = loc65;;
             }
         }
         
@@ -17492,6 +17539,7 @@ public class BabyVision extends BaseRobot {
             if (dist69 < bestScore) {
                 bestScore = dist69;
                 bestDir = dir69;
+                bestEstLoc = loc69;;
             }
         }
         
@@ -17500,6 +17548,7 @@ public class BabyVision extends BaseRobot {
             if (dist4 < bestScore) {
                 bestScore = dist4;
                 bestDir = dir4;
+                bestEstLoc = loc4;;
             }
         }
         
@@ -17508,6 +17557,7 @@ public class BabyVision extends BaseRobot {
             if (dist36 < bestScore) {
                 bestScore = dist36;
                 bestDir = dir36;
+                bestEstLoc = loc36;;
             }
         }
         
@@ -17516,6 +17566,7 @@ public class BabyVision extends BaseRobot {
             if (dist44 < bestScore) {
                 bestScore = dist44;
                 bestDir = dir44;
+                bestEstLoc = loc44;;
             }
         }
         
@@ -17524,6 +17575,7 @@ public class BabyVision extends BaseRobot {
             if (dist76 < bestScore) {
                 bestScore = dist76;
                 bestDir = dir76;
+                bestEstLoc = loc76;;
             }
         }
         
@@ -17532,6 +17584,7 @@ public class BabyVision extends BaseRobot {
             if (dist3 < bestScore) {
                 bestScore = dist3;
                 bestDir = dir3;
+                bestEstLoc = loc3;;
             }
         }
         
@@ -17540,6 +17593,7 @@ public class BabyVision extends BaseRobot {
             if (dist5 < bestScore) {
                 bestScore = dist5;
                 bestDir = dir5;
+                bestEstLoc = loc5;;
             }
         }
         
@@ -17548,6 +17602,7 @@ public class BabyVision extends BaseRobot {
             if (dist27 < bestScore) {
                 bestScore = dist27;
                 bestDir = dir27;
+                bestEstLoc = loc27;;
             }
         }
         
@@ -17556,6 +17611,7 @@ public class BabyVision extends BaseRobot {
             if (dist35 < bestScore) {
                 bestScore = dist35;
                 bestDir = dir35;
+                bestEstLoc = loc35;;
             }
         }
         
@@ -17564,6 +17620,7 @@ public class BabyVision extends BaseRobot {
             if (dist45 < bestScore) {
                 bestScore = dist45;
                 bestDir = dir45;
+                bestEstLoc = loc45;;
             }
         }
         
@@ -17572,6 +17629,7 @@ public class BabyVision extends BaseRobot {
             if (dist53 < bestScore) {
                 bestScore = dist53;
                 bestDir = dir53;
+                bestEstLoc = loc53;;
             }
         }
         
@@ -17580,6 +17638,7 @@ public class BabyVision extends BaseRobot {
             if (dist75 < bestScore) {
                 bestScore = dist75;
                 bestDir = dir75;
+                bestEstLoc = loc75;;
             }
         }
         
@@ -17588,6 +17647,7 @@ public class BabyVision extends BaseRobot {
             if (dist77 < bestScore) {
                 bestScore = dist77;
                 bestDir = dir77;
+                bestEstLoc = loc77;;
             }
         }
         
@@ -17596,6 +17656,7 @@ public class BabyVision extends BaseRobot {
             if (dist10 < bestScore) {
                 bestScore = dist10;
                 bestDir = dir10;
+                bestEstLoc = loc10;;
             }
         }
         
@@ -17604,6 +17665,7 @@ public class BabyVision extends BaseRobot {
             if (dist16 < bestScore) {
                 bestScore = dist16;
                 bestDir = dir16;
+                bestEstLoc = loc16;;
             }
         }
         
@@ -17612,6 +17674,7 @@ public class BabyVision extends BaseRobot {
             if (dist64 < bestScore) {
                 bestScore = dist64;
                 bestDir = dir64;
+                bestEstLoc = loc64;;
             }
         }
         
@@ -17620,6 +17683,7 @@ public class BabyVision extends BaseRobot {
             if (dist70 < bestScore) {
                 bestScore = dist70;
                 bestDir = dir70;
+                bestEstLoc = loc70;;
             }
         }
         
@@ -17628,6 +17692,7 @@ public class BabyVision extends BaseRobot {
             if (dist2 < bestScore) {
                 bestScore = dist2;
                 bestDir = dir2;
+                bestEstLoc = loc2;;
             }
         }
         
@@ -17636,6 +17701,7 @@ public class BabyVision extends BaseRobot {
             if (dist6 < bestScore) {
                 bestScore = dist6;
                 bestDir = dir6;
+                bestEstLoc = loc6;;
             }
         }
         
@@ -17644,6 +17710,7 @@ public class BabyVision extends BaseRobot {
             if (dist18 < bestScore) {
                 bestScore = dist18;
                 bestDir = dir18;
+                bestEstLoc = loc18;;
             }
         }
         
@@ -17652,6 +17719,7 @@ public class BabyVision extends BaseRobot {
             if (dist26 < bestScore) {
                 bestScore = dist26;
                 bestDir = dir26;
+                bestEstLoc = loc26;;
             }
         }
         
@@ -17660,6 +17728,7 @@ public class BabyVision extends BaseRobot {
             if (dist54 < bestScore) {
                 bestScore = dist54;
                 bestDir = dir54;
+                bestEstLoc = loc54;;
             }
         }
         
@@ -17668,6 +17737,7 @@ public class BabyVision extends BaseRobot {
             if (dist62 < bestScore) {
                 bestScore = dist62;
                 bestDir = dir62;
+                bestEstLoc = loc62;;
             }
         }
         
@@ -17676,6 +17746,7 @@ public class BabyVision extends BaseRobot {
             if (dist74 < bestScore) {
                 bestScore = dist74;
                 bestDir = dir74;
+                bestEstLoc = loc74;;
             }
         }
         
@@ -17684,11 +17755,229 @@ public class BabyVision extends BaseRobot {
             if (dist78 < bestScore) {
                 bestScore = dist78;
                 bestDir = dir78;
+                bestEstLoc = loc78;;
             }
         }
         
-        if(bestDir != null) rc.setIndicatorDot(rc.getLocation().add(bestDir), 255,255,0);
+        if(bestDir != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
         return bestDir;
+    }
+
+    public static int getBFSValue(MapLocation target) throws GameActionException {        
+        int dx = target.x - rc.getLocation().x;
+        int dy = target.y - rc.getLocation().y;
+
+        switch(dx) {
+        case -4:
+            switch(dy) {
+            case -4: 
+                    return value72;
+            case -3: 
+                    return value63;
+            case -2: 
+                    return value54;
+            case -1: 
+                    return value45;
+            case 0: 
+                    return value36;
+            case 1: 
+                    return value27;
+            case 2: 
+                    return value18;
+            case 3: 
+                    return value9;
+            case 4: 
+                    return value0;
+            
+            }
+            break;
+        case -3:
+            switch(dy) {
+            case -4: 
+                    return value73;
+            case -3: 
+                    return value64;
+            case -2: 
+                    return value55;
+            case -1: 
+                    return value46;
+            case 0: 
+                    return value37;
+            case 1: 
+                    return value28;
+            case 2: 
+                    return value19;
+            case 3: 
+                    return value10;
+            case 4: 
+                    return value1;
+            
+            }
+            break;
+        case -2:
+            switch(dy) {
+            case -4: 
+                    return value74;
+            case -3: 
+                    return value65;
+            case -2: 
+                    return value56;
+            case -1: 
+                    return value47;
+            case 0: 
+                    return value38;
+            case 1: 
+                    return value29;
+            case 2: 
+                    return value20;
+            case 3: 
+                    return value11;
+            case 4: 
+                    return value2;
+            
+            }
+            break;
+        case -1:
+            switch(dy) {
+            case -4: 
+                    return value75;
+            case -3: 
+                    return value66;
+            case -2: 
+                    return value57;
+            case -1: 
+                    return value48;
+            case 0: 
+                    return value39;
+            case 1: 
+                    return value30;
+            case 2: 
+                    return value21;
+            case 3: 
+                    return value12;
+            case 4: 
+                    return value3;
+            
+            }
+            break;
+        case 0:
+            switch(dy) {
+            case -4: 
+                    return value76;
+            case -3: 
+                    return value67;
+            case -2: 
+                    return value58;
+            case -1: 
+                    return value49;
+            case 0: 
+                    return value40;
+            case 1: 
+                    return value31;
+            case 2: 
+                    return value22;
+            case 3: 
+                    return value13;
+            case 4: 
+                    return value4;
+            
+            }
+            break;
+        case 1:
+            switch(dy) {
+            case -4: 
+                    return value77;
+            case -3: 
+                    return value68;
+            case -2: 
+                    return value59;
+            case -1: 
+                    return value50;
+            case 0: 
+                    return value41;
+            case 1: 
+                    return value32;
+            case 2: 
+                    return value23;
+            case 3: 
+                    return value14;
+            case 4: 
+                    return value5;
+            
+            }
+            break;
+        case 2:
+            switch(dy) {
+            case -4: 
+                    return value78;
+            case -3: 
+                    return value69;
+            case -2: 
+                    return value60;
+            case -1: 
+                    return value51;
+            case 0: 
+                    return value42;
+            case 1: 
+                    return value33;
+            case 2: 
+                    return value24;
+            case 3: 
+                    return value15;
+            case 4: 
+                    return value6;
+            
+            }
+            break;
+        case 3:
+            switch(dy) {
+            case -4: 
+                    return value79;
+            case -3: 
+                    return value70;
+            case -2: 
+                    return value61;
+            case -1: 
+                    return value52;
+            case 0: 
+                    return value43;
+            case 1: 
+                    return value34;
+            case 2: 
+                    return value25;
+            case 3: 
+                    return value16;
+            case 4: 
+                    return value7;
+            
+            }
+            break;
+        case 4:
+            switch(dy) {
+            case -4: 
+                    return value80;
+            case -3: 
+                    return value71;
+            case -2: 
+                    return value62;
+            case -1: 
+                    return value53;
+            case 0: 
+                    return value44;
+            case 1: 
+                    return value35;
+            case 2: 
+                    return value26;
+            case 3: 
+                    return value17;
+            case 4: 
+                    return value8;
+            
+            }
+            break;
+        
+        }
+        return 1000000;
     }
 
 }

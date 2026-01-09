@@ -455,6 +455,17 @@ def main():
         'Direction.CENTER'
     ]
 
+    env.globals['moveDirections'] = [
+        'Direction.NORTH',
+        'Direction.NORTHEAST',
+        'Direction.EAST',
+        'Direction.SOUTHEAST',
+        'Direction.SOUTH',
+        'Direction.SOUTHWEST',
+        'Direction.WEST',
+        'Direction.NORTHWEST'
+    ]
+
     env.globals['shortDirections'] = shortDirections
 
 

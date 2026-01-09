@@ -16,7 +16,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
     public static MapLocation myloc;
     public static boolean shouldBug = false;
     public static boolean doneSimulating = false;
-
+    public static int stuckCnt;
     
     public static int pathLength = 0;
     {% for i in range(MAX_PATH_BACKUP) -%}
@@ -28,11 +28,13 @@ public class {{ robotName }}Pathing extends BaseRobot {
     public static MapLocation currentBugPosition = null;
     public static Direction currentBugDirection = null;
     
+    private static FastLocSet visistedLocs = new FastLocSet();
 
     public static void pathTo(MapLocation target) throws GameActionException {
         if (!rc.isMovementReady()) return;
 
         rc.setIndicatorDot(target, 200,0,0);
+
         // Exit early in simple cases
         myloc = rc.getLocation();
         if (myloc.equals(target)) return;
@@ -40,9 +42,30 @@ public class {{ robotName }}Pathing extends BaseRobot {
             if (rc.canMove(myloc.directionTo(target))) {
                 rc.move(myloc.directionTo(target));
             }
+            if(rc.canTurn()) rc.turn(myloc.directionTo(target));
             return;
         }
-        if(currentTarget == null || !target.equals(currentTarget)) {
+
+        // Detect when we are stuck
+        if (visistedLocs.contains(rc.getLocation())) {
+            stuckCnt++;
+        } else {
+            stuckCnt = 0;
+            visistedLocs.add(rc.getLocation());
+        }
+
+        if(stuckCnt > 6) {
+            resetPathing(target);
+            randomMove();
+            stuckCnt = 0;
+            //visistedLocs.clear();
+            //resetPathing(target);
+            Debug.debugStr.append("Stuck");
+            return;
+        }
+
+        // Reset target if it changed too much
+        if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
             resetPathing(target);
         } else {
             setCurrentPosition();
@@ -54,7 +77,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
         bugLoop: {
             {% for i in range(5) %}
             //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (doneSimulating || currentBugPosition.equals(target) || ({{ robotName }}Vision.getBFSValue(currentBugPosition) >= {{ infty }})) break bugLoop;
             if (shouldBug) {
                 bug();
                 Debug.debugStr.append("Bug");
@@ -68,21 +91,35 @@ public class {{ robotName }}Pathing extends BaseRobot {
 
         rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
-        if(currentBugPosition.equals(rc.getLocation())) return;
+        
+        
+
+        // Not really the best way to solve this
+        //if(currentBugPosition.equals(rc.getLocation())) return;
+        /*if(currentBugPosition.equals(rc.getLocation())) {
+            resetPathing(currentTarget);
+            return;
+        }*/
 
         // Finally get the best direction from semi-BFS (greedy select nearest bfs)
         Direction bestDir = {{ robotName }}Vision.getBFSDir(currentBugPosition);
-
+        
 
         if(bestDir == null) {
+            //resetPathing(target);
             // If we know very little about bestLoc we should look at it
             bestDir = rc.getLocation().directionTo(currentBugPosition);
             if(rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
-        } else {
-            
         }
-        if(bestDir == Direction.CENTER) return;
 
+        // Better to move random direction than to stand still as we could be blocking tight corridor
+        //if(bestDir == Direction.CENTER) return;
+        if(bestDir == Direction.CENTER) {
+            randomMove();
+            return;
+            //bestDir = Direction.allDirections()[FastMath.rand8()];
+        }
+        
 
         MapLocation bestLoc = rc.getLocation().add(bestDir);
 
@@ -176,7 +213,9 @@ public class {{ robotName }}Pathing extends BaseRobot {
         } else {
             bestBugDist = currentBugPosition.distanceSquaredTo(currentTarget);
             currentBugDirection = currentBugPosition.directionTo(currentTarget);
-            assert(!currentBugDirection.equals(Direction.CENTER));
+
+
+            //assert(!currentBugDirection.equals(Direction.CENTER));
             shouldBug = true;
             return;
         }
@@ -307,7 +346,9 @@ public class {{ robotName }}Pathing extends BaseRobot {
             return (mi.isPassable() || mi.isDirt() || loc.equals(currentTarget));
         } else {
             if(rc.getLocation().isAdjacentTo(loc)) return rc.canMove(rc.getLocation().directionTo(loc));
-            if(!BabyVision.isWall(loc) && BabyVision.isSeen(loc)) rc.setIndicatorDot(loc, 0, 0, 255);
+            rc.setIndicatorDot(loc, 0, 0, 255);
+            //return !BabyVision.isWall(loc) && BabyVision.isSeen(loc) && {{ robotName }}Vision.getBFSDir(currentBugPosition) != null;
+            //if(!BabyVision.isWall(loc) && BabyVision.isSeen(loc)) rc.setIndicatorDot(loc, 0, 0, 255);
             return !BabyVision.isWall(loc) && BabyVision.isSeen(loc);
         }
         {% else %}
@@ -349,6 +390,28 @@ public class {{ robotName }}Pathing extends BaseRobot {
         // TODO: Remove one dirt block
         return rc.canMove(dir);
         {% endif %}
+    }
+
+    // Make random move
+    public static void randomMove() throws GameActionException {
+        Direction chosen = null;
+        int seen = 0;
+        // Reservoir sampling
+        {% for dir in moveDirections %}
+
+        if (rc.canMove({{ dir }})) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = {{ dir }};
+            }
+        }
+        {% endfor %}
+        if (chosen != null) {
+            if(rc.canTurn()) rc.turn(chosen);
+            rc.move(chosen);
+        }
     }
 
     public static void setCurrentPosition() {
@@ -402,5 +465,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
         useHeuristicTurnDirection = true;
         clockwise = false;
         pathLength = 0;
+        stuckCnt = 0;
+        visistedLocs.clear();
     }
 }

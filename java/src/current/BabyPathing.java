@@ -16,7 +16,7 @@ public class BabyPathing extends BaseRobot {
     public static MapLocation myloc;
     public static boolean shouldBug = false;
     public static boolean doneSimulating = false;
-
+    public static int stuckCnt;
     
     public static int pathLength = 0;
     public static MapLocation bugPath0 = null;
@@ -526,11 +526,13 @@ public class BabyPathing extends BaseRobot {
     public static MapLocation currentBugPosition = null;
     public static Direction currentBugDirection = null;
     
+    private static FastLocSet visistedLocs = new FastLocSet();
 
     public static void pathTo(MapLocation target) throws GameActionException {
         if (!rc.isMovementReady()) return;
 
         rc.setIndicatorDot(target, 200,0,0);
+
         // Exit early in simple cases
         myloc = rc.getLocation();
         if (myloc.equals(target)) return;
@@ -538,9 +540,30 @@ public class BabyPathing extends BaseRobot {
             if (rc.canMove(myloc.directionTo(target))) {
                 rc.move(myloc.directionTo(target));
             }
+            if(rc.canTurn()) rc.turn(myloc.directionTo(target));
             return;
         }
-        if(currentTarget == null || !target.equals(currentTarget)) {
+
+        // Detect when we are stuck
+        if (visistedLocs.contains(rc.getLocation())) {
+            stuckCnt++;
+        } else {
+            stuckCnt = 0;
+            visistedLocs.add(rc.getLocation());
+        }
+
+        if(stuckCnt > 6) {
+            resetPathing(target);
+            randomMove();
+            stuckCnt = 0;
+            //visistedLocs.clear();
+            //resetPathing(target);
+            Debug.debugStr.append("Stuck");
+            return;
+        }
+
+        // Reset target if it changed too much
+        if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
             resetPathing(target);
         } else {
             setCurrentPosition();
@@ -552,7 +575,7 @@ public class BabyPathing extends BaseRobot {
         bugLoop: {
             
             //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
                 Debug.debugStr.append("Bug");
@@ -563,7 +586,7 @@ public class BabyPathing extends BaseRobot {
             appendCurrentPosition();
             
             //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
                 Debug.debugStr.append("Bug");
@@ -574,7 +597,7 @@ public class BabyPathing extends BaseRobot {
             appendCurrentPosition();
             
             //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
                 Debug.debugStr.append("Bug");
@@ -585,7 +608,7 @@ public class BabyPathing extends BaseRobot {
             appendCurrentPosition();
             
             //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
                 Debug.debugStr.append("Bug");
@@ -596,7 +619,7 @@ public class BabyPathing extends BaseRobot {
             appendCurrentPosition();
             
             //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target)) break bugLoop;
+            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
                 Debug.debugStr.append("Bug");
@@ -610,21 +633,35 @@ public class BabyPathing extends BaseRobot {
 
         rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
-        if(currentBugPosition.equals(rc.getLocation())) return;
+        
+        
+
+        // Not really the best way to solve this
+        //if(currentBugPosition.equals(rc.getLocation())) return;
+        /*if(currentBugPosition.equals(rc.getLocation())) {
+            resetPathing(currentTarget);
+            return;
+        }*/
 
         // Finally get the best direction from semi-BFS (greedy select nearest bfs)
         Direction bestDir = BabyVision.getBFSDir(currentBugPosition);
-
+        
 
         if(bestDir == null) {
+            //resetPathing(target);
             // If we know very little about bestLoc we should look at it
             bestDir = rc.getLocation().directionTo(currentBugPosition);
             if(rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
-        } else {
-            
         }
-        if(bestDir == Direction.CENTER) return;
 
+        // Better to move random direction than to stand still as we could be blocking tight corridor
+        //if(bestDir == Direction.CENTER) return;
+        if(bestDir == Direction.CENTER) {
+            randomMove();
+            return;
+            //bestDir = Direction.allDirections()[FastMath.rand8()];
+        }
+        
 
         MapLocation bestLoc = rc.getLocation().add(bestDir);
 
@@ -883,7 +920,9 @@ public class BabyPathing extends BaseRobot {
         } else {
             bestBugDist = currentBugPosition.distanceSquaredTo(currentTarget);
             currentBugDirection = currentBugPosition.directionTo(currentTarget);
-            assert(!currentBugDirection.equals(Direction.CENTER));
+
+
+            //assert(!currentBugDirection.equals(Direction.CENTER));
             shouldBug = true;
             return;
         }
@@ -1337,7 +1376,9 @@ public class BabyPathing extends BaseRobot {
             return (mi.isPassable() || mi.isDirt() || loc.equals(currentTarget));
         } else {
             if(rc.getLocation().isAdjacentTo(loc)) return rc.canMove(rc.getLocation().directionTo(loc));
-            if(!BabyVision.isWall(loc) && BabyVision.isSeen(loc)) rc.setIndicatorDot(loc, 0, 0, 255);
+            rc.setIndicatorDot(loc, 0, 0, 255);
+            //return !BabyVision.isWall(loc) && BabyVision.isSeen(loc) && BabyVision.getBFSDir(currentBugPosition) != null;
+            //if(!BabyVision.isWall(loc) && BabyVision.isSeen(loc)) rc.setIndicatorDot(loc, 0, 0, 255);
             return !BabyVision.isWall(loc) && BabyVision.isSeen(loc);
         }
         
@@ -1355,6 +1396,98 @@ public class BabyPathing extends BaseRobot {
         return false;
 
         
+    }
+
+    // Make random move
+    public static void randomMove() throws GameActionException {
+        Direction chosen = null;
+        int seen = 0;
+        // Reservoir sampling
+        
+
+        if (rc.canMove(Direction.NORTH)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.NORTH;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.NORTHEAST)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.NORTHEAST;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.EAST)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.EAST;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.SOUTHEAST)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.SOUTHEAST;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.SOUTH)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.SOUTH;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.SOUTHWEST)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.SOUTHWEST;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.WEST)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.WEST;
+            }
+        }
+        
+
+        if (rc.canMove(Direction.NORTHWEST)) {
+            seen++;
+            
+            // Modulo bias here but let's ignore that
+            if ((FastMath.rand256()%seen) == 0) {
+                chosen = Direction.NORTHWEST;
+            }
+        }
+        
+        if (chosen != null) {
+            if(rc.canTurn()) rc.turn(chosen);
+            rc.move(chosen);
+        }
     }
 
     public static void setCurrentPosition() {
@@ -8885,5 +9018,7 @@ public class BabyPathing extends BaseRobot {
         useHeuristicTurnDirection = true;
         clockwise = false;
         pathLength = 0;
+        stuckCnt = 0;
+        visistedLocs.clear();
     }
 }

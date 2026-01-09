@@ -8,6 +8,7 @@ public class Baby extends BaseRobot {
     public static MapLocation nearestRatKing;
     public static MapLocation nearestCheeseLoc;
     public static boolean returningHome = false;
+    public static MapLocation target;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
@@ -45,7 +46,6 @@ Debug.addBytecodeMeasure(" BFS ");
             //if(roundNum == 20) rc.resign();
             BabyMicro.tryMicro();
 
-            //BabyVision.printBFS();
             
 
             CatManager.tryAttackKitty();
@@ -55,8 +55,9 @@ Debug.addBytecodeMeasure(" BFS ");
             tryTransferCheese();
 
 
-            
-            BabyPathing.pathTo(getTarget());
+            MapLocation newTarget = getTarget();
+            BabyPathing.pathTo(newTarget);
+            //BabyVision.printBFS();
             attackEnemyKing();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
@@ -85,7 +86,7 @@ Debug.addBytecodeMeasure(" BFS ");
         MapLocation loc = bestEnemy.getLocation();
         if(bestEnemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
         
-        rc.setIndicatorDot(loc, 255, 255, 0);
+        //rc.setIndicatorDot(loc, 255, 255, 0);
         // TODO: determine how many cheese we should spend on an attack
         if(rc.canAttack(loc)) rc.attack(loc);
     }
@@ -121,7 +122,7 @@ Debug.addBytecodeMeasure(" BFS ");
 
     public static void pickUpCheese() throws GameActionException {
         int bestDist = 9999;
-        nearestCheeseLoc = null;
+        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() == 0) continue;
             int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
