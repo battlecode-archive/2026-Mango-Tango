@@ -19,8 +19,45 @@ public class Utils extends BaseRobot {
         return loc.x * 64 + loc.y + 1;
     }
 
+
+    /*
+        Returns the part of the king which is the closest 
+    */
+    public static MapLocation getNearestKingPart(MapLocation king) throws GameActionException {
+        return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, rc.getLocation().x)), 
+        Math.min(king.y + 1, Math.max(king.y-1, rc.getLocation().y)));
+    }
+
     public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) throws GameActionException {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
+    }
+
+    static final String[] babyTable = {
+    {% for d in range(8) -%}
+        "{% for dx in range(-CAT_RADIUS, CAT_RADIUS+1) %}
+        {%- for dy in range(-CAT_RADIUS, CAT_RADIUS+1) -%}
+            {{ '1' if (dx, dy) in visibleCones[d] else '0' }}
+        {%- endfor -%}
+        {% endfor -%}",
+    {% endfor %}
+    "{% for dx in range(-CAT_RADIUS, CAT_RADIUS+1) %}
+    {%- for dy in range(-CAT_RADIUS, CAT_RADIUS+1) -%}
+        {{ '1' if (dx, dy) in visible20 else '0' }}
+    {%- endfor -%}
+    {% endfor -%}"
+    };
+
+
+    // Checks whole circle on dir = CENTER
+    public static boolean canBabySee(MapLocation baby, Direction dir, MapLocation loc) {
+        //rc.setIndicatorDot(loc, 0, 0, 255);
+        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
+        int dx = loc.x - baby.x;
+        int dy = loc.y - baby.x;
+        if(-{{ BABY_RADIUS }} > dx || dx > {{ BABY_RADIUS }}
+            || -{{ BABY_RADIUS }} > dy || dy > {{ BABY_RADIUS }}) return false;
+
+        return babyTable[dir.ordinal()].charAt((dx + {{ BABY_RADIUS }} ) * {{ BABY_VISION_WIDTH }} + (dy + {{ BABY_RADIUS }})) == '1';
     }
 }

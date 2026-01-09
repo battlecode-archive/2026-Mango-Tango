@@ -19,8 +19,43 @@ public class Utils extends BaseRobot {
         return loc.x * 64 + loc.y + 1;
     }
 
+
+    /*
+        Returns the part of the king which is the closest 
+    */
+    public static MapLocation getNearestKingPart(MapLocation king) throws GameActionException {
+        return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, rc.getLocation().x)), 
+        Math.min(king.y + 1, Math.max(king.y-1, rc.getLocation().y)));
+    }
+
     public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) throws GameActionException {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
+    }
+
+    static final String[] babyTable = {
+    "000000000000000010000000111000001111000001111000001111000000111000000010000000000",
+    "000000000000000000000000000000000000000011111000011111000011111000011110000011100",
+    "000000000000000000000000000000000000000010000000111000001111100011111110001111100",
+    "000000000000000000000000000000000000111110000111110000111110000011110000001110000",
+    "000000000010000000111000000111100000111100000111100000111000000010000000000000000",
+    "001110000011110000111110000111110000111100000000000000000000000000000000000000000",
+    "001111100011111110001111100000111000000000000000000000000000000000000000000000000",
+    "000011100000011110000011111000011111000001111000000000000000000000000000000000000",
+    
+    "001111100011111110111111111111111111111111111111111111111111111011111110001111100"
+    };
+
+
+    // Checks whole circle on dir = CENTER
+    public static boolean canBabySee(MapLocation baby, Direction dir, MapLocation loc) {
+        //rc.setIndicatorDot(loc, 0, 0, 255);
+        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
+        int dx = loc.x - baby.x;
+        int dy = loc.y - baby.x;
+        if(-4 > dx || dx > 4
+            || -4 > dy || dy > 4) return false;
+
+        return babyTable[dir.ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
     }
 }

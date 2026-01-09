@@ -9,7 +9,6 @@ public class Baby extends BaseRobot {
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
-        Explore.initExploreDirection();
     }
 
     static public void loop() throws GameActionException {
@@ -29,11 +28,17 @@ Debug.addBytecodeMeasure("Update Vision ");
 
 Debug.addBytecodeMeasure(" BFS ");
 
+            
+            run();
+            CatManager.update();
+            
+            //BabyMicro.tryMicro();
+
             //BabyVision.printBFS();
             
-            CatManager.update();
+            if(nearestEnemyKing != null) target = nearestEnemyKing;
+            tryAttackEnemy();
 
-            tryAttackEnemyKing();
             CatManager.tryAttackKitty();
 
             pickUpCheese();
@@ -43,7 +48,7 @@ Debug.addBytecodeMeasure(" BFS ");
                 tryTransferCheese();
             }
 
-            // XSquare micro
+            
 
             tryExplore();
 
@@ -60,6 +65,31 @@ Debug.addBytecodeMeasure(" BFS ");
         }
     }
 
+    public static void tryAttackEnemy() throws GameActionException {
+        if(!rc.isActionReady()) return;
+
+        // Determine best enemy to attack
+        RobotInfo bestEnemy = null;
+        for(RobotInfo enemy : enemies) {
+            if(enemy.getType() == UnitType.RAT_KING) {
+                if(rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(enemy.getLocation())) > 2) continue;
+                if (bestEnemy == null) bestEnemy = enemy;
+                else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
+            } else {
+                if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) > 2) continue;
+                if(bestEnemy.getType() == UnitType.RAT_KING) continue;
+                else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
+            }
+        }
+        if(bestEnemy == null) return;
+        
+        MapLocation loc = bestEnemy.getLocation();
+        if(bestEnemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
+        
+        rc.setIndicatorDot(loc, 255, 255, 0);
+        // TODO: determine how many cheese we should spend on an attack
+        if(rc.canAttack(loc)) rc.attack(loc);
+    }
 
     public static void tryTransferCheese() throws GameActionException {
         target = nearestRatKing;
@@ -79,11 +109,12 @@ Debug.addBytecodeMeasure(" BFS ");
                 cheeseLoc = info.getMapLocation();
             }
         }
-        if(bestDist <= 2) {
-            if(rc.canPickUpCheese(cheeseLoc)) {
-                rc.pickUpCheese(cheeseLoc);
-            }
-        } else if(cheeseLoc != null) {
+        
+        if(cheeseLoc == null) return;
+
+        if(rc.canPickUpCheese(cheeseLoc)) {
+            rc.pickUpCheese(cheeseLoc);
+        } else {
             BabyPathing.pathTo(cheeseLoc);
         }
     }

@@ -469,6 +469,9 @@ def main():
         )
 
     env.globals['CAT_RADIUS'] = CAT_QUADRANT_SIZE-1
+    env.globals['BABY_RADIUS'] = BABY_QUADRANT_SIZE-1
+    env.globals['BABY_VISION_WIDTH'] = BABY_QUADRANT_SIZE*2-1
+
     env.globals['catCones'] = catCones
 
     env.globals['prod'] = (args.prod == 'True')
@@ -511,6 +514,22 @@ def main():
         env.globals['VISION_RANGE_SQ'] = BABY_VISION_RANGE_SQ
         template = env.get_template(args.input)
         writeFile(template, args.output, "Baby")
+    elif template_name == "Utils.java.j2":
+        visibleCones = [None] * 8
+        bitmapCones = [None] * 8
+
+        visible20, bitmap20 = generateVisible(getBabyLocation, BABY_QUADRANT_SIZE, BABY_VISION_RANGE_SQ)
+        env.globals['visible20'] = visible20
+        for i, direction in enumerate(shortDirections):
+            visibleCones[i], bitmapCones[i] = generateVisibleCone(getBabyLocation,
+                BABY_QUADRANT_SIZE,
+                BABY_VISION_RANGE_SQ,
+                direction,
+                90
+            )
+        env.globals['visibleCones'] = visibleCones
+        template = env.get_template(args.input)
+        writeFile(template, args.output)
     else:
         template = env.get_template(args.input)
         writeFile(template, args.output)

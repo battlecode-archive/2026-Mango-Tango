@@ -10,7 +10,6 @@ public class King extends BaseRobot {
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
-        Explore.initExploreDirection();
         if(rc.getRoundNum() == 0) ratkingID = 0;
     }
 
@@ -38,8 +37,8 @@ Debug.addBytecodeMeasure("BFS");
 Debug.addBytecodeMeasure("Adjacent Dirt");
 
 
+            run();
             CatManager.update();
-
             CatManager.tryBlockCat();
 
             tryDigDirt();
@@ -76,6 +75,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
         for(MapInfo mi : rc.senseNearbyMapInfos(GameConstants.BUILD_ROBOT_RADIUS_SQUARED)) {
             if(mi.isPassable()) {
                 if(rc.canBuildRat(mi.getMapLocation())) {
+                    // TODO: rc.turn() here. The spawned rat will start with same direction as king
                     rc.buildRat(mi.getMapLocation());
                     return;
                 }

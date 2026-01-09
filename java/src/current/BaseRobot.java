@@ -10,6 +10,7 @@ public class BaseRobot {
     static Team opponent;
 
     public static MapLocation target;
+    public static MapLocation exploreTarget;
 
     public static void init(RobotController rc) {
         BaseRobot.rc = rc;
@@ -18,29 +19,47 @@ public class BaseRobot {
         team = rc.getTeam();
         opponent = team.opponent();
         FastMath.init();
+        Explore.initExploreDirection();
+        exploreTarget = Explore.getExploreTarget();
     }
 
-    static public void tryAttackEnemyKing() throws GameActionException {
-        for(RobotInfo r : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, rc.getTeam().opponent())) {
+    public static RobotInfo[] allies;
+    public static RobotInfo[] enemies;
+    public static RobotInfo[] cats;
+    public static MapLocation nearestEnemyKing = null;
+    public static MapLocation nearestEnemyBaby = null;
+
+    public static void run() throws GameActionException {
+        allies = rc.senseNearbyRobots(-1, team);
+        enemies = rc.senseNearbyRobots(-1, opponent);
+        cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
+        
+        // Reset nearest enemy king if we are nearby
+        if(nearestEnemyKing != null && rc.getLocation().distanceSquaredTo(nearestEnemyKing) <= 2) nearestEnemyKing = null;
+
+        for(RobotInfo r : enemies) {
             if(r.getType() == UnitType.RAT_KING) {
-                target = r.location;
-                if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(target));
-                MapLocation loc = rc.getLocation().add(rc.getLocation().directionTo(target));
-                rc.setIndicatorDot(loc, 255, 0,255);
-                if(rc.canAttack(loc)) rc.attack(loc);
-                BabyPathing.pathTo(target);
+                nearestEnemyKing = r.getLocation();
+            } else {
+                nearestEnemyBaby = r.getLocation();
             }
         }
     }
 
     public static void tryExplore() throws GameActionException {
 
-        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
-        if(target == null || target.distanceSquaredTo(rc.getLocation()) < 10) {
-            target = Explore.getExploreTarget();
-        }
-        rc.setIndicatorDot(target, 0, 255, 0);
+        // Find the best target
 
+        target = null;
+        if(nearestEnemyKing != null) target = nearestEnemyKing;
+        
+        
+        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
+        if(target == null || exploreTarget.equals(target) && target.distanceSquaredTo(rc.getLocation()) < 10) {
+            exploreTarget = Explore.getExploreTarget();
+            target = exploreTarget;
+        }
+        
         if(rc.getType() == UnitType.RAT_KING) PapaPathing.pathTo(target);
         else BabyPathing.pathTo(target);
     }

@@ -13,7 +13,7 @@ public class Explore extends BaseRobot {
         setExploreDirection(Utils.moveableDirections[FastMath.rand8()]);
     }
 
-    public static MapLocation getExploreTarget() throws GameActionException {
+    public static MapLocation getExploreTarget() {
         checkDirection();
         return exploreTarget;
     }
