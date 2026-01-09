@@ -30,6 +30,7 @@ public class BaseRobot {
     public static MapLocation nearestEnemyBaby = null;
 
     public static void initTurn() throws GameActionException {
+        roundNum = rc.getRoundNum();
         allies = rc.senseNearbyRobots(-1, team);
         enemies = rc.senseNearbyRobots(-1, opponent);
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);

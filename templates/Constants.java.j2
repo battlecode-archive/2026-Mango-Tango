@@ -4,4 +4,5 @@ import battlecode.common.*;
 
 public class Constants {
     public static final int CHEESE_RETURN_THRESHOLD = 50;
+    public static final int FORGET_CAT_AFTER_ROUND = 10;
 }

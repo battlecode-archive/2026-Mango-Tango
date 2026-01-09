@@ -7,6 +7,7 @@ public class CatManager extends BaseRobot {
 
     
 
+    public static int roundSeen = 0;
     public static RobotInfo nearestCat;
     public static MapLocation nearestCatPart;
 
@@ -30,17 +31,25 @@ public class CatManager extends BaseRobot {
                 int d = rc.getLocation().distanceSquaredTo(r.getLocation());
                 if(d < nearestDist) {
                     nearestCat = r;
+                    roundSeen = roundNum;
                     nearestDist = d;
                 }
             }
         }
         if(nearestCat != null) {
+        
             
             rc.setIndicatorDot(nearestCat.getLocation(), 255, 255, 0);
             
 
             nearestCatPart = getNearestCatPart(nearestCat.getLocation(), rc.getLocation());
         }
+
+        
+        if((nearestCatPart != null || nearestCat != null) && roundNum - roundSeen > Constants.FORGET_CAT_AFTER_ROUND) {
+            nearestCat = null;
+            nearestCatPart = null;
+        } 
     }
 
 
