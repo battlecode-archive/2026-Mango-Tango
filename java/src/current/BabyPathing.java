@@ -608,7 +608,7 @@ public class BabyPathing extends BaseRobot {
             
         }
 
-        //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
         if(currentBugPosition.equals(rc.getLocation())) return;
 

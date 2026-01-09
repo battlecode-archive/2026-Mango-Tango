@@ -31,7 +31,11 @@ Debug.addBytecodeMeasure(" BFS ");
             
             run();
             CatManager.update();
-            
+
+            //BabyVision.printSeen();
+            //BabyVision.printWalls();
+            //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
+            //if(roundNum == 20) rc.resign();
             //BabyMicro.tryMicro();
 
             //BabyVision.printBFS();
@@ -50,7 +54,6 @@ Debug.addBytecodeMeasure(" BFS ");
 
             
 
-            //BabyVision.printSeen();
             tryExplore();
 
             //BabyVision.printWalls();
@@ -92,7 +95,6 @@ Debug.addBytecodeMeasure(" BFS ");
     }
 
     public static void tryTransferCheese() throws GameActionException {
-        target = nearestRatKing;
         if(rc.canTransferCheese(nearestRatKing, 1)) {
             rc.transferCheese(nearestRatKing, rc.getRawCheese());
         }
@@ -117,6 +119,25 @@ Debug.addBytecodeMeasure(" BFS ");
         } else {
             BabyPathing.pathTo(cheeseLoc);
         }
+    }
+
+    public static void tryExplore() throws GameActionException {
+
+        // Find the best target
+
+        target = null;
+        if(rc.getRawCheese() > 50) target = nearestRatKing;
+        else if(nearestEnemyKing != null) target = nearestEnemyKing;
+        
+        
+        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
+        if(target == null || exploreTarget.equals(target) && target.distanceSquaredTo(rc.getLocation()) < 10) {
+            exploreTarget = Explore.getExploreTarget();
+            target = exploreTarget;
+        }
+        
+        
+        BabyPathing.pathTo(target);
     }
 
     public static void pullComms() throws GameActionException {

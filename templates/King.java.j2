@@ -80,4 +80,23 @@ public class King extends BaseRobot {
             if(rc.canRemoveDirt(mi.getMapLocation())) rc.removeDirt(mi.getMapLocation());
         }
     }
+
+    public static void tryExplore() throws GameActionException {
+
+        // Find the best target
+
+        target = null;
+        //if(rc.getRawCheese() > 50) target = nearestRatKing;
+        //else if(nearestEnemyKing != null) target = nearestEnemyKing;
+        
+        
+        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
+        if(target == null || exploreTarget.equals(target) && target.distanceSquaredTo(rc.getLocation()) < 10) {
+            exploreTarget = Explore.getExploreTarget();
+            target = exploreTarget;
+        }
+        
+        PapaPathing.pathTo(target);
+        
+    }
 }

@@ -34,7 +34,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     {% endif %}
 
     {% for i in range(VISION_WIDTH) -%}
-    public static int localWall{{ i }} = 0;
+    public static long localWall{{ i }} = 0;
     {% endfor %}
 
     // Global vision
@@ -160,15 +160,16 @@ public class {{ robotName }}Vision extends BaseRobot {
     {% endif %}
 
     
+    // TODO: Can be optimized for when we are looking NORTH or SOUTH
     private static void updateGlobalVisionLo(int topY) {
-        long shift = {{ 60 - QUAD_SIZE+2 }} - rc.getLocation().x;
+        int shift = {{ 60 - 1 - QUAD_SIZE }} - rc.getLocation().x;
         switch(topY) {
             {% for ny in range(0, 31)%}
             case {{ ny }}:
             {%- for dy in range(VISION_WIDTH) %}
-                {%- if (ny-dy >= 0) and (ny-dy < 60) %} {# Ensures we only add stuff inside the map #}
-                seen{{ ny-dy }} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
-                wall{{ ny-dy }} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
+                {%- if (60 - ny - 1 + dy < 60) %} {# Ensures we only add stuff inside the map #}
+                seen{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
+                wall{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
                 {%- endif %}
             {%- endfor%}
             break;
@@ -177,14 +178,14 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
 
     private static void updateGlobalVisionHi(int topY) {
-        int shift = {{ 60 - QUAD_SIZE+2 }} - rc.getLocation().x;
+        int shift = {{ 60 - 1 - QUAD_SIZE }} - rc.getLocation().x;
         switch(topY) {
             {% for ny in range(31, 60 + QUAD_SIZE)%}
             case {{ ny }}:
             {%- for dy in range(VISION_WIDTH) %}
-                {%- if (ny-dy >= 0) and (ny-dy < 60) %} {# Ensures we only add stuff inside the map #}
-                seen{{ ny-dy }} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
-                wall{{ ny-dy }} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
+                {%- if (60 - ny - 1 + dy >= 0) %} {# Ensures we only add stuff inside the map #}
+                seen{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
+                wall{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
                 {%- endif %}
             {%- endfor%}
             break;
@@ -193,25 +194,25 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
 
     public static boolean isWall(MapLocation loc) {
-        int shift = W-loc.x-1;
+        int shift = {{ 60-2 }}-loc.x;
         //System.out.println(shift + ", " + (60 - loc.y - 1));
-        switch(60 - loc.y - 1) {
+        switch({{ 60-1 }} - loc.y) {
             {% for ny in range(60) %}
             case {{ ny }}:
             //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
-            return (((wall{{ 60-ny-1 }} >>> shift) & 1) > 0);
+            return (((wall{{ ny }} >>> shift) & 1) > 0);
             {% endfor %}
         }
         return false;
     }
 
     public static boolean isSeen(MapLocation loc) {
-        int shift = W-loc.x-1;
+        int shift = {{ 60-2 }}-loc.x;
         //System.out.println(shift + ", " + (60 - loc.y - 1));
-        switch(60 - loc.y - 1) {
+        switch({{ 60-1 }} - loc.y) {
             {% for ny in range(60) %}
             case {{ ny }}:
-            return (((seen{{ 60-ny-1 }} >>> shift) & 1) > 0);
+            return (((seen{{ ny }} >>> shift) & 1) > 0);
             //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
             {% endfor %}
         }

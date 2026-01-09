@@ -46,21 +46,5 @@ public class BaseRobot {
         }
     }
 
-    public static void tryExplore() throws GameActionException {
-
-        // Find the best target
-
-        target = null;
-        if(nearestEnemyKing != null) target = nearestEnemyKing;
-        
-        
-        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
-        if(target == null || exploreTarget.equals(target) && target.distanceSquaredTo(rc.getLocation()) < 10) {
-            exploreTarget = Explore.getExploreTarget();
-            target = exploreTarget;
-        }
-        
-        if(rc.getType() == UnitType.RAT_KING) PapaPathing.pathTo(target);
-        else BabyPathing.pathTo(target);
-    }
+    
 }

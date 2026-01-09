@@ -360,7 +360,7 @@ def generateVisibleCone(getLocationFunc, quadrantSize, visionRangeSq, direction,
 
             if coneAngleDeg < 360:
                 point_angle = math.atan2(y, x)
-                if abs(angleDiff(point_angle, dirAngle)) > halfConeRad:
+                if abs(angleDiff(point_angle, dirAngle)) > halfConeRad and not (x == 0 and y == 0):
                     continue
             result[(x, y)] = loc
             mask |= (1 << (quadrantSize*2-2-col))
