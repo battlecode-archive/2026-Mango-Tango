@@ -608,7 +608,7 @@ public class PapaPathing extends BaseRobot {
             
         }
 
-        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+        //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
         if(currentBugPosition.equals(rc.getLocation())) return;
 
@@ -1346,7 +1346,7 @@ public class PapaPathing extends BaseRobot {
 
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
-    
+        
         
 
         

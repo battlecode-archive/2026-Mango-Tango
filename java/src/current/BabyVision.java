@@ -859,15 +859,15 @@ public class BabyVision extends BaseRobot {
     // Local bitmaps, each bitmap stores a horizontal segment
 
     
-    public static int localSeen0 = 0;
-    public static int localSeen1 = 0;
-    public static int localSeen2 = 0;
-    public static int localSeen3 = 0;
-    public static int localSeen4 = 0;
-    public static int localSeen5 = 0;
-    public static int localSeen6 = 0;
-    public static int localSeen7 = 0;
-    public static int localSeen8 = 0;
+    public static long localSeen0 = 0;
+    public static long localSeen1 = 0;
+    public static long localSeen2 = 0;
+    public static long localSeen3 = 0;
+    public static long localSeen4 = 0;
+    public static long localSeen5 = 0;
+    public static long localSeen6 = 0;
+    public static long localSeen7 = 0;
+    public static long localSeen8 = 0;
     
 
     public static int localWall0 = 0;
@@ -11495,1315 +11495,586 @@ public class BabyVision extends BaseRobot {
 
     
     private static void updateGlobalVisionLo(int topY) {
-        int shift = 57 - rc.getLocation().x;
+        long shift = 57 - rc.getLocation().x;
         switch(topY) {
             
             case 0: 
                 seen0 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall0 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift;
             break;
             
             case 1: 
                 seen1 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall0 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall1 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift;
             break;
             
             case 2: 
                 seen2 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall0 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall1 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall2 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift;
             break;
             
             case 3: 
                 seen3 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall0 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall1 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall2 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall3 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift;
             break;
             
             case 4: 
                 seen4 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall0 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall1 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall2 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall3 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall4 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift;
             break;
             
             case 5: 
                 seen5 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall0 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall1 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall2 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall3 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall4 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall5 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift;
             break;
             
             case 6: 
                 seen6 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall0 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall1 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall2 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall3 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall4 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall5 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall6 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift;
             break;
             
             case 7: 
                 seen7 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall0 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall1 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall2 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall3 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall4 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall5 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall6 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall7 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift;
             break;
             
             case 8: 
                 seen8 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall0 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall1 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall2 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall3 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall4 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall5 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall6 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall1 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall7 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                 
                 seen0 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall0 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen0 >>> shift : seen0 << -shift;
-                localWall8 |= (shift >= 0) ? wall0 >>> shift : wall0 << -shift;
-                
+                wall0 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 9: 
                 seen9 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall0 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall1 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall2 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall3 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall4 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall5 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall6 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall2 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall7 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                 
                 seen1 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall1 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen1 >>> shift : seen1 << -shift;
-                localWall8 |= (shift >= 0) ? wall1 >>> shift : wall1 << -shift;
-                
+                wall1 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 10: 
                 seen10 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall0 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall1 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall2 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall3 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall4 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall5 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall6 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall3 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall7 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                 
                 seen2 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall2 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen2 >>> shift : seen2 << -shift;
-                localWall8 |= (shift >= 0) ? wall2 >>> shift : wall2 << -shift;
-                
+                wall2 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 11: 
                 seen11 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall0 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall1 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall2 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall3 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall4 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall5 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall6 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall4 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall7 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                 
                 seen3 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall3 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen3 >>> shift : seen3 << -shift;
-                localWall8 |= (shift >= 0) ? wall3 >>> shift : wall3 << -shift;
-                
+                wall3 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 12: 
                 seen12 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall0 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall1 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall2 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall3 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall4 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall5 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall6 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall5 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall7 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                 
                 seen4 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall4 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen4 >>> shift : seen4 << -shift;
-                localWall8 |= (shift >= 0) ? wall4 >>> shift : wall4 << -shift;
-                
+                wall4 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 13: 
                 seen13 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall0 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall1 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall2 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall3 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall4 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall5 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall6 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall6 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall7 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                 
                 seen5 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall5 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen5 >>> shift : seen5 << -shift;
-                localWall8 |= (shift >= 0) ? wall5 >>> shift : wall5 << -shift;
-                
+                wall5 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 14: 
                 seen14 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall0 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall1 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall2 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall3 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall4 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall5 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall6 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall7 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall7 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                 
                 seen6 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall6 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen6 >>> shift : seen6 << -shift;
-                localWall8 |= (shift >= 0) ? wall6 >>> shift : wall6 << -shift;
-                
+                wall6 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 15: 
                 seen15 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall0 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall1 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall2 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall3 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall4 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall5 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall6 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall8 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall7 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                 
                 seen7 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall7 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen7 >>> shift : seen7 << -shift;
-                localWall8 |= (shift >= 0) ? wall7 >>> shift : wall7 << -shift;
-                
+                wall7 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 16: 
                 seen16 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall0 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall1 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall2 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall3 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall4 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall5 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall6 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall9 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall7 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                 
                 seen8 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall8 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen8 >>> shift : seen8 << -shift;
-                localWall8 |= (shift >= 0) ? wall8 >>> shift : wall8 << -shift;
-                
+                wall8 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 17: 
                 seen17 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall0 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall1 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall2 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall3 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall4 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall5 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall6 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall10 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall7 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                 
                 seen9 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall9 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen9 >>> shift : seen9 << -shift;
-                localWall8 |= (shift >= 0) ? wall9 >>> shift : wall9 << -shift;
-                
+                wall9 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 18: 
                 seen18 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall0 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall1 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall2 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall3 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall4 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall5 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall6 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall11 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall7 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                 
                 seen10 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall10 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen10 >>> shift : seen10 << -shift;
-                localWall8 |= (shift >= 0) ? wall10 >>> shift : wall10 << -shift;
-                
+                wall10 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 19: 
                 seen19 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall0 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall1 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall2 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall3 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall4 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall5 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall6 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall12 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall7 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                 
                 seen11 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall11 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen11 >>> shift : seen11 << -shift;
-                localWall8 |= (shift >= 0) ? wall11 >>> shift : wall11 << -shift;
-                
+                wall11 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 20: 
                 seen20 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall0 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall1 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall2 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall3 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall4 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall5 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall6 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall13 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall7 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                 
                 seen12 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall12 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen12 >>> shift : seen12 << -shift;
-                localWall8 |= (shift >= 0) ? wall12 >>> shift : wall12 << -shift;
-                
+                wall12 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 21: 
                 seen21 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall0 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall1 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall2 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall3 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall4 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall5 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall6 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall14 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall7 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                 
                 seen13 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall13 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen13 >>> shift : seen13 << -shift;
-                localWall8 |= (shift >= 0) ? wall13 >>> shift : wall13 << -shift;
-                
+                wall13 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 22: 
                 seen22 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall0 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall1 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall2 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall3 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall4 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall5 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall6 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall15 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall7 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                 
                 seen14 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall14 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen14 >>> shift : seen14 << -shift;
-                localWall8 |= (shift >= 0) ? wall14 >>> shift : wall14 << -shift;
-                
+                wall14 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 23: 
                 seen23 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall0 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall1 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall2 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall3 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall4 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall5 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall6 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall16 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall7 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                 
                 seen15 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall15 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen15 >>> shift : seen15 << -shift;
-                localWall8 |= (shift >= 0) ? wall15 >>> shift : wall15 << -shift;
-                
+                wall15 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 24: 
                 seen24 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall0 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall1 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall2 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall3 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall4 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall5 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall6 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall17 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall7 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                 
                 seen16 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall16 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen16 >>> shift : seen16 << -shift;
-                localWall8 |= (shift >= 0) ? wall16 >>> shift : wall16 << -shift;
-                
+                wall16 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 25: 
                 seen25 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall25 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen25 >>> shift : seen25 << -shift;
-                localWall0 |= (shift >= 0) ? wall25 >>> shift : wall25 << -shift;
-                 
                 seen24 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall1 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall2 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall3 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall4 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall5 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall6 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall18 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall7 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                 
                 seen17 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall17 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen17 >>> shift : seen17 << -shift;
-                localWall8 |= (shift >= 0) ? wall17 >>> shift : wall17 << -shift;
-                
+                wall17 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 26: 
                 seen26 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall26 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen26 >>> shift : seen26 << -shift;
-                localWall0 |= (shift >= 0) ? wall26 >>> shift : wall26 << -shift;
-                 
                 seen25 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall25 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen25 >>> shift : seen25 << -shift;
-                localWall1 |= (shift >= 0) ? wall25 >>> shift : wall25 << -shift;
-                 
                 seen24 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall2 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall3 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall4 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall5 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall6 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall19 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall7 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                 
                 seen18 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall18 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen18 >>> shift : seen18 << -shift;
-                localWall8 |= (shift >= 0) ? wall18 >>> shift : wall18 << -shift;
-                
+                wall18 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 27: 
                 seen27 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall27 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen27 >>> shift : seen27 << -shift;
-                localWall0 |= (shift >= 0) ? wall27 >>> shift : wall27 << -shift;
-                 
                 seen26 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall26 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen26 >>> shift : seen26 << -shift;
-                localWall1 |= (shift >= 0) ? wall26 >>> shift : wall26 << -shift;
-                 
                 seen25 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall25 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen25 >>> shift : seen25 << -shift;
-                localWall2 |= (shift >= 0) ? wall25 >>> shift : wall25 << -shift;
-                 
                 seen24 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall3 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall4 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall5 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall6 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall20 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall7 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                 
                 seen19 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall19 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen19 >>> shift : seen19 << -shift;
-                localWall8 |= (shift >= 0) ? wall19 >>> shift : wall19 << -shift;
-                
+                wall19 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 28: 
                 seen28 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall28 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen28 >>> shift : seen28 << -shift;
-                localWall0 |= (shift >= 0) ? wall28 >>> shift : wall28 << -shift;
-                 
                 seen27 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall27 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen27 >>> shift : seen27 << -shift;
-                localWall1 |= (shift >= 0) ? wall27 >>> shift : wall27 << -shift;
-                 
                 seen26 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall26 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen26 >>> shift : seen26 << -shift;
-                localWall2 |= (shift >= 0) ? wall26 >>> shift : wall26 << -shift;
-                 
                 seen25 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall25 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen25 >>> shift : seen25 << -shift;
-                localWall3 |= (shift >= 0) ? wall25 >>> shift : wall25 << -shift;
-                 
                 seen24 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall4 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall5 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall6 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall21 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall7 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                 
                 seen20 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall20 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen20 >>> shift : seen20 << -shift;
-                localWall8 |= (shift >= 0) ? wall20 >>> shift : wall20 << -shift;
-                
+                wall20 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 29: 
                 seen29 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall29 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen29 >>> shift : seen29 << -shift;
-                localWall0 |= (shift >= 0) ? wall29 >>> shift : wall29 << -shift;
-                 
                 seen28 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall28 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen28 >>> shift : seen28 << -shift;
-                localWall1 |= (shift >= 0) ? wall28 >>> shift : wall28 << -shift;
-                 
                 seen27 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall27 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen27 >>> shift : seen27 << -shift;
-                localWall2 |= (shift >= 0) ? wall27 >>> shift : wall27 << -shift;
-                 
                 seen26 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall26 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen26 >>> shift : seen26 << -shift;
-                localWall3 |= (shift >= 0) ? wall26 >>> shift : wall26 << -shift;
-                 
                 seen25 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall25 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen25 >>> shift : seen25 << -shift;
-                localWall4 |= (shift >= 0) ? wall25 >>> shift : wall25 << -shift;
-                 
                 seen24 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall5 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall6 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall22 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall7 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                 
                 seen21 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall21 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen21 >>> shift : seen21 << -shift;
-                localWall8 |= (shift >= 0) ? wall21 >>> shift : wall21 << -shift;
-                
+                wall21 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
             case 30: 
                 seen30 |= (shift >= 0) ? localSeen0 << shift : localSeen0 >>> -shift;
                 wall30 |= (shift >= 0) ? localWall0 << shift : localWall0 >>> -shift; 
-                localSeen0 |= (shift >= 0) ? seen30 >>> shift : seen30 << -shift;
-                localWall0 |= (shift >= 0) ? wall30 >>> shift : wall30 << -shift;
-                 
                 seen29 |= (shift >= 0) ? localSeen1 << shift : localSeen1 >>> -shift;
                 wall29 |= (shift >= 0) ? localWall1 << shift : localWall1 >>> -shift; 
-                localSeen1 |= (shift >= 0) ? seen29 >>> shift : seen29 << -shift;
-                localWall1 |= (shift >= 0) ? wall29 >>> shift : wall29 << -shift;
-                 
                 seen28 |= (shift >= 0) ? localSeen2 << shift : localSeen2 >>> -shift;
                 wall28 |= (shift >= 0) ? localWall2 << shift : localWall2 >>> -shift; 
-                localSeen2 |= (shift >= 0) ? seen28 >>> shift : seen28 << -shift;
-                localWall2 |= (shift >= 0) ? wall28 >>> shift : wall28 << -shift;
-                 
                 seen27 |= (shift >= 0) ? localSeen3 << shift : localSeen3 >>> -shift;
                 wall27 |= (shift >= 0) ? localWall3 << shift : localWall3 >>> -shift; 
-                localSeen3 |= (shift >= 0) ? seen27 >>> shift : seen27 << -shift;
-                localWall3 |= (shift >= 0) ? wall27 >>> shift : wall27 << -shift;
-                 
                 seen26 |= (shift >= 0) ? localSeen4 << shift : localSeen4 >>> -shift;
                 wall26 |= (shift >= 0) ? localWall4 << shift : localWall4 >>> -shift; 
-                localSeen4 |= (shift >= 0) ? seen26 >>> shift : seen26 << -shift;
-                localWall4 |= (shift >= 0) ? wall26 >>> shift : wall26 << -shift;
-                 
                 seen25 |= (shift >= 0) ? localSeen5 << shift : localSeen5 >>> -shift;
                 wall25 |= (shift >= 0) ? localWall5 << shift : localWall5 >>> -shift; 
-                localSeen5 |= (shift >= 0) ? seen25 >>> shift : seen25 << -shift;
-                localWall5 |= (shift >= 0) ? wall25 >>> shift : wall25 << -shift;
-                 
                 seen24 |= (shift >= 0) ? localSeen6 << shift : localSeen6 >>> -shift;
                 wall24 |= (shift >= 0) ? localWall6 << shift : localWall6 >>> -shift; 
-                localSeen6 |= (shift >= 0) ? seen24 >>> shift : seen24 << -shift;
-                localWall6 |= (shift >= 0) ? wall24 >>> shift : wall24 << -shift;
-                 
                 seen23 |= (shift >= 0) ? localSeen7 << shift : localSeen7 >>> -shift;
                 wall23 |= (shift >= 0) ? localWall7 << shift : localWall7 >>> -shift; 
-                localSeen7 |= (shift >= 0) ? seen23 >>> shift : seen23 << -shift;
-                localWall7 |= (shift >= 0) ? wall23 >>> shift : wall23 << -shift;
-                 
                 seen22 |= (shift >= 0) ? localSeen8 << shift : localSeen8 >>> -shift;
-                wall22 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift; 
-                localSeen8 |= (shift >= 0) ? seen22 >>> shift : seen22 << -shift;
-                localWall8 |= (shift >= 0) ? wall22 >>> shift : wall22 << -shift;
-                
+                wall22 |= (shift >= 0) ? localWall8 << shift : localWall8 >>> -shift;
             break;
             
         }

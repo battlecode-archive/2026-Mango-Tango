@@ -608,7 +608,7 @@ public class BabyPathing extends BaseRobot {
             
         }
 
-        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+        //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
 
         if(currentBugPosition.equals(rc.getLocation())) return;
 
@@ -1333,7 +1333,7 @@ public class BabyPathing extends BaseRobot {
 
     public static boolean canMove(MapLocation loc) throws GameActionException {
         if(!rc.onTheMap(loc)) return false;
-    
+        
         
         if(rc.canSenseLocation(loc)) {
             MapInfo mi = rc.senseMapInfo(loc);

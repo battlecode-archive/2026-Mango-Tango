@@ -1195,17 +1195,17 @@ public class PapaVision extends BaseRobot {
     // Local bitmaps, each bitmap stores a horizontal segment
 
     
-    public static final int localSeen0 = 0b00000100000;
-    public static final int localSeen1 = 0b00111111100;
-    public static final int localSeen2 = 0b01111111110;
-    public static final int localSeen3 = 0b01111111110;
-    public static final int localSeen4 = 0b01111111110;
-    public static final int localSeen5 = 0b11111111111;
-    public static final int localSeen6 = 0b01111111110;
-    public static final int localSeen7 = 0b01111111110;
-    public static final int localSeen8 = 0b01111111110;
-    public static final int localSeen9 = 0b00111111100;
-    public static final int localSeen10 = 0b00000100000;
+    public static final long localSeen0 = 0b00000100000;
+    public static final long localSeen1 = 0b00111111100;
+    public static final long localSeen2 = 0b01111111110;
+    public static final long localSeen3 = 0b01111111110;
+    public static final long localSeen4 = 0b01111111110;
+    public static final long localSeen5 = 0b11111111111;
+    public static final long localSeen6 = 0b01111111110;
+    public static final long localSeen7 = 0b01111111110;
+    public static final long localSeen8 = 0b01111111110;
+    public static final long localSeen9 = 0b00111111100;
+    public static final long localSeen10 = 0b00000100000;
     
 
     public static int localWall0 = 0;
@@ -3659,7 +3659,7 @@ public class PapaVision extends BaseRobot {
 
     
     private static void updateGlobalVisionLo(int topY) {
-        int shift = 56 - rc.getLocation().x;
+        long shift = 56 - rc.getLocation().x;
         switch(topY) {
             
             case 0: 

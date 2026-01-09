@@ -64,7 +64,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
     }
 
     static public void trySpawn() throws GameActionException {
-        if(rc.getAllCheese() < 100 || !rc.isActionReady()) return;
+        if(rc.getAllCheese() < 150 || !rc.isActionReady()) return;
 
         int allys = rc.senseNearbyRobots(UnitType.RAT_KING.visionConeRadiusSquared, team).length;
         if(allys > 4) return;
