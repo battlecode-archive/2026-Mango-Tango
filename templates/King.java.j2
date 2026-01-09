@@ -19,33 +19,22 @@ public class King extends BaseRobot {
             Debug.start();
             {% endif %}
             
+            initTurn();
             startTurn();
-            Comms.pull();
-            PapaVision.updateVision();
-            {{ debug.addBytecodeMeasure('"Update Vision"') }}
-            PapaVision.computeDists();
-            {{ debug.addBytecodeMeasure('"BFS"') }}
-            
-            PapaVision.countAdjacentDirt();
-            {{ debug.addBytecodeMeasure('"Adjacent Dirt"') }}
 
-            
-            CatManager.update();
 
-            
-            CatManager.tryBlockCat();
-
+            tryBlockCat();
+            escapeCat();
             tryDigDirt();
 
+            PapaPathing.pathTo(getTarget());
 
-    
-            tryExplore();
 
             trySpawn();
 
 
-            Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
-            Comms.push();
+            
+            endTurn();
 
             {% if not prod %}
             Debug.flush();
@@ -55,6 +44,25 @@ public class King extends BaseRobot {
             //PapaVision.printWalls();
             Clock.yield();
         }
+    }
+
+    static public void startTurn() throws GameActionException {
+        Comms.pull();
+        PapaVision.updateVision();
+        {{ debug.addBytecodeMeasure('"Update Vision"') }}
+        PapaVision.computeDists();
+        {{ debug.addBytecodeMeasure('"BFS"') }}
+        
+        PapaVision.countAdjacentDirt();
+        {{ debug.addBytecodeMeasure('"Adjacent Dirt"') }}
+
+        
+        CatManager.update();
+    }
+
+    static public void endTurn() throws GameActionException {
+        Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
+        Comms.push();
     }
 
     static public void trySpawn() throws GameActionException {
@@ -84,22 +92,58 @@ public class King extends BaseRobot {
         }
     }
 
-    public static void tryExplore() throws GameActionException {
+    public static void tryBlockCat() throws GameActionException {
+        if(CatManager.nearestCatPart == null || !rc.isActionReady()) return;
+        MapLocation catPart = CatManager.nearestCatPart;
 
-        // Find the best target
+        int closestTrapDist = 999;
+        int closestDirtDist = 999;
+        MapLocation closestTrapLoc = null;
+        MapLocation closestDirtLoc = null;
+        if(rc.getLocation().distanceSquaredTo(CatManager.nearestCat.getLocation()) <= rc.getType().visionConeRadiusSquared) {
 
-        target = null;
-        //if(rc.getRawCheese() > 50) target = nearestRatKing;
-        //else if(nearestEnemyKing != null) target = nearestEnemyKing;
-        
-        
-        // TODO: If target is inside unreachable walls we can never reach it. current bandaid: dist < 10
-        if(target == null || exploreTarget.equals(target) && target.distanceSquaredTo(rc.getLocation()) < 10) {
-            exploreTarget = Explore.getExploreTarget();
-            target = exploreTarget;
+            for(MapInfo info : rc.senseNearbyMapInfos(GameConstants.BUILD_DISTANCE_SQUARED)) {
+                MapLocation loc = info.getMapLocation();
+                if(rc.canPlaceCatTrap(loc)) {
+                    int d = catPart.distanceSquaredTo(loc);
+                    if(d < closestTrapDist) {
+                        closestTrapLoc = loc;
+                        closestTrapDist = d;
+                    }
+                }
+                if(rc.canPlaceDirt(loc)) {
+                    int d = catPart.distanceSquaredTo(loc);
+                    if(d < closestDirtDist) {
+                        closestDirtLoc = loc;
+                        closestDirtDist = d;
+                    }
+                }
+            }
         }
+            
+            
+        if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
+            
+        if(closestTrapLoc != null && rc.canPlaceCatTrap(closestTrapLoc)) rc.placeCatTrap(closestTrapLoc);
         
-        PapaPathing.pathTo(target);
-        
+    }
+
+    public static void escapeCat() throws GameActionException {
+        if(CatManager.nearestCatPart == null || !rc.isMovementReady()) return;
+        MapLocation catPart = CatManager.nearestCatPart;
+        if(Utils.getNearestKingPart(rc.getLocation(), catPart).isAdjacentTo(catPart)) {
+            // TODO: We should do something better
+            Direction away = catPart.directionTo(rc.getLocation());
+            if(rc.canMove(away)) rc.move(away);
+            away = away.rotateRight();
+            if(rc.canMove(away)) rc.move(away);
+            away = away.rotateLeft().rotateLeft();
+            if(rc.canMove(away)) rc.move(away);
+        }
+    }
+
+    public static MapLocation getTarget() throws GameActionException {
+        // No target, return explore target
+        return Explore.getExploreTarget();
     }
 }

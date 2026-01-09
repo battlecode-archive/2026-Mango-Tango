@@ -8,7 +8,7 @@ public class CatManager extends BaseRobot {
     
 
     public static RobotInfo nearestCat;
-    public static MapLocation nearestPart;
+    public static MapLocation nearestCatPart;
 
 
     static final String[] catTable = {
@@ -39,27 +39,16 @@ public class CatManager extends BaseRobot {
             rc.setIndicatorDot(nearestCat.getLocation(), 255, 255, 0);
             
 
-            nearestPart = getNearestCatPart(nearestCat.getLocation(), rc.getLocation());
+            nearestCatPart = getNearestCatPart(nearestCat.getLocation(), rc.getLocation());
         }
     }
 
 
-    // TODO: This function should probably not be here
-    public static void tryBlockCat() throws GameActionException {
-        if(nearestPart == null) return;
-        
-        if(canCatSee(Utils.getNearestKingPart(rc.getLocation(), nearestPart))) {
-            // TODO: add nearby also
-            MapLocation loc = nearestPart.add(nearestPart.directionTo(rc.getLocation()));
-            if(rc.canPlaceDirt(loc)) rc.placeDirt(loc);
-            if(rc.canPlaceCatTrap(loc)) rc.placeCatTrap(loc);
-        }
-    }
 
     public static void tryAttackKitty() throws GameActionException {
-        if(nearestPart == null) return;
-        if(rc.getLocation().isAdjacentTo(nearestPart)) {
-            if(rc.canAttack(nearestPart)) rc.attack(nearestPart);
+        if(nearestCatPart == null) return;
+        if(rc.getLocation().isAdjacentTo(nearestCatPart)) {
+            if(rc.canAttack(nearestCatPart)) rc.attack(nearestCatPart);
         }
     }
 

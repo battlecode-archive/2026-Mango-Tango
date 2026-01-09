@@ -19,7 +19,7 @@ public class Baby extends BaseRobot {
             Debug.start();
             {% endif %}
 
-            startTurn();
+            initTurn();
             pullComms();
             BabyVision.updateVision();
             {{ debug.addBytecodeMeasure('"Update Vision "') }}

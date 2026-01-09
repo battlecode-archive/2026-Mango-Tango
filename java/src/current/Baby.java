@@ -19,7 +19,7 @@ public class Baby extends BaseRobot {
             Debug.start();
             
 
-            startTurn();
+            initTurn();
             pullComms();
             BabyVision.updateVision();
             
