@@ -19,6 +19,8 @@ public class King extends BaseRobot {
             Debug.start();
             
             
+            
+
             initTurn();
             startTurn();
 
@@ -64,9 +66,9 @@ Debug.addBytecodeMeasure("BFS");
 
 Debug.addBytecodeMeasure("Adjacent Dirt");
 
-
         
         CatManager.update();
+        Globals.calculate();
     }
 
     static public void endTurn() throws GameActionException {
@@ -75,7 +77,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
     }
 
     static public void trySpawn() throws GameActionException {
-        if(rc.getAllCheese() < 150 || !rc.isActionReady()) return;
+        if(Globals.spendableCheese < 150 || !rc.isActionReady()) return;
 
         int allys = rc.senseNearbyRobots(UnitType.RAT_KING.visionConeRadiusSquared, team).length;
         if(allys > 4) return;

@@ -27,6 +27,7 @@ public class Baby extends BaseRobot {
             {{ debug.addBytecodeMeasure('" BFS "') }}
             
             CatManager.update();
+            Globals.calculate();
 
             attackEnemyKing();
 
@@ -95,6 +96,7 @@ public class Baby extends BaseRobot {
                 else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
             }
         }
+
         if(bestEnemy == null) return;
         
         MapLocation loc = bestEnemy.getLocation();

@@ -33,6 +33,7 @@ Debug.addBytecodeMeasure(" BFS ");
 
             
             CatManager.update();
+            Globals.calculate();
 
             attackEnemyKing();
 
@@ -101,6 +102,7 @@ Debug.addBytecodeMeasure(" BFS ");
                 else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
             }
         }
+
         if(bestEnemy == null) return;
         
         MapLocation loc = bestEnemy.getLocation();
