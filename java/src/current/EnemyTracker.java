@@ -32,6 +32,11 @@ public class EnemyTracker extends BaseRobot {
             if(enemy.getType() == UnitType.RAT_KING) {
                 enemyKings.add(enemy.getLocation(), enemy.getID());
                 shouldUpdateKings = true;
+            } else {
+                Debug.assertThat(enemy.getType() == UnitType.BABY_RAT, "no baby rat?");
+                babyRats.add(enemy.getLocation(), enemy.getID(), roundNum, 
+                                enemy.getHealth(), enemy.getRawCheeseAmount(), enemy.getDirection(),
+                                enemy.getCarryingRobot() != null);
             }
         }
 

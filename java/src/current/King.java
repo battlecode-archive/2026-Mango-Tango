@@ -68,9 +68,6 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
         
         CatManager.update();
         Globals.calculate();
-
-        System.out.println(Globals.minNumBabyRats);
-        System.out.println(Globals.maxNumBabyRats);
     }
 
     static public void endTurn() throws GameActionException {

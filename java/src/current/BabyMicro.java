@@ -29,6 +29,8 @@ public class BabyMicro extends BaseRobot {
         if(!shouldMicro()) return;
         Debug.debugStr.append("Micro ");
 
+        tryRatNap();
+
         microInfos = new MicroInfo[9];
         microInfos[0] = new MicroInfo(Direction.CENTER);
         microInfos[1] = new MicroInfo(Direction.NORTH);
@@ -119,7 +121,53 @@ public class BabyMicro extends BaseRobot {
             rc.turn(bestMicro.dir);
             rc.move(bestMicro.dir);
         }
+
+        tryRatNap();
         Baby.tryAttackBabyEnemy();
+    }
+
+    private static void tryRatNap() throws GameActionException {
+        if (!rc.isActionReady()) return;
+
+        MapLocation bestTarget = null;
+        int bestCheese = 0;
+        int bestHealth = 0;
+        boolean bestCarrying = false;
+        for(RobotInfo r : rc.senseNearbyRobots(2, opponent)) {
+            MapLocation loc = r.getLocation();
+            if(rc.canCarryRat(loc)) {
+                // Determine if better
+                int health = r.getHealth();
+                int cheese = r.getRawCheeseAmount();
+                boolean carrying = r.getCarryingRobot() != null;
+                if(bestTarget == null) {
+                    bestTarget = loc;
+                    continue;
+                }
+                if((carrying && !bestCarrying)) {
+                    bestTarget = loc;
+                    bestCarrying = true;
+                    continue;
+                }
+                if(!carrying && bestCarrying) continue;
+
+                if(health < bestHealth) { // Target low health
+                    bestTarget = loc;
+                    bestHealth = health;
+                    continue;
+                }
+                if(health > bestHealth) continue;
+
+                if(cheese > bestCheese) {
+                    bestTarget = loc;
+                    bestCheese = cheese;
+                }
+            }
+        }
+
+        if(bestTarget != null) {
+            rc.carryRat(bestTarget);
+        }
     }
 
 
