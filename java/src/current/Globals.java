@@ -14,7 +14,7 @@ public class Globals extends BaseRobot {
         int cheeseChange = totalCheese - lastTotalCheese;
         lastTotalCheese = totalCheese;
         int globalCheese = rc.getGlobalCheese();
-        
+
         // Calculate Exponential moving average
         final double ALPHA = Constants.EMA_ALPHA;
         avgCheeseFlow = ALPHA * cheeseChange
@@ -24,6 +24,6 @@ public class Globals extends BaseRobot {
         if(avgCheeseFlow < 0) spendableCheese = totalCheese + avgCheeseFlow * Constants.CHEESE_PENALTY_MULTIPLIER;
         else spendableCheese = totalCheese;
 
-        Debug.debugStr.append("stability " + avgCheeseFlow);
+        //Debug.debugStr.append("stability " + avgCheeseFlow);
     }
 }

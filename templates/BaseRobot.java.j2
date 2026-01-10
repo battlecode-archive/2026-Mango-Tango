@@ -26,7 +26,6 @@ public class BaseRobot {
     public static RobotInfo[] allies;
     public static RobotInfo[] enemies;
     public static RobotInfo[] cats;
-    public static MapLocation nearestEnemyKing = null;
     public static MapLocation nearestEnemyBaby = null;
 
     public static void initTurn() throws GameActionException {
@@ -36,11 +35,9 @@ public class BaseRobot {
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
         
         // Reset nearest enemy king if we are nearby
-        if(nearestEnemyKing != null && rc.getLocation().distanceSquaredTo(nearestEnemyKing) <= 2) nearestEnemyKing = null;
 
         for(RobotInfo r : enemies) {
             if(r.getType() == UnitType.RAT_KING) {
-                nearestEnemyKing = r.getLocation();
             } else {
                 nearestEnemyBaby = r.getLocation();
             }

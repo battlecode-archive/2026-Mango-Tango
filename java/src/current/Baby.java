@@ -12,6 +12,8 @@ public class Baby extends BaseRobot {
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
+
+        //if(roundNum < 50) EnemyTracker.enemyKingLocations.add()
     }
 
     static public void loop() throws GameActionException {
@@ -33,8 +35,13 @@ Debug.addBytecodeMeasure("Update Vision ");
 Debug.addBytecodeMeasure(" BFS ");
 
             
+            EnemyTracker.update();
             CatManager.update();
             Globals.calculate();
+
+            //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
+            //System.out.println((int)'~');
+            //rc.resign();
 
             attackEnemyKing();
 
@@ -54,6 +61,7 @@ Debug.addBytecodeMeasure(" BFS ");
 
             tryTransferCheese();
 
+            if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
             MapLocation newTarget = getTarget();
             BabyPathing.pathTo(newTarget);
@@ -86,7 +94,7 @@ Debug.addBytecodeMeasure(" BFS ");
         MapLocation loc = bestEnemy.getLocation();
         if(bestEnemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
         
-        //rc.setIndicatorDot(loc, 255, 255, 0);
+        rc.setIndicatorDot(loc, 255, 255, 0);
         // TODO: determine how many cheese we should spend on an attack
         if(rc.canAttack(loc)) rc.attack(loc);
     }
@@ -145,7 +153,7 @@ Debug.addBytecodeMeasure(" BFS ");
             return nearestRatKing;
         }
 
-        if(nearestEnemyKing != null) return nearestEnemyKing;
+        if(EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
         if(nearestCheeseLoc != null) return nearestCheeseLoc;
 
         // No target, return explore target

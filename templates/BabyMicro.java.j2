@@ -56,8 +56,8 @@ public class BabyMicro extends BaseRobot {
         }
 
         // Check cached enemies
-        if(nearestEnemyKing != null && !rc.canSenseLocation(nearestEnemyKing)) {
-            nearestEnemyKing = Utils.getNearestKingPart(nearestEnemyKing);
+        if(EnemyTracker.nearestEnemyKing != null && !rc.canSenseLocation(EnemyTracker.nearestEnemyKing)) {
+            unitLoc = Utils.getNearestKingPart(EnemyTracker.nearestEnemyKing);
             {% for d in range(9) -%}
             microInfos[{{ d }}].updateEnemyKing();
             {% endfor %}
