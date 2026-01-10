@@ -102,6 +102,7 @@ public class Baby extends BaseRobot {
         for(RobotInfo enemy : enemies) {
             if(enemy.getType() == UnitType.BABY_RAT) {
                 if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) > 2) continue;
+                if(bestEnemy == null) bestEnemy = enemy;
                 if(bestEnemy.getType() == UnitType.RAT_KING) continue;
                 else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
             }

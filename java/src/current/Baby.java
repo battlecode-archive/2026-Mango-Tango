@@ -108,6 +108,7 @@ Debug.addBytecodeMeasure(" BFS ");
         for(RobotInfo enemy : enemies) {
             if(enemy.getType() == UnitType.BABY_RAT) {
                 if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) > 2) continue;
+                if(bestEnemy == null) bestEnemy = enemy;
                 if(bestEnemy.getType() == UnitType.RAT_KING) continue;
                 else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
             }
@@ -156,7 +157,10 @@ Debug.addBytecodeMeasure(" BFS ");
 
         if(EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
         if(nearestCheeseLoc != null) return nearestCheeseLoc;
-        if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
+
+        // TODO: maybe some hysteresis 
+        //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
+        
         // No target, return explore target
         return Explore.getExploreTarget();
     }
