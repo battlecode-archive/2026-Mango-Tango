@@ -8,6 +8,7 @@ public class EnemyTracker extends BaseRobot {
     public static MapLocation nearestEnemyKing = null;
 
     public static FastEnemySet babyRats = new FastEnemySet();
+    public static MapLocation nearestEnemyBaby = null;
 
     public static void update() throws GameActionException {
 
@@ -28,15 +29,36 @@ public class EnemyTracker extends BaseRobot {
             }
         }
 
+        boolean shouldUpdateBaby = false;
+        nearestEnemyBaby = null;
+
+        bestDist = 9999;
+
+        for(int i = 0; i < babyRats.keys.length(); i += 9) {
+            MapLocation loc = new MapLocation((int)babyRats.keys.charAt(i+2), (int)babyRats.keys.charAt(i+3));
+            int round = (int)(babyRats.keys.charAt(i+4)-0x100);
+            // We remove so that if there is one at that location it will be added
+            if(rc.canSenseLocation(loc) || ((round - roundNum) > Constants.FORGET_ENEMY_AFTER_ROUND)) {
+                babyRats.remove(loc);
+                shouldUpdateBaby = true;
+            }
+            int d = rc.getLocation().distanceSquaredTo(loc);
+            if(d < bestDist) {
+                nearestEnemyBaby = loc;
+                bestDist = d;
+            }
+        }
+
+
         for(RobotInfo enemy : enemies) {
             if(enemy.getType() == UnitType.RAT_KING) {
                 enemyKings.add(enemy.getLocation(), enemy.getID());
                 shouldUpdateKings = true;
             } else {
-                Debug.assertThat(enemy.getType() == UnitType.BABY_RAT, "no baby rat?");
                 babyRats.add(enemy.getLocation(), enemy.getID(), roundNum, 
                                 enemy.getHealth(), enemy.getRawCheeseAmount(), enemy.getDirection(),
                                 enemy.getCarryingRobot() != null);
+                shouldUpdateKings = true;
             }
         }
 

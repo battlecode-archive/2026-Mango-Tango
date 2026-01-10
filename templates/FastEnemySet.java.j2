@@ -8,7 +8,7 @@ public class FastEnemySet {
 
     /* Note: Java chars are 2-bytes
 
-            10 characters 
+            9 characters 
             ^(ID)(loc.x)(loc.y)(round)(health)(cheese)(dir)(carry)
             
             ^ = 94
@@ -39,7 +39,7 @@ public class FastEnemySet {
                             + (char)((carry ? 1 : 0) + 0x100));
             size++;
         } else {
-            keys.delete(index, index + 10);
+            keys.delete(index, index + 9);
             keys.append("^" + (char)(id + 0x100) + locStr 
                             + (char)(round + 0x100) + (char)(health + 0x100) 
                             + (char)(cheese + 0x100) + (char)(dir.getDirectionOrderNum() + 0x100)
@@ -50,7 +50,7 @@ public class FastEnemySet {
     public void remove(MapLocation loc) {
         int index;
         if ((index = keys.indexOf({{ locToStr(loc) }})) >= 0) {
-            keys.delete(index-2, index + 8);
+            keys.delete(index-2, index + 7);
             size--;
         }
     }
@@ -58,7 +58,7 @@ public class FastEnemySet {
     public void remove(int id) {
         int index;
         if ((index = keys.indexOf("^" + (char)(id + 0x100))) >= 0) {
-            keys.delete(index, index + 10);
+            keys.delete(index, index + 9);
             size--;
         }
     }
@@ -78,8 +78,8 @@ public class FastEnemySet {
 
     public MapLocation[] getLocations() {
         MapLocation[] locs = new MapLocation[size];
-        for(int i = 2; i < keys.length(); i += 10) {
-            locs[i/10] = new MapLocation((int)keys.charAt(i), (int)keys.charAt(i+1));
+        for(int i = 2; i < keys.length(); i += 9) {
+            locs[i/9] = new MapLocation((int)keys.charAt(i), (int)keys.charAt(i+1));
         }
         return locs;
     }

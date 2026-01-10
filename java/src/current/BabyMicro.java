@@ -30,6 +30,7 @@ public class BabyMicro extends BaseRobot {
         Debug.debugStr.append("Micro ");
 
         tryRatNap();
+        tryThrowRat();
 
         microInfos = new MicroInfo[9];
         microInfos[0] = new MicroInfo(Direction.CENTER);
@@ -123,7 +124,23 @@ public class BabyMicro extends BaseRobot {
         }
 
         tryRatNap();
+        tryThrowRat();
+
         Baby.tryAttackBabyEnemy();
+    }
+
+    private static void tryThrowRat() throws GameActionException {
+        if(!rc.isActionReady()) return;
+        
+        
+        /*Direction bestDir = rc.getDirection();
+        Direction myDir = rc.getDirection();
+        
+
+        if(bestDir != null) {
+            rc.throwRat();
+        }*/
+        if(rc.canThrowRat()) rc.throwRat();
     }
 
     private static void tryRatNap() throws GameActionException {

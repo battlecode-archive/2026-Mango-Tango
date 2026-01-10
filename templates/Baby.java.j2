@@ -9,11 +9,11 @@ public class Baby extends BaseRobot {
     public static MapLocation nearestCheeseLoc;
     public static boolean returningHome = false;
     public static MapLocation target;
+    static boolean justSpawned = true;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
-
-        //if(roundNum < 50) EnemyTracker.enemyKingLocations.add()
+        
     }
 
     static public void loop() throws GameActionException {
@@ -22,6 +22,8 @@ public class Baby extends BaseRobot {
             Debug.start();
             {% endif %}
 
+            if(justSpawned) PredictEnemyKing();
+
             initTurn();
             pullComms();
             BabyVision.updateVision();
@@ -29,6 +31,8 @@ public class Baby extends BaseRobot {
             BabyVision.computeDists();
             {{ debug.addBytecodeMeasure('" BFS "') }}
             
+            
+
             EnemyTracker.update();
             CatManager.update();
             CheeseMineTracker.update();
@@ -71,7 +75,22 @@ public class Baby extends BaseRobot {
             {% endif %}
 
             Clock.yield();
+            justSpawned = false;
         }
+    }
+
+    public static void PredictEnemyKing() throws GameActionException {
+        // We figure out the id
+        int kingID = 0;
+        for(RobotInfo r : rc.senseNearbyRobots(-1, team)) {
+            if(r.getType() == UnitType.RAT_KING) {
+                kingID = r.getID();
+            }
+        }
+        
+        // Enemy king ID is always one val away.
+        EnemyTracker.enemyKings.add(SymmetryManager.getSymmetricLoc(rc.getLocation()),
+             (kingID & 1) > 0 ? kingID-1 : kingID+1);
     }
 
     public static void attackEnemyKing() throws GameActionException {

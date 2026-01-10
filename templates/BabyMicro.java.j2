@@ -30,6 +30,7 @@ public class BabyMicro extends BaseRobot {
         Debug.debugStr.append("Micro ");
 
         tryRatNap();
+        tryThrowRat();
 
         microInfos = new MicroInfo[9];
         {% for d in range(9) -%}
@@ -82,7 +83,27 @@ public class BabyMicro extends BaseRobot {
         }
 
         tryRatNap();
+        tryThrowRat();
+
         Baby.tryAttackBabyEnemy();
+    }
+
+    private static void tryThrowRat() throws GameActionException {
+        if(!rc.isActionReady()) return;
+        
+        
+        /*Direction bestDir = rc.getDirection();
+        Direction myDir = rc.getDirection();
+        {% macro isBetter(dir)%}
+        
+        if(bestDir == null) bestDir = {{ dir }};
+        else if(EnemyTracker.nearestEnemyKing != null && bestDir == rc.getLocation().directionTo(EnemyTracker.nearestEnemyKing)) bestDir = {{ dir }};
+        {% endmacro %}
+
+        if(bestDir != null) {
+            rc.throwRat();
+        }*/
+        if(rc.canThrowRat()) rc.throwRat();
     }
 
     private static void tryRatNap() throws GameActionException {

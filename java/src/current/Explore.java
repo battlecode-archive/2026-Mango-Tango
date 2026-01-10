@@ -21,9 +21,9 @@ public class Explore extends BaseRobot {
     static void setExploreDirection(Direction dir) {
         exploreDir = dir;
         int diffX = 1000000, diffY = 1000000;
-        if (dir.dx > 0) diffX = W - rc.getLocation().x - 1;
+        if (dir.dx > 0) diffX = mapW - rc.getLocation().x - 1;
         else if (dir.dx < 0) diffX = rc.getLocation().x;
-        if (dir.dy > 0) diffY = H - rc.getLocation().y - 1;
+        if (dir.dy > 0) diffY = mapH - rc.getLocation().y - 1;
         else if (dir.dy < 0) diffY = rc.getLocation().y;
         int diff = diffX;
         if (diffY < diffX) diff = diffY;
@@ -63,9 +63,9 @@ public class Explore extends BaseRobot {
         int dy = dir.dy;
 
         // Will we hit the edge in 4 moves?
-        if (dx > 0 && x + dx * 4 > W) return true;
+        if (dx > 0 && x + dx * 4 > mapW) return true;
         if (dx < 0 && x + dx * 4 < 0) return true;
-        if (dy > 0 && y + dy * 4 > H) return true;
+        if (dy > 0 && y + dy * 4 > mapH) return true;
         if (dy < 0 && y + dy * 4 < 0) return true;
 
         return false;
