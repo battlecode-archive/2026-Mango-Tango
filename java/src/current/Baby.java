@@ -37,6 +37,7 @@ Debug.addBytecodeMeasure(" BFS ");
             
             EnemyTracker.update();
             CatManager.update();
+            CheeseMineTracker.update();
             Globals.calculate();
 
             //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
@@ -155,7 +156,7 @@ Debug.addBytecodeMeasure(" BFS ");
 
         if(EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
         if(nearestCheeseLoc != null) return nearestCheeseLoc;
-
+        if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
         // No target, return explore target
         return Explore.getExploreTarget();
     }

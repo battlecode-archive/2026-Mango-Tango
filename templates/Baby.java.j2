@@ -31,6 +31,7 @@ public class Baby extends BaseRobot {
             
             EnemyTracker.update();
             CatManager.update();
+            CheeseMineTracker.update();
             Globals.calculate();
 
             //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
@@ -150,6 +151,9 @@ public class Baby extends BaseRobot {
         if(EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
         if(nearestCheeseLoc != null) return nearestCheeseLoc;
 
+        // TODO: maybe some hysteresis 
+        //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
+        
         // No target, return explore target
         return Explore.getExploreTarget();
     }

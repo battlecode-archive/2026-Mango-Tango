@@ -26,6 +26,7 @@ public class BaseRobot {
     public static RobotInfo[] allies;
     public static RobotInfo[] enemies;
     public static RobotInfo[] cats;
+    public static MapInfo[] senseableInfos;
     public static MapLocation nearestEnemyBaby = null;
 
     public static void initTurn() throws GameActionException {
@@ -33,6 +34,7 @@ public class BaseRobot {
         allies = rc.senseNearbyRobots(-1, team);
         enemies = rc.senseNearbyRobots(-1, opponent);
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
+        senseableInfos = rc.senseNearbyMapInfos();
         
         // Reset nearest enemy king if we are nearby
 

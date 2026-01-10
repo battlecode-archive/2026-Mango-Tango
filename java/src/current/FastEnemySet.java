@@ -8,8 +8,8 @@ public class FastEnemySet {
 
     /* Note: Java chars are 2-bytes
 
-            5 characters 
-            ^(ID)~(loc.x)(loc.y)(dir)(cheese)
+            10 characters 
+            ^(ID)(loc.x)(loc.y)(round)(health)(cheese)(dir)(carry)
             
             ^ = 94
             ~ = 126
@@ -25,7 +25,7 @@ public class FastEnemySet {
     
 
 
-    public void add(MapLocation loc, int id, int round) {
+    public void add(MapLocation loc, int id, int round, int health, int cheese, Direction dir, boolean carry) {
         assert(id < 65535 - 0x100); // IDs are generate in blocks of about 4096 so this is unlikely
 
         String locStr = 
@@ -33,11 +33,17 @@ public class FastEnemySet {
     ;
         int index = keys.indexOf("^" + (char)(id + 0x100));
         if (index == -1) {
-            keys.append("^" + (char)(id + 0x100) + locStr);
+            keys.append("^" + (char)(id + 0x100) + locStr 
+                            + (char)(round + 0x100) + (char)(health + 0x100) 
+                            + (char)(cheese + 0x100) + (char)(dir.getDirectionOrderNum() + 0x100)
+                            + (char)((carry ? 1 : 0) + 0x100));
             size++;
         } else {
-            keys.delete(index, index + 4);
-            keys.append("^" + (char)(id + 0x100) + locStr);
+            keys.delete(index, index + 10);
+            keys.append("^" + (char)(id + 0x100) + locStr 
+                            + (char)(round + 0x100) + (char)(health + 0x100) 
+                            + (char)(cheese + 0x100) + (char)(dir.getDirectionOrderNum() + 0x100)
+                            + (char)((carry ? 1 : 0) + 0x100));
         }
     }
 
@@ -46,7 +52,7 @@ public class FastEnemySet {
         if ((index = keys.indexOf(
         ("" + (char)(loc.x) + (char)(loc.y))
     )) >= 0) {
-            keys.delete(index-2, index + 2);
+            keys.delete(index-2, index + 8);
             size--;
         }
     }
@@ -54,7 +60,7 @@ public class FastEnemySet {
     public void remove(int id) {
         int index;
         if ((index = keys.indexOf("^" + (char)(id + 0x100))) >= 0) {
-            keys.delete(index, index + 4);
+            keys.delete(index, index + 10);
             size--;
         }
     }
@@ -76,8 +82,8 @@ public class FastEnemySet {
 
     public MapLocation[] getLocations() {
         MapLocation[] locs = new MapLocation[size];
-        for(int i = 2; i < keys.length(); i += 4) {
-            locs[i/4] = new MapLocation((int)keys.charAt(i), (int)keys.charAt(i+1));
+        for(int i = 2; i < keys.length(); i += 10) {
+            locs[i/10] = new MapLocation((int)keys.charAt(i), (int)keys.charAt(i+1));
         }
         return locs;
     }
