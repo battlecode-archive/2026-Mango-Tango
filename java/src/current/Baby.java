@@ -102,7 +102,7 @@ Debug.addBytecodeMeasure(" BFS ");
     }
 
     public static void PredictEnemyKing() throws GameActionException {
-        if(roundNum > 50) return;
+        if(roundNum > 5) return;
 
         // We figure out the id
         int kingID = 0;

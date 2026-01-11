@@ -28,7 +28,7 @@ public class King extends BaseRobot {
             initTurn();
             startTurn();
             
-            tryAttackEnemy();
+            //tryAttackEnemy();
             tryPlaceRatTrap();
             tryBlockCat();
             {{ debug.addBytecodeMeasure('"BlockAttack"') }}
@@ -41,7 +41,16 @@ public class King extends BaseRobot {
             pickUpCheese();
 
             // If best micro move was no move, then don't move
-            if(!micro) PapaPathing.pathTo(getTarget());
+            if(!micro)  {
+                PapaVision.updateVision();
+                {{ debug.addBytecodeMeasure('"Update Vision"') }}
+                PapaVision.computeDists();
+                //{{ debug.addBytecodeMeasure('"BFS"') }}
+                
+                PapaVision.countAdjacentDirt();
+
+                PapaPathing.pathTo(getTarget());
+            }
 
 
             trySpawn();
@@ -62,23 +71,18 @@ public class King extends BaseRobot {
 
     static public void startTurn() throws GameActionException {
         Comms.pull();
-        PapaVision.updateVision();
-        {{ debug.addBytecodeMeasure('"Update Vision"') }}
-        PapaVision.computeDists();
-        //{{ debug.addBytecodeMeasure('"BFS"') }}
-        
-        PapaVision.countAdjacentDirt();
         
         CatManager.update();
+        {{ debug.addBytecodeMeasure('"Sense"') }}
         EnemyTracker.update();
+        {{ debug.addBytecodeMeasure('"EnemyTracker"') }}
         CheeseMineTracker.update();
         Globals.calculate();
-        {{ debug.addBytecodeMeasure('"Sense"') }}
         // TODO: read ratrapLimitreach here
     }
 
     static public void endTurn() throws GameActionException {
-        EnemyTracker.update(); // Scan for any enemies after making a move
+        if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
         Comms.push();
     }
@@ -176,7 +180,7 @@ public class King extends BaseRobot {
 
             if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
                 
-            if(closestTrapLoc != null && closestTrapDist <= 8) rc.placeCatTrap(closestTrapLoc);
+            if(closestTrapLoc != null && closestTrapDist <= 8 && rc.isActionReady()) rc.placeCatTrap(closestTrapLoc);
         }
     }
 

@@ -7,12 +7,13 @@ public class EnemyTracker extends BaseRobot {
     public static MapLocation[] enemyKingLocations = new MapLocation[0]; // Allocate of size zero
     public static MapLocation nearestEnemyKing = null;
 
-    public static FastEnemySet babyRats = new FastEnemySet();
+    public static FastEnemySet2 babyRats = new FastEnemySet2();
     public static MapLocation nearestEnemyBaby = null;
 
     public static int roundLastSeenEnemy = 0;
 
     public static void update() throws GameActionException {
+        MapLocation myloc = rc.getLocation();
 
         boolean shouldUpdateKings = false;
         nearestEnemyKing = null;
@@ -24,7 +25,7 @@ public class EnemyTracker extends BaseRobot {
                 enemyKings.remove(loc);
                 shouldUpdateKings = true;
             }
-            int d = rc.getLocation().distanceSquaredTo(loc);
+            int d = myloc.distanceSquaredTo(loc);
             if(d < bestDist) {
                 nearestEnemyKing = loc;
                 bestDist = d;
@@ -36,7 +37,7 @@ public class EnemyTracker extends BaseRobot {
 
         bestDist = 9999;
 
-        for(int i = 0; i < babyRats.keys.length(); i += 9) {
+        for(int i = 0; i < babyRats.keys.length(); i += 5) {
             MapLocation loc = new MapLocation((int)babyRats.keys.charAt(i+2), (int)babyRats.keys.charAt(i+3));
             int round = (int)(babyRats.keys.charAt(i+4)-0x100);
             // We remove so that if there is one at that location it will be added
@@ -44,7 +45,7 @@ public class EnemyTracker extends BaseRobot {
                 babyRats.remove(loc);
                 shouldUpdateBaby = true;
             }
-            int d = rc.getLocation().distanceSquaredTo(loc);
+            int d = myloc.distanceSquaredTo(loc);
             if(d < bestDist) {
                 nearestEnemyBaby = loc;
                 bestDist = d;
@@ -65,11 +66,10 @@ public class EnemyTracker extends BaseRobot {
                                 enemy.getHealth(), enemy.getRawCheeseAmount(), enemy.getDirection(),
                                 enemy.getCarryingRobot() != null);
                 shouldUpdateBaby = true;
-                if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) <= bestDist) {
+                if(myloc.distanceSquaredTo(enemy.getLocation()) <= bestDist) {
                     nearestEnemyBaby = enemy.getLocation();
-                    bestDist = rc.getLocation().distanceSquaredTo(enemy.getLocation());
+                    bestDist = myloc.distanceSquaredTo(enemy.getLocation());
                 }
-                
             }
         }
 

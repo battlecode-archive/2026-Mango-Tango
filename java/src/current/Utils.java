@@ -100,4 +100,16 @@ public class Utils extends BaseRobot {
 
         return babyTable[dir.ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
     }
+
+    // Checks whole circle on dir = CENTER
+    public static boolean canBabySee(MapLocation baby, Direction dir, int x, int y) {
+        //rc.setIndicatorDot(loc, 0, 0, 255);
+        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
+        int dx = x - baby.x;
+        int dy = y - baby.x;
+        if(-4 > dx || dx > 4
+            || -4 > dy || dy > 4) return false;
+
+        return babyTable[dir.ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
+    }
 }
