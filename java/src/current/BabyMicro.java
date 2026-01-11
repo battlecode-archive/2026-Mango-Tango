@@ -6,6 +6,12 @@ public class BabyMicro extends BaseRobot {
     
 
 
+    // States for the micro
+    private static final int STATE_OFFENSIVE = 1;
+    private static final int STATE_DEFENSIVE = 2;
+
+    private static int state;
+
     static MicroInfo[] microInfos;
 
     private static boolean shouldMicro() throws GameActionException {
@@ -25,10 +31,18 @@ public class BabyMicro extends BaseRobot {
         }
 
         if (CatManager.nearestCat != null 
-        && (CatManager.canCatSee(CatManager.nearestCat, rc.getLocation()))) {
+        && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 20) {
             Debug.debugStr.append("CatMicro ");
             return true;
         }
+
+        /*if (CatManager.nearestCat != null 
+        && (CatManager.canCatSee(CatManager.nearestCat, rc.getLocation()))) {
+            Debug.debugStr.append("CatMicro ");
+            return true;
+        }*/
+
+
         /*if(nearestEnemyKing != null 
         && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(nearestEnemyKing)) <= 8 
         && !rc.canSenseLocation(nearestEnemyKing)) return true;*/
@@ -114,6 +128,11 @@ public class BabyMicro extends BaseRobot {
             
         }
 
+        if(rc.getHealth() > 50 || Baby.gettingRushed) state = STATE_OFFENSIVE;
+        else {
+            state = STATE_DEFENSIVE;
+        }
+
         MicroInfo bestMicro = microInfos[8];
         if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
         if(microInfos[1].isBetterThan(bestMicro)) bestMicro = microInfos[1];
@@ -128,7 +147,7 @@ public class BabyMicro extends BaseRobot {
 
 
         if (bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
-            if (bestMicro.ratKingInAttackRange > 0 
+            if (bestMicro.canAttackRatKing 
             && EnemyTracker.nearestEnemyKing != null 
             && rc.canTurn()) {
                 rc.turn(rc.getLocation().directionTo(EnemyTracker.nearestEnemyKing));
@@ -218,7 +237,8 @@ public class BabyMicro extends BaseRobot {
         int inBabiesVision = 0;
         int canAttack = 0;
         int babiesInAttackRange = 0; // How many babies can attack us
-        int ratKingInAttackRange = 0;
+        boolean canAttackRatKing = false;
+        int closestBabyDist = 999;
         boolean canRatNap = false;
 
         // These locations are used to turn the robot in the right direction when attacking/ratnapping
@@ -263,12 +283,13 @@ public class BabyMicro extends BaseRobot {
                     }
                 }
             }
+            if (dist < closestBabyDist) closestBabyDist = dist;
         }
 
         void updateEnemyKing() throws GameActionException {
             int dist = unitLoc.distanceSquaredTo(loc);
             if (dist <= 8) { // 8 gives adjacent squares
-                ratKingInAttackRange++;
+                canAttackRatKing = true;
             }
         }
 
@@ -282,19 +303,29 @@ public class BabyMicro extends BaseRobot {
             if (inCatVision > 0 && closestCatDist > M.closestCatDist) return true;
             if (inCatVision > 0 && closestCatDist < M.closestCatDist) return false;
 
-            if (ratKingInAttackRange > M.ratKingInAttackRange) return true;
-            
-            if (canRatNap && !M.canRatNap) return true;
-            if (!canRatNap && M.canRatNap) return false;
+            switch(state) {
+                case STATE_OFFENSIVE:
+                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                    
+                    if (canRatNap && !M.canRatNap) return true;
+                    if (!canRatNap && M.canRatNap) return false;
 
-            if (babiesInAttackRange < M.babiesInAttackRange) return true;
-            if (babiesInAttackRange > M.babiesInAttackRange) return false;
+                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                    if (canAttack != M.canAttack) return canAttack > M.canAttack;
 
-            // Optimally we only want to attack one
-            if (canAttack == 1 && M.canAttack != 1) return true;
-            if (canAttack != 1 && M.canAttack == 1) return true;
+                    return closestBabyDist <= M.closestBabyDist;
+                case STATE_DEFENSIVE:
+                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                    
+                    if (canRatNap && !M.canRatNap) return true;
+                    if (!canRatNap && M.canRatNap) return false;
 
-            return dir == Direction.CENTER;
+                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+
+                    return closestBabyDist >= M.closestBabyDist;
+            }
+            Debug.fail("Impossible");
+            return false;
         }
     }
 }

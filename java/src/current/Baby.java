@@ -37,8 +37,6 @@ public class Baby extends BaseRobot {
             tryAttackEnemy();
             tryPlaceRatTrap();
 
-            if(rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD) returningHome = true;
-            else returningHome = false;
             //BabyVision.printSeen();
             //BabyVision.printWalls();
             //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
@@ -166,14 +164,14 @@ Debug.addBytecodeMeasure(" BFS ");
     }
 
     public static void tryTransferCheese() throws GameActionException {
-        if(rc.canTransferCheese(nearestRatKing, 1)) {
+        if(rc.canTransferCheese(nearestRatKing, rc.getRawCheese())) {
             rc.transferCheese(nearestRatKing, rc.getRawCheese());
         }
     }
 
     public static MapLocation getTarget() throws GameActionException {
 
-        if (returningHome || (gettingRushed && rc.getLocation().distanceSquaredTo(nearestRatKing) < 150)) {
+        if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (gettingRushed && rc.getLocation().distanceSquaredTo(nearestRatKing) < 150) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
             Debug.debugStr.append("Returing ");
             return nearestRatKing;
         }

@@ -11,7 +11,7 @@ public class CatManager extends BaseRobot {
     public static RobotInfo nearestCat;
     public static MapLocation nearestCatPart;
 
-
+/*
     static final String[] catTable = {
     "000011000000011100000011110000011111000011111000011111000011110000011100000011000",
     "000000000000000000000000110000001111000011111000111111001111110001111100000111000",
@@ -23,6 +23,8 @@ public class CatManager extends BaseRobot {
     "000111000001111100001111110000111111000011111000001111000000110000000000000000000",
     
     };
+*/
+
 
     public static void update() throws GameActionException {
         int nearestDist = 99999;
@@ -68,7 +70,8 @@ public class CatManager extends BaseRobot {
     }
 
     public static boolean canCatSee(RobotInfo cat, MapLocation loc) {
-        //rc.setIndicatorDot(loc, 0, 0, 255);
+        return cat.getLocation().isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared, cat.getDirection(), 180);
+        /*//rc.setIndicatorDot(loc, 0, 0, 255);
         //rc.setIndicatorDot(nearestPart, 0, 0, 255);
         int dx = loc.x - cat.getLocation().x;
         int dy = loc.y - cat.getLocation().y;
@@ -76,6 +79,7 @@ public class CatManager extends BaseRobot {
             || -4 > dy || dy > 4) return false;
 
         return catTable[cat.getDirection().ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
+        */
     }
 
     public static boolean canCatSee(MapLocation loc) {

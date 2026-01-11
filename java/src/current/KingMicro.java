@@ -103,6 +103,7 @@ public class KingMicro extends BaseRobot {
 
         int inBabiesVision = 0;
         int babiesInAttackRange = 0;
+        int closestBabyDist = 999;
 
         Direction dir;
         MapLocation loc;
@@ -130,6 +131,7 @@ public class KingMicro extends BaseRobot {
             if(Utils.canBabySee(unitLoc, unit.getDirection(), loc)) inBabiesVision++;
             int dist = unitLoc.distanceSquaredTo(Utils.getNearestKingPart(loc, unitLoc));
             if (dist <= 8) babiesInAttackRange++;
+            if (dist < closestBabyDist) closestBabyDist = dist;
         }
 
 
@@ -145,6 +147,9 @@ public class KingMicro extends BaseRobot {
 
             if (cats > 0 && closestCatDist > M.closestCatDist) return true;
             if (cats > 0 && closestCatDist < M.closestCatDist) return false;
+
+            if(closestBabyDist < M.closestBabyDist) return true;
+            if(closestBabyDist > M.closestBabyDist) return false;
 
 
             return dirtCount < M.dirtCount;

@@ -75,43 +75,9 @@ public class Utils extends BaseRobot {
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
     }
 
-    static final String[] babyTable = {
-    {% for d in range(8) -%}
-        "{% for dx in range(-CAT_RADIUS, CAT_RADIUS+1) %}
-        {%- for dy in range(-CAT_RADIUS, CAT_RADIUS+1) -%}
-            {{ '1' if (dx, dy) in visibleCones[d] else '0' }}
-        {%- endfor -%}
-        {% endfor -%}",
-    {% endfor %}
-    "{% for dx in range(-CAT_RADIUS, CAT_RADIUS+1) %}
-    {%- for dy in range(-CAT_RADIUS, CAT_RADIUS+1) -%}
-        {{ '1' if (dx, dy) in visible20 else '0' }}
-    {%- endfor -%}
-    {% endfor -%}"
-    };
-
-
-    // Checks whole circle on dir = CENTER
+    // Checks whole circle on dir = CENTER https://github.com/battlecode/battlecode26/blob/f399f52d83a8056ea40b630658f5bd3936c013e0/engine/src/main/battlecode/common/MapLocation.java#L138
     public static boolean canBabySee(MapLocation baby, Direction dir, MapLocation loc) {
-        //rc.setIndicatorDot(loc, 0, 0, 255);
-        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
-        int dx = loc.x - baby.x;
-        int dy = loc.y - baby.x;
-        if(-{{ BABY_RADIUS }} > dx || dx > {{ BABY_RADIUS }}
-            || -{{ BABY_RADIUS }} > dy || dy > {{ BABY_RADIUS }}) return false;
-
-        return babyTable[dir.ordinal()].charAt((dx + {{ BABY_RADIUS }} ) * {{ BABY_VISION_WIDTH }} + (dy + {{ BABY_RADIUS }})) == '1';
+        return baby.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90);
     }
 
-    // Checks whole circle on dir = CENTER
-    public static boolean canBabySee(MapLocation baby, Direction dir, int x, int y) {
-        //rc.setIndicatorDot(loc, 0, 0, 255);
-        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
-        int dx = x - baby.x;
-        int dy = y - baby.x;
-        if(-{{ BABY_RADIUS }} > dx || dx > {{ BABY_RADIUS }}
-            || -{{ BABY_RADIUS }} > dy || dy > {{ BABY_RADIUS }}) return false;
-
-        return babyTable[dir.ordinal()].charAt((dx + {{ BABY_RADIUS }} ) * {{ BABY_VISION_WIDTH }} + (dy + {{ BABY_RADIUS }})) == '1';
-    }
 }

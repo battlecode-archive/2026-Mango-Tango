@@ -51,7 +51,7 @@ public class BaseRobot {
     public static void tryAttackEnemy() throws GameActionException {
         if(!rc.isActionReady()) return;
 
-        int atkDist = rc.getType().isRatKingType() ? GameConstants.RAT_KING_ATTACK_DISTANCE_SQUARED : 2;
+        int atkDist = rc.getType().isRatKingType() ? -1 : 2;
         // Determine best enemy to attack
         RobotInfo bestEnemy = null;
         for(RobotInfo enemy : enemies) {

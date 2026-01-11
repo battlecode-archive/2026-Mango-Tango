@@ -75,41 +75,9 @@ public class Utils extends BaseRobot {
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
     }
 
-    static final String[] babyTable = {
-    "000000000000000010000000111000001111000011111000001111000000111000000010000000000",
-    "000000000000000000000000000000000000000011111000011111000011111000011110000011100",
-    "000000000000000000000000000000000000000010000000111000001111100011111110001111100",
-    "000000000000000000000000000000000000111110000111110000111110000011110000001110000",
-    "000000000010000000111000000111100000111110000111100000111000000010000000000000000",
-    "001110000011110000111110000111110000111110000000000000000000000000000000000000000",
-    "001111100011111110001111100000111000000010000000000000000000000000000000000000000",
-    "000011100000011110000011111000011111000011111000000000000000000000000000000000000",
-    
-    "001111100011111110111111111111111111111111111111111111111111111011111110001111100"
-    };
-
-
-    // Checks whole circle on dir = CENTER
+    // Checks whole circle on dir = CENTER https://github.com/battlecode/battlecode26/blob/f399f52d83a8056ea40b630658f5bd3936c013e0/engine/src/main/battlecode/common/MapLocation.java#L138
     public static boolean canBabySee(MapLocation baby, Direction dir, MapLocation loc) {
-        //rc.setIndicatorDot(loc, 0, 0, 255);
-        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
-        int dx = loc.x - baby.x;
-        int dy = loc.y - baby.x;
-        if(-4 > dx || dx > 4
-            || -4 > dy || dy > 4) return false;
-
-        return babyTable[dir.ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
+        return baby.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90);
     }
 
-    // Checks whole circle on dir = CENTER
-    public static boolean canBabySee(MapLocation baby, Direction dir, int x, int y) {
-        //rc.setIndicatorDot(loc, 0, 0, 255);
-        //rc.setIndicatorDot(nearestPart, 0, 0, 255);
-        int dx = x - baby.x;
-        int dy = y - baby.x;
-        if(-4 > dx || dx > 4
-            || -4 > dy || dy > 4) return false;
-
-        return babyTable[dir.ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
-    }
 }
