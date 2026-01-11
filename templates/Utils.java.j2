@@ -19,6 +19,12 @@ public class Utils extends BaseRobot {
         return loc.x * 64 + loc.y + 1;
     }
 
+    public static MapLocation nearestCorner(MapLocation loc) {
+        return new MapLocation(
+            (loc.x < mapW / 2) ? 0 : mapW - 1,
+            (loc.y < mapH / 2) ? 0 : mapH - 1
+        );
+    }
 
     /*
         Returns the part of the king which is the closest 

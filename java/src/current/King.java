@@ -7,10 +7,14 @@ public class King extends BaseRobot {
 
     
     public static int ratkingID;
+    public static MapLocation corner;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
         if(rc.getRoundNum() == 0) ratkingID = 0;
+
+        corner = Utils.nearestCorner(rc.getLocation());
+
     }
 
     static public void loop() throws GameActionException {
@@ -69,16 +73,23 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
 
         
         CatManager.update();
+        EnemyTracker.update();
+        CheeseMineTracker.update();
         Globals.calculate();
+        // TODO: read ratrapLimitreach here
     }
 
     static public void endTurn() throws GameActionException {
+        EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
         Comms.push();
     }
 
     static public void trySpawn() throws GameActionException {
-        if(Globals.spendableCheese < 150 || !rc.isActionReady()) return;
+        if(!rc.isActionReady()) return;
+
+        // TODO: special case when we are under attack
+        if(Globals.spendableCheese < Globals.ratBuildCost) return;
 
         int allys = rc.senseNearbyRobots(UnitType.RAT_KING.visionConeRadiusSquared, team).length;
         if(allys > 4) return;
@@ -98,7 +109,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
     }
 
     static public void tryDigDirt() throws GameActionException {
-        if(rc.getAllCheese() < 50 || rc.getDirt() > 5) return;
+        if(Globals.spendableCheese < GameConstants.DIG_DIRT_CHEESE_COST || rc.getDirt() > 5) return;
         for(MapInfo mi : rc.senseNearbyMapInfos()) {
             if(rc.canRemoveDirt(mi.getMapLocation())) rc.removeDirt(mi.getMapLocation());
         }
@@ -113,7 +124,6 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
         MapLocation closestTrapLoc = null;
         MapLocation closestDirtLoc = null;
         if(rc.getLocation().distanceSquaredTo(CatManager.nearestCat.getLocation()) <= rc.getType().visionConeRadiusSquared) {
-            System.out.println("In range");
             for(MapInfo info : rc.senseNearbyMapInfos(-1)) {
                 MapLocation loc = info.getMapLocation();
                 if(rc.canPlaceCatTrap(loc)) {
@@ -124,7 +134,7 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
                     }
                 }
                 if(rc.canPlaceDirt(loc)) {
-                    System.out.println("can place");
+                    
                     int d = catPart.distanceSquaredTo(loc);
                     if(d < closestDirtDist) {
                         closestDirtLoc = loc;
@@ -150,41 +160,6 @@ Debug.addBytecodeMeasure("Adjacent Dirt");
             if(rc.canMove(away)) rc.move(away);
             away = away.rotateLeft().rotateLeft();
             if(rc.canMove(away)) rc.move(away);
-        }
-    }
-
-    public static void tryPlaceRatTrap() throws GameActionException {
-        if(CatManager.nearestCatPart == null || !rc.isActionReady()) return;
-        MapLocation catPart = CatManager.nearestCatPart;
-
-        int closestTrapDist = 999;
-        int closestDirtDist = 999;
-        MapLocation closestTrapLoc = null;
-        MapLocation closestDirtLoc = null;
-        if(rc.getLocation().distanceSquaredTo(CatManager.nearestCat.getLocation()) <= rc.getType().visionConeRadiusSquared) {
-            System.out.println("In range");
-            for(MapInfo info : rc.senseNearbyMapInfos(-1)) {
-                MapLocation loc = info.getMapLocation();
-                if(rc.canPlaceCatTrap(loc)) {
-                    int d = catPart.distanceSquaredTo(loc);
-                    if(d < closestTrapDist) {
-                        closestTrapLoc = loc;
-                        closestTrapDist = d;
-                    }
-                }
-                if(rc.canPlaceDirt(loc)) {
-                    System.out.println("can place");
-                    int d = catPart.distanceSquaredTo(loc);
-                    if(d < closestDirtDist) {
-                        closestDirtLoc = loc;
-                        closestDirtDist = d;
-                    }
-                }
-            }
-
-            if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
-                
-            if(closestTrapLoc != null && rc.canPlaceCatTrap(closestTrapLoc)) rc.placeCatTrap(closestTrapLoc);
         }
     }
 

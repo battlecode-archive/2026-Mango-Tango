@@ -11,6 +11,9 @@ public class Globals extends BaseRobot {
 
     public static int minNumBabyRats = 0;
     public static int maxNumBabyRats = 0;
+    public static int ratBuildCost = GameConstants.BUILD_ROBOT_BASE_COST;
+
+    public static boolean ratTrapLimitReached = false;
 
     public static void calculate() {
         int totalCheese = rc.getAllCheese();
@@ -24,14 +27,41 @@ public class Globals extends BaseRobot {
                     + (1 - ALPHA) * avgCheeseFlow;
 
         
-        if(avgCheeseFlow < 0) spendableCheese = totalCheese + avgCheeseFlow * Constants.CHEESE_PENALTY_MULTIPLIER;
+        if (avgCheeseFlow < 0) spendableCheese = totalCheese + avgCheeseFlow * Constants.CHEESE_PENALTY_MULTIPLIER;
         else spendableCheese = totalCheese;
 
+        spendableCheese -= Constants.CHEESE_BUFFER;
 
-        int ratCost = rc.getCurrentRatCost();
+        ratBuildCost = rc.getCurrentRatCost();
 
-        minNumBabyRats = 4*((ratCost-10)/10);
-        maxNumBabyRats = minNumBabyRats+3;
+        
+        minNumBabyRats = GameConstants.NUM_ROBOTS_FOR_COST_INCREASE*((ratBuildCost-GameConstants.BUILD_ROBOT_BASE_COST)/GameConstants.BUILD_ROBOT_COST_INCREASE);
+        maxNumBabyRats = minNumBabyRats + GameConstants.NUM_ROBOTS_FOR_COST_INCREASE-1;
         //Debug.debugStr.append("stability " + avgCheeseFlow);
+
+        /*
+            We test for the rat trap limit
+        */
+
+        
+
+        // Checks 8 different locations
+        ratTrapLimitReached = false;
+        int canNotPlaceCount = 0;
+        int maybePlaceCount = 0;
+        trapTestLoop:
+            if (rc.getType() == UnitType.RAT_KING) {
+                
+            } else {
+                
+            }
+
+        // There is still a chance this gives a false positive if there are enemy traps at those locs
+        if (maybePlaceCount > 0 && canNotPlaceCount == maybePlaceCount) {
+            ratTrapLimitReached = true;
+            System.out.println("rat Trap limit reached!");
+        } else {
+            ratTrapLimitReached = false;
+        }
     }
 }

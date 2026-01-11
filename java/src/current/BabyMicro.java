@@ -9,7 +9,7 @@ public class BabyMicro extends BaseRobot {
     static MicroInfo[] microInfos;
 
     private static boolean shouldMicro() throws GameActionException {
-
+        if(rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
         // If any enemy is within attacking range
         for(RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();

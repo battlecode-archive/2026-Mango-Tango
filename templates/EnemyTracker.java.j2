@@ -10,6 +10,8 @@ public class EnemyTracker extends BaseRobot {
     public static FastEnemySet babyRats = new FastEnemySet();
     public static MapLocation nearestEnemyBaby = null;
 
+    public static int roundLastSeenEnemy = 0;
+
     public static void update() throws GameActionException {
 
         boolean shouldUpdateKings = false;
@@ -47,10 +49,14 @@ public class EnemyTracker extends BaseRobot {
                 nearestEnemyBaby = loc;
                 bestDist = d;
             }
+            rc.setIndicatorDot(loc, 255, 255, 255);
         }
 
 
         for(RobotInfo enemy : enemies) {
+            if(enemy.getHealth() == 0) continue; // Robots lasts for one round after death, so skip them
+            roundLastSeenEnemy = roundNum;
+            
             if(enemy.getType() == UnitType.RAT_KING) {
                 enemyKings.add(enemy.getLocation(), enemy.getID());
                 shouldUpdateKings = true;
@@ -58,7 +64,12 @@ public class EnemyTracker extends BaseRobot {
                 babyRats.add(enemy.getLocation(), enemy.getID(), roundNum, 
                                 enemy.getHealth(), enemy.getRawCheeseAmount(), enemy.getDirection(),
                                 enemy.getCarryingRobot() != null);
-                shouldUpdateKings = true;
+                shouldUpdateBaby = true;
+                if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) <= bestDist) {
+                    nearestEnemyBaby = enemy.getLocation();
+                    bestDist = rc.getLocation().distanceSquaredTo(enemy.getLocation());
+                }
+                rc.setIndicatorDot(enemy.getLocation(), 255, 255, 255);
             }
         }
 

@@ -25,30 +25,14 @@ public class Baby extends BaseRobot {
             if(justSpawned) PredictEnemyKing();
 
             initTurn();
-            pullComms();
-            BabyVision.updateVision();
-            
-
-Debug.addBytecodeMeasure("Update Vision ");
-
-            BabyVision.computeDists();
-            
-
-Debug.addBytecodeMeasure(" BFS ");
-
-            
-            
-
-            EnemyTracker.update();
-            CatManager.update();
-            CheeseMineTracker.update();
-            Globals.calculate();
+            startTurn();
 
             //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
             //System.out.println((int)'~');
             //rc.resign();
 
             attackEnemyKing();
+            tryPlaceRatTrap();
 
             if(rc.getRawCheese() > Constants.CHEESE_RETURN_THRESHOLD) returningHome = true;
             else returningHome = false;
@@ -57,7 +41,7 @@ Debug.addBytecodeMeasure(" BFS ");
             //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
             //if(roundNum == 20) rc.resign();
             BabyMicro.tryMicro();
-
+            tryPlaceRatTrap();
             
 
             CatManager.tryAttackKitty();
@@ -75,7 +59,9 @@ Debug.addBytecodeMeasure(" BFS ");
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
 
-            Comms.push();
+
+            endTurn();
+            
             
             Debug.flush();
             
@@ -83,6 +69,32 @@ Debug.addBytecodeMeasure(" BFS ");
             Clock.yield();
             justSpawned = false;
         }
+    }
+
+    static public void startTurn() throws GameActionException {
+        pullComms();
+        BabyVision.updateVision();
+        
+
+Debug.addBytecodeMeasure("Update Vision ");
+
+        BabyVision.computeDists();
+        
+
+Debug.addBytecodeMeasure(" BFS ");
+
+        
+        
+
+        CatManager.update();
+        EnemyTracker.update();
+        CheeseMineTracker.update();
+        Globals.calculate();
+    }
+
+    static public void endTurn() throws GameActionException {
+        EnemyTracker.update(); // Scan for any enemies after making a move
+        Comms.push();
     }
 
     public static void PredictEnemyKing() throws GameActionException {
@@ -169,13 +181,13 @@ Debug.addBytecodeMeasure(" BFS ");
     }
 
     public static MapLocation getTarget() throws GameActionException {
-        if(returningHome) {
+        if (returningHome) {
             Debug.debugStr.append("Returing ");
             return nearestRatKing;
         }
 
-        if(EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
-        if(nearestCheeseLoc != null) return nearestCheeseLoc;
+        if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
+        if (nearestCheeseLoc != null) return nearestCheeseLoc;
 
         // TODO: maybe some hysteresis 
         //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;

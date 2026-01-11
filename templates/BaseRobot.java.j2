@@ -72,4 +72,41 @@ public class BaseRobot {
         // TODO: determine how many cheese we should spend on an attack
         if(rc.canAttack(loc)) rc.attack(loc);
     }
+
+    public static void tryPlaceRatTrap() throws GameActionException {
+        if (Globals.spendableCheese < TrapType.RAT_TRAP.buildCost || !rc.isActionReady()) return;
+
+        // TODO: We want to go for the most dense enemy locs
+        MapLocation target = null;
+        if(EnemyTracker.nearestEnemyKing != null 
+            && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyKing;
+        else if(EnemyTracker.nearestEnemyBaby != null 
+        && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyBaby;
+
+        if(target == null) return;
+
+        int closestTrapDist = 999;
+        MapLocation closestTrapLoc = null;
+
+        // Kind of slow way of doing this, especially for rat king
+        for(MapInfo info : rc.senseNearbyMapInfos(rc.getType() == UnitType.BABY_RAT ? GameConstants.BUILD_DISTANCE_SQUARED : -1)) {
+            MapLocation loc = info.getMapLocation();
+            if (rc.canPlaceRatTrap(loc)) {
+                
+                int d = target.distanceSquaredTo(loc);
+                if (d < closestTrapDist) {
+                    closestTrapLoc = loc;
+                    closestTrapDist = d;
+                }
+            }
+        }
+
+        if(closestTrapLoc != null) {
+            System.out.println("can place rat trap at " + closestTrapLoc.toString() + " target " + target.toString());
+        }
+        
+        if (closestTrapLoc != null && closestTrapDist <= Constants.PLACE_TRAP_DISTANCE_SQ) {
+            rc.placeRatTrap(closestTrapLoc);
+        } 
+    }
 }
