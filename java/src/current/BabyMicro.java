@@ -111,12 +111,6 @@ public class BabyMicro extends BaseRobot {
         if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
-
-
-        // Attack a rat king if we can
-        if(microInfos[8].canAttackRatKing) {
-            Baby.tryAttackBabyEnemy();
-        }
         
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
             rc.turn(bestMicro.dir);
@@ -125,8 +119,6 @@ public class BabyMicro extends BaseRobot {
 
         tryRatNap();
         tryThrowRat();
-
-        Baby.tryAttackBabyEnemy();
     }
 
     private static void tryThrowRat() throws GameActionException {

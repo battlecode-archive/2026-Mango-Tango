@@ -79,7 +79,7 @@ public class BaseRobot {
         // TODO: We want to go for the most dense enemy locs
         MapLocation target = null;
         if(EnemyTracker.nearestEnemyKing != null 
-            && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyKing;
+            && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyKing;
         else if(EnemyTracker.nearestEnemyBaby != null 
         && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyBaby;
 

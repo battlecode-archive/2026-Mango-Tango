@@ -32,6 +32,7 @@ public class Baby extends BaseRobot {
             //rc.resign();
 
             attackEnemyKing();
+            tryAttackEnemy();
             tryPlaceRatTrap();
 
             if(rc.getRawCheese() > Constants.CHEESE_RETURN_THRESHOLD) returningHome = true;
@@ -41,6 +42,7 @@ public class Baby extends BaseRobot {
             //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
             //if(roundNum == 20) rc.resign();
             BabyMicro.tryMicro();
+            tryAttackEnemy();
             tryPlaceRatTrap();
             
 
@@ -61,7 +63,7 @@ public class Baby extends BaseRobot {
 
 
             endTurn();
-            
+
             
             Debug.flush();
             
@@ -105,10 +107,11 @@ Debug.addBytecodeMeasure(" BFS ");
                 kingID = r.getID();
             }
         }
+
+        EnemyTracker.enemyKingLocations = new MapLocation[1];
         
         // Enemy king ID is always one val away.
-        EnemyTracker.enemyKings.add(SymmetryManager.getSymmetricLoc(rc.getLocation()),
-             (kingID & 1) > 0 ? kingID-1 : kingID+1);
+        EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
     }
 
     public static void attackEnemyKing() throws GameActionException {

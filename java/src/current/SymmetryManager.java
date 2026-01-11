@@ -4,8 +4,8 @@ import battlecode.common.*;
 public class SymmetryManager extends BaseRobot {
 
     static final int H = 1, V = 2, R = 4;
-    static final int HC = (~H)&7, VC = (~V)&7, RC = (~R)&7;
-
+    static final int HC = (~H)&7, VC = (~V)&7, RC = (~R)&7; // 110 101 011
+    static final int HVC = 0b001, HRC = 0b010, VRC = 0b100;
     static int discardedSyms = 0;
 
     static int getSym(){
@@ -13,7 +13,10 @@ public class SymmetryManager extends BaseRobot {
             case HC -> H;
             case VC -> V;
             case RC -> R;
-            default -> R; // Assume rotation if no
+            case HVC -> H;
+            case HRC -> R;
+            case VRC -> R;
+            default -> R; // Assume rotational
         };
     }
 

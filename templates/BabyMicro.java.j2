@@ -70,12 +70,6 @@ public class BabyMicro extends BaseRobot {
         {% for d in range(8) -%}
         if(microInfos[{{ d }}].isBetterThan(bestMicro)) bestMicro = microInfos[{{ d }}];
         {% endfor %}
-
-
-        // Attack a rat king if we can
-        if(microInfos[8].canAttackRatKing) {
-            Baby.tryAttackBabyEnemy();
-        }
         
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
             rc.turn(bestMicro.dir);
@@ -84,8 +78,6 @@ public class BabyMicro extends BaseRobot {
 
         tryRatNap();
         tryThrowRat();
-
-        Baby.tryAttackBabyEnemy();
     }
 
     private static void tryThrowRat() throws GameActionException {
