@@ -61,7 +61,7 @@ public class CatManager extends BaseRobot {
         }
     }
 
-    public static MapLocation getNearestCatPart(MapLocation cat, MapLocation other) throws GameActionException {
+    public static MapLocation getNearestCatPart(MapLocation cat, MapLocation other) {
         return new MapLocation(Math.min(cat.x + 1, Math.max(cat.x, other.x)), 
         Math.min(cat.y + 1, Math.max(cat.y, other.y)));
     }

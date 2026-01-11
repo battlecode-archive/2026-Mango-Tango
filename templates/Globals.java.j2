@@ -15,7 +15,7 @@ public class Globals extends BaseRobot {
 
     public static boolean ratTrapLimitReached = false;
 
-    public static void calculate() {
+    public static void calculate() throws GameActionException {
         int totalCheese = rc.getAllCheese();
         int cheeseChange = totalCheese - lastTotalCheese;
         lastTotalCheese = totalCheese;
@@ -43,7 +43,7 @@ public class Globals extends BaseRobot {
             We test for the rat trap limit
         */
 
-        {% macro trapTest(loc) %}
+        {% macro trapTest() %}
         if (rc.canSenseLocation(loc)) {
             MapInfo mi = rc.senseMapInfo(loc);
             if(rc.isActionReady()
@@ -51,11 +51,16 @@ public class Globals extends BaseRobot {
             && !mi.hasCheeseMine() 
             && mi.getTrap() == TrapType.NONE 
             && !rc.canSenseRobotAtLocation(loc)
-            && trapType.buildCost <= rc.getAllCheese()) {
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
                 maybePlaceCount++;
+                //System.out.println("Maybe");
                 if (!rc.canPlaceRatTrap(loc)) {
                     canNotPlaceCount++;
+                    //System.out.println("NOT??");
                 } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
                     // If there is a placeable trap then we know for sure the limit isn't reached
                     maybePlaceCount = 0;
                     canNotPlaceCount = 0;
@@ -69,16 +74,17 @@ public class Globals extends BaseRobot {
         ratTrapLimitReached = false;
         int canNotPlaceCount = 0;
         int maybePlaceCount = 0;
+        MapLocation loc;
         trapTestLoop:
             if (rc.getType() == UnitType.RAT_KING) {
-                {% for dir in moveableDirections %}
-                MapLocation loc = rc.getLocation().add({{ dir }}).add({{ dir }});
-                {{ trapTest(loc) }}
+                {% for dir in moveDirections %}
+                loc = rc.getLocation().add({{ dir }}).add({{ dir }});
+                {{ trapTest() }}
                 {% endfor %}
             } else {
-                {% for dir in moveableDirections %}
-                MapLocation loc = rc.getLocation().add({{ dir }});
-                {{ trapTest(loc) }}
+                {% for dir in moveDirections %}
+                loc = rc.getLocation().add({{ dir }});
+                {{ trapTest() }}
                 {% endfor %}
             }
 

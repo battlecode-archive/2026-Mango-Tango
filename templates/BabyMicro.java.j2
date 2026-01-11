@@ -9,15 +9,23 @@ public class BabyMicro extends BaseRobot {
     static MicroInfo[] microInfos;
 
     private static boolean shouldMicro() throws GameActionException {
-        if(rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
+        if (rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
         // If any enemy is within attacking range
-        for(RobotInfo enemy : enemies) {
+        for (RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();
             //if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
             if(enemy.getType() == UnitType.RAT_KING) continue;
-            if(rc.getLocation().distanceSquaredTo(loc) <= 8) return true;
+            if(rc.getLocation().distanceSquaredTo(loc) <= 8) {
+                Debug.debugStr.append("EnemyMicro ");
+                return true;
+            }
         }
 
+        if (CatManager.nearestCat != null 
+        && (CatManager.canCatSee(CatManager.nearestCat, rc.getLocation()))) {
+            Debug.debugStr.append("CatMicro ");
+            return true;
+        }
         /*if(nearestEnemyKing != null 
         && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(nearestEnemyKing)) <= 8 
         && !rc.canSenseLocation(nearestEnemyKing)) return true;*/
@@ -27,7 +35,7 @@ public class BabyMicro extends BaseRobot {
 
     public static void tryMicro() throws GameActionException {
         if(!shouldMicro()) return;
-        Debug.debugStr.append("Micro ");
+        
 
         tryRatNap();
         tryThrowRat();
@@ -39,12 +47,14 @@ public class BabyMicro extends BaseRobot {
 
         for(RobotInfo cat : cats) {
             unit = cat;
+            unitLoc = cat.getLocation();
             {% for d in range(9) -%}
             microInfos[{{ d }}].updateCat();
             {% endfor %}
         }
 
         for(RobotInfo enemy : enemies) {
+            unit = enemy;
             unitLoc = enemy.getLocation();
             if(enemy.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
@@ -71,6 +81,8 @@ public class BabyMicro extends BaseRobot {
         if(microInfos[{{ d }}].isBetterThan(bestMicro)) bestMicro = microInfos[{{ d }}];
         {% endfor %}
         
+
+
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
             rc.turn(bestMicro.dir);
             rc.move(bestMicro.dir);
@@ -146,15 +158,14 @@ public class BabyMicro extends BaseRobot {
     static MapLocation unitLoc;
     static RobotInfo unit;
     static class MicroInfo {
-        int inCatsVision = 0;
-        int catsInAttackRange = 0;
+        int inCatVision = 0;
+        int closestCatDist = 999;
         boolean canRatNap = false;
         int inBabiesVision = 0;
-        int babiesInAttackRange = 0;
-        int closestDistEnemy = {{ infty }};
-        int closestDistKing = {{ infty }};
 
-        boolean canAttackRatKing = false;
+        int babiesInAttackRange = 0;
+        int ratKingInAttackRange = 0;
+
         Direction dir;
         MapLocation loc;
         boolean canReach = true;
@@ -170,37 +181,42 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateCat() {
-            if (CatManager.canCatSee(unit, loc)) inCatsVision++;
+            if (CatManager.canCatSee(unit, loc)) inCatVision++;
+            int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
+            if(d < closestCatDist) closestCatDist = d;
         }
 
         void updateEnemyBaby() {
+            if(Utils.canBabySee(unitLoc, unit.getDirection(), loc)) inBabiesVision++;
             int dist = unitLoc.distanceSquaredTo(loc);
-            if (dist <= 2) inAttackRange = true;
-            if (dist < closestDistEnemy) closestDistEnemy = dist;
+            if (dist <= 8) babiesInAttackRange++;
         }
 
         void updateEnemyKing() throws GameActionException {
             int dist = unitLoc.distanceSquaredTo(loc);
-            //if (dist <= 2 && Utils.canBabySee(loc, dir, unitLoc)) {
-            if (dist <= 2) {
-                if(rc.onTheMap(loc)) rc.setIndicatorDot(loc, 255, 255, 255);
-                inAttackRange = true;
-                canAttackRatKing = true;
+            if (dist <= 8) {
+                ratKingInAttackRange++;
             }
-            if (dist < closestDistKing) closestDistKing = dist;
         }
 
 
         boolean isBetterThan(MicroInfo M) {
             if (!canReach) return false;
             if (!M.canReach) return true;
+
+            if (inCatVision > M.inCatVision) return false;
+            if (inCatVision < M.inCatVision) return true;
+            if (inCatVision > 0 && closestCatDist > M.closestCatDist) return true;
+            if (inCatVision > 0 && closestCatDist < M.closestCatDist) return false;
+
+            if (ratKingInAttackRange > M.ratKingInAttackRange) return true;
+            
+
             //if (canAttackRatKing && !M.canAttackRatKing) return true;
             //if (!canAttackRatKing && M.canAttackRatKing) return false;
 
-            /*if (inCatsVision > M.inCatsVision) return false;
-            if (M.inCatsVision > inCatsVision) return true;
 
-            if (inBabiesVision > M.inCatsVision) return false;
+            /*if (inBabiesVision > M.inCatsVision) return false;
             if (M.inCatsVision > inCatsVision) return true;
 
             if(closestDistKing < M.closestDistKing) return true;

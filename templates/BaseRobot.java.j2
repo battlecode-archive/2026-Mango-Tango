@@ -11,6 +11,7 @@ public class BaseRobot {
 
     public static MapLocation target;
     public static MapLocation exploreTarget;
+    public static MapLocation nearestCheeseLoc;
 
     public static void init(RobotController rc) {
         BaseRobot.rc = rc;
@@ -102,11 +103,30 @@ public class BaseRobot {
         }
 
         if(closestTrapLoc != null) {
-            System.out.println("can place rat trap at " + closestTrapLoc.toString() + " target " + target.toString());
+            //System.out.println("can place rat trap at " + closestTrapLoc.toString() + " target " + target.toString());
         }
         
         if (closestTrapLoc != null && closestTrapDist <= Constants.PLACE_TRAP_DISTANCE_SQ) {
             rc.placeRatTrap(closestTrapLoc);
         } 
+    }
+
+    public static void pickUpCheese() throws GameActionException {
+        int bestDist = 9999;
+        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
+        for(MapInfo info : rc.senseNearbyMapInfos()) {
+            if(info.getCheeseAmount() == 0) continue;
+            int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
+            if(dist < bestDist) {
+                bestDist = dist;
+                nearestCheeseLoc = info.getMapLocation();
+            }
+        }
+        
+        if(nearestCheeseLoc == null) return;
+
+        if(rc.canPickUpCheese(nearestCheeseLoc)) {
+            rc.pickUpCheese(nearestCheeseLoc);
+        }
     }
 }

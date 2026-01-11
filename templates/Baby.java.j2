@@ -6,14 +6,13 @@ import battlecode.common.*;
 public class Baby extends BaseRobot {
 
     public static MapLocation nearestRatKing;
-    public static MapLocation nearestCheeseLoc;
+    
     public static boolean returningHome = false;
     public static MapLocation target;
     static boolean justSpawned = true;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
-        
     }
 
     static public void loop() throws GameActionException {
@@ -94,6 +93,8 @@ public class Baby extends BaseRobot {
     }
 
     public static void PredictEnemyKing() throws GameActionException {
+        if(roundNum > 2) return;
+
         // We figure out the id
         int kingID = 0;
         for(RobotInfo r : rc.senseNearbyRobots(-1, team)) {
@@ -155,25 +156,6 @@ public class Baby extends BaseRobot {
     public static void tryTransferCheese() throws GameActionException {
         if(rc.canTransferCheese(nearestRatKing, 1)) {
             rc.transferCheese(nearestRatKing, rc.getRawCheese());
-        }
-    }
-
-    public static void pickUpCheese() throws GameActionException {
-        int bestDist = 9999;
-        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
-        for(MapInfo info : rc.senseNearbyMapInfos()) {
-            if(info.getCheeseAmount() == 0) continue;
-            int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
-            if(dist < bestDist) {
-                bestDist = dist;
-                nearestCheeseLoc = info.getMapLocation();
-            }
-        }
-        
-        if(nearestCheeseLoc == null) return;
-
-        if(rc.canPickUpCheese(nearestCheeseLoc)) {
-            rc.pickUpCheese(nearestCheeseLoc);
         }
     }
 

@@ -15,7 +15,7 @@ public class Globals extends BaseRobot {
 
     public static boolean ratTrapLimitReached = false;
 
-    public static void calculate() {
+    public static void calculate() throws GameActionException {
         int totalCheese = rc.getAllCheese();
         int cheeseChange = totalCheese - lastTotalCheese;
         lastTotalCheese = totalCheese;
@@ -49,10 +49,459 @@ public class Globals extends BaseRobot {
         ratTrapLimitReached = false;
         int canNotPlaceCount = 0;
         int maybePlaceCount = 0;
+        MapLocation loc;
         trapTestLoop:
             if (rc.getType() == UnitType.RAT_KING) {
                 
+                loc = rc.getLocation().add(Direction.NORTH).add(Direction.NORTH);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.NORTHEAST).add(Direction.NORTHEAST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.EAST).add(Direction.EAST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.SOUTHEAST).add(Direction.SOUTHEAST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.SOUTH).add(Direction.SOUTH);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.SOUTHWEST).add(Direction.SOUTHWEST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.WEST).add(Direction.WEST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.NORTHWEST).add(Direction.NORTHWEST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
             } else {
+                
+                loc = rc.getLocation().add(Direction.NORTH);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.NORTHEAST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.EAST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.SOUTHEAST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.SOUTH);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.SOUTHWEST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.WEST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
+                
+                loc = rc.getLocation().add(Direction.NORTHWEST);
+                
+        if (rc.canSenseLocation(loc)) {
+            MapInfo mi = rc.senseMapInfo(loc);
+            if(rc.isActionReady()
+            && mi.isPassable() 
+            && !mi.hasCheeseMine() 
+            && mi.getTrap() == TrapType.NONE 
+            && !rc.canSenseRobotAtLocation(loc)
+            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
+                maybePlaceCount++;
+                //System.out.println("Maybe");
+                if (!rc.canPlaceRatTrap(loc)) {
+                    canNotPlaceCount++;
+                    //System.out.println("NOT??");
+                } else {
+                    if(canNotPlaceCount > 0) {
+                        System.out.println("Enemy trap at " + loc);
+                    }
+                    // If there is a placeable trap then we know for sure the limit isn't reached
+                    maybePlaceCount = 0;
+                    canNotPlaceCount = 0;
+                    break trapTestLoop;
+                }
+            }
+        }
+        
                 
             }
 

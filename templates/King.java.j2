@@ -31,8 +31,13 @@ public class King extends BaseRobot {
             tryBlockCat();
             tryAttackEnemy();
             tryPlaceRatTrap();
-            escapeCat();
+            {{ debug.addBytecodeMeasure('"BlockAttack"') }}
+
+            KingMicro.tryMicro(); // Moves away from danger
+            {{ debug.addBytecodeMeasure('"Micro"') }}
             tryDigDirt();
+
+            pickUpCheese();
 
             PapaPathing.pathTo(getTarget());
 
@@ -58,15 +63,15 @@ public class King extends BaseRobot {
         PapaVision.updateVision();
         {{ debug.addBytecodeMeasure('"Update Vision"') }}
         PapaVision.computeDists();
-        {{ debug.addBytecodeMeasure('"BFS"') }}
+        //{{ debug.addBytecodeMeasure('"BFS"') }}
         
         PapaVision.countAdjacentDirt();
-        {{ debug.addBytecodeMeasure('"Adjacent Dirt"') }}
         
         CatManager.update();
         EnemyTracker.update();
         CheeseMineTracker.update();
         Globals.calculate();
+        {{ debug.addBytecodeMeasure('"Sense"') }}
         // TODO: read ratrapLimitreach here
     }
 
@@ -132,6 +137,10 @@ public class King extends BaseRobot {
                         closestDirtDist = d;
                     }
                 }
+
+                if(catPart != null && info.getTrap() == TrapType.CAT_TRAP && loc.distanceSquaredTo(catPart) >= 30) {
+                    if(rc.canRemoveCatTrap(loc)) rc.removeCatTrap(loc);
+                }
             }
 
             if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
@@ -155,6 +164,8 @@ public class King extends BaseRobot {
     }
 
     public static MapLocation getTarget() throws GameActionException {
+
+        if (nearestCheeseLoc != null) return nearestCheeseLoc;
         // No target, return explore target
         return Explore.getExploreTarget();
     }

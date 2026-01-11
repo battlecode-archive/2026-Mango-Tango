@@ -49,7 +49,7 @@ public class EnemyTracker extends BaseRobot {
                 nearestEnemyBaby = loc;
                 bestDist = d;
             }
-            rc.setIndicatorDot(loc, 255, 255, 255);
+            
         }
 
 
@@ -69,9 +69,15 @@ public class EnemyTracker extends BaseRobot {
                     nearestEnemyBaby = enemy.getLocation();
                     bestDist = rc.getLocation().distanceSquaredTo(enemy.getLocation());
                 }
-                rc.setIndicatorDot(enemy.getLocation(), 255, 255, 255);
+                
             }
         }
+
+        
+        for(MapLocation enemy : babyRats.getLocations()) {
+            rc.setIndicatorDot(enemy, 255, 255, 255);
+        }
+        
 
         if(shouldUpdateKings) {
             enemyKingLocations = enemyKings.getLocations();

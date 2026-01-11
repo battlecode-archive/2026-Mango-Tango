@@ -1,0 +1,120 @@
+package current;
+import battlecode.common.*;
+
+public class KingMicro extends BaseRobot {
+
+    {% set directions = ['CENTER', 'NORTH','NORTHEAST','EAST','SOUTHEAST','SOUTH','SOUTHWEST','WEST','NORTHWEST'] %}
+
+
+    static MicroInfo[] microInfos;
+
+    private static boolean shouldMicro() throws GameActionException {
+        // If we are in cat vision radius
+        if(CatManager.nearestCatPart != null && rc.getLocation().distanceSquaredTo(CatManager.nearestCatPart) <= UnitType.CAT.visionConeRadiusSquared) return true;
+
+        // if enemy baby can move+attack
+        if(EnemyTracker.nearestEnemyBaby != null && Utils.getNearestKingPart(rc.getLocation(), EnemyTracker.nearestEnemyBaby).distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= 8) return true;
+
+        return false;
+    }
+
+    public static void tryMicro() throws GameActionException {
+        if(!shouldMicro()) return;
+        Debug.debugStr.append("Micro ");
+
+        microInfos = new MicroInfo[9];
+        {% for d in range(9) -%}
+        microInfos[{{ d }}] = new MicroInfo(Direction.{{ directions[d] }});
+        {% endfor %}
+
+        for(RobotInfo cat : cats) {
+            unit = cat;
+            unitLoc = cat.getLocation();
+            {% for d in range(9) -%}
+            microInfos[{{ d }}].updateCat();
+            {% endfor %}
+        }
+
+        for(RobotInfo enemy : enemies) {
+            unit = enemy;
+            unitLoc = enemy.getLocation();
+            if(enemy.getType() == UnitType.BABY_RAT) {
+                {% for d in range(9) -%}
+                microInfos[{{ d }}].updateEnemyBaby();
+                {% endfor %}
+            } else {
+                // TODO: Too lazy for this rn
+                {% for d in range(9) -%}
+                microInfos[{{ d }}].updateEnemyBaby();
+                {% endfor %}
+            }
+        }
+
+        MicroInfo bestMicro = microInfos[8];
+        {% for d in range(8) -%}
+        if(microInfos[{{ d }}].isBetterThan(bestMicro)) bestMicro = microInfos[{{ d }}];
+        {% endfor %}
+        
+        if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
+            rc.turn(bestMicro.dir);
+            rc.move(bestMicro.dir);
+        }
+    }
+
+    static MapLocation unitLoc;
+    static RobotInfo unit;
+    static class MicroInfo {
+        int cats = 0;
+        int closestCatDist = 999;
+
+        int inBabiesVision = 0;
+        int babiesInAttackRange = 0;
+
+        Direction dir;
+        MapLocation loc;
+        boolean canReach = true;
+        int dirtCount = 0;
+
+
+        MicroInfo(Direction dir) {
+            this.dir = dir;
+
+            loc = rc.getLocation().add(dir);
+            if (!rc.canMove(dir) || dir == Direction.CENTER) {
+                canReach = false;
+            }
+            dirtCount = PapaVision.getDirtCount(loc);
+        }
+
+        void updateCat() {
+            cats++;
+            int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
+            if(d < closestCatDist) closestCatDist = d;
+        }
+
+        void updateEnemyBaby() {
+            if(Utils.canBabySee(unitLoc, unit.getDirection(), loc)) inBabiesVision++;
+            int dist = unitLoc.distanceSquaredTo(Utils.getNearestKingPart(loc, unitLoc));
+            if (dist <= 8) babiesInAttackRange++;
+        }
+
+
+        boolean isBetterThan(MicroInfo M) {
+            if (!canReach) return false;
+            if (!M.canReach) return true;
+            
+            if (cats < M.cats) return true;
+            if (cats > M.cats) return false;
+
+            if (babiesInAttackRange > M.babiesInAttackRange) return false;
+            if (babiesInAttackRange < M.babiesInAttackRange) return true;
+
+            if (cats > 0 && closestCatDist > M.closestCatDist) return true;
+            if (cats > 0 && closestCatDist < M.closestCatDist) return false;
+
+
+            return dirtCount < M.dirtCount;
+        }
+    }
+}
+

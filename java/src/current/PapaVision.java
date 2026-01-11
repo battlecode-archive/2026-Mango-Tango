@@ -6007,7 +6007,7 @@ public class PapaVision extends BaseRobot {
     }
 
 
-    // Consider computing something similar for baby
+    
     
     public static void countAdjacentDirt() throws GameActionException {
 
@@ -6800,6 +6800,196 @@ public class PapaVision extends BaseRobot {
                         + passability105;
             if(dirtCount115 > 0 && map115 != null) rc.setIndicatorDot(loc115, Math.min(dirtCount115*40, 255),0,0);
     }
+
+    public static int getDirtCount(MapLocation loc) {
+        int dx = loc.x - rc.getLocation().x;
+        int dy = loc.y - rc.getLocation().y;
+
+        Direction bestDir = null;
+        int val = 0;
+        switch(dx) {
+        case -5:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case -4:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case -3:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case -2:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case -1:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case 0:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case 1:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case 2:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case 3:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case 4:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        case 5:
+            switch(dy) {
+            case -5:
+            case -4:
+            case -3:
+            case -2:
+            case -1:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            
+            }
+            break;
+        
+        }
+
+        return 0;
+    }
+
     
 
 

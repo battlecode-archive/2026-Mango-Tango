@@ -29,12 +29,12 @@ public class Utils extends BaseRobot {
     /*
         Returns the part of the king which is the closest 
     */
-    public static MapLocation getNearestKingPart(MapLocation king) throws GameActionException {
+    public static MapLocation getNearestKingPart(MapLocation king) {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, rc.getLocation().x)), 
         Math.min(king.y + 1, Math.max(king.y-1, rc.getLocation().y)));
     }
 
-    public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) throws GameActionException {
+    public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
     }

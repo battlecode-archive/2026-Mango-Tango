@@ -1351,7 +1351,7 @@ public class BabyPathing extends BaseRobot {
             int d = currentBugPosition.distanceSquaredTo(currentTarget);
             if (d < bestBugDist) shouldBug = false;
         } else {
-            System.out.println("Trapped in a box!");
+            //System.out.println("Trapped in a box!");
         }
     }
 

@@ -244,7 +244,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
 
 
-    // Consider computing something similar for baby
+    
     {% if not baby %}
     public static void countAdjacentDirt() throws GameActionException {
 
@@ -264,6 +264,33 @@ public class {{ robotName }}Vision extends BaseRobot {
             if(dirtCount{{ value.id }} > 0 && {{ value.map_var }} != null) rc.setIndicatorDot({{ value.loc_var }}, Math.min(dirtCount{{ value.id }}*40, 255),0,0);
         {%- endfor %}
     }
+
+    public static int getDirtCount(MapLocation loc) {
+        int dx = loc.x - rc.getLocation().x;
+        int dy = loc.y - rc.getLocation().y;
+
+        Direction bestDir = null;
+        int val = 0;
+        switch(dx) {
+        {% for x in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%} 
+        case {{ x }}:
+            switch(dy) {
+            {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
+            {% set loc = getLocation(x,y) -%}
+                case {{ y }}: 
+                {%- if (nx, ny) in visible25 %}
+                    {%- set adjacent = visible25[(nx, ny)] %}
+                    return dirtCount{{ adjacent.id }};
+                {%- endif %}
+            {% endfor %}
+            }
+            break;
+        {% endfor %}
+        }
+
+        return 0;
+    }
+
     {% endif %}
 
 
