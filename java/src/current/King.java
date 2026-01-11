@@ -102,6 +102,10 @@ Debug.addBytecodeMeasure("EnemyTracker");
     static public void endTurn() throws GameActionException {
         if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
+
+        if(enemies.length > 2) Comms.writeRushedEnemyrush(1);
+        else Comms.writeRushedEnemyrush(0);
+
         Comms.push();
     }
 

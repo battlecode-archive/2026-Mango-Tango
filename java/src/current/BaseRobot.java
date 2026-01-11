@@ -28,7 +28,7 @@ public class BaseRobot {
     public static RobotInfo[] enemies;
     public static RobotInfo[] cats;
     public static MapInfo[] senseableInfos;
-    public static MapLocation nearestEnemyBaby = null;
+    public static MapLocation nearestAlly = null;
 
     public static void initTurn() throws GameActionException {
         roundNum = rc.getRoundNum();
@@ -36,13 +36,14 @@ public class BaseRobot {
         enemies = rc.senseNearbyRobots(-1, opponent);
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
         senseableInfos = rc.senseNearbyMapInfos();
-        
-        // Reset nearest enemy king if we are nearby
 
-        for(RobotInfo r : enemies) {
-            if(r.getType() == UnitType.RAT_KING) {
-            } else {
-                nearestEnemyBaby = r.getLocation();
+
+        int bestDist = 9999;
+        for(RobotInfo r : allies) {
+            int d = rc.getLocation().distanceSquaredTo(r.getLocation());
+            if(d < bestDist) {
+                bestDist = d;
+                nearestAlly = r.getLocation();
             }
         }
     }

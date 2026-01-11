@@ -11,6 +11,8 @@ public class Baby extends BaseRobot {
     public static MapLocation target;
     static boolean justSpawned = true;
 
+    public static boolean gettingRushed = false;
+
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
     }
@@ -55,7 +57,8 @@ public class Baby extends BaseRobot {
 
             MapLocation newTarget = getTarget();
             BabyPathing.pathTo(newTarget);
-
+            
+            pickUpCheese();
             tryTransferCheese();
             attackEnemyKing();
 
@@ -169,7 +172,8 @@ Debug.addBytecodeMeasure(" BFS ");
     }
 
     public static MapLocation getTarget() throws GameActionException {
-        if (returningHome) {
+
+        if (returningHome || (gettingRushed && rc.getLocation().distanceSquaredTo(nearestRatKing) < 150)) {
             Debug.debugStr.append("Returing ");
             return nearestRatKing;
         }
@@ -187,5 +191,7 @@ Debug.addBytecodeMeasure(" BFS ");
     public static void pullComms() throws GameActionException {
         Comms.pull();
         nearestRatKing = Utils.intToLoc(Comms.readRatkingLoc(0)); // TODO: if we decide to have more than one ratking, take the nearest
+
+        gettingRushed = Comms.readRushedEnemyrush() > 0 ? true : false;
     }
 }

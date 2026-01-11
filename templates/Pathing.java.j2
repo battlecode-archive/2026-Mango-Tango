@@ -17,6 +17,8 @@ public class {{ robotName }}Pathing extends BaseRobot {
     public static boolean shouldBug = false;
     public static boolean doneSimulating = false;
     public static int stuckCnt;
+
+    public static boolean lastLookLeft = false;
     
     public static int pathLength = 0;
     {% for i in range(MAX_PATH_BACKUP) -%}
@@ -329,16 +331,46 @@ public class {{ robotName }}Pathing extends BaseRobot {
         }
     }
 
+    {% if not baby %}
+    public static boolean safeForKing(Direction dir) {
+        MapLocation loc = rc.getLocation().add(dir).add(dir);
+        MapLocation myLoc = rc.getLocation().add(dir);
+        for(RobotInfo ally : allies) {
+            MapLocation allyLoc = ally.getLocation();
+            if(allyLoc.distanceSquaredTo(loc) < allyLoc.distanceSquaredTo(myLoc)) return true;
+        }
+        return false;
+    }
+    {% endif %}
+
     public static void move(Direction dir) throws GameActionException {
         MapLocation loc = rc.getLocation().add(dir);
         {% if baby %}
-        if(rc.canTurn()) rc.turn(dir);
+        if(rc.canTurn()) {
+            if(rc.getDirection() != dir) {
+                rc.turn(dir);
+            }
+        }
         if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
+        {% else %}
+        if(!safeForKing(dir)) {
+            System.out.println(loc + " not safe for king!");
+            return;
+        }
         {% endif %}
         rc.move(dir);
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }
+
+        {% if baby %}
+        
+        if(rc.canTurn()) {
+            if(lastLookLeft) rc.turn(dir.rotateRight());
+            else rc.turn(dir.rotateLeft());
+            lastLookLeft = !lastLookLeft;
+        }
+        {% endif%}
     }
 
     public static boolean canMove(MapLocation loc) throws GameActionException {

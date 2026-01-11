@@ -3,12 +3,9 @@ package current;
 import battlecode.common.*;
 
 public class Constants {
-    public static final int CHEESE_RETURN_THRESHOLD = 20;
+    public static final int CHEESE_RETURN_THRESHOLD = 40;
     public static final int FORGET_CAT_AFTER_ROUND = 10;
     public static final int FORGET_ENEMY_AFTER_ROUND = 10;
-
-
-
 
     public static final int PLACE_TRAP_DISTANCE_SQ = 8; // They are one move away from trap trigger
 

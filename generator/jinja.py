@@ -70,6 +70,12 @@ SCHEMA = {
         'bits': {
             'sym': 3, # ver, hor, rot
         }
+    },
+    'rushed': {
+        'slots': 1,
+        'bits': {
+            'enemyRush': 1,
+        },
     }
 }
 

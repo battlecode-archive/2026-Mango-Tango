@@ -392,5 +392,19 @@ public class Comms extends BaseRobot {
     
     
     
+        
+    public static int readRushedEnemyrush() throws GameActionException {
+        return (buf14 >>> 7) & 1;
+    }
+        
+    public static void writeRushedEnemyrush(int value) throws GameActionException {
+        
+        Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on rushed.enemyRush");
+        
+        buf14 = (buf14 & 895) | (value << 7);dirty14 = true;
+    }
+    
+    
+    
 
 }
