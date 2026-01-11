@@ -12,847 +12,847 @@ public class BabyVision extends BaseRobot {
     static MapInfo map81;
     static int value81;
     static int passability81;
-    static int isDirt81;
+    //static int isDirt81;
     static int dirtCount81;
     static MapLocation loc82;
     static Direction dir82;
     static MapInfo map82;
     static int value82;
     static int passability82;
-    static int isDirt82;
+    //static int isDirt82;
     static int dirtCount82;
     static MapLocation loc83;
     static Direction dir83;
     static MapInfo map83;
     static int value83;
     static int passability83;
-    static int isDirt83;
+    //static int isDirt83;
     static int dirtCount83;
     static MapLocation loc84;
     static Direction dir84;
     static MapInfo map84;
     static int value84;
     static int passability84;
-    static int isDirt84;
+    //static int isDirt84;
     static int dirtCount84;
     static MapLocation loc85;
     static Direction dir85;
     static MapInfo map85;
     static int value85;
     static int passability85;
-    static int isDirt85;
+    //static int isDirt85;
     static int dirtCount85;
     static MapLocation loc86;
     static Direction dir86;
     static MapInfo map86;
     static int value86;
     static int passability86;
-    static int isDirt86;
+    //static int isDirt86;
     static int dirtCount86;
     static MapLocation loc87;
     static Direction dir87;
     static MapInfo map87;
     static int value87;
     static int passability87;
-    static int isDirt87;
+    //static int isDirt87;
     static int dirtCount87;
     static MapLocation loc88;
     static Direction dir88;
     static MapInfo map88;
     static int value88;
     static int passability88;
-    static int isDirt88;
+    //static int isDirt88;
     static int dirtCount88;
     static MapLocation loc89;
     static Direction dir89;
     static MapInfo map89;
     static int value89;
     static int passability89;
-    static int isDirt89;
+    //static int isDirt89;
     static int dirtCount89;
     static MapLocation loc90;
     static Direction dir90;
     static MapInfo map90;
     static int value90;
     static int passability90;
-    static int isDirt90;
+    //static int isDirt90;
     static int dirtCount90;
     static MapLocation loc91;
     static Direction dir91;
     static MapInfo map91;
     static int value91;
     static int passability91;
-    static int isDirt91;
+    //static int isDirt91;
     static int dirtCount91;
     static MapLocation loc92;
     static Direction dir92;
     static MapInfo map92;
     static int value92;
     static int passability92;
-    static int isDirt92;
+    //static int isDirt92;
     static int dirtCount92;
     static MapLocation loc72;
     static Direction dir72;
     static MapInfo map72;
     static int value72;
     static int passability72;
-    static int isDirt72;
+    //static int isDirt72;
     static int dirtCount72;
     static MapLocation loc63;
     static Direction dir63;
     static MapInfo map63;
     static int value63;
     static int passability63;
-    static int isDirt63;
+    //static int isDirt63;
     static int dirtCount63;
     static MapLocation loc54;
     static Direction dir54;
     static MapInfo map54;
     static int value54;
     static int passability54;
-    static int isDirt54;
+    //static int isDirt54;
     static int dirtCount54;
     static MapLocation loc45;
     static Direction dir45;
     static MapInfo map45;
     static int value45;
     static int passability45;
-    static int isDirt45;
+    //static int isDirt45;
     static int dirtCount45;
     static MapLocation loc36;
     static Direction dir36;
     static MapInfo map36;
     static int value36;
     static int passability36;
-    static int isDirt36;
+    //static int isDirt36;
     static int dirtCount36;
     static MapLocation loc27;
     static Direction dir27;
     static MapInfo map27;
     static int value27;
     static int passability27;
-    static int isDirt27;
+    //static int isDirt27;
     static int dirtCount27;
     static MapLocation loc18;
     static Direction dir18;
     static MapInfo map18;
     static int value18;
     static int passability18;
-    static int isDirt18;
+    //static int isDirt18;
     static int dirtCount18;
     static MapLocation loc9;
     static Direction dir9;
     static MapInfo map9;
     static int value9;
     static int passability9;
-    static int isDirt9;
+    //static int isDirt9;
     static int dirtCount9;
     static MapLocation loc0;
     static Direction dir0;
     static MapInfo map0;
     static int value0;
     static int passability0;
-    static int isDirt0;
+    //static int isDirt0;
     static int dirtCount0;
     static MapLocation loc93;
     static Direction dir93;
     static MapInfo map93;
     static int value93;
     static int passability93;
-    static int isDirt93;
+    //static int isDirt93;
     static int dirtCount93;
     static MapLocation loc94;
     static Direction dir94;
     static MapInfo map94;
     static int value94;
     static int passability94;
-    static int isDirt94;
+    //static int isDirt94;
     static int dirtCount94;
     static MapLocation loc73;
     static Direction dir73;
     static MapInfo map73;
     static int value73;
     static int passability73;
-    static int isDirt73;
+    //static int isDirt73;
     static int dirtCount73;
     static MapLocation loc64;
     static Direction dir64;
     static MapInfo map64;
     static int value64;
     static int passability64;
-    static int isDirt64;
+    //static int isDirt64;
     static int dirtCount64;
     static MapLocation loc55;
     static Direction dir55;
     static MapInfo map55;
     static int value55;
     static int passability55;
-    static int isDirt55;
+    //static int isDirt55;
     static int dirtCount55;
     static MapLocation loc46;
     static Direction dir46;
     static MapInfo map46;
     static int value46;
     static int passability46;
-    static int isDirt46;
+    //static int isDirt46;
     static int dirtCount46;
     static MapLocation loc37;
     static Direction dir37;
     static MapInfo map37;
     static int value37;
     static int passability37;
-    static int isDirt37;
+    //static int isDirt37;
     static int dirtCount37;
     static MapLocation loc28;
     static Direction dir28;
     static MapInfo map28;
     static int value28;
     static int passability28;
-    static int isDirt28;
+    //static int isDirt28;
     static int dirtCount28;
     static MapLocation loc19;
     static Direction dir19;
     static MapInfo map19;
     static int value19;
     static int passability19;
-    static int isDirt19;
+    //static int isDirt19;
     static int dirtCount19;
     static MapLocation loc10;
     static Direction dir10;
     static MapInfo map10;
     static int value10;
     static int passability10;
-    static int isDirt10;
+    //static int isDirt10;
     static int dirtCount10;
     static MapLocation loc1;
     static Direction dir1;
     static MapInfo map1;
     static int value1;
     static int passability1;
-    static int isDirt1;
+    //static int isDirt1;
     static int dirtCount1;
     static MapLocation loc95;
     static Direction dir95;
     static MapInfo map95;
     static int value95;
     static int passability95;
-    static int isDirt95;
+    //static int isDirt95;
     static int dirtCount95;
     static MapLocation loc96;
     static Direction dir96;
     static MapInfo map96;
     static int value96;
     static int passability96;
-    static int isDirt96;
+    //static int isDirt96;
     static int dirtCount96;
     static MapLocation loc74;
     static Direction dir74;
     static MapInfo map74;
     static int value74;
     static int passability74;
-    static int isDirt74;
+    //static int isDirt74;
     static int dirtCount74;
     static MapLocation loc65;
     static Direction dir65;
     static MapInfo map65;
     static int value65;
     static int passability65;
-    static int isDirt65;
+    //static int isDirt65;
     static int dirtCount65;
     static MapLocation loc56;
     static Direction dir56;
     static MapInfo map56;
     static int value56;
     static int passability56;
-    static int isDirt56;
+    //static int isDirt56;
     static int dirtCount56;
     static MapLocation loc47;
     static Direction dir47;
     static MapInfo map47;
     static int value47;
     static int passability47;
-    static int isDirt47;
+    //static int isDirt47;
     static int dirtCount47;
     static MapLocation loc38;
     static Direction dir38;
     static MapInfo map38;
     static int value38;
     static int passability38;
-    static int isDirt38;
+    //static int isDirt38;
     static int dirtCount38;
     static MapLocation loc29;
     static Direction dir29;
     static MapInfo map29;
     static int value29;
     static int passability29;
-    static int isDirt29;
+    //static int isDirt29;
     static int dirtCount29;
     static MapLocation loc20;
     static Direction dir20;
     static MapInfo map20;
     static int value20;
     static int passability20;
-    static int isDirt20;
+    //static int isDirt20;
     static int dirtCount20;
     static MapLocation loc11;
     static Direction dir11;
     static MapInfo map11;
     static int value11;
     static int passability11;
-    static int isDirt11;
+    //static int isDirt11;
     static int dirtCount11;
     static MapLocation loc2;
     static Direction dir2;
     static MapInfo map2;
     static int value2;
     static int passability2;
-    static int isDirt2;
+    //static int isDirt2;
     static int dirtCount2;
     static MapLocation loc97;
     static Direction dir97;
     static MapInfo map97;
     static int value97;
     static int passability97;
-    static int isDirt97;
+    //static int isDirt97;
     static int dirtCount97;
     static MapLocation loc98;
     static Direction dir98;
     static MapInfo map98;
     static int value98;
     static int passability98;
-    static int isDirt98;
+    //static int isDirt98;
     static int dirtCount98;
     static MapLocation loc75;
     static Direction dir75;
     static MapInfo map75;
     static int value75;
     static int passability75;
-    static int isDirt75;
+    //static int isDirt75;
     static int dirtCount75;
     static MapLocation loc66;
     static Direction dir66;
     static MapInfo map66;
     static int value66;
     static int passability66;
-    static int isDirt66;
+    //static int isDirt66;
     static int dirtCount66;
     static MapLocation loc57;
     static Direction dir57;
     static MapInfo map57;
     static int value57;
     static int passability57;
-    static int isDirt57;
+    //static int isDirt57;
     static int dirtCount57;
     static MapLocation loc48;
     static Direction dir48;
     static MapInfo map48;
     static int value48;
     static int passability48;
-    static int isDirt48;
+    //static int isDirt48;
     static int dirtCount48;
     static MapLocation loc39;
     static Direction dir39;
     static MapInfo map39;
     static int value39;
     static int passability39;
-    static int isDirt39;
+    //static int isDirt39;
     static int dirtCount39;
     static MapLocation loc30;
     static Direction dir30;
     static MapInfo map30;
     static int value30;
     static int passability30;
-    static int isDirt30;
+    //static int isDirt30;
     static int dirtCount30;
     static MapLocation loc21;
     static Direction dir21;
     static MapInfo map21;
     static int value21;
     static int passability21;
-    static int isDirt21;
+    //static int isDirt21;
     static int dirtCount21;
     static MapLocation loc12;
     static Direction dir12;
     static MapInfo map12;
     static int value12;
     static int passability12;
-    static int isDirt12;
+    //static int isDirt12;
     static int dirtCount12;
     static MapLocation loc3;
     static Direction dir3;
     static MapInfo map3;
     static int value3;
     static int passability3;
-    static int isDirt3;
+    //static int isDirt3;
     static int dirtCount3;
     static MapLocation loc99;
     static Direction dir99;
     static MapInfo map99;
     static int value99;
     static int passability99;
-    static int isDirt99;
+    //static int isDirt99;
     static int dirtCount99;
     static MapLocation loc100;
     static Direction dir100;
     static MapInfo map100;
     static int value100;
     static int passability100;
-    static int isDirt100;
+    //static int isDirt100;
     static int dirtCount100;
     static MapLocation loc76;
     static Direction dir76;
     static MapInfo map76;
     static int value76;
     static int passability76;
-    static int isDirt76;
+    //static int isDirt76;
     static int dirtCount76;
     static MapLocation loc67;
     static Direction dir67;
     static MapInfo map67;
     static int value67;
     static int passability67;
-    static int isDirt67;
+    //static int isDirt67;
     static int dirtCount67;
     static MapLocation loc58;
     static Direction dir58;
     static MapInfo map58;
     static int value58;
     static int passability58;
-    static int isDirt58;
+    //static int isDirt58;
     static int dirtCount58;
     static MapLocation loc49;
     static Direction dir49;
     static MapInfo map49;
     static int value49;
     static int passability49;
-    static int isDirt49;
+    //static int isDirt49;
     static int dirtCount49;
     static MapLocation loc40;
     static Direction dir40;
     static MapInfo map40;
     static int value40;
     static int passability40;
-    static int isDirt40;
+    //static int isDirt40;
     static int dirtCount40;
     static MapLocation loc31;
     static Direction dir31;
     static MapInfo map31;
     static int value31;
     static int passability31;
-    static int isDirt31;
+    //static int isDirt31;
     static int dirtCount31;
     static MapLocation loc22;
     static Direction dir22;
     static MapInfo map22;
     static int value22;
     static int passability22;
-    static int isDirt22;
+    //static int isDirt22;
     static int dirtCount22;
     static MapLocation loc13;
     static Direction dir13;
     static MapInfo map13;
     static int value13;
     static int passability13;
-    static int isDirt13;
+    //static int isDirt13;
     static int dirtCount13;
     static MapLocation loc4;
     static Direction dir4;
     static MapInfo map4;
     static int value4;
     static int passability4;
-    static int isDirt4;
+    //static int isDirt4;
     static int dirtCount4;
     static MapLocation loc101;
     static Direction dir101;
     static MapInfo map101;
     static int value101;
     static int passability101;
-    static int isDirt101;
+    //static int isDirt101;
     static int dirtCount101;
     static MapLocation loc102;
     static Direction dir102;
     static MapInfo map102;
     static int value102;
     static int passability102;
-    static int isDirt102;
+    //static int isDirt102;
     static int dirtCount102;
     static MapLocation loc77;
     static Direction dir77;
     static MapInfo map77;
     static int value77;
     static int passability77;
-    static int isDirt77;
+    //static int isDirt77;
     static int dirtCount77;
     static MapLocation loc68;
     static Direction dir68;
     static MapInfo map68;
     static int value68;
     static int passability68;
-    static int isDirt68;
+    //static int isDirt68;
     static int dirtCount68;
     static MapLocation loc59;
     static Direction dir59;
     static MapInfo map59;
     static int value59;
     static int passability59;
-    static int isDirt59;
+    //static int isDirt59;
     static int dirtCount59;
     static MapLocation loc50;
     static Direction dir50;
     static MapInfo map50;
     static int value50;
     static int passability50;
-    static int isDirt50;
+    //static int isDirt50;
     static int dirtCount50;
     static MapLocation loc41;
     static Direction dir41;
     static MapInfo map41;
     static int value41;
     static int passability41;
-    static int isDirt41;
+    //static int isDirt41;
     static int dirtCount41;
     static MapLocation loc32;
     static Direction dir32;
     static MapInfo map32;
     static int value32;
     static int passability32;
-    static int isDirt32;
+    //static int isDirt32;
     static int dirtCount32;
     static MapLocation loc23;
     static Direction dir23;
     static MapInfo map23;
     static int value23;
     static int passability23;
-    static int isDirt23;
+    //static int isDirt23;
     static int dirtCount23;
     static MapLocation loc14;
     static Direction dir14;
     static MapInfo map14;
     static int value14;
     static int passability14;
-    static int isDirt14;
+    //static int isDirt14;
     static int dirtCount14;
     static MapLocation loc5;
     static Direction dir5;
     static MapInfo map5;
     static int value5;
     static int passability5;
-    static int isDirt5;
+    //static int isDirt5;
     static int dirtCount5;
     static MapLocation loc103;
     static Direction dir103;
     static MapInfo map103;
     static int value103;
     static int passability103;
-    static int isDirt103;
+    //static int isDirt103;
     static int dirtCount103;
     static MapLocation loc104;
     static Direction dir104;
     static MapInfo map104;
     static int value104;
     static int passability104;
-    static int isDirt104;
+    //static int isDirt104;
     static int dirtCount104;
     static MapLocation loc78;
     static Direction dir78;
     static MapInfo map78;
     static int value78;
     static int passability78;
-    static int isDirt78;
+    //static int isDirt78;
     static int dirtCount78;
     static MapLocation loc69;
     static Direction dir69;
     static MapInfo map69;
     static int value69;
     static int passability69;
-    static int isDirt69;
+    //static int isDirt69;
     static int dirtCount69;
     static MapLocation loc60;
     static Direction dir60;
     static MapInfo map60;
     static int value60;
     static int passability60;
-    static int isDirt60;
+    //static int isDirt60;
     static int dirtCount60;
     static MapLocation loc51;
     static Direction dir51;
     static MapInfo map51;
     static int value51;
     static int passability51;
-    static int isDirt51;
+    //static int isDirt51;
     static int dirtCount51;
     static MapLocation loc42;
     static Direction dir42;
     static MapInfo map42;
     static int value42;
     static int passability42;
-    static int isDirt42;
+    //static int isDirt42;
     static int dirtCount42;
     static MapLocation loc33;
     static Direction dir33;
     static MapInfo map33;
     static int value33;
     static int passability33;
-    static int isDirt33;
+    //static int isDirt33;
     static int dirtCount33;
     static MapLocation loc24;
     static Direction dir24;
     static MapInfo map24;
     static int value24;
     static int passability24;
-    static int isDirt24;
+    //static int isDirt24;
     static int dirtCount24;
     static MapLocation loc15;
     static Direction dir15;
     static MapInfo map15;
     static int value15;
     static int passability15;
-    static int isDirt15;
+    //static int isDirt15;
     static int dirtCount15;
     static MapLocation loc6;
     static Direction dir6;
     static MapInfo map6;
     static int value6;
     static int passability6;
-    static int isDirt6;
+    //static int isDirt6;
     static int dirtCount6;
     static MapLocation loc105;
     static Direction dir105;
     static MapInfo map105;
     static int value105;
     static int passability105;
-    static int isDirt105;
+    //static int isDirt105;
     static int dirtCount105;
     static MapLocation loc106;
     static Direction dir106;
     static MapInfo map106;
     static int value106;
     static int passability106;
-    static int isDirt106;
+    //static int isDirt106;
     static int dirtCount106;
     static MapLocation loc79;
     static Direction dir79;
     static MapInfo map79;
     static int value79;
     static int passability79;
-    static int isDirt79;
+    //static int isDirt79;
     static int dirtCount79;
     static MapLocation loc70;
     static Direction dir70;
     static MapInfo map70;
     static int value70;
     static int passability70;
-    static int isDirt70;
+    //static int isDirt70;
     static int dirtCount70;
     static MapLocation loc61;
     static Direction dir61;
     static MapInfo map61;
     static int value61;
     static int passability61;
-    static int isDirt61;
+    //static int isDirt61;
     static int dirtCount61;
     static MapLocation loc52;
     static Direction dir52;
     static MapInfo map52;
     static int value52;
     static int passability52;
-    static int isDirt52;
+    //static int isDirt52;
     static int dirtCount52;
     static MapLocation loc43;
     static Direction dir43;
     static MapInfo map43;
     static int value43;
     static int passability43;
-    static int isDirt43;
+    //static int isDirt43;
     static int dirtCount43;
     static MapLocation loc34;
     static Direction dir34;
     static MapInfo map34;
     static int value34;
     static int passability34;
-    static int isDirt34;
+    //static int isDirt34;
     static int dirtCount34;
     static MapLocation loc25;
     static Direction dir25;
     static MapInfo map25;
     static int value25;
     static int passability25;
-    static int isDirt25;
+    //static int isDirt25;
     static int dirtCount25;
     static MapLocation loc16;
     static Direction dir16;
     static MapInfo map16;
     static int value16;
     static int passability16;
-    static int isDirt16;
+    //static int isDirt16;
     static int dirtCount16;
     static MapLocation loc7;
     static Direction dir7;
     static MapInfo map7;
     static int value7;
     static int passability7;
-    static int isDirt7;
+    //static int isDirt7;
     static int dirtCount7;
     static MapLocation loc107;
     static Direction dir107;
     static MapInfo map107;
     static int value107;
     static int passability107;
-    static int isDirt107;
+    //static int isDirt107;
     static int dirtCount107;
     static MapLocation loc108;
     static Direction dir108;
     static MapInfo map108;
     static int value108;
     static int passability108;
-    static int isDirt108;
+    //static int isDirt108;
     static int dirtCount108;
     static MapLocation loc80;
     static Direction dir80;
     static MapInfo map80;
     static int value80;
     static int passability80;
-    static int isDirt80;
+    //static int isDirt80;
     static int dirtCount80;
     static MapLocation loc71;
     static Direction dir71;
     static MapInfo map71;
     static int value71;
     static int passability71;
-    static int isDirt71;
+    //static int isDirt71;
     static int dirtCount71;
     static MapLocation loc62;
     static Direction dir62;
     static MapInfo map62;
     static int value62;
     static int passability62;
-    static int isDirt62;
+    //static int isDirt62;
     static int dirtCount62;
     static MapLocation loc53;
     static Direction dir53;
     static MapInfo map53;
     static int value53;
     static int passability53;
-    static int isDirt53;
+    //static int isDirt53;
     static int dirtCount53;
     static MapLocation loc44;
     static Direction dir44;
     static MapInfo map44;
     static int value44;
     static int passability44;
-    static int isDirt44;
+    //static int isDirt44;
     static int dirtCount44;
     static MapLocation loc35;
     static Direction dir35;
     static MapInfo map35;
     static int value35;
     static int passability35;
-    static int isDirt35;
+    //static int isDirt35;
     static int dirtCount35;
     static MapLocation loc26;
     static Direction dir26;
     static MapInfo map26;
     static int value26;
     static int passability26;
-    static int isDirt26;
+    //static int isDirt26;
     static int dirtCount26;
     static MapLocation loc17;
     static Direction dir17;
     static MapInfo map17;
     static int value17;
     static int passability17;
-    static int isDirt17;
+    //static int isDirt17;
     static int dirtCount17;
     static MapLocation loc8;
     static Direction dir8;
     static MapInfo map8;
     static int value8;
     static int passability8;
-    static int isDirt8;
+    //static int isDirt8;
     static int dirtCount8;
     static MapLocation loc109;
     static Direction dir109;
     static MapInfo map109;
     static int value109;
     static int passability109;
-    static int isDirt109;
+    //static int isDirt109;
     static int dirtCount109;
     static MapLocation loc110;
     static Direction dir110;
     static MapInfo map110;
     static int value110;
     static int passability110;
-    static int isDirt110;
+    //static int isDirt110;
     static int dirtCount110;
     static MapLocation loc111;
     static Direction dir111;
     static MapInfo map111;
     static int value111;
     static int passability111;
-    static int isDirt111;
+    //static int isDirt111;
     static int dirtCount111;
     static MapLocation loc112;
     static Direction dir112;
     static MapInfo map112;
     static int value112;
     static int passability112;
-    static int isDirt112;
+    //static int isDirt112;
     static int dirtCount112;
     static MapLocation loc113;
     static Direction dir113;
     static MapInfo map113;
     static int value113;
     static int passability113;
-    static int isDirt113;
+    //static int isDirt113;
     static int dirtCount113;
     static MapLocation loc114;
     static Direction dir114;
     static MapInfo map114;
     static int value114;
     static int passability114;
-    static int isDirt114;
+    //static int isDirt114;
     static int dirtCount114;
     static MapLocation loc115;
     static Direction dir115;
     static MapInfo map115;
     static int value115;
     static int passability115;
-    static int isDirt115;
+    //static int isDirt115;
     static int dirtCount115;
     static MapLocation loc116;
     static Direction dir116;
     static MapInfo map116;
     static int value116;
     static int passability116;
-    static int isDirt116;
+    //static int isDirt116;
     static int dirtCount116;
     static MapLocation loc117;
     static Direction dir117;
     static MapInfo map117;
     static int value117;
     static int passability117;
-    static int isDirt117;
+    //static int isDirt117;
     static int dirtCount117;
     static MapLocation loc118;
     static Direction dir118;
     static MapInfo map118;
     static int value118;
     static int passability118;
-    static int isDirt118;
+    //static int isDirt118;
     static int dirtCount118;
     static MapLocation loc119;
     static Direction dir119;
     static MapInfo map119;
     static int value119;
     static int passability119;
-    static int isDirt119;
+    //static int isDirt119;
     static int dirtCount119;
     static MapLocation loc120;
     static Direction dir120;
     static MapInfo map120;
     static int value120;
     static int passability120;
-    static int isDirt120;
+    //static int isDirt120;
     static int dirtCount120;
     
 
@@ -1570,22 +1570,22 @@ public class BabyVision extends BaseRobot {
     // Function is too large unless we split it up
     private static void updateGlobalVisionN() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -1593,22 +1593,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
                 localWall3 |= (1 << 4);
-                isDirt31 = 0;
+                //isDirt31 = 0;
             } else if (map31.isDirt()) {
                 //passability31 = 1000000;
                 passability31 = 1;
                 //passability31 = 0;
-                isDirt31 = 1;
+                //isDirt31 = 1;
             } else {
                 passability31 = 0;
-                isDirt31 = 0;
+                //isDirt31 = 0;
             }
         } else {
             map31 = null;
@@ -1616,8 +1616,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {
             if (isWall(loc39)) passability39 = 1000000;
@@ -1630,8 +1630,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {
             if (isWall(loc41)) passability41 = 1000000;
@@ -1644,8 +1644,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {
             if (isWall(loc49)) passability49 = 1000000;
@@ -1658,22 +1658,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
                 localWall3 |= (1 << 5);
-                isDirt30 = 0;
+                //isDirt30 = 0;
             } else if (map30.isDirt()) {
                 //passability30 = 1000000;
                 passability30 = 1;
                 //passability30 = 0;
-                isDirt30 = 1;
+                //isDirt30 = 1;
             } else {
                 passability30 = 0;
-                isDirt30 = 0;
+                //isDirt30 = 0;
             }
         } else {
             map30 = null;
@@ -1681,22 +1681,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {map32 = rc.senseMapInfo(loc32);
             if (map32.isWall()) {
                 passability32 = 1000000;
                 localWall3 |= (1 << 3);
-                isDirt32 = 0;
+                //isDirt32 = 0;
             } else if (map32.isDirt()) {
                 //passability32 = 1000000;
                 passability32 = 1;
                 //passability32 = 0;
-                isDirt32 = 1;
+                //isDirt32 = 1;
             } else {
                 passability32 = 0;
-                isDirt32 = 0;
+                //isDirt32 = 0;
             }
         } else {
             map32 = null;
@@ -1704,8 +1704,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {
             if (isWall(loc48)) passability48 = 1000000;
@@ -1718,8 +1718,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {
             if (isWall(loc50)) passability50 = 1000000;
@@ -1732,22 +1732,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {map22 = rc.senseMapInfo(loc22);
             if (map22.isWall()) {
                 passability22 = 1000000;
                 localWall2 |= (1 << 4);
-                isDirt22 = 0;
+                //isDirt22 = 0;
             } else if (map22.isDirt()) {
                 //passability22 = 1000000;
                 passability22 = 1;
                 //passability22 = 0;
-                isDirt22 = 1;
+                //isDirt22 = 1;
             } else {
                 passability22 = 0;
-                isDirt22 = 0;
+                //isDirt22 = 0;
             }
         } else {
             map22 = null;
@@ -1755,8 +1755,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {
             if (isWall(loc38)) passability38 = 1000000;
@@ -1769,8 +1769,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {
             if (isWall(loc42)) passability42 = 1000000;
@@ -1783,8 +1783,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {
             if (isWall(loc58)) passability58 = 1000000;
@@ -1797,22 +1797,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {map21 = rc.senseMapInfo(loc21);
             if (map21.isWall()) {
                 passability21 = 1000000;
                 localWall2 |= (1 << 5);
-                isDirt21 = 0;
+                //isDirt21 = 0;
             } else if (map21.isDirt()) {
                 //passability21 = 1000000;
                 passability21 = 1;
                 //passability21 = 0;
-                isDirt21 = 1;
+                //isDirt21 = 1;
             } else {
                 passability21 = 0;
-                isDirt21 = 0;
+                //isDirt21 = 0;
             }
         } else {
             map21 = null;
@@ -1820,22 +1820,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
             if (map23.isWall()) {
                 passability23 = 1000000;
                 localWall2 |= (1 << 3);
-                isDirt23 = 0;
+                //isDirt23 = 0;
             } else if (map23.isDirt()) {
                 //passability23 = 1000000;
                 passability23 = 1;
                 //passability23 = 0;
-                isDirt23 = 1;
+                //isDirt23 = 1;
             } else {
                 passability23 = 0;
-                isDirt23 = 0;
+                //isDirt23 = 0;
             }
         } else {
             map23 = null;
@@ -1843,8 +1843,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {
             if (isWall(loc29)) passability29 = 1000000;
@@ -1857,8 +1857,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {
             if (isWall(loc33)) passability33 = 1000000;
@@ -1871,8 +1871,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {
             if (isWall(loc47)) passability47 = 1000000;
@@ -1885,8 +1885,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {
             if (isWall(loc51)) passability51 = 1000000;
@@ -1899,8 +1899,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {
             if (isWall(loc57)) passability57 = 1000000;
@@ -1913,8 +1913,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {
             if (isWall(loc59)) passability59 = 1000000;
@@ -1927,22 +1927,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {map20 = rc.senseMapInfo(loc20);
             if (map20.isWall()) {
                 passability20 = 1000000;
                 localWall2 |= (1 << 6);
-                isDirt20 = 0;
+                //isDirt20 = 0;
             } else if (map20.isDirt()) {
                 //passability20 = 1000000;
                 passability20 = 1;
                 //passability20 = 0;
-                isDirt20 = 1;
+                //isDirt20 = 1;
             } else {
                 passability20 = 0;
-                isDirt20 = 0;
+                //isDirt20 = 0;
             }
         } else {
             map20 = null;
@@ -1950,22 +1950,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
                 localWall2 |= (1 << 2);
-                isDirt24 = 0;
+                //isDirt24 = 0;
             } else if (map24.isDirt()) {
                 //passability24 = 1000000;
                 passability24 = 1;
                 //passability24 = 0;
-                isDirt24 = 1;
+                //isDirt24 = 1;
             } else {
                 passability24 = 0;
-                isDirt24 = 0;
+                //isDirt24 = 0;
             }
         } else {
             map24 = null;
@@ -1973,8 +1973,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {
             if (isWall(loc56)) passability56 = 1000000;
@@ -1987,8 +1987,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {
             if (isWall(loc60)) passability60 = 1000000;
@@ -2001,22 +2001,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
                 localWall1 |= (1 << 4);
-                isDirt13 = 0;
+                //isDirt13 = 0;
             } else if (map13.isDirt()) {
                 //passability13 = 1000000;
                 passability13 = 1;
                 //passability13 = 0;
-                isDirt13 = 1;
+                //isDirt13 = 1;
             } else {
                 passability13 = 0;
-                isDirt13 = 0;
+                //isDirt13 = 0;
             }
         } else {
             map13 = null;
@@ -2024,8 +2024,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {
             if (isWall(loc37)) passability37 = 1000000;
@@ -2038,8 +2038,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {
             if (isWall(loc43)) passability43 = 1000000;
@@ -2052,8 +2052,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {
             if (isWall(loc67)) passability67 = 1000000;
@@ -2066,22 +2066,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {map12 = rc.senseMapInfo(loc12);
             if (map12.isWall()) {
                 passability12 = 1000000;
                 localWall1 |= (1 << 5);
-                isDirt12 = 0;
+                //isDirt12 = 0;
             } else if (map12.isDirt()) {
                 //passability12 = 1000000;
                 passability12 = 1;
                 //passability12 = 0;
-                isDirt12 = 1;
+                //isDirt12 = 1;
             } else {
                 passability12 = 0;
-                isDirt12 = 0;
+                //isDirt12 = 0;
             }
         } else {
             map12 = null;
@@ -2089,22 +2089,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
             if (map14.isWall()) {
                 passability14 = 1000000;
                 localWall1 |= (1 << 3);
-                isDirt14 = 0;
+                //isDirt14 = 0;
             } else if (map14.isDirt()) {
                 //passability14 = 1000000;
                 passability14 = 1;
                 //passability14 = 0;
-                isDirt14 = 1;
+                //isDirt14 = 1;
             } else {
                 passability14 = 0;
-                isDirt14 = 0;
+                //isDirt14 = 0;
             }
         } else {
             map14 = null;
@@ -2112,8 +2112,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {
             if (isWall(loc28)) passability28 = 1000000;
@@ -2126,8 +2126,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {
             if (isWall(loc34)) passability34 = 1000000;
@@ -2140,8 +2140,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {
             if (isWall(loc46)) passability46 = 1000000;
@@ -2154,8 +2154,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {
             if (isWall(loc52)) passability52 = 1000000;
@@ -2168,8 +2168,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {
             if (isWall(loc66)) passability66 = 1000000;
@@ -2182,8 +2182,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {
             if (isWall(loc68)) passability68 = 1000000;
@@ -2196,22 +2196,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {map11 = rc.senseMapInfo(loc11);
             if (map11.isWall()) {
                 passability11 = 1000000;
                 localWall1 |= (1 << 6);
-                isDirt11 = 0;
+                //isDirt11 = 0;
             } else if (map11.isDirt()) {
                 //passability11 = 1000000;
                 passability11 = 1;
                 //passability11 = 0;
-                isDirt11 = 1;
+                //isDirt11 = 1;
             } else {
                 passability11 = 0;
-                isDirt11 = 0;
+                //isDirt11 = 0;
             }
         } else {
             map11 = null;
@@ -2219,22 +2219,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
             if (map15.isWall()) {
                 passability15 = 1000000;
                 localWall1 |= (1 << 2);
-                isDirt15 = 0;
+                //isDirt15 = 0;
             } else if (map15.isDirt()) {
                 //passability15 = 1000000;
                 passability15 = 1;
                 //passability15 = 0;
-                isDirt15 = 1;
+                //isDirt15 = 1;
             } else {
                 passability15 = 0;
-                isDirt15 = 0;
+                //isDirt15 = 0;
             }
         } else {
             map15 = null;
@@ -2242,8 +2242,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {
             if (isWall(loc19)) passability19 = 1000000;
@@ -2256,8 +2256,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {
             if (isWall(loc25)) passability25 = 1000000;
@@ -2270,8 +2270,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {
             if (isWall(loc55)) passability55 = 1000000;
@@ -2284,8 +2284,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {
             if (isWall(loc61)) passability61 = 1000000;
@@ -2298,8 +2298,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {
             if (isWall(loc65)) passability65 = 1000000;
@@ -2312,8 +2312,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {
             if (isWall(loc69)) passability69 = 1000000;
@@ -2326,22 +2326,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {map4 = rc.senseMapInfo(loc4);
             if (map4.isWall()) {
                 passability4 = 1000000;
                 localWall0 |= (1 << 4);
-                isDirt4 = 0;
+                //isDirt4 = 0;
             } else if (map4.isDirt()) {
                 //passability4 = 1000000;
                 passability4 = 1;
                 //passability4 = 0;
-                isDirt4 = 1;
+                //isDirt4 = 1;
             } else {
                 passability4 = 0;
-                isDirt4 = 0;
+                //isDirt4 = 0;
             }
         } else {
             map4 = null;
@@ -2349,8 +2349,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {
             if (isWall(loc36)) passability36 = 1000000;
@@ -2363,8 +2363,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {
             if (isWall(loc44)) passability44 = 1000000;
@@ -2377,8 +2377,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {
             if (isWall(loc76)) passability76 = 1000000;
@@ -2391,22 +2391,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {map3 = rc.senseMapInfo(loc3);
             if (map3.isWall()) {
                 passability3 = 1000000;
                 localWall0 |= (1 << 5);
-                isDirt3 = 0;
+                //isDirt3 = 0;
             } else if (map3.isDirt()) {
                 //passability3 = 1000000;
                 passability3 = 1;
                 //passability3 = 0;
-                isDirt3 = 1;
+                //isDirt3 = 1;
             } else {
                 passability3 = 0;
-                isDirt3 = 0;
+                //isDirt3 = 0;
             }
         } else {
             map3 = null;
@@ -2414,22 +2414,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
             if (map5.isWall()) {
                 passability5 = 1000000;
                 localWall0 |= (1 << 3);
-                isDirt5 = 0;
+                //isDirt5 = 0;
             } else if (map5.isDirt()) {
                 //passability5 = 1000000;
                 passability5 = 1;
                 //passability5 = 0;
-                isDirt5 = 1;
+                //isDirt5 = 1;
             } else {
                 passability5 = 0;
-                isDirt5 = 0;
+                //isDirt5 = 0;
             }
         } else {
             map5 = null;
@@ -2437,8 +2437,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {
             if (isWall(loc27)) passability27 = 1000000;
@@ -2451,8 +2451,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {
             if (isWall(loc35)) passability35 = 1000000;
@@ -2465,8 +2465,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {
             if (isWall(loc45)) passability45 = 1000000;
@@ -2479,8 +2479,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {
             if (isWall(loc53)) passability53 = 1000000;
@@ -2493,8 +2493,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {
             if (isWall(loc75)) passability75 = 1000000;
@@ -2507,8 +2507,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {
             if (isWall(loc77)) passability77 = 1000000;
@@ -2521,22 +2521,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {map10 = rc.senseMapInfo(loc10);
             if (map10.isWall()) {
                 passability10 = 1000000;
                 localWall1 |= (1 << 7);
-                isDirt10 = 0;
+                //isDirt10 = 0;
             } else if (map10.isDirt()) {
                 //passability10 = 1000000;
                 passability10 = 1;
                 //passability10 = 0;
-                isDirt10 = 1;
+                //isDirt10 = 1;
             } else {
                 passability10 = 0;
-                isDirt10 = 0;
+                //isDirt10 = 0;
             }
         } else {
             map10 = null;
@@ -2544,22 +2544,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
                 localWall1 |= (1 << 1);
-                isDirt16 = 0;
+                //isDirt16 = 0;
             } else if (map16.isDirt()) {
                 //passability16 = 1000000;
                 passability16 = 1;
                 //passability16 = 0;
-                isDirt16 = 1;
+                //isDirt16 = 1;
             } else {
                 passability16 = 0;
-                isDirt16 = 0;
+                //isDirt16 = 0;
             }
         } else {
             map16 = null;
@@ -2567,8 +2567,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {
             if (isWall(loc64)) passability64 = 1000000;
@@ -2581,8 +2581,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {
             if (isWall(loc70)) passability70 = 1000000;
@@ -2595,22 +2595,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {map2 = rc.senseMapInfo(loc2);
             if (map2.isWall()) {
                 passability2 = 1000000;
                 localWall0 |= (1 << 6);
-                isDirt2 = 0;
+                //isDirt2 = 0;
             } else if (map2.isDirt()) {
                 //passability2 = 1000000;
                 passability2 = 1;
                 //passability2 = 0;
-                isDirt2 = 1;
+                //isDirt2 = 1;
             } else {
                 passability2 = 0;
-                isDirt2 = 0;
+                //isDirt2 = 0;
             }
         } else {
             map2 = null;
@@ -2618,22 +2618,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {map6 = rc.senseMapInfo(loc6);
             if (map6.isWall()) {
                 passability6 = 1000000;
                 localWall0 |= (1 << 2);
-                isDirt6 = 0;
+                //isDirt6 = 0;
             } else if (map6.isDirt()) {
                 //passability6 = 1000000;
                 passability6 = 1;
                 //passability6 = 0;
-                isDirt6 = 1;
+                //isDirt6 = 1;
             } else {
                 passability6 = 0;
-                isDirt6 = 0;
+                //isDirt6 = 0;
             }
         } else {
             map6 = null;
@@ -2641,8 +2641,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {
             if (isWall(loc18)) passability18 = 1000000;
@@ -2655,8 +2655,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {
             if (isWall(loc26)) passability26 = 1000000;
@@ -2669,8 +2669,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {
             if (isWall(loc54)) passability54 = 1000000;
@@ -2683,8 +2683,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {
             if (isWall(loc62)) passability62 = 1000000;
@@ -2697,8 +2697,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {
             if (isWall(loc74)) passability74 = 1000000;
@@ -2711,8 +2711,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {
             if (isWall(loc78)) passability78 = 1000000;
@@ -2728,22 +2728,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionNE() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -2751,22 +2751,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
                 localWall3 |= (1 << 4);
-                isDirt31 = 0;
+                //isDirt31 = 0;
             } else if (map31.isDirt()) {
                 //passability31 = 1000000;
                 passability31 = 1;
                 //passability31 = 0;
-                isDirt31 = 1;
+                //isDirt31 = 1;
             } else {
                 passability31 = 0;
-                isDirt31 = 0;
+                //isDirt31 = 0;
             }
         } else {
             map31 = null;
@@ -2774,8 +2774,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {
             if (isWall(loc39)) passability39 = 1000000;
@@ -2788,22 +2788,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
                 localWall4 |= (1 << 3);
-                isDirt41 = 0;
+                //isDirt41 = 0;
             } else if (map41.isDirt()) {
                 //passability41 = 1000000;
                 passability41 = 1;
                 //passability41 = 0;
-                isDirt41 = 1;
+                //isDirt41 = 1;
             } else {
                 passability41 = 0;
-                isDirt41 = 0;
+                //isDirt41 = 0;
             }
         } else {
             map41 = null;
@@ -2811,8 +2811,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {
             if (isWall(loc49)) passability49 = 1000000;
@@ -2825,8 +2825,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {
             if (isWall(loc30)) passability30 = 1000000;
@@ -2839,22 +2839,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {map32 = rc.senseMapInfo(loc32);
             if (map32.isWall()) {
                 passability32 = 1000000;
                 localWall3 |= (1 << 3);
-                isDirt32 = 0;
+                //isDirt32 = 0;
             } else if (map32.isDirt()) {
                 //passability32 = 1000000;
                 passability32 = 1;
                 //passability32 = 0;
-                isDirt32 = 1;
+                //isDirt32 = 1;
             } else {
                 passability32 = 0;
-                isDirt32 = 0;
+                //isDirt32 = 0;
             }
         } else {
             map32 = null;
@@ -2862,8 +2862,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {
             if (isWall(loc48)) passability48 = 1000000;
@@ -2876,8 +2876,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {
             if (isWall(loc50)) passability50 = 1000000;
@@ -2890,22 +2890,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {map22 = rc.senseMapInfo(loc22);
             if (map22.isWall()) {
                 passability22 = 1000000;
                 localWall2 |= (1 << 4);
-                isDirt22 = 0;
+                //isDirt22 = 0;
             } else if (map22.isDirt()) {
                 //passability22 = 1000000;
                 passability22 = 1;
                 //passability22 = 0;
-                isDirt22 = 1;
+                //isDirt22 = 1;
             } else {
                 passability22 = 0;
-                isDirt22 = 0;
+                //isDirt22 = 0;
             }
         } else {
             map22 = null;
@@ -2913,8 +2913,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {
             if (isWall(loc38)) passability38 = 1000000;
@@ -2927,22 +2927,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
                 localWall4 |= (1 << 2);
-                isDirt42 = 0;
+                //isDirt42 = 0;
             } else if (map42.isDirt()) {
                 //passability42 = 1000000;
                 passability42 = 1;
                 //passability42 = 0;
-                isDirt42 = 1;
+                //isDirt42 = 1;
             } else {
                 passability42 = 0;
-                isDirt42 = 0;
+                //isDirt42 = 0;
             }
         } else {
             map42 = null;
@@ -2950,8 +2950,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {
             if (isWall(loc58)) passability58 = 1000000;
@@ -2964,8 +2964,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {
             if (isWall(loc21)) passability21 = 1000000;
@@ -2978,22 +2978,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
             if (map23.isWall()) {
                 passability23 = 1000000;
                 localWall2 |= (1 << 3);
-                isDirt23 = 0;
+                //isDirt23 = 0;
             } else if (map23.isDirt()) {
                 //passability23 = 1000000;
                 passability23 = 1;
                 //passability23 = 0;
-                isDirt23 = 1;
+                //isDirt23 = 1;
             } else {
                 passability23 = 0;
-                isDirt23 = 0;
+                //isDirt23 = 0;
             }
         } else {
             map23 = null;
@@ -3001,8 +3001,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {
             if (isWall(loc29)) passability29 = 1000000;
@@ -3015,22 +3015,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {map33 = rc.senseMapInfo(loc33);
             if (map33.isWall()) {
                 passability33 = 1000000;
                 localWall3 |= (1 << 2);
-                isDirt33 = 0;
+                //isDirt33 = 0;
             } else if (map33.isDirt()) {
                 //passability33 = 1000000;
                 passability33 = 1;
                 //passability33 = 0;
-                isDirt33 = 1;
+                //isDirt33 = 1;
             } else {
                 passability33 = 0;
-                isDirt33 = 0;
+                //isDirt33 = 0;
             }
         } else {
             map33 = null;
@@ -3038,8 +3038,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {
             if (isWall(loc47)) passability47 = 1000000;
@@ -3052,8 +3052,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {
             if (isWall(loc51)) passability51 = 1000000;
@@ -3066,8 +3066,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {
             if (isWall(loc57)) passability57 = 1000000;
@@ -3080,8 +3080,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {
             if (isWall(loc59)) passability59 = 1000000;
@@ -3094,8 +3094,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {
             if (isWall(loc20)) passability20 = 1000000;
@@ -3108,22 +3108,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
                 localWall2 |= (1 << 2);
-                isDirt24 = 0;
+                //isDirt24 = 0;
             } else if (map24.isDirt()) {
                 //passability24 = 1000000;
                 passability24 = 1;
                 //passability24 = 0;
-                isDirt24 = 1;
+                //isDirt24 = 1;
             } else {
                 passability24 = 0;
-                isDirt24 = 0;
+                //isDirt24 = 0;
             }
         } else {
             map24 = null;
@@ -3131,8 +3131,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {
             if (isWall(loc56)) passability56 = 1000000;
@@ -3145,8 +3145,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {
             if (isWall(loc60)) passability60 = 1000000;
@@ -3159,22 +3159,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
                 localWall1 |= (1 << 4);
-                isDirt13 = 0;
+                //isDirt13 = 0;
             } else if (map13.isDirt()) {
                 //passability13 = 1000000;
                 passability13 = 1;
                 //passability13 = 0;
-                isDirt13 = 1;
+                //isDirt13 = 1;
             } else {
                 passability13 = 0;
-                isDirt13 = 0;
+                //isDirt13 = 0;
             }
         } else {
             map13 = null;
@@ -3182,8 +3182,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {
             if (isWall(loc37)) passability37 = 1000000;
@@ -3196,22 +3196,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {map43 = rc.senseMapInfo(loc43);
             if (map43.isWall()) {
                 passability43 = 1000000;
                 localWall4 |= (1 << 1);
-                isDirt43 = 0;
+                //isDirt43 = 0;
             } else if (map43.isDirt()) {
                 //passability43 = 1000000;
                 passability43 = 1;
                 //passability43 = 0;
-                isDirt43 = 1;
+                //isDirt43 = 1;
             } else {
                 passability43 = 0;
-                isDirt43 = 0;
+                //isDirt43 = 0;
             }
         } else {
             map43 = null;
@@ -3219,8 +3219,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {
             if (isWall(loc67)) passability67 = 1000000;
@@ -3233,8 +3233,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {
             if (isWall(loc12)) passability12 = 1000000;
@@ -3247,22 +3247,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
             if (map14.isWall()) {
                 passability14 = 1000000;
                 localWall1 |= (1 << 3);
-                isDirt14 = 0;
+                //isDirt14 = 0;
             } else if (map14.isDirt()) {
                 //passability14 = 1000000;
                 passability14 = 1;
                 //passability14 = 0;
-                isDirt14 = 1;
+                //isDirt14 = 1;
             } else {
                 passability14 = 0;
-                isDirt14 = 0;
+                //isDirt14 = 0;
             }
         } else {
             map14 = null;
@@ -3270,8 +3270,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {
             if (isWall(loc28)) passability28 = 1000000;
@@ -3284,22 +3284,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
             if (map34.isWall()) {
                 passability34 = 1000000;
                 localWall3 |= (1 << 1);
-                isDirt34 = 0;
+                //isDirt34 = 0;
             } else if (map34.isDirt()) {
                 //passability34 = 1000000;
                 passability34 = 1;
                 //passability34 = 0;
-                isDirt34 = 1;
+                //isDirt34 = 1;
             } else {
                 passability34 = 0;
-                isDirt34 = 0;
+                //isDirt34 = 0;
             }
         } else {
             map34 = null;
@@ -3307,8 +3307,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {
             if (isWall(loc46)) passability46 = 1000000;
@@ -3321,8 +3321,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {
             if (isWall(loc52)) passability52 = 1000000;
@@ -3335,8 +3335,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {
             if (isWall(loc66)) passability66 = 1000000;
@@ -3349,8 +3349,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {
             if (isWall(loc68)) passability68 = 1000000;
@@ -3363,8 +3363,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {
             if (isWall(loc11)) passability11 = 1000000;
@@ -3377,22 +3377,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
             if (map15.isWall()) {
                 passability15 = 1000000;
                 localWall1 |= (1 << 2);
-                isDirt15 = 0;
+                //isDirt15 = 0;
             } else if (map15.isDirt()) {
                 //passability15 = 1000000;
                 passability15 = 1;
                 //passability15 = 0;
-                isDirt15 = 1;
+                //isDirt15 = 1;
             } else {
                 passability15 = 0;
-                isDirt15 = 0;
+                //isDirt15 = 0;
             }
         } else {
             map15 = null;
@@ -3400,8 +3400,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {
             if (isWall(loc19)) passability19 = 1000000;
@@ -3414,22 +3414,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
             if (map25.isWall()) {
                 passability25 = 1000000;
                 localWall2 |= (1 << 1);
-                isDirt25 = 0;
+                //isDirt25 = 0;
             } else if (map25.isDirt()) {
                 //passability25 = 1000000;
                 passability25 = 1;
                 //passability25 = 0;
-                isDirt25 = 1;
+                //isDirt25 = 1;
             } else {
                 passability25 = 0;
-                isDirt25 = 0;
+                //isDirt25 = 0;
             }
         } else {
             map25 = null;
@@ -3437,8 +3437,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {
             if (isWall(loc55)) passability55 = 1000000;
@@ -3451,8 +3451,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {
             if (isWall(loc61)) passability61 = 1000000;
@@ -3465,8 +3465,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {
             if (isWall(loc65)) passability65 = 1000000;
@@ -3479,8 +3479,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {
             if (isWall(loc69)) passability69 = 1000000;
@@ -3493,22 +3493,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {map4 = rc.senseMapInfo(loc4);
             if (map4.isWall()) {
                 passability4 = 1000000;
                 localWall0 |= (1 << 4);
-                isDirt4 = 0;
+                //isDirt4 = 0;
             } else if (map4.isDirt()) {
                 //passability4 = 1000000;
                 passability4 = 1;
                 //passability4 = 0;
-                isDirt4 = 1;
+                //isDirt4 = 1;
             } else {
                 passability4 = 0;
-                isDirt4 = 0;
+                //isDirt4 = 0;
             }
         } else {
             map4 = null;
@@ -3516,8 +3516,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {
             if (isWall(loc36)) passability36 = 1000000;
@@ -3530,22 +3530,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {map44 = rc.senseMapInfo(loc44);
             if (map44.isWall()) {
                 passability44 = 1000000;
                 localWall4 |= (1 << 0);
-                isDirt44 = 0;
+                //isDirt44 = 0;
             } else if (map44.isDirt()) {
                 //passability44 = 1000000;
                 passability44 = 1;
                 //passability44 = 0;
-                isDirt44 = 1;
+                //isDirt44 = 1;
             } else {
                 passability44 = 0;
-                isDirt44 = 0;
+                //isDirt44 = 0;
             }
         } else {
             map44 = null;
@@ -3553,8 +3553,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {
             if (isWall(loc76)) passability76 = 1000000;
@@ -3567,8 +3567,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {
             if (isWall(loc3)) passability3 = 1000000;
@@ -3581,22 +3581,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
             if (map5.isWall()) {
                 passability5 = 1000000;
                 localWall0 |= (1 << 3);
-                isDirt5 = 0;
+                //isDirt5 = 0;
             } else if (map5.isDirt()) {
                 //passability5 = 1000000;
                 passability5 = 1;
                 //passability5 = 0;
-                isDirt5 = 1;
+                //isDirt5 = 1;
             } else {
                 passability5 = 0;
-                isDirt5 = 0;
+                //isDirt5 = 0;
             }
         } else {
             map5 = null;
@@ -3604,8 +3604,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {
             if (isWall(loc27)) passability27 = 1000000;
@@ -3618,22 +3618,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
             if (map35.isWall()) {
                 passability35 = 1000000;
                 localWall3 |= (1 << 0);
-                isDirt35 = 0;
+                //isDirt35 = 0;
             } else if (map35.isDirt()) {
                 //passability35 = 1000000;
                 passability35 = 1;
                 //passability35 = 0;
-                isDirt35 = 1;
+                //isDirt35 = 1;
             } else {
                 passability35 = 0;
-                isDirt35 = 0;
+                //isDirt35 = 0;
             }
         } else {
             map35 = null;
@@ -3641,8 +3641,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {
             if (isWall(loc45)) passability45 = 1000000;
@@ -3655,8 +3655,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {
             if (isWall(loc53)) passability53 = 1000000;
@@ -3669,8 +3669,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {
             if (isWall(loc75)) passability75 = 1000000;
@@ -3683,8 +3683,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {
             if (isWall(loc77)) passability77 = 1000000;
@@ -3697,8 +3697,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {
             if (isWall(loc10)) passability10 = 1000000;
@@ -3711,22 +3711,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
                 localWall1 |= (1 << 1);
-                isDirt16 = 0;
+                //isDirt16 = 0;
             } else if (map16.isDirt()) {
                 //passability16 = 1000000;
                 passability16 = 1;
                 //passability16 = 0;
-                isDirt16 = 1;
+                //isDirt16 = 1;
             } else {
                 passability16 = 0;
-                isDirt16 = 0;
+                //isDirt16 = 0;
             }
         } else {
             map16 = null;
@@ -3734,8 +3734,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {
             if (isWall(loc64)) passability64 = 1000000;
@@ -3748,8 +3748,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {
             if (isWall(loc70)) passability70 = 1000000;
@@ -3762,8 +3762,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {
             if (isWall(loc2)) passability2 = 1000000;
@@ -3776,22 +3776,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {map6 = rc.senseMapInfo(loc6);
             if (map6.isWall()) {
                 passability6 = 1000000;
                 localWall0 |= (1 << 2);
-                isDirt6 = 0;
+                //isDirt6 = 0;
             } else if (map6.isDirt()) {
                 //passability6 = 1000000;
                 passability6 = 1;
                 //passability6 = 0;
-                isDirt6 = 1;
+                //isDirt6 = 1;
             } else {
                 passability6 = 0;
-                isDirt6 = 0;
+                //isDirt6 = 0;
             }
         } else {
             map6 = null;
@@ -3799,8 +3799,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {
             if (isWall(loc18)) passability18 = 1000000;
@@ -3813,22 +3813,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
             if (map26.isWall()) {
                 passability26 = 1000000;
                 localWall2 |= (1 << 0);
-                isDirt26 = 0;
+                //isDirt26 = 0;
             } else if (map26.isDirt()) {
                 //passability26 = 1000000;
                 passability26 = 1;
                 //passability26 = 0;
-                isDirt26 = 1;
+                //isDirt26 = 1;
             } else {
                 passability26 = 0;
-                isDirt26 = 0;
+                //isDirt26 = 0;
             }
         } else {
             map26 = null;
@@ -3836,8 +3836,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {
             if (isWall(loc54)) passability54 = 1000000;
@@ -3850,8 +3850,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {
             if (isWall(loc62)) passability62 = 1000000;
@@ -3864,8 +3864,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {
             if (isWall(loc74)) passability74 = 1000000;
@@ -3878,8 +3878,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {
             if (isWall(loc78)) passability78 = 1000000;
@@ -3895,22 +3895,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionE() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -3918,8 +3918,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {
             if (isWall(loc31)) passability31 = 1000000;
@@ -3932,8 +3932,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {
             if (isWall(loc39)) passability39 = 1000000;
@@ -3946,22 +3946,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
                 localWall4 |= (1 << 3);
-                isDirt41 = 0;
+                //isDirt41 = 0;
             } else if (map41.isDirt()) {
                 //passability41 = 1000000;
                 passability41 = 1;
                 //passability41 = 0;
-                isDirt41 = 1;
+                //isDirt41 = 1;
             } else {
                 passability41 = 0;
-                isDirt41 = 0;
+                //isDirt41 = 0;
             }
         } else {
             map41 = null;
@@ -3969,8 +3969,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {
             if (isWall(loc49)) passability49 = 1000000;
@@ -3983,8 +3983,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {
             if (isWall(loc30)) passability30 = 1000000;
@@ -3997,22 +3997,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {map32 = rc.senseMapInfo(loc32);
             if (map32.isWall()) {
                 passability32 = 1000000;
                 localWall3 |= (1 << 3);
-                isDirt32 = 0;
+                //isDirt32 = 0;
             } else if (map32.isDirt()) {
                 //passability32 = 1000000;
                 passability32 = 1;
                 //passability32 = 0;
-                isDirt32 = 1;
+                //isDirt32 = 1;
             } else {
                 passability32 = 0;
-                isDirt32 = 0;
+                //isDirt32 = 0;
             }
         } else {
             map32 = null;
@@ -4020,8 +4020,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {
             if (isWall(loc48)) passability48 = 1000000;
@@ -4034,22 +4034,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
                 localWall5 |= (1 << 3);
-                isDirt50 = 0;
+                //isDirt50 = 0;
             } else if (map50.isDirt()) {
                 //passability50 = 1000000;
                 passability50 = 1;
                 //passability50 = 0;
-                isDirt50 = 1;
+                //isDirt50 = 1;
             } else {
                 passability50 = 0;
-                isDirt50 = 0;
+                //isDirt50 = 0;
             }
         } else {
             map50 = null;
@@ -4057,8 +4057,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {
             if (isWall(loc22)) passability22 = 1000000;
@@ -4071,8 +4071,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {
             if (isWall(loc38)) passability38 = 1000000;
@@ -4085,22 +4085,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
                 localWall4 |= (1 << 2);
-                isDirt42 = 0;
+                //isDirt42 = 0;
             } else if (map42.isDirt()) {
                 //passability42 = 1000000;
                 passability42 = 1;
                 //passability42 = 0;
-                isDirt42 = 1;
+                //isDirt42 = 1;
             } else {
                 passability42 = 0;
-                isDirt42 = 0;
+                //isDirt42 = 0;
             }
         } else {
             map42 = null;
@@ -4108,8 +4108,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {
             if (isWall(loc58)) passability58 = 1000000;
@@ -4122,8 +4122,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {
             if (isWall(loc21)) passability21 = 1000000;
@@ -4136,8 +4136,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {
             if (isWall(loc23)) passability23 = 1000000;
@@ -4150,8 +4150,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {
             if (isWall(loc29)) passability29 = 1000000;
@@ -4164,22 +4164,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {map33 = rc.senseMapInfo(loc33);
             if (map33.isWall()) {
                 passability33 = 1000000;
                 localWall3 |= (1 << 2);
-                isDirt33 = 0;
+                //isDirt33 = 0;
             } else if (map33.isDirt()) {
                 //passability33 = 1000000;
                 passability33 = 1;
                 //passability33 = 0;
-                isDirt33 = 1;
+                //isDirt33 = 1;
             } else {
                 passability33 = 0;
-                isDirt33 = 0;
+                //isDirt33 = 0;
             }
         } else {
             map33 = null;
@@ -4187,8 +4187,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {
             if (isWall(loc47)) passability47 = 1000000;
@@ -4201,22 +4201,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
             if (map51.isWall()) {
                 passability51 = 1000000;
                 localWall5 |= (1 << 2);
-                isDirt51 = 0;
+                //isDirt51 = 0;
             } else if (map51.isDirt()) {
                 //passability51 = 1000000;
                 passability51 = 1;
                 //passability51 = 0;
-                isDirt51 = 1;
+                //isDirt51 = 1;
             } else {
                 passability51 = 0;
-                isDirt51 = 0;
+                //isDirt51 = 0;
             }
         } else {
             map51 = null;
@@ -4224,8 +4224,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {
             if (isWall(loc57)) passability57 = 1000000;
@@ -4238,8 +4238,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {
             if (isWall(loc59)) passability59 = 1000000;
@@ -4252,8 +4252,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {
             if (isWall(loc20)) passability20 = 1000000;
@@ -4266,22 +4266,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
                 localWall2 |= (1 << 2);
-                isDirt24 = 0;
+                //isDirt24 = 0;
             } else if (map24.isDirt()) {
                 //passability24 = 1000000;
                 passability24 = 1;
                 //passability24 = 0;
-                isDirt24 = 1;
+                //isDirt24 = 1;
             } else {
                 passability24 = 0;
-                isDirt24 = 0;
+                //isDirt24 = 0;
             }
         } else {
             map24 = null;
@@ -4289,8 +4289,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {
             if (isWall(loc56)) passability56 = 1000000;
@@ -4303,22 +4303,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
                 localWall6 |= (1 << 2);
-                isDirt60 = 0;
+                //isDirt60 = 0;
             } else if (map60.isDirt()) {
                 //passability60 = 1000000;
                 passability60 = 1;
                 //passability60 = 0;
-                isDirt60 = 1;
+                //isDirt60 = 1;
             } else {
                 passability60 = 0;
-                isDirt60 = 0;
+                //isDirt60 = 0;
             }
         } else {
             map60 = null;
@@ -4326,8 +4326,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {
             if (isWall(loc13)) passability13 = 1000000;
@@ -4340,8 +4340,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {
             if (isWall(loc37)) passability37 = 1000000;
@@ -4354,22 +4354,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {map43 = rc.senseMapInfo(loc43);
             if (map43.isWall()) {
                 passability43 = 1000000;
                 localWall4 |= (1 << 1);
-                isDirt43 = 0;
+                //isDirt43 = 0;
             } else if (map43.isDirt()) {
                 //passability43 = 1000000;
                 passability43 = 1;
                 //passability43 = 0;
-                isDirt43 = 1;
+                //isDirt43 = 1;
             } else {
                 passability43 = 0;
-                isDirt43 = 0;
+                //isDirt43 = 0;
             }
         } else {
             map43 = null;
@@ -4377,8 +4377,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {
             if (isWall(loc67)) passability67 = 1000000;
@@ -4391,8 +4391,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {
             if (isWall(loc12)) passability12 = 1000000;
@@ -4405,8 +4405,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {
             if (isWall(loc14)) passability14 = 1000000;
@@ -4419,8 +4419,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {
             if (isWall(loc28)) passability28 = 1000000;
@@ -4433,22 +4433,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
             if (map34.isWall()) {
                 passability34 = 1000000;
                 localWall3 |= (1 << 1);
-                isDirt34 = 0;
+                //isDirt34 = 0;
             } else if (map34.isDirt()) {
                 //passability34 = 1000000;
                 passability34 = 1;
                 //passability34 = 0;
-                isDirt34 = 1;
+                //isDirt34 = 1;
             } else {
                 passability34 = 0;
-                isDirt34 = 0;
+                //isDirt34 = 0;
             }
         } else {
             map34 = null;
@@ -4456,8 +4456,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {
             if (isWall(loc46)) passability46 = 1000000;
@@ -4470,22 +4470,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
             if (map52.isWall()) {
                 passability52 = 1000000;
                 localWall5 |= (1 << 1);
-                isDirt52 = 0;
+                //isDirt52 = 0;
             } else if (map52.isDirt()) {
                 //passability52 = 1000000;
                 passability52 = 1;
                 //passability52 = 0;
-                isDirt52 = 1;
+                //isDirt52 = 1;
             } else {
                 passability52 = 0;
-                isDirt52 = 0;
+                //isDirt52 = 0;
             }
         } else {
             map52 = null;
@@ -4493,8 +4493,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {
             if (isWall(loc66)) passability66 = 1000000;
@@ -4507,8 +4507,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {
             if (isWall(loc68)) passability68 = 1000000;
@@ -4521,8 +4521,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {
             if (isWall(loc11)) passability11 = 1000000;
@@ -4535,8 +4535,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {
             if (isWall(loc15)) passability15 = 1000000;
@@ -4549,8 +4549,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {
             if (isWall(loc19)) passability19 = 1000000;
@@ -4563,22 +4563,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
             if (map25.isWall()) {
                 passability25 = 1000000;
                 localWall2 |= (1 << 1);
-                isDirt25 = 0;
+                //isDirt25 = 0;
             } else if (map25.isDirt()) {
                 //passability25 = 1000000;
                 passability25 = 1;
                 //passability25 = 0;
-                isDirt25 = 1;
+                //isDirt25 = 1;
             } else {
                 passability25 = 0;
-                isDirt25 = 0;
+                //isDirt25 = 0;
             }
         } else {
             map25 = null;
@@ -4586,8 +4586,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {
             if (isWall(loc55)) passability55 = 1000000;
@@ -4600,22 +4600,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
             if (map61.isWall()) {
                 passability61 = 1000000;
                 localWall6 |= (1 << 1);
-                isDirt61 = 0;
+                //isDirt61 = 0;
             } else if (map61.isDirt()) {
                 //passability61 = 1000000;
                 passability61 = 1;
                 //passability61 = 0;
-                isDirt61 = 1;
+                //isDirt61 = 1;
             } else {
                 passability61 = 0;
-                isDirt61 = 0;
+                //isDirt61 = 0;
             }
         } else {
             map61 = null;
@@ -4623,8 +4623,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {
             if (isWall(loc65)) passability65 = 1000000;
@@ -4637,8 +4637,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {
             if (isWall(loc69)) passability69 = 1000000;
@@ -4651,8 +4651,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {
             if (isWall(loc4)) passability4 = 1000000;
@@ -4665,8 +4665,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {
             if (isWall(loc36)) passability36 = 1000000;
@@ -4679,22 +4679,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {map44 = rc.senseMapInfo(loc44);
             if (map44.isWall()) {
                 passability44 = 1000000;
                 localWall4 |= (1 << 0);
-                isDirt44 = 0;
+                //isDirt44 = 0;
             } else if (map44.isDirt()) {
                 //passability44 = 1000000;
                 passability44 = 1;
                 //passability44 = 0;
-                isDirt44 = 1;
+                //isDirt44 = 1;
             } else {
                 passability44 = 0;
-                isDirt44 = 0;
+                //isDirt44 = 0;
             }
         } else {
             map44 = null;
@@ -4702,8 +4702,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {
             if (isWall(loc76)) passability76 = 1000000;
@@ -4716,8 +4716,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {
             if (isWall(loc3)) passability3 = 1000000;
@@ -4730,8 +4730,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {
             if (isWall(loc5)) passability5 = 1000000;
@@ -4744,8 +4744,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {
             if (isWall(loc27)) passability27 = 1000000;
@@ -4758,22 +4758,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
             if (map35.isWall()) {
                 passability35 = 1000000;
                 localWall3 |= (1 << 0);
-                isDirt35 = 0;
+                //isDirt35 = 0;
             } else if (map35.isDirt()) {
                 //passability35 = 1000000;
                 passability35 = 1;
                 //passability35 = 0;
-                isDirt35 = 1;
+                //isDirt35 = 1;
             } else {
                 passability35 = 0;
-                isDirt35 = 0;
+                //isDirt35 = 0;
             }
         } else {
             map35 = null;
@@ -4781,8 +4781,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {
             if (isWall(loc45)) passability45 = 1000000;
@@ -4795,22 +4795,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
             if (map53.isWall()) {
                 passability53 = 1000000;
                 localWall5 |= (1 << 0);
-                isDirt53 = 0;
+                //isDirt53 = 0;
             } else if (map53.isDirt()) {
                 //passability53 = 1000000;
                 passability53 = 1;
                 //passability53 = 0;
-                isDirt53 = 1;
+                //isDirt53 = 1;
             } else {
                 passability53 = 0;
-                isDirt53 = 0;
+                //isDirt53 = 0;
             }
         } else {
             map53 = null;
@@ -4818,8 +4818,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {
             if (isWall(loc75)) passability75 = 1000000;
@@ -4832,8 +4832,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {
             if (isWall(loc77)) passability77 = 1000000;
@@ -4846,8 +4846,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {
             if (isWall(loc10)) passability10 = 1000000;
@@ -4860,22 +4860,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
                 localWall1 |= (1 << 1);
-                isDirt16 = 0;
+                //isDirt16 = 0;
             } else if (map16.isDirt()) {
                 //passability16 = 1000000;
                 passability16 = 1;
                 //passability16 = 0;
-                isDirt16 = 1;
+                //isDirt16 = 1;
             } else {
                 passability16 = 0;
-                isDirt16 = 0;
+                //isDirt16 = 0;
             }
         } else {
             map16 = null;
@@ -4883,8 +4883,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {
             if (isWall(loc64)) passability64 = 1000000;
@@ -4897,22 +4897,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
                 localWall7 |= (1 << 1);
-                isDirt70 = 0;
+                //isDirt70 = 0;
             } else if (map70.isDirt()) {
                 //passability70 = 1000000;
                 passability70 = 1;
                 //passability70 = 0;
-                isDirt70 = 1;
+                //isDirt70 = 1;
             } else {
                 passability70 = 0;
-                isDirt70 = 0;
+                //isDirt70 = 0;
             }
         } else {
             map70 = null;
@@ -4920,8 +4920,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {
             if (isWall(loc2)) passability2 = 1000000;
@@ -4934,8 +4934,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {
             if (isWall(loc6)) passability6 = 1000000;
@@ -4948,8 +4948,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {
             if (isWall(loc18)) passability18 = 1000000;
@@ -4962,22 +4962,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
             if (map26.isWall()) {
                 passability26 = 1000000;
                 localWall2 |= (1 << 0);
-                isDirt26 = 0;
+                //isDirt26 = 0;
             } else if (map26.isDirt()) {
                 //passability26 = 1000000;
                 passability26 = 1;
                 //passability26 = 0;
-                isDirt26 = 1;
+                //isDirt26 = 1;
             } else {
                 passability26 = 0;
-                isDirt26 = 0;
+                //isDirt26 = 0;
             }
         } else {
             map26 = null;
@@ -4985,8 +4985,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {
             if (isWall(loc54)) passability54 = 1000000;
@@ -4999,22 +4999,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
             if (map62.isWall()) {
                 passability62 = 1000000;
                 localWall6 |= (1 << 0);
-                isDirt62 = 0;
+                //isDirt62 = 0;
             } else if (map62.isDirt()) {
                 //passability62 = 1000000;
                 passability62 = 1;
                 //passability62 = 0;
-                isDirt62 = 1;
+                //isDirt62 = 1;
             } else {
                 passability62 = 0;
-                isDirt62 = 0;
+                //isDirt62 = 0;
             }
         } else {
             map62 = null;
@@ -5022,8 +5022,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {
             if (isWall(loc74)) passability74 = 1000000;
@@ -5036,8 +5036,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {
             if (isWall(loc78)) passability78 = 1000000;
@@ -5053,22 +5053,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionSE() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -5076,8 +5076,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {
             if (isWall(loc31)) passability31 = 1000000;
@@ -5090,8 +5090,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {
             if (isWall(loc39)) passability39 = 1000000;
@@ -5104,22 +5104,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
                 localWall4 |= (1 << 3);
-                isDirt41 = 0;
+                //isDirt41 = 0;
             } else if (map41.isDirt()) {
                 //passability41 = 1000000;
                 passability41 = 1;
                 //passability41 = 0;
-                isDirt41 = 1;
+                //isDirt41 = 1;
             } else {
                 passability41 = 0;
-                isDirt41 = 0;
+                //isDirt41 = 0;
             }
         } else {
             map41 = null;
@@ -5127,22 +5127,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
                 localWall5 |= (1 << 4);
-                isDirt49 = 0;
+                //isDirt49 = 0;
             } else if (map49.isDirt()) {
                 //passability49 = 1000000;
                 passability49 = 1;
                 //passability49 = 0;
-                isDirt49 = 1;
+                //isDirt49 = 1;
             } else {
                 passability49 = 0;
-                isDirt49 = 0;
+                //isDirt49 = 0;
             }
         } else {
             map49 = null;
@@ -5150,8 +5150,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {
             if (isWall(loc30)) passability30 = 1000000;
@@ -5164,8 +5164,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {
             if (isWall(loc32)) passability32 = 1000000;
@@ -5178,8 +5178,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {
             if (isWall(loc48)) passability48 = 1000000;
@@ -5192,22 +5192,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
                 localWall5 |= (1 << 3);
-                isDirt50 = 0;
+                //isDirt50 = 0;
             } else if (map50.isDirt()) {
                 //passability50 = 1000000;
                 passability50 = 1;
                 //passability50 = 0;
-                isDirt50 = 1;
+                //isDirt50 = 1;
             } else {
                 passability50 = 0;
-                isDirt50 = 0;
+                //isDirt50 = 0;
             }
         } else {
             map50 = null;
@@ -5215,8 +5215,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {
             if (isWall(loc22)) passability22 = 1000000;
@@ -5229,8 +5229,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {
             if (isWall(loc38)) passability38 = 1000000;
@@ -5243,22 +5243,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
                 localWall4 |= (1 << 2);
-                isDirt42 = 0;
+                //isDirt42 = 0;
             } else if (map42.isDirt()) {
                 //passability42 = 1000000;
                 passability42 = 1;
                 //passability42 = 0;
-                isDirt42 = 1;
+                //isDirt42 = 1;
             } else {
                 passability42 = 0;
-                isDirt42 = 0;
+                //isDirt42 = 0;
             }
         } else {
             map42 = null;
@@ -5266,22 +5266,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
                 localWall6 |= (1 << 4);
-                isDirt58 = 0;
+                //isDirt58 = 0;
             } else if (map58.isDirt()) {
                 //passability58 = 1000000;
                 passability58 = 1;
                 //passability58 = 0;
-                isDirt58 = 1;
+                //isDirt58 = 1;
             } else {
                 passability58 = 0;
-                isDirt58 = 0;
+                //isDirt58 = 0;
             }
         } else {
             map58 = null;
@@ -5289,8 +5289,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {
             if (isWall(loc21)) passability21 = 1000000;
@@ -5303,8 +5303,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {
             if (isWall(loc23)) passability23 = 1000000;
@@ -5317,8 +5317,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {
             if (isWall(loc29)) passability29 = 1000000;
@@ -5331,8 +5331,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {
             if (isWall(loc33)) passability33 = 1000000;
@@ -5345,8 +5345,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {
             if (isWall(loc47)) passability47 = 1000000;
@@ -5359,22 +5359,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
             if (map51.isWall()) {
                 passability51 = 1000000;
                 localWall5 |= (1 << 2);
-                isDirt51 = 0;
+                //isDirt51 = 0;
             } else if (map51.isDirt()) {
                 //passability51 = 1000000;
                 passability51 = 1;
                 //passability51 = 0;
-                isDirt51 = 1;
+                //isDirt51 = 1;
             } else {
                 passability51 = 0;
-                isDirt51 = 0;
+                //isDirt51 = 0;
             }
         } else {
             map51 = null;
@@ -5382,8 +5382,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {
             if (isWall(loc57)) passability57 = 1000000;
@@ -5396,22 +5396,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
             if (map59.isWall()) {
                 passability59 = 1000000;
                 localWall6 |= (1 << 3);
-                isDirt59 = 0;
+                //isDirt59 = 0;
             } else if (map59.isDirt()) {
                 //passability59 = 1000000;
                 passability59 = 1;
                 //passability59 = 0;
-                isDirt59 = 1;
+                //isDirt59 = 1;
             } else {
                 passability59 = 0;
-                isDirt59 = 0;
+                //isDirt59 = 0;
             }
         } else {
             map59 = null;
@@ -5419,8 +5419,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {
             if (isWall(loc20)) passability20 = 1000000;
@@ -5433,8 +5433,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {
             if (isWall(loc24)) passability24 = 1000000;
@@ -5447,8 +5447,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {
             if (isWall(loc56)) passability56 = 1000000;
@@ -5461,22 +5461,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
                 localWall6 |= (1 << 2);
-                isDirt60 = 0;
+                //isDirt60 = 0;
             } else if (map60.isDirt()) {
                 //passability60 = 1000000;
                 passability60 = 1;
                 //passability60 = 0;
-                isDirt60 = 1;
+                //isDirt60 = 1;
             } else {
                 passability60 = 0;
-                isDirt60 = 0;
+                //isDirt60 = 0;
             }
         } else {
             map60 = null;
@@ -5484,8 +5484,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {
             if (isWall(loc13)) passability13 = 1000000;
@@ -5498,8 +5498,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {
             if (isWall(loc37)) passability37 = 1000000;
@@ -5512,22 +5512,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {map43 = rc.senseMapInfo(loc43);
             if (map43.isWall()) {
                 passability43 = 1000000;
                 localWall4 |= (1 << 1);
-                isDirt43 = 0;
+                //isDirt43 = 0;
             } else if (map43.isDirt()) {
                 //passability43 = 1000000;
                 passability43 = 1;
                 //passability43 = 0;
-                isDirt43 = 1;
+                //isDirt43 = 1;
             } else {
                 passability43 = 0;
-                isDirt43 = 0;
+                //isDirt43 = 0;
             }
         } else {
             map43 = null;
@@ -5535,22 +5535,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
                 localWall7 |= (1 << 4);
-                isDirt67 = 0;
+                //isDirt67 = 0;
             } else if (map67.isDirt()) {
                 //passability67 = 1000000;
                 passability67 = 1;
                 //passability67 = 0;
-                isDirt67 = 1;
+                //isDirt67 = 1;
             } else {
                 passability67 = 0;
-                isDirt67 = 0;
+                //isDirt67 = 0;
             }
         } else {
             map67 = null;
@@ -5558,8 +5558,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {
             if (isWall(loc12)) passability12 = 1000000;
@@ -5572,8 +5572,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {
             if (isWall(loc14)) passability14 = 1000000;
@@ -5586,8 +5586,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {
             if (isWall(loc28)) passability28 = 1000000;
@@ -5600,8 +5600,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {
             if (isWall(loc34)) passability34 = 1000000;
@@ -5614,8 +5614,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {
             if (isWall(loc46)) passability46 = 1000000;
@@ -5628,22 +5628,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
             if (map52.isWall()) {
                 passability52 = 1000000;
                 localWall5 |= (1 << 1);
-                isDirt52 = 0;
+                //isDirt52 = 0;
             } else if (map52.isDirt()) {
                 //passability52 = 1000000;
                 passability52 = 1;
                 //passability52 = 0;
-                isDirt52 = 1;
+                //isDirt52 = 1;
             } else {
                 passability52 = 0;
-                isDirt52 = 0;
+                //isDirt52 = 0;
             }
         } else {
             map52 = null;
@@ -5651,8 +5651,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {
             if (isWall(loc66)) passability66 = 1000000;
@@ -5665,22 +5665,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
             if (map68.isWall()) {
                 passability68 = 1000000;
                 localWall7 |= (1 << 3);
-                isDirt68 = 0;
+                //isDirt68 = 0;
             } else if (map68.isDirt()) {
                 //passability68 = 1000000;
                 passability68 = 1;
                 //passability68 = 0;
-                isDirt68 = 1;
+                //isDirt68 = 1;
             } else {
                 passability68 = 0;
-                isDirt68 = 0;
+                //isDirt68 = 0;
             }
         } else {
             map68 = null;
@@ -5688,8 +5688,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {
             if (isWall(loc11)) passability11 = 1000000;
@@ -5702,8 +5702,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {
             if (isWall(loc15)) passability15 = 1000000;
@@ -5716,8 +5716,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {
             if (isWall(loc19)) passability19 = 1000000;
@@ -5730,8 +5730,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {
             if (isWall(loc25)) passability25 = 1000000;
@@ -5744,8 +5744,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {
             if (isWall(loc55)) passability55 = 1000000;
@@ -5758,22 +5758,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
             if (map61.isWall()) {
                 passability61 = 1000000;
                 localWall6 |= (1 << 1);
-                isDirt61 = 0;
+                //isDirt61 = 0;
             } else if (map61.isDirt()) {
                 //passability61 = 1000000;
                 passability61 = 1;
                 //passability61 = 0;
-                isDirt61 = 1;
+                //isDirt61 = 1;
             } else {
                 passability61 = 0;
-                isDirt61 = 0;
+                //isDirt61 = 0;
             }
         } else {
             map61 = null;
@@ -5781,8 +5781,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {
             if (isWall(loc65)) passability65 = 1000000;
@@ -5795,22 +5795,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
             if (map69.isWall()) {
                 passability69 = 1000000;
                 localWall7 |= (1 << 2);
-                isDirt69 = 0;
+                //isDirt69 = 0;
             } else if (map69.isDirt()) {
                 //passability69 = 1000000;
                 passability69 = 1;
                 //passability69 = 0;
-                isDirt69 = 1;
+                //isDirt69 = 1;
             } else {
                 passability69 = 0;
-                isDirt69 = 0;
+                //isDirt69 = 0;
             }
         } else {
             map69 = null;
@@ -5818,8 +5818,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {
             if (isWall(loc4)) passability4 = 1000000;
@@ -5832,8 +5832,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {
             if (isWall(loc36)) passability36 = 1000000;
@@ -5846,22 +5846,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {map44 = rc.senseMapInfo(loc44);
             if (map44.isWall()) {
                 passability44 = 1000000;
                 localWall4 |= (1 << 0);
-                isDirt44 = 0;
+                //isDirt44 = 0;
             } else if (map44.isDirt()) {
                 //passability44 = 1000000;
                 passability44 = 1;
                 //passability44 = 0;
-                isDirt44 = 1;
+                //isDirt44 = 1;
             } else {
                 passability44 = 0;
-                isDirt44 = 0;
+                //isDirt44 = 0;
             }
         } else {
             map44 = null;
@@ -5869,22 +5869,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {map76 = rc.senseMapInfo(loc76);
             if (map76.isWall()) {
                 passability76 = 1000000;
                 localWall8 |= (1 << 4);
-                isDirt76 = 0;
+                //isDirt76 = 0;
             } else if (map76.isDirt()) {
                 //passability76 = 1000000;
                 passability76 = 1;
                 //passability76 = 0;
-                isDirt76 = 1;
+                //isDirt76 = 1;
             } else {
                 passability76 = 0;
-                isDirt76 = 0;
+                //isDirt76 = 0;
             }
         } else {
             map76 = null;
@@ -5892,8 +5892,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {
             if (isWall(loc3)) passability3 = 1000000;
@@ -5906,8 +5906,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {
             if (isWall(loc5)) passability5 = 1000000;
@@ -5920,8 +5920,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {
             if (isWall(loc27)) passability27 = 1000000;
@@ -5934,8 +5934,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {
             if (isWall(loc35)) passability35 = 1000000;
@@ -5948,8 +5948,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {
             if (isWall(loc45)) passability45 = 1000000;
@@ -5962,22 +5962,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
             if (map53.isWall()) {
                 passability53 = 1000000;
                 localWall5 |= (1 << 0);
-                isDirt53 = 0;
+                //isDirt53 = 0;
             } else if (map53.isDirt()) {
                 //passability53 = 1000000;
                 passability53 = 1;
                 //passability53 = 0;
-                isDirt53 = 1;
+                //isDirt53 = 1;
             } else {
                 passability53 = 0;
-                isDirt53 = 0;
+                //isDirt53 = 0;
             }
         } else {
             map53 = null;
@@ -5985,8 +5985,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {
             if (isWall(loc75)) passability75 = 1000000;
@@ -5999,22 +5999,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {map77 = rc.senseMapInfo(loc77);
             if (map77.isWall()) {
                 passability77 = 1000000;
                 localWall8 |= (1 << 3);
-                isDirt77 = 0;
+                //isDirt77 = 0;
             } else if (map77.isDirt()) {
                 //passability77 = 1000000;
                 passability77 = 1;
                 //passability77 = 0;
-                isDirt77 = 1;
+                //isDirt77 = 1;
             } else {
                 passability77 = 0;
-                isDirt77 = 0;
+                //isDirt77 = 0;
             }
         } else {
             map77 = null;
@@ -6022,8 +6022,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {
             if (isWall(loc10)) passability10 = 1000000;
@@ -6036,8 +6036,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {
             if (isWall(loc16)) passability16 = 1000000;
@@ -6050,8 +6050,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {
             if (isWall(loc64)) passability64 = 1000000;
@@ -6064,22 +6064,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
                 localWall7 |= (1 << 1);
-                isDirt70 = 0;
+                //isDirt70 = 0;
             } else if (map70.isDirt()) {
                 //passability70 = 1000000;
                 passability70 = 1;
                 //passability70 = 0;
-                isDirt70 = 1;
+                //isDirt70 = 1;
             } else {
                 passability70 = 0;
-                isDirt70 = 0;
+                //isDirt70 = 0;
             }
         } else {
             map70 = null;
@@ -6087,8 +6087,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {
             if (isWall(loc2)) passability2 = 1000000;
@@ -6101,8 +6101,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {
             if (isWall(loc6)) passability6 = 1000000;
@@ -6115,8 +6115,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {
             if (isWall(loc18)) passability18 = 1000000;
@@ -6129,8 +6129,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {
             if (isWall(loc26)) passability26 = 1000000;
@@ -6143,8 +6143,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {
             if (isWall(loc54)) passability54 = 1000000;
@@ -6157,22 +6157,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
             if (map62.isWall()) {
                 passability62 = 1000000;
                 localWall6 |= (1 << 0);
-                isDirt62 = 0;
+                //isDirt62 = 0;
             } else if (map62.isDirt()) {
                 //passability62 = 1000000;
                 passability62 = 1;
                 //passability62 = 0;
-                isDirt62 = 1;
+                //isDirt62 = 1;
             } else {
                 passability62 = 0;
-                isDirt62 = 0;
+                //isDirt62 = 0;
             }
         } else {
             map62 = null;
@@ -6180,8 +6180,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {
             if (isWall(loc74)) passability74 = 1000000;
@@ -6194,22 +6194,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
             if (map78.isWall()) {
                 passability78 = 1000000;
                 localWall8 |= (1 << 2);
-                isDirt78 = 0;
+                //isDirt78 = 0;
             } else if (map78.isDirt()) {
                 //passability78 = 1000000;
                 passability78 = 1;
                 //passability78 = 0;
-                isDirt78 = 1;
+                //isDirt78 = 1;
             } else {
                 passability78 = 0;
-                isDirt78 = 0;
+                //isDirt78 = 0;
             }
         } else {
             map78 = null;
@@ -6220,22 +6220,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionS() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -6243,8 +6243,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {
             if (isWall(loc31)) passability31 = 1000000;
@@ -6257,8 +6257,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {
             if (isWall(loc39)) passability39 = 1000000;
@@ -6271,8 +6271,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {
             if (isWall(loc41)) passability41 = 1000000;
@@ -6285,22 +6285,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
                 localWall5 |= (1 << 4);
-                isDirt49 = 0;
+                //isDirt49 = 0;
             } else if (map49.isDirt()) {
                 //passability49 = 1000000;
                 passability49 = 1;
                 //passability49 = 0;
-                isDirt49 = 1;
+                //isDirt49 = 1;
             } else {
                 passability49 = 0;
-                isDirt49 = 0;
+                //isDirt49 = 0;
             }
         } else {
             map49 = null;
@@ -6308,8 +6308,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {
             if (isWall(loc30)) passability30 = 1000000;
@@ -6322,8 +6322,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {
             if (isWall(loc32)) passability32 = 1000000;
@@ -6336,22 +6336,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
                 localWall5 |= (1 << 5);
-                isDirt48 = 0;
+                //isDirt48 = 0;
             } else if (map48.isDirt()) {
                 //passability48 = 1000000;
                 passability48 = 1;
                 //passability48 = 0;
-                isDirt48 = 1;
+                //isDirt48 = 1;
             } else {
                 passability48 = 0;
-                isDirt48 = 0;
+                //isDirt48 = 0;
             }
         } else {
             map48 = null;
@@ -6359,22 +6359,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
                 localWall5 |= (1 << 3);
-                isDirt50 = 0;
+                //isDirt50 = 0;
             } else if (map50.isDirt()) {
                 //passability50 = 1000000;
                 passability50 = 1;
                 //passability50 = 0;
-                isDirt50 = 1;
+                //isDirt50 = 1;
             } else {
                 passability50 = 0;
-                isDirt50 = 0;
+                //isDirt50 = 0;
             }
         } else {
             map50 = null;
@@ -6382,8 +6382,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {
             if (isWall(loc22)) passability22 = 1000000;
@@ -6396,8 +6396,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {
             if (isWall(loc38)) passability38 = 1000000;
@@ -6410,8 +6410,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {
             if (isWall(loc42)) passability42 = 1000000;
@@ -6424,22 +6424,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
                 localWall6 |= (1 << 4);
-                isDirt58 = 0;
+                //isDirt58 = 0;
             } else if (map58.isDirt()) {
                 //passability58 = 1000000;
                 passability58 = 1;
                 //passability58 = 0;
-                isDirt58 = 1;
+                //isDirt58 = 1;
             } else {
                 passability58 = 0;
-                isDirt58 = 0;
+                //isDirt58 = 0;
             }
         } else {
             map58 = null;
@@ -6447,8 +6447,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {
             if (isWall(loc21)) passability21 = 1000000;
@@ -6461,8 +6461,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {
             if (isWall(loc23)) passability23 = 1000000;
@@ -6475,8 +6475,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {
             if (isWall(loc29)) passability29 = 1000000;
@@ -6489,8 +6489,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {
             if (isWall(loc33)) passability33 = 1000000;
@@ -6503,8 +6503,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {
             if (isWall(loc47)) passability47 = 1000000;
@@ -6517,8 +6517,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {
             if (isWall(loc51)) passability51 = 1000000;
@@ -6531,22 +6531,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
             if (map57.isWall()) {
                 passability57 = 1000000;
                 localWall6 |= (1 << 5);
-                isDirt57 = 0;
+                //isDirt57 = 0;
             } else if (map57.isDirt()) {
                 //passability57 = 1000000;
                 passability57 = 1;
                 //passability57 = 0;
-                isDirt57 = 1;
+                //isDirt57 = 1;
             } else {
                 passability57 = 0;
-                isDirt57 = 0;
+                //isDirt57 = 0;
             }
         } else {
             map57 = null;
@@ -6554,22 +6554,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
             if (map59.isWall()) {
                 passability59 = 1000000;
                 localWall6 |= (1 << 3);
-                isDirt59 = 0;
+                //isDirt59 = 0;
             } else if (map59.isDirt()) {
                 //passability59 = 1000000;
                 passability59 = 1;
                 //passability59 = 0;
-                isDirt59 = 1;
+                //isDirt59 = 1;
             } else {
                 passability59 = 0;
-                isDirt59 = 0;
+                //isDirt59 = 0;
             }
         } else {
             map59 = null;
@@ -6577,8 +6577,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {
             if (isWall(loc20)) passability20 = 1000000;
@@ -6591,8 +6591,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {
             if (isWall(loc24)) passability24 = 1000000;
@@ -6605,22 +6605,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
                 localWall6 |= (1 << 6);
-                isDirt56 = 0;
+                //isDirt56 = 0;
             } else if (map56.isDirt()) {
                 //passability56 = 1000000;
                 passability56 = 1;
                 //passability56 = 0;
-                isDirt56 = 1;
+                //isDirt56 = 1;
             } else {
                 passability56 = 0;
-                isDirt56 = 0;
+                //isDirt56 = 0;
             }
         } else {
             map56 = null;
@@ -6628,22 +6628,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
                 localWall6 |= (1 << 2);
-                isDirt60 = 0;
+                //isDirt60 = 0;
             } else if (map60.isDirt()) {
                 //passability60 = 1000000;
                 passability60 = 1;
                 //passability60 = 0;
-                isDirt60 = 1;
+                //isDirt60 = 1;
             } else {
                 passability60 = 0;
-                isDirt60 = 0;
+                //isDirt60 = 0;
             }
         } else {
             map60 = null;
@@ -6651,8 +6651,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {
             if (isWall(loc13)) passability13 = 1000000;
@@ -6665,8 +6665,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {
             if (isWall(loc37)) passability37 = 1000000;
@@ -6679,8 +6679,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {
             if (isWall(loc43)) passability43 = 1000000;
@@ -6693,22 +6693,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
                 localWall7 |= (1 << 4);
-                isDirt67 = 0;
+                //isDirt67 = 0;
             } else if (map67.isDirt()) {
                 //passability67 = 1000000;
                 passability67 = 1;
                 //passability67 = 0;
-                isDirt67 = 1;
+                //isDirt67 = 1;
             } else {
                 passability67 = 0;
-                isDirt67 = 0;
+                //isDirt67 = 0;
             }
         } else {
             map67 = null;
@@ -6716,8 +6716,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {
             if (isWall(loc12)) passability12 = 1000000;
@@ -6730,8 +6730,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {
             if (isWall(loc14)) passability14 = 1000000;
@@ -6744,8 +6744,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {
             if (isWall(loc28)) passability28 = 1000000;
@@ -6758,8 +6758,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {
             if (isWall(loc34)) passability34 = 1000000;
@@ -6772,8 +6772,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {
             if (isWall(loc46)) passability46 = 1000000;
@@ -6786,8 +6786,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {
             if (isWall(loc52)) passability52 = 1000000;
@@ -6800,22 +6800,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {map66 = rc.senseMapInfo(loc66);
             if (map66.isWall()) {
                 passability66 = 1000000;
                 localWall7 |= (1 << 5);
-                isDirt66 = 0;
+                //isDirt66 = 0;
             } else if (map66.isDirt()) {
                 //passability66 = 1000000;
                 passability66 = 1;
                 //passability66 = 0;
-                isDirt66 = 1;
+                //isDirt66 = 1;
             } else {
                 passability66 = 0;
-                isDirt66 = 0;
+                //isDirt66 = 0;
             }
         } else {
             map66 = null;
@@ -6823,22 +6823,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
             if (map68.isWall()) {
                 passability68 = 1000000;
                 localWall7 |= (1 << 3);
-                isDirt68 = 0;
+                //isDirt68 = 0;
             } else if (map68.isDirt()) {
                 //passability68 = 1000000;
                 passability68 = 1;
                 //passability68 = 0;
-                isDirt68 = 1;
+                //isDirt68 = 1;
             } else {
                 passability68 = 0;
-                isDirt68 = 0;
+                //isDirt68 = 0;
             }
         } else {
             map68 = null;
@@ -6846,8 +6846,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {
             if (isWall(loc11)) passability11 = 1000000;
@@ -6860,8 +6860,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {
             if (isWall(loc15)) passability15 = 1000000;
@@ -6874,8 +6874,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {
             if (isWall(loc19)) passability19 = 1000000;
@@ -6888,8 +6888,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {
             if (isWall(loc25)) passability25 = 1000000;
@@ -6902,8 +6902,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {
             if (isWall(loc55)) passability55 = 1000000;
@@ -6916,8 +6916,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {
             if (isWall(loc61)) passability61 = 1000000;
@@ -6930,22 +6930,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
             if (map65.isWall()) {
                 passability65 = 1000000;
                 localWall7 |= (1 << 6);
-                isDirt65 = 0;
+                //isDirt65 = 0;
             } else if (map65.isDirt()) {
                 //passability65 = 1000000;
                 passability65 = 1;
                 //passability65 = 0;
-                isDirt65 = 1;
+                //isDirt65 = 1;
             } else {
                 passability65 = 0;
-                isDirt65 = 0;
+                //isDirt65 = 0;
             }
         } else {
             map65 = null;
@@ -6953,22 +6953,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
             if (map69.isWall()) {
                 passability69 = 1000000;
                 localWall7 |= (1 << 2);
-                isDirt69 = 0;
+                //isDirt69 = 0;
             } else if (map69.isDirt()) {
                 //passability69 = 1000000;
                 passability69 = 1;
                 //passability69 = 0;
-                isDirt69 = 1;
+                //isDirt69 = 1;
             } else {
                 passability69 = 0;
-                isDirt69 = 0;
+                //isDirt69 = 0;
             }
         } else {
             map69 = null;
@@ -6976,8 +6976,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {
             if (isWall(loc4)) passability4 = 1000000;
@@ -6990,8 +6990,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {
             if (isWall(loc36)) passability36 = 1000000;
@@ -7004,8 +7004,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {
             if (isWall(loc44)) passability44 = 1000000;
@@ -7018,22 +7018,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {map76 = rc.senseMapInfo(loc76);
             if (map76.isWall()) {
                 passability76 = 1000000;
                 localWall8 |= (1 << 4);
-                isDirt76 = 0;
+                //isDirt76 = 0;
             } else if (map76.isDirt()) {
                 //passability76 = 1000000;
                 passability76 = 1;
                 //passability76 = 0;
-                isDirt76 = 1;
+                //isDirt76 = 1;
             } else {
                 passability76 = 0;
-                isDirt76 = 0;
+                //isDirt76 = 0;
             }
         } else {
             map76 = null;
@@ -7041,8 +7041,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {
             if (isWall(loc3)) passability3 = 1000000;
@@ -7055,8 +7055,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {
             if (isWall(loc5)) passability5 = 1000000;
@@ -7069,8 +7069,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {
             if (isWall(loc27)) passability27 = 1000000;
@@ -7083,8 +7083,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {
             if (isWall(loc35)) passability35 = 1000000;
@@ -7097,8 +7097,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {
             if (isWall(loc45)) passability45 = 1000000;
@@ -7111,8 +7111,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {
             if (isWall(loc53)) passability53 = 1000000;
@@ -7125,22 +7125,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
             if (map75.isWall()) {
                 passability75 = 1000000;
                 localWall8 |= (1 << 5);
-                isDirt75 = 0;
+                //isDirt75 = 0;
             } else if (map75.isDirt()) {
                 //passability75 = 1000000;
                 passability75 = 1;
                 //passability75 = 0;
-                isDirt75 = 1;
+                //isDirt75 = 1;
             } else {
                 passability75 = 0;
-                isDirt75 = 0;
+                //isDirt75 = 0;
             }
         } else {
             map75 = null;
@@ -7148,22 +7148,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {map77 = rc.senseMapInfo(loc77);
             if (map77.isWall()) {
                 passability77 = 1000000;
                 localWall8 |= (1 << 3);
-                isDirt77 = 0;
+                //isDirt77 = 0;
             } else if (map77.isDirt()) {
                 //passability77 = 1000000;
                 passability77 = 1;
                 //passability77 = 0;
-                isDirt77 = 1;
+                //isDirt77 = 1;
             } else {
                 passability77 = 0;
-                isDirt77 = 0;
+                //isDirt77 = 0;
             }
         } else {
             map77 = null;
@@ -7171,8 +7171,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {
             if (isWall(loc10)) passability10 = 1000000;
@@ -7185,8 +7185,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {
             if (isWall(loc16)) passability16 = 1000000;
@@ -7199,22 +7199,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
                 localWall7 |= (1 << 7);
-                isDirt64 = 0;
+                //isDirt64 = 0;
             } else if (map64.isDirt()) {
                 //passability64 = 1000000;
                 passability64 = 1;
                 //passability64 = 0;
-                isDirt64 = 1;
+                //isDirt64 = 1;
             } else {
                 passability64 = 0;
-                isDirt64 = 0;
+                //isDirt64 = 0;
             }
         } else {
             map64 = null;
@@ -7222,22 +7222,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
                 localWall7 |= (1 << 1);
-                isDirt70 = 0;
+                //isDirt70 = 0;
             } else if (map70.isDirt()) {
                 //passability70 = 1000000;
                 passability70 = 1;
                 //passability70 = 0;
-                isDirt70 = 1;
+                //isDirt70 = 1;
             } else {
                 passability70 = 0;
-                isDirt70 = 0;
+                //isDirt70 = 0;
             }
         } else {
             map70 = null;
@@ -7245,8 +7245,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {
             if (isWall(loc2)) passability2 = 1000000;
@@ -7259,8 +7259,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {
             if (isWall(loc6)) passability6 = 1000000;
@@ -7273,8 +7273,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {
             if (isWall(loc18)) passability18 = 1000000;
@@ -7287,8 +7287,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {
             if (isWall(loc26)) passability26 = 1000000;
@@ -7301,8 +7301,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {
             if (isWall(loc54)) passability54 = 1000000;
@@ -7315,8 +7315,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {
             if (isWall(loc62)) passability62 = 1000000;
@@ -7329,22 +7329,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
             if (map74.isWall()) {
                 passability74 = 1000000;
                 localWall8 |= (1 << 6);
-                isDirt74 = 0;
+                //isDirt74 = 0;
             } else if (map74.isDirt()) {
                 //passability74 = 1000000;
                 passability74 = 1;
                 //passability74 = 0;
-                isDirt74 = 1;
+                //isDirt74 = 1;
             } else {
                 passability74 = 0;
-                isDirt74 = 0;
+                //isDirt74 = 0;
             }
         } else {
             map74 = null;
@@ -7352,22 +7352,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
             if (map78.isWall()) {
                 passability78 = 1000000;
                 localWall8 |= (1 << 2);
-                isDirt78 = 0;
+                //isDirt78 = 0;
             } else if (map78.isDirt()) {
                 //passability78 = 1000000;
                 passability78 = 1;
                 //passability78 = 0;
-                isDirt78 = 1;
+                //isDirt78 = 1;
             } else {
                 passability78 = 0;
-                isDirt78 = 0;
+                //isDirt78 = 0;
             }
         } else {
             map78 = null;
@@ -7378,22 +7378,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionSW() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -7401,8 +7401,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {
             if (isWall(loc31)) passability31 = 1000000;
@@ -7415,22 +7415,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
                 localWall4 |= (1 << 5);
-                isDirt39 = 0;
+                //isDirt39 = 0;
             } else if (map39.isDirt()) {
                 //passability39 = 1000000;
                 passability39 = 1;
                 //passability39 = 0;
-                isDirt39 = 1;
+                //isDirt39 = 1;
             } else {
                 passability39 = 0;
-                isDirt39 = 0;
+                //isDirt39 = 0;
             }
         } else {
             map39 = null;
@@ -7438,8 +7438,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {
             if (isWall(loc41)) passability41 = 1000000;
@@ -7452,22 +7452,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
                 localWall5 |= (1 << 4);
-                isDirt49 = 0;
+                //isDirt49 = 0;
             } else if (map49.isDirt()) {
                 //passability49 = 1000000;
                 passability49 = 1;
                 //passability49 = 0;
-                isDirt49 = 1;
+                //isDirt49 = 1;
             } else {
                 passability49 = 0;
-                isDirt49 = 0;
+                //isDirt49 = 0;
             }
         } else {
             map49 = null;
@@ -7475,8 +7475,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {
             if (isWall(loc30)) passability30 = 1000000;
@@ -7489,8 +7489,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {
             if (isWall(loc32)) passability32 = 1000000;
@@ -7503,22 +7503,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
                 localWall5 |= (1 << 5);
-                isDirt48 = 0;
+                //isDirt48 = 0;
             } else if (map48.isDirt()) {
                 //passability48 = 1000000;
                 passability48 = 1;
                 //passability48 = 0;
-                isDirt48 = 1;
+                //isDirt48 = 1;
             } else {
                 passability48 = 0;
-                isDirt48 = 0;
+                //isDirt48 = 0;
             }
         } else {
             map48 = null;
@@ -7526,8 +7526,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {
             if (isWall(loc50)) passability50 = 1000000;
@@ -7540,8 +7540,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {
             if (isWall(loc22)) passability22 = 1000000;
@@ -7554,22 +7554,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
                 localWall4 |= (1 << 6);
-                isDirt38 = 0;
+                //isDirt38 = 0;
             } else if (map38.isDirt()) {
                 //passability38 = 1000000;
                 passability38 = 1;
                 //passability38 = 0;
-                isDirt38 = 1;
+                //isDirt38 = 1;
             } else {
                 passability38 = 0;
-                isDirt38 = 0;
+                //isDirt38 = 0;
             }
         } else {
             map38 = null;
@@ -7577,8 +7577,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {
             if (isWall(loc42)) passability42 = 1000000;
@@ -7591,22 +7591,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
                 localWall6 |= (1 << 4);
-                isDirt58 = 0;
+                //isDirt58 = 0;
             } else if (map58.isDirt()) {
                 //passability58 = 1000000;
                 passability58 = 1;
                 //passability58 = 0;
-                isDirt58 = 1;
+                //isDirt58 = 1;
             } else {
                 passability58 = 0;
-                isDirt58 = 0;
+                //isDirt58 = 0;
             }
         } else {
             map58 = null;
@@ -7614,8 +7614,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {
             if (isWall(loc21)) passability21 = 1000000;
@@ -7628,8 +7628,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {
             if (isWall(loc23)) passability23 = 1000000;
@@ -7642,8 +7642,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {
             if (isWall(loc29)) passability29 = 1000000;
@@ -7656,8 +7656,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {
             if (isWall(loc33)) passability33 = 1000000;
@@ -7670,22 +7670,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
             if (map47.isWall()) {
                 passability47 = 1000000;
                 localWall5 |= (1 << 6);
-                isDirt47 = 0;
+                //isDirt47 = 0;
             } else if (map47.isDirt()) {
                 //passability47 = 1000000;
                 passability47 = 1;
                 //passability47 = 0;
-                isDirt47 = 1;
+                //isDirt47 = 1;
             } else {
                 passability47 = 0;
-                isDirt47 = 0;
+                //isDirt47 = 0;
             }
         } else {
             map47 = null;
@@ -7693,8 +7693,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {
             if (isWall(loc51)) passability51 = 1000000;
@@ -7707,22 +7707,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
             if (map57.isWall()) {
                 passability57 = 1000000;
                 localWall6 |= (1 << 5);
-                isDirt57 = 0;
+                //isDirt57 = 0;
             } else if (map57.isDirt()) {
                 //passability57 = 1000000;
                 passability57 = 1;
                 //passability57 = 0;
-                isDirt57 = 1;
+                //isDirt57 = 1;
             } else {
                 passability57 = 0;
-                isDirt57 = 0;
+                //isDirt57 = 0;
             }
         } else {
             map57 = null;
@@ -7730,8 +7730,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {
             if (isWall(loc59)) passability59 = 1000000;
@@ -7744,8 +7744,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {
             if (isWall(loc20)) passability20 = 1000000;
@@ -7758,8 +7758,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {
             if (isWall(loc24)) passability24 = 1000000;
@@ -7772,22 +7772,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
                 localWall6 |= (1 << 6);
-                isDirt56 = 0;
+                //isDirt56 = 0;
             } else if (map56.isDirt()) {
                 //passability56 = 1000000;
                 passability56 = 1;
                 //passability56 = 0;
-                isDirt56 = 1;
+                //isDirt56 = 1;
             } else {
                 passability56 = 0;
-                isDirt56 = 0;
+                //isDirt56 = 0;
             }
         } else {
             map56 = null;
@@ -7795,8 +7795,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {
             if (isWall(loc60)) passability60 = 1000000;
@@ -7809,8 +7809,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {
             if (isWall(loc13)) passability13 = 1000000;
@@ -7823,22 +7823,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
                 localWall4 |= (1 << 7);
-                isDirt37 = 0;
+                //isDirt37 = 0;
             } else if (map37.isDirt()) {
                 //passability37 = 1000000;
                 passability37 = 1;
                 //passability37 = 0;
-                isDirt37 = 1;
+                //isDirt37 = 1;
             } else {
                 passability37 = 0;
-                isDirt37 = 0;
+                //isDirt37 = 0;
             }
         } else {
             map37 = null;
@@ -7846,8 +7846,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {
             if (isWall(loc43)) passability43 = 1000000;
@@ -7860,22 +7860,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
                 localWall7 |= (1 << 4);
-                isDirt67 = 0;
+                //isDirt67 = 0;
             } else if (map67.isDirt()) {
                 //passability67 = 1000000;
                 passability67 = 1;
                 //passability67 = 0;
-                isDirt67 = 1;
+                //isDirt67 = 1;
             } else {
                 passability67 = 0;
-                isDirt67 = 0;
+                //isDirt67 = 0;
             }
         } else {
             map67 = null;
@@ -7883,8 +7883,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {
             if (isWall(loc12)) passability12 = 1000000;
@@ -7897,8 +7897,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {
             if (isWall(loc14)) passability14 = 1000000;
@@ -7911,8 +7911,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {
             if (isWall(loc28)) passability28 = 1000000;
@@ -7925,8 +7925,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {
             if (isWall(loc34)) passability34 = 1000000;
@@ -7939,22 +7939,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
             if (map46.isWall()) {
                 passability46 = 1000000;
                 localWall5 |= (1 << 7);
-                isDirt46 = 0;
+                //isDirt46 = 0;
             } else if (map46.isDirt()) {
                 //passability46 = 1000000;
                 passability46 = 1;
                 //passability46 = 0;
-                isDirt46 = 1;
+                //isDirt46 = 1;
             } else {
                 passability46 = 0;
-                isDirt46 = 0;
+                //isDirt46 = 0;
             }
         } else {
             map46 = null;
@@ -7962,8 +7962,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {
             if (isWall(loc52)) passability52 = 1000000;
@@ -7976,22 +7976,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {map66 = rc.senseMapInfo(loc66);
             if (map66.isWall()) {
                 passability66 = 1000000;
                 localWall7 |= (1 << 5);
-                isDirt66 = 0;
+                //isDirt66 = 0;
             } else if (map66.isDirt()) {
                 //passability66 = 1000000;
                 passability66 = 1;
                 //passability66 = 0;
-                isDirt66 = 1;
+                //isDirt66 = 1;
             } else {
                 passability66 = 0;
-                isDirt66 = 0;
+                //isDirt66 = 0;
             }
         } else {
             map66 = null;
@@ -7999,8 +7999,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {
             if (isWall(loc68)) passability68 = 1000000;
@@ -8013,8 +8013,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {
             if (isWall(loc11)) passability11 = 1000000;
@@ -8027,8 +8027,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {
             if (isWall(loc15)) passability15 = 1000000;
@@ -8041,8 +8041,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {
             if (isWall(loc19)) passability19 = 1000000;
@@ -8055,8 +8055,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {
             if (isWall(loc25)) passability25 = 1000000;
@@ -8069,22 +8069,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
             if (map55.isWall()) {
                 passability55 = 1000000;
                 localWall6 |= (1 << 7);
-                isDirt55 = 0;
+                //isDirt55 = 0;
             } else if (map55.isDirt()) {
                 //passability55 = 1000000;
                 passability55 = 1;
                 //passability55 = 0;
-                isDirt55 = 1;
+                //isDirt55 = 1;
             } else {
                 passability55 = 0;
-                isDirt55 = 0;
+                //isDirt55 = 0;
             }
         } else {
             map55 = null;
@@ -8092,8 +8092,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {
             if (isWall(loc61)) passability61 = 1000000;
@@ -8106,22 +8106,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
             if (map65.isWall()) {
                 passability65 = 1000000;
                 localWall7 |= (1 << 6);
-                isDirt65 = 0;
+                //isDirt65 = 0;
             } else if (map65.isDirt()) {
                 //passability65 = 1000000;
                 passability65 = 1;
                 //passability65 = 0;
-                isDirt65 = 1;
+                //isDirt65 = 1;
             } else {
                 passability65 = 0;
-                isDirt65 = 0;
+                //isDirt65 = 0;
             }
         } else {
             map65 = null;
@@ -8129,8 +8129,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {
             if (isWall(loc69)) passability69 = 1000000;
@@ -8143,8 +8143,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {
             if (isWall(loc4)) passability4 = 1000000;
@@ -8157,22 +8157,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
                 localWall4 |= (1 << 8);
-                isDirt36 = 0;
+                //isDirt36 = 0;
             } else if (map36.isDirt()) {
                 //passability36 = 1000000;
                 passability36 = 1;
                 //passability36 = 0;
-                isDirt36 = 1;
+                //isDirt36 = 1;
             } else {
                 passability36 = 0;
-                isDirt36 = 0;
+                //isDirt36 = 0;
             }
         } else {
             map36 = null;
@@ -8180,8 +8180,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {
             if (isWall(loc44)) passability44 = 1000000;
@@ -8194,22 +8194,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {map76 = rc.senseMapInfo(loc76);
             if (map76.isWall()) {
                 passability76 = 1000000;
                 localWall8 |= (1 << 4);
-                isDirt76 = 0;
+                //isDirt76 = 0;
             } else if (map76.isDirt()) {
                 //passability76 = 1000000;
                 passability76 = 1;
                 //passability76 = 0;
-                isDirt76 = 1;
+                //isDirt76 = 1;
             } else {
                 passability76 = 0;
-                isDirt76 = 0;
+                //isDirt76 = 0;
             }
         } else {
             map76 = null;
@@ -8217,8 +8217,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {
             if (isWall(loc3)) passability3 = 1000000;
@@ -8231,8 +8231,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {
             if (isWall(loc5)) passability5 = 1000000;
@@ -8245,8 +8245,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {
             if (isWall(loc27)) passability27 = 1000000;
@@ -8259,8 +8259,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {
             if (isWall(loc35)) passability35 = 1000000;
@@ -8273,22 +8273,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
             if (map45.isWall()) {
                 passability45 = 1000000;
                 localWall5 |= (1 << 8);
-                isDirt45 = 0;
+                //isDirt45 = 0;
             } else if (map45.isDirt()) {
                 //passability45 = 1000000;
                 passability45 = 1;
                 //passability45 = 0;
-                isDirt45 = 1;
+                //isDirt45 = 1;
             } else {
                 passability45 = 0;
-                isDirt45 = 0;
+                //isDirt45 = 0;
             }
         } else {
             map45 = null;
@@ -8296,8 +8296,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {
             if (isWall(loc53)) passability53 = 1000000;
@@ -8310,22 +8310,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
             if (map75.isWall()) {
                 passability75 = 1000000;
                 localWall8 |= (1 << 5);
-                isDirt75 = 0;
+                //isDirt75 = 0;
             } else if (map75.isDirt()) {
                 //passability75 = 1000000;
                 passability75 = 1;
                 //passability75 = 0;
-                isDirt75 = 1;
+                //isDirt75 = 1;
             } else {
                 passability75 = 0;
-                isDirt75 = 0;
+                //isDirt75 = 0;
             }
         } else {
             map75 = null;
@@ -8333,8 +8333,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {
             if (isWall(loc77)) passability77 = 1000000;
@@ -8347,8 +8347,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {
             if (isWall(loc10)) passability10 = 1000000;
@@ -8361,8 +8361,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {
             if (isWall(loc16)) passability16 = 1000000;
@@ -8375,22 +8375,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
                 localWall7 |= (1 << 7);
-                isDirt64 = 0;
+                //isDirt64 = 0;
             } else if (map64.isDirt()) {
                 //passability64 = 1000000;
                 passability64 = 1;
                 //passability64 = 0;
-                isDirt64 = 1;
+                //isDirt64 = 1;
             } else {
                 passability64 = 0;
-                isDirt64 = 0;
+                //isDirt64 = 0;
             }
         } else {
             map64 = null;
@@ -8398,8 +8398,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {
             if (isWall(loc70)) passability70 = 1000000;
@@ -8412,8 +8412,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {
             if (isWall(loc2)) passability2 = 1000000;
@@ -8426,8 +8426,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {
             if (isWall(loc6)) passability6 = 1000000;
@@ -8440,8 +8440,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {
             if (isWall(loc18)) passability18 = 1000000;
@@ -8454,8 +8454,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {
             if (isWall(loc26)) passability26 = 1000000;
@@ -8468,22 +8468,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {map54 = rc.senseMapInfo(loc54);
             if (map54.isWall()) {
                 passability54 = 1000000;
                 localWall6 |= (1 << 8);
-                isDirt54 = 0;
+                //isDirt54 = 0;
             } else if (map54.isDirt()) {
                 //passability54 = 1000000;
                 passability54 = 1;
                 //passability54 = 0;
-                isDirt54 = 1;
+                //isDirt54 = 1;
             } else {
                 passability54 = 0;
-                isDirt54 = 0;
+                //isDirt54 = 0;
             }
         } else {
             map54 = null;
@@ -8491,8 +8491,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {
             if (isWall(loc62)) passability62 = 1000000;
@@ -8505,22 +8505,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
             if (map74.isWall()) {
                 passability74 = 1000000;
                 localWall8 |= (1 << 6);
-                isDirt74 = 0;
+                //isDirt74 = 0;
             } else if (map74.isDirt()) {
                 //passability74 = 1000000;
                 passability74 = 1;
                 //passability74 = 0;
-                isDirt74 = 1;
+                //isDirt74 = 1;
             } else {
                 passability74 = 0;
-                isDirt74 = 0;
+                //isDirt74 = 0;
             }
         } else {
             map74 = null;
@@ -8528,8 +8528,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {
             if (isWall(loc78)) passability78 = 1000000;
@@ -8545,22 +8545,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionW() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -8568,8 +8568,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {
             if (isWall(loc31)) passability31 = 1000000;
@@ -8582,22 +8582,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
                 localWall4 |= (1 << 5);
-                isDirt39 = 0;
+                //isDirt39 = 0;
             } else if (map39.isDirt()) {
                 //passability39 = 1000000;
                 passability39 = 1;
                 //passability39 = 0;
-                isDirt39 = 1;
+                //isDirt39 = 1;
             } else {
                 passability39 = 0;
-                isDirt39 = 0;
+                //isDirt39 = 0;
             }
         } else {
             map39 = null;
@@ -8605,8 +8605,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {
             if (isWall(loc41)) passability41 = 1000000;
@@ -8619,8 +8619,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {
             if (isWall(loc49)) passability49 = 1000000;
@@ -8633,22 +8633,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
                 localWall3 |= (1 << 5);
-                isDirt30 = 0;
+                //isDirt30 = 0;
             } else if (map30.isDirt()) {
                 //passability30 = 1000000;
                 passability30 = 1;
                 //passability30 = 0;
-                isDirt30 = 1;
+                //isDirt30 = 1;
             } else {
                 passability30 = 0;
-                isDirt30 = 0;
+                //isDirt30 = 0;
             }
         } else {
             map30 = null;
@@ -8656,8 +8656,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {
             if (isWall(loc32)) passability32 = 1000000;
@@ -8670,22 +8670,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
                 localWall5 |= (1 << 5);
-                isDirt48 = 0;
+                //isDirt48 = 0;
             } else if (map48.isDirt()) {
                 //passability48 = 1000000;
                 passability48 = 1;
                 //passability48 = 0;
-                isDirt48 = 1;
+                //isDirt48 = 1;
             } else {
                 passability48 = 0;
-                isDirt48 = 0;
+                //isDirt48 = 0;
             }
         } else {
             map48 = null;
@@ -8693,8 +8693,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {
             if (isWall(loc50)) passability50 = 1000000;
@@ -8707,8 +8707,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {
             if (isWall(loc22)) passability22 = 1000000;
@@ -8721,22 +8721,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
                 localWall4 |= (1 << 6);
-                isDirt38 = 0;
+                //isDirt38 = 0;
             } else if (map38.isDirt()) {
                 //passability38 = 1000000;
                 passability38 = 1;
                 //passability38 = 0;
-                isDirt38 = 1;
+                //isDirt38 = 1;
             } else {
                 passability38 = 0;
-                isDirt38 = 0;
+                //isDirt38 = 0;
             }
         } else {
             map38 = null;
@@ -8744,8 +8744,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {
             if (isWall(loc42)) passability42 = 1000000;
@@ -8758,8 +8758,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {
             if (isWall(loc58)) passability58 = 1000000;
@@ -8772,8 +8772,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {
             if (isWall(loc21)) passability21 = 1000000;
@@ -8786,8 +8786,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {
             if (isWall(loc23)) passability23 = 1000000;
@@ -8800,22 +8800,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
             if (map29.isWall()) {
                 passability29 = 1000000;
                 localWall3 |= (1 << 6);
-                isDirt29 = 0;
+                //isDirt29 = 0;
             } else if (map29.isDirt()) {
                 //passability29 = 1000000;
                 passability29 = 1;
                 //passability29 = 0;
-                isDirt29 = 1;
+                //isDirt29 = 1;
             } else {
                 passability29 = 0;
-                isDirt29 = 0;
+                //isDirt29 = 0;
             }
         } else {
             map29 = null;
@@ -8823,8 +8823,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {
             if (isWall(loc33)) passability33 = 1000000;
@@ -8837,22 +8837,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
             if (map47.isWall()) {
                 passability47 = 1000000;
                 localWall5 |= (1 << 6);
-                isDirt47 = 0;
+                //isDirt47 = 0;
             } else if (map47.isDirt()) {
                 //passability47 = 1000000;
                 passability47 = 1;
                 //passability47 = 0;
-                isDirt47 = 1;
+                //isDirt47 = 1;
             } else {
                 passability47 = 0;
-                isDirt47 = 0;
+                //isDirt47 = 0;
             }
         } else {
             map47 = null;
@@ -8860,8 +8860,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {
             if (isWall(loc51)) passability51 = 1000000;
@@ -8874,8 +8874,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {
             if (isWall(loc57)) passability57 = 1000000;
@@ -8888,8 +8888,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {
             if (isWall(loc59)) passability59 = 1000000;
@@ -8902,22 +8902,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {map20 = rc.senseMapInfo(loc20);
             if (map20.isWall()) {
                 passability20 = 1000000;
                 localWall2 |= (1 << 6);
-                isDirt20 = 0;
+                //isDirt20 = 0;
             } else if (map20.isDirt()) {
                 //passability20 = 1000000;
                 passability20 = 1;
                 //passability20 = 0;
-                isDirt20 = 1;
+                //isDirt20 = 1;
             } else {
                 passability20 = 0;
-                isDirt20 = 0;
+                //isDirt20 = 0;
             }
         } else {
             map20 = null;
@@ -8925,8 +8925,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {
             if (isWall(loc24)) passability24 = 1000000;
@@ -8939,22 +8939,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
                 localWall6 |= (1 << 6);
-                isDirt56 = 0;
+                //isDirt56 = 0;
             } else if (map56.isDirt()) {
                 //passability56 = 1000000;
                 passability56 = 1;
                 //passability56 = 0;
-                isDirt56 = 1;
+                //isDirt56 = 1;
             } else {
                 passability56 = 0;
-                isDirt56 = 0;
+                //isDirt56 = 0;
             }
         } else {
             map56 = null;
@@ -8962,8 +8962,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {
             if (isWall(loc60)) passability60 = 1000000;
@@ -8976,8 +8976,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {
             if (isWall(loc13)) passability13 = 1000000;
@@ -8990,22 +8990,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
                 localWall4 |= (1 << 7);
-                isDirt37 = 0;
+                //isDirt37 = 0;
             } else if (map37.isDirt()) {
                 //passability37 = 1000000;
                 passability37 = 1;
                 //passability37 = 0;
-                isDirt37 = 1;
+                //isDirt37 = 1;
             } else {
                 passability37 = 0;
-                isDirt37 = 0;
+                //isDirt37 = 0;
             }
         } else {
             map37 = null;
@@ -9013,8 +9013,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {
             if (isWall(loc43)) passability43 = 1000000;
@@ -9027,8 +9027,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {
             if (isWall(loc67)) passability67 = 1000000;
@@ -9041,8 +9041,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {
             if (isWall(loc12)) passability12 = 1000000;
@@ -9055,8 +9055,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {
             if (isWall(loc14)) passability14 = 1000000;
@@ -9069,22 +9069,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
             if (map28.isWall()) {
                 passability28 = 1000000;
                 localWall3 |= (1 << 7);
-                isDirt28 = 0;
+                //isDirt28 = 0;
             } else if (map28.isDirt()) {
                 //passability28 = 1000000;
                 passability28 = 1;
                 //passability28 = 0;
-                isDirt28 = 1;
+                //isDirt28 = 1;
             } else {
                 passability28 = 0;
-                isDirt28 = 0;
+                //isDirt28 = 0;
             }
         } else {
             map28 = null;
@@ -9092,8 +9092,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {
             if (isWall(loc34)) passability34 = 1000000;
@@ -9106,22 +9106,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
             if (map46.isWall()) {
                 passability46 = 1000000;
                 localWall5 |= (1 << 7);
-                isDirt46 = 0;
+                //isDirt46 = 0;
             } else if (map46.isDirt()) {
                 //passability46 = 1000000;
                 passability46 = 1;
                 //passability46 = 0;
-                isDirt46 = 1;
+                //isDirt46 = 1;
             } else {
                 passability46 = 0;
-                isDirt46 = 0;
+                //isDirt46 = 0;
             }
         } else {
             map46 = null;
@@ -9129,8 +9129,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {
             if (isWall(loc52)) passability52 = 1000000;
@@ -9143,8 +9143,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {
             if (isWall(loc66)) passability66 = 1000000;
@@ -9157,8 +9157,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {
             if (isWall(loc68)) passability68 = 1000000;
@@ -9171,8 +9171,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {
             if (isWall(loc11)) passability11 = 1000000;
@@ -9185,8 +9185,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {
             if (isWall(loc15)) passability15 = 1000000;
@@ -9199,22 +9199,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
             if (map19.isWall()) {
                 passability19 = 1000000;
                 localWall2 |= (1 << 7);
-                isDirt19 = 0;
+                //isDirt19 = 0;
             } else if (map19.isDirt()) {
                 //passability19 = 1000000;
                 passability19 = 1;
                 //passability19 = 0;
-                isDirt19 = 1;
+                //isDirt19 = 1;
             } else {
                 passability19 = 0;
-                isDirt19 = 0;
+                //isDirt19 = 0;
             }
         } else {
             map19 = null;
@@ -9222,8 +9222,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {
             if (isWall(loc25)) passability25 = 1000000;
@@ -9236,22 +9236,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
             if (map55.isWall()) {
                 passability55 = 1000000;
                 localWall6 |= (1 << 7);
-                isDirt55 = 0;
+                //isDirt55 = 0;
             } else if (map55.isDirt()) {
                 //passability55 = 1000000;
                 passability55 = 1;
                 //passability55 = 0;
-                isDirt55 = 1;
+                //isDirt55 = 1;
             } else {
                 passability55 = 0;
-                isDirt55 = 0;
+                //isDirt55 = 0;
             }
         } else {
             map55 = null;
@@ -9259,8 +9259,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {
             if (isWall(loc61)) passability61 = 1000000;
@@ -9273,8 +9273,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {
             if (isWall(loc65)) passability65 = 1000000;
@@ -9287,8 +9287,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {
             if (isWall(loc69)) passability69 = 1000000;
@@ -9301,8 +9301,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {
             if (isWall(loc4)) passability4 = 1000000;
@@ -9315,22 +9315,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
                 localWall4 |= (1 << 8);
-                isDirt36 = 0;
+                //isDirt36 = 0;
             } else if (map36.isDirt()) {
                 //passability36 = 1000000;
                 passability36 = 1;
                 //passability36 = 0;
-                isDirt36 = 1;
+                //isDirt36 = 1;
             } else {
                 passability36 = 0;
-                isDirt36 = 0;
+                //isDirt36 = 0;
             }
         } else {
             map36 = null;
@@ -9338,8 +9338,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {
             if (isWall(loc44)) passability44 = 1000000;
@@ -9352,8 +9352,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {
             if (isWall(loc76)) passability76 = 1000000;
@@ -9366,8 +9366,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {
             if (isWall(loc3)) passability3 = 1000000;
@@ -9380,8 +9380,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {
             if (isWall(loc5)) passability5 = 1000000;
@@ -9394,22 +9394,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
             if (map27.isWall()) {
                 passability27 = 1000000;
                 localWall3 |= (1 << 8);
-                isDirt27 = 0;
+                //isDirt27 = 0;
             } else if (map27.isDirt()) {
                 //passability27 = 1000000;
                 passability27 = 1;
                 //passability27 = 0;
-                isDirt27 = 1;
+                //isDirt27 = 1;
             } else {
                 passability27 = 0;
-                isDirt27 = 0;
+                //isDirt27 = 0;
             }
         } else {
             map27 = null;
@@ -9417,8 +9417,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {
             if (isWall(loc35)) passability35 = 1000000;
@@ -9431,22 +9431,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
             if (map45.isWall()) {
                 passability45 = 1000000;
                 localWall5 |= (1 << 8);
-                isDirt45 = 0;
+                //isDirt45 = 0;
             } else if (map45.isDirt()) {
                 //passability45 = 1000000;
                 passability45 = 1;
                 //passability45 = 0;
-                isDirt45 = 1;
+                //isDirt45 = 1;
             } else {
                 passability45 = 0;
-                isDirt45 = 0;
+                //isDirt45 = 0;
             }
         } else {
             map45 = null;
@@ -9454,8 +9454,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {
             if (isWall(loc53)) passability53 = 1000000;
@@ -9468,8 +9468,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {
             if (isWall(loc75)) passability75 = 1000000;
@@ -9482,8 +9482,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {
             if (isWall(loc77)) passability77 = 1000000;
@@ -9496,22 +9496,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {map10 = rc.senseMapInfo(loc10);
             if (map10.isWall()) {
                 passability10 = 1000000;
                 localWall1 |= (1 << 7);
-                isDirt10 = 0;
+                //isDirt10 = 0;
             } else if (map10.isDirt()) {
                 //passability10 = 1000000;
                 passability10 = 1;
                 //passability10 = 0;
-                isDirt10 = 1;
+                //isDirt10 = 1;
             } else {
                 passability10 = 0;
-                isDirt10 = 0;
+                //isDirt10 = 0;
             }
         } else {
             map10 = null;
@@ -9519,8 +9519,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {
             if (isWall(loc16)) passability16 = 1000000;
@@ -9533,22 +9533,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
                 localWall7 |= (1 << 7);
-                isDirt64 = 0;
+                //isDirt64 = 0;
             } else if (map64.isDirt()) {
                 //passability64 = 1000000;
                 passability64 = 1;
                 //passability64 = 0;
-                isDirt64 = 1;
+                //isDirt64 = 1;
             } else {
                 passability64 = 0;
-                isDirt64 = 0;
+                //isDirt64 = 0;
             }
         } else {
             map64 = null;
@@ -9556,8 +9556,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {
             if (isWall(loc70)) passability70 = 1000000;
@@ -9570,8 +9570,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {
             if (isWall(loc2)) passability2 = 1000000;
@@ -9584,8 +9584,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {
             if (isWall(loc6)) passability6 = 1000000;
@@ -9598,22 +9598,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
             if (map18.isWall()) {
                 passability18 = 1000000;
                 localWall2 |= (1 << 8);
-                isDirt18 = 0;
+                //isDirt18 = 0;
             } else if (map18.isDirt()) {
                 //passability18 = 1000000;
                 passability18 = 1;
                 //passability18 = 0;
-                isDirt18 = 1;
+                //isDirt18 = 1;
             } else {
                 passability18 = 0;
-                isDirt18 = 0;
+                //isDirt18 = 0;
             }
         } else {
             map18 = null;
@@ -9621,8 +9621,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {
             if (isWall(loc26)) passability26 = 1000000;
@@ -9635,22 +9635,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {map54 = rc.senseMapInfo(loc54);
             if (map54.isWall()) {
                 passability54 = 1000000;
                 localWall6 |= (1 << 8);
-                isDirt54 = 0;
+                //isDirt54 = 0;
             } else if (map54.isDirt()) {
                 //passability54 = 1000000;
                 passability54 = 1;
                 //passability54 = 0;
-                isDirt54 = 1;
+                //isDirt54 = 1;
             } else {
                 passability54 = 0;
-                isDirt54 = 0;
+                //isDirt54 = 0;
             }
         } else {
             map54 = null;
@@ -9658,8 +9658,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {
             if (isWall(loc62)) passability62 = 1000000;
@@ -9672,8 +9672,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {
             if (isWall(loc74)) passability74 = 1000000;
@@ -9686,8 +9686,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {
             if (isWall(loc78)) passability78 = 1000000;
@@ -9703,22 +9703,22 @@ public class BabyVision extends BaseRobot {
     
     private static void updateGlobalVisionNW() throws GameActionException {
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -9726,22 +9726,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
                 localWall3 |= (1 << 4);
-                isDirt31 = 0;
+                //isDirt31 = 0;
             } else if (map31.isDirt()) {
                 //passability31 = 1000000;
                 passability31 = 1;
                 //passability31 = 0;
-                isDirt31 = 1;
+                //isDirt31 = 1;
             } else {
                 passability31 = 0;
-                isDirt31 = 0;
+                //isDirt31 = 0;
             }
         } else {
             map31 = null;
@@ -9749,22 +9749,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
                 localWall4 |= (1 << 5);
-                isDirt39 = 0;
+                //isDirt39 = 0;
             } else if (map39.isDirt()) {
                 //passability39 = 1000000;
                 passability39 = 1;
                 //passability39 = 0;
-                isDirt39 = 1;
+                //isDirt39 = 1;
             } else {
                 passability39 = 0;
-                isDirt39 = 0;
+                //isDirt39 = 0;
             }
         } else {
             map39 = null;
@@ -9772,8 +9772,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc41)) {
             if (isWall(loc41)) passability41 = 1000000;
@@ -9786,8 +9786,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc49)) {
             if (isWall(loc49)) passability49 = 1000000;
@@ -9800,22 +9800,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
                 localWall3 |= (1 << 5);
-                isDirt30 = 0;
+                //isDirt30 = 0;
             } else if (map30.isDirt()) {
                 //passability30 = 1000000;
                 passability30 = 1;
                 //passability30 = 0;
-                isDirt30 = 1;
+                //isDirt30 = 1;
             } else {
                 passability30 = 0;
-                isDirt30 = 0;
+                //isDirt30 = 0;
             }
         } else {
             map30 = null;
@@ -9823,8 +9823,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value32 = 0;
-        dir32 = null;
+        //value32 = 0;
+        //dir32 = null;
         loc32 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc32)) {
             if (isWall(loc32)) passability32 = 1000000;
@@ -9837,8 +9837,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc48)) {
             if (isWall(loc48)) passability48 = 1000000;
@@ -9851,8 +9851,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc50)) {
             if (isWall(loc50)) passability50 = 1000000;
@@ -9865,22 +9865,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value22 = 0;
-        dir22 = null;
+        //value22 = 0;
+        //dir22 = null;
         loc22 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc22)) {map22 = rc.senseMapInfo(loc22);
             if (map22.isWall()) {
                 passability22 = 1000000;
                 localWall2 |= (1 << 4);
-                isDirt22 = 0;
+                //isDirt22 = 0;
             } else if (map22.isDirt()) {
                 //passability22 = 1000000;
                 passability22 = 1;
                 //passability22 = 0;
-                isDirt22 = 1;
+                //isDirt22 = 1;
             } else {
                 passability22 = 0;
-                isDirt22 = 0;
+                //isDirt22 = 0;
             }
         } else {
             map22 = null;
@@ -9888,22 +9888,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
                 localWall4 |= (1 << 6);
-                isDirt38 = 0;
+                //isDirt38 = 0;
             } else if (map38.isDirt()) {
                 //passability38 = 1000000;
                 passability38 = 1;
                 //passability38 = 0;
-                isDirt38 = 1;
+                //isDirt38 = 1;
             } else {
                 passability38 = 0;
-                isDirt38 = 0;
+                //isDirt38 = 0;
             }
         } else {
             map38 = null;
@@ -9911,8 +9911,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc42)) {
             if (isWall(loc42)) passability42 = 1000000;
@@ -9925,8 +9925,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc58)) {
             if (isWall(loc58)) passability58 = 1000000;
@@ -9939,22 +9939,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value21 = 0;
-        dir21 = null;
+        //value21 = 0;
+        //dir21 = null;
         loc21 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc21)) {map21 = rc.senseMapInfo(loc21);
             if (map21.isWall()) {
                 passability21 = 1000000;
                 localWall2 |= (1 << 5);
-                isDirt21 = 0;
+                //isDirt21 = 0;
             } else if (map21.isDirt()) {
                 //passability21 = 1000000;
                 passability21 = 1;
                 //passability21 = 0;
-                isDirt21 = 1;
+                //isDirt21 = 1;
             } else {
                 passability21 = 0;
-                isDirt21 = 0;
+                //isDirt21 = 0;
             }
         } else {
             map21 = null;
@@ -9962,8 +9962,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc23)) {
             if (isWall(loc23)) passability23 = 1000000;
@@ -9976,22 +9976,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
             if (map29.isWall()) {
                 passability29 = 1000000;
                 localWall3 |= (1 << 6);
-                isDirt29 = 0;
+                //isDirt29 = 0;
             } else if (map29.isDirt()) {
                 //passability29 = 1000000;
                 passability29 = 1;
                 //passability29 = 0;
-                isDirt29 = 1;
+                //isDirt29 = 1;
             } else {
                 passability29 = 0;
-                isDirt29 = 0;
+                //isDirt29 = 0;
             }
         } else {
             map29 = null;
@@ -9999,8 +9999,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value33 = 0;
-        dir33 = null;
+        //value33 = 0;
+        //dir33 = null;
         loc33 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc33)) {
             if (isWall(loc33)) passability33 = 1000000;
@@ -10013,8 +10013,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc47)) {
             if (isWall(loc47)) passability47 = 1000000;
@@ -10027,8 +10027,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc51)) {
             if (isWall(loc51)) passability51 = 1000000;
@@ -10041,8 +10041,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc57)) {
             if (isWall(loc57)) passability57 = 1000000;
@@ -10055,8 +10055,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc59)) {
             if (isWall(loc59)) passability59 = 1000000;
@@ -10069,22 +10069,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value20 = 0;
-        dir20 = null;
+        //value20 = 0;
+        //dir20 = null;
         loc20 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc20)) {map20 = rc.senseMapInfo(loc20);
             if (map20.isWall()) {
                 passability20 = 1000000;
                 localWall2 |= (1 << 6);
-                isDirt20 = 0;
+                //isDirt20 = 0;
             } else if (map20.isDirt()) {
                 //passability20 = 1000000;
                 passability20 = 1;
                 //passability20 = 0;
-                isDirt20 = 1;
+                //isDirt20 = 1;
             } else {
                 passability20 = 0;
-                isDirt20 = 0;
+                //isDirt20 = 0;
             }
         } else {
             map20 = null;
@@ -10092,8 +10092,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc24)) {
             if (isWall(loc24)) passability24 = 1000000;
@@ -10106,8 +10106,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc56)) {
             if (isWall(loc56)) passability56 = 1000000;
@@ -10120,8 +10120,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc60)) {
             if (isWall(loc60)) passability60 = 1000000;
@@ -10134,22 +10134,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
                 localWall1 |= (1 << 4);
-                isDirt13 = 0;
+                //isDirt13 = 0;
             } else if (map13.isDirt()) {
                 //passability13 = 1000000;
                 passability13 = 1;
                 //passability13 = 0;
-                isDirt13 = 1;
+                //isDirt13 = 1;
             } else {
                 passability13 = 0;
-                isDirt13 = 0;
+                //isDirt13 = 0;
             }
         } else {
             map13 = null;
@@ -10157,22 +10157,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
                 localWall4 |= (1 << 7);
-                isDirt37 = 0;
+                //isDirt37 = 0;
             } else if (map37.isDirt()) {
                 //passability37 = 1000000;
                 passability37 = 1;
                 //passability37 = 0;
-                isDirt37 = 1;
+                //isDirt37 = 1;
             } else {
                 passability37 = 0;
-                isDirt37 = 0;
+                //isDirt37 = 0;
             }
         } else {
             map37 = null;
@@ -10180,8 +10180,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value43 = 0;
-        dir43 = null;
+        //value43 = 0;
+        //dir43 = null;
         loc43 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc43)) {
             if (isWall(loc43)) passability43 = 1000000;
@@ -10194,8 +10194,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc67)) {
             if (isWall(loc67)) passability67 = 1000000;
@@ -10208,22 +10208,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value12 = 0;
-        dir12 = null;
+        //value12 = 0;
+        //dir12 = null;
         loc12 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc12)) {map12 = rc.senseMapInfo(loc12);
             if (map12.isWall()) {
                 passability12 = 1000000;
                 localWall1 |= (1 << 5);
-                isDirt12 = 0;
+                //isDirt12 = 0;
             } else if (map12.isDirt()) {
                 //passability12 = 1000000;
                 passability12 = 1;
                 //passability12 = 0;
-                isDirt12 = 1;
+                //isDirt12 = 1;
             } else {
                 passability12 = 0;
-                isDirt12 = 0;
+                //isDirt12 = 0;
             }
         } else {
             map12 = null;
@@ -10231,8 +10231,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc14)) {
             if (isWall(loc14)) passability14 = 1000000;
@@ -10245,22 +10245,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
             if (map28.isWall()) {
                 passability28 = 1000000;
                 localWall3 |= (1 << 7);
-                isDirt28 = 0;
+                //isDirt28 = 0;
             } else if (map28.isDirt()) {
                 //passability28 = 1000000;
                 passability28 = 1;
                 //passability28 = 0;
-                isDirt28 = 1;
+                //isDirt28 = 1;
             } else {
                 passability28 = 0;
-                isDirt28 = 0;
+                //isDirt28 = 0;
             }
         } else {
             map28 = null;
@@ -10268,8 +10268,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc34)) {
             if (isWall(loc34)) passability34 = 1000000;
@@ -10282,8 +10282,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc46)) {
             if (isWall(loc46)) passability46 = 1000000;
@@ -10296,8 +10296,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc52)) {
             if (isWall(loc52)) passability52 = 1000000;
@@ -10310,8 +10310,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value66 = 0;
-        dir66 = null;
+        //value66 = 0;
+        //dir66 = null;
         loc66 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc66)) {
             if (isWall(loc66)) passability66 = 1000000;
@@ -10324,8 +10324,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc68)) {
             if (isWall(loc68)) passability68 = 1000000;
@@ -10338,22 +10338,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value11 = 0;
-        dir11 = null;
+        //value11 = 0;
+        //dir11 = null;
         loc11 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc11)) {map11 = rc.senseMapInfo(loc11);
             if (map11.isWall()) {
                 passability11 = 1000000;
                 localWall1 |= (1 << 6);
-                isDirt11 = 0;
+                //isDirt11 = 0;
             } else if (map11.isDirt()) {
                 //passability11 = 1000000;
                 passability11 = 1;
                 //passability11 = 0;
-                isDirt11 = 1;
+                //isDirt11 = 1;
             } else {
                 passability11 = 0;
-                isDirt11 = 0;
+                //isDirt11 = 0;
             }
         } else {
             map11 = null;
@@ -10361,8 +10361,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc15)) {
             if (isWall(loc15)) passability15 = 1000000;
@@ -10375,22 +10375,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
             if (map19.isWall()) {
                 passability19 = 1000000;
                 localWall2 |= (1 << 7);
-                isDirt19 = 0;
+                //isDirt19 = 0;
             } else if (map19.isDirt()) {
                 //passability19 = 1000000;
                 passability19 = 1;
                 //passability19 = 0;
-                isDirt19 = 1;
+                //isDirt19 = 1;
             } else {
                 passability19 = 0;
-                isDirt19 = 0;
+                //isDirt19 = 0;
             }
         } else {
             map19 = null;
@@ -10398,8 +10398,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc25)) {
             if (isWall(loc25)) passability25 = 1000000;
@@ -10412,8 +10412,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc55)) {
             if (isWall(loc55)) passability55 = 1000000;
@@ -10426,8 +10426,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc61)) {
             if (isWall(loc61)) passability61 = 1000000;
@@ -10440,8 +10440,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc65)) {
             if (isWall(loc65)) passability65 = 1000000;
@@ -10454,8 +10454,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc69)) {
             if (isWall(loc69)) passability69 = 1000000;
@@ -10468,22 +10468,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value4 = 0;
-        dir4 = null;
+        //value4 = 0;
+        //dir4 = null;
         loc4 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc4)) {map4 = rc.senseMapInfo(loc4);
             if (map4.isWall()) {
                 passability4 = 1000000;
                 localWall0 |= (1 << 4);
-                isDirt4 = 0;
+                //isDirt4 = 0;
             } else if (map4.isDirt()) {
                 //passability4 = 1000000;
                 passability4 = 1;
                 //passability4 = 0;
-                isDirt4 = 1;
+                //isDirt4 = 1;
             } else {
                 passability4 = 0;
-                isDirt4 = 0;
+                //isDirt4 = 0;
             }
         } else {
             map4 = null;
@@ -10491,22 +10491,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
                 localWall4 |= (1 << 8);
-                isDirt36 = 0;
+                //isDirt36 = 0;
             } else if (map36.isDirt()) {
                 //passability36 = 1000000;
                 passability36 = 1;
                 //passability36 = 0;
-                isDirt36 = 1;
+                //isDirt36 = 1;
             } else {
                 passability36 = 0;
-                isDirt36 = 0;
+                //isDirt36 = 0;
             }
         } else {
             map36 = null;
@@ -10514,8 +10514,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value44 = 0;
-        dir44 = null;
+        //value44 = 0;
+        //dir44 = null;
         loc44 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc44)) {
             if (isWall(loc44)) passability44 = 1000000;
@@ -10528,8 +10528,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value76 = 0;
-        dir76 = null;
+        //value76 = 0;
+        //dir76 = null;
         loc76 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc76)) {
             if (isWall(loc76)) passability76 = 1000000;
@@ -10542,22 +10542,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value3 = 0;
-        dir3 = null;
+        //value3 = 0;
+        //dir3 = null;
         loc3 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc3)) {map3 = rc.senseMapInfo(loc3);
             if (map3.isWall()) {
                 passability3 = 1000000;
                 localWall0 |= (1 << 5);
-                isDirt3 = 0;
+                //isDirt3 = 0;
             } else if (map3.isDirt()) {
                 //passability3 = 1000000;
                 passability3 = 1;
                 //passability3 = 0;
-                isDirt3 = 1;
+                //isDirt3 = 1;
             } else {
                 passability3 = 0;
-                isDirt3 = 0;
+                //isDirt3 = 0;
             }
         } else {
             map3 = null;
@@ -10565,8 +10565,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc5)) {
             if (isWall(loc5)) passability5 = 1000000;
@@ -10579,22 +10579,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
             if (map27.isWall()) {
                 passability27 = 1000000;
                 localWall3 |= (1 << 8);
-                isDirt27 = 0;
+                //isDirt27 = 0;
             } else if (map27.isDirt()) {
                 //passability27 = 1000000;
                 passability27 = 1;
                 //passability27 = 0;
-                isDirt27 = 1;
+                //isDirt27 = 1;
             } else {
                 passability27 = 0;
-                isDirt27 = 0;
+                //isDirt27 = 0;
             }
         } else {
             map27 = null;
@@ -10602,8 +10602,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc35)) {
             if (isWall(loc35)) passability35 = 1000000;
@@ -10616,8 +10616,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc45)) {
             if (isWall(loc45)) passability45 = 1000000;
@@ -10630,8 +10630,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc53)) {
             if (isWall(loc53)) passability53 = 1000000;
@@ -10644,8 +10644,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc75)) {
             if (isWall(loc75)) passability75 = 1000000;
@@ -10658,8 +10658,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value77 = 0;
-        dir77 = null;
+        //value77 = 0;
+        //dir77 = null;
         loc77 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc77)) {
             if (isWall(loc77)) passability77 = 1000000;
@@ -10672,22 +10672,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value10 = 0;
-        dir10 = null;
+        //value10 = 0;
+        //dir10 = null;
         loc10 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc10)) {map10 = rc.senseMapInfo(loc10);
             if (map10.isWall()) {
                 passability10 = 1000000;
                 localWall1 |= (1 << 7);
-                isDirt10 = 0;
+                //isDirt10 = 0;
             } else if (map10.isDirt()) {
                 //passability10 = 1000000;
                 passability10 = 1;
                 //passability10 = 0;
-                isDirt10 = 1;
+                //isDirt10 = 1;
             } else {
                 passability10 = 0;
-                isDirt10 = 0;
+                //isDirt10 = 0;
             }
         } else {
             map10 = null;
@@ -10695,8 +10695,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc16)) {
             if (isWall(loc16)) passability16 = 1000000;
@@ -10709,8 +10709,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc64)) {
             if (isWall(loc64)) passability64 = 1000000;
@@ -10723,8 +10723,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc70)) {
             if (isWall(loc70)) passability70 = 1000000;
@@ -10737,22 +10737,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value2 = 0;
-        dir2 = null;
+        //value2 = 0;
+        //dir2 = null;
         loc2 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc2)) {map2 = rc.senseMapInfo(loc2);
             if (map2.isWall()) {
                 passability2 = 1000000;
                 localWall0 |= (1 << 6);
-                isDirt2 = 0;
+                //isDirt2 = 0;
             } else if (map2.isDirt()) {
                 //passability2 = 1000000;
                 passability2 = 1;
                 //passability2 = 0;
-                isDirt2 = 1;
+                //isDirt2 = 1;
             } else {
                 passability2 = 0;
-                isDirt2 = 0;
+                //isDirt2 = 0;
             }
         } else {
             map2 = null;
@@ -10760,8 +10760,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value6 = 0;
-        dir6 = null;
+        //value6 = 0;
+        //dir6 = null;
         loc6 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc6)) {
             if (isWall(loc6)) passability6 = 1000000;
@@ -10774,22 +10774,22 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
             if (map18.isWall()) {
                 passability18 = 1000000;
                 localWall2 |= (1 << 8);
-                isDirt18 = 0;
+                //isDirt18 = 0;
             } else if (map18.isDirt()) {
                 //passability18 = 1000000;
                 passability18 = 1;
                 //passability18 = 0;
-                isDirt18 = 1;
+                //isDirt18 = 1;
             } else {
                 passability18 = 0;
-                isDirt18 = 0;
+                //isDirt18 = 0;
             }
         } else {
             map18 = null;
@@ -10797,8 +10797,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc26)) {
             if (isWall(loc26)) passability26 = 1000000;
@@ -10811,8 +10811,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value54 = 0;
-        dir54 = null;
+        //value54 = 0;
+        //dir54 = null;
         loc54 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc54)) {
             if (isWall(loc54)) passability54 = 1000000;
@@ -10825,8 +10825,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc62)) {
             if (isWall(loc62)) passability62 = 1000000;
@@ -10839,8 +10839,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc74)) {
             if (isWall(loc74)) passability74 = 1000000;
@@ -10853,8 +10853,8 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc78)) {
             if (isWall(loc78)) passability78 = 1000000;

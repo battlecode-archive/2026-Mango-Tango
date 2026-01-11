@@ -17,7 +17,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     static MapInfo {{ c.map_var }};
     static int {{ c.value_var }};
     static int passability{{ c.id }};
-    static int isDirt{{ c.id }};
+    //static int isDirt{{ c.id }};
     static int dirtCount{{ c.id }};
     {% endfor %}{% endfor %}
 
@@ -59,8 +59,8 @@ public class {{ robotName }}Vision extends BaseRobot {
 
         // Read local vision
         {% macro updateLoc(key, value, visibleCone)%}
-        {{ value.value_var }} = 0;
-        {{ value.dir_var }} = null;
+        //{{ value.value_var }} = 0;
+        //{{ value.dir_var }} = null;
         {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
             {%- if key in visibleCone -%}
@@ -68,15 +68,15 @@ public class {{ robotName }}Vision extends BaseRobot {
             if ({{ value.map_var }}.isWall()) {
                 passability{{ value.id }} = {{ infty }};
                 localWall{{ VISION_WIDTH - value.y-1 }} |= (1 << {{ VISION_WIDTH - value.x - 1 }});
-                isDirt{{ value.id }} = 0;
+                //isDirt{{ value.id }} = 0;
             } else if ({{ value.map_var }}.isDirt()) {
                 //passability{{ value.id }} = {{ infty }};
                 passability{{ value.id }} = 1;
                 //passability{{ value.id }} = 0;
-                isDirt{{ value.id }} = 1;
+                //isDirt{{ value.id }} = 1;
             } else {
                 passability{{ value.id }} = 0;
-                isDirt{{ value.id }} = 0;
+                //isDirt{{ value.id }} = 0;
             }
             {%- else %}
             if (isWall({{ value.loc_var }})) passability{{ value.id }} = {{ infty }};
@@ -257,7 +257,7 @@ public class {{ robotName }}Vision extends BaseRobot {
                     {%- set ny = key[1] + dy %}
                     {%- if (nx, ny) in visible25 %}
                         {%- set adjacent = visible25[(nx, ny)] %}
-                        + isDirt{{ adjacent.id }}
+                        + passability{{ adjacent.id }}
                     {%- endif %}
                 {%- endfor %}
             {%- endfor %};

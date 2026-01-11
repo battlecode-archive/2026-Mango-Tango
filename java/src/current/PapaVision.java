@@ -12,1183 +12,1183 @@ public class PapaVision extends BaseRobot {
     static MapInfo map121;
     static int value121;
     static int passability121;
-    static int isDirt121;
+    //static int isDirt121;
     static int dirtCount121;
     static MapLocation loc122;
     static Direction dir122;
     static MapInfo map122;
     static int value122;
     static int passability122;
-    static int isDirt122;
+    //static int isDirt122;
     static int dirtCount122;
     static MapLocation loc123;
     static Direction dir123;
     static MapInfo map123;
     static int value123;
     static int passability123;
-    static int isDirt123;
+    //static int isDirt123;
     static int dirtCount123;
     static MapLocation loc124;
     static Direction dir124;
     static MapInfo map124;
     static int value124;
     static int passability124;
-    static int isDirt124;
+    //static int isDirt124;
     static int dirtCount124;
     static MapLocation loc125;
     static Direction dir125;
     static MapInfo map125;
     static int value125;
     static int passability125;
-    static int isDirt125;
+    //static int isDirt125;
     static int dirtCount125;
     static MapLocation loc126;
     static Direction dir126;
     static MapInfo map126;
     static int value126;
     static int passability126;
-    static int isDirt126;
+    //static int isDirt126;
     static int dirtCount126;
     static MapLocation loc127;
     static Direction dir127;
     static MapInfo map127;
     static int value127;
     static int passability127;
-    static int isDirt127;
+    //static int isDirt127;
     static int dirtCount127;
     static MapLocation loc128;
     static Direction dir128;
     static MapInfo map128;
     static int value128;
     static int passability128;
-    static int isDirt128;
+    //static int isDirt128;
     static int dirtCount128;
     static MapLocation loc129;
     static Direction dir129;
     static MapInfo map129;
     static int value129;
     static int passability129;
-    static int isDirt129;
+    //static int isDirt129;
     static int dirtCount129;
     static MapLocation loc130;
     static Direction dir130;
     static MapInfo map130;
     static int value130;
     static int passability130;
-    static int isDirt130;
+    //static int isDirt130;
     static int dirtCount130;
     static MapLocation loc131;
     static Direction dir131;
     static MapInfo map131;
     static int value131;
     static int passability131;
-    static int isDirt131;
+    //static int isDirt131;
     static int dirtCount131;
     static MapLocation loc132;
     static Direction dir132;
     static MapInfo map132;
     static int value132;
     static int passability132;
-    static int isDirt132;
+    //static int isDirt132;
     static int dirtCount132;
     static MapLocation loc133;
     static Direction dir133;
     static MapInfo map133;
     static int value133;
     static int passability133;
-    static int isDirt133;
+    //static int isDirt133;
     static int dirtCount133;
     static MapLocation loc134;
     static Direction dir134;
     static MapInfo map134;
     static int value134;
     static int passability134;
-    static int isDirt134;
+    //static int isDirt134;
     static int dirtCount134;
     static MapLocation loc110;
     static Direction dir110;
     static MapInfo map110;
     static int value110;
     static int passability110;
-    static int isDirt110;
+    //static int isDirt110;
     static int dirtCount110;
     static MapLocation loc99;
     static Direction dir99;
     static MapInfo map99;
     static int value99;
     static int passability99;
-    static int isDirt99;
+    //static int isDirt99;
     static int dirtCount99;
     static MapLocation loc88;
     static Direction dir88;
     static MapInfo map88;
     static int value88;
     static int passability88;
-    static int isDirt88;
+    //static int isDirt88;
     static int dirtCount88;
     static MapLocation loc77;
     static Direction dir77;
     static MapInfo map77;
     static int value77;
     static int passability77;
-    static int isDirt77;
+    //static int isDirt77;
     static int dirtCount77;
     static MapLocation loc66;
     static Direction dir66;
     static MapInfo map66;
     static int value66;
     static int passability66;
-    static int isDirt66;
+    //static int isDirt66;
     static int dirtCount66;
     static MapLocation loc55;
     static Direction dir55;
     static MapInfo map55;
     static int value55;
     static int passability55;
-    static int isDirt55;
+    //static int isDirt55;
     static int dirtCount55;
     static MapLocation loc44;
     static Direction dir44;
     static MapInfo map44;
     static int value44;
     static int passability44;
-    static int isDirt44;
+    //static int isDirt44;
     static int dirtCount44;
     static MapLocation loc33;
     static Direction dir33;
     static MapInfo map33;
     static int value33;
     static int passability33;
-    static int isDirt33;
+    //static int isDirt33;
     static int dirtCount33;
     static MapLocation loc22;
     static Direction dir22;
     static MapInfo map22;
     static int value22;
     static int passability22;
-    static int isDirt22;
+    //static int isDirt22;
     static int dirtCount22;
     static MapLocation loc11;
     static Direction dir11;
     static MapInfo map11;
     static int value11;
     static int passability11;
-    static int isDirt11;
+    //static int isDirt11;
     static int dirtCount11;
     static MapLocation loc0;
     static Direction dir0;
     static MapInfo map0;
     static int value0;
     static int passability0;
-    static int isDirt0;
+    //static int isDirt0;
     static int dirtCount0;
     static MapLocation loc135;
     static Direction dir135;
     static MapInfo map135;
     static int value135;
     static int passability135;
-    static int isDirt135;
+    //static int isDirt135;
     static int dirtCount135;
     static MapLocation loc136;
     static Direction dir136;
     static MapInfo map136;
     static int value136;
     static int passability136;
-    static int isDirt136;
+    //static int isDirt136;
     static int dirtCount136;
     static MapLocation loc111;
     static Direction dir111;
     static MapInfo map111;
     static int value111;
     static int passability111;
-    static int isDirt111;
+    //static int isDirt111;
     static int dirtCount111;
     static MapLocation loc100;
     static Direction dir100;
     static MapInfo map100;
     static int value100;
     static int passability100;
-    static int isDirt100;
+    //static int isDirt100;
     static int dirtCount100;
     static MapLocation loc89;
     static Direction dir89;
     static MapInfo map89;
     static int value89;
     static int passability89;
-    static int isDirt89;
+    //static int isDirt89;
     static int dirtCount89;
     static MapLocation loc78;
     static Direction dir78;
     static MapInfo map78;
     static int value78;
     static int passability78;
-    static int isDirt78;
+    //static int isDirt78;
     static int dirtCount78;
     static MapLocation loc67;
     static Direction dir67;
     static MapInfo map67;
     static int value67;
     static int passability67;
-    static int isDirt67;
+    //static int isDirt67;
     static int dirtCount67;
     static MapLocation loc56;
     static Direction dir56;
     static MapInfo map56;
     static int value56;
     static int passability56;
-    static int isDirt56;
+    //static int isDirt56;
     static int dirtCount56;
     static MapLocation loc45;
     static Direction dir45;
     static MapInfo map45;
     static int value45;
     static int passability45;
-    static int isDirt45;
+    //static int isDirt45;
     static int dirtCount45;
     static MapLocation loc34;
     static Direction dir34;
     static MapInfo map34;
     static int value34;
     static int passability34;
-    static int isDirt34;
+    //static int isDirt34;
     static int dirtCount34;
     static MapLocation loc23;
     static Direction dir23;
     static MapInfo map23;
     static int value23;
     static int passability23;
-    static int isDirt23;
+    //static int isDirt23;
     static int dirtCount23;
     static MapLocation loc12;
     static Direction dir12;
     static MapInfo map12;
     static int value12;
     static int passability12;
-    static int isDirt12;
+    //static int isDirt12;
     static int dirtCount12;
     static MapLocation loc1;
     static Direction dir1;
     static MapInfo map1;
     static int value1;
     static int passability1;
-    static int isDirt1;
+    //static int isDirt1;
     static int dirtCount1;
     static MapLocation loc137;
     static Direction dir137;
     static MapInfo map137;
     static int value137;
     static int passability137;
-    static int isDirt137;
+    //static int isDirt137;
     static int dirtCount137;
     static MapLocation loc138;
     static Direction dir138;
     static MapInfo map138;
     static int value138;
     static int passability138;
-    static int isDirt138;
+    //static int isDirt138;
     static int dirtCount138;
     static MapLocation loc112;
     static Direction dir112;
     static MapInfo map112;
     static int value112;
     static int passability112;
-    static int isDirt112;
+    //static int isDirt112;
     static int dirtCount112;
     static MapLocation loc101;
     static Direction dir101;
     static MapInfo map101;
     static int value101;
     static int passability101;
-    static int isDirt101;
+    //static int isDirt101;
     static int dirtCount101;
     static MapLocation loc90;
     static Direction dir90;
     static MapInfo map90;
     static int value90;
     static int passability90;
-    static int isDirt90;
+    //static int isDirt90;
     static int dirtCount90;
     static MapLocation loc79;
     static Direction dir79;
     static MapInfo map79;
     static int value79;
     static int passability79;
-    static int isDirt79;
+    //static int isDirt79;
     static int dirtCount79;
     static MapLocation loc68;
     static Direction dir68;
     static MapInfo map68;
     static int value68;
     static int passability68;
-    static int isDirt68;
+    //static int isDirt68;
     static int dirtCount68;
     static MapLocation loc57;
     static Direction dir57;
     static MapInfo map57;
     static int value57;
     static int passability57;
-    static int isDirt57;
+    //static int isDirt57;
     static int dirtCount57;
     static MapLocation loc46;
     static Direction dir46;
     static MapInfo map46;
     static int value46;
     static int passability46;
-    static int isDirt46;
+    //static int isDirt46;
     static int dirtCount46;
     static MapLocation loc35;
     static Direction dir35;
     static MapInfo map35;
     static int value35;
     static int passability35;
-    static int isDirt35;
+    //static int isDirt35;
     static int dirtCount35;
     static MapLocation loc24;
     static Direction dir24;
     static MapInfo map24;
     static int value24;
     static int passability24;
-    static int isDirt24;
+    //static int isDirt24;
     static int dirtCount24;
     static MapLocation loc13;
     static Direction dir13;
     static MapInfo map13;
     static int value13;
     static int passability13;
-    static int isDirt13;
+    //static int isDirt13;
     static int dirtCount13;
     static MapLocation loc2;
     static Direction dir2;
     static MapInfo map2;
     static int value2;
     static int passability2;
-    static int isDirt2;
+    //static int isDirt2;
     static int dirtCount2;
     static MapLocation loc139;
     static Direction dir139;
     static MapInfo map139;
     static int value139;
     static int passability139;
-    static int isDirt139;
+    //static int isDirt139;
     static int dirtCount139;
     static MapLocation loc140;
     static Direction dir140;
     static MapInfo map140;
     static int value140;
     static int passability140;
-    static int isDirt140;
+    //static int isDirt140;
     static int dirtCount140;
     static MapLocation loc113;
     static Direction dir113;
     static MapInfo map113;
     static int value113;
     static int passability113;
-    static int isDirt113;
+    //static int isDirt113;
     static int dirtCount113;
     static MapLocation loc102;
     static Direction dir102;
     static MapInfo map102;
     static int value102;
     static int passability102;
-    static int isDirt102;
+    //static int isDirt102;
     static int dirtCount102;
     static MapLocation loc91;
     static Direction dir91;
     static MapInfo map91;
     static int value91;
     static int passability91;
-    static int isDirt91;
+    //static int isDirt91;
     static int dirtCount91;
     static MapLocation loc80;
     static Direction dir80;
     static MapInfo map80;
     static int value80;
     static int passability80;
-    static int isDirt80;
+    //static int isDirt80;
     static int dirtCount80;
     static MapLocation loc69;
     static Direction dir69;
     static MapInfo map69;
     static int value69;
     static int passability69;
-    static int isDirt69;
+    //static int isDirt69;
     static int dirtCount69;
     static MapLocation loc58;
     static Direction dir58;
     static MapInfo map58;
     static int value58;
     static int passability58;
-    static int isDirt58;
+    //static int isDirt58;
     static int dirtCount58;
     static MapLocation loc47;
     static Direction dir47;
     static MapInfo map47;
     static int value47;
     static int passability47;
-    static int isDirt47;
+    //static int isDirt47;
     static int dirtCount47;
     static MapLocation loc36;
     static Direction dir36;
     static MapInfo map36;
     static int value36;
     static int passability36;
-    static int isDirt36;
+    //static int isDirt36;
     static int dirtCount36;
     static MapLocation loc25;
     static Direction dir25;
     static MapInfo map25;
     static int value25;
     static int passability25;
-    static int isDirt25;
+    //static int isDirt25;
     static int dirtCount25;
     static MapLocation loc14;
     static Direction dir14;
     static MapInfo map14;
     static int value14;
     static int passability14;
-    static int isDirt14;
+    //static int isDirt14;
     static int dirtCount14;
     static MapLocation loc3;
     static Direction dir3;
     static MapInfo map3;
     static int value3;
     static int passability3;
-    static int isDirt3;
+    //static int isDirt3;
     static int dirtCount3;
     static MapLocation loc141;
     static Direction dir141;
     static MapInfo map141;
     static int value141;
     static int passability141;
-    static int isDirt141;
+    //static int isDirt141;
     static int dirtCount141;
     static MapLocation loc142;
     static Direction dir142;
     static MapInfo map142;
     static int value142;
     static int passability142;
-    static int isDirt142;
+    //static int isDirt142;
     static int dirtCount142;
     static MapLocation loc114;
     static Direction dir114;
     static MapInfo map114;
     static int value114;
     static int passability114;
-    static int isDirt114;
+    //static int isDirt114;
     static int dirtCount114;
     static MapLocation loc103;
     static Direction dir103;
     static MapInfo map103;
     static int value103;
     static int passability103;
-    static int isDirt103;
+    //static int isDirt103;
     static int dirtCount103;
     static MapLocation loc92;
     static Direction dir92;
     static MapInfo map92;
     static int value92;
     static int passability92;
-    static int isDirt92;
+    //static int isDirt92;
     static int dirtCount92;
     static MapLocation loc81;
     static Direction dir81;
     static MapInfo map81;
     static int value81;
     static int passability81;
-    static int isDirt81;
+    //static int isDirt81;
     static int dirtCount81;
     static MapLocation loc70;
     static Direction dir70;
     static MapInfo map70;
     static int value70;
     static int passability70;
-    static int isDirt70;
+    //static int isDirt70;
     static int dirtCount70;
     static MapLocation loc59;
     static Direction dir59;
     static MapInfo map59;
     static int value59;
     static int passability59;
-    static int isDirt59;
+    //static int isDirt59;
     static int dirtCount59;
     static MapLocation loc48;
     static Direction dir48;
     static MapInfo map48;
     static int value48;
     static int passability48;
-    static int isDirt48;
+    //static int isDirt48;
     static int dirtCount48;
     static MapLocation loc37;
     static Direction dir37;
     static MapInfo map37;
     static int value37;
     static int passability37;
-    static int isDirt37;
+    //static int isDirt37;
     static int dirtCount37;
     static MapLocation loc26;
     static Direction dir26;
     static MapInfo map26;
     static int value26;
     static int passability26;
-    static int isDirt26;
+    //static int isDirt26;
     static int dirtCount26;
     static MapLocation loc15;
     static Direction dir15;
     static MapInfo map15;
     static int value15;
     static int passability15;
-    static int isDirt15;
+    //static int isDirt15;
     static int dirtCount15;
     static MapLocation loc4;
     static Direction dir4;
     static MapInfo map4;
     static int value4;
     static int passability4;
-    static int isDirt4;
+    //static int isDirt4;
     static int dirtCount4;
     static MapLocation loc143;
     static Direction dir143;
     static MapInfo map143;
     static int value143;
     static int passability143;
-    static int isDirt143;
+    //static int isDirt143;
     static int dirtCount143;
     static MapLocation loc144;
     static Direction dir144;
     static MapInfo map144;
     static int value144;
     static int passability144;
-    static int isDirt144;
+    //static int isDirt144;
     static int dirtCount144;
     static MapLocation loc115;
     static Direction dir115;
     static MapInfo map115;
     static int value115;
     static int passability115;
-    static int isDirt115;
+    //static int isDirt115;
     static int dirtCount115;
     static MapLocation loc104;
     static Direction dir104;
     static MapInfo map104;
     static int value104;
     static int passability104;
-    static int isDirt104;
+    //static int isDirt104;
     static int dirtCount104;
     static MapLocation loc93;
     static Direction dir93;
     static MapInfo map93;
     static int value93;
     static int passability93;
-    static int isDirt93;
+    //static int isDirt93;
     static int dirtCount93;
     static MapLocation loc82;
     static Direction dir82;
     static MapInfo map82;
     static int value82;
     static int passability82;
-    static int isDirt82;
+    //static int isDirt82;
     static int dirtCount82;
     static MapLocation loc71;
     static Direction dir71;
     static MapInfo map71;
     static int value71;
     static int passability71;
-    static int isDirt71;
+    //static int isDirt71;
     static int dirtCount71;
     static MapLocation loc60;
     static Direction dir60;
     static MapInfo map60;
     static int value60;
     static int passability60;
-    static int isDirt60;
+    //static int isDirt60;
     static int dirtCount60;
     static MapLocation loc49;
     static Direction dir49;
     static MapInfo map49;
     static int value49;
     static int passability49;
-    static int isDirt49;
+    //static int isDirt49;
     static int dirtCount49;
     static MapLocation loc38;
     static Direction dir38;
     static MapInfo map38;
     static int value38;
     static int passability38;
-    static int isDirt38;
+    //static int isDirt38;
     static int dirtCount38;
     static MapLocation loc27;
     static Direction dir27;
     static MapInfo map27;
     static int value27;
     static int passability27;
-    static int isDirt27;
+    //static int isDirt27;
     static int dirtCount27;
     static MapLocation loc16;
     static Direction dir16;
     static MapInfo map16;
     static int value16;
     static int passability16;
-    static int isDirt16;
+    //static int isDirt16;
     static int dirtCount16;
     static MapLocation loc5;
     static Direction dir5;
     static MapInfo map5;
     static int value5;
     static int passability5;
-    static int isDirt5;
+    //static int isDirt5;
     static int dirtCount5;
     static MapLocation loc145;
     static Direction dir145;
     static MapInfo map145;
     static int value145;
     static int passability145;
-    static int isDirt145;
+    //static int isDirt145;
     static int dirtCount145;
     static MapLocation loc146;
     static Direction dir146;
     static MapInfo map146;
     static int value146;
     static int passability146;
-    static int isDirt146;
+    //static int isDirt146;
     static int dirtCount146;
     static MapLocation loc116;
     static Direction dir116;
     static MapInfo map116;
     static int value116;
     static int passability116;
-    static int isDirt116;
+    //static int isDirt116;
     static int dirtCount116;
     static MapLocation loc105;
     static Direction dir105;
     static MapInfo map105;
     static int value105;
     static int passability105;
-    static int isDirt105;
+    //static int isDirt105;
     static int dirtCount105;
     static MapLocation loc94;
     static Direction dir94;
     static MapInfo map94;
     static int value94;
     static int passability94;
-    static int isDirt94;
+    //static int isDirt94;
     static int dirtCount94;
     static MapLocation loc83;
     static Direction dir83;
     static MapInfo map83;
     static int value83;
     static int passability83;
-    static int isDirt83;
+    //static int isDirt83;
     static int dirtCount83;
     static MapLocation loc72;
     static Direction dir72;
     static MapInfo map72;
     static int value72;
     static int passability72;
-    static int isDirt72;
+    //static int isDirt72;
     static int dirtCount72;
     static MapLocation loc61;
     static Direction dir61;
     static MapInfo map61;
     static int value61;
     static int passability61;
-    static int isDirt61;
+    //static int isDirt61;
     static int dirtCount61;
     static MapLocation loc50;
     static Direction dir50;
     static MapInfo map50;
     static int value50;
     static int passability50;
-    static int isDirt50;
+    //static int isDirt50;
     static int dirtCount50;
     static MapLocation loc39;
     static Direction dir39;
     static MapInfo map39;
     static int value39;
     static int passability39;
-    static int isDirt39;
+    //static int isDirt39;
     static int dirtCount39;
     static MapLocation loc28;
     static Direction dir28;
     static MapInfo map28;
     static int value28;
     static int passability28;
-    static int isDirt28;
+    //static int isDirt28;
     static int dirtCount28;
     static MapLocation loc17;
     static Direction dir17;
     static MapInfo map17;
     static int value17;
     static int passability17;
-    static int isDirt17;
+    //static int isDirt17;
     static int dirtCount17;
     static MapLocation loc6;
     static Direction dir6;
     static MapInfo map6;
     static int value6;
     static int passability6;
-    static int isDirt6;
+    //static int isDirt6;
     static int dirtCount6;
     static MapLocation loc147;
     static Direction dir147;
     static MapInfo map147;
     static int value147;
     static int passability147;
-    static int isDirt147;
+    //static int isDirt147;
     static int dirtCount147;
     static MapLocation loc148;
     static Direction dir148;
     static MapInfo map148;
     static int value148;
     static int passability148;
-    static int isDirt148;
+    //static int isDirt148;
     static int dirtCount148;
     static MapLocation loc117;
     static Direction dir117;
     static MapInfo map117;
     static int value117;
     static int passability117;
-    static int isDirt117;
+    //static int isDirt117;
     static int dirtCount117;
     static MapLocation loc106;
     static Direction dir106;
     static MapInfo map106;
     static int value106;
     static int passability106;
-    static int isDirt106;
+    //static int isDirt106;
     static int dirtCount106;
     static MapLocation loc95;
     static Direction dir95;
     static MapInfo map95;
     static int value95;
     static int passability95;
-    static int isDirt95;
+    //static int isDirt95;
     static int dirtCount95;
     static MapLocation loc84;
     static Direction dir84;
     static MapInfo map84;
     static int value84;
     static int passability84;
-    static int isDirt84;
+    //static int isDirt84;
     static int dirtCount84;
     static MapLocation loc73;
     static Direction dir73;
     static MapInfo map73;
     static int value73;
     static int passability73;
-    static int isDirt73;
+    //static int isDirt73;
     static int dirtCount73;
     static MapLocation loc62;
     static Direction dir62;
     static MapInfo map62;
     static int value62;
     static int passability62;
-    static int isDirt62;
+    //static int isDirt62;
     static int dirtCount62;
     static MapLocation loc51;
     static Direction dir51;
     static MapInfo map51;
     static int value51;
     static int passability51;
-    static int isDirt51;
+    //static int isDirt51;
     static int dirtCount51;
     static MapLocation loc40;
     static Direction dir40;
     static MapInfo map40;
     static int value40;
     static int passability40;
-    static int isDirt40;
+    //static int isDirt40;
     static int dirtCount40;
     static MapLocation loc29;
     static Direction dir29;
     static MapInfo map29;
     static int value29;
     static int passability29;
-    static int isDirt29;
+    //static int isDirt29;
     static int dirtCount29;
     static MapLocation loc18;
     static Direction dir18;
     static MapInfo map18;
     static int value18;
     static int passability18;
-    static int isDirt18;
+    //static int isDirt18;
     static int dirtCount18;
     static MapLocation loc7;
     static Direction dir7;
     static MapInfo map7;
     static int value7;
     static int passability7;
-    static int isDirt7;
+    //static int isDirt7;
     static int dirtCount7;
     static MapLocation loc149;
     static Direction dir149;
     static MapInfo map149;
     static int value149;
     static int passability149;
-    static int isDirt149;
+    //static int isDirt149;
     static int dirtCount149;
     static MapLocation loc150;
     static Direction dir150;
     static MapInfo map150;
     static int value150;
     static int passability150;
-    static int isDirt150;
+    //static int isDirt150;
     static int dirtCount150;
     static MapLocation loc118;
     static Direction dir118;
     static MapInfo map118;
     static int value118;
     static int passability118;
-    static int isDirt118;
+    //static int isDirt118;
     static int dirtCount118;
     static MapLocation loc107;
     static Direction dir107;
     static MapInfo map107;
     static int value107;
     static int passability107;
-    static int isDirt107;
+    //static int isDirt107;
     static int dirtCount107;
     static MapLocation loc96;
     static Direction dir96;
     static MapInfo map96;
     static int value96;
     static int passability96;
-    static int isDirt96;
+    //static int isDirt96;
     static int dirtCount96;
     static MapLocation loc85;
     static Direction dir85;
     static MapInfo map85;
     static int value85;
     static int passability85;
-    static int isDirt85;
+    //static int isDirt85;
     static int dirtCount85;
     static MapLocation loc74;
     static Direction dir74;
     static MapInfo map74;
     static int value74;
     static int passability74;
-    static int isDirt74;
+    //static int isDirt74;
     static int dirtCount74;
     static MapLocation loc63;
     static Direction dir63;
     static MapInfo map63;
     static int value63;
     static int passability63;
-    static int isDirt63;
+    //static int isDirt63;
     static int dirtCount63;
     static MapLocation loc52;
     static Direction dir52;
     static MapInfo map52;
     static int value52;
     static int passability52;
-    static int isDirt52;
+    //static int isDirt52;
     static int dirtCount52;
     static MapLocation loc41;
     static Direction dir41;
     static MapInfo map41;
     static int value41;
     static int passability41;
-    static int isDirt41;
+    //static int isDirt41;
     static int dirtCount41;
     static MapLocation loc30;
     static Direction dir30;
     static MapInfo map30;
     static int value30;
     static int passability30;
-    static int isDirt30;
+    //static int isDirt30;
     static int dirtCount30;
     static MapLocation loc19;
     static Direction dir19;
     static MapInfo map19;
     static int value19;
     static int passability19;
-    static int isDirt19;
+    //static int isDirt19;
     static int dirtCount19;
     static MapLocation loc8;
     static Direction dir8;
     static MapInfo map8;
     static int value8;
     static int passability8;
-    static int isDirt8;
+    //static int isDirt8;
     static int dirtCount8;
     static MapLocation loc151;
     static Direction dir151;
     static MapInfo map151;
     static int value151;
     static int passability151;
-    static int isDirt151;
+    //static int isDirt151;
     static int dirtCount151;
     static MapLocation loc152;
     static Direction dir152;
     static MapInfo map152;
     static int value152;
     static int passability152;
-    static int isDirt152;
+    //static int isDirt152;
     static int dirtCount152;
     static MapLocation loc119;
     static Direction dir119;
     static MapInfo map119;
     static int value119;
     static int passability119;
-    static int isDirt119;
+    //static int isDirt119;
     static int dirtCount119;
     static MapLocation loc108;
     static Direction dir108;
     static MapInfo map108;
     static int value108;
     static int passability108;
-    static int isDirt108;
+    //static int isDirt108;
     static int dirtCount108;
     static MapLocation loc97;
     static Direction dir97;
     static MapInfo map97;
     static int value97;
     static int passability97;
-    static int isDirt97;
+    //static int isDirt97;
     static int dirtCount97;
     static MapLocation loc86;
     static Direction dir86;
     static MapInfo map86;
     static int value86;
     static int passability86;
-    static int isDirt86;
+    //static int isDirt86;
     static int dirtCount86;
     static MapLocation loc75;
     static Direction dir75;
     static MapInfo map75;
     static int value75;
     static int passability75;
-    static int isDirt75;
+    //static int isDirt75;
     static int dirtCount75;
     static MapLocation loc64;
     static Direction dir64;
     static MapInfo map64;
     static int value64;
     static int passability64;
-    static int isDirt64;
+    //static int isDirt64;
     static int dirtCount64;
     static MapLocation loc53;
     static Direction dir53;
     static MapInfo map53;
     static int value53;
     static int passability53;
-    static int isDirt53;
+    //static int isDirt53;
     static int dirtCount53;
     static MapLocation loc42;
     static Direction dir42;
     static MapInfo map42;
     static int value42;
     static int passability42;
-    static int isDirt42;
+    //static int isDirt42;
     static int dirtCount42;
     static MapLocation loc31;
     static Direction dir31;
     static MapInfo map31;
     static int value31;
     static int passability31;
-    static int isDirt31;
+    //static int isDirt31;
     static int dirtCount31;
     static MapLocation loc20;
     static Direction dir20;
     static MapInfo map20;
     static int value20;
     static int passability20;
-    static int isDirt20;
+    //static int isDirt20;
     static int dirtCount20;
     static MapLocation loc9;
     static Direction dir9;
     static MapInfo map9;
     static int value9;
     static int passability9;
-    static int isDirt9;
+    //static int isDirt9;
     static int dirtCount9;
     static MapLocation loc153;
     static Direction dir153;
     static MapInfo map153;
     static int value153;
     static int passability153;
-    static int isDirt153;
+    //static int isDirt153;
     static int dirtCount153;
     static MapLocation loc154;
     static Direction dir154;
     static MapInfo map154;
     static int value154;
     static int passability154;
-    static int isDirt154;
+    //static int isDirt154;
     static int dirtCount154;
     static MapLocation loc120;
     static Direction dir120;
     static MapInfo map120;
     static int value120;
     static int passability120;
-    static int isDirt120;
+    //static int isDirt120;
     static int dirtCount120;
     static MapLocation loc109;
     static Direction dir109;
     static MapInfo map109;
     static int value109;
     static int passability109;
-    static int isDirt109;
+    //static int isDirt109;
     static int dirtCount109;
     static MapLocation loc98;
     static Direction dir98;
     static MapInfo map98;
     static int value98;
     static int passability98;
-    static int isDirt98;
+    //static int isDirt98;
     static int dirtCount98;
     static MapLocation loc87;
     static Direction dir87;
     static MapInfo map87;
     static int value87;
     static int passability87;
-    static int isDirt87;
+    //static int isDirt87;
     static int dirtCount87;
     static MapLocation loc76;
     static Direction dir76;
     static MapInfo map76;
     static int value76;
     static int passability76;
-    static int isDirt76;
+    //static int isDirt76;
     static int dirtCount76;
     static MapLocation loc65;
     static Direction dir65;
     static MapInfo map65;
     static int value65;
     static int passability65;
-    static int isDirt65;
+    //static int isDirt65;
     static int dirtCount65;
     static MapLocation loc54;
     static Direction dir54;
     static MapInfo map54;
     static int value54;
     static int passability54;
-    static int isDirt54;
+    //static int isDirt54;
     static int dirtCount54;
     static MapLocation loc43;
     static Direction dir43;
     static MapInfo map43;
     static int value43;
     static int passability43;
-    static int isDirt43;
+    //static int isDirt43;
     static int dirtCount43;
     static MapLocation loc32;
     static Direction dir32;
     static MapInfo map32;
     static int value32;
     static int passability32;
-    static int isDirt32;
+    //static int isDirt32;
     static int dirtCount32;
     static MapLocation loc21;
     static Direction dir21;
     static MapInfo map21;
     static int value21;
     static int passability21;
-    static int isDirt21;
+    //static int isDirt21;
     static int dirtCount21;
     static MapLocation loc10;
     static Direction dir10;
     static MapInfo map10;
     static int value10;
     static int passability10;
-    static int isDirt10;
+    //static int isDirt10;
     static int dirtCount10;
     static MapLocation loc155;
     static Direction dir155;
     static MapInfo map155;
     static int value155;
     static int passability155;
-    static int isDirt155;
+    //static int isDirt155;
     static int dirtCount155;
     static MapLocation loc156;
     static Direction dir156;
     static MapInfo map156;
     static int value156;
     static int passability156;
-    static int isDirt156;
+    //static int isDirt156;
     static int dirtCount156;
     static MapLocation loc157;
     static Direction dir157;
     static MapInfo map157;
     static int value157;
     static int passability157;
-    static int isDirt157;
+    //static int isDirt157;
     static int dirtCount157;
     static MapLocation loc158;
     static Direction dir158;
     static MapInfo map158;
     static int value158;
     static int passability158;
-    static int isDirt158;
+    //static int isDirt158;
     static int dirtCount158;
     static MapLocation loc159;
     static Direction dir159;
     static MapInfo map159;
     static int value159;
     static int passability159;
-    static int isDirt159;
+    //static int isDirt159;
     static int dirtCount159;
     static MapLocation loc160;
     static Direction dir160;
     static MapInfo map160;
     static int value160;
     static int passability160;
-    static int isDirt160;
+    //static int isDirt160;
     static int dirtCount160;
     static MapLocation loc161;
     static Direction dir161;
     static MapInfo map161;
     static int value161;
     static int passability161;
-    static int isDirt161;
+    //static int isDirt161;
     static int dirtCount161;
     static MapLocation loc162;
     static Direction dir162;
     static MapInfo map162;
     static int value162;
     static int passability162;
-    static int isDirt162;
+    //static int isDirt162;
     static int dirtCount162;
     static MapLocation loc163;
     static Direction dir163;
     static MapInfo map163;
     static int value163;
     static int passability163;
-    static int isDirt163;
+    //static int isDirt163;
     static int dirtCount163;
     static MapLocation loc164;
     static Direction dir164;
     static MapInfo map164;
     static int value164;
     static int passability164;
-    static int isDirt164;
+    //static int isDirt164;
     static int dirtCount164;
     static MapLocation loc165;
     static Direction dir165;
     static MapInfo map165;
     static int value165;
     static int passability165;
-    static int isDirt165;
+    //static int isDirt165;
     static int dirtCount165;
     static MapLocation loc166;
     static Direction dir166;
     static MapInfo map166;
     static int value166;
     static int passability166;
-    static int isDirt166;
+    //static int isDirt166;
     static int dirtCount166;
     static MapLocation loc167;
     static Direction dir167;
     static MapInfo map167;
     static int value167;
     static int passability167;
-    static int isDirt167;
+    //static int isDirt167;
     static int dirtCount167;
     static MapLocation loc168;
     static Direction dir168;
     static MapInfo map168;
     static int value168;
     static int passability168;
-    static int isDirt168;
+    //static int isDirt168;
     static int dirtCount168;
     
 
@@ -1373,22 +1373,22 @@ public class PapaVision extends BaseRobot {
 
         
             
-        value60 = 0;
-        dir60 = null;
+        //value60 = 0;
+        //dir60 = null;
         loc60 = rc.getLocation().translate(0, 0);
         if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
                 localWall5 |= (1 << 5);
-                isDirt60 = 0;
+                //isDirt60 = 0;
             } else if (map60.isDirt()) {
                 //passability60 = 1000000;
                 passability60 = 1;
                 //passability60 = 0;
-                isDirt60 = 1;
+                //isDirt60 = 1;
             } else {
                 passability60 = 0;
-                isDirt60 = 0;
+                //isDirt60 = 0;
             }
         } else {
             map60 = null;
@@ -1397,22 +1397,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value49 = 0;
-        dir49 = null;
+        //value49 = 0;
+        //dir49 = null;
         loc49 = rc.getLocation().translate(0, 1);
         if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
                 localWall4 |= (1 << 5);
-                isDirt49 = 0;
+                //isDirt49 = 0;
             } else if (map49.isDirt()) {
                 //passability49 = 1000000;
                 passability49 = 1;
                 //passability49 = 0;
-                isDirt49 = 1;
+                //isDirt49 = 1;
             } else {
                 passability49 = 0;
-                isDirt49 = 0;
+                //isDirt49 = 0;
             }
         } else {
             map49 = null;
@@ -1421,22 +1421,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value59 = 0;
-        dir59 = null;
+        //value59 = 0;
+        //dir59 = null;
         loc59 = rc.getLocation().translate(-1, 0);
         if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
             if (map59.isWall()) {
                 passability59 = 1000000;
                 localWall5 |= (1 << 6);
-                isDirt59 = 0;
+                //isDirt59 = 0;
             } else if (map59.isDirt()) {
                 //passability59 = 1000000;
                 passability59 = 1;
                 //passability59 = 0;
-                isDirt59 = 1;
+                //isDirt59 = 1;
             } else {
                 passability59 = 0;
-                isDirt59 = 0;
+                //isDirt59 = 0;
             }
         } else {
             map59 = null;
@@ -1445,22 +1445,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value61 = 0;
-        dir61 = null;
+        //value61 = 0;
+        //dir61 = null;
         loc61 = rc.getLocation().translate(1, 0);
         if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
             if (map61.isWall()) {
                 passability61 = 1000000;
                 localWall5 |= (1 << 4);
-                isDirt61 = 0;
+                //isDirt61 = 0;
             } else if (map61.isDirt()) {
                 //passability61 = 1000000;
                 passability61 = 1;
                 //passability61 = 0;
-                isDirt61 = 1;
+                //isDirt61 = 1;
             } else {
                 passability61 = 0;
-                isDirt61 = 0;
+                //isDirt61 = 0;
             }
         } else {
             map61 = null;
@@ -1469,22 +1469,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value71 = 0;
-        dir71 = null;
+        //value71 = 0;
+        //dir71 = null;
         loc71 = rc.getLocation().translate(0, -1);
         if (rc.onTheMap(loc71)) {map71 = rc.senseMapInfo(loc71);
             if (map71.isWall()) {
                 passability71 = 1000000;
                 localWall6 |= (1 << 5);
-                isDirt71 = 0;
+                //isDirt71 = 0;
             } else if (map71.isDirt()) {
                 //passability71 = 1000000;
                 passability71 = 1;
                 //passability71 = 0;
-                isDirt71 = 1;
+                //isDirt71 = 1;
             } else {
                 passability71 = 0;
-                isDirt71 = 0;
+                //isDirt71 = 0;
             }
         } else {
             map71 = null;
@@ -1493,22 +1493,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value48 = 0;
-        dir48 = null;
+        //value48 = 0;
+        //dir48 = null;
         loc48 = rc.getLocation().translate(-1, 1);
         if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
                 localWall4 |= (1 << 6);
-                isDirt48 = 0;
+                //isDirt48 = 0;
             } else if (map48.isDirt()) {
                 //passability48 = 1000000;
                 passability48 = 1;
                 //passability48 = 0;
-                isDirt48 = 1;
+                //isDirt48 = 1;
             } else {
                 passability48 = 0;
-                isDirt48 = 0;
+                //isDirt48 = 0;
             }
         } else {
             map48 = null;
@@ -1517,22 +1517,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value50 = 0;
-        dir50 = null;
+        //value50 = 0;
+        //dir50 = null;
         loc50 = rc.getLocation().translate(1, 1);
         if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
                 localWall4 |= (1 << 4);
-                isDirt50 = 0;
+                //isDirt50 = 0;
             } else if (map50.isDirt()) {
                 //passability50 = 1000000;
                 passability50 = 1;
                 //passability50 = 0;
-                isDirt50 = 1;
+                //isDirt50 = 1;
             } else {
                 passability50 = 0;
-                isDirt50 = 0;
+                //isDirt50 = 0;
             }
         } else {
             map50 = null;
@@ -1541,22 +1541,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value70 = 0;
-        dir70 = null;
+        //value70 = 0;
+        //dir70 = null;
         loc70 = rc.getLocation().translate(-1, -1);
         if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
                 localWall6 |= (1 << 6);
-                isDirt70 = 0;
+                //isDirt70 = 0;
             } else if (map70.isDirt()) {
                 //passability70 = 1000000;
                 passability70 = 1;
                 //passability70 = 0;
-                isDirt70 = 1;
+                //isDirt70 = 1;
             } else {
                 passability70 = 0;
-                isDirt70 = 0;
+                //isDirt70 = 0;
             }
         } else {
             map70 = null;
@@ -1565,22 +1565,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value72 = 0;
-        dir72 = null;
+        //value72 = 0;
+        //dir72 = null;
         loc72 = rc.getLocation().translate(1, -1);
         if (rc.onTheMap(loc72)) {map72 = rc.senseMapInfo(loc72);
             if (map72.isWall()) {
                 passability72 = 1000000;
                 localWall6 |= (1 << 4);
-                isDirt72 = 0;
+                //isDirt72 = 0;
             } else if (map72.isDirt()) {
                 //passability72 = 1000000;
                 passability72 = 1;
                 //passability72 = 0;
-                isDirt72 = 1;
+                //isDirt72 = 1;
             } else {
                 passability72 = 0;
-                isDirt72 = 0;
+                //isDirt72 = 0;
             }
         } else {
             map72 = null;
@@ -1589,22 +1589,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value38 = 0;
-        dir38 = null;
+        //value38 = 0;
+        //dir38 = null;
         loc38 = rc.getLocation().translate(0, 2);
         if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
                 localWall3 |= (1 << 5);
-                isDirt38 = 0;
+                //isDirt38 = 0;
             } else if (map38.isDirt()) {
                 //passability38 = 1000000;
                 passability38 = 1;
                 //passability38 = 0;
-                isDirt38 = 1;
+                //isDirt38 = 1;
             } else {
                 passability38 = 0;
-                isDirt38 = 0;
+                //isDirt38 = 0;
             }
         } else {
             map38 = null;
@@ -1613,22 +1613,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value58 = 0;
-        dir58 = null;
+        //value58 = 0;
+        //dir58 = null;
         loc58 = rc.getLocation().translate(-2, 0);
         if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
                 localWall5 |= (1 << 7);
-                isDirt58 = 0;
+                //isDirt58 = 0;
             } else if (map58.isDirt()) {
                 //passability58 = 1000000;
                 passability58 = 1;
                 //passability58 = 0;
-                isDirt58 = 1;
+                //isDirt58 = 1;
             } else {
                 passability58 = 0;
-                isDirt58 = 0;
+                //isDirt58 = 0;
             }
         } else {
             map58 = null;
@@ -1637,22 +1637,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value62 = 0;
-        dir62 = null;
+        //value62 = 0;
+        //dir62 = null;
         loc62 = rc.getLocation().translate(2, 0);
         if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
             if (map62.isWall()) {
                 passability62 = 1000000;
                 localWall5 |= (1 << 3);
-                isDirt62 = 0;
+                //isDirt62 = 0;
             } else if (map62.isDirt()) {
                 //passability62 = 1000000;
                 passability62 = 1;
                 //passability62 = 0;
-                isDirt62 = 1;
+                //isDirt62 = 1;
             } else {
                 passability62 = 0;
-                isDirt62 = 0;
+                //isDirt62 = 0;
             }
         } else {
             map62 = null;
@@ -1661,22 +1661,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value82 = 0;
-        dir82 = null;
+        //value82 = 0;
+        //dir82 = null;
         loc82 = rc.getLocation().translate(0, -2);
         if (rc.onTheMap(loc82)) {map82 = rc.senseMapInfo(loc82);
             if (map82.isWall()) {
                 passability82 = 1000000;
                 localWall7 |= (1 << 5);
-                isDirt82 = 0;
+                //isDirt82 = 0;
             } else if (map82.isDirt()) {
                 //passability82 = 1000000;
                 passability82 = 1;
                 //passability82 = 0;
-                isDirt82 = 1;
+                //isDirt82 = 1;
             } else {
                 passability82 = 0;
-                isDirt82 = 0;
+                //isDirt82 = 0;
             }
         } else {
             map82 = null;
@@ -1685,22 +1685,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value37 = 0;
-        dir37 = null;
+        //value37 = 0;
+        //dir37 = null;
         loc37 = rc.getLocation().translate(-1, 2);
         if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
                 localWall3 |= (1 << 6);
-                isDirt37 = 0;
+                //isDirt37 = 0;
             } else if (map37.isDirt()) {
                 //passability37 = 1000000;
                 passability37 = 1;
                 //passability37 = 0;
-                isDirt37 = 1;
+                //isDirt37 = 1;
             } else {
                 passability37 = 0;
-                isDirt37 = 0;
+                //isDirt37 = 0;
             }
         } else {
             map37 = null;
@@ -1709,22 +1709,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value39 = 0;
-        dir39 = null;
+        //value39 = 0;
+        //dir39 = null;
         loc39 = rc.getLocation().translate(1, 2);
         if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
                 localWall3 |= (1 << 4);
-                isDirt39 = 0;
+                //isDirt39 = 0;
             } else if (map39.isDirt()) {
                 //passability39 = 1000000;
                 passability39 = 1;
                 //passability39 = 0;
-                isDirt39 = 1;
+                //isDirt39 = 1;
             } else {
                 passability39 = 0;
-                isDirt39 = 0;
+                //isDirt39 = 0;
             }
         } else {
             map39 = null;
@@ -1733,22 +1733,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value47 = 0;
-        dir47 = null;
+        //value47 = 0;
+        //dir47 = null;
         loc47 = rc.getLocation().translate(-2, 1);
         if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
             if (map47.isWall()) {
                 passability47 = 1000000;
                 localWall4 |= (1 << 7);
-                isDirt47 = 0;
+                //isDirt47 = 0;
             } else if (map47.isDirt()) {
                 //passability47 = 1000000;
                 passability47 = 1;
                 //passability47 = 0;
-                isDirt47 = 1;
+                //isDirt47 = 1;
             } else {
                 passability47 = 0;
-                isDirt47 = 0;
+                //isDirt47 = 0;
             }
         } else {
             map47 = null;
@@ -1757,22 +1757,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value51 = 0;
-        dir51 = null;
+        //value51 = 0;
+        //dir51 = null;
         loc51 = rc.getLocation().translate(2, 1);
         if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
             if (map51.isWall()) {
                 passability51 = 1000000;
                 localWall4 |= (1 << 3);
-                isDirt51 = 0;
+                //isDirt51 = 0;
             } else if (map51.isDirt()) {
                 //passability51 = 1000000;
                 passability51 = 1;
                 //passability51 = 0;
-                isDirt51 = 1;
+                //isDirt51 = 1;
             } else {
                 passability51 = 0;
-                isDirt51 = 0;
+                //isDirt51 = 0;
             }
         } else {
             map51 = null;
@@ -1781,22 +1781,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value69 = 0;
-        dir69 = null;
+        //value69 = 0;
+        //dir69 = null;
         loc69 = rc.getLocation().translate(-2, -1);
         if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
             if (map69.isWall()) {
                 passability69 = 1000000;
                 localWall6 |= (1 << 7);
-                isDirt69 = 0;
+                //isDirt69 = 0;
             } else if (map69.isDirt()) {
                 //passability69 = 1000000;
                 passability69 = 1;
                 //passability69 = 0;
-                isDirt69 = 1;
+                //isDirt69 = 1;
             } else {
                 passability69 = 0;
-                isDirt69 = 0;
+                //isDirt69 = 0;
             }
         } else {
             map69 = null;
@@ -1805,22 +1805,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value73 = 0;
-        dir73 = null;
+        //value73 = 0;
+        //dir73 = null;
         loc73 = rc.getLocation().translate(2, -1);
         if (rc.onTheMap(loc73)) {map73 = rc.senseMapInfo(loc73);
             if (map73.isWall()) {
                 passability73 = 1000000;
                 localWall6 |= (1 << 3);
-                isDirt73 = 0;
+                //isDirt73 = 0;
             } else if (map73.isDirt()) {
                 //passability73 = 1000000;
                 passability73 = 1;
                 //passability73 = 0;
-                isDirt73 = 1;
+                //isDirt73 = 1;
             } else {
                 passability73 = 0;
-                isDirt73 = 0;
+                //isDirt73 = 0;
             }
         } else {
             map73 = null;
@@ -1829,22 +1829,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value81 = 0;
-        dir81 = null;
+        //value81 = 0;
+        //dir81 = null;
         loc81 = rc.getLocation().translate(-1, -2);
         if (rc.onTheMap(loc81)) {map81 = rc.senseMapInfo(loc81);
             if (map81.isWall()) {
                 passability81 = 1000000;
                 localWall7 |= (1 << 6);
-                isDirt81 = 0;
+                //isDirt81 = 0;
             } else if (map81.isDirt()) {
                 //passability81 = 1000000;
                 passability81 = 1;
                 //passability81 = 0;
-                isDirt81 = 1;
+                //isDirt81 = 1;
             } else {
                 passability81 = 0;
-                isDirt81 = 0;
+                //isDirt81 = 0;
             }
         } else {
             map81 = null;
@@ -1853,22 +1853,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value83 = 0;
-        dir83 = null;
+        //value83 = 0;
+        //dir83 = null;
         loc83 = rc.getLocation().translate(1, -2);
         if (rc.onTheMap(loc83)) {map83 = rc.senseMapInfo(loc83);
             if (map83.isWall()) {
                 passability83 = 1000000;
                 localWall7 |= (1 << 4);
-                isDirt83 = 0;
+                //isDirt83 = 0;
             } else if (map83.isDirt()) {
                 //passability83 = 1000000;
                 passability83 = 1;
                 //passability83 = 0;
-                isDirt83 = 1;
+                //isDirt83 = 1;
             } else {
                 passability83 = 0;
-                isDirt83 = 0;
+                //isDirt83 = 0;
             }
         } else {
             map83 = null;
@@ -1877,22 +1877,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value36 = 0;
-        dir36 = null;
+        //value36 = 0;
+        //dir36 = null;
         loc36 = rc.getLocation().translate(-2, 2);
         if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
                 localWall3 |= (1 << 7);
-                isDirt36 = 0;
+                //isDirt36 = 0;
             } else if (map36.isDirt()) {
                 //passability36 = 1000000;
                 passability36 = 1;
                 //passability36 = 0;
-                isDirt36 = 1;
+                //isDirt36 = 1;
             } else {
                 passability36 = 0;
-                isDirt36 = 0;
+                //isDirt36 = 0;
             }
         } else {
             map36 = null;
@@ -1901,22 +1901,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value40 = 0;
-        dir40 = null;
+        //value40 = 0;
+        //dir40 = null;
         loc40 = rc.getLocation().translate(2, 2);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 localWall3 |= (1 << 3);
-                isDirt40 = 0;
+                //isDirt40 = 0;
             } else if (map40.isDirt()) {
                 //passability40 = 1000000;
                 passability40 = 1;
                 //passability40 = 0;
-                isDirt40 = 1;
+                //isDirt40 = 1;
             } else {
                 passability40 = 0;
-                isDirt40 = 0;
+                //isDirt40 = 0;
             }
         } else {
             map40 = null;
@@ -1925,22 +1925,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value80 = 0;
-        dir80 = null;
+        //value80 = 0;
+        //dir80 = null;
         loc80 = rc.getLocation().translate(-2, -2);
         if (rc.onTheMap(loc80)) {map80 = rc.senseMapInfo(loc80);
             if (map80.isWall()) {
                 passability80 = 1000000;
                 localWall7 |= (1 << 7);
-                isDirt80 = 0;
+                //isDirt80 = 0;
             } else if (map80.isDirt()) {
                 //passability80 = 1000000;
                 passability80 = 1;
                 //passability80 = 0;
-                isDirt80 = 1;
+                //isDirt80 = 1;
             } else {
                 passability80 = 0;
-                isDirt80 = 0;
+                //isDirt80 = 0;
             }
         } else {
             map80 = null;
@@ -1949,22 +1949,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value84 = 0;
-        dir84 = null;
+        //value84 = 0;
+        //dir84 = null;
         loc84 = rc.getLocation().translate(2, -2);
         if (rc.onTheMap(loc84)) {map84 = rc.senseMapInfo(loc84);
             if (map84.isWall()) {
                 passability84 = 1000000;
                 localWall7 |= (1 << 3);
-                isDirt84 = 0;
+                //isDirt84 = 0;
             } else if (map84.isDirt()) {
                 //passability84 = 1000000;
                 passability84 = 1;
                 //passability84 = 0;
-                isDirt84 = 1;
+                //isDirt84 = 1;
             } else {
                 passability84 = 0;
-                isDirt84 = 0;
+                //isDirt84 = 0;
             }
         } else {
             map84 = null;
@@ -1973,22 +1973,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value27 = 0;
-        dir27 = null;
+        //value27 = 0;
+        //dir27 = null;
         loc27 = rc.getLocation().translate(0, 3);
         if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
             if (map27.isWall()) {
                 passability27 = 1000000;
                 localWall2 |= (1 << 5);
-                isDirt27 = 0;
+                //isDirt27 = 0;
             } else if (map27.isDirt()) {
                 //passability27 = 1000000;
                 passability27 = 1;
                 //passability27 = 0;
-                isDirt27 = 1;
+                //isDirt27 = 1;
             } else {
                 passability27 = 0;
-                isDirt27 = 0;
+                //isDirt27 = 0;
             }
         } else {
             map27 = null;
@@ -1997,22 +1997,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value57 = 0;
-        dir57 = null;
+        //value57 = 0;
+        //dir57 = null;
         loc57 = rc.getLocation().translate(-3, 0);
         if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
             if (map57.isWall()) {
                 passability57 = 1000000;
                 localWall5 |= (1 << 8);
-                isDirt57 = 0;
+                //isDirt57 = 0;
             } else if (map57.isDirt()) {
                 //passability57 = 1000000;
                 passability57 = 1;
                 //passability57 = 0;
-                isDirt57 = 1;
+                //isDirt57 = 1;
             } else {
                 passability57 = 0;
-                isDirt57 = 0;
+                //isDirt57 = 0;
             }
         } else {
             map57 = null;
@@ -2021,22 +2021,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value63 = 0;
-        dir63 = null;
+        //value63 = 0;
+        //dir63 = null;
         loc63 = rc.getLocation().translate(3, 0);
         if (rc.onTheMap(loc63)) {map63 = rc.senseMapInfo(loc63);
             if (map63.isWall()) {
                 passability63 = 1000000;
                 localWall5 |= (1 << 2);
-                isDirt63 = 0;
+                //isDirt63 = 0;
             } else if (map63.isDirt()) {
                 //passability63 = 1000000;
                 passability63 = 1;
                 //passability63 = 0;
-                isDirt63 = 1;
+                //isDirt63 = 1;
             } else {
                 passability63 = 0;
-                isDirt63 = 0;
+                //isDirt63 = 0;
             }
         } else {
             map63 = null;
@@ -2045,22 +2045,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value93 = 0;
-        dir93 = null;
+        //value93 = 0;
+        //dir93 = null;
         loc93 = rc.getLocation().translate(0, -3);
         if (rc.onTheMap(loc93)) {map93 = rc.senseMapInfo(loc93);
             if (map93.isWall()) {
                 passability93 = 1000000;
                 localWall8 |= (1 << 5);
-                isDirt93 = 0;
+                //isDirt93 = 0;
             } else if (map93.isDirt()) {
                 //passability93 = 1000000;
                 passability93 = 1;
                 //passability93 = 0;
-                isDirt93 = 1;
+                //isDirt93 = 1;
             } else {
                 passability93 = 0;
-                isDirt93 = 0;
+                //isDirt93 = 0;
             }
         } else {
             map93 = null;
@@ -2069,22 +2069,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value26 = 0;
-        dir26 = null;
+        //value26 = 0;
+        //dir26 = null;
         loc26 = rc.getLocation().translate(-1, 3);
         if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
             if (map26.isWall()) {
                 passability26 = 1000000;
                 localWall2 |= (1 << 6);
-                isDirt26 = 0;
+                //isDirt26 = 0;
             } else if (map26.isDirt()) {
                 //passability26 = 1000000;
                 passability26 = 1;
                 //passability26 = 0;
-                isDirt26 = 1;
+                //isDirt26 = 1;
             } else {
                 passability26 = 0;
-                isDirt26 = 0;
+                //isDirt26 = 0;
             }
         } else {
             map26 = null;
@@ -2093,22 +2093,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value28 = 0;
-        dir28 = null;
+        //value28 = 0;
+        //dir28 = null;
         loc28 = rc.getLocation().translate(1, 3);
         if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
             if (map28.isWall()) {
                 passability28 = 1000000;
                 localWall2 |= (1 << 4);
-                isDirt28 = 0;
+                //isDirt28 = 0;
             } else if (map28.isDirt()) {
                 //passability28 = 1000000;
                 passability28 = 1;
                 //passability28 = 0;
-                isDirt28 = 1;
+                //isDirt28 = 1;
             } else {
                 passability28 = 0;
-                isDirt28 = 0;
+                //isDirt28 = 0;
             }
         } else {
             map28 = null;
@@ -2117,22 +2117,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value46 = 0;
-        dir46 = null;
+        //value46 = 0;
+        //dir46 = null;
         loc46 = rc.getLocation().translate(-3, 1);
         if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
             if (map46.isWall()) {
                 passability46 = 1000000;
                 localWall4 |= (1 << 8);
-                isDirt46 = 0;
+                //isDirt46 = 0;
             } else if (map46.isDirt()) {
                 //passability46 = 1000000;
                 passability46 = 1;
                 //passability46 = 0;
-                isDirt46 = 1;
+                //isDirt46 = 1;
             } else {
                 passability46 = 0;
-                isDirt46 = 0;
+                //isDirt46 = 0;
             }
         } else {
             map46 = null;
@@ -2141,22 +2141,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value52 = 0;
-        dir52 = null;
+        //value52 = 0;
+        //dir52 = null;
         loc52 = rc.getLocation().translate(3, 1);
         if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
             if (map52.isWall()) {
                 passability52 = 1000000;
                 localWall4 |= (1 << 2);
-                isDirt52 = 0;
+                //isDirt52 = 0;
             } else if (map52.isDirt()) {
                 //passability52 = 1000000;
                 passability52 = 1;
                 //passability52 = 0;
-                isDirt52 = 1;
+                //isDirt52 = 1;
             } else {
                 passability52 = 0;
-                isDirt52 = 0;
+                //isDirt52 = 0;
             }
         } else {
             map52 = null;
@@ -2165,22 +2165,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value68 = 0;
-        dir68 = null;
+        //value68 = 0;
+        //dir68 = null;
         loc68 = rc.getLocation().translate(-3, -1);
         if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
             if (map68.isWall()) {
                 passability68 = 1000000;
                 localWall6 |= (1 << 8);
-                isDirt68 = 0;
+                //isDirt68 = 0;
             } else if (map68.isDirt()) {
                 //passability68 = 1000000;
                 passability68 = 1;
                 //passability68 = 0;
-                isDirt68 = 1;
+                //isDirt68 = 1;
             } else {
                 passability68 = 0;
-                isDirt68 = 0;
+                //isDirt68 = 0;
             }
         } else {
             map68 = null;
@@ -2189,22 +2189,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value74 = 0;
-        dir74 = null;
+        //value74 = 0;
+        //dir74 = null;
         loc74 = rc.getLocation().translate(3, -1);
         if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
             if (map74.isWall()) {
                 passability74 = 1000000;
                 localWall6 |= (1 << 2);
-                isDirt74 = 0;
+                //isDirt74 = 0;
             } else if (map74.isDirt()) {
                 //passability74 = 1000000;
                 passability74 = 1;
                 //passability74 = 0;
-                isDirt74 = 1;
+                //isDirt74 = 1;
             } else {
                 passability74 = 0;
-                isDirt74 = 0;
+                //isDirt74 = 0;
             }
         } else {
             map74 = null;
@@ -2213,22 +2213,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value92 = 0;
-        dir92 = null;
+        //value92 = 0;
+        //dir92 = null;
         loc92 = rc.getLocation().translate(-1, -3);
         if (rc.onTheMap(loc92)) {map92 = rc.senseMapInfo(loc92);
             if (map92.isWall()) {
                 passability92 = 1000000;
                 localWall8 |= (1 << 6);
-                isDirt92 = 0;
+                //isDirt92 = 0;
             } else if (map92.isDirt()) {
                 //passability92 = 1000000;
                 passability92 = 1;
                 //passability92 = 0;
-                isDirt92 = 1;
+                //isDirt92 = 1;
             } else {
                 passability92 = 0;
-                isDirt92 = 0;
+                //isDirt92 = 0;
             }
         } else {
             map92 = null;
@@ -2237,22 +2237,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value94 = 0;
-        dir94 = null;
+        //value94 = 0;
+        //dir94 = null;
         loc94 = rc.getLocation().translate(1, -3);
         if (rc.onTheMap(loc94)) {map94 = rc.senseMapInfo(loc94);
             if (map94.isWall()) {
                 passability94 = 1000000;
                 localWall8 |= (1 << 4);
-                isDirt94 = 0;
+                //isDirt94 = 0;
             } else if (map94.isDirt()) {
                 //passability94 = 1000000;
                 passability94 = 1;
                 //passability94 = 0;
-                isDirt94 = 1;
+                //isDirt94 = 1;
             } else {
                 passability94 = 0;
-                isDirt94 = 0;
+                //isDirt94 = 0;
             }
         } else {
             map94 = null;
@@ -2261,22 +2261,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value25 = 0;
-        dir25 = null;
+        //value25 = 0;
+        //dir25 = null;
         loc25 = rc.getLocation().translate(-2, 3);
         if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
             if (map25.isWall()) {
                 passability25 = 1000000;
                 localWall2 |= (1 << 7);
-                isDirt25 = 0;
+                //isDirt25 = 0;
             } else if (map25.isDirt()) {
                 //passability25 = 1000000;
                 passability25 = 1;
                 //passability25 = 0;
-                isDirt25 = 1;
+                //isDirt25 = 1;
             } else {
                 passability25 = 0;
-                isDirt25 = 0;
+                //isDirt25 = 0;
             }
         } else {
             map25 = null;
@@ -2285,22 +2285,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value29 = 0;
-        dir29 = null;
+        //value29 = 0;
+        //dir29 = null;
         loc29 = rc.getLocation().translate(2, 3);
         if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
             if (map29.isWall()) {
                 passability29 = 1000000;
                 localWall2 |= (1 << 3);
-                isDirt29 = 0;
+                //isDirt29 = 0;
             } else if (map29.isDirt()) {
                 //passability29 = 1000000;
                 passability29 = 1;
                 //passability29 = 0;
-                isDirt29 = 1;
+                //isDirt29 = 1;
             } else {
                 passability29 = 0;
-                isDirt29 = 0;
+                //isDirt29 = 0;
             }
         } else {
             map29 = null;
@@ -2309,22 +2309,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value35 = 0;
-        dir35 = null;
+        //value35 = 0;
+        //dir35 = null;
         loc35 = rc.getLocation().translate(-3, 2);
         if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
             if (map35.isWall()) {
                 passability35 = 1000000;
                 localWall3 |= (1 << 8);
-                isDirt35 = 0;
+                //isDirt35 = 0;
             } else if (map35.isDirt()) {
                 //passability35 = 1000000;
                 passability35 = 1;
                 //passability35 = 0;
-                isDirt35 = 1;
+                //isDirt35 = 1;
             } else {
                 passability35 = 0;
-                isDirt35 = 0;
+                //isDirt35 = 0;
             }
         } else {
             map35 = null;
@@ -2333,22 +2333,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value41 = 0;
-        dir41 = null;
+        //value41 = 0;
+        //dir41 = null;
         loc41 = rc.getLocation().translate(3, 2);
         if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
                 localWall3 |= (1 << 2);
-                isDirt41 = 0;
+                //isDirt41 = 0;
             } else if (map41.isDirt()) {
                 //passability41 = 1000000;
                 passability41 = 1;
                 //passability41 = 0;
-                isDirt41 = 1;
+                //isDirt41 = 1;
             } else {
                 passability41 = 0;
-                isDirt41 = 0;
+                //isDirt41 = 0;
             }
         } else {
             map41 = null;
@@ -2357,22 +2357,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value79 = 0;
-        dir79 = null;
+        //value79 = 0;
+        //dir79 = null;
         loc79 = rc.getLocation().translate(-3, -2);
         if (rc.onTheMap(loc79)) {map79 = rc.senseMapInfo(loc79);
             if (map79.isWall()) {
                 passability79 = 1000000;
                 localWall7 |= (1 << 8);
-                isDirt79 = 0;
+                //isDirt79 = 0;
             } else if (map79.isDirt()) {
                 //passability79 = 1000000;
                 passability79 = 1;
                 //passability79 = 0;
-                isDirt79 = 1;
+                //isDirt79 = 1;
             } else {
                 passability79 = 0;
-                isDirt79 = 0;
+                //isDirt79 = 0;
             }
         } else {
             map79 = null;
@@ -2381,22 +2381,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value85 = 0;
-        dir85 = null;
+        //value85 = 0;
+        //dir85 = null;
         loc85 = rc.getLocation().translate(3, -2);
         if (rc.onTheMap(loc85)) {map85 = rc.senseMapInfo(loc85);
             if (map85.isWall()) {
                 passability85 = 1000000;
                 localWall7 |= (1 << 2);
-                isDirt85 = 0;
+                //isDirt85 = 0;
             } else if (map85.isDirt()) {
                 //passability85 = 1000000;
                 passability85 = 1;
                 //passability85 = 0;
-                isDirt85 = 1;
+                //isDirt85 = 1;
             } else {
                 passability85 = 0;
-                isDirt85 = 0;
+                //isDirt85 = 0;
             }
         } else {
             map85 = null;
@@ -2405,22 +2405,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value91 = 0;
-        dir91 = null;
+        //value91 = 0;
+        //dir91 = null;
         loc91 = rc.getLocation().translate(-2, -3);
         if (rc.onTheMap(loc91)) {map91 = rc.senseMapInfo(loc91);
             if (map91.isWall()) {
                 passability91 = 1000000;
                 localWall8 |= (1 << 7);
-                isDirt91 = 0;
+                //isDirt91 = 0;
             } else if (map91.isDirt()) {
                 //passability91 = 1000000;
                 passability91 = 1;
                 //passability91 = 0;
-                isDirt91 = 1;
+                //isDirt91 = 1;
             } else {
                 passability91 = 0;
-                isDirt91 = 0;
+                //isDirt91 = 0;
             }
         } else {
             map91 = null;
@@ -2429,22 +2429,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value95 = 0;
-        dir95 = null;
+        //value95 = 0;
+        //dir95 = null;
         loc95 = rc.getLocation().translate(2, -3);
         if (rc.onTheMap(loc95)) {map95 = rc.senseMapInfo(loc95);
             if (map95.isWall()) {
                 passability95 = 1000000;
                 localWall8 |= (1 << 3);
-                isDirt95 = 0;
+                //isDirt95 = 0;
             } else if (map95.isDirt()) {
                 //passability95 = 1000000;
                 passability95 = 1;
                 //passability95 = 0;
-                isDirt95 = 1;
+                //isDirt95 = 1;
             } else {
                 passability95 = 0;
-                isDirt95 = 0;
+                //isDirt95 = 0;
             }
         } else {
             map95 = null;
@@ -2453,22 +2453,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value16 = 0;
-        dir16 = null;
+        //value16 = 0;
+        //dir16 = null;
         loc16 = rc.getLocation().translate(0, 4);
         if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
                 localWall1 |= (1 << 5);
-                isDirt16 = 0;
+                //isDirt16 = 0;
             } else if (map16.isDirt()) {
                 //passability16 = 1000000;
                 passability16 = 1;
                 //passability16 = 0;
-                isDirt16 = 1;
+                //isDirt16 = 1;
             } else {
                 passability16 = 0;
-                isDirt16 = 0;
+                //isDirt16 = 0;
             }
         } else {
             map16 = null;
@@ -2477,22 +2477,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value56 = 0;
-        dir56 = null;
+        //value56 = 0;
+        //dir56 = null;
         loc56 = rc.getLocation().translate(-4, 0);
         if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
                 localWall5 |= (1 << 9);
-                isDirt56 = 0;
+                //isDirt56 = 0;
             } else if (map56.isDirt()) {
                 //passability56 = 1000000;
                 passability56 = 1;
                 //passability56 = 0;
-                isDirt56 = 1;
+                //isDirt56 = 1;
             } else {
                 passability56 = 0;
-                isDirt56 = 0;
+                //isDirt56 = 0;
             }
         } else {
             map56 = null;
@@ -2501,22 +2501,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value64 = 0;
-        dir64 = null;
+        //value64 = 0;
+        //dir64 = null;
         loc64 = rc.getLocation().translate(4, 0);
         if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
                 localWall5 |= (1 << 1);
-                isDirt64 = 0;
+                //isDirt64 = 0;
             } else if (map64.isDirt()) {
                 //passability64 = 1000000;
                 passability64 = 1;
                 //passability64 = 0;
-                isDirt64 = 1;
+                //isDirt64 = 1;
             } else {
                 passability64 = 0;
-                isDirt64 = 0;
+                //isDirt64 = 0;
             }
         } else {
             map64 = null;
@@ -2525,22 +2525,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value104 = 0;
-        dir104 = null;
+        //value104 = 0;
+        //dir104 = null;
         loc104 = rc.getLocation().translate(0, -4);
         if (rc.onTheMap(loc104)) {map104 = rc.senseMapInfo(loc104);
             if (map104.isWall()) {
                 passability104 = 1000000;
                 localWall9 |= (1 << 5);
-                isDirt104 = 0;
+                //isDirt104 = 0;
             } else if (map104.isDirt()) {
                 //passability104 = 1000000;
                 passability104 = 1;
                 //passability104 = 0;
-                isDirt104 = 1;
+                //isDirt104 = 1;
             } else {
                 passability104 = 0;
-                isDirt104 = 0;
+                //isDirt104 = 0;
             }
         } else {
             map104 = null;
@@ -2549,22 +2549,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value15 = 0;
-        dir15 = null;
+        //value15 = 0;
+        //dir15 = null;
         loc15 = rc.getLocation().translate(-1, 4);
         if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
             if (map15.isWall()) {
                 passability15 = 1000000;
                 localWall1 |= (1 << 6);
-                isDirt15 = 0;
+                //isDirt15 = 0;
             } else if (map15.isDirt()) {
                 //passability15 = 1000000;
                 passability15 = 1;
                 //passability15 = 0;
-                isDirt15 = 1;
+                //isDirt15 = 1;
             } else {
                 passability15 = 0;
-                isDirt15 = 0;
+                //isDirt15 = 0;
             }
         } else {
             map15 = null;
@@ -2573,22 +2573,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value17 = 0;
-        dir17 = null;
+        //value17 = 0;
+        //dir17 = null;
         loc17 = rc.getLocation().translate(1, 4);
         if (rc.onTheMap(loc17)) {map17 = rc.senseMapInfo(loc17);
             if (map17.isWall()) {
                 passability17 = 1000000;
                 localWall1 |= (1 << 4);
-                isDirt17 = 0;
+                //isDirt17 = 0;
             } else if (map17.isDirt()) {
                 //passability17 = 1000000;
                 passability17 = 1;
                 //passability17 = 0;
-                isDirt17 = 1;
+                //isDirt17 = 1;
             } else {
                 passability17 = 0;
-                isDirt17 = 0;
+                //isDirt17 = 0;
             }
         } else {
             map17 = null;
@@ -2597,22 +2597,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value45 = 0;
-        dir45 = null;
+        //value45 = 0;
+        //dir45 = null;
         loc45 = rc.getLocation().translate(-4, 1);
         if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
             if (map45.isWall()) {
                 passability45 = 1000000;
                 localWall4 |= (1 << 9);
-                isDirt45 = 0;
+                //isDirt45 = 0;
             } else if (map45.isDirt()) {
                 //passability45 = 1000000;
                 passability45 = 1;
                 //passability45 = 0;
-                isDirt45 = 1;
+                //isDirt45 = 1;
             } else {
                 passability45 = 0;
-                isDirt45 = 0;
+                //isDirt45 = 0;
             }
         } else {
             map45 = null;
@@ -2621,22 +2621,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value53 = 0;
-        dir53 = null;
+        //value53 = 0;
+        //dir53 = null;
         loc53 = rc.getLocation().translate(4, 1);
         if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
             if (map53.isWall()) {
                 passability53 = 1000000;
                 localWall4 |= (1 << 1);
-                isDirt53 = 0;
+                //isDirt53 = 0;
             } else if (map53.isDirt()) {
                 //passability53 = 1000000;
                 passability53 = 1;
                 //passability53 = 0;
-                isDirt53 = 1;
+                //isDirt53 = 1;
             } else {
                 passability53 = 0;
-                isDirt53 = 0;
+                //isDirt53 = 0;
             }
         } else {
             map53 = null;
@@ -2645,22 +2645,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value67 = 0;
-        dir67 = null;
+        //value67 = 0;
+        //dir67 = null;
         loc67 = rc.getLocation().translate(-4, -1);
         if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
                 localWall6 |= (1 << 9);
-                isDirt67 = 0;
+                //isDirt67 = 0;
             } else if (map67.isDirt()) {
                 //passability67 = 1000000;
                 passability67 = 1;
                 //passability67 = 0;
-                isDirt67 = 1;
+                //isDirt67 = 1;
             } else {
                 passability67 = 0;
-                isDirt67 = 0;
+                //isDirt67 = 0;
             }
         } else {
             map67 = null;
@@ -2669,22 +2669,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value75 = 0;
-        dir75 = null;
+        //value75 = 0;
+        //dir75 = null;
         loc75 = rc.getLocation().translate(4, -1);
         if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
             if (map75.isWall()) {
                 passability75 = 1000000;
                 localWall6 |= (1 << 1);
-                isDirt75 = 0;
+                //isDirt75 = 0;
             } else if (map75.isDirt()) {
                 //passability75 = 1000000;
                 passability75 = 1;
                 //passability75 = 0;
-                isDirt75 = 1;
+                //isDirt75 = 1;
             } else {
                 passability75 = 0;
-                isDirt75 = 0;
+                //isDirt75 = 0;
             }
         } else {
             map75 = null;
@@ -2693,22 +2693,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value103 = 0;
-        dir103 = null;
+        //value103 = 0;
+        //dir103 = null;
         loc103 = rc.getLocation().translate(-1, -4);
         if (rc.onTheMap(loc103)) {map103 = rc.senseMapInfo(loc103);
             if (map103.isWall()) {
                 passability103 = 1000000;
                 localWall9 |= (1 << 6);
-                isDirt103 = 0;
+                //isDirt103 = 0;
             } else if (map103.isDirt()) {
                 //passability103 = 1000000;
                 passability103 = 1;
                 //passability103 = 0;
-                isDirt103 = 1;
+                //isDirt103 = 1;
             } else {
                 passability103 = 0;
-                isDirt103 = 0;
+                //isDirt103 = 0;
             }
         } else {
             map103 = null;
@@ -2717,22 +2717,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value105 = 0;
-        dir105 = null;
+        //value105 = 0;
+        //dir105 = null;
         loc105 = rc.getLocation().translate(1, -4);
         if (rc.onTheMap(loc105)) {map105 = rc.senseMapInfo(loc105);
             if (map105.isWall()) {
                 passability105 = 1000000;
                 localWall9 |= (1 << 4);
-                isDirt105 = 0;
+                //isDirt105 = 0;
             } else if (map105.isDirt()) {
                 //passability105 = 1000000;
                 passability105 = 1;
                 //passability105 = 0;
-                isDirt105 = 1;
+                //isDirt105 = 1;
             } else {
                 passability105 = 0;
-                isDirt105 = 0;
+                //isDirt105 = 0;
             }
         } else {
             map105 = null;
@@ -2741,22 +2741,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value24 = 0;
-        dir24 = null;
+        //value24 = 0;
+        //dir24 = null;
         loc24 = rc.getLocation().translate(-3, 3);
         if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
                 localWall2 |= (1 << 8);
-                isDirt24 = 0;
+                //isDirt24 = 0;
             } else if (map24.isDirt()) {
                 //passability24 = 1000000;
                 passability24 = 1;
                 //passability24 = 0;
-                isDirt24 = 1;
+                //isDirt24 = 1;
             } else {
                 passability24 = 0;
-                isDirt24 = 0;
+                //isDirt24 = 0;
             }
         } else {
             map24 = null;
@@ -2765,22 +2765,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value30 = 0;
-        dir30 = null;
+        //value30 = 0;
+        //dir30 = null;
         loc30 = rc.getLocation().translate(3, 3);
         if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
                 localWall2 |= (1 << 2);
-                isDirt30 = 0;
+                //isDirt30 = 0;
             } else if (map30.isDirt()) {
                 //passability30 = 1000000;
                 passability30 = 1;
                 //passability30 = 0;
-                isDirt30 = 1;
+                //isDirt30 = 1;
             } else {
                 passability30 = 0;
-                isDirt30 = 0;
+                //isDirt30 = 0;
             }
         } else {
             map30 = null;
@@ -2789,22 +2789,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value90 = 0;
-        dir90 = null;
+        //value90 = 0;
+        //dir90 = null;
         loc90 = rc.getLocation().translate(-3, -3);
         if (rc.onTheMap(loc90)) {map90 = rc.senseMapInfo(loc90);
             if (map90.isWall()) {
                 passability90 = 1000000;
                 localWall8 |= (1 << 8);
-                isDirt90 = 0;
+                //isDirt90 = 0;
             } else if (map90.isDirt()) {
                 //passability90 = 1000000;
                 passability90 = 1;
                 //passability90 = 0;
-                isDirt90 = 1;
+                //isDirt90 = 1;
             } else {
                 passability90 = 0;
-                isDirt90 = 0;
+                //isDirt90 = 0;
             }
         } else {
             map90 = null;
@@ -2813,22 +2813,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value96 = 0;
-        dir96 = null;
+        //value96 = 0;
+        //dir96 = null;
         loc96 = rc.getLocation().translate(3, -3);
         if (rc.onTheMap(loc96)) {map96 = rc.senseMapInfo(loc96);
             if (map96.isWall()) {
                 passability96 = 1000000;
                 localWall8 |= (1 << 2);
-                isDirt96 = 0;
+                //isDirt96 = 0;
             } else if (map96.isDirt()) {
                 //passability96 = 1000000;
                 passability96 = 1;
                 //passability96 = 0;
-                isDirt96 = 1;
+                //isDirt96 = 1;
             } else {
                 passability96 = 0;
-                isDirt96 = 0;
+                //isDirt96 = 0;
             }
         } else {
             map96 = null;
@@ -2837,22 +2837,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value14 = 0;
-        dir14 = null;
+        //value14 = 0;
+        //dir14 = null;
         loc14 = rc.getLocation().translate(-2, 4);
         if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
             if (map14.isWall()) {
                 passability14 = 1000000;
                 localWall1 |= (1 << 7);
-                isDirt14 = 0;
+                //isDirt14 = 0;
             } else if (map14.isDirt()) {
                 //passability14 = 1000000;
                 passability14 = 1;
                 //passability14 = 0;
-                isDirt14 = 1;
+                //isDirt14 = 1;
             } else {
                 passability14 = 0;
-                isDirt14 = 0;
+                //isDirt14 = 0;
             }
         } else {
             map14 = null;
@@ -2861,22 +2861,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value18 = 0;
-        dir18 = null;
+        //value18 = 0;
+        //dir18 = null;
         loc18 = rc.getLocation().translate(2, 4);
         if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
             if (map18.isWall()) {
                 passability18 = 1000000;
                 localWall1 |= (1 << 3);
-                isDirt18 = 0;
+                //isDirt18 = 0;
             } else if (map18.isDirt()) {
                 //passability18 = 1000000;
                 passability18 = 1;
                 //passability18 = 0;
-                isDirt18 = 1;
+                //isDirt18 = 1;
             } else {
                 passability18 = 0;
-                isDirt18 = 0;
+                //isDirt18 = 0;
             }
         } else {
             map18 = null;
@@ -2885,22 +2885,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value34 = 0;
-        dir34 = null;
+        //value34 = 0;
+        //dir34 = null;
         loc34 = rc.getLocation().translate(-4, 2);
         if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
             if (map34.isWall()) {
                 passability34 = 1000000;
                 localWall3 |= (1 << 9);
-                isDirt34 = 0;
+                //isDirt34 = 0;
             } else if (map34.isDirt()) {
                 //passability34 = 1000000;
                 passability34 = 1;
                 //passability34 = 0;
-                isDirt34 = 1;
+                //isDirt34 = 1;
             } else {
                 passability34 = 0;
-                isDirt34 = 0;
+                //isDirt34 = 0;
             }
         } else {
             map34 = null;
@@ -2909,22 +2909,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value42 = 0;
-        dir42 = null;
+        //value42 = 0;
+        //dir42 = null;
         loc42 = rc.getLocation().translate(4, 2);
         if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
                 localWall3 |= (1 << 1);
-                isDirt42 = 0;
+                //isDirt42 = 0;
             } else if (map42.isDirt()) {
                 //passability42 = 1000000;
                 passability42 = 1;
                 //passability42 = 0;
-                isDirt42 = 1;
+                //isDirt42 = 1;
             } else {
                 passability42 = 0;
-                isDirt42 = 0;
+                //isDirt42 = 0;
             }
         } else {
             map42 = null;
@@ -2933,22 +2933,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value78 = 0;
-        dir78 = null;
+        //value78 = 0;
+        //dir78 = null;
         loc78 = rc.getLocation().translate(-4, -2);
         if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
             if (map78.isWall()) {
                 passability78 = 1000000;
                 localWall7 |= (1 << 9);
-                isDirt78 = 0;
+                //isDirt78 = 0;
             } else if (map78.isDirt()) {
                 //passability78 = 1000000;
                 passability78 = 1;
                 //passability78 = 0;
-                isDirt78 = 1;
+                //isDirt78 = 1;
             } else {
                 passability78 = 0;
-                isDirt78 = 0;
+                //isDirt78 = 0;
             }
         } else {
             map78 = null;
@@ -2957,22 +2957,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value86 = 0;
-        dir86 = null;
+        //value86 = 0;
+        //dir86 = null;
         loc86 = rc.getLocation().translate(4, -2);
         if (rc.onTheMap(loc86)) {map86 = rc.senseMapInfo(loc86);
             if (map86.isWall()) {
                 passability86 = 1000000;
                 localWall7 |= (1 << 1);
-                isDirt86 = 0;
+                //isDirt86 = 0;
             } else if (map86.isDirt()) {
                 //passability86 = 1000000;
                 passability86 = 1;
                 //passability86 = 0;
-                isDirt86 = 1;
+                //isDirt86 = 1;
             } else {
                 passability86 = 0;
-                isDirt86 = 0;
+                //isDirt86 = 0;
             }
         } else {
             map86 = null;
@@ -2981,22 +2981,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value102 = 0;
-        dir102 = null;
+        //value102 = 0;
+        //dir102 = null;
         loc102 = rc.getLocation().translate(-2, -4);
         if (rc.onTheMap(loc102)) {map102 = rc.senseMapInfo(loc102);
             if (map102.isWall()) {
                 passability102 = 1000000;
                 localWall9 |= (1 << 7);
-                isDirt102 = 0;
+                //isDirt102 = 0;
             } else if (map102.isDirt()) {
                 //passability102 = 1000000;
                 passability102 = 1;
                 //passability102 = 0;
-                isDirt102 = 1;
+                //isDirt102 = 1;
             } else {
                 passability102 = 0;
-                isDirt102 = 0;
+                //isDirt102 = 0;
             }
         } else {
             map102 = null;
@@ -3005,22 +3005,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value106 = 0;
-        dir106 = null;
+        //value106 = 0;
+        //dir106 = null;
         loc106 = rc.getLocation().translate(2, -4);
         if (rc.onTheMap(loc106)) {map106 = rc.senseMapInfo(loc106);
             if (map106.isWall()) {
                 passability106 = 1000000;
                 localWall9 |= (1 << 3);
-                isDirt106 = 0;
+                //isDirt106 = 0;
             } else if (map106.isDirt()) {
                 //passability106 = 1000000;
                 passability106 = 1;
                 //passability106 = 0;
-                isDirt106 = 1;
+                //isDirt106 = 1;
             } else {
                 passability106 = 0;
-                isDirt106 = 0;
+                //isDirt106 = 0;
             }
         } else {
             map106 = null;
@@ -3029,22 +3029,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value5 = 0;
-        dir5 = null;
+        //value5 = 0;
+        //dir5 = null;
         loc5 = rc.getLocation().translate(0, 5);
         if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
             if (map5.isWall()) {
                 passability5 = 1000000;
                 localWall0 |= (1 << 5);
-                isDirt5 = 0;
+                //isDirt5 = 0;
             } else if (map5.isDirt()) {
                 //passability5 = 1000000;
                 passability5 = 1;
                 //passability5 = 0;
-                isDirt5 = 1;
+                //isDirt5 = 1;
             } else {
                 passability5 = 0;
-                isDirt5 = 0;
+                //isDirt5 = 0;
             }
         } else {
             map5 = null;
@@ -3053,22 +3053,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value13 = 0;
-        dir13 = null;
+        //value13 = 0;
+        //dir13 = null;
         loc13 = rc.getLocation().translate(-3, 4);
         if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
                 localWall1 |= (1 << 8);
-                isDirt13 = 0;
+                //isDirt13 = 0;
             } else if (map13.isDirt()) {
                 //passability13 = 1000000;
                 passability13 = 1;
                 //passability13 = 0;
-                isDirt13 = 1;
+                //isDirt13 = 1;
             } else {
                 passability13 = 0;
-                isDirt13 = 0;
+                //isDirt13 = 0;
             }
         } else {
             map13 = null;
@@ -3077,22 +3077,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value19 = 0;
-        dir19 = null;
+        //value19 = 0;
+        //dir19 = null;
         loc19 = rc.getLocation().translate(3, 4);
         if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
             if (map19.isWall()) {
                 passability19 = 1000000;
                 localWall1 |= (1 << 2);
-                isDirt19 = 0;
+                //isDirt19 = 0;
             } else if (map19.isDirt()) {
                 //passability19 = 1000000;
                 passability19 = 1;
                 //passability19 = 0;
-                isDirt19 = 1;
+                //isDirt19 = 1;
             } else {
                 passability19 = 0;
-                isDirt19 = 0;
+                //isDirt19 = 0;
             }
         } else {
             map19 = null;
@@ -3101,22 +3101,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value23 = 0;
-        dir23 = null;
+        //value23 = 0;
+        //dir23 = null;
         loc23 = rc.getLocation().translate(-4, 3);
         if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
             if (map23.isWall()) {
                 passability23 = 1000000;
                 localWall2 |= (1 << 9);
-                isDirt23 = 0;
+                //isDirt23 = 0;
             } else if (map23.isDirt()) {
                 //passability23 = 1000000;
                 passability23 = 1;
                 //passability23 = 0;
-                isDirt23 = 1;
+                //isDirt23 = 1;
             } else {
                 passability23 = 0;
-                isDirt23 = 0;
+                //isDirt23 = 0;
             }
         } else {
             map23 = null;
@@ -3125,22 +3125,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value31 = 0;
-        dir31 = null;
+        //value31 = 0;
+        //dir31 = null;
         loc31 = rc.getLocation().translate(4, 3);
         if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
                 localWall2 |= (1 << 1);
-                isDirt31 = 0;
+                //isDirt31 = 0;
             } else if (map31.isDirt()) {
                 //passability31 = 1000000;
                 passability31 = 1;
                 //passability31 = 0;
-                isDirt31 = 1;
+                //isDirt31 = 1;
             } else {
                 passability31 = 0;
-                isDirt31 = 0;
+                //isDirt31 = 0;
             }
         } else {
             map31 = null;
@@ -3149,22 +3149,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value55 = 0;
-        dir55 = null;
+        //value55 = 0;
+        //dir55 = null;
         loc55 = rc.getLocation().translate(-5, 0);
         if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
             if (map55.isWall()) {
                 passability55 = 1000000;
                 localWall5 |= (1 << 10);
-                isDirt55 = 0;
+                //isDirt55 = 0;
             } else if (map55.isDirt()) {
                 //passability55 = 1000000;
                 passability55 = 1;
                 //passability55 = 0;
-                isDirt55 = 1;
+                //isDirt55 = 1;
             } else {
                 passability55 = 0;
-                isDirt55 = 0;
+                //isDirt55 = 0;
             }
         } else {
             map55 = null;
@@ -3173,22 +3173,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value65 = 0;
-        dir65 = null;
+        //value65 = 0;
+        //dir65 = null;
         loc65 = rc.getLocation().translate(5, 0);
         if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
             if (map65.isWall()) {
                 passability65 = 1000000;
                 localWall5 |= (1 << 0);
-                isDirt65 = 0;
+                //isDirt65 = 0;
             } else if (map65.isDirt()) {
                 //passability65 = 1000000;
                 passability65 = 1;
                 //passability65 = 0;
-                isDirt65 = 1;
+                //isDirt65 = 1;
             } else {
                 passability65 = 0;
-                isDirt65 = 0;
+                //isDirt65 = 0;
             }
         } else {
             map65 = null;
@@ -3197,22 +3197,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value89 = 0;
-        dir89 = null;
+        //value89 = 0;
+        //dir89 = null;
         loc89 = rc.getLocation().translate(-4, -3);
         if (rc.onTheMap(loc89)) {map89 = rc.senseMapInfo(loc89);
             if (map89.isWall()) {
                 passability89 = 1000000;
                 localWall8 |= (1 << 9);
-                isDirt89 = 0;
+                //isDirt89 = 0;
             } else if (map89.isDirt()) {
                 //passability89 = 1000000;
                 passability89 = 1;
                 //passability89 = 0;
-                isDirt89 = 1;
+                //isDirt89 = 1;
             } else {
                 passability89 = 0;
-                isDirt89 = 0;
+                //isDirt89 = 0;
             }
         } else {
             map89 = null;
@@ -3221,22 +3221,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value97 = 0;
-        dir97 = null;
+        //value97 = 0;
+        //dir97 = null;
         loc97 = rc.getLocation().translate(4, -3);
         if (rc.onTheMap(loc97)) {map97 = rc.senseMapInfo(loc97);
             if (map97.isWall()) {
                 passability97 = 1000000;
                 localWall8 |= (1 << 1);
-                isDirt97 = 0;
+                //isDirt97 = 0;
             } else if (map97.isDirt()) {
                 //passability97 = 1000000;
                 passability97 = 1;
                 //passability97 = 0;
-                isDirt97 = 1;
+                //isDirt97 = 1;
             } else {
                 passability97 = 0;
-                isDirt97 = 0;
+                //isDirt97 = 0;
             }
         } else {
             map97 = null;
@@ -3245,22 +3245,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value101 = 0;
-        dir101 = null;
+        //value101 = 0;
+        //dir101 = null;
         loc101 = rc.getLocation().translate(-3, -4);
         if (rc.onTheMap(loc101)) {map101 = rc.senseMapInfo(loc101);
             if (map101.isWall()) {
                 passability101 = 1000000;
                 localWall9 |= (1 << 8);
-                isDirt101 = 0;
+                //isDirt101 = 0;
             } else if (map101.isDirt()) {
                 //passability101 = 1000000;
                 passability101 = 1;
                 //passability101 = 0;
-                isDirt101 = 1;
+                //isDirt101 = 1;
             } else {
                 passability101 = 0;
-                isDirt101 = 0;
+                //isDirt101 = 0;
             }
         } else {
             map101 = null;
@@ -3269,22 +3269,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value107 = 0;
-        dir107 = null;
+        //value107 = 0;
+        //dir107 = null;
         loc107 = rc.getLocation().translate(3, -4);
         if (rc.onTheMap(loc107)) {map107 = rc.senseMapInfo(loc107);
             if (map107.isWall()) {
                 passability107 = 1000000;
                 localWall9 |= (1 << 2);
-                isDirt107 = 0;
+                //isDirt107 = 0;
             } else if (map107.isDirt()) {
                 //passability107 = 1000000;
                 passability107 = 1;
                 //passability107 = 0;
-                isDirt107 = 1;
+                //isDirt107 = 1;
             } else {
                 passability107 = 0;
-                isDirt107 = 0;
+                //isDirt107 = 0;
             }
         } else {
             map107 = null;
@@ -3293,22 +3293,22 @@ public class PapaVision extends BaseRobot {
         
             
             
-        value115 = 0;
-        dir115 = null;
+        //value115 = 0;
+        //dir115 = null;
         loc115 = rc.getLocation().translate(0, -5);
         if (rc.onTheMap(loc115)) {map115 = rc.senseMapInfo(loc115);
             if (map115.isWall()) {
                 passability115 = 1000000;
                 localWall10 |= (1 << 5);
-                isDirt115 = 0;
+                //isDirt115 = 0;
             } else if (map115.isDirt()) {
                 //passability115 = 1000000;
                 passability115 = 1;
                 //passability115 = 0;
-                isDirt115 = 1;
+                //isDirt115 = 1;
             } else {
                 passability115 = 0;
-                isDirt115 = 0;
+                //isDirt115 = 0;
             }
         } else {
             map115 = null;
@@ -6013,791 +6013,791 @@ public class PapaVision extends BaseRobot {
 
         // TODO: Can be optimized if we remove the "0 +"
             dirtCount60 = 0
-                        + isDirt70
-                        + isDirt59
-                        + isDirt48
-                        + isDirt71
-                        + isDirt60
-                        + isDirt49
-                        + isDirt72
-                        + isDirt61
-                        + isDirt50;
+                        + passability70
+                        + passability59
+                        + passability48
+                        + passability71
+                        + passability60
+                        + passability49
+                        + passability72
+                        + passability61
+                        + passability50;
             if(dirtCount60 > 0 && map60 != null) rc.setIndicatorDot(loc60, Math.min(dirtCount60*40, 255),0,0);
             dirtCount49 = 0
-                        + isDirt59
-                        + isDirt48
-                        + isDirt37
-                        + isDirt60
-                        + isDirt49
-                        + isDirt38
-                        + isDirt61
-                        + isDirt50
-                        + isDirt39;
+                        + passability59
+                        + passability48
+                        + passability37
+                        + passability60
+                        + passability49
+                        + passability38
+                        + passability61
+                        + passability50
+                        + passability39;
             if(dirtCount49 > 0 && map49 != null) rc.setIndicatorDot(loc49, Math.min(dirtCount49*40, 255),0,0);
             dirtCount59 = 0
-                        + isDirt69
-                        + isDirt58
-                        + isDirt47
-                        + isDirt70
-                        + isDirt59
-                        + isDirt48
-                        + isDirt71
-                        + isDirt60
-                        + isDirt49;
+                        + passability69
+                        + passability58
+                        + passability47
+                        + passability70
+                        + passability59
+                        + passability48
+                        + passability71
+                        + passability60
+                        + passability49;
             if(dirtCount59 > 0 && map59 != null) rc.setIndicatorDot(loc59, Math.min(dirtCount59*40, 255),0,0);
             dirtCount61 = 0
-                        + isDirt71
-                        + isDirt60
-                        + isDirt49
-                        + isDirt72
-                        + isDirt61
-                        + isDirt50
-                        + isDirt73
-                        + isDirt62
-                        + isDirt51;
+                        + passability71
+                        + passability60
+                        + passability49
+                        + passability72
+                        + passability61
+                        + passability50
+                        + passability73
+                        + passability62
+                        + passability51;
             if(dirtCount61 > 0 && map61 != null) rc.setIndicatorDot(loc61, Math.min(dirtCount61*40, 255),0,0);
             dirtCount71 = 0
-                        + isDirt81
-                        + isDirt70
-                        + isDirt59
-                        + isDirt82
-                        + isDirt71
-                        + isDirt60
-                        + isDirt83
-                        + isDirt72
-                        + isDirt61;
+                        + passability81
+                        + passability70
+                        + passability59
+                        + passability82
+                        + passability71
+                        + passability60
+                        + passability83
+                        + passability72
+                        + passability61;
             if(dirtCount71 > 0 && map71 != null) rc.setIndicatorDot(loc71, Math.min(dirtCount71*40, 255),0,0);
             dirtCount48 = 0
-                        + isDirt58
-                        + isDirt47
-                        + isDirt36
-                        + isDirt59
-                        + isDirt48
-                        + isDirt37
-                        + isDirt60
-                        + isDirt49
-                        + isDirt38;
+                        + passability58
+                        + passability47
+                        + passability36
+                        + passability59
+                        + passability48
+                        + passability37
+                        + passability60
+                        + passability49
+                        + passability38;
             if(dirtCount48 > 0 && map48 != null) rc.setIndicatorDot(loc48, Math.min(dirtCount48*40, 255),0,0);
             dirtCount50 = 0
-                        + isDirt60
-                        + isDirt49
-                        + isDirt38
-                        + isDirt61
-                        + isDirt50
-                        + isDirt39
-                        + isDirt62
-                        + isDirt51
-                        + isDirt40;
+                        + passability60
+                        + passability49
+                        + passability38
+                        + passability61
+                        + passability50
+                        + passability39
+                        + passability62
+                        + passability51
+                        + passability40;
             if(dirtCount50 > 0 && map50 != null) rc.setIndicatorDot(loc50, Math.min(dirtCount50*40, 255),0,0);
             dirtCount70 = 0
-                        + isDirt80
-                        + isDirt69
-                        + isDirt58
-                        + isDirt81
-                        + isDirt70
-                        + isDirt59
-                        + isDirt82
-                        + isDirt71
-                        + isDirt60;
+                        + passability80
+                        + passability69
+                        + passability58
+                        + passability81
+                        + passability70
+                        + passability59
+                        + passability82
+                        + passability71
+                        + passability60;
             if(dirtCount70 > 0 && map70 != null) rc.setIndicatorDot(loc70, Math.min(dirtCount70*40, 255),0,0);
             dirtCount72 = 0
-                        + isDirt82
-                        + isDirt71
-                        + isDirt60
-                        + isDirt83
-                        + isDirt72
-                        + isDirt61
-                        + isDirt84
-                        + isDirt73
-                        + isDirt62;
+                        + passability82
+                        + passability71
+                        + passability60
+                        + passability83
+                        + passability72
+                        + passability61
+                        + passability84
+                        + passability73
+                        + passability62;
             if(dirtCount72 > 0 && map72 != null) rc.setIndicatorDot(loc72, Math.min(dirtCount72*40, 255),0,0);
             dirtCount38 = 0
-                        + isDirt48
-                        + isDirt37
-                        + isDirt26
-                        + isDirt49
-                        + isDirt38
-                        + isDirt27
-                        + isDirt50
-                        + isDirt39
-                        + isDirt28;
+                        + passability48
+                        + passability37
+                        + passability26
+                        + passability49
+                        + passability38
+                        + passability27
+                        + passability50
+                        + passability39
+                        + passability28;
             if(dirtCount38 > 0 && map38 != null) rc.setIndicatorDot(loc38, Math.min(dirtCount38*40, 255),0,0);
             dirtCount58 = 0
-                        + isDirt68
-                        + isDirt57
-                        + isDirt46
-                        + isDirt69
-                        + isDirt58
-                        + isDirt47
-                        + isDirt70
-                        + isDirt59
-                        + isDirt48;
+                        + passability68
+                        + passability57
+                        + passability46
+                        + passability69
+                        + passability58
+                        + passability47
+                        + passability70
+                        + passability59
+                        + passability48;
             if(dirtCount58 > 0 && map58 != null) rc.setIndicatorDot(loc58, Math.min(dirtCount58*40, 255),0,0);
             dirtCount62 = 0
-                        + isDirt72
-                        + isDirt61
-                        + isDirt50
-                        + isDirt73
-                        + isDirt62
-                        + isDirt51
-                        + isDirt74
-                        + isDirt63
-                        + isDirt52;
+                        + passability72
+                        + passability61
+                        + passability50
+                        + passability73
+                        + passability62
+                        + passability51
+                        + passability74
+                        + passability63
+                        + passability52;
             if(dirtCount62 > 0 && map62 != null) rc.setIndicatorDot(loc62, Math.min(dirtCount62*40, 255),0,0);
             dirtCount82 = 0
-                        + isDirt92
-                        + isDirt81
-                        + isDirt70
-                        + isDirt93
-                        + isDirt82
-                        + isDirt71
-                        + isDirt94
-                        + isDirt83
-                        + isDirt72;
+                        + passability92
+                        + passability81
+                        + passability70
+                        + passability93
+                        + passability82
+                        + passability71
+                        + passability94
+                        + passability83
+                        + passability72;
             if(dirtCount82 > 0 && map82 != null) rc.setIndicatorDot(loc82, Math.min(dirtCount82*40, 255),0,0);
             dirtCount37 = 0
-                        + isDirt47
-                        + isDirt36
-                        + isDirt25
-                        + isDirt48
-                        + isDirt37
-                        + isDirt26
-                        + isDirt49
-                        + isDirt38
-                        + isDirt27;
+                        + passability47
+                        + passability36
+                        + passability25
+                        + passability48
+                        + passability37
+                        + passability26
+                        + passability49
+                        + passability38
+                        + passability27;
             if(dirtCount37 > 0 && map37 != null) rc.setIndicatorDot(loc37, Math.min(dirtCount37*40, 255),0,0);
             dirtCount39 = 0
-                        + isDirt49
-                        + isDirt38
-                        + isDirt27
-                        + isDirt50
-                        + isDirt39
-                        + isDirt28
-                        + isDirt51
-                        + isDirt40
-                        + isDirt29;
+                        + passability49
+                        + passability38
+                        + passability27
+                        + passability50
+                        + passability39
+                        + passability28
+                        + passability51
+                        + passability40
+                        + passability29;
             if(dirtCount39 > 0 && map39 != null) rc.setIndicatorDot(loc39, Math.min(dirtCount39*40, 255),0,0);
             dirtCount47 = 0
-                        + isDirt57
-                        + isDirt46
-                        + isDirt35
-                        + isDirt58
-                        + isDirt47
-                        + isDirt36
-                        + isDirt59
-                        + isDirt48
-                        + isDirt37;
+                        + passability57
+                        + passability46
+                        + passability35
+                        + passability58
+                        + passability47
+                        + passability36
+                        + passability59
+                        + passability48
+                        + passability37;
             if(dirtCount47 > 0 && map47 != null) rc.setIndicatorDot(loc47, Math.min(dirtCount47*40, 255),0,0);
             dirtCount51 = 0
-                        + isDirt61
-                        + isDirt50
-                        + isDirt39
-                        + isDirt62
-                        + isDirt51
-                        + isDirt40
-                        + isDirt63
-                        + isDirt52
-                        + isDirt41;
+                        + passability61
+                        + passability50
+                        + passability39
+                        + passability62
+                        + passability51
+                        + passability40
+                        + passability63
+                        + passability52
+                        + passability41;
             if(dirtCount51 > 0 && map51 != null) rc.setIndicatorDot(loc51, Math.min(dirtCount51*40, 255),0,0);
             dirtCount69 = 0
-                        + isDirt79
-                        + isDirt68
-                        + isDirt57
-                        + isDirt80
-                        + isDirt69
-                        + isDirt58
-                        + isDirt81
-                        + isDirt70
-                        + isDirt59;
+                        + passability79
+                        + passability68
+                        + passability57
+                        + passability80
+                        + passability69
+                        + passability58
+                        + passability81
+                        + passability70
+                        + passability59;
             if(dirtCount69 > 0 && map69 != null) rc.setIndicatorDot(loc69, Math.min(dirtCount69*40, 255),0,0);
             dirtCount73 = 0
-                        + isDirt83
-                        + isDirt72
-                        + isDirt61
-                        + isDirt84
-                        + isDirt73
-                        + isDirt62
-                        + isDirt85
-                        + isDirt74
-                        + isDirt63;
+                        + passability83
+                        + passability72
+                        + passability61
+                        + passability84
+                        + passability73
+                        + passability62
+                        + passability85
+                        + passability74
+                        + passability63;
             if(dirtCount73 > 0 && map73 != null) rc.setIndicatorDot(loc73, Math.min(dirtCount73*40, 255),0,0);
             dirtCount81 = 0
-                        + isDirt91
-                        + isDirt80
-                        + isDirt69
-                        + isDirt92
-                        + isDirt81
-                        + isDirt70
-                        + isDirt93
-                        + isDirt82
-                        + isDirt71;
+                        + passability91
+                        + passability80
+                        + passability69
+                        + passability92
+                        + passability81
+                        + passability70
+                        + passability93
+                        + passability82
+                        + passability71;
             if(dirtCount81 > 0 && map81 != null) rc.setIndicatorDot(loc81, Math.min(dirtCount81*40, 255),0,0);
             dirtCount83 = 0
-                        + isDirt93
-                        + isDirt82
-                        + isDirt71
-                        + isDirt94
-                        + isDirt83
-                        + isDirt72
-                        + isDirt95
-                        + isDirt84
-                        + isDirt73;
+                        + passability93
+                        + passability82
+                        + passability71
+                        + passability94
+                        + passability83
+                        + passability72
+                        + passability95
+                        + passability84
+                        + passability73;
             if(dirtCount83 > 0 && map83 != null) rc.setIndicatorDot(loc83, Math.min(dirtCount83*40, 255),0,0);
             dirtCount36 = 0
-                        + isDirt46
-                        + isDirt35
-                        + isDirt24
-                        + isDirt47
-                        + isDirt36
-                        + isDirt25
-                        + isDirt48
-                        + isDirt37
-                        + isDirt26;
+                        + passability46
+                        + passability35
+                        + passability24
+                        + passability47
+                        + passability36
+                        + passability25
+                        + passability48
+                        + passability37
+                        + passability26;
             if(dirtCount36 > 0 && map36 != null) rc.setIndicatorDot(loc36, Math.min(dirtCount36*40, 255),0,0);
             dirtCount40 = 0
-                        + isDirt50
-                        + isDirt39
-                        + isDirt28
-                        + isDirt51
-                        + isDirt40
-                        + isDirt29
-                        + isDirt52
-                        + isDirt41
-                        + isDirt30;
+                        + passability50
+                        + passability39
+                        + passability28
+                        + passability51
+                        + passability40
+                        + passability29
+                        + passability52
+                        + passability41
+                        + passability30;
             if(dirtCount40 > 0 && map40 != null) rc.setIndicatorDot(loc40, Math.min(dirtCount40*40, 255),0,0);
             dirtCount80 = 0
-                        + isDirt90
-                        + isDirt79
-                        + isDirt68
-                        + isDirt91
-                        + isDirt80
-                        + isDirt69
-                        + isDirt92
-                        + isDirt81
-                        + isDirt70;
+                        + passability90
+                        + passability79
+                        + passability68
+                        + passability91
+                        + passability80
+                        + passability69
+                        + passability92
+                        + passability81
+                        + passability70;
             if(dirtCount80 > 0 && map80 != null) rc.setIndicatorDot(loc80, Math.min(dirtCount80*40, 255),0,0);
             dirtCount84 = 0
-                        + isDirt94
-                        + isDirt83
-                        + isDirt72
-                        + isDirt95
-                        + isDirt84
-                        + isDirt73
-                        + isDirt96
-                        + isDirt85
-                        + isDirt74;
+                        + passability94
+                        + passability83
+                        + passability72
+                        + passability95
+                        + passability84
+                        + passability73
+                        + passability96
+                        + passability85
+                        + passability74;
             if(dirtCount84 > 0 && map84 != null) rc.setIndicatorDot(loc84, Math.min(dirtCount84*40, 255),0,0);
             dirtCount27 = 0
-                        + isDirt37
-                        + isDirt26
-                        + isDirt15
-                        + isDirt38
-                        + isDirt27
-                        + isDirt16
-                        + isDirt39
-                        + isDirt28
-                        + isDirt17;
+                        + passability37
+                        + passability26
+                        + passability15
+                        + passability38
+                        + passability27
+                        + passability16
+                        + passability39
+                        + passability28
+                        + passability17;
             if(dirtCount27 > 0 && map27 != null) rc.setIndicatorDot(loc27, Math.min(dirtCount27*40, 255),0,0);
             dirtCount57 = 0
-                        + isDirt67
-                        + isDirt56
-                        + isDirt45
-                        + isDirt68
-                        + isDirt57
-                        + isDirt46
-                        + isDirt69
-                        + isDirt58
-                        + isDirt47;
+                        + passability67
+                        + passability56
+                        + passability45
+                        + passability68
+                        + passability57
+                        + passability46
+                        + passability69
+                        + passability58
+                        + passability47;
             if(dirtCount57 > 0 && map57 != null) rc.setIndicatorDot(loc57, Math.min(dirtCount57*40, 255),0,0);
             dirtCount63 = 0
-                        + isDirt73
-                        + isDirt62
-                        + isDirt51
-                        + isDirt74
-                        + isDirt63
-                        + isDirt52
-                        + isDirt75
-                        + isDirt64
-                        + isDirt53;
+                        + passability73
+                        + passability62
+                        + passability51
+                        + passability74
+                        + passability63
+                        + passability52
+                        + passability75
+                        + passability64
+                        + passability53;
             if(dirtCount63 > 0 && map63 != null) rc.setIndicatorDot(loc63, Math.min(dirtCount63*40, 255),0,0);
             dirtCount93 = 0
-                        + isDirt103
-                        + isDirt92
-                        + isDirt81
-                        + isDirt104
-                        + isDirt93
-                        + isDirt82
-                        + isDirt105
-                        + isDirt94
-                        + isDirt83;
+                        + passability103
+                        + passability92
+                        + passability81
+                        + passability104
+                        + passability93
+                        + passability82
+                        + passability105
+                        + passability94
+                        + passability83;
             if(dirtCount93 > 0 && map93 != null) rc.setIndicatorDot(loc93, Math.min(dirtCount93*40, 255),0,0);
             dirtCount26 = 0
-                        + isDirt36
-                        + isDirt25
-                        + isDirt14
-                        + isDirt37
-                        + isDirt26
-                        + isDirt15
-                        + isDirt38
-                        + isDirt27
-                        + isDirt16;
+                        + passability36
+                        + passability25
+                        + passability14
+                        + passability37
+                        + passability26
+                        + passability15
+                        + passability38
+                        + passability27
+                        + passability16;
             if(dirtCount26 > 0 && map26 != null) rc.setIndicatorDot(loc26, Math.min(dirtCount26*40, 255),0,0);
             dirtCount28 = 0
-                        + isDirt38
-                        + isDirt27
-                        + isDirt16
-                        + isDirt39
-                        + isDirt28
-                        + isDirt17
-                        + isDirt40
-                        + isDirt29
-                        + isDirt18;
+                        + passability38
+                        + passability27
+                        + passability16
+                        + passability39
+                        + passability28
+                        + passability17
+                        + passability40
+                        + passability29
+                        + passability18;
             if(dirtCount28 > 0 && map28 != null) rc.setIndicatorDot(loc28, Math.min(dirtCount28*40, 255),0,0);
             dirtCount46 = 0
-                        + isDirt56
-                        + isDirt45
-                        + isDirt34
-                        + isDirt57
-                        + isDirt46
-                        + isDirt35
-                        + isDirt58
-                        + isDirt47
-                        + isDirt36;
+                        + passability56
+                        + passability45
+                        + passability34
+                        + passability57
+                        + passability46
+                        + passability35
+                        + passability58
+                        + passability47
+                        + passability36;
             if(dirtCount46 > 0 && map46 != null) rc.setIndicatorDot(loc46, Math.min(dirtCount46*40, 255),0,0);
             dirtCount52 = 0
-                        + isDirt62
-                        + isDirt51
-                        + isDirt40
-                        + isDirt63
-                        + isDirt52
-                        + isDirt41
-                        + isDirt64
-                        + isDirt53
-                        + isDirt42;
+                        + passability62
+                        + passability51
+                        + passability40
+                        + passability63
+                        + passability52
+                        + passability41
+                        + passability64
+                        + passability53
+                        + passability42;
             if(dirtCount52 > 0 && map52 != null) rc.setIndicatorDot(loc52, Math.min(dirtCount52*40, 255),0,0);
             dirtCount68 = 0
-                        + isDirt78
-                        + isDirt67
-                        + isDirt56
-                        + isDirt79
-                        + isDirt68
-                        + isDirt57
-                        + isDirt80
-                        + isDirt69
-                        + isDirt58;
+                        + passability78
+                        + passability67
+                        + passability56
+                        + passability79
+                        + passability68
+                        + passability57
+                        + passability80
+                        + passability69
+                        + passability58;
             if(dirtCount68 > 0 && map68 != null) rc.setIndicatorDot(loc68, Math.min(dirtCount68*40, 255),0,0);
             dirtCount74 = 0
-                        + isDirt84
-                        + isDirt73
-                        + isDirt62
-                        + isDirt85
-                        + isDirt74
-                        + isDirt63
-                        + isDirt86
-                        + isDirt75
-                        + isDirt64;
+                        + passability84
+                        + passability73
+                        + passability62
+                        + passability85
+                        + passability74
+                        + passability63
+                        + passability86
+                        + passability75
+                        + passability64;
             if(dirtCount74 > 0 && map74 != null) rc.setIndicatorDot(loc74, Math.min(dirtCount74*40, 255),0,0);
             dirtCount92 = 0
-                        + isDirt102
-                        + isDirt91
-                        + isDirt80
-                        + isDirt103
-                        + isDirt92
-                        + isDirt81
-                        + isDirt104
-                        + isDirt93
-                        + isDirt82;
+                        + passability102
+                        + passability91
+                        + passability80
+                        + passability103
+                        + passability92
+                        + passability81
+                        + passability104
+                        + passability93
+                        + passability82;
             if(dirtCount92 > 0 && map92 != null) rc.setIndicatorDot(loc92, Math.min(dirtCount92*40, 255),0,0);
             dirtCount94 = 0
-                        + isDirt104
-                        + isDirt93
-                        + isDirt82
-                        + isDirt105
-                        + isDirt94
-                        + isDirt83
-                        + isDirt106
-                        + isDirt95
-                        + isDirt84;
+                        + passability104
+                        + passability93
+                        + passability82
+                        + passability105
+                        + passability94
+                        + passability83
+                        + passability106
+                        + passability95
+                        + passability84;
             if(dirtCount94 > 0 && map94 != null) rc.setIndicatorDot(loc94, Math.min(dirtCount94*40, 255),0,0);
             dirtCount25 = 0
-                        + isDirt35
-                        + isDirt24
-                        + isDirt13
-                        + isDirt36
-                        + isDirt25
-                        + isDirt14
-                        + isDirt37
-                        + isDirt26
-                        + isDirt15;
+                        + passability35
+                        + passability24
+                        + passability13
+                        + passability36
+                        + passability25
+                        + passability14
+                        + passability37
+                        + passability26
+                        + passability15;
             if(dirtCount25 > 0 && map25 != null) rc.setIndicatorDot(loc25, Math.min(dirtCount25*40, 255),0,0);
             dirtCount29 = 0
-                        + isDirt39
-                        + isDirt28
-                        + isDirt17
-                        + isDirt40
-                        + isDirt29
-                        + isDirt18
-                        + isDirt41
-                        + isDirt30
-                        + isDirt19;
+                        + passability39
+                        + passability28
+                        + passability17
+                        + passability40
+                        + passability29
+                        + passability18
+                        + passability41
+                        + passability30
+                        + passability19;
             if(dirtCount29 > 0 && map29 != null) rc.setIndicatorDot(loc29, Math.min(dirtCount29*40, 255),0,0);
             dirtCount35 = 0
-                        + isDirt45
-                        + isDirt34
-                        + isDirt23
-                        + isDirt46
-                        + isDirt35
-                        + isDirt24
-                        + isDirt47
-                        + isDirt36
-                        + isDirt25;
+                        + passability45
+                        + passability34
+                        + passability23
+                        + passability46
+                        + passability35
+                        + passability24
+                        + passability47
+                        + passability36
+                        + passability25;
             if(dirtCount35 > 0 && map35 != null) rc.setIndicatorDot(loc35, Math.min(dirtCount35*40, 255),0,0);
             dirtCount41 = 0
-                        + isDirt51
-                        + isDirt40
-                        + isDirt29
-                        + isDirt52
-                        + isDirt41
-                        + isDirt30
-                        + isDirt53
-                        + isDirt42
-                        + isDirt31;
+                        + passability51
+                        + passability40
+                        + passability29
+                        + passability52
+                        + passability41
+                        + passability30
+                        + passability53
+                        + passability42
+                        + passability31;
             if(dirtCount41 > 0 && map41 != null) rc.setIndicatorDot(loc41, Math.min(dirtCount41*40, 255),0,0);
             dirtCount79 = 0
-                        + isDirt89
-                        + isDirt78
-                        + isDirt67
-                        + isDirt90
-                        + isDirt79
-                        + isDirt68
-                        + isDirt91
-                        + isDirt80
-                        + isDirt69;
+                        + passability89
+                        + passability78
+                        + passability67
+                        + passability90
+                        + passability79
+                        + passability68
+                        + passability91
+                        + passability80
+                        + passability69;
             if(dirtCount79 > 0 && map79 != null) rc.setIndicatorDot(loc79, Math.min(dirtCount79*40, 255),0,0);
             dirtCount85 = 0
-                        + isDirt95
-                        + isDirt84
-                        + isDirt73
-                        + isDirt96
-                        + isDirt85
-                        + isDirt74
-                        + isDirt97
-                        + isDirt86
-                        + isDirt75;
+                        + passability95
+                        + passability84
+                        + passability73
+                        + passability96
+                        + passability85
+                        + passability74
+                        + passability97
+                        + passability86
+                        + passability75;
             if(dirtCount85 > 0 && map85 != null) rc.setIndicatorDot(loc85, Math.min(dirtCount85*40, 255),0,0);
             dirtCount91 = 0
-                        + isDirt101
-                        + isDirt90
-                        + isDirt79
-                        + isDirt102
-                        + isDirt91
-                        + isDirt80
-                        + isDirt103
-                        + isDirt92
-                        + isDirt81;
+                        + passability101
+                        + passability90
+                        + passability79
+                        + passability102
+                        + passability91
+                        + passability80
+                        + passability103
+                        + passability92
+                        + passability81;
             if(dirtCount91 > 0 && map91 != null) rc.setIndicatorDot(loc91, Math.min(dirtCount91*40, 255),0,0);
             dirtCount95 = 0
-                        + isDirt105
-                        + isDirt94
-                        + isDirt83
-                        + isDirt106
-                        + isDirt95
-                        + isDirt84
-                        + isDirt107
-                        + isDirt96
-                        + isDirt85;
+                        + passability105
+                        + passability94
+                        + passability83
+                        + passability106
+                        + passability95
+                        + passability84
+                        + passability107
+                        + passability96
+                        + passability85;
             if(dirtCount95 > 0 && map95 != null) rc.setIndicatorDot(loc95, Math.min(dirtCount95*40, 255),0,0);
             dirtCount16 = 0
-                        + isDirt26
-                        + isDirt15
-                        + isDirt27
-                        + isDirt16
-                        + isDirt5
-                        + isDirt28
-                        + isDirt17;
+                        + passability26
+                        + passability15
+                        + passability27
+                        + passability16
+                        + passability5
+                        + passability28
+                        + passability17;
             if(dirtCount16 > 0 && map16 != null) rc.setIndicatorDot(loc16, Math.min(dirtCount16*40, 255),0,0);
             dirtCount56 = 0
-                        + isDirt55
-                        + isDirt67
-                        + isDirt56
-                        + isDirt45
-                        + isDirt68
-                        + isDirt57
-                        + isDirt46;
+                        + passability55
+                        + passability67
+                        + passability56
+                        + passability45
+                        + passability68
+                        + passability57
+                        + passability46;
             if(dirtCount56 > 0 && map56 != null) rc.setIndicatorDot(loc56, Math.min(dirtCount56*40, 255),0,0);
             dirtCount64 = 0
-                        + isDirt74
-                        + isDirt63
-                        + isDirt52
-                        + isDirt75
-                        + isDirt64
-                        + isDirt53
-                        + isDirt65;
+                        + passability74
+                        + passability63
+                        + passability52
+                        + passability75
+                        + passability64
+                        + passability53
+                        + passability65;
             if(dirtCount64 > 0 && map64 != null) rc.setIndicatorDot(loc64, Math.min(dirtCount64*40, 255),0,0);
             dirtCount104 = 0
-                        + isDirt103
-                        + isDirt92
-                        + isDirt115
-                        + isDirt104
-                        + isDirt93
-                        + isDirt105
-                        + isDirt94;
+                        + passability103
+                        + passability92
+                        + passability115
+                        + passability104
+                        + passability93
+                        + passability105
+                        + passability94;
             if(dirtCount104 > 0 && map104 != null) rc.setIndicatorDot(loc104, Math.min(dirtCount104*40, 255),0,0);
             dirtCount15 = 0
-                        + isDirt25
-                        + isDirt14
-                        + isDirt26
-                        + isDirt15
-                        + isDirt27
-                        + isDirt16
-                        + isDirt5;
+                        + passability25
+                        + passability14
+                        + passability26
+                        + passability15
+                        + passability27
+                        + passability16
+                        + passability5;
             if(dirtCount15 > 0 && map15 != null) rc.setIndicatorDot(loc15, Math.min(dirtCount15*40, 255),0,0);
             dirtCount17 = 0
-                        + isDirt27
-                        + isDirt16
-                        + isDirt5
-                        + isDirt28
-                        + isDirt17
-                        + isDirt29
-                        + isDirt18;
+                        + passability27
+                        + passability16
+                        + passability5
+                        + passability28
+                        + passability17
+                        + passability29
+                        + passability18;
             if(dirtCount17 > 0 && map17 != null) rc.setIndicatorDot(loc17, Math.min(dirtCount17*40, 255),0,0);
             dirtCount45 = 0
-                        + isDirt55
-                        + isDirt56
-                        + isDirt45
-                        + isDirt34
-                        + isDirt57
-                        + isDirt46
-                        + isDirt35;
+                        + passability55
+                        + passability56
+                        + passability45
+                        + passability34
+                        + passability57
+                        + passability46
+                        + passability35;
             if(dirtCount45 > 0 && map45 != null) rc.setIndicatorDot(loc45, Math.min(dirtCount45*40, 255),0,0);
             dirtCount53 = 0
-                        + isDirt63
-                        + isDirt52
-                        + isDirt41
-                        + isDirt64
-                        + isDirt53
-                        + isDirt42
-                        + isDirt65;
+                        + passability63
+                        + passability52
+                        + passability41
+                        + passability64
+                        + passability53
+                        + passability42
+                        + passability65;
             if(dirtCount53 > 0 && map53 != null) rc.setIndicatorDot(loc53, Math.min(dirtCount53*40, 255),0,0);
             dirtCount67 = 0
-                        + isDirt55
-                        + isDirt78
-                        + isDirt67
-                        + isDirt56
-                        + isDirt79
-                        + isDirt68
-                        + isDirt57;
+                        + passability55
+                        + passability78
+                        + passability67
+                        + passability56
+                        + passability79
+                        + passability68
+                        + passability57;
             if(dirtCount67 > 0 && map67 != null) rc.setIndicatorDot(loc67, Math.min(dirtCount67*40, 255),0,0);
             dirtCount75 = 0
-                        + isDirt85
-                        + isDirt74
-                        + isDirt63
-                        + isDirt86
-                        + isDirt75
-                        + isDirt64
-                        + isDirt65;
+                        + passability85
+                        + passability74
+                        + passability63
+                        + passability86
+                        + passability75
+                        + passability64
+                        + passability65;
             if(dirtCount75 > 0 && map75 != null) rc.setIndicatorDot(loc75, Math.min(dirtCount75*40, 255),0,0);
             dirtCount103 = 0
-                        + isDirt102
-                        + isDirt91
-                        + isDirt103
-                        + isDirt92
-                        + isDirt115
-                        + isDirt104
-                        + isDirt93;
+                        + passability102
+                        + passability91
+                        + passability103
+                        + passability92
+                        + passability115
+                        + passability104
+                        + passability93;
             if(dirtCount103 > 0 && map103 != null) rc.setIndicatorDot(loc103, Math.min(dirtCount103*40, 255),0,0);
             dirtCount105 = 0
-                        + isDirt115
-                        + isDirt104
-                        + isDirt93
-                        + isDirt105
-                        + isDirt94
-                        + isDirt106
-                        + isDirt95;
+                        + passability115
+                        + passability104
+                        + passability93
+                        + passability105
+                        + passability94
+                        + passability106
+                        + passability95;
             if(dirtCount105 > 0 && map105 != null) rc.setIndicatorDot(loc105, Math.min(dirtCount105*40, 255),0,0);
             dirtCount24 = 0
-                        + isDirt34
-                        + isDirt23
-                        + isDirt35
-                        + isDirt24
-                        + isDirt13
-                        + isDirt36
-                        + isDirt25
-                        + isDirt14;
+                        + passability34
+                        + passability23
+                        + passability35
+                        + passability24
+                        + passability13
+                        + passability36
+                        + passability25
+                        + passability14;
             if(dirtCount24 > 0 && map24 != null) rc.setIndicatorDot(loc24, Math.min(dirtCount24*40, 255),0,0);
             dirtCount30 = 0
-                        + isDirt40
-                        + isDirt29
-                        + isDirt18
-                        + isDirt41
-                        + isDirt30
-                        + isDirt19
-                        + isDirt42
-                        + isDirt31;
+                        + passability40
+                        + passability29
+                        + passability18
+                        + passability41
+                        + passability30
+                        + passability19
+                        + passability42
+                        + passability31;
             if(dirtCount30 > 0 && map30 != null) rc.setIndicatorDot(loc30, Math.min(dirtCount30*40, 255),0,0);
             dirtCount90 = 0
-                        + isDirt89
-                        + isDirt78
-                        + isDirt101
-                        + isDirt90
-                        + isDirt79
-                        + isDirt102
-                        + isDirt91
-                        + isDirt80;
+                        + passability89
+                        + passability78
+                        + passability101
+                        + passability90
+                        + passability79
+                        + passability102
+                        + passability91
+                        + passability80;
             if(dirtCount90 > 0 && map90 != null) rc.setIndicatorDot(loc90, Math.min(dirtCount90*40, 255),0,0);
             dirtCount96 = 0
-                        + isDirt106
-                        + isDirt95
-                        + isDirt84
-                        + isDirt107
-                        + isDirt96
-                        + isDirt85
-                        + isDirt97
-                        + isDirt86;
+                        + passability106
+                        + passability95
+                        + passability84
+                        + passability107
+                        + passability96
+                        + passability85
+                        + passability97
+                        + passability86;
             if(dirtCount96 > 0 && map96 != null) rc.setIndicatorDot(loc96, Math.min(dirtCount96*40, 255),0,0);
             dirtCount14 = 0
-                        + isDirt24
-                        + isDirt13
-                        + isDirt25
-                        + isDirt14
-                        + isDirt26
-                        + isDirt15;
+                        + passability24
+                        + passability13
+                        + passability25
+                        + passability14
+                        + passability26
+                        + passability15;
             if(dirtCount14 > 0 && map14 != null) rc.setIndicatorDot(loc14, Math.min(dirtCount14*40, 255),0,0);
             dirtCount18 = 0
-                        + isDirt28
-                        + isDirt17
-                        + isDirt29
-                        + isDirt18
-                        + isDirt30
-                        + isDirt19;
+                        + passability28
+                        + passability17
+                        + passability29
+                        + passability18
+                        + passability30
+                        + passability19;
             if(dirtCount18 > 0 && map18 != null) rc.setIndicatorDot(loc18, Math.min(dirtCount18*40, 255),0,0);
             dirtCount34 = 0
-                        + isDirt45
-                        + isDirt34
-                        + isDirt23
-                        + isDirt46
-                        + isDirt35
-                        + isDirt24;
+                        + passability45
+                        + passability34
+                        + passability23
+                        + passability46
+                        + passability35
+                        + passability24;
             if(dirtCount34 > 0 && map34 != null) rc.setIndicatorDot(loc34, Math.min(dirtCount34*40, 255),0,0);
             dirtCount42 = 0
-                        + isDirt52
-                        + isDirt41
-                        + isDirt30
-                        + isDirt53
-                        + isDirt42
-                        + isDirt31;
+                        + passability52
+                        + passability41
+                        + passability30
+                        + passability53
+                        + passability42
+                        + passability31;
             if(dirtCount42 > 0 && map42 != null) rc.setIndicatorDot(loc42, Math.min(dirtCount42*40, 255),0,0);
             dirtCount78 = 0
-                        + isDirt89
-                        + isDirt78
-                        + isDirt67
-                        + isDirt90
-                        + isDirt79
-                        + isDirt68;
+                        + passability89
+                        + passability78
+                        + passability67
+                        + passability90
+                        + passability79
+                        + passability68;
             if(dirtCount78 > 0 && map78 != null) rc.setIndicatorDot(loc78, Math.min(dirtCount78*40, 255),0,0);
             dirtCount86 = 0
-                        + isDirt96
-                        + isDirt85
-                        + isDirt74
-                        + isDirt97
-                        + isDirt86
-                        + isDirt75;
+                        + passability96
+                        + passability85
+                        + passability74
+                        + passability97
+                        + passability86
+                        + passability75;
             if(dirtCount86 > 0 && map86 != null) rc.setIndicatorDot(loc86, Math.min(dirtCount86*40, 255),0,0);
             dirtCount102 = 0
-                        + isDirt101
-                        + isDirt90
-                        + isDirt102
-                        + isDirt91
-                        + isDirt103
-                        + isDirt92;
+                        + passability101
+                        + passability90
+                        + passability102
+                        + passability91
+                        + passability103
+                        + passability92;
             if(dirtCount102 > 0 && map102 != null) rc.setIndicatorDot(loc102, Math.min(dirtCount102*40, 255),0,0);
             dirtCount106 = 0
-                        + isDirt105
-                        + isDirt94
-                        + isDirt106
-                        + isDirt95
-                        + isDirt107
-                        + isDirt96;
+                        + passability105
+                        + passability94
+                        + passability106
+                        + passability95
+                        + passability107
+                        + passability96;
             if(dirtCount106 > 0 && map106 != null) rc.setIndicatorDot(loc106, Math.min(dirtCount106*40, 255),0,0);
             dirtCount5 = 0
-                        + isDirt15
-                        + isDirt16
-                        + isDirt5
-                        + isDirt17;
+                        + passability15
+                        + passability16
+                        + passability5
+                        + passability17;
             if(dirtCount5 > 0 && map5 != null) rc.setIndicatorDot(loc5, Math.min(dirtCount5*40, 255),0,0);
             dirtCount13 = 0
-                        + isDirt23
-                        + isDirt24
-                        + isDirt13
-                        + isDirt25
-                        + isDirt14;
+                        + passability23
+                        + passability24
+                        + passability13
+                        + passability25
+                        + passability14;
             if(dirtCount13 > 0 && map13 != null) rc.setIndicatorDot(loc13, Math.min(dirtCount13*40, 255),0,0);
             dirtCount19 = 0
-                        + isDirt29
-                        + isDirt18
-                        + isDirt30
-                        + isDirt19
-                        + isDirt31;
+                        + passability29
+                        + passability18
+                        + passability30
+                        + passability19
+                        + passability31;
             if(dirtCount19 > 0 && map19 != null) rc.setIndicatorDot(loc19, Math.min(dirtCount19*40, 255),0,0);
             dirtCount23 = 0
-                        + isDirt34
-                        + isDirt23
-                        + isDirt35
-                        + isDirt24
-                        + isDirt13;
+                        + passability34
+                        + passability23
+                        + passability35
+                        + passability24
+                        + passability13;
             if(dirtCount23 > 0 && map23 != null) rc.setIndicatorDot(loc23, Math.min(dirtCount23*40, 255),0,0);
             dirtCount31 = 0
-                        + isDirt41
-                        + isDirt30
-                        + isDirt19
-                        + isDirt42
-                        + isDirt31;
+                        + passability41
+                        + passability30
+                        + passability19
+                        + passability42
+                        + passability31;
             if(dirtCount31 > 0 && map31 != null) rc.setIndicatorDot(loc31, Math.min(dirtCount31*40, 255),0,0);
             dirtCount55 = 0
-                        + isDirt55
-                        + isDirt67
-                        + isDirt56
-                        + isDirt45;
+                        + passability55
+                        + passability67
+                        + passability56
+                        + passability45;
             if(dirtCount55 > 0 && map55 != null) rc.setIndicatorDot(loc55, Math.min(dirtCount55*40, 255),0,0);
             dirtCount65 = 0
-                        + isDirt75
-                        + isDirt64
-                        + isDirt53
-                        + isDirt65;
+                        + passability75
+                        + passability64
+                        + passability53
+                        + passability65;
             if(dirtCount65 > 0 && map65 != null) rc.setIndicatorDot(loc65, Math.min(dirtCount65*40, 255),0,0);
             dirtCount89 = 0
-                        + isDirt89
-                        + isDirt78
-                        + isDirt101
-                        + isDirt90
-                        + isDirt79;
+                        + passability89
+                        + passability78
+                        + passability101
+                        + passability90
+                        + passability79;
             if(dirtCount89 > 0 && map89 != null) rc.setIndicatorDot(loc89, Math.min(dirtCount89*40, 255),0,0);
             dirtCount97 = 0
-                        + isDirt107
-                        + isDirt96
-                        + isDirt85
-                        + isDirt97
-                        + isDirt86;
+                        + passability107
+                        + passability96
+                        + passability85
+                        + passability97
+                        + passability86;
             if(dirtCount97 > 0 && map97 != null) rc.setIndicatorDot(loc97, Math.min(dirtCount97*40, 255),0,0);
             dirtCount101 = 0
-                        + isDirt89
-                        + isDirt101
-                        + isDirt90
-                        + isDirt102
-                        + isDirt91;
+                        + passability89
+                        + passability101
+                        + passability90
+                        + passability102
+                        + passability91;
             if(dirtCount101 > 0 && map101 != null) rc.setIndicatorDot(loc101, Math.min(dirtCount101*40, 255),0,0);
             dirtCount107 = 0
-                        + isDirt106
-                        + isDirt95
-                        + isDirt107
-                        + isDirt96
-                        + isDirt97;
+                        + passability106
+                        + passability95
+                        + passability107
+                        + passability96
+                        + passability97;
             if(dirtCount107 > 0 && map107 != null) rc.setIndicatorDot(loc107, Math.min(dirtCount107*40, 255),0,0);
             dirtCount115 = 0
-                        + isDirt103
-                        + isDirt115
-                        + isDirt104
-                        + isDirt105;
+                        + passability103
+                        + passability115
+                        + passability104
+                        + passability105;
             if(dirtCount115 > 0 && map115 != null) rc.setIndicatorDot(loc115, Math.min(dirtCount115*40, 255),0,0);
     }
     
