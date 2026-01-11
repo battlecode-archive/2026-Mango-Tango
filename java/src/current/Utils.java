@@ -27,6 +27,23 @@ public class Utils extends BaseRobot {
     }
 
     /*
+        Takes in the bottom left corner of a cat and
+        returns an attackable square of a cat
+    */
+    public static MapLocation getAttackableCatPart(MapLocation cat) {
+
+        if (rc.canAttack(cat)) return cat;
+        cat = cat.translate(0,1);
+        if (rc.canAttack(cat)) return cat;
+        cat = cat.translate(1, 0);
+        if (rc.canAttack(cat)) return cat;
+        cat = cat.translate(0, -1);
+        if (rc.canAttack(cat)) return cat;
+
+        return null;
+    }
+
+    /*
         Returns the part of the king which is the closest 
     */
     public static MapLocation getNearestKingPart(MapLocation king) {

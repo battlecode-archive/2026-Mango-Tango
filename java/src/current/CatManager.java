@@ -55,9 +55,10 @@ public class CatManager extends BaseRobot {
 
 
     public static void tryAttackKitty() throws GameActionException {
-        if(nearestCatPart == null) return;
-        if(rc.getLocation().isAdjacentTo(nearestCatPart)) {
-            if(rc.canAttack(nearestCatPart)) rc.attack(nearestCatPart);
+        if(nearestCat == null) return;
+        MapLocation atkPart = Utils.getAttackableCatPart(nearestCat.getLocation());
+        if(atkPart != null) {
+            rc.attack(atkPart);
         }
     }
 

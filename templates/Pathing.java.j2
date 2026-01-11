@@ -112,7 +112,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
             // If we know very little about bestLoc we should look at it
             bestDir = rc.getLocation().directionTo(currentBugPosition);
             {% if baby %}
-            if(rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+            if(bestDir != Direction.CENTER && rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
             {% endif %}
         }
 

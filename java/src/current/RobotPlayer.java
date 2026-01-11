@@ -20,7 +20,9 @@ public class RobotPlayer {
         } catch (GameActionException e) {
             System.out.println("Exception = ");
             e.printStackTrace();
+            
             rc.resign(); // We should always fix exceptions
+            
         }
                 break;
             case BABY_RAT:
@@ -30,7 +32,9 @@ public class RobotPlayer {
         } catch (GameActionException e) {
             System.out.println("Exception = ");
             e.printStackTrace();
+            
             rc.resign(); // We should always fix exceptions
+            
         }
                 break;
             default:

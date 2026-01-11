@@ -91,10 +91,18 @@ public class BabyMicro extends BaseRobot {
             && EnemyTracker.nearestEnemyKing != null 
             && rc.canTurn()) {
                 rc.turn(rc.getLocation().directionTo(EnemyTracker.nearestEnemyKing));
-            } else if(rc.canTurn()){
+            } else if(rc.canTurn() && !bestMicro.alreadyFacingDir){
                 rc.turn(bestMicro.dir);
             }
+
             rc.move(bestMicro.dir);
+
+            // If we can ratnap, it needs to be in vision
+            if(bestMicro.canRatNap && !bestMicro.alreadyFacingDir && rc.canTurn()) {
+                rc.turn(rc.getLocation().directionTo(bestMicro.ratNapLoc));
+            } else if(bestMicro.canAttack > 0 && !bestMicro.alreadyFacingDir && rc.canTurn()) {
+                rc.turn(rc.getLocation().directionTo(bestMicro.atkLoc));
+            }
         }
 
         tryRatNap();
@@ -168,15 +176,22 @@ public class BabyMicro extends BaseRobot {
     static class MicroInfo {
         int inCatVision = 0;
         int closestCatDist = 999;
-        boolean canRatNap = false;
-        int inBabiesVision = 0;
 
-        int babiesInAttackRange = 0;
+
+        int inBabiesVision = 0;
+        int canAttack = 0;
+        int babiesInAttackRange = 0; // How many babies can attack us
         int ratKingInAttackRange = 0;
+        boolean canRatNap = false;
+
+        // These locations are used to turn the robot in the right direction when attacking/ratnapping
+        MapLocation ratNapLoc;
+        MapLocation atkLoc; 
         
         Direction dir;
         MapLocation loc;
         boolean canReach = true;
+        boolean alreadyFacingDir = false;
         boolean inAttackRange = false;
 
         MicroInfo(Direction dir) {
@@ -186,6 +201,8 @@ public class BabyMicro extends BaseRobot {
             if (!rc.canMove(dir) || dir == Direction.CENTER) {
                 canReach = false;
             }
+
+            if(rc.getDirection() == dir) alreadyFacingDir = true;
         }
 
         void updateCat() {
@@ -200,7 +217,14 @@ public class BabyMicro extends BaseRobot {
             int dist = unitLoc.distanceSquaredTo(loc);
             if (dist <= 2) {
                 babiesInAttackRange++;
-                if(rc.getHealth() > unit.getHealth() || !canSeeUs) canRatNap = true;
+                if(rc.isActionReady() && (alreadyFacingDir || Utils.canBabySee(loc, dir, unitLoc))) {
+                    canAttack++;
+                    atkLoc = unitLoc;
+                    if((rc.getHealth() > unit.getHealth() || !canSeeUs)) {
+                        ratNapLoc = unitLoc;
+                        canRatNap = true;
+                    }
+                }
             }
         }
 
@@ -223,23 +247,17 @@ public class BabyMicro extends BaseRobot {
 
             if (ratKingInAttackRange > M.ratKingInAttackRange) return true;
             
-            if(canRatNap && !M.canRatNap) return true;
-            if(!canRatNap && M.canRatNap) return false;
+            if (canRatNap && !M.canRatNap) return true;
+            if (!canRatNap && M.canRatNap) return false;
 
-            if(babiesInAttackRange < M.babiesInAttackRange) return true;
-            if(babiesInAttackRange > M.babiesInAttackRange) return false;
+            if (babiesInAttackRange < M.babiesInAttackRange) return true;
+            if (babiesInAttackRange > M.babiesInAttackRange) return false;
 
-            //if (canAttackRatKing && !M.canAttackRatKing) return true;
-            //if (!canAttackRatKing && M.canAttackRatKing) return false;
+            // Optimally we only want to attack one
+            if (canAttack == 1 && M.canAttack != 1) return true;
+            if (canAttack != 1 && M.canAttack == 1) return true;
 
-
-            /*if (inBabiesVision > M.inCatsVision) return false;
-            if (M.inCatsVision > inCatsVision) return true;
-
-            if(closestDistKing < M.closestDistKing) return true;
-            if(closestDistKing > M.closestDistKing) return false;*/
             return dir == Direction.CENTER;
-
         }
     }
 }

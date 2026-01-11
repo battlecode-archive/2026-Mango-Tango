@@ -23,14 +23,14 @@ public class King extends BaseRobot {
             Debug.start();
             {% endif %}
             
-            
+            Debug.debugStr.append("m=" + rc.getAllCheese());
 
             initTurn();
             startTurn();
             
-            tryBlockCat();
             tryAttackEnemy();
             tryPlaceRatTrap();
+            tryBlockCat();
             {{ debug.addBytecodeMeasure('"BlockAttack"') }}
 
             boolean micro = KingMicro.tryMicro(); // Moves away from danger
@@ -88,34 +88,51 @@ public class King extends BaseRobot {
 
         // If we are king and outnumbered, we use the reserve
         if(Globals.spendableCheese < Globals.ratBuildCost
-            && !(rc.getType() == UnitType.RAT_KING && allies.length  < enemies.length && rc.getAllCheese() > Globals.ratBuildCost)) return;
+            && !(allies.length  < enemies.length && rc.getAllCheese() > Globals.ratBuildCost)) return;
 
-        int allys = rc.senseNearbyRobots(UnitType.RAT_KING.visionConeRadiusSquared, team).length;
-        if(allys > 4) return;
+        if(allies.length > 4) return;
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
+        MapLocation[] locs = new MapLocation[4];
         MapLocation bestLoc = null;
         int bestDist = 100000;
+        int index = 0;
         for(MapInfo mi : rc.senseNearbyMapInfos(GameConstants.BUILD_ROBOT_RADIUS_SQUARED)) {
             if(mi.isPassable()) {
                 if(rc.canBuildRat(mi.getMapLocation())) {
-                    if(EnemyTracker.nearestEnemyKing != null) {
+                    rc.setIndicatorDot(mi.getMapLocation(), 0, 255, 255);
+                    locs[index++] = mi.getMapLocation();
+                    /*if(EnemyTracker.nearestEnemyKing != null) {
                         int d = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing);
+                        if(d < bestDist) {
+                            bestDist = d;
+                            bestLoc = mi.getMapLocation();
+                        }
+                    } else if(EnemyTracker.nearestEnemyBaby != null){
+                        bestLoc = mi.getMapLocation();
+                        int d = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
                         if(d < bestDist) {
                             bestDist = d;
                             bestLoc = mi.getMapLocation();
                         }
                     } else {
                         bestLoc = mi.getMapLocation();
-                        break;
-                    }
+                        //break;
+                    }*/
                 }
             }
         }
-        if(bestLoc != null) {
+        if(index != 0) {
+            // Beware of modulo bias here
+            bestLoc = locs[FastMath.rand8() % index];
             if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(bestLoc));
             rc.buildRat(bestLoc);
         }
+
+        /*if(bestLoc != null) {
+            if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(bestLoc));
+            rc.buildRat(bestLoc);
+        }*/
     }
 
     static public void tryDigDirt() throws GameActionException {
@@ -159,7 +176,7 @@ public class King extends BaseRobot {
 
             if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
                 
-            if(closestTrapLoc != null && rc.canPlaceCatTrap(closestTrapLoc)) rc.placeCatTrap(closestTrapLoc);
+            if(closestTrapLoc != null && closestTrapDist <= 8) rc.placeCatTrap(closestTrapLoc);
         }
     }
 
