@@ -1386,10 +1386,6 @@ public class PapaVision extends BaseRobot {
                 passability60 = 1;
                 //passability60 = 0;
                 isDirt60 = 1;
-            }
-            else if (!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
             } else {
                 passability60 = 0;
                 isDirt60 = 0;
@@ -1414,10 +1410,6 @@ public class PapaVision extends BaseRobot {
                 passability49 = 1;
                 //passability49 = 0;
                 isDirt49 = 1;
-            }
-            else if (!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
             } else {
                 passability49 = 0;
                 isDirt49 = 0;
@@ -1442,10 +1434,6 @@ public class PapaVision extends BaseRobot {
                 passability59 = 1;
                 //passability59 = 0;
                 isDirt59 = 1;
-            }
-            else if (!map59.isPassable()) { // Not sure if this every happens
-                passability59 = 1000000;
-                isDirt59 = 0;
             } else {
                 passability59 = 0;
                 isDirt59 = 0;
@@ -1470,10 +1458,6 @@ public class PapaVision extends BaseRobot {
                 passability61 = 1;
                 //passability61 = 0;
                 isDirt61 = 1;
-            }
-            else if (!map61.isPassable()) { // Not sure if this every happens
-                passability61 = 1000000;
-                isDirt61 = 0;
             } else {
                 passability61 = 0;
                 isDirt61 = 0;
@@ -1498,10 +1482,6 @@ public class PapaVision extends BaseRobot {
                 passability71 = 1;
                 //passability71 = 0;
                 isDirt71 = 1;
-            }
-            else if (!map71.isPassable()) { // Not sure if this every happens
-                passability71 = 1000000;
-                isDirt71 = 0;
             } else {
                 passability71 = 0;
                 isDirt71 = 0;
@@ -1526,10 +1506,6 @@ public class PapaVision extends BaseRobot {
                 passability48 = 1;
                 //passability48 = 0;
                 isDirt48 = 1;
-            }
-            else if (!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
             } else {
                 passability48 = 0;
                 isDirt48 = 0;
@@ -1554,10 +1530,6 @@ public class PapaVision extends BaseRobot {
                 passability50 = 1;
                 //passability50 = 0;
                 isDirt50 = 1;
-            }
-            else if (!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
             } else {
                 passability50 = 0;
                 isDirt50 = 0;
@@ -1582,10 +1554,6 @@ public class PapaVision extends BaseRobot {
                 passability70 = 1;
                 //passability70 = 0;
                 isDirt70 = 1;
-            }
-            else if (!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
             } else {
                 passability70 = 0;
                 isDirt70 = 0;
@@ -1610,10 +1578,6 @@ public class PapaVision extends BaseRobot {
                 passability72 = 1;
                 //passability72 = 0;
                 isDirt72 = 1;
-            }
-            else if (!map72.isPassable()) { // Not sure if this every happens
-                passability72 = 1000000;
-                isDirt72 = 0;
             } else {
                 passability72 = 0;
                 isDirt72 = 0;
@@ -1638,10 +1602,6 @@ public class PapaVision extends BaseRobot {
                 passability38 = 1;
                 //passability38 = 0;
                 isDirt38 = 1;
-            }
-            else if (!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
             } else {
                 passability38 = 0;
                 isDirt38 = 0;
@@ -1666,10 +1626,6 @@ public class PapaVision extends BaseRobot {
                 passability58 = 1;
                 //passability58 = 0;
                 isDirt58 = 1;
-            }
-            else if (!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
             } else {
                 passability58 = 0;
                 isDirt58 = 0;
@@ -1694,10 +1650,6 @@ public class PapaVision extends BaseRobot {
                 passability62 = 1;
                 //passability62 = 0;
                 isDirt62 = 1;
-            }
-            else if (!map62.isPassable()) { // Not sure if this every happens
-                passability62 = 1000000;
-                isDirt62 = 0;
             } else {
                 passability62 = 0;
                 isDirt62 = 0;
@@ -1722,10 +1674,6 @@ public class PapaVision extends BaseRobot {
                 passability82 = 1;
                 //passability82 = 0;
                 isDirt82 = 1;
-            }
-            else if (!map82.isPassable()) { // Not sure if this every happens
-                passability82 = 1000000;
-                isDirt82 = 0;
             } else {
                 passability82 = 0;
                 isDirt82 = 0;
@@ -1750,10 +1698,6 @@ public class PapaVision extends BaseRobot {
                 passability37 = 1;
                 //passability37 = 0;
                 isDirt37 = 1;
-            }
-            else if (!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
             } else {
                 passability37 = 0;
                 isDirt37 = 0;
@@ -1778,10 +1722,6 @@ public class PapaVision extends BaseRobot {
                 passability39 = 1;
                 //passability39 = 0;
                 isDirt39 = 1;
-            }
-            else if (!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
             } else {
                 passability39 = 0;
                 isDirt39 = 0;
@@ -1806,10 +1746,6 @@ public class PapaVision extends BaseRobot {
                 passability47 = 1;
                 //passability47 = 0;
                 isDirt47 = 1;
-            }
-            else if (!map47.isPassable()) { // Not sure if this every happens
-                passability47 = 1000000;
-                isDirt47 = 0;
             } else {
                 passability47 = 0;
                 isDirt47 = 0;
@@ -1834,10 +1770,6 @@ public class PapaVision extends BaseRobot {
                 passability51 = 1;
                 //passability51 = 0;
                 isDirt51 = 1;
-            }
-            else if (!map51.isPassable()) { // Not sure if this every happens
-                passability51 = 1000000;
-                isDirt51 = 0;
             } else {
                 passability51 = 0;
                 isDirt51 = 0;
@@ -1862,10 +1794,6 @@ public class PapaVision extends BaseRobot {
                 passability69 = 1;
                 //passability69 = 0;
                 isDirt69 = 1;
-            }
-            else if (!map69.isPassable()) { // Not sure if this every happens
-                passability69 = 1000000;
-                isDirt69 = 0;
             } else {
                 passability69 = 0;
                 isDirt69 = 0;
@@ -1890,10 +1818,6 @@ public class PapaVision extends BaseRobot {
                 passability73 = 1;
                 //passability73 = 0;
                 isDirt73 = 1;
-            }
-            else if (!map73.isPassable()) { // Not sure if this every happens
-                passability73 = 1000000;
-                isDirt73 = 0;
             } else {
                 passability73 = 0;
                 isDirt73 = 0;
@@ -1918,10 +1842,6 @@ public class PapaVision extends BaseRobot {
                 passability81 = 1;
                 //passability81 = 0;
                 isDirt81 = 1;
-            }
-            else if (!map81.isPassable()) { // Not sure if this every happens
-                passability81 = 1000000;
-                isDirt81 = 0;
             } else {
                 passability81 = 0;
                 isDirt81 = 0;
@@ -1946,10 +1866,6 @@ public class PapaVision extends BaseRobot {
                 passability83 = 1;
                 //passability83 = 0;
                 isDirt83 = 1;
-            }
-            else if (!map83.isPassable()) { // Not sure if this every happens
-                passability83 = 1000000;
-                isDirt83 = 0;
             } else {
                 passability83 = 0;
                 isDirt83 = 0;
@@ -1974,10 +1890,6 @@ public class PapaVision extends BaseRobot {
                 passability36 = 1;
                 //passability36 = 0;
                 isDirt36 = 1;
-            }
-            else if (!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
             } else {
                 passability36 = 0;
                 isDirt36 = 0;
@@ -2002,10 +1914,6 @@ public class PapaVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -2030,10 +1938,6 @@ public class PapaVision extends BaseRobot {
                 passability80 = 1;
                 //passability80 = 0;
                 isDirt80 = 1;
-            }
-            else if (!map80.isPassable()) { // Not sure if this every happens
-                passability80 = 1000000;
-                isDirt80 = 0;
             } else {
                 passability80 = 0;
                 isDirt80 = 0;
@@ -2058,10 +1962,6 @@ public class PapaVision extends BaseRobot {
                 passability84 = 1;
                 //passability84 = 0;
                 isDirt84 = 1;
-            }
-            else if (!map84.isPassable()) { // Not sure if this every happens
-                passability84 = 1000000;
-                isDirt84 = 0;
             } else {
                 passability84 = 0;
                 isDirt84 = 0;
@@ -2086,10 +1986,6 @@ public class PapaVision extends BaseRobot {
                 passability27 = 1;
                 //passability27 = 0;
                 isDirt27 = 1;
-            }
-            else if (!map27.isPassable()) { // Not sure if this every happens
-                passability27 = 1000000;
-                isDirt27 = 0;
             } else {
                 passability27 = 0;
                 isDirt27 = 0;
@@ -2114,10 +2010,6 @@ public class PapaVision extends BaseRobot {
                 passability57 = 1;
                 //passability57 = 0;
                 isDirt57 = 1;
-            }
-            else if (!map57.isPassable()) { // Not sure if this every happens
-                passability57 = 1000000;
-                isDirt57 = 0;
             } else {
                 passability57 = 0;
                 isDirt57 = 0;
@@ -2142,10 +2034,6 @@ public class PapaVision extends BaseRobot {
                 passability63 = 1;
                 //passability63 = 0;
                 isDirt63 = 1;
-            }
-            else if (!map63.isPassable()) { // Not sure if this every happens
-                passability63 = 1000000;
-                isDirt63 = 0;
             } else {
                 passability63 = 0;
                 isDirt63 = 0;
@@ -2170,10 +2058,6 @@ public class PapaVision extends BaseRobot {
                 passability93 = 1;
                 //passability93 = 0;
                 isDirt93 = 1;
-            }
-            else if (!map93.isPassable()) { // Not sure if this every happens
-                passability93 = 1000000;
-                isDirt93 = 0;
             } else {
                 passability93 = 0;
                 isDirt93 = 0;
@@ -2198,10 +2082,6 @@ public class PapaVision extends BaseRobot {
                 passability26 = 1;
                 //passability26 = 0;
                 isDirt26 = 1;
-            }
-            else if (!map26.isPassable()) { // Not sure if this every happens
-                passability26 = 1000000;
-                isDirt26 = 0;
             } else {
                 passability26 = 0;
                 isDirt26 = 0;
@@ -2226,10 +2106,6 @@ public class PapaVision extends BaseRobot {
                 passability28 = 1;
                 //passability28 = 0;
                 isDirt28 = 1;
-            }
-            else if (!map28.isPassable()) { // Not sure if this every happens
-                passability28 = 1000000;
-                isDirt28 = 0;
             } else {
                 passability28 = 0;
                 isDirt28 = 0;
@@ -2254,10 +2130,6 @@ public class PapaVision extends BaseRobot {
                 passability46 = 1;
                 //passability46 = 0;
                 isDirt46 = 1;
-            }
-            else if (!map46.isPassable()) { // Not sure if this every happens
-                passability46 = 1000000;
-                isDirt46 = 0;
             } else {
                 passability46 = 0;
                 isDirt46 = 0;
@@ -2282,10 +2154,6 @@ public class PapaVision extends BaseRobot {
                 passability52 = 1;
                 //passability52 = 0;
                 isDirt52 = 1;
-            }
-            else if (!map52.isPassable()) { // Not sure if this every happens
-                passability52 = 1000000;
-                isDirt52 = 0;
             } else {
                 passability52 = 0;
                 isDirt52 = 0;
@@ -2310,10 +2178,6 @@ public class PapaVision extends BaseRobot {
                 passability68 = 1;
                 //passability68 = 0;
                 isDirt68 = 1;
-            }
-            else if (!map68.isPassable()) { // Not sure if this every happens
-                passability68 = 1000000;
-                isDirt68 = 0;
             } else {
                 passability68 = 0;
                 isDirt68 = 0;
@@ -2338,10 +2202,6 @@ public class PapaVision extends BaseRobot {
                 passability74 = 1;
                 //passability74 = 0;
                 isDirt74 = 1;
-            }
-            else if (!map74.isPassable()) { // Not sure if this every happens
-                passability74 = 1000000;
-                isDirt74 = 0;
             } else {
                 passability74 = 0;
                 isDirt74 = 0;
@@ -2366,10 +2226,6 @@ public class PapaVision extends BaseRobot {
                 passability92 = 1;
                 //passability92 = 0;
                 isDirt92 = 1;
-            }
-            else if (!map92.isPassable()) { // Not sure if this every happens
-                passability92 = 1000000;
-                isDirt92 = 0;
             } else {
                 passability92 = 0;
                 isDirt92 = 0;
@@ -2394,10 +2250,6 @@ public class PapaVision extends BaseRobot {
                 passability94 = 1;
                 //passability94 = 0;
                 isDirt94 = 1;
-            }
-            else if (!map94.isPassable()) { // Not sure if this every happens
-                passability94 = 1000000;
-                isDirt94 = 0;
             } else {
                 passability94 = 0;
                 isDirt94 = 0;
@@ -2422,10 +2274,6 @@ public class PapaVision extends BaseRobot {
                 passability25 = 1;
                 //passability25 = 0;
                 isDirt25 = 1;
-            }
-            else if (!map25.isPassable()) { // Not sure if this every happens
-                passability25 = 1000000;
-                isDirt25 = 0;
             } else {
                 passability25 = 0;
                 isDirt25 = 0;
@@ -2450,10 +2298,6 @@ public class PapaVision extends BaseRobot {
                 passability29 = 1;
                 //passability29 = 0;
                 isDirt29 = 1;
-            }
-            else if (!map29.isPassable()) { // Not sure if this every happens
-                passability29 = 1000000;
-                isDirt29 = 0;
             } else {
                 passability29 = 0;
                 isDirt29 = 0;
@@ -2478,10 +2322,6 @@ public class PapaVision extends BaseRobot {
                 passability35 = 1;
                 //passability35 = 0;
                 isDirt35 = 1;
-            }
-            else if (!map35.isPassable()) { // Not sure if this every happens
-                passability35 = 1000000;
-                isDirt35 = 0;
             } else {
                 passability35 = 0;
                 isDirt35 = 0;
@@ -2506,10 +2346,6 @@ public class PapaVision extends BaseRobot {
                 passability41 = 1;
                 //passability41 = 0;
                 isDirt41 = 1;
-            }
-            else if (!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
             } else {
                 passability41 = 0;
                 isDirt41 = 0;
@@ -2534,10 +2370,6 @@ public class PapaVision extends BaseRobot {
                 passability79 = 1;
                 //passability79 = 0;
                 isDirt79 = 1;
-            }
-            else if (!map79.isPassable()) { // Not sure if this every happens
-                passability79 = 1000000;
-                isDirt79 = 0;
             } else {
                 passability79 = 0;
                 isDirt79 = 0;
@@ -2562,10 +2394,6 @@ public class PapaVision extends BaseRobot {
                 passability85 = 1;
                 //passability85 = 0;
                 isDirt85 = 1;
-            }
-            else if (!map85.isPassable()) { // Not sure if this every happens
-                passability85 = 1000000;
-                isDirt85 = 0;
             } else {
                 passability85 = 0;
                 isDirt85 = 0;
@@ -2590,10 +2418,6 @@ public class PapaVision extends BaseRobot {
                 passability91 = 1;
                 //passability91 = 0;
                 isDirt91 = 1;
-            }
-            else if (!map91.isPassable()) { // Not sure if this every happens
-                passability91 = 1000000;
-                isDirt91 = 0;
             } else {
                 passability91 = 0;
                 isDirt91 = 0;
@@ -2618,10 +2442,6 @@ public class PapaVision extends BaseRobot {
                 passability95 = 1;
                 //passability95 = 0;
                 isDirt95 = 1;
-            }
-            else if (!map95.isPassable()) { // Not sure if this every happens
-                passability95 = 1000000;
-                isDirt95 = 0;
             } else {
                 passability95 = 0;
                 isDirt95 = 0;
@@ -2646,10 +2466,6 @@ public class PapaVision extends BaseRobot {
                 passability16 = 1;
                 //passability16 = 0;
                 isDirt16 = 1;
-            }
-            else if (!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
             } else {
                 passability16 = 0;
                 isDirt16 = 0;
@@ -2674,10 +2490,6 @@ public class PapaVision extends BaseRobot {
                 passability56 = 1;
                 //passability56 = 0;
                 isDirt56 = 1;
-            }
-            else if (!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
             } else {
                 passability56 = 0;
                 isDirt56 = 0;
@@ -2702,10 +2514,6 @@ public class PapaVision extends BaseRobot {
                 passability64 = 1;
                 //passability64 = 0;
                 isDirt64 = 1;
-            }
-            else if (!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
             } else {
                 passability64 = 0;
                 isDirt64 = 0;
@@ -2730,10 +2538,6 @@ public class PapaVision extends BaseRobot {
                 passability104 = 1;
                 //passability104 = 0;
                 isDirt104 = 1;
-            }
-            else if (!map104.isPassable()) { // Not sure if this every happens
-                passability104 = 1000000;
-                isDirt104 = 0;
             } else {
                 passability104 = 0;
                 isDirt104 = 0;
@@ -2758,10 +2562,6 @@ public class PapaVision extends BaseRobot {
                 passability15 = 1;
                 //passability15 = 0;
                 isDirt15 = 1;
-            }
-            else if (!map15.isPassable()) { // Not sure if this every happens
-                passability15 = 1000000;
-                isDirt15 = 0;
             } else {
                 passability15 = 0;
                 isDirt15 = 0;
@@ -2786,10 +2586,6 @@ public class PapaVision extends BaseRobot {
                 passability17 = 1;
                 //passability17 = 0;
                 isDirt17 = 1;
-            }
-            else if (!map17.isPassable()) { // Not sure if this every happens
-                passability17 = 1000000;
-                isDirt17 = 0;
             } else {
                 passability17 = 0;
                 isDirt17 = 0;
@@ -2814,10 +2610,6 @@ public class PapaVision extends BaseRobot {
                 passability45 = 1;
                 //passability45 = 0;
                 isDirt45 = 1;
-            }
-            else if (!map45.isPassable()) { // Not sure if this every happens
-                passability45 = 1000000;
-                isDirt45 = 0;
             } else {
                 passability45 = 0;
                 isDirt45 = 0;
@@ -2842,10 +2634,6 @@ public class PapaVision extends BaseRobot {
                 passability53 = 1;
                 //passability53 = 0;
                 isDirt53 = 1;
-            }
-            else if (!map53.isPassable()) { // Not sure if this every happens
-                passability53 = 1000000;
-                isDirt53 = 0;
             } else {
                 passability53 = 0;
                 isDirt53 = 0;
@@ -2870,10 +2658,6 @@ public class PapaVision extends BaseRobot {
                 passability67 = 1;
                 //passability67 = 0;
                 isDirt67 = 1;
-            }
-            else if (!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
             } else {
                 passability67 = 0;
                 isDirt67 = 0;
@@ -2898,10 +2682,6 @@ public class PapaVision extends BaseRobot {
                 passability75 = 1;
                 //passability75 = 0;
                 isDirt75 = 1;
-            }
-            else if (!map75.isPassable()) { // Not sure if this every happens
-                passability75 = 1000000;
-                isDirt75 = 0;
             } else {
                 passability75 = 0;
                 isDirt75 = 0;
@@ -2926,10 +2706,6 @@ public class PapaVision extends BaseRobot {
                 passability103 = 1;
                 //passability103 = 0;
                 isDirt103 = 1;
-            }
-            else if (!map103.isPassable()) { // Not sure if this every happens
-                passability103 = 1000000;
-                isDirt103 = 0;
             } else {
                 passability103 = 0;
                 isDirt103 = 0;
@@ -2954,10 +2730,6 @@ public class PapaVision extends BaseRobot {
                 passability105 = 1;
                 //passability105 = 0;
                 isDirt105 = 1;
-            }
-            else if (!map105.isPassable()) { // Not sure if this every happens
-                passability105 = 1000000;
-                isDirt105 = 0;
             } else {
                 passability105 = 0;
                 isDirt105 = 0;
@@ -2982,10 +2754,6 @@ public class PapaVision extends BaseRobot {
                 passability24 = 1;
                 //passability24 = 0;
                 isDirt24 = 1;
-            }
-            else if (!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
             } else {
                 passability24 = 0;
                 isDirt24 = 0;
@@ -3010,10 +2778,6 @@ public class PapaVision extends BaseRobot {
                 passability30 = 1;
                 //passability30 = 0;
                 isDirt30 = 1;
-            }
-            else if (!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
             } else {
                 passability30 = 0;
                 isDirt30 = 0;
@@ -3038,10 +2802,6 @@ public class PapaVision extends BaseRobot {
                 passability90 = 1;
                 //passability90 = 0;
                 isDirt90 = 1;
-            }
-            else if (!map90.isPassable()) { // Not sure if this every happens
-                passability90 = 1000000;
-                isDirt90 = 0;
             } else {
                 passability90 = 0;
                 isDirt90 = 0;
@@ -3066,10 +2826,6 @@ public class PapaVision extends BaseRobot {
                 passability96 = 1;
                 //passability96 = 0;
                 isDirt96 = 1;
-            }
-            else if (!map96.isPassable()) { // Not sure if this every happens
-                passability96 = 1000000;
-                isDirt96 = 0;
             } else {
                 passability96 = 0;
                 isDirt96 = 0;
@@ -3094,10 +2850,6 @@ public class PapaVision extends BaseRobot {
                 passability14 = 1;
                 //passability14 = 0;
                 isDirt14 = 1;
-            }
-            else if (!map14.isPassable()) { // Not sure if this every happens
-                passability14 = 1000000;
-                isDirt14 = 0;
             } else {
                 passability14 = 0;
                 isDirt14 = 0;
@@ -3122,10 +2874,6 @@ public class PapaVision extends BaseRobot {
                 passability18 = 1;
                 //passability18 = 0;
                 isDirt18 = 1;
-            }
-            else if (!map18.isPassable()) { // Not sure if this every happens
-                passability18 = 1000000;
-                isDirt18 = 0;
             } else {
                 passability18 = 0;
                 isDirt18 = 0;
@@ -3150,10 +2898,6 @@ public class PapaVision extends BaseRobot {
                 passability34 = 1;
                 //passability34 = 0;
                 isDirt34 = 1;
-            }
-            else if (!map34.isPassable()) { // Not sure if this every happens
-                passability34 = 1000000;
-                isDirt34 = 0;
             } else {
                 passability34 = 0;
                 isDirt34 = 0;
@@ -3178,10 +2922,6 @@ public class PapaVision extends BaseRobot {
                 passability42 = 1;
                 //passability42 = 0;
                 isDirt42 = 1;
-            }
-            else if (!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
             } else {
                 passability42 = 0;
                 isDirt42 = 0;
@@ -3206,10 +2946,6 @@ public class PapaVision extends BaseRobot {
                 passability78 = 1;
                 //passability78 = 0;
                 isDirt78 = 1;
-            }
-            else if (!map78.isPassable()) { // Not sure if this every happens
-                passability78 = 1000000;
-                isDirt78 = 0;
             } else {
                 passability78 = 0;
                 isDirt78 = 0;
@@ -3234,10 +2970,6 @@ public class PapaVision extends BaseRobot {
                 passability86 = 1;
                 //passability86 = 0;
                 isDirt86 = 1;
-            }
-            else if (!map86.isPassable()) { // Not sure if this every happens
-                passability86 = 1000000;
-                isDirt86 = 0;
             } else {
                 passability86 = 0;
                 isDirt86 = 0;
@@ -3262,10 +2994,6 @@ public class PapaVision extends BaseRobot {
                 passability102 = 1;
                 //passability102 = 0;
                 isDirt102 = 1;
-            }
-            else if (!map102.isPassable()) { // Not sure if this every happens
-                passability102 = 1000000;
-                isDirt102 = 0;
             } else {
                 passability102 = 0;
                 isDirt102 = 0;
@@ -3290,10 +3018,6 @@ public class PapaVision extends BaseRobot {
                 passability106 = 1;
                 //passability106 = 0;
                 isDirt106 = 1;
-            }
-            else if (!map106.isPassable()) { // Not sure if this every happens
-                passability106 = 1000000;
-                isDirt106 = 0;
             } else {
                 passability106 = 0;
                 isDirt106 = 0;
@@ -3318,10 +3042,6 @@ public class PapaVision extends BaseRobot {
                 passability5 = 1;
                 //passability5 = 0;
                 isDirt5 = 1;
-            }
-            else if (!map5.isPassable()) { // Not sure if this every happens
-                passability5 = 1000000;
-                isDirt5 = 0;
             } else {
                 passability5 = 0;
                 isDirt5 = 0;
@@ -3346,10 +3066,6 @@ public class PapaVision extends BaseRobot {
                 passability13 = 1;
                 //passability13 = 0;
                 isDirt13 = 1;
-            }
-            else if (!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
             } else {
                 passability13 = 0;
                 isDirt13 = 0;
@@ -3374,10 +3090,6 @@ public class PapaVision extends BaseRobot {
                 passability19 = 1;
                 //passability19 = 0;
                 isDirt19 = 1;
-            }
-            else if (!map19.isPassable()) { // Not sure if this every happens
-                passability19 = 1000000;
-                isDirt19 = 0;
             } else {
                 passability19 = 0;
                 isDirt19 = 0;
@@ -3402,10 +3114,6 @@ public class PapaVision extends BaseRobot {
                 passability23 = 1;
                 //passability23 = 0;
                 isDirt23 = 1;
-            }
-            else if (!map23.isPassable()) { // Not sure if this every happens
-                passability23 = 1000000;
-                isDirt23 = 0;
             } else {
                 passability23 = 0;
                 isDirt23 = 0;
@@ -3430,10 +3138,6 @@ public class PapaVision extends BaseRobot {
                 passability31 = 1;
                 //passability31 = 0;
                 isDirt31 = 1;
-            }
-            else if (!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
             } else {
                 passability31 = 0;
                 isDirt31 = 0;
@@ -3458,10 +3162,6 @@ public class PapaVision extends BaseRobot {
                 passability55 = 1;
                 //passability55 = 0;
                 isDirt55 = 1;
-            }
-            else if (!map55.isPassable()) { // Not sure if this every happens
-                passability55 = 1000000;
-                isDirt55 = 0;
             } else {
                 passability55 = 0;
                 isDirt55 = 0;
@@ -3486,10 +3186,6 @@ public class PapaVision extends BaseRobot {
                 passability65 = 1;
                 //passability65 = 0;
                 isDirt65 = 1;
-            }
-            else if (!map65.isPassable()) { // Not sure if this every happens
-                passability65 = 1000000;
-                isDirt65 = 0;
             } else {
                 passability65 = 0;
                 isDirt65 = 0;
@@ -3514,10 +3210,6 @@ public class PapaVision extends BaseRobot {
                 passability89 = 1;
                 //passability89 = 0;
                 isDirt89 = 1;
-            }
-            else if (!map89.isPassable()) { // Not sure if this every happens
-                passability89 = 1000000;
-                isDirt89 = 0;
             } else {
                 passability89 = 0;
                 isDirt89 = 0;
@@ -3542,10 +3234,6 @@ public class PapaVision extends BaseRobot {
                 passability97 = 1;
                 //passability97 = 0;
                 isDirt97 = 1;
-            }
-            else if (!map97.isPassable()) { // Not sure if this every happens
-                passability97 = 1000000;
-                isDirt97 = 0;
             } else {
                 passability97 = 0;
                 isDirt97 = 0;
@@ -3570,10 +3258,6 @@ public class PapaVision extends BaseRobot {
                 passability101 = 1;
                 //passability101 = 0;
                 isDirt101 = 1;
-            }
-            else if (!map101.isPassable()) { // Not sure if this every happens
-                passability101 = 1000000;
-                isDirt101 = 0;
             } else {
                 passability101 = 0;
                 isDirt101 = 0;
@@ -3598,10 +3282,6 @@ public class PapaVision extends BaseRobot {
                 passability107 = 1;
                 //passability107 = 0;
                 isDirt107 = 1;
-            }
-            else if (!map107.isPassable()) { // Not sure if this every happens
-                passability107 = 1000000;
-                isDirt107 = 0;
             } else {
                 passability107 = 0;
                 isDirt107 = 0;
@@ -3626,10 +3306,6 @@ public class PapaVision extends BaseRobot {
                 passability115 = 1;
                 //passability115 = 0;
                 isDirt115 = 1;
-            }
-            else if (!map115.isPassable()) { // Not sure if this every happens
-                passability115 = 1000000;
-                isDirt115 = 0;
             } else {
                 passability115 = 0;
                 isDirt115 = 0;

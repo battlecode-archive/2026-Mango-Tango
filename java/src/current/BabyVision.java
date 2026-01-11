@@ -1583,10 +1583,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -1610,10 +1606,6 @@ public class BabyVision extends BaseRobot {
                 passability31 = 1;
                 //passability31 = 0;
                 isDirt31 = 1;
-            }
-            else if (!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
             } else {
                 passability31 = 0;
                 isDirt31 = 0;
@@ -1679,10 +1671,6 @@ public class BabyVision extends BaseRobot {
                 passability30 = 1;
                 //passability30 = 0;
                 isDirt30 = 1;
-            }
-            else if (!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
             } else {
                 passability30 = 0;
                 isDirt30 = 0;
@@ -1706,10 +1694,6 @@ public class BabyVision extends BaseRobot {
                 passability32 = 1;
                 //passability32 = 0;
                 isDirt32 = 1;
-            }
-            else if (!map32.isPassable()) { // Not sure if this every happens
-                passability32 = 1000000;
-                isDirt32 = 0;
             } else {
                 passability32 = 0;
                 isDirt32 = 0;
@@ -1761,10 +1745,6 @@ public class BabyVision extends BaseRobot {
                 passability22 = 1;
                 //passability22 = 0;
                 isDirt22 = 1;
-            }
-            else if (!map22.isPassable()) { // Not sure if this every happens
-                passability22 = 1000000;
-                isDirt22 = 0;
             } else {
                 passability22 = 0;
                 isDirt22 = 0;
@@ -1830,10 +1810,6 @@ public class BabyVision extends BaseRobot {
                 passability21 = 1;
                 //passability21 = 0;
                 isDirt21 = 1;
-            }
-            else if (!map21.isPassable()) { // Not sure if this every happens
-                passability21 = 1000000;
-                isDirt21 = 0;
             } else {
                 passability21 = 0;
                 isDirt21 = 0;
@@ -1857,10 +1833,6 @@ public class BabyVision extends BaseRobot {
                 passability23 = 1;
                 //passability23 = 0;
                 isDirt23 = 1;
-            }
-            else if (!map23.isPassable()) { // Not sure if this every happens
-                passability23 = 1000000;
-                isDirt23 = 0;
             } else {
                 passability23 = 0;
                 isDirt23 = 0;
@@ -1968,10 +1940,6 @@ public class BabyVision extends BaseRobot {
                 passability20 = 1;
                 //passability20 = 0;
                 isDirt20 = 1;
-            }
-            else if (!map20.isPassable()) { // Not sure if this every happens
-                passability20 = 1000000;
-                isDirt20 = 0;
             } else {
                 passability20 = 0;
                 isDirt20 = 0;
@@ -1995,10 +1963,6 @@ public class BabyVision extends BaseRobot {
                 passability24 = 1;
                 //passability24 = 0;
                 isDirt24 = 1;
-            }
-            else if (!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
             } else {
                 passability24 = 0;
                 isDirt24 = 0;
@@ -2050,10 +2014,6 @@ public class BabyVision extends BaseRobot {
                 passability13 = 1;
                 //passability13 = 0;
                 isDirt13 = 1;
-            }
-            else if (!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
             } else {
                 passability13 = 0;
                 isDirt13 = 0;
@@ -2119,10 +2079,6 @@ public class BabyVision extends BaseRobot {
                 passability12 = 1;
                 //passability12 = 0;
                 isDirt12 = 1;
-            }
-            else if (!map12.isPassable()) { // Not sure if this every happens
-                passability12 = 1000000;
-                isDirt12 = 0;
             } else {
                 passability12 = 0;
                 isDirt12 = 0;
@@ -2146,10 +2102,6 @@ public class BabyVision extends BaseRobot {
                 passability14 = 1;
                 //passability14 = 0;
                 isDirt14 = 1;
-            }
-            else if (!map14.isPassable()) { // Not sure if this every happens
-                passability14 = 1000000;
-                isDirt14 = 0;
             } else {
                 passability14 = 0;
                 isDirt14 = 0;
@@ -2257,10 +2209,6 @@ public class BabyVision extends BaseRobot {
                 passability11 = 1;
                 //passability11 = 0;
                 isDirt11 = 1;
-            }
-            else if (!map11.isPassable()) { // Not sure if this every happens
-                passability11 = 1000000;
-                isDirt11 = 0;
             } else {
                 passability11 = 0;
                 isDirt11 = 0;
@@ -2284,10 +2232,6 @@ public class BabyVision extends BaseRobot {
                 passability15 = 1;
                 //passability15 = 0;
                 isDirt15 = 1;
-            }
-            else if (!map15.isPassable()) { // Not sure if this every happens
-                passability15 = 1000000;
-                isDirt15 = 0;
             } else {
                 passability15 = 0;
                 isDirt15 = 0;
@@ -2395,10 +2339,6 @@ public class BabyVision extends BaseRobot {
                 passability4 = 1;
                 //passability4 = 0;
                 isDirt4 = 1;
-            }
-            else if (!map4.isPassable()) { // Not sure if this every happens
-                passability4 = 1000000;
-                isDirt4 = 0;
             } else {
                 passability4 = 0;
                 isDirt4 = 0;
@@ -2464,10 +2404,6 @@ public class BabyVision extends BaseRobot {
                 passability3 = 1;
                 //passability3 = 0;
                 isDirt3 = 1;
-            }
-            else if (!map3.isPassable()) { // Not sure if this every happens
-                passability3 = 1000000;
-                isDirt3 = 0;
             } else {
                 passability3 = 0;
                 isDirt3 = 0;
@@ -2491,10 +2427,6 @@ public class BabyVision extends BaseRobot {
                 passability5 = 1;
                 //passability5 = 0;
                 isDirt5 = 1;
-            }
-            else if (!map5.isPassable()) { // Not sure if this every happens
-                passability5 = 1000000;
-                isDirt5 = 0;
             } else {
                 passability5 = 0;
                 isDirt5 = 0;
@@ -2602,10 +2534,6 @@ public class BabyVision extends BaseRobot {
                 passability10 = 1;
                 //passability10 = 0;
                 isDirt10 = 1;
-            }
-            else if (!map10.isPassable()) { // Not sure if this every happens
-                passability10 = 1000000;
-                isDirt10 = 0;
             } else {
                 passability10 = 0;
                 isDirt10 = 0;
@@ -2629,10 +2557,6 @@ public class BabyVision extends BaseRobot {
                 passability16 = 1;
                 //passability16 = 0;
                 isDirt16 = 1;
-            }
-            else if (!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
             } else {
                 passability16 = 0;
                 isDirt16 = 0;
@@ -2684,10 +2608,6 @@ public class BabyVision extends BaseRobot {
                 passability2 = 1;
                 //passability2 = 0;
                 isDirt2 = 1;
-            }
-            else if (!map2.isPassable()) { // Not sure if this every happens
-                passability2 = 1000000;
-                isDirt2 = 0;
             } else {
                 passability2 = 0;
                 isDirt2 = 0;
@@ -2711,10 +2631,6 @@ public class BabyVision extends BaseRobot {
                 passability6 = 1;
                 //passability6 = 0;
                 isDirt6 = 1;
-            }
-            else if (!map6.isPassable()) { // Not sure if this every happens
-                passability6 = 1000000;
-                isDirt6 = 0;
             } else {
                 passability6 = 0;
                 isDirt6 = 0;
@@ -2825,10 +2741,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -2852,10 +2764,6 @@ public class BabyVision extends BaseRobot {
                 passability31 = 1;
                 //passability31 = 0;
                 isDirt31 = 1;
-            }
-            else if (!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
             } else {
                 passability31 = 0;
                 isDirt31 = 0;
@@ -2893,10 +2801,6 @@ public class BabyVision extends BaseRobot {
                 passability41 = 1;
                 //passability41 = 0;
                 isDirt41 = 1;
-            }
-            else if (!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
             } else {
                 passability41 = 0;
                 isDirt41 = 0;
@@ -2948,10 +2852,6 @@ public class BabyVision extends BaseRobot {
                 passability32 = 1;
                 //passability32 = 0;
                 isDirt32 = 1;
-            }
-            else if (!map32.isPassable()) { // Not sure if this every happens
-                passability32 = 1000000;
-                isDirt32 = 0;
             } else {
                 passability32 = 0;
                 isDirt32 = 0;
@@ -3003,10 +2903,6 @@ public class BabyVision extends BaseRobot {
                 passability22 = 1;
                 //passability22 = 0;
                 isDirt22 = 1;
-            }
-            else if (!map22.isPassable()) { // Not sure if this every happens
-                passability22 = 1000000;
-                isDirt22 = 0;
             } else {
                 passability22 = 0;
                 isDirt22 = 0;
@@ -3044,10 +2940,6 @@ public class BabyVision extends BaseRobot {
                 passability42 = 1;
                 //passability42 = 0;
                 isDirt42 = 1;
-            }
-            else if (!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
             } else {
                 passability42 = 0;
                 isDirt42 = 0;
@@ -3099,10 +2991,6 @@ public class BabyVision extends BaseRobot {
                 passability23 = 1;
                 //passability23 = 0;
                 isDirt23 = 1;
-            }
-            else if (!map23.isPassable()) { // Not sure if this every happens
-                passability23 = 1000000;
-                isDirt23 = 0;
             } else {
                 passability23 = 0;
                 isDirt23 = 0;
@@ -3140,10 +3028,6 @@ public class BabyVision extends BaseRobot {
                 passability33 = 1;
                 //passability33 = 0;
                 isDirt33 = 1;
-            }
-            else if (!map33.isPassable()) { // Not sure if this every happens
-                passability33 = 1000000;
-                isDirt33 = 0;
             } else {
                 passability33 = 0;
                 isDirt33 = 0;
@@ -3237,10 +3121,6 @@ public class BabyVision extends BaseRobot {
                 passability24 = 1;
                 //passability24 = 0;
                 isDirt24 = 1;
-            }
-            else if (!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
             } else {
                 passability24 = 0;
                 isDirt24 = 0;
@@ -3292,10 +3172,6 @@ public class BabyVision extends BaseRobot {
                 passability13 = 1;
                 //passability13 = 0;
                 isDirt13 = 1;
-            }
-            else if (!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
             } else {
                 passability13 = 0;
                 isDirt13 = 0;
@@ -3333,10 +3209,6 @@ public class BabyVision extends BaseRobot {
                 passability43 = 1;
                 //passability43 = 0;
                 isDirt43 = 1;
-            }
-            else if (!map43.isPassable()) { // Not sure if this every happens
-                passability43 = 1000000;
-                isDirt43 = 0;
             } else {
                 passability43 = 0;
                 isDirt43 = 0;
@@ -3388,10 +3260,6 @@ public class BabyVision extends BaseRobot {
                 passability14 = 1;
                 //passability14 = 0;
                 isDirt14 = 1;
-            }
-            else if (!map14.isPassable()) { // Not sure if this every happens
-                passability14 = 1000000;
-                isDirt14 = 0;
             } else {
                 passability14 = 0;
                 isDirt14 = 0;
@@ -3429,10 +3297,6 @@ public class BabyVision extends BaseRobot {
                 passability34 = 1;
                 //passability34 = 0;
                 isDirt34 = 1;
-            }
-            else if (!map34.isPassable()) { // Not sure if this every happens
-                passability34 = 1000000;
-                isDirt34 = 0;
             } else {
                 passability34 = 0;
                 isDirt34 = 0;
@@ -3526,10 +3390,6 @@ public class BabyVision extends BaseRobot {
                 passability15 = 1;
                 //passability15 = 0;
                 isDirt15 = 1;
-            }
-            else if (!map15.isPassable()) { // Not sure if this every happens
-                passability15 = 1000000;
-                isDirt15 = 0;
             } else {
                 passability15 = 0;
                 isDirt15 = 0;
@@ -3567,10 +3427,6 @@ public class BabyVision extends BaseRobot {
                 passability25 = 1;
                 //passability25 = 0;
                 isDirt25 = 1;
-            }
-            else if (!map25.isPassable()) { // Not sure if this every happens
-                passability25 = 1000000;
-                isDirt25 = 0;
             } else {
                 passability25 = 0;
                 isDirt25 = 0;
@@ -3650,10 +3506,6 @@ public class BabyVision extends BaseRobot {
                 passability4 = 1;
                 //passability4 = 0;
                 isDirt4 = 1;
-            }
-            else if (!map4.isPassable()) { // Not sure if this every happens
-                passability4 = 1000000;
-                isDirt4 = 0;
             } else {
                 passability4 = 0;
                 isDirt4 = 0;
@@ -3691,10 +3543,6 @@ public class BabyVision extends BaseRobot {
                 passability44 = 1;
                 //passability44 = 0;
                 isDirt44 = 1;
-            }
-            else if (!map44.isPassable()) { // Not sure if this every happens
-                passability44 = 1000000;
-                isDirt44 = 0;
             } else {
                 passability44 = 0;
                 isDirt44 = 0;
@@ -3746,10 +3594,6 @@ public class BabyVision extends BaseRobot {
                 passability5 = 1;
                 //passability5 = 0;
                 isDirt5 = 1;
-            }
-            else if (!map5.isPassable()) { // Not sure if this every happens
-                passability5 = 1000000;
-                isDirt5 = 0;
             } else {
                 passability5 = 0;
                 isDirt5 = 0;
@@ -3787,10 +3631,6 @@ public class BabyVision extends BaseRobot {
                 passability35 = 1;
                 //passability35 = 0;
                 isDirt35 = 1;
-            }
-            else if (!map35.isPassable()) { // Not sure if this every happens
-                passability35 = 1000000;
-                isDirt35 = 0;
             } else {
                 passability35 = 0;
                 isDirt35 = 0;
@@ -3884,10 +3724,6 @@ public class BabyVision extends BaseRobot {
                 passability16 = 1;
                 //passability16 = 0;
                 isDirt16 = 1;
-            }
-            else if (!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
             } else {
                 passability16 = 0;
                 isDirt16 = 0;
@@ -3953,10 +3789,6 @@ public class BabyVision extends BaseRobot {
                 passability6 = 1;
                 //passability6 = 0;
                 isDirt6 = 1;
-            }
-            else if (!map6.isPassable()) { // Not sure if this every happens
-                passability6 = 1000000;
-                isDirt6 = 0;
             } else {
                 passability6 = 0;
                 isDirt6 = 0;
@@ -3994,10 +3826,6 @@ public class BabyVision extends BaseRobot {
                 passability26 = 1;
                 //passability26 = 0;
                 isDirt26 = 1;
-            }
-            else if (!map26.isPassable()) { // Not sure if this every happens
-                passability26 = 1000000;
-                isDirt26 = 0;
             } else {
                 passability26 = 0;
                 isDirt26 = 0;
@@ -4080,10 +3908,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -4135,10 +3959,6 @@ public class BabyVision extends BaseRobot {
                 passability41 = 1;
                 //passability41 = 0;
                 isDirt41 = 1;
-            }
-            else if (!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
             } else {
                 passability41 = 0;
                 isDirt41 = 0;
@@ -4190,10 +4010,6 @@ public class BabyVision extends BaseRobot {
                 passability32 = 1;
                 //passability32 = 0;
                 isDirt32 = 1;
-            }
-            else if (!map32.isPassable()) { // Not sure if this every happens
-                passability32 = 1000000;
-                isDirt32 = 0;
             } else {
                 passability32 = 0;
                 isDirt32 = 0;
@@ -4231,10 +4047,6 @@ public class BabyVision extends BaseRobot {
                 passability50 = 1;
                 //passability50 = 0;
                 isDirt50 = 1;
-            }
-            else if (!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
             } else {
                 passability50 = 0;
                 isDirt50 = 0;
@@ -4286,10 +4098,6 @@ public class BabyVision extends BaseRobot {
                 passability42 = 1;
                 //passability42 = 0;
                 isDirt42 = 1;
-            }
-            else if (!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
             } else {
                 passability42 = 0;
                 isDirt42 = 0;
@@ -4369,10 +4177,6 @@ public class BabyVision extends BaseRobot {
                 passability33 = 1;
                 //passability33 = 0;
                 isDirt33 = 1;
-            }
-            else if (!map33.isPassable()) { // Not sure if this every happens
-                passability33 = 1000000;
-                isDirt33 = 0;
             } else {
                 passability33 = 0;
                 isDirt33 = 0;
@@ -4410,10 +4214,6 @@ public class BabyVision extends BaseRobot {
                 passability51 = 1;
                 //passability51 = 0;
                 isDirt51 = 1;
-            }
-            else if (!map51.isPassable()) { // Not sure if this every happens
-                passability51 = 1000000;
-                isDirt51 = 0;
             } else {
                 passability51 = 0;
                 isDirt51 = 0;
@@ -4479,10 +4279,6 @@ public class BabyVision extends BaseRobot {
                 passability24 = 1;
                 //passability24 = 0;
                 isDirt24 = 1;
-            }
-            else if (!map24.isPassable()) { // Not sure if this every happens
-                passability24 = 1000000;
-                isDirt24 = 0;
             } else {
                 passability24 = 0;
                 isDirt24 = 0;
@@ -4520,10 +4316,6 @@ public class BabyVision extends BaseRobot {
                 passability60 = 1;
                 //passability60 = 0;
                 isDirt60 = 1;
-            }
-            else if (!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
             } else {
                 passability60 = 0;
                 isDirt60 = 0;
@@ -4575,10 +4367,6 @@ public class BabyVision extends BaseRobot {
                 passability43 = 1;
                 //passability43 = 0;
                 isDirt43 = 1;
-            }
-            else if (!map43.isPassable()) { // Not sure if this every happens
-                passability43 = 1000000;
-                isDirt43 = 0;
             } else {
                 passability43 = 0;
                 isDirt43 = 0;
@@ -4658,10 +4446,6 @@ public class BabyVision extends BaseRobot {
                 passability34 = 1;
                 //passability34 = 0;
                 isDirt34 = 1;
-            }
-            else if (!map34.isPassable()) { // Not sure if this every happens
-                passability34 = 1000000;
-                isDirt34 = 0;
             } else {
                 passability34 = 0;
                 isDirt34 = 0;
@@ -4699,10 +4483,6 @@ public class BabyVision extends BaseRobot {
                 passability52 = 1;
                 //passability52 = 0;
                 isDirt52 = 1;
-            }
-            else if (!map52.isPassable()) { // Not sure if this every happens
-                passability52 = 1000000;
-                isDirt52 = 0;
             } else {
                 passability52 = 0;
                 isDirt52 = 0;
@@ -4796,10 +4576,6 @@ public class BabyVision extends BaseRobot {
                 passability25 = 1;
                 //passability25 = 0;
                 isDirt25 = 1;
-            }
-            else if (!map25.isPassable()) { // Not sure if this every happens
-                passability25 = 1000000;
-                isDirt25 = 0;
             } else {
                 passability25 = 0;
                 isDirt25 = 0;
@@ -4837,10 +4613,6 @@ public class BabyVision extends BaseRobot {
                 passability61 = 1;
                 //passability61 = 0;
                 isDirt61 = 1;
-            }
-            else if (!map61.isPassable()) { // Not sure if this every happens
-                passability61 = 1000000;
-                isDirt61 = 0;
             } else {
                 passability61 = 0;
                 isDirt61 = 0;
@@ -4920,10 +4692,6 @@ public class BabyVision extends BaseRobot {
                 passability44 = 1;
                 //passability44 = 0;
                 isDirt44 = 1;
-            }
-            else if (!map44.isPassable()) { // Not sure if this every happens
-                passability44 = 1000000;
-                isDirt44 = 0;
             } else {
                 passability44 = 0;
                 isDirt44 = 0;
@@ -5003,10 +4771,6 @@ public class BabyVision extends BaseRobot {
                 passability35 = 1;
                 //passability35 = 0;
                 isDirt35 = 1;
-            }
-            else if (!map35.isPassable()) { // Not sure if this every happens
-                passability35 = 1000000;
-                isDirt35 = 0;
             } else {
                 passability35 = 0;
                 isDirt35 = 0;
@@ -5044,10 +4808,6 @@ public class BabyVision extends BaseRobot {
                 passability53 = 1;
                 //passability53 = 0;
                 isDirt53 = 1;
-            }
-            else if (!map53.isPassable()) { // Not sure if this every happens
-                passability53 = 1000000;
-                isDirt53 = 0;
             } else {
                 passability53 = 0;
                 isDirt53 = 0;
@@ -5113,10 +4873,6 @@ public class BabyVision extends BaseRobot {
                 passability16 = 1;
                 //passability16 = 0;
                 isDirt16 = 1;
-            }
-            else if (!map16.isPassable()) { // Not sure if this every happens
-                passability16 = 1000000;
-                isDirt16 = 0;
             } else {
                 passability16 = 0;
                 isDirt16 = 0;
@@ -5154,10 +4910,6 @@ public class BabyVision extends BaseRobot {
                 passability70 = 1;
                 //passability70 = 0;
                 isDirt70 = 1;
-            }
-            else if (!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
             } else {
                 passability70 = 0;
                 isDirt70 = 0;
@@ -5223,10 +4975,6 @@ public class BabyVision extends BaseRobot {
                 passability26 = 1;
                 //passability26 = 0;
                 isDirt26 = 1;
-            }
-            else if (!map26.isPassable()) { // Not sure if this every happens
-                passability26 = 1000000;
-                isDirt26 = 0;
             } else {
                 passability26 = 0;
                 isDirt26 = 0;
@@ -5264,10 +5012,6 @@ public class BabyVision extends BaseRobot {
                 passability62 = 1;
                 //passability62 = 0;
                 isDirt62 = 1;
-            }
-            else if (!map62.isPassable()) { // Not sure if this every happens
-                passability62 = 1000000;
-                isDirt62 = 0;
             } else {
                 passability62 = 0;
                 isDirt62 = 0;
@@ -5322,10 +5066,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -5377,10 +5117,6 @@ public class BabyVision extends BaseRobot {
                 passability41 = 1;
                 //passability41 = 0;
                 isDirt41 = 1;
-            }
-            else if (!map41.isPassable()) { // Not sure if this every happens
-                passability41 = 1000000;
-                isDirt41 = 0;
             } else {
                 passability41 = 0;
                 isDirt41 = 0;
@@ -5404,10 +5140,6 @@ public class BabyVision extends BaseRobot {
                 passability49 = 1;
                 //passability49 = 0;
                 isDirt49 = 1;
-            }
-            else if (!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
             } else {
                 passability49 = 0;
                 isDirt49 = 0;
@@ -5473,10 +5205,6 @@ public class BabyVision extends BaseRobot {
                 passability50 = 1;
                 //passability50 = 0;
                 isDirt50 = 1;
-            }
-            else if (!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
             } else {
                 passability50 = 0;
                 isDirt50 = 0;
@@ -5528,10 +5256,6 @@ public class BabyVision extends BaseRobot {
                 passability42 = 1;
                 //passability42 = 0;
                 isDirt42 = 1;
-            }
-            else if (!map42.isPassable()) { // Not sure if this every happens
-                passability42 = 1000000;
-                isDirt42 = 0;
             } else {
                 passability42 = 0;
                 isDirt42 = 0;
@@ -5555,10 +5279,6 @@ public class BabyVision extends BaseRobot {
                 passability58 = 1;
                 //passability58 = 0;
                 isDirt58 = 1;
-            }
-            else if (!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
             } else {
                 passability58 = 0;
                 isDirt58 = 0;
@@ -5652,10 +5372,6 @@ public class BabyVision extends BaseRobot {
                 passability51 = 1;
                 //passability51 = 0;
                 isDirt51 = 1;
-            }
-            else if (!map51.isPassable()) { // Not sure if this every happens
-                passability51 = 1000000;
-                isDirt51 = 0;
             } else {
                 passability51 = 0;
                 isDirt51 = 0;
@@ -5693,10 +5409,6 @@ public class BabyVision extends BaseRobot {
                 passability59 = 1;
                 //passability59 = 0;
                 isDirt59 = 1;
-            }
-            else if (!map59.isPassable()) { // Not sure if this every happens
-                passability59 = 1000000;
-                isDirt59 = 0;
             } else {
                 passability59 = 0;
                 isDirt59 = 0;
@@ -5762,10 +5474,6 @@ public class BabyVision extends BaseRobot {
                 passability60 = 1;
                 //passability60 = 0;
                 isDirt60 = 1;
-            }
-            else if (!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
             } else {
                 passability60 = 0;
                 isDirt60 = 0;
@@ -5817,10 +5525,6 @@ public class BabyVision extends BaseRobot {
                 passability43 = 1;
                 //passability43 = 0;
                 isDirt43 = 1;
-            }
-            else if (!map43.isPassable()) { // Not sure if this every happens
-                passability43 = 1000000;
-                isDirt43 = 0;
             } else {
                 passability43 = 0;
                 isDirt43 = 0;
@@ -5844,10 +5548,6 @@ public class BabyVision extends BaseRobot {
                 passability67 = 1;
                 //passability67 = 0;
                 isDirt67 = 1;
-            }
-            else if (!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
             } else {
                 passability67 = 0;
                 isDirt67 = 0;
@@ -5941,10 +5641,6 @@ public class BabyVision extends BaseRobot {
                 passability52 = 1;
                 //passability52 = 0;
                 isDirt52 = 1;
-            }
-            else if (!map52.isPassable()) { // Not sure if this every happens
-                passability52 = 1000000;
-                isDirt52 = 0;
             } else {
                 passability52 = 0;
                 isDirt52 = 0;
@@ -5982,10 +5678,6 @@ public class BabyVision extends BaseRobot {
                 passability68 = 1;
                 //passability68 = 0;
                 isDirt68 = 1;
-            }
-            else if (!map68.isPassable()) { // Not sure if this every happens
-                passability68 = 1000000;
-                isDirt68 = 0;
             } else {
                 passability68 = 0;
                 isDirt68 = 0;
@@ -6079,10 +5771,6 @@ public class BabyVision extends BaseRobot {
                 passability61 = 1;
                 //passability61 = 0;
                 isDirt61 = 1;
-            }
-            else if (!map61.isPassable()) { // Not sure if this every happens
-                passability61 = 1000000;
-                isDirt61 = 0;
             } else {
                 passability61 = 0;
                 isDirt61 = 0;
@@ -6120,10 +5808,6 @@ public class BabyVision extends BaseRobot {
                 passability69 = 1;
                 //passability69 = 0;
                 isDirt69 = 1;
-            }
-            else if (!map69.isPassable()) { // Not sure if this every happens
-                passability69 = 1000000;
-                isDirt69 = 0;
             } else {
                 passability69 = 0;
                 isDirt69 = 0;
@@ -6175,10 +5859,6 @@ public class BabyVision extends BaseRobot {
                 passability44 = 1;
                 //passability44 = 0;
                 isDirt44 = 1;
-            }
-            else if (!map44.isPassable()) { // Not sure if this every happens
-                passability44 = 1000000;
-                isDirt44 = 0;
             } else {
                 passability44 = 0;
                 isDirt44 = 0;
@@ -6202,10 +5882,6 @@ public class BabyVision extends BaseRobot {
                 passability76 = 1;
                 //passability76 = 0;
                 isDirt76 = 1;
-            }
-            else if (!map76.isPassable()) { // Not sure if this every happens
-                passability76 = 1000000;
-                isDirt76 = 0;
             } else {
                 passability76 = 0;
                 isDirt76 = 0;
@@ -6299,10 +5975,6 @@ public class BabyVision extends BaseRobot {
                 passability53 = 1;
                 //passability53 = 0;
                 isDirt53 = 1;
-            }
-            else if (!map53.isPassable()) { // Not sure if this every happens
-                passability53 = 1000000;
-                isDirt53 = 0;
             } else {
                 passability53 = 0;
                 isDirt53 = 0;
@@ -6340,10 +6012,6 @@ public class BabyVision extends BaseRobot {
                 passability77 = 1;
                 //passability77 = 0;
                 isDirt77 = 1;
-            }
-            else if (!map77.isPassable()) { // Not sure if this every happens
-                passability77 = 1000000;
-                isDirt77 = 0;
             } else {
                 passability77 = 0;
                 isDirt77 = 0;
@@ -6409,10 +6077,6 @@ public class BabyVision extends BaseRobot {
                 passability70 = 1;
                 //passability70 = 0;
                 isDirt70 = 1;
-            }
-            else if (!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
             } else {
                 passability70 = 0;
                 isDirt70 = 0;
@@ -6506,10 +6170,6 @@ public class BabyVision extends BaseRobot {
                 passability62 = 1;
                 //passability62 = 0;
                 isDirt62 = 1;
-            }
-            else if (!map62.isPassable()) { // Not sure if this every happens
-                passability62 = 1000000;
-                isDirt62 = 0;
             } else {
                 passability62 = 0;
                 isDirt62 = 0;
@@ -6547,10 +6207,6 @@ public class BabyVision extends BaseRobot {
                 passability78 = 1;
                 //passability78 = 0;
                 isDirt78 = 1;
-            }
-            else if (!map78.isPassable()) { // Not sure if this every happens
-                passability78 = 1000000;
-                isDirt78 = 0;
             } else {
                 passability78 = 0;
                 isDirt78 = 0;
@@ -6577,10 +6233,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -6646,10 +6298,6 @@ public class BabyVision extends BaseRobot {
                 passability49 = 1;
                 //passability49 = 0;
                 isDirt49 = 1;
-            }
-            else if (!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
             } else {
                 passability49 = 0;
                 isDirt49 = 0;
@@ -6701,10 +6349,6 @@ public class BabyVision extends BaseRobot {
                 passability48 = 1;
                 //passability48 = 0;
                 isDirt48 = 1;
-            }
-            else if (!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
             } else {
                 passability48 = 0;
                 isDirt48 = 0;
@@ -6728,10 +6372,6 @@ public class BabyVision extends BaseRobot {
                 passability50 = 1;
                 //passability50 = 0;
                 isDirt50 = 1;
-            }
-            else if (!map50.isPassable()) { // Not sure if this every happens
-                passability50 = 1000000;
-                isDirt50 = 0;
             } else {
                 passability50 = 0;
                 isDirt50 = 0;
@@ -6797,10 +6437,6 @@ public class BabyVision extends BaseRobot {
                 passability58 = 1;
                 //passability58 = 0;
                 isDirt58 = 1;
-            }
-            else if (!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
             } else {
                 passability58 = 0;
                 isDirt58 = 0;
@@ -6908,10 +6544,6 @@ public class BabyVision extends BaseRobot {
                 passability57 = 1;
                 //passability57 = 0;
                 isDirt57 = 1;
-            }
-            else if (!map57.isPassable()) { // Not sure if this every happens
-                passability57 = 1000000;
-                isDirt57 = 0;
             } else {
                 passability57 = 0;
                 isDirt57 = 0;
@@ -6935,10 +6567,6 @@ public class BabyVision extends BaseRobot {
                 passability59 = 1;
                 //passability59 = 0;
                 isDirt59 = 1;
-            }
-            else if (!map59.isPassable()) { // Not sure if this every happens
-                passability59 = 1000000;
-                isDirt59 = 0;
             } else {
                 passability59 = 0;
                 isDirt59 = 0;
@@ -6990,10 +6618,6 @@ public class BabyVision extends BaseRobot {
                 passability56 = 1;
                 //passability56 = 0;
                 isDirt56 = 1;
-            }
-            else if (!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
             } else {
                 passability56 = 0;
                 isDirt56 = 0;
@@ -7017,10 +6641,6 @@ public class BabyVision extends BaseRobot {
                 passability60 = 1;
                 //passability60 = 0;
                 isDirt60 = 1;
-            }
-            else if (!map60.isPassable()) { // Not sure if this every happens
-                passability60 = 1000000;
-                isDirt60 = 0;
             } else {
                 passability60 = 0;
                 isDirt60 = 0;
@@ -7086,10 +6706,6 @@ public class BabyVision extends BaseRobot {
                 passability67 = 1;
                 //passability67 = 0;
                 isDirt67 = 1;
-            }
-            else if (!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
             } else {
                 passability67 = 0;
                 isDirt67 = 0;
@@ -7197,10 +6813,6 @@ public class BabyVision extends BaseRobot {
                 passability66 = 1;
                 //passability66 = 0;
                 isDirt66 = 1;
-            }
-            else if (!map66.isPassable()) { // Not sure if this every happens
-                passability66 = 1000000;
-                isDirt66 = 0;
             } else {
                 passability66 = 0;
                 isDirt66 = 0;
@@ -7224,10 +6836,6 @@ public class BabyVision extends BaseRobot {
                 passability68 = 1;
                 //passability68 = 0;
                 isDirt68 = 1;
-            }
-            else if (!map68.isPassable()) { // Not sure if this every happens
-                passability68 = 1000000;
-                isDirt68 = 0;
             } else {
                 passability68 = 0;
                 isDirt68 = 0;
@@ -7335,10 +6943,6 @@ public class BabyVision extends BaseRobot {
                 passability65 = 1;
                 //passability65 = 0;
                 isDirt65 = 1;
-            }
-            else if (!map65.isPassable()) { // Not sure if this every happens
-                passability65 = 1000000;
-                isDirt65 = 0;
             } else {
                 passability65 = 0;
                 isDirt65 = 0;
@@ -7362,10 +6966,6 @@ public class BabyVision extends BaseRobot {
                 passability69 = 1;
                 //passability69 = 0;
                 isDirt69 = 1;
-            }
-            else if (!map69.isPassable()) { // Not sure if this every happens
-                passability69 = 1000000;
-                isDirt69 = 0;
             } else {
                 passability69 = 0;
                 isDirt69 = 0;
@@ -7431,10 +7031,6 @@ public class BabyVision extends BaseRobot {
                 passability76 = 1;
                 //passability76 = 0;
                 isDirt76 = 1;
-            }
-            else if (!map76.isPassable()) { // Not sure if this every happens
-                passability76 = 1000000;
-                isDirt76 = 0;
             } else {
                 passability76 = 0;
                 isDirt76 = 0;
@@ -7542,10 +7138,6 @@ public class BabyVision extends BaseRobot {
                 passability75 = 1;
                 //passability75 = 0;
                 isDirt75 = 1;
-            }
-            else if (!map75.isPassable()) { // Not sure if this every happens
-                passability75 = 1000000;
-                isDirt75 = 0;
             } else {
                 passability75 = 0;
                 isDirt75 = 0;
@@ -7569,10 +7161,6 @@ public class BabyVision extends BaseRobot {
                 passability77 = 1;
                 //passability77 = 0;
                 isDirt77 = 1;
-            }
-            else if (!map77.isPassable()) { // Not sure if this every happens
-                passability77 = 1000000;
-                isDirt77 = 0;
             } else {
                 passability77 = 0;
                 isDirt77 = 0;
@@ -7624,10 +7212,6 @@ public class BabyVision extends BaseRobot {
                 passability64 = 1;
                 //passability64 = 0;
                 isDirt64 = 1;
-            }
-            else if (!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
             } else {
                 passability64 = 0;
                 isDirt64 = 0;
@@ -7651,10 +7235,6 @@ public class BabyVision extends BaseRobot {
                 passability70 = 1;
                 //passability70 = 0;
                 isDirt70 = 1;
-            }
-            else if (!map70.isPassable()) { // Not sure if this every happens
-                passability70 = 1000000;
-                isDirt70 = 0;
             } else {
                 passability70 = 0;
                 isDirt70 = 0;
@@ -7762,10 +7342,6 @@ public class BabyVision extends BaseRobot {
                 passability74 = 1;
                 //passability74 = 0;
                 isDirt74 = 1;
-            }
-            else if (!map74.isPassable()) { // Not sure if this every happens
-                passability74 = 1000000;
-                isDirt74 = 0;
             } else {
                 passability74 = 0;
                 isDirt74 = 0;
@@ -7789,10 +7365,6 @@ public class BabyVision extends BaseRobot {
                 passability78 = 1;
                 //passability78 = 0;
                 isDirt78 = 1;
-            }
-            else if (!map78.isPassable()) { // Not sure if this every happens
-                passability78 = 1000000;
-                isDirt78 = 0;
             } else {
                 passability78 = 0;
                 isDirt78 = 0;
@@ -7819,10 +7391,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -7860,10 +7428,6 @@ public class BabyVision extends BaseRobot {
                 passability39 = 1;
                 //passability39 = 0;
                 isDirt39 = 1;
-            }
-            else if (!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
             } else {
                 passability39 = 0;
                 isDirt39 = 0;
@@ -7901,10 +7465,6 @@ public class BabyVision extends BaseRobot {
                 passability49 = 1;
                 //passability49 = 0;
                 isDirt49 = 1;
-            }
-            else if (!map49.isPassable()) { // Not sure if this every happens
-                passability49 = 1000000;
-                isDirt49 = 0;
             } else {
                 passability49 = 0;
                 isDirt49 = 0;
@@ -7956,10 +7516,6 @@ public class BabyVision extends BaseRobot {
                 passability48 = 1;
                 //passability48 = 0;
                 isDirt48 = 1;
-            }
-            else if (!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
             } else {
                 passability48 = 0;
                 isDirt48 = 0;
@@ -8011,10 +7567,6 @@ public class BabyVision extends BaseRobot {
                 passability38 = 1;
                 //passability38 = 0;
                 isDirt38 = 1;
-            }
-            else if (!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
             } else {
                 passability38 = 0;
                 isDirt38 = 0;
@@ -8052,10 +7604,6 @@ public class BabyVision extends BaseRobot {
                 passability58 = 1;
                 //passability58 = 0;
                 isDirt58 = 1;
-            }
-            else if (!map58.isPassable()) { // Not sure if this every happens
-                passability58 = 1000000;
-                isDirt58 = 0;
             } else {
                 passability58 = 0;
                 isDirt58 = 0;
@@ -8135,10 +7683,6 @@ public class BabyVision extends BaseRobot {
                 passability47 = 1;
                 //passability47 = 0;
                 isDirt47 = 1;
-            }
-            else if (!map47.isPassable()) { // Not sure if this every happens
-                passability47 = 1000000;
-                isDirt47 = 0;
             } else {
                 passability47 = 0;
                 isDirt47 = 0;
@@ -8176,10 +7720,6 @@ public class BabyVision extends BaseRobot {
                 passability57 = 1;
                 //passability57 = 0;
                 isDirt57 = 1;
-            }
-            else if (!map57.isPassable()) { // Not sure if this every happens
-                passability57 = 1000000;
-                isDirt57 = 0;
             } else {
                 passability57 = 0;
                 isDirt57 = 0;
@@ -8245,10 +7785,6 @@ public class BabyVision extends BaseRobot {
                 passability56 = 1;
                 //passability56 = 0;
                 isDirt56 = 1;
-            }
-            else if (!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
             } else {
                 passability56 = 0;
                 isDirt56 = 0;
@@ -8300,10 +7836,6 @@ public class BabyVision extends BaseRobot {
                 passability37 = 1;
                 //passability37 = 0;
                 isDirt37 = 1;
-            }
-            else if (!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
             } else {
                 passability37 = 0;
                 isDirt37 = 0;
@@ -8341,10 +7873,6 @@ public class BabyVision extends BaseRobot {
                 passability67 = 1;
                 //passability67 = 0;
                 isDirt67 = 1;
-            }
-            else if (!map67.isPassable()) { // Not sure if this every happens
-                passability67 = 1000000;
-                isDirt67 = 0;
             } else {
                 passability67 = 0;
                 isDirt67 = 0;
@@ -8424,10 +7952,6 @@ public class BabyVision extends BaseRobot {
                 passability46 = 1;
                 //passability46 = 0;
                 isDirt46 = 1;
-            }
-            else if (!map46.isPassable()) { // Not sure if this every happens
-                passability46 = 1000000;
-                isDirt46 = 0;
             } else {
                 passability46 = 0;
                 isDirt46 = 0;
@@ -8465,10 +7989,6 @@ public class BabyVision extends BaseRobot {
                 passability66 = 1;
                 //passability66 = 0;
                 isDirt66 = 1;
-            }
-            else if (!map66.isPassable()) { // Not sure if this every happens
-                passability66 = 1000000;
-                isDirt66 = 0;
             } else {
                 passability66 = 0;
                 isDirt66 = 0;
@@ -8562,10 +8082,6 @@ public class BabyVision extends BaseRobot {
                 passability55 = 1;
                 //passability55 = 0;
                 isDirt55 = 1;
-            }
-            else if (!map55.isPassable()) { // Not sure if this every happens
-                passability55 = 1000000;
-                isDirt55 = 0;
             } else {
                 passability55 = 0;
                 isDirt55 = 0;
@@ -8603,10 +8119,6 @@ public class BabyVision extends BaseRobot {
                 passability65 = 1;
                 //passability65 = 0;
                 isDirt65 = 1;
-            }
-            else if (!map65.isPassable()) { // Not sure if this every happens
-                passability65 = 1000000;
-                isDirt65 = 0;
             } else {
                 passability65 = 0;
                 isDirt65 = 0;
@@ -8658,10 +8170,6 @@ public class BabyVision extends BaseRobot {
                 passability36 = 1;
                 //passability36 = 0;
                 isDirt36 = 1;
-            }
-            else if (!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
             } else {
                 passability36 = 0;
                 isDirt36 = 0;
@@ -8699,10 +8207,6 @@ public class BabyVision extends BaseRobot {
                 passability76 = 1;
                 //passability76 = 0;
                 isDirt76 = 1;
-            }
-            else if (!map76.isPassable()) { // Not sure if this every happens
-                passability76 = 1000000;
-                isDirt76 = 0;
             } else {
                 passability76 = 0;
                 isDirt76 = 0;
@@ -8782,10 +8286,6 @@ public class BabyVision extends BaseRobot {
                 passability45 = 1;
                 //passability45 = 0;
                 isDirt45 = 1;
-            }
-            else if (!map45.isPassable()) { // Not sure if this every happens
-                passability45 = 1000000;
-                isDirt45 = 0;
             } else {
                 passability45 = 0;
                 isDirt45 = 0;
@@ -8823,10 +8323,6 @@ public class BabyVision extends BaseRobot {
                 passability75 = 1;
                 //passability75 = 0;
                 isDirt75 = 1;
-            }
-            else if (!map75.isPassable()) { // Not sure if this every happens
-                passability75 = 1000000;
-                isDirt75 = 0;
             } else {
                 passability75 = 0;
                 isDirt75 = 0;
@@ -8892,10 +8388,6 @@ public class BabyVision extends BaseRobot {
                 passability64 = 1;
                 //passability64 = 0;
                 isDirt64 = 1;
-            }
-            else if (!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
             } else {
                 passability64 = 0;
                 isDirt64 = 0;
@@ -8989,10 +8481,6 @@ public class BabyVision extends BaseRobot {
                 passability54 = 1;
                 //passability54 = 0;
                 isDirt54 = 1;
-            }
-            else if (!map54.isPassable()) { // Not sure if this every happens
-                passability54 = 1000000;
-                isDirt54 = 0;
             } else {
                 passability54 = 0;
                 isDirt54 = 0;
@@ -9030,10 +8518,6 @@ public class BabyVision extends BaseRobot {
                 passability74 = 1;
                 //passability74 = 0;
                 isDirt74 = 1;
-            }
-            else if (!map74.isPassable()) { // Not sure if this every happens
-                passability74 = 1000000;
-                isDirt74 = 0;
             } else {
                 passability74 = 0;
                 isDirt74 = 0;
@@ -9074,10 +8558,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -9115,10 +8595,6 @@ public class BabyVision extends BaseRobot {
                 passability39 = 1;
                 //passability39 = 0;
                 isDirt39 = 1;
-            }
-            else if (!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
             } else {
                 passability39 = 0;
                 isDirt39 = 0;
@@ -9170,10 +8646,6 @@ public class BabyVision extends BaseRobot {
                 passability30 = 1;
                 //passability30 = 0;
                 isDirt30 = 1;
-            }
-            else if (!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
             } else {
                 passability30 = 0;
                 isDirt30 = 0;
@@ -9211,10 +8683,6 @@ public class BabyVision extends BaseRobot {
                 passability48 = 1;
                 //passability48 = 0;
                 isDirt48 = 1;
-            }
-            else if (!map48.isPassable()) { // Not sure if this every happens
-                passability48 = 1000000;
-                isDirt48 = 0;
             } else {
                 passability48 = 0;
                 isDirt48 = 0;
@@ -9266,10 +8734,6 @@ public class BabyVision extends BaseRobot {
                 passability38 = 1;
                 //passability38 = 0;
                 isDirt38 = 1;
-            }
-            else if (!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
             } else {
                 passability38 = 0;
                 isDirt38 = 0;
@@ -9349,10 +8813,6 @@ public class BabyVision extends BaseRobot {
                 passability29 = 1;
                 //passability29 = 0;
                 isDirt29 = 1;
-            }
-            else if (!map29.isPassable()) { // Not sure if this every happens
-                passability29 = 1000000;
-                isDirt29 = 0;
             } else {
                 passability29 = 0;
                 isDirt29 = 0;
@@ -9390,10 +8850,6 @@ public class BabyVision extends BaseRobot {
                 passability47 = 1;
                 //passability47 = 0;
                 isDirt47 = 1;
-            }
-            else if (!map47.isPassable()) { // Not sure if this every happens
-                passability47 = 1000000;
-                isDirt47 = 0;
             } else {
                 passability47 = 0;
                 isDirt47 = 0;
@@ -9459,10 +8915,6 @@ public class BabyVision extends BaseRobot {
                 passability20 = 1;
                 //passability20 = 0;
                 isDirt20 = 1;
-            }
-            else if (!map20.isPassable()) { // Not sure if this every happens
-                passability20 = 1000000;
-                isDirt20 = 0;
             } else {
                 passability20 = 0;
                 isDirt20 = 0;
@@ -9500,10 +8952,6 @@ public class BabyVision extends BaseRobot {
                 passability56 = 1;
                 //passability56 = 0;
                 isDirt56 = 1;
-            }
-            else if (!map56.isPassable()) { // Not sure if this every happens
-                passability56 = 1000000;
-                isDirt56 = 0;
             } else {
                 passability56 = 0;
                 isDirt56 = 0;
@@ -9555,10 +9003,6 @@ public class BabyVision extends BaseRobot {
                 passability37 = 1;
                 //passability37 = 0;
                 isDirt37 = 1;
-            }
-            else if (!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
             } else {
                 passability37 = 0;
                 isDirt37 = 0;
@@ -9638,10 +9082,6 @@ public class BabyVision extends BaseRobot {
                 passability28 = 1;
                 //passability28 = 0;
                 isDirt28 = 1;
-            }
-            else if (!map28.isPassable()) { // Not sure if this every happens
-                passability28 = 1000000;
-                isDirt28 = 0;
             } else {
                 passability28 = 0;
                 isDirt28 = 0;
@@ -9679,10 +9119,6 @@ public class BabyVision extends BaseRobot {
                 passability46 = 1;
                 //passability46 = 0;
                 isDirt46 = 1;
-            }
-            else if (!map46.isPassable()) { // Not sure if this every happens
-                passability46 = 1000000;
-                isDirt46 = 0;
             } else {
                 passability46 = 0;
                 isDirt46 = 0;
@@ -9776,10 +9212,6 @@ public class BabyVision extends BaseRobot {
                 passability19 = 1;
                 //passability19 = 0;
                 isDirt19 = 1;
-            }
-            else if (!map19.isPassable()) { // Not sure if this every happens
-                passability19 = 1000000;
-                isDirt19 = 0;
             } else {
                 passability19 = 0;
                 isDirt19 = 0;
@@ -9817,10 +9249,6 @@ public class BabyVision extends BaseRobot {
                 passability55 = 1;
                 //passability55 = 0;
                 isDirt55 = 1;
-            }
-            else if (!map55.isPassable()) { // Not sure if this every happens
-                passability55 = 1000000;
-                isDirt55 = 0;
             } else {
                 passability55 = 0;
                 isDirt55 = 0;
@@ -9900,10 +9328,6 @@ public class BabyVision extends BaseRobot {
                 passability36 = 1;
                 //passability36 = 0;
                 isDirt36 = 1;
-            }
-            else if (!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
             } else {
                 passability36 = 0;
                 isDirt36 = 0;
@@ -9983,10 +9407,6 @@ public class BabyVision extends BaseRobot {
                 passability27 = 1;
                 //passability27 = 0;
                 isDirt27 = 1;
-            }
-            else if (!map27.isPassable()) { // Not sure if this every happens
-                passability27 = 1000000;
-                isDirt27 = 0;
             } else {
                 passability27 = 0;
                 isDirt27 = 0;
@@ -10024,10 +9444,6 @@ public class BabyVision extends BaseRobot {
                 passability45 = 1;
                 //passability45 = 0;
                 isDirt45 = 1;
-            }
-            else if (!map45.isPassable()) { // Not sure if this every happens
-                passability45 = 1000000;
-                isDirt45 = 0;
             } else {
                 passability45 = 0;
                 isDirt45 = 0;
@@ -10093,10 +9509,6 @@ public class BabyVision extends BaseRobot {
                 passability10 = 1;
                 //passability10 = 0;
                 isDirt10 = 1;
-            }
-            else if (!map10.isPassable()) { // Not sure if this every happens
-                passability10 = 1000000;
-                isDirt10 = 0;
             } else {
                 passability10 = 0;
                 isDirt10 = 0;
@@ -10134,10 +9546,6 @@ public class BabyVision extends BaseRobot {
                 passability64 = 1;
                 //passability64 = 0;
                 isDirt64 = 1;
-            }
-            else if (!map64.isPassable()) { // Not sure if this every happens
-                passability64 = 1000000;
-                isDirt64 = 0;
             } else {
                 passability64 = 0;
                 isDirt64 = 0;
@@ -10203,10 +9611,6 @@ public class BabyVision extends BaseRobot {
                 passability18 = 1;
                 //passability18 = 0;
                 isDirt18 = 1;
-            }
-            else if (!map18.isPassable()) { // Not sure if this every happens
-                passability18 = 1000000;
-                isDirt18 = 0;
             } else {
                 passability18 = 0;
                 isDirt18 = 0;
@@ -10244,10 +9648,6 @@ public class BabyVision extends BaseRobot {
                 passability54 = 1;
                 //passability54 = 0;
                 isDirt54 = 1;
-            }
-            else if (!map54.isPassable()) { // Not sure if this every happens
-                passability54 = 1000000;
-                isDirt54 = 0;
             } else {
                 passability54 = 0;
                 isDirt54 = 0;
@@ -10316,10 +9716,6 @@ public class BabyVision extends BaseRobot {
                 passability40 = 1;
                 //passability40 = 0;
                 isDirt40 = 1;
-            }
-            else if (!map40.isPassable()) { // Not sure if this every happens
-                passability40 = 1000000;
-                isDirt40 = 0;
             } else {
                 passability40 = 0;
                 isDirt40 = 0;
@@ -10343,10 +9739,6 @@ public class BabyVision extends BaseRobot {
                 passability31 = 1;
                 //passability31 = 0;
                 isDirt31 = 1;
-            }
-            else if (!map31.isPassable()) { // Not sure if this every happens
-                passability31 = 1000000;
-                isDirt31 = 0;
             } else {
                 passability31 = 0;
                 isDirt31 = 0;
@@ -10370,10 +9762,6 @@ public class BabyVision extends BaseRobot {
                 passability39 = 1;
                 //passability39 = 0;
                 isDirt39 = 1;
-            }
-            else if (!map39.isPassable()) { // Not sure if this every happens
-                passability39 = 1000000;
-                isDirt39 = 0;
             } else {
                 passability39 = 0;
                 isDirt39 = 0;
@@ -10425,10 +9813,6 @@ public class BabyVision extends BaseRobot {
                 passability30 = 1;
                 //passability30 = 0;
                 isDirt30 = 1;
-            }
-            else if (!map30.isPassable()) { // Not sure if this every happens
-                passability30 = 1000000;
-                isDirt30 = 0;
             } else {
                 passability30 = 0;
                 isDirt30 = 0;
@@ -10494,10 +9878,6 @@ public class BabyVision extends BaseRobot {
                 passability22 = 1;
                 //passability22 = 0;
                 isDirt22 = 1;
-            }
-            else if (!map22.isPassable()) { // Not sure if this every happens
-                passability22 = 1000000;
-                isDirt22 = 0;
             } else {
                 passability22 = 0;
                 isDirt22 = 0;
@@ -10521,10 +9901,6 @@ public class BabyVision extends BaseRobot {
                 passability38 = 1;
                 //passability38 = 0;
                 isDirt38 = 1;
-            }
-            else if (!map38.isPassable()) { // Not sure if this every happens
-                passability38 = 1000000;
-                isDirt38 = 0;
             } else {
                 passability38 = 0;
                 isDirt38 = 0;
@@ -10576,10 +9952,6 @@ public class BabyVision extends BaseRobot {
                 passability21 = 1;
                 //passability21 = 0;
                 isDirt21 = 1;
-            }
-            else if (!map21.isPassable()) { // Not sure if this every happens
-                passability21 = 1000000;
-                isDirt21 = 0;
             } else {
                 passability21 = 0;
                 isDirt21 = 0;
@@ -10617,10 +9989,6 @@ public class BabyVision extends BaseRobot {
                 passability29 = 1;
                 //passability29 = 0;
                 isDirt29 = 1;
-            }
-            else if (!map29.isPassable()) { // Not sure if this every happens
-                passability29 = 1000000;
-                isDirt29 = 0;
             } else {
                 passability29 = 0;
                 isDirt29 = 0;
@@ -10714,10 +10082,6 @@ public class BabyVision extends BaseRobot {
                 passability20 = 1;
                 //passability20 = 0;
                 isDirt20 = 1;
-            }
-            else if (!map20.isPassable()) { // Not sure if this every happens
-                passability20 = 1000000;
-                isDirt20 = 0;
             } else {
                 passability20 = 0;
                 isDirt20 = 0;
@@ -10783,10 +10147,6 @@ public class BabyVision extends BaseRobot {
                 passability13 = 1;
                 //passability13 = 0;
                 isDirt13 = 1;
-            }
-            else if (!map13.isPassable()) { // Not sure if this every happens
-                passability13 = 1000000;
-                isDirt13 = 0;
             } else {
                 passability13 = 0;
                 isDirt13 = 0;
@@ -10810,10 +10170,6 @@ public class BabyVision extends BaseRobot {
                 passability37 = 1;
                 //passability37 = 0;
                 isDirt37 = 1;
-            }
-            else if (!map37.isPassable()) { // Not sure if this every happens
-                passability37 = 1000000;
-                isDirt37 = 0;
             } else {
                 passability37 = 0;
                 isDirt37 = 0;
@@ -10865,10 +10221,6 @@ public class BabyVision extends BaseRobot {
                 passability12 = 1;
                 //passability12 = 0;
                 isDirt12 = 1;
-            }
-            else if (!map12.isPassable()) { // Not sure if this every happens
-                passability12 = 1000000;
-                isDirt12 = 0;
             } else {
                 passability12 = 0;
                 isDirt12 = 0;
@@ -10906,10 +10258,6 @@ public class BabyVision extends BaseRobot {
                 passability28 = 1;
                 //passability28 = 0;
                 isDirt28 = 1;
-            }
-            else if (!map28.isPassable()) { // Not sure if this every happens
-                passability28 = 1000000;
-                isDirt28 = 0;
             } else {
                 passability28 = 0;
                 isDirt28 = 0;
@@ -11003,10 +10351,6 @@ public class BabyVision extends BaseRobot {
                 passability11 = 1;
                 //passability11 = 0;
                 isDirt11 = 1;
-            }
-            else if (!map11.isPassable()) { // Not sure if this every happens
-                passability11 = 1000000;
-                isDirt11 = 0;
             } else {
                 passability11 = 0;
                 isDirt11 = 0;
@@ -11044,10 +10388,6 @@ public class BabyVision extends BaseRobot {
                 passability19 = 1;
                 //passability19 = 0;
                 isDirt19 = 1;
-            }
-            else if (!map19.isPassable()) { // Not sure if this every happens
-                passability19 = 1000000;
-                isDirt19 = 0;
             } else {
                 passability19 = 0;
                 isDirt19 = 0;
@@ -11141,10 +10481,6 @@ public class BabyVision extends BaseRobot {
                 passability4 = 1;
                 //passability4 = 0;
                 isDirt4 = 1;
-            }
-            else if (!map4.isPassable()) { // Not sure if this every happens
-                passability4 = 1000000;
-                isDirt4 = 0;
             } else {
                 passability4 = 0;
                 isDirt4 = 0;
@@ -11168,10 +10504,6 @@ public class BabyVision extends BaseRobot {
                 passability36 = 1;
                 //passability36 = 0;
                 isDirt36 = 1;
-            }
-            else if (!map36.isPassable()) { // Not sure if this every happens
-                passability36 = 1000000;
-                isDirt36 = 0;
             } else {
                 passability36 = 0;
                 isDirt36 = 0;
@@ -11223,10 +10555,6 @@ public class BabyVision extends BaseRobot {
                 passability3 = 1;
                 //passability3 = 0;
                 isDirt3 = 1;
-            }
-            else if (!map3.isPassable()) { // Not sure if this every happens
-                passability3 = 1000000;
-                isDirt3 = 0;
             } else {
                 passability3 = 0;
                 isDirt3 = 0;
@@ -11264,10 +10592,6 @@ public class BabyVision extends BaseRobot {
                 passability27 = 1;
                 //passability27 = 0;
                 isDirt27 = 1;
-            }
-            else if (!map27.isPassable()) { // Not sure if this every happens
-                passability27 = 1000000;
-                isDirt27 = 0;
             } else {
                 passability27 = 0;
                 isDirt27 = 0;
@@ -11361,10 +10685,6 @@ public class BabyVision extends BaseRobot {
                 passability10 = 1;
                 //passability10 = 0;
                 isDirt10 = 1;
-            }
-            else if (!map10.isPassable()) { // Not sure if this every happens
-                passability10 = 1000000;
-                isDirt10 = 0;
             } else {
                 passability10 = 0;
                 isDirt10 = 0;
@@ -11430,10 +10750,6 @@ public class BabyVision extends BaseRobot {
                 passability2 = 1;
                 //passability2 = 0;
                 isDirt2 = 1;
-            }
-            else if (!map2.isPassable()) { // Not sure if this every happens
-                passability2 = 1000000;
-                isDirt2 = 0;
             } else {
                 passability2 = 0;
                 isDirt2 = 0;
@@ -11471,10 +10787,6 @@ public class BabyVision extends BaseRobot {
                 passability18 = 1;
                 //passability18 = 0;
                 isDirt18 = 1;
-            }
-            else if (!map18.isPassable()) { // Not sure if this every happens
-                passability18 = 1000000;
-                isDirt18 = 0;
             } else {
                 passability18 = 0;
                 isDirt18 = 0;

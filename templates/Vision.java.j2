@@ -74,10 +74,6 @@ public class {{ robotName }}Vision extends BaseRobot {
                 passability{{ value.id }} = 1;
                 //passability{{ value.id }} = 0;
                 isDirt{{ value.id }} = 1;
-            }
-            else if (!{{ value.map_var }}.isPassable()) { // Not sure if this every happens
-                passability{{ value.id }} = {{ infty }};
-                isDirt{{ value.id }} = 0;
             } else {
                 passability{{ value.id }} = 0;
                 isDirt{{ value.id }} = 0;
