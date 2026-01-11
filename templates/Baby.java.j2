@@ -30,11 +30,12 @@ public class Baby extends BaseRobot {
             //System.out.println((int)'~');
             //rc.resign();
 
+            tryTransferCheese();
             attackEnemyKing();
             tryAttackEnemy();
             tryPlaceRatTrap();
 
-            if(rc.getRawCheese() > Constants.CHEESE_RETURN_THRESHOLD) returningHome = true;
+            if(rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD) returningHome = true;
             else returningHome = false;
             //BabyVision.printSeen();
             //BabyVision.printWalls();
@@ -49,14 +50,16 @@ public class Baby extends BaseRobot {
 
             pickUpCheese();
 
-            tryTransferCheese();
 
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
             MapLocation newTarget = getTarget();
             BabyPathing.pathTo(newTarget);
-            //BabyVision.printBFS();
+
+            tryTransferCheese();
             attackEnemyKing();
+
+            //BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
 
@@ -93,7 +96,7 @@ public class Baby extends BaseRobot {
     }
 
     public static void PredictEnemyKing() throws GameActionException {
-        if(roundNum > 2) return;
+        if(roundNum > 50) return;
 
         // We figure out the id
         int kingID = 0;

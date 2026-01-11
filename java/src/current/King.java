@@ -36,16 +36,18 @@ public class King extends BaseRobot {
 Debug.addBytecodeMeasure("BlockAttack");
 
 
-            KingMicro.tryMicro(); // Moves away from danger
-            
+            boolean micro = KingMicro.tryMicro(); // Moves away from danger
+            if(micro) 
 
 Debug.addBytecodeMeasure("Micro");
+
 
             tryDigDirt();
 
             pickUpCheese();
 
-            PapaPathing.pathTo(getTarget());
+            // If best micro move was no move, then don't move
+            if(!micro) PapaPathing.pathTo(getTarget());
 
 
             trySpawn();
@@ -99,23 +101,35 @@ Debug.addBytecodeMeasure("Sense");
     static public void trySpawn() throws GameActionException {
         if(!rc.isActionReady()) return;
 
-        // TODO: special case when we are under attack
-        if(Globals.spendableCheese < Globals.ratBuildCost) return;
+        // If we are king and outnumbered, we use the reserve
+        if(Globals.spendableCheese < Globals.ratBuildCost
+            && !(rc.getType() == UnitType.RAT_KING && allies.length  < enemies.length && rc.getAllCheese() > Globals.ratBuildCost)) return;
 
         int allys = rc.senseNearbyRobots(UnitType.RAT_KING.visionConeRadiusSquared, team).length;
         if(allys > 4) return;
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
         MapLocation bestLoc = null;
-        int bestScore = 100000;
+        int bestDist = 100000;
         for(MapInfo mi : rc.senseNearbyMapInfos(GameConstants.BUILD_ROBOT_RADIUS_SQUARED)) {
             if(mi.isPassable()) {
                 if(rc.canBuildRat(mi.getMapLocation())) {
-                    // TODO: rc.turn() here. The spawned rat will start with same direction as king
-                    rc.buildRat(mi.getMapLocation());
-                    return;
+                    if(EnemyTracker.nearestEnemyKing != null) {
+                        int d = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing);
+                        if(d < bestDist) {
+                            bestDist = d;
+                            bestLoc = mi.getMapLocation();
+                        }
+                    } else {
+                        bestLoc = mi.getMapLocation();
+                        break;
+                    }
                 }
             }
+        }
+        if(bestLoc != null) {
+            if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(bestLoc));
+            rc.buildRat(bestLoc);
         }
     }
 
@@ -161,20 +175,6 @@ Debug.addBytecodeMeasure("Sense");
             if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
                 
             if(closestTrapLoc != null && rc.canPlaceCatTrap(closestTrapLoc)) rc.placeCatTrap(closestTrapLoc);
-        }
-    }
-
-    public static void escapeCat() throws GameActionException {
-        if(CatManager.nearestCatPart == null || !rc.isMovementReady()) return;
-        MapLocation catPart = CatManager.nearestCatPart;
-        if(Utils.getNearestKingPart(rc.getLocation(), catPart).isAdjacentTo(catPart)) {
-            // TODO: We should do something better
-            Direction away = catPart.directionTo(rc.getLocation());
-            if(rc.canMove(away)) rc.move(away);
-            away = away.rotateRight();
-            if(rc.canMove(away)) rc.move(away);
-            away = away.rotateLeft().rotateLeft();
-            if(rc.canMove(away)) rc.move(away);
         }
     }
 

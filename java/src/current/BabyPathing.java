@@ -540,7 +540,9 @@ public class BabyPathing extends BaseRobot {
             if (rc.canMove(myloc.directionTo(target))) {
                 rc.move(myloc.directionTo(target));
             }
+            
             if(rc.canTurn()) rc.turn(myloc.directionTo(target));
+            
             return;
         }
 
@@ -651,7 +653,9 @@ public class BabyPathing extends BaseRobot {
             //resetPathing(target);
             // If we know very little about bestLoc we should look at it
             bestDir = rc.getLocation().directionTo(currentBugPosition);
+            
             if(rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+            
         }
 
         // Better to move random direction than to stand still as we could be blocking tight corridor
@@ -1357,8 +1361,8 @@ public class BabyPathing extends BaseRobot {
 
     public static void move(Direction dir) throws GameActionException {
         MapLocation loc = rc.getLocation().add(dir);
-        if(rc.canTurn()) rc.turn(dir);
         
+        if(rc.canTurn()) rc.turn(dir);
         if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
         
         rc.move(dir);
@@ -1485,7 +1489,9 @@ public class BabyPathing extends BaseRobot {
         }
         
         if (chosen != null) {
+            
             if(rc.canTurn()) rc.turn(chosen);
+            
             rc.move(chosen);
         }
     }

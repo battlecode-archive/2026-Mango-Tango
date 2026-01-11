@@ -10,7 +10,7 @@ public class KingMicro extends BaseRobot {
 
     private static boolean shouldMicro() throws GameActionException {
         // If we are in cat vision radius
-        if(CatManager.nearestCatPart != null && rc.getLocation().distanceSquaredTo(CatManager.nearestCatPart) <= UnitType.CAT.visionConeRadiusSquared) return true;
+        if(CatManager.nearestCatPart != null && rc.getLocation().distanceSquaredTo(CatManager.nearestCatPart) <= UnitType.RAT_KING.visionConeRadiusSquared) return true;
 
         // if enemy baby can move+attack
         if(EnemyTracker.nearestEnemyBaby != null && Utils.getNearestKingPart(rc.getLocation(), EnemyTracker.nearestEnemyBaby).distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= 8) return true;
@@ -18,10 +18,9 @@ public class KingMicro extends BaseRobot {
         return false;
     }
 
-    public static void tryMicro() throws GameActionException {
-        if(!shouldMicro()) return;
-        Debug.debugStr.append("Micro ");
-
+    public static boolean tryMicro() throws GameActionException {
+        if(!shouldMicro()) return false;
+        
         microInfos = new MicroInfo[9];
         {% for d in range(9) -%}
         microInfos[{{ d }}] = new MicroInfo(Direction.{{ directions[d] }});
@@ -59,6 +58,7 @@ public class KingMicro extends BaseRobot {
             rc.turn(bestMicro.dir);
             rc.move(bestMicro.dir);
         }
+        return true;
     }
 
     static MapLocation unitLoc;

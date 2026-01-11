@@ -66,16 +66,29 @@ public class BaseRobot {
 
         if(bestEnemy == null) return;
         
+        if(bestEnemy.getType().isRatKingType()) {
+            rc.attack(Utils.getAttackableKingPart(bestEnemy.getLocation()), Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
+            return;
+        }
         MapLocation loc = bestEnemy.getLocation();
-        if(bestEnemy.getType().isRatKingType()) loc = Utils.getNearestKingPart(loc);
         
-        rc.setIndicatorDot(loc, 255, 255, 0);
-        // TODO: determine how many cheese we should spend on an attack
-        if(rc.canAttack(loc)) rc.attack(loc);
+        if(rc.canAttack(loc)) {
+            int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
+            if (cheeseSqrt > 0 && cheeseSqrt <= Constants.ONE_SHOT_THRESHOLD_SQRT) {
+                rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
+            } else {
+                rc.attack(loc, Globals.avgCheeseFlow > 0 ? Constants.SPONSOR_ATTACK_DURING_STABILITY : 0);
+            }
+        }
     }
 
     public static void tryPlaceRatTrap() throws GameActionException {
-        if (Globals.spendableCheese < TrapType.RAT_TRAP.buildCost || !rc.isActionReady()) return;
+        if (!rc.isActionReady()) return;
+
+        // If we are king and outnumbered, we use the reserve
+        if(Globals.spendableCheese < TrapType.RAT_TRAP.buildCost
+            && !(rc.getType() == UnitType.RAT_KING && allies.length  < enemies.length && rc.getAllCheese() > TrapType.RAT_TRAP.buildCost)) return;
+        
 
         // TODO: We want to go for the most dense enemy locs
         MapLocation target = null;

@@ -14,7 +14,10 @@ public class BabyMicro extends BaseRobot {
         for (RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();
             //if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
-            if(enemy.getType() == UnitType.RAT_KING) continue;
+            if(enemy.getType() == UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(loc)) <= 8) {
+                Debug.debugStr.append("KingMicro ");
+                return true;
+            }
             if(rc.getLocation().distanceSquaredTo(loc) <= 8) {
                 Debug.debugStr.append("EnemyMicro ");
                 return true;
@@ -83,8 +86,14 @@ public class BabyMicro extends BaseRobot {
         
 
 
-        if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
-            rc.turn(bestMicro.dir);
+        if (bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
+            if (bestMicro.ratKingInAttackRange > 0 
+            && EnemyTracker.nearestEnemyKing != null 
+            && rc.canTurn()) {
+                rc.turn(rc.getLocation().directionTo(EnemyTracker.nearestEnemyKing));
+            } else if(rc.canTurn()){
+                rc.turn(bestMicro.dir);
+            }
             rc.move(bestMicro.dir);
         }
 
@@ -154,7 +163,6 @@ public class BabyMicro extends BaseRobot {
         }
     }
 
-
     static MapLocation unitLoc;
     static RobotInfo unit;
     static class MicroInfo {
@@ -165,7 +173,7 @@ public class BabyMicro extends BaseRobot {
 
         int babiesInAttackRange = 0;
         int ratKingInAttackRange = 0;
-
+        
         Direction dir;
         MapLocation loc;
         boolean canReach = true;
@@ -187,14 +195,18 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateEnemyBaby() {
-            if(Utils.canBabySee(unitLoc, unit.getDirection(), loc)) inBabiesVision++;
+            boolean canSeeUs = Utils.canBabySee(unitLoc, unit.getDirection(), loc);
+            if (canSeeUs) inBabiesVision++;
             int dist = unitLoc.distanceSquaredTo(loc);
-            if (dist <= 8) babiesInAttackRange++;
+            if (dist <= 2) {
+                babiesInAttackRange++;
+                if(rc.getHealth() > unit.getHealth() || !canSeeUs) canRatNap = true;
+            }
         }
 
         void updateEnemyKing() throws GameActionException {
             int dist = unitLoc.distanceSquaredTo(loc);
-            if (dist <= 8) {
+            if (dist <= 8) { // 8 gives adjacent squares
                 ratKingInAttackRange++;
             }
         }
@@ -211,6 +223,11 @@ public class BabyMicro extends BaseRobot {
 
             if (ratKingInAttackRange > M.ratKingInAttackRange) return true;
             
+            if(canRatNap && !M.canRatNap) return true;
+            if(!canRatNap && M.canRatNap) return false;
+
+            if(babiesInAttackRange < M.babiesInAttackRange) return true;
+            if(babiesInAttackRange > M.babiesInAttackRange) return false;
 
             //if (canAttackRatKing && !M.canAttackRatKing) return true;
             //if (!canAttackRatKing && M.canAttackRatKing) return false;

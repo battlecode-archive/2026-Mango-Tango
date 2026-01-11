@@ -34,6 +34,25 @@ public class Utils extends BaseRobot {
         Math.min(king.y + 1, Math.max(king.y-1, rc.getLocation().y)));
     }
 
+    /*
+        Returns a senseable corner of the king
+        Used for finding attackable part 
+    */
+    public static MapLocation getAttackableKingPart(MapLocation king) {
+
+        MapLocation loc;
+        loc = king.translate(1, 1);
+        if (rc.canAttack(loc)) return loc;
+        loc = king.translate(1, -1);
+        if (rc.canAttack(loc)) return loc;
+        loc = king.translate(-1, 1);
+        if (rc.canAttack(loc)) return loc;
+        loc = king.translate(-1, -1);
+        if (rc.canAttack(loc)) return loc;
+
+        return null;
+    }
+
     public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));

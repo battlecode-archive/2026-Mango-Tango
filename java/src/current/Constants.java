@@ -3,7 +3,7 @@ package current;
 import battlecode.common.*;
 
 public class Constants {
-    public static final int CHEESE_RETURN_THRESHOLD = 50;
+    public static final int CHEESE_RETURN_THRESHOLD = 20;
     public static final int FORGET_CAT_AFTER_ROUND = 10;
     public static final int FORGET_ENEMY_AFTER_ROUND = 10;
 
@@ -14,6 +14,9 @@ public class Constants {
 
     public static final double EMA_ALPHA = 0.05;
     public static final double CHEESE_PENALTY_MULTIPLIER = 10.0;
-    public static final int CHEESE_BUFFER = 150;
+    public static final int CHEESE_BUFFER = 200;
+
+    public static final int ONE_SHOT_THRESHOLD_SQRT = 3; // 3->9
+    public static final int SPONSOR_ATTACK_DURING_STABILITY = 5; // ceil(sqrt(5))=3
     
 }
