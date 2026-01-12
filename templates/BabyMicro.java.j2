@@ -201,9 +201,9 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateEnemyBaby() throws GameActionException {
-            boolean canSeeEnemy = Utils.canBabySee(loc, dir, unitLoc);
+            boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); //Utils.canBabySee(loc, dir, unitLoc);
             if (canSeeEnemy) enemyInOurVision++;
-            boolean canSeeUs = Utils.canBabySee(unitLoc, unit.getDirection(), loc);
+            boolean canSeeUs = unitLoc.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, unit.getDirection(), 90);//Utils.canBabySee(unitLoc, unit.getDirection(), loc);
             if (canSeeUs) inBabiesVision++;
             int dist = unitLoc.distanceSquaredTo(loc);
 
@@ -219,7 +219,7 @@ public class BabyMicro extends BaseRobot {
             }
 
             if (dist <= 8) {
-                if(rc.getHealth() < unit.getHealth() || !Utils.canBabySee(loc, dir, unitLoc)) {
+                if(rc.getHealth() < unit.getHealth() || !canSeeEnemy) {
                     canGetRatNapped = true;
                 }
                 if (dist <= 2) {
