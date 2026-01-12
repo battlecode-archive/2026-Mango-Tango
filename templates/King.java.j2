@@ -155,7 +155,7 @@ public class King extends BaseRobot {
             if(bestLoc == null) bestLoc = locs[FastMath.rand8() % index];
 
             if(rc.canTurn()){
-                if (EnemyTracker.nearestEnemyBaby != null) {
+                if (EnemyTracker.nearestEnemyBaby != null && !bestLoc.equals(EnemyTracker.nearestEnemyBaby)) {
                     rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
                 } else {
                     rc.turn(rc.getLocation().directionTo(bestLoc));

@@ -176,18 +176,71 @@ public class BabyMicro extends BaseRobot {
     private static void tryThrowRat() throws GameActionException {
         if(!rc.canThrowRat()) return;
 
+        
+
         Direction dir = rc.getDirection();
         MapLocation throwDest = rc.getLocation().add(dir).add(dir);
         if(rc.canSenseLocation(throwDest)) {
             if(rc.canSenseRobotAtLocation(throwDest)) {
                 if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
                     rc.throwRat();
+                    return;
                 }
             }
-        } else {    // This should be against a wall and I have no idea what happens in this case
+        } else if(rc.onTheMap(rc.getLocation().add(dir))) { // we need to make sure that it has a place to be thrown
             System.out.println("Throwing against wall!");
             rc.throwRat();
+            return;
         }
+
+        if(!rc.canTurn()) return;
+
+        dir = dir.rotateLeft();
+        
+        throwDest = rc.getLocation().add(dir);
+        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+            throwDest = throwDest.add(dir);
+            if(rc.canSenseLocation(throwDest)) {
+                if(rc.canSenseRobotAtLocation(throwDest)) {
+                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                    }
+                }
+            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
+                System.out.println("Throwing against wall!");
+                rc.turn(dir);
+                rc.throwRat();
+                return;
+            }
+        }
+
+        
+        
+        dir = rc.getDirection().rotateRight();
+        
+        throwDest = rc.getLocation().add(dir);
+        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+            throwDest = throwDest.add(dir);
+            if(rc.canSenseLocation(throwDest)) {
+                if(rc.canSenseRobotAtLocation(throwDest)) {
+                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                    }
+                }
+            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
+                System.out.println("Throwing against wall!");
+                rc.turn(dir);
+                rc.throwRat();
+                return;
+            }
+        }
+
+        
+        
     }
 
     
@@ -275,7 +328,8 @@ public class BabyMicro extends BaseRobot {
                 }
             }
 
-            if(Utils.inCenterBabyVision(loc, dir == Direction.CENTER ? rc.getDirection() : dir, unitLoc)) {
+            //if(Utils.inCenterBabyVision(loc, dir == Direction.CENTER ? rc.getDirection() : dir, unitLoc)) {
+            if(loc.isWithinDistanceSquared(unitLoc, 10) && Utils.babyCenterTable[(dir == Direction.CENTER ? rc.getDirection() : dir).ordinal()].charAt((loc.x - unitLoc.x + 4 ) * 9 + (loc.y - unitLoc.y + 4)) == '1') {
                 enemyInOurCenter++;
                 //rc.setIndicatorLine(loc, unitLoc, 255, 255, 0);
             }
@@ -322,6 +376,7 @@ public class BabyMicro extends BaseRobot {
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped ? false : true;
+                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
 
                     if (canRatNap && !M.canRatNap) return true;
                     if (!canRatNap && M.canRatNap) return false;
@@ -329,7 +384,6 @@ public class BabyMicro extends BaseRobot {
                     if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
-                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
 
                     return closestBabyDist >= M.closestBabyDist;
             }

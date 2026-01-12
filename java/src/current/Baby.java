@@ -60,6 +60,9 @@ Debug.addBytecodeMeasure(" Micro ");
             CatManager.tryAttackKitty();
 
             pickUpCheese();
+            
+
+Debug.addBytecodeMeasure(" Attack2 ");
 
 
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
@@ -79,6 +82,8 @@ Debug.addBytecodeMeasure(" Micro ");
             //BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
+            tryBlockCatFromKing();
+            tryBaitCat();
 
             endTurn();
 
@@ -191,6 +196,54 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         rc.setIndicatorDot(loc, 255, 255, 0);
         // TODO: determine how many cheese we should spend on an attack
         if(rc.canAttack(loc)) rc.attack(loc);
+    }
+
+    public static void tryBlockCatFromKing() throws GameActionException {
+        if(CatManager.nearestCat == null || !rc.isActionReady() || rc.getDirt() == 0) return;
+        if(!CatManager.getNearestCatPart(CatManager.nearestCat.getLocation(), nearestRatKing).isWithinDistanceSquared(nearestRatKing, 30)) return;
+
+        MapLocation catPart = CatManager.getNearestCatPart(CatManager.nearestCat.getLocation(), nearestRatKing);
+        MapLocation kingPart = Utils.getNearestKingPart(nearestRatKing, catPart);
+        int closestDist = 999;
+        MapLocation closestLoc = null;
+        rc.setIndicatorDot(catPart, 0, 0, 0);
+        rc.setIndicatorDot(kingPart, 255, 255, 255);
+        for(MapInfo info : rc.senseNearbyMapInfos(GameConstants.BUILD_DISTANCE_SQUARED)) {
+            MapLocation loc = info.getMapLocation();
+            if(rc.canPlaceDirt(loc)) {
+                
+                int d = loc.distanceSquaredTo(catPart) + loc.distanceSquaredTo(kingPart);
+                if(d < closestDist) {
+                    closestLoc = loc;
+                    closestDist = d;
+                }
+            }
+        }
+
+        if(closestLoc != null && closestDist < 20) rc.placeDirt(closestLoc);
+    }
+
+    public static void tryBaitCat() throws GameActionException {
+        if (CatManager.nearestCat == null) return;
+
+        MapLocation cat = CatManager.nearestCat.getLocation();
+        MapLocation me = rc.getLocation();
+
+        int dx = me.x - cat.x;
+        int dy = me.y - cat.y;
+
+        // Make sure cat is within squeak dist
+        if (dx * dx + dy * dy > GameConstants.SQUEAK_RADIUS_SQUARED) return;
+
+        MapLocation king = nearestRatKing;
+
+        int kx = king.x - cat.x;
+        int ky = king.y - cat.y;
+
+        // Dot product checks behind cat relative to king
+        if (dx * kx + dy * ky < 0) {
+            rc.squeak(0);
+        }
     }
 
     public static void tryTransferCheese() throws GameActionException {

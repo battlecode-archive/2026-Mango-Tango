@@ -7010,7 +7010,7 @@ public class PapaVision extends BaseRobot {
         value49 = value60;
         dir49 = Direction.NORTH;
         
-        value49 += 10 + passability49;
+        value49 += 10 + passability49*20;
 
         
         
@@ -7029,7 +7029,7 @@ public class PapaVision extends BaseRobot {
         dir59 = Direction.WEST;
         }
         
-        value59 += 10 + passability59;
+        value59 += 10 + passability59*20;
 
         
         
@@ -7048,7 +7048,7 @@ public class PapaVision extends BaseRobot {
         dir61 = Direction.EAST;
         }
         
-        value61 += 10 + passability61;
+        value61 += 10 + passability61*20;
 
         
         
@@ -7079,7 +7079,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value71 += 10 + passability71;
+        value71 += 10 + passability71*20;
 
         
         
@@ -7110,7 +7110,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value48 += 10 + passability48;
+        value48 += 10 + passability48*20;
 
         
         
@@ -7141,7 +7141,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value50 += 10 + passability50;
+        value50 += 10 + passability50*20;
 
         
         
@@ -7172,7 +7172,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value70 += 10 + passability70;
+        value70 += 10 + passability70*20;
 
         
         
@@ -7203,7 +7203,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value72 += 10 + passability72;
+        value72 += 10 + passability72*20;
 
         
         
@@ -7234,7 +7234,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value38 += 10 + passability38;
+        value38 += 10 + passability38*20;
 
         
         
@@ -7265,7 +7265,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value58 += 10 + passability58;
+        value58 += 10 + passability58*20;
 
         
         
@@ -7296,7 +7296,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value62 += 10 + passability62;
+        value62 += 10 + passability62*20;
 
         
         
@@ -7327,7 +7327,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value82 += 10 + passability82;
+        value82 += 10 + passability82*20;
 
         
         
@@ -7358,7 +7358,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value37 += 10 + passability37;
+        value37 += 10 + passability37*20;
 
         
         
@@ -7389,7 +7389,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value39 += 10 + passability39;
+        value39 += 10 + passability39*20;
 
         
         
@@ -7444,7 +7444,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value47 += 10 + passability47;
+        value47 += 10 + passability47*20;
 
         
         
@@ -7499,7 +7499,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value51 += 10 + passability51;
+        value51 += 10 + passability51*20;
 
         
         
@@ -7530,7 +7530,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value69 += 10 + passability69;
+        value69 += 10 + passability69*20;
 
         
         
@@ -7561,7 +7561,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value73 += 10 + passability73;
+        value73 += 10 + passability73*20;
 
         
         
@@ -7616,7 +7616,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value81 += 10 + passability81;
+        value81 += 10 + passability81*20;
 
         
         
@@ -7671,7 +7671,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value83 += 10 + passability83;
+        value83 += 10 + passability83*20;
 
         
         
@@ -7702,7 +7702,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value36 += 10 + passability36;
+        value36 += 10 + passability36*20;
 
         
         
@@ -7733,7 +7733,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value40 += 10 + passability40;
+        value40 += 10 + passability40*20;
 
         
         
@@ -7764,7 +7764,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value80 += 10 + passability80;
+        value80 += 10 + passability80*20;
 
         
         
@@ -7795,7 +7795,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value84 += 10 + passability84;
+        value84 += 10 + passability84*20;
 
         
         
@@ -7826,7 +7826,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value27 += 10 + passability27;
+        value27 += 10 + passability27*20;
 
         
         
@@ -7857,7 +7857,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value57 += 10 + passability57;
+        value57 += 10 + passability57*20;
 
         
         
@@ -7888,7 +7888,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value63 += 10 + passability63;
+        value63 += 10 + passability63*20;
 
         
         
@@ -7919,7 +7919,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value93 += 10 + passability93;
+        value93 += 10 + passability93*20;
 
         
         
@@ -7974,7 +7974,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value26 += 10 + passability26;
+        value26 += 10 + passability26*20;
 
         
         
@@ -8029,7 +8029,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value28 += 10 + passability28;
+        value28 += 10 + passability28*20;
 
         
         
@@ -8084,7 +8084,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value46 += 10 + passability46;
+        value46 += 10 + passability46*20;
 
         
         
@@ -8139,7 +8139,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value52 += 10 + passability52;
+        value52 += 10 + passability52*20;
 
         
         
@@ -8194,7 +8194,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value68 += 10 + passability68;
+        value68 += 10 + passability68*20;
 
         
         
@@ -8249,7 +8249,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value74 += 10 + passability74;
+        value74 += 10 + passability74*20;
 
         
         
@@ -8304,7 +8304,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value92 += 10 + passability92;
+        value92 += 10 + passability92*20;
 
         
         
@@ -8359,7 +8359,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value94 += 10 + passability94;
+        value94 += 10 + passability94*20;
 
         
         
@@ -8390,7 +8390,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value25 += 10 + passability25;
+        value25 += 10 + passability25*20;
 
         
         
@@ -8421,7 +8421,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value29 += 10 + passability29;
+        value29 += 10 + passability29*20;
 
         
         
@@ -8476,7 +8476,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value35 += 10 + passability35;
+        value35 += 10 + passability35*20;
 
         
         
@@ -8531,7 +8531,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value41 += 10 + passability41;
+        value41 += 10 + passability41*20;
 
         
         
@@ -8562,7 +8562,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value79 += 10 + passability79;
+        value79 += 10 + passability79*20;
 
         
         
@@ -8593,7 +8593,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value85 += 10 + passability85;
+        value85 += 10 + passability85*20;
 
         
         
@@ -8648,7 +8648,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value91 += 10 + passability91;
+        value91 += 10 + passability91*20;
 
         
         
@@ -8703,7 +8703,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value95 += 10 + passability95;
+        value95 += 10 + passability95*20;
 
         
         
@@ -8734,7 +8734,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value16 += 10 + passability16;
+        value16 += 10 + passability16*20;
 
         
         
@@ -8765,7 +8765,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value56 += 10 + passability56;
+        value56 += 10 + passability56*20;
 
         
         
@@ -8796,7 +8796,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value64 += 10 + passability64;
+        value64 += 10 + passability64*20;
 
         
         
@@ -8827,7 +8827,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value104 += 10 + passability104;
+        value104 += 10 + passability104*20;
 
         
         
@@ -8882,7 +8882,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value15 += 10 + passability15;
+        value15 += 10 + passability15*20;
 
         
         
@@ -8937,7 +8937,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value17 += 10 + passability17;
+        value17 += 10 + passability17*20;
 
         
         
@@ -8992,7 +8992,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value45 += 10 + passability45;
+        value45 += 10 + passability45*20;
 
         
         
@@ -9047,7 +9047,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value53 += 10 + passability53;
+        value53 += 10 + passability53*20;
 
         
         
@@ -9102,7 +9102,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value67 += 10 + passability67;
+        value67 += 10 + passability67*20;
 
         
         
@@ -9157,7 +9157,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value75 += 10 + passability75;
+        value75 += 10 + passability75*20;
 
         
         
@@ -9212,7 +9212,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value103 += 10 + passability103;
+        value103 += 10 + passability103*20;
 
         
         
@@ -9267,7 +9267,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value105 += 10 + passability105;
+        value105 += 10 + passability105*20;
 
         
         
@@ -9298,7 +9298,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value24 += 10 + passability24;
+        value24 += 10 + passability24*20;
 
         
         
@@ -9329,7 +9329,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value30 += 10 + passability30;
+        value30 += 10 + passability30*20;
 
         
         
@@ -9360,7 +9360,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value90 += 10 + passability90;
+        value90 += 10 + passability90*20;
 
         
         
@@ -9391,7 +9391,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value96 += 10 + passability96;
+        value96 += 10 + passability96*20;
 
         
         
@@ -9446,7 +9446,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value14 += 10 + passability14;
+        value14 += 10 + passability14*20;
 
         
         
@@ -9501,7 +9501,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value18 += 10 + passability18;
+        value18 += 10 + passability18*20;
 
         
         
@@ -9556,7 +9556,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value34 += 10 + passability34;
+        value34 += 10 + passability34*20;
 
         
         
@@ -9611,7 +9611,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value42 += 10 + passability42;
+        value42 += 10 + passability42*20;
 
         
         
@@ -9666,7 +9666,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value78 += 10 + passability78;
+        value78 += 10 + passability78*20;
 
         
         
@@ -9721,7 +9721,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value86 += 10 + passability86;
+        value86 += 10 + passability86*20;
 
         
         
@@ -9776,7 +9776,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value102 += 10 + passability102;
+        value102 += 10 + passability102*20;
 
         
         
@@ -9831,7 +9831,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value106 += 10 + passability106;
+        value106 += 10 + passability106*20;
 
         
         
@@ -9862,7 +9862,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value5 += 10 + passability5;
+        value5 += 10 + passability5*20;
 
         
         
@@ -9893,7 +9893,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value13 += 10 + passability13;
+        value13 += 10 + passability13*20;
 
         
         
@@ -9924,7 +9924,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value19 += 10 + passability19;
+        value19 += 10 + passability19*20;
 
         
         
@@ -9979,7 +9979,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value23 += 10 + passability23;
+        value23 += 10 + passability23*20;
 
         
         
@@ -10034,7 +10034,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value31 += 10 + passability31;
+        value31 += 10 + passability31*20;
 
         
         
@@ -10065,7 +10065,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value55 += 10 + passability55;
+        value55 += 10 + passability55*20;
 
         
         
@@ -10096,7 +10096,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value65 += 10 + passability65;
+        value65 += 10 + passability65*20;
 
         
         
@@ -10127,7 +10127,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value89 += 10 + passability89;
+        value89 += 10 + passability89*20;
 
         
         
@@ -10158,7 +10158,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value97 += 10 + passability97;
+        value97 += 10 + passability97*20;
 
         
         
@@ -10213,7 +10213,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value101 += 10 + passability101;
+        value101 += 10 + passability101*20;
 
         
         
@@ -10268,7 +10268,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value107 += 10 + passability107;
+        value107 += 10 + passability107*20;
 
         
         
@@ -10299,7 +10299,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value115 += 10 + passability115;
+        value115 += 10 + passability115*20;
 
         
         

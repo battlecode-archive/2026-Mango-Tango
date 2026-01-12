@@ -341,7 +341,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         // {{ key }}
         {{ recurse(value, validDirs) }}
         
-        {{ value.value_var }} += 10 + passability{{ value.id }};
+        {{ value.value_var }} += 10 + passability{{ value.id }}*20;
 
         {% set _ = value.update({'bfsNext': True}) %}
         {% endmacro %}
