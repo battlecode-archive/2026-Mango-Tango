@@ -11,10 +11,20 @@ public class RobotPlayer {
     */
     @SuppressWarnings("unused")
     public static void run(RobotController rc) throws GameActionException {
-        
-        switch (rc.getType()) {
-            case RAT_KING:
-                try {
+
+        try {
+            switch (rc.getType()) {
+                case RAT_KING:
+                    King.init(rc);
+                    King.loop();
+                    break;
+                case BABY_RAT:
+                    Baby.init(rc);
+                    Baby.loop();
+                    break;
+                default:
+                    Debug.fail("Running cat???");
+            };
             King.init(rc);
             King.loop();
         } catch (GameActionException e) {
@@ -22,23 +32,8 @@ public class RobotPlayer {
             e.printStackTrace();
             
             rc.resign(); // We should always fix exceptions
+            return;
             
         }
-                break;
-            case BABY_RAT:
-                try {
-            Baby.init(rc);
-            Baby.loop();
-        } catch (GameActionException e) {
-            System.out.println("Exception = ");
-            e.printStackTrace();
-            
-            rc.resign(); // We should always fix exceptions
-            
-        }
-                break;
-            default:
-                Debug.fail("Running cat???");
-        };
     }
 }

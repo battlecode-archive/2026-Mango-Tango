@@ -24,7 +24,8 @@ public class King extends BaseRobot {
             
             
             Debug.debugStr.append("m=" + rc.getAllCheese());
-
+            
+            
             initTurn();
             startTurn();
             
@@ -83,7 +84,8 @@ Debug.addBytecodeMeasure("BFS");
 
     static public void startTurn() throws GameActionException {
         Comms.pull();
-        
+
+
         CatManager.update();
         
 
@@ -102,11 +104,22 @@ Debug.addBytecodeMeasure("EnemyTracker");
     static public void endTurn() throws GameActionException {
         if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
-
+        
         if(enemies.length > 2) Comms.writeRushedEnemyrush(1);
         else Comms.writeRushedEnemyrush(0);
 
+
+        if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
+            Comms.writeLowhpLowhp(1);
+        } else {
+            Comms.writeLowhpLowhp(0);
+        }
+
+        if(rc.getHealth() < Constants.NEW_RAT_KING_HEALTH && Comms.readLowhpLowhp() == 0) rc.disintegrate();
+        
+
         Comms.push();
+
     }
 
     static public void trySpawn() throws GameActionException {
@@ -128,6 +141,13 @@ Debug.addBytecodeMeasure("EnemyTracker");
                 if(rc.canBuildRat(mi.getMapLocation())) {
                     rc.setIndicatorDot(mi.getMapLocation(), 0, 255, 255);
                     locs[index++] = mi.getMapLocation();
+                    if (EnemyTracker.nearestEnemyBaby != null) {
+                        int dist = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
+                        if(dist < bestDist) {
+                            bestLoc = mi.getMapLocation();
+                            bestDist = dist;
+                        }
+                    }
                     /*if(EnemyTracker.nearestEnemyKing != null) {
                         int d = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing);
                         if(d < bestDist) {
@@ -150,8 +170,15 @@ Debug.addBytecodeMeasure("EnemyTracker");
         }
         if(index != 0) {
             // Beware of modulo bias here
-            bestLoc = locs[FastMath.rand8() % index];
-            if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(bestLoc));
+            if(bestLoc == null) bestLoc = locs[FastMath.rand8() % index];
+
+            if(rc.canTurn()){
+                if (EnemyTracker.nearestEnemyBaby != null) {
+                    rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
+                } else {
+                    rc.turn(rc.getLocation().directionTo(bestLoc));
+                }
+            } 
             rc.buildRat(bestLoc);
         }
 

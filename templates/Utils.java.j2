@@ -31,7 +31,7 @@ public class Utils extends BaseRobot {
         returns an attackable square of a cat
     */
     public static MapLocation getAttackableCatPart(MapLocation cat) {
-
+        if(!rc.isActionReady()) return null;
         if (rc.canAttack(cat)) return cat;
         cat = cat.translate(0,1);
         if (rc.canAttack(cat)) return cat;
@@ -69,10 +69,56 @@ public class Utils extends BaseRobot {
 
         return null;
     }
-
+    
     public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
+    }
+
+
+    {% macro is_center(dx, dy, visible) %}
+        {{ 
+            (dx, dy) in visible
+            and (dx+1,dy) in visible
+            and (dx-1,dy) in visible
+            and (dx,dy+1) in visible
+            and (dx,dy-1) in visible
+            and (dx+1,dy+1) in visible
+            and (dx+1,dy-1) in visible
+            and (dx-1,dy+1) in visible
+            and (dx-1,dy-1) in visible
+        }}
+    {% endmacro %}
+
+    static final String[] babyCenterTable = {
+    {% for d in range(8) -%}
+        "{% for dx in range(-BABY_RADIUS, BABY_RADIUS+1) -%}
+            {%- for dy in range(-BABY_RADIUS, BABY_RADIUS+1) -%}
+                {{ '1' if (
+                (dx, dy) in visibleCones[d]
+                and (dx+1,dy) in visibleCones[d]
+                and (dx-1,dy) in visibleCones[d]
+                and (dx,dy+1) in visibleCones[d]
+                and (dx,dy-1) in visibleCones[d]
+                and (dx+1,dy+1) in visibleCones[d]
+                and (dx+1,dy-1) in visibleCones[d]
+                and (dx-1,dy+1) in visibleCones[d]
+                and (dx-1,dy-1) in visibleCones[d]
+                ) else '0' }}
+            {%- endfor -%}
+        {%- endfor %}",
+    {% endfor %}
+    };
+
+    // Checks if locations are inside the center of baby vision
+    public static boolean inCenterBabyVision(MapLocation baby, Direction dir, MapLocation loc) {
+        int dx = loc.x - baby.x;
+        int dy = loc.y - baby.y;
+
+        if(-{{ BABY_RADIUS }} > dx || dx > {{ BABY_RADIUS }}
+
+            || -{{ BABY_RADIUS }} > dy || dy > {{ BABY_RADIUS }}) return false;
+        return babyCenterTable[dir.ordinal()].charAt((dx + {{ BABY_RADIUS }} ) * {{ BABY_VISION_WIDTH }} + (dy + {{ BABY_RADIUS }})) == '1';
     }
 
     // Checks whole circle on dir = CENTER https://github.com/battlecode/battlecode26/blob/f399f52d83a8056ea40b630658f5bd3936c013e0/engine/src/main/battlecode/common/MapLocation.java#L138

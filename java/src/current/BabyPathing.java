@@ -1381,8 +1381,8 @@ public class BabyPathing extends BaseRobot {
         
         
         if(rc.canTurn()) {
-            if(lastLookLeft) rc.turn(dir.rotateRight());
-            else rc.turn(dir.rotateLeft());
+            if(lastLookLeft) rc.turn(dir.rotateRight().rotateRight());
+            else rc.turn(dir.rotateLeft().rotateLeft());
             lastLookLeft = !lastLookLeft;
         }
         

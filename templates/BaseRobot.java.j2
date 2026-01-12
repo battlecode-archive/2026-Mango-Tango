@@ -12,6 +12,7 @@ public class BaseRobot {
     public static MapLocation target;
     public static MapLocation exploreTarget;
     public static MapLocation nearestCheeseLoc;
+    public static int cheeseCount = 0;
 
     public static void init(RobotController rc) {
         BaseRobot.rc = rc;
@@ -107,7 +108,6 @@ public class BaseRobot {
         for(MapInfo info : rc.senseNearbyMapInfos(rc.getType() == UnitType.BABY_RAT ? GameConstants.BUILD_DISTANCE_SQUARED : -1)) {
             MapLocation loc = info.getMapLocation();
             if (rc.canPlaceRatTrap(loc)) {
-                
                 int d = target.distanceSquaredTo(loc);
                 if (d < closestTrapDist) {
                     closestTrapLoc = loc;
@@ -127,9 +127,11 @@ public class BaseRobot {
 
     public static void pickUpCheese() throws GameActionException {
         int bestDist = 9999;
+        cheeseCount = 0;
         if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() == 0) continue;
+            cheeseCount += info.getCheeseAmount();
             int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
             if(dist < bestDist) {
                 bestDist = dist;

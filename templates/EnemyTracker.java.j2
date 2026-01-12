@@ -73,11 +73,11 @@ public class EnemyTracker extends BaseRobot {
             }
         }
 
-        {% if not prod %}
+        /*{% if not prod %}
         for(MapLocation enemy : babyRats.getLocations()) {
             rc.setIndicatorDot(enemy, 255, 255, 255);
         }
-        {% endif %}
+        {% endif %}*/
 
         if(shouldUpdateKings) {
             enemyKingLocations = enemyKings.getLocations();

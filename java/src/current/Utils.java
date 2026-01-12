@@ -31,7 +31,7 @@ public class Utils extends BaseRobot {
         returns an attackable square of a cat
     */
     public static MapLocation getAttackableCatPart(MapLocation cat) {
-
+        if(!rc.isActionReady()) return null;
         if (rc.canAttack(cat)) return cat;
         cat = cat.translate(0,1);
         if (rc.canAttack(cat)) return cat;
@@ -69,10 +69,36 @@ public class Utils extends BaseRobot {
 
         return null;
     }
-
+    
     public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) {
         return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
         Math.min(king.y + 1, Math.max(king.y-1, other.y)));
+    }
+
+
+    
+
+    static final String[] babyCenterTable = {
+    "000000000000000000000000000000000010000000110000000010000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000001110000001100000001000000000000",
+    "000000000000000000000000000000000000000000000000000000000010000000111000000000000",
+    "000000000000000000000000000000000000000000000011100000001100000000100000000000000",
+    "000000000000000000000000000010000000011000000010000000000000000000000000000000000",
+    "000000000000100000001100000011100000000000000000000000000000000000000000000000000",
+    "000000000000111000000010000000000000000000000000000000000000000000000000000000000",
+    "000000000000001000000001100000001110000000000000000000000000000000000000000000000",
+    
+    };
+
+    // Checks if locations are inside the center of baby vision
+    public static boolean inCenterBabyVision(MapLocation baby, Direction dir, MapLocation loc) {
+        int dx = loc.x - baby.x;
+        int dy = loc.y - baby.y;
+
+        if(-4 > dx || dx > 4
+
+            || -4 > dy || dy > 4) return false;
+        return babyCenterTable[dir.ordinal()].charAt((dx + 4 ) * 9 + (dy + 4)) == '1';
     }
 
     // Checks whole circle on dir = CENTER https://github.com/battlecode/battlecode26/blob/f399f52d83a8056ea40b630658f5bd3936c013e0/engine/src/main/battlecode/common/MapLocation.java#L138

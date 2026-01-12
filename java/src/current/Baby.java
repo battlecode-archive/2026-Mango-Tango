@@ -12,6 +12,7 @@ public class Baby extends BaseRobot {
     static boolean justSpawned = true;
 
     public static boolean gettingRushed = false;
+    public static boolean kingLowHP = false;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
@@ -32,18 +33,28 @@ public class Baby extends BaseRobot {
             //System.out.println((int)'~');
             //rc.resign();
 
+            if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
             tryTransferCheese();
             attackEnemyKing();
             tryAttackEnemy();
-            tryPlaceRatTrap();
+            //tryPlaceRatTrap();
+
+            
+
+Debug.addBytecodeMeasure(" Attack ");
 
             //BabyVision.printSeen();
             //BabyVision.printWalls();
             //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
             //if(roundNum == 20) rc.resign();
-            BabyMicro.tryMicro();
+            boolean micro = BabyMicro.tryMicro();
+            
+
+Debug.addBytecodeMeasure(" Micro ");
+
+
             tryAttackEnemy();
-            tryPlaceRatTrap();
+            //tryPlaceRatTrap();
             
 
             CatManager.tryAttackKitty();
@@ -53,17 +64,21 @@ public class Baby extends BaseRobot {
 
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
-            MapLocation newTarget = getTarget();
-            BabyPathing.pathTo(newTarget);
+            if(!micro) {
+                MapLocation newTarget = getTarget();
+                BabyPathing.pathTo(newTarget);
+            }
+
+            //if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
             
             pickUpCheese();
             tryTransferCheese();
             attackEnemyKing();
 
+            tryRatNap();
             //BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
-
 
             endTurn();
 
@@ -88,18 +103,33 @@ Debug.addBytecodeMeasure("Update Vision ");
 
 Debug.addBytecodeMeasure(" BFS ");
 
-        
-        
 
         CatManager.update();
+        
+
+Debug.addBytecodeMeasure(" Cat ");
+
         EnemyTracker.update();
+        
+
+Debug.addBytecodeMeasure(" EnemyTracker ");
+
         CheeseMineTracker.update();
         Globals.calculate();
     }
 
     static public void endTurn() throws GameActionException {
-        EnemyTracker.update(); // Scan for any enemies after making a move
+        if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.push();
+
+
+    
+        int roundEnd = rc.getRoundNum();
+        if (roundNum < roundEnd){
+            System.out.println("Exceeded bytecode: " + roundNum + " to " + roundEnd + rc.getLocation().toString());
+            //rc.resign();
+        }
+    
     }
 
     public static void PredictEnemyKing() throws GameActionException {
@@ -169,11 +199,27 @@ Debug.addBytecodeMeasure(" BFS ");
         }
     }
 
+    public static void tryRatNap() throws GameActionException {
+        //if (!rc.isActionReady()) return;
+        //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
+        MapLocation loc = rc.getLocation().add(rc.getDirection());
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        loc = rc.getLocation().add(rc.getDirection().rotateLeft());
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            System.out.println("pick!" + rc.isActionReady());
+        }
+        loc = rc.getLocation().add(rc.getDirection().rotateRight());
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+    }
+
     public static MapLocation getTarget() throws GameActionException {
 
         if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (gettingRushed && rc.getLocation().distanceSquaredTo(nearestRatKing) < 150) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
-            Debug.debugStr.append("Returing ");
-            return nearestRatKing;
+            if(!(cheeseCount >= 150 && rc.getRawCheese() < 200)) {
+                Debug.debugStr.append("Returing ");
+                return nearestRatKing;
+            } 
         }
 
         if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
@@ -186,10 +232,24 @@ Debug.addBytecodeMeasure(" BFS ");
         return Explore.getExploreTarget();
     }
 
+    public static boolean tryUpgrade() throws GameActionException {
+        if (!kingLowHP) return false;
+        if(rc.canBecomeRatKing()) {
+            rc.becomeRatKing();
+            return true;
+        } else {
+            if (allies.length >= 3 && rc.getAllCheese() > GameConstants.RAT_KING_UPGRADE_CHEESE_COST) {
+                BabyPathing.pathTo(nearestAlly);
+            }
+        }
+        return false;
+    }
+
     public static void pullComms() throws GameActionException {
         Comms.pull();
         nearestRatKing = Utils.intToLoc(Comms.readRatkingLoc(0)); // TODO: if we decide to have more than one ratking, take the nearest
 
         gettingRushed = Comms.readRushedEnemyrush() > 0 ? true : false;
+        kingLowHP = Comms.readLowhpLowhp() > 0 ? true : false;
     }
 }

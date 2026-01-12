@@ -406,5 +406,19 @@ public class Comms extends BaseRobot {
     
     
     
+        
+    public static int readLowhpLowhp() throws GameActionException {
+        return (buf14 >>> 8) & 1;
+    }
+        
+    public static void writeLowhpLowhp(int value) throws GameActionException {
+        
+        Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on lowHP.LowHP");
+        
+        buf14 = (buf14 & 767) | (value << 8);dirty14 = true;
+    }
+    
+    
+    
 
 }

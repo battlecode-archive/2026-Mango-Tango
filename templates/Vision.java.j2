@@ -117,7 +117,7 @@ public class {{ robotName }}Vision extends BaseRobot {
                         {%- set nkey = (nx, ny) %}
                         {%- if nkey in visible20 %}
                             {%- set adjacent = visible20[nkey] %}
-                {{ checkAdjacent(directions[adj], nkey, adjacent) }}
+                {# checkAdjacent(directions[adj], nkey, adjacent) #}
                         {%- endif %}
                     {%- endif %}
                 {%- endfor %}

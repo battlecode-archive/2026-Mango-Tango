@@ -1044,55 +1044,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionN();
                 
                 
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-           // if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
-            //else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
                 
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-           // if (rc.canMove(Direction.SOUTH)) passability50 = 0;
-            //else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
                 
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-           // if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
-            //else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
                 
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-           // if (rc.canMove(Direction.WEST)) passability48 = 0;
-            //else passability48 = 1000000;
-        } else {
-            map48 = null;
-            passability48 = 1000000;
-        }
-        
                 
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-           // if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
-            //else passability39 = 1000000;
-        } else {
-            map39 = null;
-            passability39 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1109,55 +1064,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionNE();
                 
                 
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-           // if (rc.canMove(Direction.NORTH)) passability30 = 0;
-            //else passability30 = 1000000;
-        } else {
-            map30 = null;
-            passability30 = 1000000;
-        }
-        
                 
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-           // if (rc.canMove(Direction.SOUTH)) passability50 = 0;
-            //else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
                 
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-           // if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
-            //else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
                 
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-           // if (rc.canMove(Direction.WEST)) passability48 = 0;
-            //else passability48 = 1000000;
-        } else {
-            map48 = null;
-            passability48 = 1000000;
-        }
-        
                 
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-           // if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
-            //else passability39 = 1000000;
-        } else {
-            map39 = null;
-            passability39 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1174,55 +1084,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionE();
                 
                 
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-           // if (rc.canMove(Direction.NORTH)) passability30 = 0;
-            //else passability30 = 1000000;
-        } else {
-            map30 = null;
-            passability30 = 1000000;
-        }
-        
                 
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-           // if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
-            //else passability31 = 1000000;
-        } else {
-            map31 = null;
-            passability31 = 1000000;
-        }
-        
                 
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-           // if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
-            //else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
                 
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-           // if (rc.canMove(Direction.WEST)) passability48 = 0;
-            //else passability48 = 1000000;
-        } else {
-            map48 = null;
-            passability48 = 1000000;
-        }
-        
                 
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-           // if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
-            //else passability39 = 1000000;
-        } else {
-            map39 = null;
-            passability39 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1239,55 +1104,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionSE();
                 
                 
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-           // if (rc.canMove(Direction.NORTH)) passability30 = 0;
-            //else passability30 = 1000000;
-        } else {
-            map30 = null;
-            passability30 = 1000000;
-        }
-        
                 
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-           // if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
-            //else passability31 = 1000000;
-        } else {
-            map31 = null;
-            passability31 = 1000000;
-        }
-        
                 
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-           // if (rc.canMove(Direction.EAST)) passability32 = 0;
-            //else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
                 
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-           // if (rc.canMove(Direction.WEST)) passability48 = 0;
-            //else passability48 = 1000000;
-        } else {
-            map48 = null;
-            passability48 = 1000000;
-        }
-        
                 
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-           // if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
-            //else passability39 = 1000000;
-        } else {
-            map39 = null;
-            passability39 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1304,55 +1124,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionS();
                 
                 
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-           // if (rc.canMove(Direction.NORTH)) passability30 = 0;
-            //else passability30 = 1000000;
-        } else {
-            map30 = null;
-            passability30 = 1000000;
-        }
-        
                 
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-           // if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
-            //else passability31 = 1000000;
-        } else {
-            map31 = null;
-            passability31 = 1000000;
-        }
-        
                 
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-           // if (rc.canMove(Direction.EAST)) passability32 = 0;
-            //else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
                 
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-           // if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
-            //else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
                 
-        loc39 = rc.getLocation().translate(-1, 0);
-        if (rc.onTheMap(loc39)) {
-           // if (rc.canMove(Direction.NORTHWEST)) passability39 = 0;
-            //else passability39 = 1000000;
-        } else {
-            map39 = null;
-            passability39 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1369,55 +1144,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionSW();
                 
                 
-        loc30 = rc.getLocation().translate(-1, 1);
-        if (rc.onTheMap(loc30)) {
-           // if (rc.canMove(Direction.NORTH)) passability30 = 0;
-            //else passability30 = 1000000;
-        } else {
-            map30 = null;
-            passability30 = 1000000;
-        }
-        
                 
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-           // if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
-            //else passability31 = 1000000;
-        } else {
-            map31 = null;
-            passability31 = 1000000;
-        }
-        
                 
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-           // if (rc.canMove(Direction.EAST)) passability32 = 0;
-            //else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
                 
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-           // if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
-            //else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
                 
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-           // if (rc.canMove(Direction.SOUTH)) passability50 = 0;
-            //else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1434,55 +1164,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionW();
                 
                 
-        loc31 = rc.getLocation().translate(0, 1);
-        if (rc.onTheMap(loc31)) {
-           // if (rc.canMove(Direction.NORTHEAST)) passability31 = 0;
-            //else passability31 = 1000000;
-        } else {
-            map31 = null;
-            passability31 = 1000000;
-        }
-        
                 
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-           // if (rc.canMove(Direction.EAST)) passability32 = 0;
-            //else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
                 
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-           // if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
-            //else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
                 
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-           // if (rc.canMove(Direction.SOUTH)) passability50 = 0;
-            //else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
                 
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-           // if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
-            //else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
                 
                 break;
             
@@ -1499,55 +1184,10 @@ public class BabyVision extends BaseRobot {
                 updateGlobalVisionNW();
                 
                 
-        loc32 = rc.getLocation().translate(1, 1);
-        if (rc.onTheMap(loc32)) {
-           // if (rc.canMove(Direction.EAST)) passability32 = 0;
-            //else passability32 = 1000000;
-        } else {
-            map32 = null;
-            passability32 = 1000000;
-        }
-        
                 
-        loc41 = rc.getLocation().translate(1, 0);
-        if (rc.onTheMap(loc41)) {
-           // if (rc.canMove(Direction.SOUTHEAST)) passability41 = 0;
-            //else passability41 = 1000000;
-        } else {
-            map41 = null;
-            passability41 = 1000000;
-        }
-        
                 
-        loc50 = rc.getLocation().translate(1, -1);
-        if (rc.onTheMap(loc50)) {
-           // if (rc.canMove(Direction.SOUTH)) passability50 = 0;
-            //else passability50 = 1000000;
-        } else {
-            map50 = null;
-            passability50 = 1000000;
-        }
-        
                 
-        loc49 = rc.getLocation().translate(0, -1);
-        if (rc.onTheMap(loc49)) {
-           // if (rc.canMove(Direction.SOUTHWEST)) passability49 = 0;
-            //else passability49 = 1000000;
-        } else {
-            map49 = null;
-            passability49 = 1000000;
-        }
-        
                 
-        loc48 = rc.getLocation().translate(-1, -1);
-        if (rc.onTheMap(loc48)) {
-           // if (rc.canMove(Direction.WEST)) passability48 = 0;
-            //else passability48 = 1000000;
-        } else {
-            map48 = null;
-            passability48 = 1000000;
-        }
-        
                 
                 break;
             

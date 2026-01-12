@@ -76,6 +76,12 @@ SCHEMA = {
         'bits': {
             'enemyRush': 1,
         },
+    },
+    'lowHP': {
+        'slots': 1,
+        'bits': {
+            'LowHP': 1,
+        },
     }
 }
 
