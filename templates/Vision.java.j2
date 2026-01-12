@@ -61,7 +61,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% macro updateLoc(key, value, visibleCone)%}
         //{{ value.value_var }} = 0;
         //{{ value.dir_var }} = null;
-        {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
+        {{ value.loc_var }} = {{ getLocation(0,0).loc_var }}.translate({{ key[0] }}, {{ key[1] }});
         if (rc.onTheMap({{ value.loc_var }})) {
             {%- if key in visibleCone -%}
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});

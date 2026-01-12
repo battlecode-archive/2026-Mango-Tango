@@ -1375,7 +1375,7 @@ public class PapaVision extends BaseRobot {
             
         //value60 = 0;
         //dir60 = null;
-        loc60 = rc.getLocation().translate(0, 0);
+        loc60 = loc60.translate(0, 0);
         if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
@@ -1399,7 +1399,7 @@ public class PapaVision extends BaseRobot {
             
         //value49 = 0;
         //dir49 = null;
-        loc49 = rc.getLocation().translate(0, 1);
+        loc49 = loc60.translate(0, 1);
         if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
@@ -1423,7 +1423,7 @@ public class PapaVision extends BaseRobot {
             
         //value59 = 0;
         //dir59 = null;
-        loc59 = rc.getLocation().translate(-1, 0);
+        loc59 = loc60.translate(-1, 0);
         if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
             if (map59.isWall()) {
                 passability59 = 1000000;
@@ -1447,7 +1447,7 @@ public class PapaVision extends BaseRobot {
             
         //value61 = 0;
         //dir61 = null;
-        loc61 = rc.getLocation().translate(1, 0);
+        loc61 = loc60.translate(1, 0);
         if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
             if (map61.isWall()) {
                 passability61 = 1000000;
@@ -1471,7 +1471,7 @@ public class PapaVision extends BaseRobot {
             
         //value71 = 0;
         //dir71 = null;
-        loc71 = rc.getLocation().translate(0, -1);
+        loc71 = loc60.translate(0, -1);
         if (rc.onTheMap(loc71)) {map71 = rc.senseMapInfo(loc71);
             if (map71.isWall()) {
                 passability71 = 1000000;
@@ -1495,7 +1495,7 @@ public class PapaVision extends BaseRobot {
             
         //value48 = 0;
         //dir48 = null;
-        loc48 = rc.getLocation().translate(-1, 1);
+        loc48 = loc60.translate(-1, 1);
         if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
@@ -1519,7 +1519,7 @@ public class PapaVision extends BaseRobot {
             
         //value50 = 0;
         //dir50 = null;
-        loc50 = rc.getLocation().translate(1, 1);
+        loc50 = loc60.translate(1, 1);
         if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
@@ -1543,7 +1543,7 @@ public class PapaVision extends BaseRobot {
             
         //value70 = 0;
         //dir70 = null;
-        loc70 = rc.getLocation().translate(-1, -1);
+        loc70 = loc60.translate(-1, -1);
         if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
@@ -1567,7 +1567,7 @@ public class PapaVision extends BaseRobot {
             
         //value72 = 0;
         //dir72 = null;
-        loc72 = rc.getLocation().translate(1, -1);
+        loc72 = loc60.translate(1, -1);
         if (rc.onTheMap(loc72)) {map72 = rc.senseMapInfo(loc72);
             if (map72.isWall()) {
                 passability72 = 1000000;
@@ -1591,7 +1591,7 @@ public class PapaVision extends BaseRobot {
             
         //value38 = 0;
         //dir38 = null;
-        loc38 = rc.getLocation().translate(0, 2);
+        loc38 = loc60.translate(0, 2);
         if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
@@ -1615,7 +1615,7 @@ public class PapaVision extends BaseRobot {
             
         //value58 = 0;
         //dir58 = null;
-        loc58 = rc.getLocation().translate(-2, 0);
+        loc58 = loc60.translate(-2, 0);
         if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
@@ -1639,7 +1639,7 @@ public class PapaVision extends BaseRobot {
             
         //value62 = 0;
         //dir62 = null;
-        loc62 = rc.getLocation().translate(2, 0);
+        loc62 = loc60.translate(2, 0);
         if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
             if (map62.isWall()) {
                 passability62 = 1000000;
@@ -1663,7 +1663,7 @@ public class PapaVision extends BaseRobot {
             
         //value82 = 0;
         //dir82 = null;
-        loc82 = rc.getLocation().translate(0, -2);
+        loc82 = loc60.translate(0, -2);
         if (rc.onTheMap(loc82)) {map82 = rc.senseMapInfo(loc82);
             if (map82.isWall()) {
                 passability82 = 1000000;
@@ -1687,7 +1687,7 @@ public class PapaVision extends BaseRobot {
             
         //value37 = 0;
         //dir37 = null;
-        loc37 = rc.getLocation().translate(-1, 2);
+        loc37 = loc60.translate(-1, 2);
         if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
@@ -1711,7 +1711,7 @@ public class PapaVision extends BaseRobot {
             
         //value39 = 0;
         //dir39 = null;
-        loc39 = rc.getLocation().translate(1, 2);
+        loc39 = loc60.translate(1, 2);
         if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
@@ -1735,7 +1735,7 @@ public class PapaVision extends BaseRobot {
             
         //value47 = 0;
         //dir47 = null;
-        loc47 = rc.getLocation().translate(-2, 1);
+        loc47 = loc60.translate(-2, 1);
         if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
             if (map47.isWall()) {
                 passability47 = 1000000;
@@ -1759,7 +1759,7 @@ public class PapaVision extends BaseRobot {
             
         //value51 = 0;
         //dir51 = null;
-        loc51 = rc.getLocation().translate(2, 1);
+        loc51 = loc60.translate(2, 1);
         if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
             if (map51.isWall()) {
                 passability51 = 1000000;
@@ -1783,7 +1783,7 @@ public class PapaVision extends BaseRobot {
             
         //value69 = 0;
         //dir69 = null;
-        loc69 = rc.getLocation().translate(-2, -1);
+        loc69 = loc60.translate(-2, -1);
         if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
             if (map69.isWall()) {
                 passability69 = 1000000;
@@ -1807,7 +1807,7 @@ public class PapaVision extends BaseRobot {
             
         //value73 = 0;
         //dir73 = null;
-        loc73 = rc.getLocation().translate(2, -1);
+        loc73 = loc60.translate(2, -1);
         if (rc.onTheMap(loc73)) {map73 = rc.senseMapInfo(loc73);
             if (map73.isWall()) {
                 passability73 = 1000000;
@@ -1831,7 +1831,7 @@ public class PapaVision extends BaseRobot {
             
         //value81 = 0;
         //dir81 = null;
-        loc81 = rc.getLocation().translate(-1, -2);
+        loc81 = loc60.translate(-1, -2);
         if (rc.onTheMap(loc81)) {map81 = rc.senseMapInfo(loc81);
             if (map81.isWall()) {
                 passability81 = 1000000;
@@ -1855,7 +1855,7 @@ public class PapaVision extends BaseRobot {
             
         //value83 = 0;
         //dir83 = null;
-        loc83 = rc.getLocation().translate(1, -2);
+        loc83 = loc60.translate(1, -2);
         if (rc.onTheMap(loc83)) {map83 = rc.senseMapInfo(loc83);
             if (map83.isWall()) {
                 passability83 = 1000000;
@@ -1879,7 +1879,7 @@ public class PapaVision extends BaseRobot {
             
         //value36 = 0;
         //dir36 = null;
-        loc36 = rc.getLocation().translate(-2, 2);
+        loc36 = loc60.translate(-2, 2);
         if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
@@ -1903,7 +1903,7 @@ public class PapaVision extends BaseRobot {
             
         //value40 = 0;
         //dir40 = null;
-        loc40 = rc.getLocation().translate(2, 2);
+        loc40 = loc60.translate(2, 2);
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
@@ -1927,7 +1927,7 @@ public class PapaVision extends BaseRobot {
             
         //value80 = 0;
         //dir80 = null;
-        loc80 = rc.getLocation().translate(-2, -2);
+        loc80 = loc60.translate(-2, -2);
         if (rc.onTheMap(loc80)) {map80 = rc.senseMapInfo(loc80);
             if (map80.isWall()) {
                 passability80 = 1000000;
@@ -1951,7 +1951,7 @@ public class PapaVision extends BaseRobot {
             
         //value84 = 0;
         //dir84 = null;
-        loc84 = rc.getLocation().translate(2, -2);
+        loc84 = loc60.translate(2, -2);
         if (rc.onTheMap(loc84)) {map84 = rc.senseMapInfo(loc84);
             if (map84.isWall()) {
                 passability84 = 1000000;
@@ -1975,7 +1975,7 @@ public class PapaVision extends BaseRobot {
             
         //value27 = 0;
         //dir27 = null;
-        loc27 = rc.getLocation().translate(0, 3);
+        loc27 = loc60.translate(0, 3);
         if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
             if (map27.isWall()) {
                 passability27 = 1000000;
@@ -1999,7 +1999,7 @@ public class PapaVision extends BaseRobot {
             
         //value57 = 0;
         //dir57 = null;
-        loc57 = rc.getLocation().translate(-3, 0);
+        loc57 = loc60.translate(-3, 0);
         if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
             if (map57.isWall()) {
                 passability57 = 1000000;
@@ -2023,7 +2023,7 @@ public class PapaVision extends BaseRobot {
             
         //value63 = 0;
         //dir63 = null;
-        loc63 = rc.getLocation().translate(3, 0);
+        loc63 = loc60.translate(3, 0);
         if (rc.onTheMap(loc63)) {map63 = rc.senseMapInfo(loc63);
             if (map63.isWall()) {
                 passability63 = 1000000;
@@ -2047,7 +2047,7 @@ public class PapaVision extends BaseRobot {
             
         //value93 = 0;
         //dir93 = null;
-        loc93 = rc.getLocation().translate(0, -3);
+        loc93 = loc60.translate(0, -3);
         if (rc.onTheMap(loc93)) {map93 = rc.senseMapInfo(loc93);
             if (map93.isWall()) {
                 passability93 = 1000000;
@@ -2071,7 +2071,7 @@ public class PapaVision extends BaseRobot {
             
         //value26 = 0;
         //dir26 = null;
-        loc26 = rc.getLocation().translate(-1, 3);
+        loc26 = loc60.translate(-1, 3);
         if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
             if (map26.isWall()) {
                 passability26 = 1000000;
@@ -2095,7 +2095,7 @@ public class PapaVision extends BaseRobot {
             
         //value28 = 0;
         //dir28 = null;
-        loc28 = rc.getLocation().translate(1, 3);
+        loc28 = loc60.translate(1, 3);
         if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
             if (map28.isWall()) {
                 passability28 = 1000000;
@@ -2119,7 +2119,7 @@ public class PapaVision extends BaseRobot {
             
         //value46 = 0;
         //dir46 = null;
-        loc46 = rc.getLocation().translate(-3, 1);
+        loc46 = loc60.translate(-3, 1);
         if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
             if (map46.isWall()) {
                 passability46 = 1000000;
@@ -2143,7 +2143,7 @@ public class PapaVision extends BaseRobot {
             
         //value52 = 0;
         //dir52 = null;
-        loc52 = rc.getLocation().translate(3, 1);
+        loc52 = loc60.translate(3, 1);
         if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
             if (map52.isWall()) {
                 passability52 = 1000000;
@@ -2167,7 +2167,7 @@ public class PapaVision extends BaseRobot {
             
         //value68 = 0;
         //dir68 = null;
-        loc68 = rc.getLocation().translate(-3, -1);
+        loc68 = loc60.translate(-3, -1);
         if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
             if (map68.isWall()) {
                 passability68 = 1000000;
@@ -2191,7 +2191,7 @@ public class PapaVision extends BaseRobot {
             
         //value74 = 0;
         //dir74 = null;
-        loc74 = rc.getLocation().translate(3, -1);
+        loc74 = loc60.translate(3, -1);
         if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
             if (map74.isWall()) {
                 passability74 = 1000000;
@@ -2215,7 +2215,7 @@ public class PapaVision extends BaseRobot {
             
         //value92 = 0;
         //dir92 = null;
-        loc92 = rc.getLocation().translate(-1, -3);
+        loc92 = loc60.translate(-1, -3);
         if (rc.onTheMap(loc92)) {map92 = rc.senseMapInfo(loc92);
             if (map92.isWall()) {
                 passability92 = 1000000;
@@ -2239,7 +2239,7 @@ public class PapaVision extends BaseRobot {
             
         //value94 = 0;
         //dir94 = null;
-        loc94 = rc.getLocation().translate(1, -3);
+        loc94 = loc60.translate(1, -3);
         if (rc.onTheMap(loc94)) {map94 = rc.senseMapInfo(loc94);
             if (map94.isWall()) {
                 passability94 = 1000000;
@@ -2263,7 +2263,7 @@ public class PapaVision extends BaseRobot {
             
         //value25 = 0;
         //dir25 = null;
-        loc25 = rc.getLocation().translate(-2, 3);
+        loc25 = loc60.translate(-2, 3);
         if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
             if (map25.isWall()) {
                 passability25 = 1000000;
@@ -2287,7 +2287,7 @@ public class PapaVision extends BaseRobot {
             
         //value29 = 0;
         //dir29 = null;
-        loc29 = rc.getLocation().translate(2, 3);
+        loc29 = loc60.translate(2, 3);
         if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
             if (map29.isWall()) {
                 passability29 = 1000000;
@@ -2311,7 +2311,7 @@ public class PapaVision extends BaseRobot {
             
         //value35 = 0;
         //dir35 = null;
-        loc35 = rc.getLocation().translate(-3, 2);
+        loc35 = loc60.translate(-3, 2);
         if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
             if (map35.isWall()) {
                 passability35 = 1000000;
@@ -2335,7 +2335,7 @@ public class PapaVision extends BaseRobot {
             
         //value41 = 0;
         //dir41 = null;
-        loc41 = rc.getLocation().translate(3, 2);
+        loc41 = loc60.translate(3, 2);
         if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
@@ -2359,7 +2359,7 @@ public class PapaVision extends BaseRobot {
             
         //value79 = 0;
         //dir79 = null;
-        loc79 = rc.getLocation().translate(-3, -2);
+        loc79 = loc60.translate(-3, -2);
         if (rc.onTheMap(loc79)) {map79 = rc.senseMapInfo(loc79);
             if (map79.isWall()) {
                 passability79 = 1000000;
@@ -2383,7 +2383,7 @@ public class PapaVision extends BaseRobot {
             
         //value85 = 0;
         //dir85 = null;
-        loc85 = rc.getLocation().translate(3, -2);
+        loc85 = loc60.translate(3, -2);
         if (rc.onTheMap(loc85)) {map85 = rc.senseMapInfo(loc85);
             if (map85.isWall()) {
                 passability85 = 1000000;
@@ -2407,7 +2407,7 @@ public class PapaVision extends BaseRobot {
             
         //value91 = 0;
         //dir91 = null;
-        loc91 = rc.getLocation().translate(-2, -3);
+        loc91 = loc60.translate(-2, -3);
         if (rc.onTheMap(loc91)) {map91 = rc.senseMapInfo(loc91);
             if (map91.isWall()) {
                 passability91 = 1000000;
@@ -2431,7 +2431,7 @@ public class PapaVision extends BaseRobot {
             
         //value95 = 0;
         //dir95 = null;
-        loc95 = rc.getLocation().translate(2, -3);
+        loc95 = loc60.translate(2, -3);
         if (rc.onTheMap(loc95)) {map95 = rc.senseMapInfo(loc95);
             if (map95.isWall()) {
                 passability95 = 1000000;
@@ -2455,7 +2455,7 @@ public class PapaVision extends BaseRobot {
             
         //value16 = 0;
         //dir16 = null;
-        loc16 = rc.getLocation().translate(0, 4);
+        loc16 = loc60.translate(0, 4);
         if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
@@ -2479,7 +2479,7 @@ public class PapaVision extends BaseRobot {
             
         //value56 = 0;
         //dir56 = null;
-        loc56 = rc.getLocation().translate(-4, 0);
+        loc56 = loc60.translate(-4, 0);
         if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
@@ -2503,7 +2503,7 @@ public class PapaVision extends BaseRobot {
             
         //value64 = 0;
         //dir64 = null;
-        loc64 = rc.getLocation().translate(4, 0);
+        loc64 = loc60.translate(4, 0);
         if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
@@ -2527,7 +2527,7 @@ public class PapaVision extends BaseRobot {
             
         //value104 = 0;
         //dir104 = null;
-        loc104 = rc.getLocation().translate(0, -4);
+        loc104 = loc60.translate(0, -4);
         if (rc.onTheMap(loc104)) {map104 = rc.senseMapInfo(loc104);
             if (map104.isWall()) {
                 passability104 = 1000000;
@@ -2551,7 +2551,7 @@ public class PapaVision extends BaseRobot {
             
         //value15 = 0;
         //dir15 = null;
-        loc15 = rc.getLocation().translate(-1, 4);
+        loc15 = loc60.translate(-1, 4);
         if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
             if (map15.isWall()) {
                 passability15 = 1000000;
@@ -2575,7 +2575,7 @@ public class PapaVision extends BaseRobot {
             
         //value17 = 0;
         //dir17 = null;
-        loc17 = rc.getLocation().translate(1, 4);
+        loc17 = loc60.translate(1, 4);
         if (rc.onTheMap(loc17)) {map17 = rc.senseMapInfo(loc17);
             if (map17.isWall()) {
                 passability17 = 1000000;
@@ -2599,7 +2599,7 @@ public class PapaVision extends BaseRobot {
             
         //value45 = 0;
         //dir45 = null;
-        loc45 = rc.getLocation().translate(-4, 1);
+        loc45 = loc60.translate(-4, 1);
         if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
             if (map45.isWall()) {
                 passability45 = 1000000;
@@ -2623,7 +2623,7 @@ public class PapaVision extends BaseRobot {
             
         //value53 = 0;
         //dir53 = null;
-        loc53 = rc.getLocation().translate(4, 1);
+        loc53 = loc60.translate(4, 1);
         if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
             if (map53.isWall()) {
                 passability53 = 1000000;
@@ -2647,7 +2647,7 @@ public class PapaVision extends BaseRobot {
             
         //value67 = 0;
         //dir67 = null;
-        loc67 = rc.getLocation().translate(-4, -1);
+        loc67 = loc60.translate(-4, -1);
         if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
@@ -2671,7 +2671,7 @@ public class PapaVision extends BaseRobot {
             
         //value75 = 0;
         //dir75 = null;
-        loc75 = rc.getLocation().translate(4, -1);
+        loc75 = loc60.translate(4, -1);
         if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
             if (map75.isWall()) {
                 passability75 = 1000000;
@@ -2695,7 +2695,7 @@ public class PapaVision extends BaseRobot {
             
         //value103 = 0;
         //dir103 = null;
-        loc103 = rc.getLocation().translate(-1, -4);
+        loc103 = loc60.translate(-1, -4);
         if (rc.onTheMap(loc103)) {map103 = rc.senseMapInfo(loc103);
             if (map103.isWall()) {
                 passability103 = 1000000;
@@ -2719,7 +2719,7 @@ public class PapaVision extends BaseRobot {
             
         //value105 = 0;
         //dir105 = null;
-        loc105 = rc.getLocation().translate(1, -4);
+        loc105 = loc60.translate(1, -4);
         if (rc.onTheMap(loc105)) {map105 = rc.senseMapInfo(loc105);
             if (map105.isWall()) {
                 passability105 = 1000000;
@@ -2743,7 +2743,7 @@ public class PapaVision extends BaseRobot {
             
         //value24 = 0;
         //dir24 = null;
-        loc24 = rc.getLocation().translate(-3, 3);
+        loc24 = loc60.translate(-3, 3);
         if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
@@ -2767,7 +2767,7 @@ public class PapaVision extends BaseRobot {
             
         //value30 = 0;
         //dir30 = null;
-        loc30 = rc.getLocation().translate(3, 3);
+        loc30 = loc60.translate(3, 3);
         if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
@@ -2791,7 +2791,7 @@ public class PapaVision extends BaseRobot {
             
         //value90 = 0;
         //dir90 = null;
-        loc90 = rc.getLocation().translate(-3, -3);
+        loc90 = loc60.translate(-3, -3);
         if (rc.onTheMap(loc90)) {map90 = rc.senseMapInfo(loc90);
             if (map90.isWall()) {
                 passability90 = 1000000;
@@ -2815,7 +2815,7 @@ public class PapaVision extends BaseRobot {
             
         //value96 = 0;
         //dir96 = null;
-        loc96 = rc.getLocation().translate(3, -3);
+        loc96 = loc60.translate(3, -3);
         if (rc.onTheMap(loc96)) {map96 = rc.senseMapInfo(loc96);
             if (map96.isWall()) {
                 passability96 = 1000000;
@@ -2839,7 +2839,7 @@ public class PapaVision extends BaseRobot {
             
         //value14 = 0;
         //dir14 = null;
-        loc14 = rc.getLocation().translate(-2, 4);
+        loc14 = loc60.translate(-2, 4);
         if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
             if (map14.isWall()) {
                 passability14 = 1000000;
@@ -2863,7 +2863,7 @@ public class PapaVision extends BaseRobot {
             
         //value18 = 0;
         //dir18 = null;
-        loc18 = rc.getLocation().translate(2, 4);
+        loc18 = loc60.translate(2, 4);
         if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
             if (map18.isWall()) {
                 passability18 = 1000000;
@@ -2887,7 +2887,7 @@ public class PapaVision extends BaseRobot {
             
         //value34 = 0;
         //dir34 = null;
-        loc34 = rc.getLocation().translate(-4, 2);
+        loc34 = loc60.translate(-4, 2);
         if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
             if (map34.isWall()) {
                 passability34 = 1000000;
@@ -2911,7 +2911,7 @@ public class PapaVision extends BaseRobot {
             
         //value42 = 0;
         //dir42 = null;
-        loc42 = rc.getLocation().translate(4, 2);
+        loc42 = loc60.translate(4, 2);
         if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
@@ -2935,7 +2935,7 @@ public class PapaVision extends BaseRobot {
             
         //value78 = 0;
         //dir78 = null;
-        loc78 = rc.getLocation().translate(-4, -2);
+        loc78 = loc60.translate(-4, -2);
         if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
             if (map78.isWall()) {
                 passability78 = 1000000;
@@ -2959,7 +2959,7 @@ public class PapaVision extends BaseRobot {
             
         //value86 = 0;
         //dir86 = null;
-        loc86 = rc.getLocation().translate(4, -2);
+        loc86 = loc60.translate(4, -2);
         if (rc.onTheMap(loc86)) {map86 = rc.senseMapInfo(loc86);
             if (map86.isWall()) {
                 passability86 = 1000000;
@@ -2983,7 +2983,7 @@ public class PapaVision extends BaseRobot {
             
         //value102 = 0;
         //dir102 = null;
-        loc102 = rc.getLocation().translate(-2, -4);
+        loc102 = loc60.translate(-2, -4);
         if (rc.onTheMap(loc102)) {map102 = rc.senseMapInfo(loc102);
             if (map102.isWall()) {
                 passability102 = 1000000;
@@ -3007,7 +3007,7 @@ public class PapaVision extends BaseRobot {
             
         //value106 = 0;
         //dir106 = null;
-        loc106 = rc.getLocation().translate(2, -4);
+        loc106 = loc60.translate(2, -4);
         if (rc.onTheMap(loc106)) {map106 = rc.senseMapInfo(loc106);
             if (map106.isWall()) {
                 passability106 = 1000000;
@@ -3031,7 +3031,7 @@ public class PapaVision extends BaseRobot {
             
         //value5 = 0;
         //dir5 = null;
-        loc5 = rc.getLocation().translate(0, 5);
+        loc5 = loc60.translate(0, 5);
         if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
             if (map5.isWall()) {
                 passability5 = 1000000;
@@ -3055,7 +3055,7 @@ public class PapaVision extends BaseRobot {
             
         //value13 = 0;
         //dir13 = null;
-        loc13 = rc.getLocation().translate(-3, 4);
+        loc13 = loc60.translate(-3, 4);
         if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
@@ -3079,7 +3079,7 @@ public class PapaVision extends BaseRobot {
             
         //value19 = 0;
         //dir19 = null;
-        loc19 = rc.getLocation().translate(3, 4);
+        loc19 = loc60.translate(3, 4);
         if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
             if (map19.isWall()) {
                 passability19 = 1000000;
@@ -3103,7 +3103,7 @@ public class PapaVision extends BaseRobot {
             
         //value23 = 0;
         //dir23 = null;
-        loc23 = rc.getLocation().translate(-4, 3);
+        loc23 = loc60.translate(-4, 3);
         if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
             if (map23.isWall()) {
                 passability23 = 1000000;
@@ -3127,7 +3127,7 @@ public class PapaVision extends BaseRobot {
             
         //value31 = 0;
         //dir31 = null;
-        loc31 = rc.getLocation().translate(4, 3);
+        loc31 = loc60.translate(4, 3);
         if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
@@ -3151,7 +3151,7 @@ public class PapaVision extends BaseRobot {
             
         //value55 = 0;
         //dir55 = null;
-        loc55 = rc.getLocation().translate(-5, 0);
+        loc55 = loc60.translate(-5, 0);
         if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
             if (map55.isWall()) {
                 passability55 = 1000000;
@@ -3175,7 +3175,7 @@ public class PapaVision extends BaseRobot {
             
         //value65 = 0;
         //dir65 = null;
-        loc65 = rc.getLocation().translate(5, 0);
+        loc65 = loc60.translate(5, 0);
         if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
             if (map65.isWall()) {
                 passability65 = 1000000;
@@ -3199,7 +3199,7 @@ public class PapaVision extends BaseRobot {
             
         //value89 = 0;
         //dir89 = null;
-        loc89 = rc.getLocation().translate(-4, -3);
+        loc89 = loc60.translate(-4, -3);
         if (rc.onTheMap(loc89)) {map89 = rc.senseMapInfo(loc89);
             if (map89.isWall()) {
                 passability89 = 1000000;
@@ -3223,7 +3223,7 @@ public class PapaVision extends BaseRobot {
             
         //value97 = 0;
         //dir97 = null;
-        loc97 = rc.getLocation().translate(4, -3);
+        loc97 = loc60.translate(4, -3);
         if (rc.onTheMap(loc97)) {map97 = rc.senseMapInfo(loc97);
             if (map97.isWall()) {
                 passability97 = 1000000;
@@ -3247,7 +3247,7 @@ public class PapaVision extends BaseRobot {
             
         //value101 = 0;
         //dir101 = null;
-        loc101 = rc.getLocation().translate(-3, -4);
+        loc101 = loc60.translate(-3, -4);
         if (rc.onTheMap(loc101)) {map101 = rc.senseMapInfo(loc101);
             if (map101.isWall()) {
                 passability101 = 1000000;
@@ -3271,7 +3271,7 @@ public class PapaVision extends BaseRobot {
             
         //value107 = 0;
         //dir107 = null;
-        loc107 = rc.getLocation().translate(3, -4);
+        loc107 = loc60.translate(3, -4);
         if (rc.onTheMap(loc107)) {map107 = rc.senseMapInfo(loc107);
             if (map107.isWall()) {
                 passability107 = 1000000;
@@ -3295,7 +3295,7 @@ public class PapaVision extends BaseRobot {
             
         //value115 = 0;
         //dir115 = null;
-        loc115 = rc.getLocation().translate(0, -5);
+        loc115 = loc60.translate(0, -5);
         if (rc.onTheMap(loc115)) {map115 = rc.senseMapInfo(loc115);
             if (map115.isWall()) {
                 passability115 = 1000000;
