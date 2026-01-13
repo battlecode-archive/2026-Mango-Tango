@@ -65,6 +65,12 @@ SCHEMA = {
             'loc': 12, # ver, hor, rot
         }
     },
+    'buildbot': {
+        'slots': 1,
+        'bits': {
+            'loc': 12,
+        },
+    },
     'symmetry': {
         'slots': 1,
         'bits': {
@@ -77,12 +83,6 @@ SCHEMA = {
             'enemyRush': 1,
         },
     },
-    'lowHP': {
-        'slots': 1,
-        'bits': {
-            'LowHP': 1,
-        },
-    }
 }
 
 def build_comms_model(SCHEMA):

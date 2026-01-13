@@ -58,7 +58,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         {%- endfor %}
 
         // Read local vision
-        {% macro updateLoc(key, value, visibleCone)%}
+        {% macro updateLoc(key, value, visibleCone, nearCat)%}
         //{{ value.value_var }} = 0;
         //{{ value.dir_var }} = null;
         {{ value.loc_var }} = {{ getLocation(0,0).loc_var }}.translate({{ key[0] }}, {{ key[1] }});
@@ -70,18 +70,45 @@ public class {{ robotName }}Vision extends BaseRobot {
                 localWall{{ VISION_WIDTH - value.y-1 }} |= (1 << {{ VISION_WIDTH - value.x - 1 }});
                 //isDirt{{ value.id }} = 0;
             } else if ({{ value.map_var }}.isDirt()) {
-                //passability{{ value.id }} = {{ infty }};
+                {% if nearCat %}
+                int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
+                if (d2 <= 20) {
+                    passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
+                } else {
+                    passability{{ value.id }} = 1;
+                }
+                
+                {% else %}
                 passability{{ value.id }} = 1;
-                //passability{{ value.id }} = 0;
-                //isDirt{{ value.id }} = 1;
+                {% endif %}
             } else {
+                {% if nearCat %}
+                int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
+                if (d2 <= 20) {
+                    passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
+                } else {
+                    passability{{ value.id }} = 0;
+                }
+                
+                {% else %}
                 passability{{ value.id }} = 0;
-                //isDirt{{ value.id }} = 0;
+                {% endif %}
             }
             {%- else %}
             if (isWall({{ value.loc_var }})) passability{{ value.id }} = {{ infty }};
-            else if(isSeen({{ value.loc_var }})) passability{{ value.id }} = 0;
-            else passability{{ value.id }} = {{ infty }};
+            else if(isSeen({{ value.loc_var }})) {
+                {% if nearCat %}
+                int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
+                if (d2 <= 20) {
+                    passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
+                } else {
+                    passability{{ value.id }} = 0;
+                }
+                
+                {% else %}
+                passability{{ value.id }} = 0;
+                {% endif %}
+            } else passability{{ value.id }} = {{ infty }};
             {% endif %}
         } else {
             {{ value.map_var }} = null;
@@ -127,7 +154,7 @@ public class {{ robotName }}Vision extends BaseRobot {
             }
         {%- else %}
             {%- for key, value in visible25.items() %}
-            {{ updateLoc(key,value, visible25) }}
+            {{ updateLoc(key,value, visible25, false) }}
             {% endfor %}
         {% endif %}
 
@@ -148,9 +175,15 @@ public class {{ robotName }}Vision extends BaseRobot {
     // Function is too large unless we split it up
     {%- for d in range(8) %}
     private static void updateGlobalVision{{ shortDirections[d] }}() throws GameActionException {
+        if (CatManager.nearestCatPart != null) {
         {%- for key, value in visible.items() %}
-            {{ updateLoc(key, value, visibleCones[d]) }}
+            {{ updateLoc(key, value, visibleCones[d], true) }}
         {%- endfor %}
+        } else {
+        {%- for key, value in visible.items() %}
+            {{ updateLoc(key, value, visibleCones[d], false) }}
+        {%- endfor %}
+        }
     }
     {% endfor %}
     {% endif %}
@@ -159,33 +192,65 @@ public class {{ robotName }}Vision extends BaseRobot {
     // TODO: Can be optimized for when we are looking NORTH or SOUTH
     private static void updateGlobalVisionLo(int topY) {
         int shift = {{ 60 - 1 - QUAD_SIZE }} - rc.getLocation().x;
-        switch(topY) {
-            {% for ny in range(0, 31)%}
-            case {{ ny }}:
-            {%- for dy in range(VISION_WIDTH) %}
-                {%- if (60 - ny - 1 + dy < 60) %} {# Ensures we only add stuff inside the map #}
-                seen{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
-                wall{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
-                {%- endif %}
-            {%- endfor%}
-            break;
-            {% endfor %}
+        if(shift >= 0) { // Splitting outside the loop saves about ~40 bytecode but doubles the length
+            switch(topY) {
+                {% for ny in range(0, 31)%}
+                case {{ ny }}:
+                {%- for dy in range(VISION_WIDTH) %}
+                    {%- if (60 - ny - 1 + dy < 60) %} {# Ensures we only add stuff inside the map #}
+                    seen{{ 60 - ny - 1 + dy}} |= localSeen{{ dy }} << shift;
+                    wall{{ 60 - ny - 1 + dy}} |= localWall{{ dy }} << shift;
+                    {%- endif %}
+                {%- endfor%}
+                break;
+                {% endfor %}
+            }
+        } else {
+            shift = -shift;
+            switch(topY) {
+                {% for ny in range(0, 31)%}
+                case {{ ny }}:
+                {%- for dy in range(VISION_WIDTH) %}
+                    {%- if (60 - ny - 1 + dy < 60) %} {# Ensures we only add stuff inside the map #}
+                    seen{{ 60 - ny - 1 + dy}} |= localSeen{{ dy }} >>> shift;
+                    wall{{ 60 - ny - 1 + dy}} |= localWall{{ dy }} >>> shift;
+                    {%- endif %}
+                {%- endfor%}
+                break;
+                {% endfor %}
+            }
         }
     }
 
     private static void updateGlobalVisionHi(int topY) {
         int shift = {{ 60 - 1 - QUAD_SIZE }} - rc.getLocation().x;
-        switch(topY) {
-            {% for ny in range(31, 60 + QUAD_SIZE)%}
-            case {{ ny }}:
-            {%- for dy in range(VISION_WIDTH) %}
-                {%- if (60 - ny - 1 + dy >= 0) %} {# Ensures we only add stuff inside the map #}
-                seen{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localSeen{{ dy }} << shift : localSeen{{ dy }} >>> -shift;
-                wall{{ 60 - ny - 1 + dy}} |= (shift >= 0) ? localWall{{ dy }} << shift : localWall{{ dy }} >>> -shift;
-                {%- endif %}
-            {%- endfor%}
-            break;
-            {% endfor %}
+        if(shift >= 0) { // Splitting outside the loop saves about ~40 bytecode but doubles the length
+            switch(topY) {
+                {% for ny in range(31, 60 + QUAD_SIZE)%}
+                case {{ ny }}:
+                {%- for dy in range(VISION_WIDTH) %}
+                    {%- if (60 - ny - 1 + dy >= 0) %} {# Ensures we only add stuff inside the map #}
+                    seen{{ 60 - ny - 1 + dy}} |= localSeen{{ dy }} << shift;
+                    wall{{ 60 - ny - 1 + dy}} |= localWall{{ dy }} << shift;
+                    {%- endif %}
+                {%- endfor%}
+                break;
+                {% endfor %}
+            }
+        } else {
+            shift = -shift;
+            switch(topY) {
+                {% for ny in range(31, 60 + QUAD_SIZE)%}
+                case {{ ny }}:
+                {%- for dy in range(VISION_WIDTH) %}
+                    {%- if (60 - ny - 1 + dy >= 0) %} {# Ensures we only add stuff inside the map #}
+                    seen{{ 60 - ny - 1 + dy}} |= localSeen{{ dy }} >>> shift;
+                    wall{{ 60 - ny - 1 + dy}} |= localWall{{ dy }} >>> shift;
+                    {%- endif %}
+                {%- endfor%}
+                break;
+                {% endfor %}
+            }
         }
     }
 

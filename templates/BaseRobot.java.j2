@@ -76,7 +76,7 @@ public class BaseRobot {
         
         if(rc.canAttack(loc)) {
             int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
-            if (cheeseSqrt > 0 && cheeseSqrt <= Constants.ONE_SHOT_THRESHOLD_SQRT) {
+            if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt <= Constants.ONE_SHOT_THRESHOLD_SQRT) {
                 rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
             } else {
                 rc.attack(loc, Globals.avgCheeseFlow > 0 ? Constants.SPONSOR_ATTACK_DURING_STABILITY : 0);

@@ -1373,6 +1373,10 @@ public class BabyPathing extends BaseRobot {
         }
         if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
         
+
+        // TODO: This fixes a bug in the engine, remove after bugfix
+        if(rc.canSenseRobotAtLocation(loc)) return;
+
         rc.move(dir);
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();

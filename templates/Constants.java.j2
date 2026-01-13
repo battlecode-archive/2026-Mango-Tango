@@ -17,4 +17,6 @@ public class Constants {
     public static final int SPONSOR_ATTACK_DURING_STABILITY = 5; // ceil(sqrt(5))=3
     
     public static final int NEW_RAT_KING_HEALTH = 300;
+
+    public static final int CAT_BFS_PENALTY = 1;
 }

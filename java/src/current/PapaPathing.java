@@ -1392,6 +1392,10 @@ public class PapaPathing extends BaseRobot {
             return;
         }
         
+
+        // TODO: This fixes a bug in the engine, remove after bugfix
+        if(rc.canSenseRobotAtLocation(loc)) return;
+
         rc.move(dir);
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();

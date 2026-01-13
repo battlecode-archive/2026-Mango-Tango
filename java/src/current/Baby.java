@@ -13,6 +13,7 @@ public class Baby extends BaseRobot {
 
     public static boolean gettingRushed = false;
     public static boolean kingLowHP = false;
+    public static MapLocation upgradeLoc = null;
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
@@ -85,6 +86,10 @@ Debug.addBytecodeMeasure(" Attack2 ");
             tryBlockCatFromKing();
             tryBaitCat();
 
+            CatManager.tryAttackKitty();
+
+            tryBoostAlly();
+
             endTurn();
 
             
@@ -98,6 +103,12 @@ Debug.addBytecodeMeasure(" Attack2 ");
 
     static public void startTurn() throws GameActionException {
         pullComms();
+
+        CatManager.update(); // Need to have this before Vision because dist BFS is weighted with cat distance
+        
+
+Debug.addBytecodeMeasure(" Cat ");
+
         BabyVision.updateVision();
         
 
@@ -108,11 +119,6 @@ Debug.addBytecodeMeasure("Update Vision ");
 
 Debug.addBytecodeMeasure(" BFS ");
 
-
-        CatManager.update();
-        
-
-Debug.addBytecodeMeasure(" Cat ");
 
         EnemyTracker.update();
         
@@ -252,6 +258,34 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
     }
 
+    public static void tryBoostAlly() throws GameActionException {
+        if (!rc.isActionReady() && enemies.length > 0) return;
+
+        for (RobotInfo ally : rc.senseNearbyRobots(2, team)) {
+            if (ally.getID() == rc.getID()) {
+                System.out.println("Self");
+                continue;
+            } // skip self
+
+            if (!rc.canCarryRat(ally.getLocation())) continue;
+
+            Direction allyDir = ally.getDirection();
+            MapLocation dropLoc = rc.getLocation().add(allyDir);
+
+            if (BabyVision.isWall(dropLoc)) continue; // can't drop in that direction
+
+            // Pick up the ally
+            rc.carryRat(ally.getLocation());
+
+            break;
+        }
+        RobotInfo carry = rc.getCarrying();
+        if(carry == null || carry.getTeam() == opponent) return; 
+        if(rc.canDropRat(carry.getDirection())) rc.dropRat(carry.getDirection());
+    }
+
+    
+
     public static void tryRatNap() throws GameActionException {
         //if (!rc.isActionReady()) return;
         //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
@@ -278,6 +312,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
 
+        if(upgradeLoc != null) return upgradeLoc;
         // TODO: maybe some hysteresis 
         //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
         
@@ -286,15 +321,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static boolean tryUpgrade() throws GameActionException {
-        if (!kingLowHP) return false;
+        if (upgradeLoc == null) return false;
+
         if(rc.canBecomeRatKing()) {
             rc.becomeRatKing();
             return true;
-        } else {
-            if (allies.length >= 3 && rc.getAllCheese() > GameConstants.RAT_KING_UPGRADE_CHEESE_COST) {
-                BabyPathing.pathTo(nearestAlly);
-            }
         }
+        BabyPathing.pathTo(upgradeLoc);
         return false;
     }
 
@@ -303,6 +336,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         nearestRatKing = Utils.intToLoc(Comms.readRatkingLoc(0)); // TODO: if we decide to have more than one ratking, take the nearest
 
         gettingRushed = Comms.readRushedEnemyrush() > 0 ? true : false;
-        kingLowHP = Comms.readLowhpLowhp() > 0 ? true : false;
+
+        int readUpgradeLoc = Comms.readBuildbotLoc();
+        upgradeLoc = readUpgradeLoc == 0 ? null : Utils.intToLoc(readUpgradeLoc);
     }
 }

@@ -1,0 +1,83 @@
+package sprint1;
+import battlecode.common.*;
+
+public class Utils extends BaseRobot {
+
+    public static final Direction[] moveableDirections = { Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH, Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST };
+
+    static MapLocation intToLoc(int val) {
+        if (val == 0) {
+            return null;
+        }
+        val -= 1;
+        return new MapLocation(val / 64, val % 64);
+    }
+
+    static int locToInt(MapLocation loc) {
+        if (loc == null)
+            return 0;
+        return loc.x * 64 + loc.y + 1;
+    }
+
+    public static MapLocation nearestCorner(MapLocation loc) {
+        return new MapLocation(
+            (loc.x < mapW / 2) ? 0 : mapW - 1,
+            (loc.y < mapH / 2) ? 0 : mapH - 1
+        );
+    }
+
+    /*
+        Takes in the bottom left corner of a cat and
+        returns an attackable square of a cat
+    */
+    public static MapLocation getAttackableCatPart(MapLocation cat) {
+
+        if (rc.canAttack(cat)) return cat;
+        cat = cat.translate(0,1);
+        if (rc.canAttack(cat)) return cat;
+        cat = cat.translate(1, 0);
+        if (rc.canAttack(cat)) return cat;
+        cat = cat.translate(0, -1);
+        if (rc.canAttack(cat)) return cat;
+
+        return null;
+    }
+
+    /*
+        Returns the part of the king which is the closest 
+    */
+    public static MapLocation getNearestKingPart(MapLocation king) {
+        return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, rc.getLocation().x)), 
+        Math.min(king.y + 1, Math.max(king.y-1, rc.getLocation().y)));
+    }
+
+    /*
+        Returns a senseable corner of the king
+        Used for finding attackable part 
+    */
+    public static MapLocation getAttackableKingPart(MapLocation king) {
+
+        MapLocation loc;
+        loc = king.translate(1, 1);
+        if (rc.canAttack(loc)) return loc;
+        loc = king.translate(1, -1);
+        if (rc.canAttack(loc)) return loc;
+        loc = king.translate(-1, 1);
+        if (rc.canAttack(loc)) return loc;
+        loc = king.translate(-1, -1);
+        if (rc.canAttack(loc)) return loc;
+
+        return null;
+    }
+
+    public static MapLocation getNearestKingPart(MapLocation king, MapLocation other) {
+        return new MapLocation(Math.min(king.x + 1, Math.max(king.x-1, other.x)), 
+        Math.min(king.y + 1, Math.max(king.y-1, other.y)));
+    }
+
+    // Checks whole circle on dir = CENTER https://github.com/battlecode/battlecode26/blob/f399f52d83a8056ea40b630658f5bd3936c013e0/engine/src/main/battlecode/common/MapLocation.java#L138
+    public static boolean canBabySee(MapLocation baby, Direction dir, MapLocation loc) {
+        return baby.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90);
+    }
+
+}

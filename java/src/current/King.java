@@ -14,7 +14,6 @@ public class King extends BaseRobot {
         if(rc.getRoundNum() == 0) ratkingID = 0;
 
         corner = Utils.nearestCorner(rc.getLocation());
-
     }
 
     static public void loop() throws GameActionException {
@@ -28,6 +27,8 @@ public class King extends BaseRobot {
             
             initTurn();
             startTurn();
+
+            trySpawn();
             
             tryAttackEnemy();
             tryPlaceRatTrap();
@@ -66,7 +67,7 @@ Debug.addBytecodeMeasure("BFS");
             }
 
 
-            trySpawn();
+            
 
 
             
@@ -109,13 +110,15 @@ Debug.addBytecodeMeasure("EnemyTracker");
         else Comms.writeRushedEnemyrush(0);
 
 
-        if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
-            Comms.writeLowhpLowhp(1);
+        if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH && CheeseMineTracker.nearestMine != null) {
+            Comms.writeBuildbotLoc(Utils.locToInt(CheeseMineTracker.nearestMine));
         } else {
-            Comms.writeLowhpLowhp(0);
+            Comms.writeBuildbotLoc(0);
         }
 
-        if(rc.getHealth() < Constants.NEW_RAT_KING_HEALTH && Comms.readLowhpLowhp() == 0) rc.disintegrate();
+
+        // Nuking
+        //if(rc.getHealth() < Constants.NEW_RAT_KING_HEALTH && Comms.readLowhpLowhp() == 0) rc.disintegrate();
         
 
         Comms.push();
@@ -236,6 +239,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
     public static MapLocation getTarget() throws GameActionException {
 
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
+        if (CheeseMineTracker.nearestMine != null) return CheeseMineTracker.nearestMine;
         // No target, return explore target
         return Explore.getExploreTarget();
     }

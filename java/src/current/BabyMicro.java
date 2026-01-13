@@ -19,6 +19,7 @@ public class BabyMicro extends BaseRobot {
         // If any enemy is within attacking range
         for (RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();
+            if (BabyVision.getBFSValue(loc) >= 1000000) continue;
             //if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
             if(enemy.getType() == UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(loc)) <= 8) {
                 Debug.debugStr.append("KingMicro ");
@@ -30,11 +31,15 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
+
+        // Micro won't enable on cats because we BFS around it
+        
         if (CatManager.nearestCat != null 
-        && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 20) {
+        && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8) {
             Debug.debugStr.append("CatMicro ");
             return true;
         }
+        
 
         /*if (CatManager.nearestCat != null 
         && (CatManager.canCatSee(CatManager.nearestCat, rc.getLocation()))) {
@@ -86,8 +91,9 @@ public class BabyMicro extends BaseRobot {
         }
 
         for(RobotInfo enemy : enemies) {
-            unit = enemy;
             unitLoc = enemy.getLocation();
+            if (BabyVision.getBFSValue(unitLoc) >= 1000000) continue;
+            unit = enemy;
             if(enemy.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 microInfos[0].updateEnemyKing();
@@ -174,23 +180,35 @@ public class BabyMicro extends BaseRobot {
     }
 
     private static void tryThrowRat() throws GameActionException {
-        if(!rc.canThrowRat()) return;
-
+        if(rc.getCarrying() == null || !rc.canThrowRat()) return;
+        if(rc.getCarrying().getTeam() == team) return; 
+        boolean possible = false;
         
 
         Direction dir = rc.getDirection();
-        MapLocation throwDest = rc.getLocation().add(dir).add(dir);
-        if(rc.canSenseLocation(throwDest)) {
-            if(rc.canSenseRobotAtLocation(throwDest)) {
-                if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
-                    rc.throwRat();
-                    return;
+        MapLocation throwDest = rc.getLocation().add(dir);
+        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+            throwDest = throwDest.add(dir);
+            if(rc.canSenseLocation(throwDest)) {
+                if(rc.canSenseRobotAtLocation(throwDest)) {
+                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                    }
+                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                } else {
+                    possible = true;
                 }
+            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
+                System.out.println("Throwing against wall!");
+                rc.turn(dir);
+                rc.throwRat();
+                return;
             }
-        } else if(rc.onTheMap(rc.getLocation().add(dir))) { // we need to make sure that it has a place to be thrown
-            System.out.println("Throwing against wall!");
-            rc.throwRat();
-            return;
         }
 
         if(!rc.canTurn()) return;
@@ -207,6 +225,10 @@ public class BabyMicro extends BaseRobot {
                         rc.throwRat();
                         return;
                     }
+                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
                 }
             } else if(rc.onTheMap(rc.getLocation().add(dir))) {
                 System.out.println("Throwing against wall!");
@@ -230,6 +252,10 @@ public class BabyMicro extends BaseRobot {
                         rc.throwRat();
                         return;
                     }
+                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
                 }
             } else if(rc.onTheMap(rc.getLocation().add(dir))) {
                 System.out.println("Throwing against wall!");
@@ -240,7 +266,8 @@ public class BabyMicro extends BaseRobot {
         }
 
         
-        
+
+        if(rc.canThrowRat() && possible) rc.throwRat();
     }
 
     
@@ -250,7 +277,7 @@ public class BabyMicro extends BaseRobot {
     static class MicroInfo {
         int inCatVision = 0;
         int closestCatDist = 999;
-
+        boolean canAttackCat = false;
 
         int inBabiesVision = 0;
         int canAttack = 0;
@@ -292,6 +319,7 @@ public class BabyMicro extends BaseRobot {
             if (CatManager.canCatSee(unit, loc)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if(d < closestCatDist && d <= 20) closestCatDist = d;
+            if(d <= 2) canAttackCat = true;
         }
 
         void updateEnemyBaby() throws GameActionException {
@@ -348,13 +376,12 @@ public class BabyMicro extends BaseRobot {
 
 
         boolean isBetterThan(MicroInfo M) {
-            if (!canReach) return false;
-            if (!M.canReach) return true;
+            if (canReach != M.canReach) return canReach ? true : false;;
 
-            if (inCatVision > M.inCatVision) return false;
-            if (inCatVision < M.inCatVision) return true;
-            if (inCatVision > 0 && closestCatDist > M.closestCatDist) return true;
-            if (inCatVision > 0 && closestCatDist < M.closestCatDist) return false;
+            if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+            if (canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
+
+            if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
 
             switch(state) {
                 case STATE_OFFENSIVE:

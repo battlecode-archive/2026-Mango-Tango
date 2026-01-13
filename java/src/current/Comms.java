@@ -379,43 +379,43 @@ public class Comms extends BaseRobot {
     
     
         
+    public static int readBuildbotLoc() throws GameActionException {
+        return ((buf14 >>> 4)) | ((buf15 & 63) << 6);
+    }
+        
+    public static void writeBuildbotLoc(int value) throws GameActionException {
+        
+        Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on buildbot.loc");
+        
+        buf14 = (buf14 & 15) | ((value << 4) & 1023);buf15 = (buf15 & 960) | ((value >> 6) & 1023);dirty14 = true;dirty15 = true;
+    }
+    
+    
+    
+        
     public static int readSymmetrySym() throws GameActionException {
-        return (buf14 >>> 4) & 7;
+        return (buf15 >>> 6) & 7;
     }
         
     public static void writeSymmetrySym(int value) throws GameActionException {
         
         Debug.assertThat((0<= value) && (value <= 7), "Writing more than allowed on symmetry.sym");
         
-        buf14 = (buf14 & 911) | (value << 4);dirty14 = true;
+        buf15 = (buf15 & 575) | (value << 6);dirty15 = true;
     }
     
     
     
         
     public static int readRushedEnemyrush() throws GameActionException {
-        return (buf14 >>> 7) & 1;
+        return (buf15 >>> 9) & 1;
     }
         
     public static void writeRushedEnemyrush(int value) throws GameActionException {
         
         Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on rushed.enemyRush");
         
-        buf14 = (buf14 & 895) | (value << 7);dirty14 = true;
-    }
-    
-    
-    
-        
-    public static int readLowhpLowhp() throws GameActionException {
-        return (buf14 >>> 8) & 1;
-    }
-        
-    public static void writeLowhpLowhp(int value) throws GameActionException {
-        
-        Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on lowHP.LowHP");
-        
-        buf14 = (buf14 & 767) | (value << 8);dirty14 = true;
+        buf15 = (buf15 & 511) | (value << 9);dirty15 = true;
     }
     
     
