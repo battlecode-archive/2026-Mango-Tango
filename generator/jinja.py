@@ -56,13 +56,13 @@ SCHEMA = {
     'ratking': {
         'slots': 2,
         'bits': {
-            'loc': 12, # ver, hor, rot
+            'loc': 12,
         }
     },
     'enemyking': {
         'slots': 2,
         'bits': {
-            'loc': 12, # ver, hor, rot
+            'loc': 12,
         }
     },
     'buildbot': {
@@ -84,6 +84,47 @@ SCHEMA = {
         },
     },
 }
+
+SQUEAK_SCHEMA = {
+    'baitcat': {
+        'bits': 0
+    },
+    'enemyking': {
+        'bits': 12
+    }
+}
+
+def build_squeak_comms_model(schema):
+    model = []
+
+    packet_index = 0 # Tracks which packet we are on
+
+    # Count how many packets we have
+    numpackets = 0
+    for datatype, spec in schema.items():
+        numpackets = numpackets + 1
+    print(f"numPackets: {numpackets}")
+
+    allocated_prefix_bits = math.ceil(math.log2(numpackets))
+    prefix_mask = (1 << allocated_prefix_bits) - 1
+    for datatype, spec in schema.items():
+        datatype_bits = spec["bits"]
+
+        assert(allocated_prefix_bits + datatype_bits <= 32)
+        
+        read_expr = []
+
+        model.append({
+            "datatype": datatype,
+            "datatype_bits": datatype_bits,
+            "packet_index": packet_index,
+            "prefix_bits": allocated_prefix_bits,
+            "prefix_mask": prefix_mask,
+            "read_expr": read_expr,
+        })
+        packet_index = packet_index + 1
+
+    return model
 
 def build_comms_model(SCHEMA):
     model = []
@@ -443,6 +484,7 @@ def main():
     # Generate comms model
     commsModel = build_comms_model(SCHEMA)
 
+    squeakComms = build_squeak_comms_model(SQUEAK_SCHEMA)
     
     # Add global utility functions.
     env.globals['len'] = len
@@ -452,6 +494,7 @@ def main():
     env.globals['bitRightShift'] = bitRightShift
     env.globals['intDiv'] = intDiv
     env.globals['commsModel'] = commsModel
+    env.globals['squeakComms'] = squeakComms
     env.globals['getSortedDirs'] = getSortedDirs
     env.globals['oppositeDirection'] = oppositeDirection
     env.globals['deltaDirection'] = deltaDirection

@@ -29,7 +29,7 @@ public class King extends BaseRobot {
             startTurn();
 
             trySpawn();
-            
+
             tryAttackEnemy();
             tryPlaceRatTrap();
             tryBlockCat();
@@ -130,7 +130,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         // If we are king and outnumbered, we use the reserve
         if(Globals.spendableCheese < Globals.ratBuildCost
-            && !(enemies.length > 0 && rc.getAllCheese() > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
+            && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
 
         if(allies.length > 4) return;
 

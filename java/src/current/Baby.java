@@ -262,18 +262,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         if (!rc.isActionReady() && enemies.length > 0) return;
 
         for (RobotInfo ally : rc.senseNearbyRobots(2, team)) {
-            if (ally.getID() == rc.getID()) {
-                System.out.println("Self");
-                continue;
-            } // skip self
-
-            if (!rc.canCarryRat(ally.getLocation())) continue;
+            if (!rc.canCarryRat(ally.getLocation()) || ally.getCarryingRobot() != null) continue;
 
             Direction allyDir = ally.getDirection();
             MapLocation dropLoc = rc.getLocation().add(allyDir);
 
             if (BabyVision.isWall(dropLoc)) continue; // can't drop in that direction
-
+            if(rc.getLocation().distanceSquaredTo(dropLoc) < 3) continue;
             // Pick up the ally
             rc.carryRat(ally.getLocation());
 
@@ -282,6 +277,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         RobotInfo carry = rc.getCarrying();
         if(carry == null || carry.getTeam() == opponent) return; 
         if(rc.canDropRat(carry.getDirection())) rc.dropRat(carry.getDirection());
+
     }
 
     
@@ -303,7 +299,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     public static MapLocation getTarget() throws GameActionException {
 
         if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (gettingRushed && rc.getLocation().distanceSquaredTo(nearestRatKing) < 150) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
-            if(!(cheeseCount >= 150 && rc.getRawCheese() < 200)) {
+            if(!(cheeseCount >= 40 && rc.getRawCheese() < 200)) {
                 Debug.debugStr.append("Returing ");
                 return nearestRatKing;
             } 

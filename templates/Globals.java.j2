@@ -32,6 +32,8 @@ public class Globals extends BaseRobot {
 
         spendableCheese -= Constants.CHEESE_BUFFER;
 
+        if (totalCheese <= Constants.MIN_CHEESE_BUFFER) spendableCheese = 0;
+
         ratBuildCost = rc.getCurrentRatCost();
 
         

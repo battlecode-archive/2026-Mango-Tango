@@ -421,4 +421,36 @@ public class Comms extends BaseRobot {
     
     
 
+    
+    
+    public static int squeakBaitcat() throws GameActionException {
+        return rc.squeak(0);
+    }
+    
+    
+    
+    public static int squeakEnemyking(int val) throws GameActionException {
+        return rc.squeak(1 | (val << 1));
+    }
+    
+    
+
+    public static void readSqueaks() {
+        for(Message msg : rc.readSqueaks) {
+            int message = msg.getBytes();
+            switch(message & 1) {
+                
+                case 0: // Baitcat
+                    
+                    break;
+                
+                case 1: // Enemyking
+                    
+                    commsEnemyking = message >> 1;
+                    
+                    break;
+                
+            }
+        }
+    }
 }

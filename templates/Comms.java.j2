@@ -65,4 +65,30 @@ public class Comms extends BaseRobot {
         {{ write_func(entry) }}
     {% endfor %}
 
+    {% for entry in squeakComms %}
+    {% if entry.datatype_bits != 0 %}
+    public static int squeak{{ entry.datatype|capitalize }}(int val) throws GameActionException {
+        return rc.squeak({{ entry.packet_index }} | (val << {{ entry.prefix_bits}}));
+    }
+    {% else %}
+    public static int squeak{{ entry.datatype|capitalize }}() throws GameActionException {
+        return rc.squeak({{ entry.packet_index }});
+    }
+    {% endif %}
+    {% endfor %}
+
+    public static void readSqueaks() {
+        for(Message msg : rc.readSqueaks) {
+            int message = msg.getBytes();
+            switch(message & {{ squeakComms[0].prefix_mask }}) {
+                {% for entry in squeakComms %}
+                case {{ entry.packet_index }}: // {{ entry.datatype|capitalize }}
+                    {% if entry.datatype_bits != 0 %}
+                    comms{{ entry.datatype|capitalize }} = message >> {{ entry.prefix_bits}};
+                    {% endif%}
+                    break;
+                {% endfor %}
+            }
+        }
+    }
 }

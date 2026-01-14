@@ -79,7 +79,7 @@ public class BaseRobot {
             if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt <= Constants.ONE_SHOT_THRESHOLD_SQRT) {
                 rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
             } else {
-                rc.attack(loc, Globals.avgCheeseFlow > 0 ? Constants.SPONSOR_ATTACK_DURING_STABILITY : 0);
+                rc.attack(loc, (Globals.spendableCheese > Constants.CHEESE_BUFFER && Globals.avgCheeseFlow > 0) ? Constants.SPONSOR_ATTACK_DURING_STABILITY : 0);
             }
         }
     }
@@ -130,7 +130,7 @@ public class BaseRobot {
         cheeseCount = 0;
         if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
         for(MapInfo info : rc.senseNearbyMapInfos()) {
-            if(info.getCheeseAmount() == 0) continue;
+            if(info.getCheeseAmount() <= 0) continue;
             cheeseCount += info.getCheeseAmount();
             int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
             if(dist < bestDist) {
