@@ -8,15 +8,16 @@ public class Globals extends BaseRobot {
     static int lastTotalCheese = GameConstants.CHEESE_SPAWN_AMOUNT;
 
     public static double spendableCheese = 0;
-
+    public static int totalCheese = rc.getAllCheese();
     public static int minNumBabyRats = 0;
     public static int maxNumBabyRats = 0;
     public static int ratBuildCost = GameConstants.BUILD_ROBOT_BASE_COST;
+    public static int ratBuildCostBuffer = ratBuildCost * Constants.RAT_BUILD_BUFFER;
 
     public static boolean ratTrapLimitReached = false;
 
     public static void calculate() throws GameActionException {
-        int totalCheese = rc.getAllCheese();
+        totalCheese = rc.getAllCheese();
         int cheeseChange = totalCheese - lastTotalCheese;
         lastTotalCheese = totalCheese;
         int globalCheese = rc.getGlobalCheese();
@@ -35,11 +36,14 @@ public class Globals extends BaseRobot {
         if (totalCheese <= Constants.MIN_CHEESE_BUFFER) spendableCheese = 0;
 
         ratBuildCost = rc.getCurrentRatCost();
-
+        ratBuildCostBuffer = ratBuildCost * Constants.RAT_BUILD_BUFFER;
         
         minNumBabyRats = GameConstants.NUM_ROBOTS_FOR_COST_INCREASE*((ratBuildCost-GameConstants.BUILD_ROBOT_BASE_COST)/GameConstants.BUILD_ROBOT_COST_INCREASE);
         maxNumBabyRats = minNumBabyRats + GameConstants.NUM_ROBOTS_FOR_COST_INCREASE-1;
         //Debug.debugStr.append("stability " + avgCheeseFlow);
+
+
+
 
         /*
             We test for the rat trap limit

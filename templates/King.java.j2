@@ -6,12 +6,12 @@ import battlecode.common.*;
 public class King extends BaseRobot {
 
     
-    public static int ratkingID;
+    public static int ratkingID = -1;
     public static MapLocation corner;
-
+    
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
-        if(rc.getRoundNum() == 0) ratkingID = 0;
+        if(rc.getRoundNum() == 1) ratkingID = 0;
 
         corner = Utils.nearestCorner(rc.getLocation());
     }
@@ -73,7 +73,8 @@ public class King extends BaseRobot {
 
     static public void startTurn() throws GameActionException {
         Comms.pull();
-
+        computeAllyKingInfo();
+        if(ratkingID==-1) ratkingID = numAliveKings;
 
         CatManager.update();
         {{ debug.addBytecodeMeasure('"Sense"') }}
@@ -86,21 +87,22 @@ public class King extends BaseRobot {
 
     static public void endTurn() throws GameActionException {
         if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
-        Comms.writeRatkingLoc(0, Utils.locToInt(rc.getLocation()));
-        
-        if(enemies.length > 2) Comms.writeRushedEnemyrush(1);
-        else Comms.writeRushedEnemyrush(0);
 
-
-        if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH && CheeseMineTracker.nearestMine != null) {
-            Comms.writeBuildbotLoc(Utils.locToInt(CheeseMineTracker.nearestMine));
+        Comms.writeRatkingLoc(ratkingID, Utils.locToInt(rc.getLocation()));
+        Comms.writeRatkingHeartbeat(ratkingID, 1 + (roundNum % 3));
+        if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
+            Comms.writeRatkingLowhp(ratkingID, 1);
         } else {
-            Comms.writeBuildbotLoc(0);
+            Comms.writeRatkingLowhp(ratkingID, 0);
+        }
+        if(enemies.length > 2) {
+            Comms.writeRatkingRush(ratkingID, 1);
+        } else {
+            Comms.writeRatkingRush(ratkingID, 0);
         }
 
-
-        // Nuking
-        //if(rc.getHealth() < Constants.NEW_RAT_KING_HEALTH && Comms.readLowhpLowhp() == 0) rc.disintegrate();
+        // Nuking king if it seems to be useless
+        if((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) && numAliveKings > 2 && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND && roundNum < Constants.BUILD_KING_ROUND) rc.disintegrate();
         
 
         Comms.push();
@@ -111,10 +113,10 @@ public class King extends BaseRobot {
         if(!rc.isActionReady()) return;
 
         // If we are king and outnumbered, we use the reserve
-        if(Globals.spendableCheese < Globals.ratBuildCost
+        if(Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
 
-        if(allies.length > 4) return;
+        
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
         MapLocation[] locs = new MapLocation[4];

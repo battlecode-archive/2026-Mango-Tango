@@ -14,10 +14,46 @@ public class BaseRobot {
     public static MapLocation nearestCheeseLoc;
     public static int cheeseCount = 0;
 
+    public static MapLocation nearestRatKing;
+    public static int numAliveKings = 0;
+    
+    public static MapLocation kingLoc0 = null;
+    public static boolean isKingAlive0 = false;
+    public static boolean isKingGettingRushed0 = false;
+    public static boolean isKingLowHP0 = false;
+    
+    public static MapLocation kingLoc1 = null;
+    public static boolean isKingAlive1 = false;
+    public static boolean isKingGettingRushed1 = false;
+    public static boolean isKingLowHP1 = false;
+    
+    public static MapLocation kingLoc2 = null;
+    public static boolean isKingAlive2 = false;
+    public static boolean isKingGettingRushed2 = false;
+    public static boolean isKingLowHP2 = false;
+    
+    public static MapLocation kingLoc3 = null;
+    public static boolean isKingAlive3 = false;
+    public static boolean isKingGettingRushed3 = false;
+    public static boolean isKingLowHP3 = false;
+    
+    public static MapLocation kingLoc4 = null;
+    public static boolean isKingAlive4 = false;
+    public static boolean isKingGettingRushed4 = false;
+    public static boolean isKingLowHP4 = false;
+    
+
+
+    public static MapLocation upgradeLoc = null;
+    public static int upgradeLocExpiration = 0;
+
+    public static int bornRound = 0;
+
     public static void init(RobotController rc) {
         BaseRobot.rc = rc;
         mapH = rc.getMapHeight(); mapW = rc.getMapWidth();
         roundNum = rc.getRoundNum();
+        bornRound = roundNum;
         team = rc.getTeam();
         opponent = team.opponent();
         FastMath.init();
@@ -45,6 +81,13 @@ public class BaseRobot {
             if(d < bestDist) {
                 bestDist = d;
                 nearestAlly = r.getLocation();
+            }
+        }
+
+        // Expire upgrade
+        if(upgradeLoc != null) {
+            if(nearestRatKing.distanceSquaredTo(upgradeLoc) <= 5 || (roundNum - upgradeLocExpiration > Constants.UPGRADE_ROUND_EXPIRATION)) {
+                upgradeLoc = null;
             }
         }
     }
@@ -144,5 +187,126 @@ public class BaseRobot {
         if(rc.canPickUpCheese(nearestCheeseLoc)) {
             rc.pickUpCheese(nearestCheeseLoc);
         }
+    }
+
+    public static void computeAllyKingInfo() throws GameActionException {
+        numAliveKings = 0;
+        MapLocation myloc = rc.getLocation();
+        int bestDist = 99999;
+        MapLocation loc;
+        int dist;
+        int heart;
+        
+        heart = Comms.readRatkingHeartbeat(0);
+        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+            numAliveKings++;
+            isKingAlive0 = true;
+            isKingGettingRushed0 = Comms.readRatkingRush(0) > 0 ? true : false;
+            isKingLowHP0 = Comms.readRatkingLowhp(0) > 0 ? true : false;
+
+            kingLoc0 = Utils.intToLoc(Comms.readRatkingLoc(0));
+            if (kingLoc0 != null) {
+                dist = myloc.distanceSquaredTo(kingLoc0);
+                if(dist >= 2 && dist < bestDist || nearestRatKing == null) {
+                    nearestRatKing = kingLoc0;
+                    bestDist = dist;
+                }
+            }
+        } else if(heart != 0) {
+            if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(0, 0); // Mark as dead
+            isKingAlive0 = false;
+        } else {
+            isKingAlive0 = false;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(1);
+        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+            numAliveKings++;
+            isKingAlive1 = true;
+            isKingGettingRushed1 = Comms.readRatkingRush(1) > 0 ? true : false;
+            isKingLowHP1 = Comms.readRatkingLowhp(1) > 0 ? true : false;
+
+            kingLoc1 = Utils.intToLoc(Comms.readRatkingLoc(1));
+            if (kingLoc1 != null) {
+                dist = myloc.distanceSquaredTo(kingLoc1);
+                if(dist >= 2 && dist < bestDist || nearestRatKing == null) {
+                    nearestRatKing = kingLoc1;
+                    bestDist = dist;
+                }
+            }
+        } else if(heart != 0) {
+            if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(1, 0); // Mark as dead
+            isKingAlive1 = false;
+        } else {
+            isKingAlive1 = false;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(2);
+        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+            numAliveKings++;
+            isKingAlive2 = true;
+            isKingGettingRushed2 = Comms.readRatkingRush(2) > 0 ? true : false;
+            isKingLowHP2 = Comms.readRatkingLowhp(2) > 0 ? true : false;
+
+            kingLoc2 = Utils.intToLoc(Comms.readRatkingLoc(2));
+            if (kingLoc2 != null) {
+                dist = myloc.distanceSquaredTo(kingLoc2);
+                if(dist >= 2 && dist < bestDist || nearestRatKing == null) {
+                    nearestRatKing = kingLoc2;
+                    bestDist = dist;
+                }
+            }
+        } else if(heart != 0) {
+            if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(2, 0); // Mark as dead
+            isKingAlive2 = false;
+        } else {
+            isKingAlive2 = false;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(3);
+        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+            numAliveKings++;
+            isKingAlive3 = true;
+            isKingGettingRushed3 = Comms.readRatkingRush(3) > 0 ? true : false;
+            isKingLowHP3 = Comms.readRatkingLowhp(3) > 0 ? true : false;
+
+            kingLoc3 = Utils.intToLoc(Comms.readRatkingLoc(3));
+            if (kingLoc3 != null) {
+                dist = myloc.distanceSquaredTo(kingLoc3);
+                if(dist >= 2 && dist < bestDist || nearestRatKing == null) {
+                    nearestRatKing = kingLoc3;
+                    bestDist = dist;
+                }
+            }
+        } else if(heart != 0) {
+            if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(3, 0); // Mark as dead
+            isKingAlive3 = false;
+        } else {
+            isKingAlive3 = false;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(4);
+        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+            numAliveKings++;
+            isKingAlive4 = true;
+            isKingGettingRushed4 = Comms.readRatkingRush(4) > 0 ? true : false;
+            isKingLowHP4 = Comms.readRatkingLowhp(4) > 0 ? true : false;
+
+            kingLoc4 = Utils.intToLoc(Comms.readRatkingLoc(4));
+            if (kingLoc4 != null) {
+                dist = myloc.distanceSquaredTo(kingLoc4);
+                if(dist >= 2 && dist < bestDist || nearestRatKing == null) {
+                    nearestRatKing = kingLoc4;
+                    bestDist = dist;
+                }
+            }
+        } else if(heart != 0) {
+            if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(4, 0); // Mark as dead
+            isKingAlive4 = false;
+        } else {
+            isKingAlive4 = false;
+        }
+        
+        Debug.debugStr.append(numAliveKings);
     }
 }

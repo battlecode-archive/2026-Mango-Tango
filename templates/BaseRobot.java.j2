@@ -14,10 +14,26 @@ public class BaseRobot {
     public static MapLocation nearestCheeseLoc;
     public static int cheeseCount = 0;
 
+    public static MapLocation nearestRatKing;
+    public static int numAliveKings = 0;
+    {% for id in range(MAX_RAT_KING) %}
+    public static MapLocation kingLoc{{ id }} = null;
+    public static boolean isKingAlive{{ id }} = false;
+    public static boolean isKingGettingRushed{{ id }} = false;
+    public static boolean isKingLowHP{{ id }} = false;
+    {% endfor %}
+
+
+    public static MapLocation upgradeLoc = null;
+    public static int upgradeLocExpiration = 0;
+
+    public static int bornRound = 0;
+
     public static void init(RobotController rc) {
         BaseRobot.rc = rc;
         mapH = rc.getMapHeight(); mapW = rc.getMapWidth();
         roundNum = rc.getRoundNum();
+        bornRound = roundNum;
         team = rc.getTeam();
         opponent = team.opponent();
         FastMath.init();
@@ -45,6 +61,13 @@ public class BaseRobot {
             if(d < bestDist) {
                 bestDist = d;
                 nearestAlly = r.getLocation();
+            }
+        }
+
+        // Expire upgrade
+        if(upgradeLoc != null) {
+            if(nearestRatKing.distanceSquaredTo(upgradeLoc) <= 5 || (roundNum - upgradeLocExpiration > Constants.UPGRADE_ROUND_EXPIRATION)) {
+                upgradeLoc = null;
             }
         }
     }
@@ -144,5 +167,38 @@ public class BaseRobot {
         if(rc.canPickUpCheese(nearestCheeseLoc)) {
             rc.pickUpCheese(nearestCheeseLoc);
         }
+    }
+
+    public static void computeAllyKingInfo() throws GameActionException {
+        numAliveKings = 0;
+        MapLocation myloc = rc.getLocation();
+        int bestDist = 99999;
+        MapLocation loc;
+        int dist;
+        int heart;
+        {% for id in range(MAX_RAT_KING) %}
+        heart = Comms.readRatkingHeartbeat({{ id }});
+        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+            numAliveKings++;
+            isKingAlive{{ id }} = true;
+            isKingGettingRushed{{ id }} = Comms.readRatkingRush({{ id }}) > 0 ? true : false;
+            isKingLowHP{{ id }} = Comms.readRatkingLowhp({{ id }}) > 0 ? true : false;
+
+            kingLoc{{ id }} = Utils.intToLoc(Comms.readRatkingLoc({{ id }}));
+            if (kingLoc{{ id }} != null) {
+                dist = myloc.distanceSquaredTo(kingLoc{{ id }});
+                if(dist >= 2 && dist < bestDist || nearestRatKing == null) {
+                    nearestRatKing = kingLoc{{ id }};
+                    bestDist = dist;
+                }
+            }
+        } else if(heart != 0) {
+            if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat({{ id }}, 0); // Mark as dead
+            isKingAlive{{id}} = false;
+        } else {
+            isKingAlive{{id}} = false;
+        }
+        {% endfor %}
+        Debug.debugStr.append(numAliveKings);
     }
 }

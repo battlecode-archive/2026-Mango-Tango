@@ -132,7 +132,6 @@ public class Comms extends BaseRobot {
     private static boolean dirty63;
     
 
-
     public static void pull() throws GameActionException {
         buf0 = rc.readSharedArray(0);
         buf1 = rc.readSharedArray(1);
@@ -326,7 +325,10 @@ public class Comms extends BaseRobot {
     public static int readRatkingLoc(int idx) throws GameActionException {
         switch (idx) {
         case 0: return ((buf9 >>> 6)) | ((buf10 & 255) << 4);
-        case 1: return ((buf10 >>> 8)) | ((buf11 & 1023) << 2);
+        case 1: return ((buf11 >>> 2)) | ((buf12 & 15) << 8);
+        case 2: return ((buf12 >>> 8)) | ((buf13 & 1023) << 2);
+        case 3: return ((buf14 >>> 4)) | ((buf15 & 63) << 6);
+        case 4: return ((buf16 >>> 0)) | ((buf17 & 3) << 10);
         
             default: Debug.fail("Invalid idx in ratking.loc"); return -1;
         }
@@ -341,7 +343,16 @@ public class Comms extends BaseRobot {
              buf9 = (buf9 & 63) | ((value << 6) & 1023);buf10 = (buf10 & 768) | ((value >> 4) & 1023);dirty9 = true;dirty10 = true;
              break;
         case 1:
-             buf10 = (buf10 & 255) | ((value << 8) & 1023);buf11 = (buf11 & 0) | ((value >> 2) & 1023);dirty10 = true;dirty11 = true;
+             buf11 = (buf11 & 3) | ((value << 2) & 1023);buf12 = (buf12 & 1008) | ((value >> 8) & 1023);dirty11 = true;dirty12 = true;
+             break;
+        case 2:
+             buf12 = (buf12 & 255) | ((value << 8) & 1023);buf13 = (buf13 & 0) | ((value >> 2) & 1023);dirty12 = true;dirty13 = true;
+             break;
+        case 3:
+             buf14 = (buf14 & 15) | ((value << 4) & 1023);buf15 = (buf15 & 960) | ((value >> 6) & 1023);dirty14 = true;dirty15 = true;
+             break;
+        case 4:
+             buf16 = (buf16 & 0) | ((value << 0) & 1023);buf17 = (buf17 & 1020) | ((value >> 10) & 1023);dirty16 = true;dirty17 = true;
              break;
         
             default: Debug.fail("Comms: invalid idx in ratking.loc");
@@ -351,10 +362,130 @@ public class Comms extends BaseRobot {
     
     
         
+    public static int readRatkingHeartbeat(int idx) throws GameActionException {
+        switch (idx) {
+        case 0: return (buf10 >>> 8) & 3;
+        case 1: return (buf12 >>> 4) & 3;
+        case 2: return (buf14 & 3);
+        case 3: return (buf15 >>> 6) & 3;
+        case 4: return (buf17 >>> 2) & 3;
+        
+            default: Debug.fail("Invalid idx in ratking.heartbeat"); return -1;
+        }
+    }
+    
+        
+    public static void writeRatkingHeartbeat(int idx, int value) throws GameActionException {
+        Debug.assertThat((0<= value) && (value <= 3), "Writing more than allowed on ratking.heartbeat");
+        
+        switch (idx) {
+        case 0:
+             buf10 = (buf10 & 255) | (value << 8);dirty10 = true;
+             break;
+        case 1:
+             buf12 = (buf12 & 975) | (value << 4);dirty12 = true;
+             break;
+        case 2:
+             buf14 = (buf14 & 1020) | value;dirty14 = true;
+             break;
+        case 3:
+             buf15 = (buf15 & 831) | (value << 6);dirty15 = true;
+             break;
+        case 4:
+             buf17 = (buf17 & 1011) | (value << 2);dirty17 = true;
+             break;
+        
+            default: Debug.fail("Comms: invalid idx in ratking.heartbeat");
+        }
+    }
+    
+    
+    
+        
+    public static int readRatkingRush(int idx) throws GameActionException {
+        switch (idx) {
+        case 0: return (buf11 & 1);
+        case 1: return (buf12 >>> 6) & 1;
+        case 2: return (buf14 >>> 2) & 1;
+        case 3: return (buf15 >>> 8) & 1;
+        case 4: return (buf17 >>> 4) & 1;
+        
+            default: Debug.fail("Invalid idx in ratking.rush"); return -1;
+        }
+    }
+    
+        
+    public static void writeRatkingRush(int idx, int value) throws GameActionException {
+        Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on ratking.rush");
+        
+        switch (idx) {
+        case 0:
+             buf11 = (buf11 & 1022) | value;dirty11 = true;
+             break;
+        case 1:
+             buf12 = (buf12 & 959) | (value << 6);dirty12 = true;
+             break;
+        case 2:
+             buf14 = (buf14 & 1019) | (value << 2);dirty14 = true;
+             break;
+        case 3:
+             buf15 = (buf15 & 767) | (value << 8);dirty15 = true;
+             break;
+        case 4:
+             buf17 = (buf17 & 1007) | (value << 4);dirty17 = true;
+             break;
+        
+            default: Debug.fail("Comms: invalid idx in ratking.rush");
+        }
+    }
+    
+    
+    
+        
+    public static int readRatkingLowhp(int idx) throws GameActionException {
+        switch (idx) {
+        case 0: return (buf11 >>> 1) & 1;
+        case 1: return (buf12 >>> 7) & 1;
+        case 2: return (buf14 >>> 3) & 1;
+        case 3: return (buf15 >>> 9) & 1;
+        case 4: return (buf17 >>> 5) & 1;
+        
+            default: Debug.fail("Invalid idx in ratking.lowhp"); return -1;
+        }
+    }
+    
+        
+    public static void writeRatkingLowhp(int idx, int value) throws GameActionException {
+        Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on ratking.lowhp");
+        
+        switch (idx) {
+        case 0:
+             buf11 = (buf11 & 1021) | (value << 1);dirty11 = true;
+             break;
+        case 1:
+             buf12 = (buf12 & 895) | (value << 7);dirty12 = true;
+             break;
+        case 2:
+             buf14 = (buf14 & 1015) | (value << 3);dirty14 = true;
+             break;
+        case 3:
+             buf15 = (buf15 & 511) | (value << 9);dirty15 = true;
+             break;
+        case 4:
+             buf17 = (buf17 & 991) | (value << 5);dirty17 = true;
+             break;
+        
+            default: Debug.fail("Comms: invalid idx in ratking.lowhp");
+        }
+    }
+    
+    
+    
+        
     public static int readEnemykingLoc(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return ((buf12 >>> 0)) | ((buf13 & 3) << 10);
-        case 1: return ((buf13 >>> 2)) | ((buf14 & 15) << 8);
+        case 0: return ((buf17 >>> 6)) | ((buf18 & 255) << 4);
+        case 1: return ((buf18 >>> 8)) | ((buf19 & 1023) << 2);
         
             default: Debug.fail("Invalid idx in enemyking.loc"); return -1;
         }
@@ -366,10 +497,10 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf12 = (buf12 & 0) | ((value << 0) & 1023);buf13 = (buf13 & 1020) | ((value >> 10) & 1023);dirty12 = true;dirty13 = true;
+             buf17 = (buf17 & 63) | ((value << 6) & 1023);buf18 = (buf18 & 768) | ((value >> 4) & 1023);dirty17 = true;dirty18 = true;
              break;
         case 1:
-             buf13 = (buf13 & 3) | ((value << 2) & 1023);buf14 = (buf14 & 1008) | ((value >> 8) & 1023);dirty13 = true;dirty14 = true;
+             buf18 = (buf18 & 255) | ((value << 8) & 1023);buf19 = (buf19 & 0) | ((value >> 2) & 1023);dirty18 = true;dirty19 = true;
              break;
         
             default: Debug.fail("Comms: invalid idx in enemyking.loc");
@@ -379,43 +510,15 @@ public class Comms extends BaseRobot {
     
     
         
-    public static int readBuildbotLoc() throws GameActionException {
-        return ((buf14 >>> 4)) | ((buf15 & 63) << 6);
-    }
-        
-    public static void writeBuildbotLoc(int value) throws GameActionException {
-        
-        Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on buildbot.loc");
-        
-        buf14 = (buf14 & 15) | ((value << 4) & 1023);buf15 = (buf15 & 960) | ((value >> 6) & 1023);dirty14 = true;dirty15 = true;
-    }
-    
-    
-    
-        
     public static int readSymmetrySym() throws GameActionException {
-        return (buf15 >>> 6) & 7;
+        return (buf20 & 7);
     }
         
     public static void writeSymmetrySym(int value) throws GameActionException {
         
         Debug.assertThat((0<= value) && (value <= 7), "Writing more than allowed on symmetry.sym");
         
-        buf15 = (buf15 & 575) | (value << 6);dirty15 = true;
-    }
-    
-    
-    
-        
-    public static int readRushedEnemyrush() throws GameActionException {
-        return (buf15 >>> 9) & 1;
-    }
-        
-    public static void writeRushedEnemyrush(int value) throws GameActionException {
-        
-        Debug.assertThat((0<= value) && (value <= 1), "Writing more than allowed on rushed.enemyRush");
-        
-        buf15 = (buf15 & 511) | (value << 9);dirty15 = true;
+        buf20 = (buf20 & 1016) | value;dirty20 = true;
     }
     
     
@@ -423,34 +526,82 @@ public class Comms extends BaseRobot {
 
     
     
-    public static int squeakBaitcat() throws GameActionException {
-        return rc.squeak(0);
+    public static void squeakBaitcat() throws GameActionException {
+        rc.squeak(0);
     }
     
     
     
-    public static int squeakEnemyking(int val) throws GameActionException {
-        return rc.squeak(1 | (val << 1));
+    public static void squeakEnemyking(int val) throws GameActionException {
+        rc.squeak(1 | (val << 2));
+    }
+    
+    
+    
+    public static void squeakBuildking() throws GameActionException {
+        rc.squeak(2);
     }
     
     
 
     public static void readSqueaks() {
-        for(Message msg : rc.readSqueaks) {
+        
+
+        
+        for(Message msg : rc.readSqueaks(roundNum-1)) {
             int message = msg.getBytes();
-            switch(message & 1) {
+            switch(message & 3) {
                 
                 case 0: // Baitcat
+                    
                     
                     break;
                 
                 case 1: // Enemyking
                     
-                    commsEnemyking = message >> 1;
+                    MapLocation loc = Utils.intToLoc(message >> 2);
+                    if(EnemyTracker.nearestEnemyKing == null 
+                        || rc.getLocation().isWithinDistanceSquared(loc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = loc;
+                    
+                    break;
+                
+                case 2: // Buildking
+                    
+                    upgradeLoc = msg.getSource();
+                    upgradeLocExpiration = roundNum-1;
                     
                     break;
                 
             }
         }
+        
+        
+        for(Message msg : rc.readSqueaks(roundNum)) {
+            int message = msg.getBytes();
+            switch(message & 3) {
+                
+                case 0: // Baitcat
+                    
+                    
+                    break;
+                
+                case 1: // Enemyking
+                    
+                    MapLocation loc = Utils.intToLoc(message >> 2);
+                    if(EnemyTracker.nearestEnemyKing == null 
+                        || rc.getLocation().isWithinDistanceSquared(loc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = loc;
+                    
+                    break;
+                
+                case 2: // Buildking
+                    
+                    upgradeLoc = msg.getSource();
+                    upgradeLocExpiration = roundNum;
+                    
+                    break;
+                
+            }
+        }
+        
     }
 }

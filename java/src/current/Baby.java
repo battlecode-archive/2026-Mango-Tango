@@ -5,15 +5,12 @@ import battlecode.common.*;
 
 public class Baby extends BaseRobot {
 
-    public static MapLocation nearestRatKing;
+    
     
     public static boolean returningHome = false;
     public static MapLocation target;
     static boolean justSpawned = true;
-
-    public static boolean gettingRushed = false;
-    public static boolean kingLowHP = false;
-    public static MapLocation upgradeLoc = null;
+    
 
     static public void init(RobotController rc) {
         BaseRobot.init(rc);
@@ -70,7 +67,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
 
             if(!micro) {
                 MapLocation newTarget = getTarget();
-                BabyPathing.pathTo(newTarget);
+                if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
 
             //if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
@@ -297,18 +294,66 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static MapLocation getTarget() throws GameActionException {
+        MapLocation rushDefenseTarget = null;
+        int bestDefenseDist = Constants.DEFEND_RUSH_DISTANCE;
+        
+        if(isKingAlive0 && isKingGettingRushed0) {
+            int dist = rc.getLocation().distanceSquaredTo(kingLoc0);
+            if(dist <= bestDefenseDist) {
+                rushDefenseTarget = kingLoc0;
+                bestDefenseDist = dist;
+            }
+        }
+        
+        if(isKingAlive1 && isKingGettingRushed1) {
+            int dist = rc.getLocation().distanceSquaredTo(kingLoc1);
+            if(dist <= bestDefenseDist) {
+                rushDefenseTarget = kingLoc1;
+                bestDefenseDist = dist;
+            }
+        }
+        
+        if(isKingAlive2 && isKingGettingRushed2) {
+            int dist = rc.getLocation().distanceSquaredTo(kingLoc2);
+            if(dist <= bestDefenseDist) {
+                rushDefenseTarget = kingLoc2;
+                bestDefenseDist = dist;
+            }
+        }
+        
+        if(isKingAlive3 && isKingGettingRushed3) {
+            int dist = rc.getLocation().distanceSquaredTo(kingLoc3);
+            if(dist <= bestDefenseDist) {
+                rushDefenseTarget = kingLoc3;
+                bestDefenseDist = dist;
+            }
+        }
+        
+        if(isKingAlive4 && isKingGettingRushed4) {
+            int dist = rc.getLocation().distanceSquaredTo(kingLoc4);
+            if(dist <= bestDefenseDist) {
+                rushDefenseTarget = kingLoc4;
+                bestDefenseDist = dist;
+            }
+        }
+        
 
-        if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (gettingRushed && rc.getLocation().distanceSquaredTo(nearestRatKing) < 150) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
+        if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (rushDefenseTarget != null) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
             if(!(cheeseCount >= 40 && rc.getRawCheese() < 200)) {
                 Debug.debugStr.append("Returing ");
-                return nearestRatKing;
+                if(rushDefenseTarget != null) return rushDefenseTarget;
+                else return nearestRatKing;
             } 
         }
 
         if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
 
-        if(upgradeLoc != null) return upgradeLoc;
+        
+        if(upgradeLoc != null) {
+            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) && !rc.canSenseRobotAtLocation(upgradeLoc)) return null;
+            return upgradeLoc;
+        }
         // TODO: maybe some hysteresis 
         //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
         
@@ -317,23 +362,29 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static boolean tryUpgrade() throws GameActionException {
-        if (upgradeLoc == null) return false;
+        if (upgradeLoc == null && CheeseMineTracker.nearestMine != null 
+            && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 64  
+            && CheeseMineTracker.nearestMine.isWithinDistanceSquared(rc.getLocation(), 0)
+            && Globals.minNumBabyRats > 20) {
+            Comms.squeakBuildking();
+            upgradeLoc = rc.getLocation();
+        }
 
-        if(rc.canBecomeRatKing()) {
+        if (upgradeLoc == null) return false;
+        if(rc.canBecomeRatKing() && rc.getLocation().distanceSquaredTo(upgradeLoc) <= 5) { // Ensure we are close to the desired upgrade loc
             rc.becomeRatKing();
             return true;
         }
-        BabyPathing.pathTo(upgradeLoc);
+        
         return false;
     }
 
     public static void pullComms() throws GameActionException {
         Comms.pull();
-        nearestRatKing = Utils.intToLoc(Comms.readRatkingLoc(0)); // TODO: if we decide to have more than one ratking, take the nearest
 
-        gettingRushed = Comms.readRushedEnemyrush() > 0 ? true : false;
+        // Count number of alive ally kings and the closest
+        computeAllyKingInfo();
 
-        int readUpgradeLoc = Comms.readBuildbotLoc();
-        upgradeLoc = readUpgradeLoc == 0 ? null : Utils.intToLoc(readUpgradeLoc);
+        Comms.readSqueaks();
     }
 }

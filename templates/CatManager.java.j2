@@ -55,28 +55,34 @@ public class CatManager extends BaseRobot {
 
 
     public static void tryAttackKitty() throws GameActionException {
-        if(nearestCat == null || !rc.isActionReady()) return;
+        if(!rc.isActionReady()) return;
         
-        MapLocation atkPart = nearestCat.getLocation();
-        if (rc.canAttack(atkPart)) {
-            rc.attack(atkPart);
-            return;
+        for(RobotInfo r : cats) {
+            if(r.getType() == UnitType.CAT) {
+                MapLocation atkPart = r.getLocation();
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+                atkPart = atkPart.translate(0,1);
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+                atkPart = atkPart.translate(1, 0);
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+                atkPart = atkPart.translate(0, -1);
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+            }
         }
-        atkPart = atkPart.translate(0,1);
-        if (rc.canAttack(atkPart)) {
-            rc.attack(atkPart);
-            return;
-        }
-        atkPart = atkPart.translate(1, 0);
-        if (rc.canAttack(atkPart)) {
-            rc.attack(atkPart);
-            return;
-        }
-        atkPart = atkPart.translate(0, -1);
-        if (rc.canAttack(atkPart)) {
-            rc.attack(atkPart);
-            return;
-        }
+
+        
     }
 
     public static MapLocation getNearestCatPart(MapLocation cat, MapLocation other) {

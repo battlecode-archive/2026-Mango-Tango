@@ -54,9 +54,12 @@ SCHEMA = {
         }
     },
     'ratking': {
-        'slots': 2,
+        'slots': 5,
         'bits': {
             'loc': 12,
+            'heartbeat': 2,
+            'rush': 1,
+            'lowhp': 1
         }
     },
     'enemyking': {
@@ -65,23 +68,11 @@ SCHEMA = {
             'loc': 12,
         }
     },
-    'buildbot': {
-        'slots': 1,
-        'bits': {
-            'loc': 12,
-        },
-    },
     'symmetry': {
         'slots': 1,
         'bits': {
             'sym': 3, # ver, hor, rot
         }
-    },
-    'rushed': {
-        'slots': 1,
-        'bits': {
-            'enemyRush': 1,
-        },
     },
 }
 
@@ -91,6 +82,9 @@ SQUEAK_SCHEMA = {
     },
     'enemyking': {
         'bits': 12
+    },
+    'buildking': {
+        'bits': 0
     }
 }
 
@@ -103,7 +97,6 @@ def build_squeak_comms_model(schema):
     numpackets = 0
     for datatype, spec in schema.items():
         numpackets = numpackets + 1
-    print(f"numPackets: {numpackets}")
 
     allocated_prefix_bits = math.ceil(math.log2(numpackets))
     prefix_mask = (1 << allocated_prefix_bits) - 1
@@ -495,6 +488,7 @@ def main():
     env.globals['intDiv'] = intDiv
     env.globals['commsModel'] = commsModel
     env.globals['squeakComms'] = squeakComms
+    env.globals['MAX_RAT_KING'] = 5
     env.globals['getSortedDirs'] = getSortedDirs
     env.globals['oppositeDirection'] = oppositeDirection
     env.globals['deltaDirection'] = deltaDirection
