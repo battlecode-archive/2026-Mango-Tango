@@ -347,7 +347,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
 
         if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
-        if(upgradeLoc != null) {
+        if(roundNum <= GameConstants.RAT_KING_CUTOFF_ROUND && upgradeLoc != null) {
             if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2)) return null;
             return upgradeLoc;
         }
@@ -363,6 +363,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static boolean tryUpgrade() throws GameActionException {
+        if(roundNum > GameConstants.RAT_KING_CUTOFF_ROUND) return false;
         if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS 
         && ((CheeseMineTracker.nearestMine != null 
             && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  

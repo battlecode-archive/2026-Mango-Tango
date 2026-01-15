@@ -14,8 +14,6 @@ public class Globals extends BaseRobot {
     public static int ratBuildCost = GameConstants.BUILD_ROBOT_BASE_COST;
     public static int ratBuildCostBuffer = ratBuildCost * Constants.RAT_BUILD_BUFFER;
 
-    public static boolean ratTrapLimitReached = false;
-
     public static void calculate() throws GameActionException {
         totalCheese = rc.getAllCheese();
         int cheeseChange = totalCheese - lastTotalCheese;
@@ -43,63 +41,5 @@ public class Globals extends BaseRobot {
         //Debug.debugStr.append("stability " + avgCheeseFlow);
 
 
-
-
-        /*
-            We test for the rat trap limit
-        */
-
-        {% macro trapTest() %}
-        if (rc.canSenseLocation(loc)) {
-            MapInfo mi = rc.senseMapInfo(loc);
-            if(rc.isActionReady()
-            && mi.isPassable() 
-            && !mi.hasCheeseMine() 
-            && mi.getTrap() == TrapType.NONE 
-            && !rc.canSenseRobotAtLocation(loc)
-            && TrapType.RAT_TRAP.buildCost <= rc.getAllCheese()) {
-                maybePlaceCount++;
-                //System.out.println("Maybe");
-                if (!rc.canPlaceRatTrap(loc)) {
-                    canNotPlaceCount++;
-                    //System.out.println("NOT??");
-                } else {
-                    if(canNotPlaceCount > 0) {
-                        System.out.println("Enemy trap at " + loc);
-                    }
-                    // If there is a placeable trap then we know for sure the limit isn't reached
-                    maybePlaceCount = 0;
-                    canNotPlaceCount = 0;
-                    break trapTestLoop;
-                }
-            }
-        }
-        {% endmacro %}
-
-        // Checks 8 different locations
-        ratTrapLimitReached = false;
-        int canNotPlaceCount = 0;
-        int maybePlaceCount = 0;
-        MapLocation loc;
-        trapTestLoop:
-            if (rc.getType() == UnitType.RAT_KING) {
-                {% for dir in moveDirections %}
-                loc = rc.getLocation().add({{ dir }}).add({{ dir }});
-                {{ trapTest() }}
-                {% endfor %}
-            } else {
-                {% for dir in moveDirections %}
-                loc = rc.getLocation().add({{ dir }});
-                {{ trapTest() }}
-                {% endfor %}
-            }
-
-        // There is still a chance this gives a false positive if there are enemy traps at those locs
-        if (maybePlaceCount > 0 && canNotPlaceCount == maybePlaceCount) {
-            ratTrapLimitReached = true;
-            System.out.println("rat Trap limit reached!");
-        } else {
-            ratTrapLimitReached = false;
-        }
     }
 }

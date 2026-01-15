@@ -119,15 +119,22 @@ public class BabyMicro extends BaseRobot {
                 rc.turn(bestMicro.dir);
             }*/
 
+            // TODO: Sometimes we might want to strafe backwards
             if(!bestMicro.alreadyFacingDir && rc.canTurn()) rc.turn(bestMicro.dir);
-            if(bestMicro.dir != Direction.CENTER && rc.canMove(bestMicro.dir)) rc.move(bestMicro.dir);
+            if(bestMicro.dir != Direction.CENTER) {
+                if(rc.canMove(bestMicro.dir)) {
+                    rc.move(bestMicro.dir);
+                } else if(rc.canRemoveDirt(bestMicro.loc)) { // Good location to go, but dirt blocking it. We remove it and don't move there yet because we have no action ready
+                    rc.removeDirt(bestMicro.loc);
+                }
+            } 
             
             // If we can ratnap, it needs to be in vision
             if(bestMicro.canRatNap && bestMicro.alreadyFacingDir && rc.canTurn()) {
                 
                 if(bestMicro.secondClosestBabyDir != null) rc.turn(bestMicro.secondClosestBabyDir);
             } else if(bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir && rc.canTurn()) {
-                rc.turn(bestMicro.atkDir);
+                rc.turn(bestMicro.closestBabyDir);
             }
             Baby.tryRatNap();
 
@@ -328,10 +335,11 @@ public class BabyMicro extends BaseRobot {
                 case STATE_OFFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
+                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped ? false : true;
+                    
                     if (canRatNap && !M.canRatNap) return true;
                     if (!canRatNap && M.canRatNap) return false;
                     
-                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped ? false : true;
                     
                     if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
