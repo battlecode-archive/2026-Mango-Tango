@@ -130,6 +130,8 @@ public class BaseRobot {
     public static void tryPlaceRatTrap() throws GameActionException {
         if (!rc.isActionReady()) return;
 
+        if(rc.getType() == UnitType.BABY_RAT && rc.getRawCheese() <= TrapType.RAT_TRAP.buildCost*2) return;
+
         // If we are king and outnumbered, we use the reserve
         if(Globals.spendableCheese < TrapType.RAT_TRAP.buildCost
             && !(rc.getType() == UnitType.RAT_KING && allies.length  < enemies.length && rc.getAllCheese() > TrapType.RAT_TRAP.buildCost)) return;
@@ -307,5 +309,32 @@ public class BaseRobot {
             isKingAlive4 = false;
         }
         
+    }
+
+    public static void tryPlaceCatTrap() throws GameActionException {
+        if (!rc.isCooperation() || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
+        if (!rc.getLocation().isWithinDistanceSquared(CatManager.nearestCat.getLocation(), rc.getType().visionConeRadiusSquared)) return;
+        if (Globals.spendableCheese < 1000) return;
+
+        MapLocation catPart = CatManager.nearestCatPart;
+
+        int closestTrapDist = 999;
+        MapLocation closestTrapLoc = null;
+        for(MapInfo info : rc.senseNearbyMapInfos(-1)) {
+            MapLocation loc = info.getMapLocation();
+            if(rc.canPlaceCatTrap(loc)) {
+                int d = catPart.distanceSquaredTo(loc);
+                if(d < closestTrapDist) {
+                    closestTrapLoc = loc;
+                    closestTrapDist = d;
+                }
+            }
+
+            if(catPart != null && info.getTrap() == TrapType.CAT_TRAP && loc.distanceSquaredTo(catPart) >= 30) {
+                if(rc.canRemoveCatTrap(loc)) rc.removeCatTrap(loc);
+            }
+        }
+            
+        if(closestTrapLoc != null && closestTrapDist <= 2) rc.placeCatTrap(closestTrapLoc);
     }
 }

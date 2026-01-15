@@ -100,7 +100,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         CheeseMineTracker.update();
         Globals.calculate();
-        // TODO: read ratrapLimitreach here
+
+        corner = Utils.nearestCorner(rc.getLocation());
     }
 
     static public void endTurn() throws GameActionException {
@@ -121,7 +122,6 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         // Nuking king if it seems to be useless
         if((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) && numAliveKings > 2 && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND && roundNum < Constants.BUILD_KING_ROUND) rc.disintegrate();
-        
 
         Comms.push();
 
@@ -138,45 +138,30 @@ Debug.addBytecodeMeasure("EnemyTracker");
         
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help
-        MapLocation[] locs = new MapLocation[4];
+        MapLocation[] locs = new MapLocation[25];
         MapLocation bestLoc = null;
+        MapLocation backup = null;
         int bestDist = 100000;
         int index = 0;
-        for(MapInfo mi : rc.senseNearbyMapInfos(GameConstants.BUILD_ROBOT_RADIUS_SQUARED)) {
-            if(mi.isPassable()) {
-                if(rc.canBuildRat(mi.getMapLocation())) {
-                    rc.setIndicatorDot(mi.getMapLocation(), 0, 255, 255);
-                    locs[index++] = mi.getMapLocation();
-                    if (EnemyTracker.nearestEnemyBaby != null) {
-                        int dist = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
-                        if(dist < bestDist) {
-                            bestLoc = mi.getMapLocation();
-                            bestDist = dist;
-                        }
+        for(MapInfo mi : rc.senseNearbyMapInfos(13)) {
+            MapLocation loc = mi.getMapLocation();
+            if(rc.canBuildRat(loc)) {
+                rc.setIndicatorDot(loc, 0, 255, 255);
+
+                if (EnemyTracker.nearestEnemyBaby != null) {
+                    int dist = loc.distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
+                    if(dist < bestDist) {
+                        bestLoc = loc;
+                        bestDist = dist;
                     }
-                    /*if(EnemyTracker.nearestEnemyKing != null) {
-                        int d = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing);
-                        if(d < bestDist) {
-                            bestDist = d;
-                            bestLoc = mi.getMapLocation();
-                        }
-                    } else if(EnemyTracker.nearestEnemyBaby != null){
-                        bestLoc = mi.getMapLocation();
-                        int d = mi.getMapLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
-                        if(d < bestDist) {
-                            bestDist = d;
-                            bestLoc = mi.getMapLocation();
-                        }
-                    } else {
-                        bestLoc = mi.getMapLocation();
-                        //break;
-                    }*/
                 }
+                if(!Utils.isNearMapEdge(loc, 3) && rc.getLocation().distanceSquaredTo(loc) >= 8) locs[index++] = loc;
+                if(backup == null) backup = loc;
             }
         }
         if(index != 0) {
             // Beware of modulo bias here
-            if(bestLoc == null) bestLoc = locs[FastMath.rand8() % index];
+            if(bestLoc == null) bestLoc = locs[FastMath.rand256() % index];
 
             if(rc.canTurn()){
                 if (EnemyTracker.nearestEnemyBaby != null && !bestLoc.equals(EnemyTracker.nearestEnemyBaby)) {
@@ -186,6 +171,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
                 }
             } 
             rc.buildRat(bestLoc);
+        } else {
+            rc.buildRat(backup);
         }
 
         /*if(bestLoc != null) {

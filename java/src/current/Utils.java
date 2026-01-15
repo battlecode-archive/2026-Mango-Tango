@@ -26,6 +26,13 @@ public class Utils extends BaseRobot {
         );
     }
 
+    public static boolean isNearMapEdge(MapLocation loc, int dist) {
+        return loc.x < dist
+            || loc.y < dist
+            || loc.x >= mapW - dist
+            || loc.y >= mapH - dist;
+    }
+
     /*
         Takes in the bottom left corner of a cat and
         returns an attackable square of a cat

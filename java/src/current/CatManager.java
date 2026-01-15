@@ -58,7 +58,6 @@ public class CatManager extends BaseRobot {
 
     public static void tryAttackKitty() throws GameActionException {
         if(!rc.isActionReady()) return;
-        
         for(RobotInfo r : cats) {
             if(r.getType() == UnitType.CAT) {
                 MapLocation atkPart = r.getLocation();

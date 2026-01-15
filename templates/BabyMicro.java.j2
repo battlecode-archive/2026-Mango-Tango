@@ -122,13 +122,18 @@ public class BabyMicro extends BaseRobot {
             if(!bestMicro.alreadyFacingDir && rc.canTurn()) rc.turn(bestMicro.dir);
             if(bestMicro.dir != Direction.CENTER && rc.canMove(bestMicro.dir)) rc.move(bestMicro.dir);
             
-            Baby.tryRatNap();
             // If we can ratnap, it needs to be in vision
             if(bestMicro.canRatNap && bestMicro.alreadyFacingDir && rc.canTurn()) {
                 
                 if(bestMicro.secondClosestBabyDir != null) rc.turn(bestMicro.secondClosestBabyDir);
             } else if(bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir && rc.canTurn()) {
                 rc.turn(bestMicro.atkDir);
+            }
+            Baby.tryRatNap();
+
+            if (bestMicro.canAttackCat && bestMicro.alreadyFacingDir && rc.canTurn()) {
+                Direction dir = rc.getLocation().directionTo(CatManager.nearestCatPart);
+                if(dir != Direction.CENTER) rc.turn(dir);
             }
         }
 
@@ -250,8 +255,8 @@ public class BabyMicro extends BaseRobot {
         void updateCat() {
             if (CatManager.canCatSee(unit, loc)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
-            if(d < closestCatDist && d <= 20) closestCatDist = d;
-            if(d <= 2) canAttackCat = true;
+            if (d < closestCatDist && d <= 20) closestCatDist = d;
+            if (d <= 2) canAttackCat = true;
         }
 
         void updateEnemyBaby() throws GameActionException {
@@ -312,6 +317,10 @@ public class BabyMicro extends BaseRobot {
 
             if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
             if (canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
+
+            // This let's us move+turn to attack
+            if(canAttackCat && (alreadyFacingDir != alreadyFacingDir)) return alreadyFacingDir ? true : false;
+            
 
             if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
 

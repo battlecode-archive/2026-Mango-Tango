@@ -35,7 +35,7 @@ public class Baby extends BaseRobot {
             tryTransferCheese();
             attackEnemyKing();
             tryAttackEnemy();
-            //tryPlaceRatTrap();
+            tryPlaceRatTrap();
 
             
 
@@ -52,7 +52,7 @@ Debug.addBytecodeMeasure(" Micro ");
 
 
             tryAttackEnemy();
-            //tryPlaceRatTrap();
+            tryPlaceRatTrap();
             
 
             CatManager.tryAttackKitty();
@@ -82,7 +82,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
             //BabyVision.printPassibility();
             tryBlockCatFromKing();
             tryBaitCat();
-
+            tryPlaceCatTrap();
             CatManager.tryAttackKitty();
 
             tryBoostAlly();
@@ -347,13 +347,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
 
         if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
+        if(upgradeLoc != null) {
+            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2)) return null;
+            return upgradeLoc;
+        }
+
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
 
         
-        if(upgradeLoc != null) {
-            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) && !rc.canSenseRobotAtLocation(upgradeLoc)) return null;
-            return upgradeLoc;
-        }
         // TODO: maybe some hysteresis 
         //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
         
@@ -362,10 +363,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static boolean tryUpgrade() throws GameActionException {
-        if (upgradeLoc == null && CheeseMineTracker.nearestMine != null 
-            && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 64  
-            && CheeseMineTracker.nearestMine.isWithinDistanceSquared(rc.getLocation(), 0)
-            && Globals.minNumBabyRats > 20) {
+        if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS 
+        && ((CheeseMineTracker.nearestMine != null 
+            && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  
+            && CheeseMineTracker.nearestMine.isWithinDistanceSquared(rc.getLocation(), 2)
+            && Globals.minNumBabyRats > 19
+            && allies.length >= 3)
+            || roundNum >= Constants.BUILD_KING_ROUND)) {
             Comms.squeakBuildking();
             upgradeLoc = rc.getLocation();
         }

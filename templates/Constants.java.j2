@@ -6,9 +6,9 @@ public class Constants {
     public static final int CHEESE_RETURN_THRESHOLD = 20;
     public static final int FORGET_CAT_AFTER_ROUND = 10;
     public static final int FORGET_ENEMY_AFTER_ROUND = 10;
-    public static final int BUILD_KING_ROUND = 1900;
+    public static final int BUILD_KING_ROUND = 1950;
     public static final int NUKE_KING_ALIVE_ROUND = 100; // Number of rounds of being alive before allowing suicide
-    public static final int UPGRADE_ROUND_EXPIRATION = 5;
+    public static final int UPGRADE_ROUND_EXPIRATION = 9;
 
     public static final int PLACE_TRAP_DISTANCE_SQ = 8; // They are one move away from trap trigger
 
