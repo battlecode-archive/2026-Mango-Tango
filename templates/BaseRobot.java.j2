@@ -75,14 +75,15 @@ public class BaseRobot {
     public static void tryAttackEnemy() throws GameActionException {
         if(!rc.isActionReady()) return;
 
-        int atkDist = rc.getType().isRatKingType() ? -1 : 2;
+        int atkDist = rc.getType().isRatKingType() ? 25 : 2;
         // Determine best enemy to attack
         RobotInfo bestEnemy = null;
         for(RobotInfo enemy : enemies) {
             if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) > atkDist) continue;
+            //rc.setIndicatorDot(enemy.getLocation(), 255, 0, 255);
             if(enemy.getType().isRatKingType()) {
                 bestEnemy = enemy;
-            } else {
+            } else if(rc.canAttack(enemy.getLocation())) {
                 if(bestEnemy == null) bestEnemy = enemy;
                 if(bestEnemy.getType() == UnitType.RAT_KING) continue;
                 else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;

@@ -35,7 +35,7 @@ public class BabyMicro extends BaseRobot {
         // Micro won't enable on cats because we BFS around it
         
         if (CatManager.nearestCat != null 
-        && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8) {
+        && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8 && BabyVision.getBFSValue(CatManager.nearestCatPart) < 1000000) {
             Debug.debugStr.append("CatMicro ");
             return true;
         }
@@ -75,8 +75,9 @@ public class BabyMicro extends BaseRobot {
         
 
         for(RobotInfo cat : cats) {
-            unit = cat;
             unitLoc = cat.getLocation();
+            if (BabyVision.getBFSValue(unitLoc) >= 1000000) continue;
+            unit = cat;
             
             microInfos[0].updateCat();
             microInfos[1].updateCat();
@@ -123,16 +124,18 @@ public class BabyMicro extends BaseRobot {
         // Check cached enemies
         if(EnemyTracker.nearestEnemyKing != null && !rc.canSenseLocation(EnemyTracker.nearestEnemyKing)) {
             unitLoc = Utils.getNearestKingPart(EnemyTracker.nearestEnemyKing);
-            microInfos[0].updateEnemyKing();
-            microInfos[1].updateEnemyKing();
-            microInfos[2].updateEnemyKing();
-            microInfos[3].updateEnemyKing();
-            microInfos[4].updateEnemyKing();
-            microInfos[5].updateEnemyKing();
-            microInfos[6].updateEnemyKing();
-            microInfos[7].updateEnemyKing();
-            microInfos[8].updateEnemyKing();
-            
+            if (BabyVision.getBFSValue(unitLoc) < 1000000) {
+                microInfos[0].updateEnemyKing();
+                microInfos[1].updateEnemyKing();
+                microInfos[2].updateEnemyKing();
+                microInfos[3].updateEnemyKing();
+                microInfos[4].updateEnemyKing();
+                microInfos[5].updateEnemyKing();
+                microInfos[6].updateEnemyKing();
+                microInfos[7].updateEnemyKing();
+                microInfos[8].updateEnemyKing();
+                
+            }
         }
 
         if(rc.getHealth() > 50 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) state = STATE_OFFENSIVE;
@@ -165,7 +168,7 @@ public class BabyMicro extends BaseRobot {
             if(bestMicro.dir != Direction.CENTER) {
                 if(rc.canMove(bestMicro.dir)) {
                     rc.move(bestMicro.dir);
-                } else if(rc.canRemoveDirt(bestMicro.loc)) { // Good location to go, but dirt blocking it. We remove it and don't move there yet because we have no action ready
+                } else if(rc.canRemoveDirt(bestMicro.loc)) { // Good location to go, but dirt blocking it. We remove it and don't move there yet because we have no action
                     rc.removeDirt(bestMicro.loc);
                 }
             } 

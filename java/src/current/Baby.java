@@ -34,6 +34,7 @@ public class Baby extends BaseRobot {
             if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
             tryTransferCheese();
             attackEnemyKing();
+            tryRatNap();
             tryAttackEnemy();
             tryPlaceRatTrap();
 
@@ -339,7 +340,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
 
         if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (rushDefenseTarget != null) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
-            if(!(cheeseCount >= 40 && rc.getRawCheese() < 200)) {
+            if(!(cheeseCount >= 20 && rc.getRawCheese() < 200)) {
                 Debug.debugStr.append("Returing ");
                 if(rushDefenseTarget != null) return rushDefenseTarget;
                 else return nearestRatKing;
@@ -364,6 +365,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
     public static boolean tryUpgrade() throws GameActionException {
         if(roundNum > GameConstants.RAT_KING_CUTOFF_ROUND) return false;
+        if(rc.getRawCheese() > 200 && rc.canBecomeRatKing()) rc.becomeRatKing(); 
         if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS 
         && ((CheeseMineTracker.nearestMine != null 
             && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  
