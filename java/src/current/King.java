@@ -133,7 +133,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
         // If we are king and outnumbered, we use the reserve
         if(Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
-
+        
+        if(Globals.spendableCheese < 2000 && Globals.ratBuildCost > TrapType.RAT_TRAP.buildCost+10) return;
         
 
         // TODO: Obviously not a good way of spawning, maybe VisionManager can help

@@ -307,6 +307,5 @@ public class BaseRobot {
             isKingAlive4 = false;
         }
         
-        Debug.debugStr.append(numAliveKings);
     }
 }
