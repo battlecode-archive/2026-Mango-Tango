@@ -42,7 +42,7 @@ public class Baby extends BaseRobot {
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            //ryPlaceRatTrap();
+            tryPlaceRatTrap();
             pickUpCheese();
 
             
@@ -73,7 +73,7 @@ Debug.addBytecodeMeasure(" Micro ");
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            //tryPlaceRatTrap();
+            tryPlaceRatTrap();
             
 
             CatManager.tryAttackKitty();
@@ -384,13 +384,12 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     public static void tryRatNap() throws GameActionException {
         if (!rc.isActionReady()) return;
         //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
-        MapLocation loc = rc.getLocation().add(rc.getDirection());
+        Direction dir = rc.getDirection();
+        MapLocation loc = rc.getLocation().add(dir);
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
-        loc = rc.getLocation().add(rc.getDirection().rotateLeft());
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
-            rc.carryRat(loc);
-        }
-        loc = rc.getLocation().add(rc.getDirection().rotateRight());
+        loc = rc.getLocation().add(dir.rotateLeft());
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        loc = rc.getLocation().add(dir.rotateRight());
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
     }
 

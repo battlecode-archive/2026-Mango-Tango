@@ -22,11 +22,11 @@ public class BabyMicro extends BaseRobot {
             if (BabyVision.getBFSValue(loc) >= 1000000) continue;
             //if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
             if(enemy.getType() == UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(loc)) <= 8) {
-                Debug.debugStr.append("KingMicro ");
+                //Debug.debugStr.append("KingMicro ");
                 return true;
             }
             if(rc.getLocation().distanceSquaredTo(loc) <= 13) {
-                Debug.debugStr.append("EnemyMicro ");
+                //Debug.debugStr.append("EnemyMicro ");
                 return true;
             }
         }
@@ -36,7 +36,7 @@ public class BabyMicro extends BaseRobot {
         
         if (CatManager.nearestCat != null 
         && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8 && BabyVision.getBFSValue(CatManager.nearestCatPart) < 1000000) {
-            Debug.debugStr.append("CatMicro ");
+            //Debug.debugStr.append("CatMicro ");
             return true;
         }
         
@@ -134,11 +134,13 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
-        if((rc.getHealth() > 50 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
+        if(rc.isActionReady() && (rc.getHealth() > 50 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
         && 10*(1.0 + (double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20) {
             state = STATE_OFFENSIVE;
+            Debug.debugStr.append("OffenseMicro ");
         } else {
             state = STATE_DEFENSIVE;
+            Debug.debugStr.append("DefenseMicro ");
         }
 
         MicroInfo bestMicro = microInfos[8];
@@ -153,16 +155,11 @@ public class BabyMicro extends BaseRobot {
         
 
         if (bestMicro.canReach) {
-            /*if (bestMicro.canAttackRatKing 
-            && EnemyTracker.nearestEnemyKing != null 
-            && rc.canTurn()) {
-                rc.turn(rc.getLocation().directionTo(EnemyTracker.nearestEnemyKing));
-            } else if(rc.canTurn() && !bestMicro.alreadyFacingDir){
-                rc.turn(bestMicro.dir);
-            }*/
 
-            // We strafe backwards if we can get ratnapped
-            if(!bestMicro.alreadyFacingDir && !bestMicro.canGetRatNapped && rc.canTurn()) rc.turn(bestMicro.dir);
+
+            // We strafe if we have risk of getting ratnapped or we can ratnap
+            if(!bestMicro.alreadyFacingDir && !(bestMicro.canGetRatNapped || bestMicro.canRatNap) && rc.canTurn()) rc.turn(bestMicro.dir);
+
             if(bestMicro.dir != Direction.CENTER) {
                 if(rc.canMove(bestMicro.dir)) {
                     rc.move(bestMicro.dir);
@@ -230,9 +227,6 @@ public class BabyMicro extends BaseRobot {
         int enemyInOurCenter = 0;
 
         boolean canGetRatNapped = false;
-
-        // These locations are used to turn the robot in the right direction when attacking/ratnapping
-        Direction atkDir; 
         
         Direction nextLookDir = null;
 
@@ -284,9 +278,10 @@ public class BabyMicro extends BaseRobot {
                 }
                 if (dist <= 2) {
                     babiesInAttackRange++;
-                    if(rc.isActionReady() && (alreadyFacingDir || canSeeEnemy)) {
-                        canAttack++;
-                        atkDir = loc.directionTo(unitLoc);
+                    if(rc.isActionReady()) {
+                        if((alreadyFacingDir || canSeeEnemy)) {
+                            canAttack++;
+                        }
                         if((rc.getHealth() > unit.getHealth() || !canSeeUs)) {
                             canRatNap = true;
                         }
