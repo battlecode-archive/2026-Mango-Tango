@@ -73,7 +73,7 @@ Debug.addBytecodeMeasure(" Micro ");
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            tryPlaceRatTrap();
+            tryPlaceRatTrap(); // These traps give about 65% winrate
             
 
             CatManager.tryAttackKitty();
