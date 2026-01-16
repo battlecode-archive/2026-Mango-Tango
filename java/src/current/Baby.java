@@ -73,7 +73,7 @@ Debug.addBytecodeMeasure(" Micro ");
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            tryPlaceRatTrap();
+            tryPlaceRatTrap(); // These traps give about 65% winrate
             
 
             CatManager.tryAttackKitty();
@@ -137,6 +137,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     static public void endTurn() throws GameActionException {
+        
+
         if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.push();
 

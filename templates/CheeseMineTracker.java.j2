@@ -11,13 +11,18 @@ public class CheeseMineTracker extends BaseRobot {
     public static int cheeseMineIndex = 0;
     public static MapLocation currentMine = null;
 
+    public static boolean needReportMine = false;
+    public static MapLocation reportMine = null;
 
     public static void update() throws GameActionException {
         for(MapInfo info : senseableInfos) {
             if(info.hasCheeseMine()) {
-                cheeseMines.add(info.getMapLocation());
+                if(cheeseMines.add(info.getMapLocation())) {
+                    needReportMine = true;
+                    reportMine = info.getMapLocation();
+                }
                 visitedMine = true;
-                if(currentMine == null) currentMine = info.getMapLocation();
+                
             }
         }
         numCheeseMines = cheeseMines.keys.length() / 3;
@@ -29,7 +34,14 @@ public class CheeseMineTracker extends BaseRobot {
             if(rc.getLocation().distanceSquaredTo(loc) < bestDist) {
                 bestDist = rc.getLocation().distanceSquaredTo(loc);
                 nearestMine = loc;
+                if(currentMine == null) currentMine = loc;
             }
+        }
+
+        // Send new cheese mine to king
+        if(needReportMine && rc.getLocation().isWithinDistanceSquared(nearestRatKing, GameConstants.SQUEAK_RADIUS_SQUARED)) {
+            Comms.squeakCheesemine(Utils.locToInt(reportMine));
+            needReportMine = false;
         }
     }
 

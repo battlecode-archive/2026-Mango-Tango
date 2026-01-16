@@ -543,6 +543,12 @@ public class Comms extends BaseRobot {
     }
     
     
+    
+    public static void squeakCheesemine(int val) throws GameActionException {
+        rc.squeak(3 | (val << 2));
+    }
+    
+    
 
     public static void readSqueaks() {
         
@@ -559,9 +565,9 @@ public class Comms extends BaseRobot {
                 
                 case 1: // Enemyking
                     
-                    MapLocation loc = Utils.intToLoc(message >> 2);
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >> 2);
                     if(EnemyTracker.nearestEnemyKing == null 
-                        || rc.getLocation().isWithinDistanceSquared(loc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = loc;
+                        || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     
                     break;
                 
@@ -569,6 +575,14 @@ public class Comms extends BaseRobot {
                     
                     upgradeLoc = msg.getSource();
                     upgradeLocExpiration = roundNum-1;
+                    
+                    break;
+                
+                case 3: // Cheesemine
+                    
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >> 2);
+                    CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    
                     
                     break;
                 
@@ -587,9 +601,9 @@ public class Comms extends BaseRobot {
                 
                 case 1: // Enemyking
                     
-                    MapLocation loc = Utils.intToLoc(message >> 2);
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >> 2);
                     if(EnemyTracker.nearestEnemyKing == null 
-                        || rc.getLocation().isWithinDistanceSquared(loc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = loc;
+                        || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     
                     break;
                 
@@ -597,6 +611,14 @@ public class Comms extends BaseRobot {
                     
                     upgradeLoc = msg.getSource();
                     upgradeLocExpiration = roundNum;
+                    
+                    break;
+                
+                case 3: // Cheesemine
+                    
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >> 2);
+                    CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    
                     
                     break;
                 
