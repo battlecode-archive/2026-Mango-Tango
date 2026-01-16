@@ -42,7 +42,7 @@ public class Baby extends BaseRobot {
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            //tryPlaceRatTrap();
+            //ryPlaceRatTrap();
             pickUpCheese();
 
             

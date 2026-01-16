@@ -185,6 +185,9 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 } else if(!rc.senseMapInfo(throwDest).isPassable()) {
                         rc.throwRat();
                         return;
+                } else if(EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.distanceSquaredTo(rc.getLocation()) <= 15 && rc.getDirection() == rc.getLocation().directionTo(EnemyTracker.nearestEnemyKingPart)) {
+                    rc.throwRat();
+                    return;
                 } else {
                     possible = true;
                 }
@@ -250,15 +253,6 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
 
         
-
-
-        if(EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.distanceSquaredTo(rc.getLocation()) <= 8) {
-            if(rc.getDirection() == rc.getLocation().directionTo(EnemyTracker.nearestEnemyKingPart)) {
-                rc.throwRat();
-            } else {
-                possible = false; // TODO: Temporary fix for round counter
-            }
-        }
 
         // TODO: add a counter for rounds held and once the limit is reach throw.
         if(possible) rc.throwRat();
