@@ -168,14 +168,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static void tryThrowRat() throws GameActionException {
-        if(rc.getCarrying() == null || !rc.canThrowRat()) return;
-        if(rc.getCarrying().getTeam() == team) return; 
+        if(!rc.isActionReady() || rc.getCarrying() == null || rc.getCarrying().getTeam() == team) return;
         boolean possible = false;
         
 
         Direction dir = rc.getDirection();
         MapLocation throwDest = rc.getLocation().add(dir);
-        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+        if(rc.canThrowRat() && rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
             throwDest = throwDest.add(dir);
             if(rc.canSenseLocation(throwDest)) {
                 if(rc.canSenseRobotAtLocation(throwDest)) {
