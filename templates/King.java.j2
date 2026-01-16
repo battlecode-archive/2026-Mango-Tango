@@ -42,6 +42,7 @@ public class King extends BaseRobot {
 
             pickUpCheese();
 
+
             // If best micro move was no move, then don't move
             if(!micro)  {
                 PapaVision.updateVision();
@@ -53,8 +54,11 @@ public class King extends BaseRobot {
 
                 PapaPathing.pathTo(getTarget());
             }
-
-
+            
+            //PapaVision.printBFS();
+            //PapaVision.printWalls();
+            //PapaVision.printPassibility();
+            //PapaVision.printSeen();
             
             endTurn();
 
@@ -70,6 +74,7 @@ public class King extends BaseRobot {
 
     static public void startTurn() throws GameActionException {
         Comms.pull();
+        Comms.readSqueaks();
         computeAllyKingInfo();
 
         CatManager.update();
@@ -219,7 +224,10 @@ public class King extends BaseRobot {
     public static MapLocation getTarget() throws GameActionException {
 
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
-        if (CheeseMineTracker.nearestMine != null) return CheeseMineTracker.nearestMine;
+        if (CheeseMineTracker.nearestMine != null) {
+            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
+            return CheeseMineTracker.nearestMine;
+        }
         // No target, return explore target
         return Explore.getExploreTarget();
     }

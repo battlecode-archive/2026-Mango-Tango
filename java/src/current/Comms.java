@@ -550,7 +550,7 @@ public class Comms extends BaseRobot {
     
     
 
-    public static void readSqueaks() {
+    public static void readSqueaks() throws GameActionException {
         
 
         
@@ -565,7 +565,7 @@ public class Comms extends BaseRobot {
                 
                 case 1: // Enemyking
                     
-                    MapLocation enemyKingLoc = Utils.intToLoc(message >> 2);
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> 2);
                     if(EnemyTracker.nearestEnemyKing == null 
                         || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     
@@ -580,9 +580,8 @@ public class Comms extends BaseRobot {
                 
                 case 3: // Cheesemine
                     
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >> 2);
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 2);
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
-                    
                     
                     break;
                 
@@ -601,7 +600,7 @@ public class Comms extends BaseRobot {
                 
                 case 1: // Enemyking
                     
-                    MapLocation enemyKingLoc = Utils.intToLoc(message >> 2);
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> 2);
                     if(EnemyTracker.nearestEnemyKing == null 
                         || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     
@@ -616,9 +615,8 @@ public class Comms extends BaseRobot {
                 
                 case 3: // Cheesemine
                     
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >> 2);
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 2);
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
-                    
                     
                     break;
                 

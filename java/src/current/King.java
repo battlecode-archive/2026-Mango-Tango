@@ -48,6 +48,7 @@ Debug.addBytecodeMeasure("Micro");
 
             pickUpCheese();
 
+
             // If best micro move was no move, then don't move
             if(!micro)  {
                 PapaVision.updateVision();
@@ -65,8 +66,11 @@ Debug.addBytecodeMeasure("BFS");
 
                 PapaPathing.pathTo(getTarget());
             }
-
-
+            
+            //PapaVision.printBFS();
+            //PapaVision.printWalls();
+            //PapaVision.printPassibility();
+            //PapaVision.printSeen();
             
             endTurn();
 
@@ -82,6 +86,7 @@ Debug.addBytecodeMeasure("BFS");
 
     static public void startTurn() throws GameActionException {
         Comms.pull();
+        Comms.readSqueaks();
         computeAllyKingInfo();
 
         CatManager.update();
@@ -261,7 +266,10 @@ Debug.addBytecodeMeasure("EnemyTracker");
     public static MapLocation getTarget() throws GameActionException {
 
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
-        if (CheeseMineTracker.nearestMine != null) return CheeseMineTracker.nearestMine;
+        if (CheeseMineTracker.nearestMine != null) {
+            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
+            return CheeseMineTracker.nearestMine;
+        }
         // No target, return explore target
         return Explore.getExploreTarget();
     }

@@ -313,7 +313,7 @@ def getSortedDirs(loc):
 
     return sorted(
         deltaDirection,
-        key=lambda d: (x + d[1])**2 + (y + d[2])**2
+        key=lambda d: -(x + d[1])**2 + (y + d[2])**2
     )
 
 babyVisited = {}

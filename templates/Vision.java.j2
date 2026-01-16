@@ -326,7 +326,7 @@ public class {{ robotName }}Vision extends BaseRobot {
                     {%- endif %}
                 {%- endfor %}
             {%- endfor %};
-            if(dirtCount{{ value.id }} > 0 && {{ value.map_var }} != null) rc.setIndicatorDot({{ value.loc_var }}, Math.min(dirtCount{{ value.id }}*40, 255),0,0);
+            //if(dirtCount{{ value.id }} > 0 && {{ value.map_var }} != null) rc.setIndicatorDot({{ value.loc_var }}, Math.min(dirtCount{{ value.id }}*40, 255),0,0);
         {%- endfor %}
     }
 

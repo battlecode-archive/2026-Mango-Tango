@@ -20,7 +20,10 @@ public class KingMicro extends BaseRobot {
 
     public static boolean tryMicro() throws GameActionException {
         if(!shouldMicro()) return false;
+
+        Debug.debugStr.append("Micro ");
         
+
         microInfos = new MicroInfo[9];
         microInfos[0] = new MicroInfo(Direction.CENTER);
         microInfos[1] = new MicroInfo(Direction.NORTH);

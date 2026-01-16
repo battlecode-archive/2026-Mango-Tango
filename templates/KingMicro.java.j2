@@ -20,7 +20,10 @@ public class KingMicro extends BaseRobot {
 
     public static boolean tryMicro() throws GameActionException {
         if(!shouldMicro()) return false;
+
+        Debug.debugStr.append("Micro ");
         
+
         microInfos = new MicroInfo[9];
         {% for d in range(9) -%}
         microInfos[{{ d }}] = new MicroInfo(Direction.{{ directions[d] }});

@@ -105,9 +105,10 @@ public class {{ robotName }}Pathing extends BaseRobot {
             return;
         }*/
 
-        // Finally get the best direction from semi-BFS (greedy select nearest bfs)
+        // Finally get the best direction from BFS, if not found then greedy select nearest bfs
         Direction bestDir = {{ robotName }}Vision.getBFSDir(currentBugPosition);
         
+        if(rc.getType() == UnitType.RAT_KING) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir), 255, 255, 0);
 
         if(bestDir == null) {
             //resetPathing(target);
@@ -353,8 +354,8 @@ public class {{ robotName }}Pathing extends BaseRobot {
         }
         if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
         {% else %}
-        if(!safeForKing(dir)) {
-            //System.out.println(loc + " not safe for king!");
+        if(Constants.RAT_KING_ESCORT && !safeForKing(dir)) {
+            System.out.println(loc + " not safe for king!");
             return;
         }
         {% endif %}

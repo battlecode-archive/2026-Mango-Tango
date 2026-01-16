@@ -30122,25 +30122,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, -1)
-        if (value39 > value40) {
-            if (value40 > value41) {
+        if (value41 > value40) {
+            if (value40 > value39) {
             
-        value49 = value41;
-        dir49 = dir41;
+        value49 = value39;
+        dir49 = dir39;
         } else {
             
         value49 = value40;
         dir49 = Direction.SOUTH;
         }
         } else {
-            if (value39 > value41) {
-            
-        value49 = value41;
-        dir49 = dir41;
-        } else {
+            if (value41 > value39) {
             
         value49 = value39;
         dir49 = dir39;
+        } else {
+            
+        value49 = value41;
+        dir49 = dir41;
         }
         }
         
@@ -30153,17 +30153,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, 1)
-        if (value39 > value40) {
-            if (value40 > value31) {
-            
-        value30 = value31;
-        dir30 = dir31;
-        } else {
-            
-        value30 = value40;
-        dir30 = Direction.NORTHWEST;
-        }
-        } else {
+        if (value40 > value39) {
             if (value39 > value31) {
             
         value30 = value31;
@@ -30172,6 +30162,16 @@ public class BabyVision extends BaseRobot {
             
         value30 = value39;
         dir30 = dir39;
+        }
+        } else {
+            if (value40 > value31) {
+            
+        value30 = value31;
+        dir30 = dir31;
+        } else {
+            
+        value30 = value40;
+        dir30 = Direction.NORTHWEST;
         }
         }
         
@@ -30184,17 +30184,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, 1)
-        if (value40 > value41) {
-            if (value41 > value31) {
-            
-        value32 = value31;
-        dir32 = dir31;
-        } else {
-            
-        value32 = value41;
-        dir32 = dir41;
-        }
-        } else {
+        if (value41 > value40) {
             if (value40 > value31) {
             
         value32 = value31;
@@ -30203,6 +30193,16 @@ public class BabyVision extends BaseRobot {
             
         value32 = value40;
         dir32 = Direction.NORTHEAST;
+        }
+        } else {
+            if (value41 > value31) {
+            
+        value32 = value31;
+        dir32 = dir31;
+        } else {
+            
+        value32 = value41;
+        dir32 = dir41;
         }
         }
         
@@ -30215,25 +30215,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, -1)
-        if (value39 > value49) {
-            if (value49 > value40) {
+        if (value49 > value40) {
+            if (value40 > value39) {
+            
+        value48 = value39;
+        dir48 = dir39;
+        } else {
             
         value48 = value40;
         dir48 = Direction.SOUTHWEST;
+        }
+        } else {
+            if (value49 > value39) {
+            
+        value48 = value39;
+        dir48 = dir39;
         } else {
             
         value48 = value49;
         dir48 = dir49;
-        }
-        } else {
-            if (value39 > value40) {
-            
-        value48 = value40;
-        dir48 = Direction.SOUTHWEST;
-        } else {
-            
-        value48 = value39;
-        dir48 = dir39;
         }
         }
         
@@ -30246,25 +30246,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, -1)
-        if (value49 > value40) {
-            if (value40 > value41) {
-            
-        value50 = value41;
-        dir50 = dir41;
-        } else {
+        if (value41 > value49) {
+            if (value49 > value40) {
             
         value50 = value40;
         dir50 = Direction.SOUTHEAST;
-        }
-        } else {
-            if (value49 > value41) {
-            
-        value50 = value41;
-        dir50 = dir41;
         } else {
             
         value50 = value49;
         dir50 = dir49;
+        }
+        } else {
+            if (value41 > value40) {
+            
+        value50 = value40;
+        dir50 = Direction.SOUTHEAST;
+        } else {
+            
+        value50 = value41;
+        dir50 = dir41;
         }
         }
         
@@ -30277,25 +30277,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, 2)
-        if (value30 > value31) {
-            if (value31 > value32) {
+        if (value32 > value31) {
+            if (value31 > value30) {
             
-        value22 = value32;
-        dir22 = dir32;
+        value22 = value30;
+        dir22 = dir30;
         } else {
             
         value22 = value31;
         dir22 = dir31;
         }
         } else {
-            if (value30 > value32) {
-            
-        value22 = value32;
-        dir22 = dir32;
-        } else {
+            if (value32 > value30) {
             
         value22 = value30;
         dir22 = dir30;
+        } else {
+            
+        value22 = value32;
+        dir22 = dir32;
         }
         }
         
@@ -30370,25 +30370,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, -2)
-        if (value48 > value49) {
-            if (value49 > value50) {
+        if (value50 > value49) {
+            if (value49 > value48) {
             
-        value58 = value50;
-        dir58 = dir50;
+        value58 = value48;
+        dir58 = dir48;
         } else {
             
         value58 = value49;
         dir58 = dir49;
         }
         } else {
-            if (value48 > value50) {
-            
-        value58 = value50;
-        dir58 = dir50;
-        } else {
+            if (value50 > value48) {
             
         value58 = value48;
         dir58 = dir48;
+        } else {
+            
+        value58 = value50;
+        dir58 = dir50;
         }
         }
         
@@ -30401,17 +30401,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, 2)
-        if (value30 > value31) {
-            if (value31 > value22) {
-            
-        value21 = value22;
-        dir21 = dir22;
-        } else {
-            
-        value21 = value31;
-        dir21 = dir31;
-        }
-        } else {
+        if (value31 > value30) {
             if (value30 > value22) {
             
         value21 = value22;
@@ -30420,6 +30410,16 @@ public class BabyVision extends BaseRobot {
             
         value21 = value30;
         dir21 = dir30;
+        }
+        } else {
+            if (value31 > value22) {
+            
+        value21 = value22;
+        dir21 = dir22;
+        } else {
+            
+        value21 = value31;
+        dir21 = dir31;
         }
         }
         
@@ -30432,17 +30432,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, 2)
-        if (value31 > value32) {
-            if (value32 > value22) {
-            
-        value23 = value22;
-        dir23 = dir22;
-        } else {
-            
-        value23 = value32;
-        dir23 = dir32;
-        }
-        } else {
+        if (value32 > value31) {
             if (value31 > value22) {
             
         value23 = value22;
@@ -30451,6 +30441,16 @@ public class BabyVision extends BaseRobot {
             
         value23 = value31;
         dir23 = dir31;
+        }
+        } else {
+            if (value32 > value22) {
+            
+        value23 = value22;
+        dir23 = dir22;
+        } else {
+            
+        value23 = value32;
+        dir23 = dir32;
         }
         }
         
@@ -30463,29 +30463,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, 1)
-        if (value38 > value39) {
-            if (value39 > value30) {
-            if (value30 > value21) {
-            
-        value29 = value21;
-        dir29 = dir21;
-        } else {
-            
-        value29 = value30;
-        dir29 = dir30;
-        }
-        } else {
-            if (value39 > value21) {
-            
-        value29 = value21;
-        dir29 = dir21;
-        } else {
-            
-        value29 = value39;
-        dir29 = dir39;
-        }
-        }
-        } else {
+        if (value39 > value38) {
             if (value38 > value30) {
             if (value30 > value21) {
             
@@ -30507,6 +30485,28 @@ public class BabyVision extends BaseRobot {
         dir29 = dir38;
         }
         }
+        } else {
+            if (value39 > value30) {
+            if (value30 > value21) {
+            
+        value29 = value21;
+        dir29 = dir21;
+        } else {
+            
+        value29 = value30;
+        dir29 = dir30;
+        }
+        } else {
+            if (value39 > value21) {
+            
+        value29 = value21;
+        dir29 = dir21;
+        } else {
+            
+        value29 = value39;
+        dir29 = dir39;
+        }
+        }
         }
         
         value29 += 10 + passability29*20;
@@ -30518,18 +30518,8 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, 1)
-        if (value41 > value32) {
-            if (value32 > value42) {
-            if (value42 > value23) {
-            
-        value33 = value23;
-        dir33 = dir23;
-        } else {
-            
-        value33 = value42;
-        dir33 = dir42;
-        }
-        } else {
+        if (value42 > value41) {
+            if (value41 > value32) {
             if (value32 > value23) {
             
         value33 = value23;
@@ -30538,18 +30528,6 @@ public class BabyVision extends BaseRobot {
             
         value33 = value32;
         dir33 = dir32;
-        }
-        }
-        } else {
-            if (value41 > value42) {
-            if (value42 > value23) {
-            
-        value33 = value23;
-        dir33 = dir23;
-        } else {
-            
-        value33 = value42;
-        dir33 = dir42;
         }
         } else {
             if (value41 > value23) {
@@ -30560,6 +30538,28 @@ public class BabyVision extends BaseRobot {
             
         value33 = value41;
         dir33 = dir41;
+        }
+        }
+        } else {
+            if (value42 > value32) {
+            if (value32 > value23) {
+            
+        value33 = value23;
+        dir33 = dir23;
+        } else {
+            
+        value33 = value32;
+        dir33 = dir32;
+        }
+        } else {
+            if (value42 > value23) {
+            
+        value33 = value23;
+        dir33 = dir23;
+        } else {
+            
+        value33 = value42;
+        dir33 = dir42;
         }
         }
         }
@@ -30573,21 +30573,21 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, -1)
-        if (value48 > value38) {
-            if (value38 > value39) {
-            
-        value47 = value39;
-        dir47 = dir39;
-        } else {
+        if (value48 > value39) {
+            if (value39 > value38) {
             
         value47 = value38;
         dir47 = dir38;
-        }
         } else {
-            if (value48 > value39) {
             
         value47 = value39;
         dir47 = dir39;
+        }
+        } else {
+            if (value48 > value38) {
+            
+        value47 = value38;
+        dir47 = dir38;
         } else {
             
         value47 = value48;
@@ -30604,25 +30604,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, -1)
-        if (value50 > value41) {
-            if (value41 > value42) {
-            
-        value51 = value42;
-        dir51 = dir42;
-        } else {
+        if (value42 > value50) {
+            if (value50 > value41) {
             
         value51 = value41;
         dir51 = dir41;
-        }
-        } else {
-            if (value50 > value42) {
-            
-        value51 = value42;
-        dir51 = dir42;
         } else {
             
         value51 = value50;
         dir51 = dir50;
+        }
+        } else {
+            if (value42 > value41) {
+            
+        value51 = value41;
+        dir51 = dir41;
+        } else {
+            
+        value51 = value42;
+        dir51 = dir42;
         }
         }
         
@@ -30635,48 +30635,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, -2)
-        if (value47 > value48) {
-            if (value48 > value58) {
-            if (value58 > value49) {
+        if (value58 > value49) {
+            if (value49 > value48) {
+            if (value48 > value47) {
             
-        value57 = value49;
-        dir57 = dir49;
-        } else {
-            
-        value57 = value58;
-        dir57 = dir58;
-        }
-        } else {
-            if (value48 > value49) {
-            
-        value57 = value49;
-        dir57 = dir49;
+        value57 = value47;
+        dir57 = dir47;
         } else {
             
         value57 = value48;
         dir57 = dir48;
         }
-        }
         } else {
-            if (value47 > value58) {
-            if (value58 > value49) {
+            if (value49 > value47) {
+            
+        value57 = value47;
+        dir57 = dir47;
+        } else {
             
         value57 = value49;
         dir57 = dir49;
+        }
+        }
+        } else {
+            if (value58 > value48) {
+            if (value48 > value47) {
+            
+        value57 = value47;
+        dir57 = dir47;
+        } else {
+            
+        value57 = value48;
+        dir57 = dir48;
+        }
+        } else {
+            if (value58 > value47) {
+            
+        value57 = value47;
+        dir57 = dir47;
         } else {
             
         value57 = value58;
         dir57 = dir58;
-        }
-        } else {
-            if (value47 > value49) {
-            
-        value57 = value49;
-        dir57 = dir49;
-        } else {
-            
-        value57 = value47;
-        dir57 = dir47;
         }
         }
         }
@@ -30690,48 +30690,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, -2)
-        if (value58 > value49) {
-            if (value49 > value50) {
-            if (value50 > value51) {
-            
-        value59 = value51;
-        dir59 = dir51;
-        } else {
-            
-        value59 = value50;
-        dir59 = dir50;
-        }
-        } else {
-            if (value49 > value51) {
-            
-        value59 = value51;
-        dir59 = dir51;
-        } else {
+        if (value51 > value50) {
+            if (value50 > value58) {
+            if (value58 > value49) {
             
         value59 = value49;
         dir59 = dir49;
-        }
-        }
-        } else {
-            if (value58 > value50) {
-            if (value50 > value51) {
-            
-        value59 = value51;
-        dir59 = dir51;
-        } else {
-            
-        value59 = value50;
-        dir59 = dir50;
-        }
-        } else {
-            if (value58 > value51) {
-            
-        value59 = value51;
-        dir59 = dir51;
         } else {
             
         value59 = value58;
         dir59 = dir58;
+        }
+        } else {
+            if (value50 > value49) {
+            
+        value59 = value49;
+        dir59 = dir49;
+        } else {
+            
+        value59 = value50;
+        dir59 = dir50;
+        }
+        }
+        } else {
+            if (value51 > value58) {
+            if (value58 > value49) {
+            
+        value59 = value49;
+        dir59 = dir49;
+        } else {
+            
+        value59 = value58;
+        dir59 = dir58;
+        }
+        } else {
+            if (value51 > value49) {
+            
+        value59 = value49;
+        dir59 = dir49;
+        } else {
+            
+        value59 = value51;
+        dir59 = dir51;
         }
         }
         }
@@ -30745,17 +30745,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, 2)
-        if (value29 > value30) {
-            if (value30 > value21) {
-            
-        value20 = value21;
-        dir20 = dir21;
-        } else {
-            
-        value20 = value30;
-        dir20 = dir30;
-        }
-        } else {
+        if (value30 > value29) {
             if (value29 > value21) {
             
         value20 = value21;
@@ -30764,6 +30754,16 @@ public class BabyVision extends BaseRobot {
             
         value20 = value29;
         dir20 = dir29;
+        }
+        } else {
+            if (value30 > value21) {
+            
+        value20 = value21;
+        dir20 = dir21;
+        } else {
+            
+        value20 = value30;
+        dir20 = dir30;
         }
         }
         
@@ -30776,17 +30776,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, 2)
-        if (value32 > value33) {
-            if (value33 > value23) {
-            
-        value24 = value23;
-        dir24 = dir23;
-        } else {
-            
-        value24 = value33;
-        dir24 = dir33;
-        }
-        } else {
+        if (value33 > value32) {
             if (value32 > value23) {
             
         value24 = value23;
@@ -30795,6 +30785,16 @@ public class BabyVision extends BaseRobot {
             
         value24 = value32;
         dir24 = dir32;
+        }
+        } else {
+            if (value33 > value23) {
+            
+        value24 = value23;
+        dir24 = dir23;
+        } else {
+            
+        value24 = value33;
+        dir24 = dir33;
         }
         }
         
@@ -30807,25 +30807,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, -2)
-        if (value47 > value57) {
-            if (value57 > value48) {
+        if (value57 > value48) {
+            if (value48 > value47) {
+            
+        value56 = value47;
+        dir56 = dir47;
+        } else {
             
         value56 = value48;
         dir56 = dir48;
+        }
+        } else {
+            if (value57 > value47) {
+            
+        value56 = value47;
+        dir56 = dir47;
         } else {
             
         value56 = value57;
         dir56 = dir57;
-        }
-        } else {
-            if (value47 > value48) {
-            
-        value56 = value48;
-        dir56 = dir48;
-        } else {
-            
-        value56 = value47;
-        dir56 = dir47;
         }
         }
         
@@ -30838,25 +30838,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, -2)
-        if (value59 > value50) {
-            if (value50 > value51) {
-            
-        value60 = value51;
-        dir60 = dir51;
-        } else {
+        if (value51 > value59) {
+            if (value59 > value50) {
             
         value60 = value50;
         dir60 = dir50;
-        }
-        } else {
-            if (value59 > value51) {
-            
-        value60 = value51;
-        dir60 = dir51;
         } else {
             
         value60 = value59;
         dir60 = dir59;
+        }
+        } else {
+            if (value51 > value50) {
+            
+        value60 = value50;
+        dir60 = dir50;
+        } else {
+            
+        value60 = value51;
+        dir60 = dir51;
         }
         }
         
@@ -30869,25 +30869,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, 3)
-        if (value21 > value22) {
-            if (value22 > value23) {
+        if (value23 > value22) {
+            if (value22 > value21) {
             
-        value13 = value23;
-        dir13 = dir23;
+        value13 = value21;
+        dir13 = dir21;
         } else {
             
         value13 = value22;
         dir13 = dir22;
         }
         } else {
-            if (value21 > value23) {
-            
-        value13 = value23;
-        dir13 = dir23;
-        } else {
+            if (value23 > value21) {
             
         value13 = value21;
         dir13 = dir21;
+        } else {
+            
+        value13 = value23;
+        dir13 = dir23;
         }
         }
         
@@ -30962,25 +30962,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, -3)
-        if (value57 > value58) {
-            if (value58 > value59) {
+        if (value59 > value58) {
+            if (value58 > value57) {
             
-        value67 = value59;
-        dir67 = dir59;
+        value67 = value57;
+        dir67 = dir57;
         } else {
             
         value67 = value58;
         dir67 = dir58;
         }
         } else {
-            if (value57 > value59) {
-            
-        value67 = value59;
-        dir67 = dir59;
-        } else {
+            if (value59 > value57) {
             
         value67 = value57;
         dir67 = dir57;
+        } else {
+            
+        value67 = value59;
+        dir67 = dir59;
         }
         }
         
@@ -30993,16 +30993,16 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, 3)
-        if (value20 > value21) {
-            if (value21 > value22) {
-            if (value22 > value13) {
+        if (value22 > value21) {
+            if (value21 > value20) {
+            if (value20 > value13) {
             
         value12 = value13;
         dir12 = dir13;
         } else {
             
-        value12 = value22;
-        dir12 = dir22;
+        value12 = value20;
+        dir12 = dir20;
         }
         } else {
             if (value21 > value13) {
@@ -31016,17 +31016,7 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
-            if (value20 > value22) {
-            if (value22 > value13) {
-            
-        value12 = value13;
-        dir12 = dir13;
-        } else {
-            
-        value12 = value22;
-        dir12 = dir22;
-        }
-        } else {
+            if (value22 > value20) {
             if (value20 > value13) {
             
         value12 = value13;
@@ -31035,6 +31025,16 @@ public class BabyVision extends BaseRobot {
             
         value12 = value20;
         dir12 = dir20;
+        }
+        } else {
+            if (value22 > value13) {
+            
+        value12 = value13;
+        dir12 = dir13;
+        } else {
+            
+        value12 = value22;
+        dir12 = dir22;
         }
         }
         }
@@ -31048,22 +31048,22 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, 3)
-        if (value22 > value23) {
-            if (value23 > value13) {
-            if (value13 > value24) {
-            
-        value14 = value24;
-        dir14 = dir24;
-        } else {
+        if (value24 > value23) {
+            if (value23 > value22) {
+            if (value22 > value13) {
             
         value14 = value13;
         dir14 = dir13;
+        } else {
+            
+        value14 = value22;
+        dir14 = dir22;
         }
         } else {
-            if (value23 > value24) {
+            if (value23 > value13) {
             
-        value14 = value24;
-        dir14 = dir24;
+        value14 = value13;
+        dir14 = dir13;
         } else {
             
         value14 = value23;
@@ -31071,25 +31071,25 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
+            if (value24 > value22) {
             if (value22 > value13) {
-            if (value13 > value24) {
-            
-        value14 = value24;
-        dir14 = dir24;
-        } else {
             
         value14 = value13;
         dir14 = dir13;
-        }
-        } else {
-            if (value22 > value24) {
-            
-        value14 = value24;
-        dir14 = dir24;
         } else {
             
         value14 = value22;
         dir14 = dir22;
+        }
+        } else {
+            if (value24 > value13) {
+            
+        value14 = value13;
+        dir14 = dir13;
+        } else {
+            
+        value14 = value24;
+        dir14 = dir24;
         }
         }
         }
@@ -31103,29 +31103,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-3, 1)
-        if (value37 > value38) {
-            if (value38 > value29) {
-            if (value29 > value20) {
-            
-        value28 = value20;
-        dir28 = dir20;
-        } else {
-            
-        value28 = value29;
-        dir28 = dir29;
-        }
-        } else {
-            if (value38 > value20) {
-            
-        value28 = value20;
-        dir28 = dir20;
-        } else {
-            
-        value28 = value38;
-        dir28 = dir38;
-        }
-        }
-        } else {
+        if (value38 > value37) {
             if (value37 > value29) {
             if (value29 > value20) {
             
@@ -31147,6 +31125,28 @@ public class BabyVision extends BaseRobot {
         dir28 = dir37;
         }
         }
+        } else {
+            if (value38 > value29) {
+            if (value29 > value20) {
+            
+        value28 = value20;
+        dir28 = dir20;
+        } else {
+            
+        value28 = value29;
+        dir28 = dir29;
+        }
+        } else {
+            if (value38 > value20) {
+            
+        value28 = value20;
+        dir28 = dir20;
+        } else {
+            
+        value28 = value38;
+        dir28 = dir38;
+        }
+        }
         }
         
         value28 += 10 + passability28*20;
@@ -31158,18 +31158,8 @@ public class BabyVision extends BaseRobot {
         
 
         // (3, 1)
-        if (value42 > value33) {
-            if (value33 > value43) {
-            if (value43 > value24) {
-            
-        value34 = value24;
-        dir34 = dir24;
-        } else {
-            
-        value34 = value43;
-        dir34 = dir43;
-        }
-        } else {
+        if (value43 > value42) {
+            if (value42 > value33) {
             if (value33 > value24) {
             
         value34 = value24;
@@ -31178,18 +31168,6 @@ public class BabyVision extends BaseRobot {
             
         value34 = value33;
         dir34 = dir33;
-        }
-        }
-        } else {
-            if (value42 > value43) {
-            if (value43 > value24) {
-            
-        value34 = value24;
-        dir34 = dir24;
-        } else {
-            
-        value34 = value43;
-        dir34 = dir43;
         }
         } else {
             if (value42 > value24) {
@@ -31200,6 +31178,28 @@ public class BabyVision extends BaseRobot {
             
         value34 = value42;
         dir34 = dir42;
+        }
+        }
+        } else {
+            if (value43 > value33) {
+            if (value33 > value24) {
+            
+        value34 = value24;
+        dir34 = dir24;
+        } else {
+            
+        value34 = value33;
+        dir34 = dir33;
+        }
+        } else {
+            if (value43 > value24) {
+            
+        value34 = value24;
+        dir34 = dir24;
+        } else {
+            
+        value34 = value43;
+        dir34 = dir43;
         }
         }
         }
@@ -31214,21 +31214,21 @@ public class BabyVision extends BaseRobot {
 
         // (-3, -1)
         if (value56 > value47) {
-            if (value47 > value37) {
-            if (value37 > value38) {
-            
-        value46 = value38;
-        dir46 = dir38;
-        } else {
+            if (value47 > value38) {
+            if (value38 > value37) {
             
         value46 = value37;
         dir46 = dir37;
-        }
         } else {
-            if (value47 > value38) {
             
         value46 = value38;
         dir46 = dir38;
+        }
+        } else {
+            if (value47 > value37) {
+            
+        value46 = value37;
+        dir46 = dir37;
         } else {
             
         value46 = value47;
@@ -31236,21 +31236,21 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
-            if (value56 > value37) {
-            if (value37 > value38) {
-            
-        value46 = value38;
-        dir46 = dir38;
-        } else {
+            if (value56 > value38) {
+            if (value38 > value37) {
             
         value46 = value37;
         dir46 = dir37;
-        }
         } else {
-            if (value56 > value38) {
             
         value46 = value38;
         dir46 = dir38;
+        }
+        } else {
+            if (value56 > value37) {
+            
+        value46 = value37;
+        dir46 = dir37;
         } else {
             
         value46 = value56;
@@ -31268,48 +31268,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (3, -1)
-        if (value60 > value51) {
+        if (value43 > value60) {
+            if (value60 > value51) {
             if (value51 > value42) {
-            if (value42 > value43) {
-            
-        value52 = value43;
-        dir52 = dir43;
-        } else {
             
         value52 = value42;
         dir52 = dir42;
-        }
-        } else {
-            if (value51 > value43) {
-            
-        value52 = value43;
-        dir52 = dir43;
         } else {
             
         value52 = value51;
         dir52 = dir51;
         }
-        }
         } else {
             if (value60 > value42) {
-            if (value42 > value43) {
-            
-        value52 = value43;
-        dir52 = dir43;
-        } else {
             
         value52 = value42;
         dir52 = dir42;
-        }
-        } else {
-            if (value60 > value43) {
-            
-        value52 = value43;
-        dir52 = dir43;
         } else {
             
         value52 = value60;
         dir52 = dir60;
+        }
+        }
+        } else {
+            if (value43 > value51) {
+            if (value51 > value42) {
+            
+        value52 = value42;
+        dir52 = dir42;
+        } else {
+            
+        value52 = value51;
+        dir52 = dir51;
+        }
+        } else {
+            if (value43 > value42) {
+            
+        value52 = value42;
+        dir52 = dir42;
+        } else {
+            
+        value52 = value43;
+        dir52 = dir43;
         }
         }
         }
@@ -31323,48 +31323,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, -3)
-        if (value56 > value57) {
-            if (value57 > value67) {
-            if (value67 > value58) {
+        if (value67 > value58) {
+            if (value58 > value57) {
+            if (value57 > value56) {
             
-        value66 = value58;
-        dir66 = dir58;
-        } else {
-            
-        value66 = value67;
-        dir66 = dir67;
-        }
-        } else {
-            if (value57 > value58) {
-            
-        value66 = value58;
-        dir66 = dir58;
+        value66 = value56;
+        dir66 = dir56;
         } else {
             
         value66 = value57;
         dir66 = dir57;
         }
-        }
         } else {
-            if (value56 > value67) {
-            if (value67 > value58) {
+            if (value58 > value56) {
+            
+        value66 = value56;
+        dir66 = dir56;
+        } else {
             
         value66 = value58;
         dir66 = dir58;
+        }
+        }
+        } else {
+            if (value67 > value57) {
+            if (value57 > value56) {
+            
+        value66 = value56;
+        dir66 = dir56;
+        } else {
+            
+        value66 = value57;
+        dir66 = dir57;
+        }
+        } else {
+            if (value67 > value56) {
+            
+        value66 = value56;
+        dir66 = dir56;
         } else {
             
         value66 = value67;
         dir66 = dir67;
-        }
-        } else {
-            if (value56 > value58) {
-            
-        value66 = value58;
-        dir66 = dir58;
-        } else {
-            
-        value66 = value56;
-        dir66 = dir56;
         }
         }
         }
@@ -31378,48 +31378,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, -3)
-        if (value67 > value58) {
-            if (value58 > value59) {
-            if (value59 > value60) {
-            
-        value68 = value60;
-        dir68 = dir60;
-        } else {
-            
-        value68 = value59;
-        dir68 = dir59;
-        }
-        } else {
-            if (value58 > value60) {
-            
-        value68 = value60;
-        dir68 = dir60;
-        } else {
+        if (value60 > value59) {
+            if (value59 > value67) {
+            if (value67 > value58) {
             
         value68 = value58;
         dir68 = dir58;
-        }
-        }
-        } else {
-            if (value67 > value59) {
-            if (value59 > value60) {
-            
-        value68 = value60;
-        dir68 = dir60;
-        } else {
-            
-        value68 = value59;
-        dir68 = dir59;
-        }
-        } else {
-            if (value67 > value60) {
-            
-        value68 = value60;
-        dir68 = dir60;
         } else {
             
         value68 = value67;
         dir68 = dir67;
+        }
+        } else {
+            if (value59 > value58) {
+            
+        value68 = value58;
+        dir68 = dir58;
+        } else {
+            
+        value68 = value59;
+        dir68 = dir59;
+        }
+        }
+        } else {
+            if (value60 > value67) {
+            if (value67 > value58) {
+            
+        value68 = value58;
+        dir68 = dir58;
+        } else {
+            
+        value68 = value67;
+        dir68 = dir67;
+        }
+        } else {
+            if (value60 > value58) {
+            
+        value68 = value58;
+        dir68 = dir58;
+        } else {
+            
+        value68 = value60;
+        dir68 = dir60;
         }
         }
         }
@@ -31433,17 +31433,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, 3)
-        if (value20 > value21) {
-            if (value21 > value12) {
-            
-        value11 = value12;
-        dir11 = dir12;
-        } else {
-            
-        value11 = value21;
-        dir11 = dir21;
-        }
-        } else {
+        if (value21 > value20) {
             if (value20 > value12) {
             
         value11 = value12;
@@ -31452,6 +31442,16 @@ public class BabyVision extends BaseRobot {
             
         value11 = value20;
         dir11 = dir20;
+        }
+        } else {
+            if (value21 > value12) {
+            
+        value11 = value12;
+        dir11 = dir12;
+        } else {
+            
+        value11 = value21;
+        dir11 = dir21;
         }
         }
         
@@ -31464,17 +31464,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, 3)
-        if (value23 > value24) {
-            if (value24 > value14) {
-            
-        value15 = value14;
-        dir15 = dir14;
-        } else {
-            
-        value15 = value24;
-        dir15 = dir24;
-        }
-        } else {
+        if (value24 > value23) {
             if (value23 > value14) {
             
         value15 = value14;
@@ -31483,6 +31473,16 @@ public class BabyVision extends BaseRobot {
             
         value15 = value23;
         dir15 = dir23;
+        }
+        } else {
+            if (value24 > value14) {
+            
+        value15 = value14;
+        dir15 = dir14;
+        } else {
+            
+        value15 = value24;
+        dir15 = dir24;
         }
         }
         
@@ -31495,29 +31495,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-3, 2)
-        if (value28 > value29) {
-            if (value29 > value20) {
-            if (value20 > value11) {
-            
-        value19 = value11;
-        dir19 = dir11;
-        } else {
-            
-        value19 = value20;
-        dir19 = dir20;
-        }
-        } else {
-            if (value29 > value11) {
-            
-        value19 = value11;
-        dir19 = dir11;
-        } else {
-            
-        value19 = value29;
-        dir19 = dir29;
-        }
-        }
-        } else {
+        if (value29 > value28) {
             if (value28 > value20) {
             if (value20 > value11) {
             
@@ -31539,6 +31517,28 @@ public class BabyVision extends BaseRobot {
         dir19 = dir28;
         }
         }
+        } else {
+            if (value29 > value20) {
+            if (value20 > value11) {
+            
+        value19 = value11;
+        dir19 = dir11;
+        } else {
+            
+        value19 = value20;
+        dir19 = dir20;
+        }
+        } else {
+            if (value29 > value11) {
+            
+        value19 = value11;
+        dir19 = dir11;
+        } else {
+            
+        value19 = value29;
+        dir19 = dir29;
+        }
+        }
         }
         
         value19 += 10 + passability19*20;
@@ -31550,18 +31550,8 @@ public class BabyVision extends BaseRobot {
         
 
         // (3, 2)
-        if (value33 > value24) {
-            if (value24 > value34) {
-            if (value34 > value15) {
-            
-        value25 = value15;
-        dir25 = dir15;
-        } else {
-            
-        value25 = value34;
-        dir25 = dir34;
-        }
-        } else {
+        if (value34 > value33) {
+            if (value33 > value24) {
             if (value24 > value15) {
             
         value25 = value15;
@@ -31570,18 +31560,6 @@ public class BabyVision extends BaseRobot {
             
         value25 = value24;
         dir25 = dir24;
-        }
-        }
-        } else {
-            if (value33 > value34) {
-            if (value34 > value15) {
-            
-        value25 = value15;
-        dir25 = dir15;
-        } else {
-            
-        value25 = value34;
-        dir25 = dir34;
         }
         } else {
             if (value33 > value15) {
@@ -31592,6 +31570,28 @@ public class BabyVision extends BaseRobot {
             
         value25 = value33;
         dir25 = dir33;
+        }
+        }
+        } else {
+            if (value34 > value24) {
+            if (value24 > value15) {
+            
+        value25 = value15;
+        dir25 = dir15;
+        } else {
+            
+        value25 = value24;
+        dir25 = dir24;
+        }
+        } else {
+            if (value34 > value15) {
+            
+        value25 = value15;
+        dir25 = dir15;
+        } else {
+            
+        value25 = value34;
+        dir25 = dir34;
         }
         }
         }
@@ -31605,21 +31605,21 @@ public class BabyVision extends BaseRobot {
         
 
         // (-3, -2)
-        if (value56 > value46) {
-            if (value46 > value47) {
-            
-        value55 = value47;
-        dir55 = dir47;
-        } else {
+        if (value56 > value47) {
+            if (value47 > value46) {
             
         value55 = value46;
         dir55 = dir46;
-        }
         } else {
-            if (value56 > value47) {
             
         value55 = value47;
         dir55 = dir47;
+        }
+        } else {
+            if (value56 > value46) {
+            
+        value55 = value46;
+        dir55 = dir46;
         } else {
             
         value55 = value56;
@@ -31636,25 +31636,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (3, -2)
-        if (value60 > value51) {
-            if (value51 > value52) {
-            
-        value61 = value52;
-        dir61 = dir52;
-        } else {
+        if (value52 > value60) {
+            if (value60 > value51) {
             
         value61 = value51;
         dir61 = dir51;
-        }
-        } else {
-            if (value60 > value52) {
-            
-        value61 = value52;
-        dir61 = dir52;
         } else {
             
         value61 = value60;
         dir61 = dir60;
+        }
+        } else {
+            if (value52 > value51) {
+            
+        value61 = value51;
+        dir61 = dir51;
+        } else {
+            
+        value61 = value52;
+        dir61 = dir52;
         }
         }
         
@@ -31667,48 +31667,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, -3)
-        if (value55 > value56) {
-            if (value56 > value66) {
-            if (value66 > value57) {
+        if (value66 > value57) {
+            if (value57 > value56) {
+            if (value56 > value55) {
             
-        value65 = value57;
-        dir65 = dir57;
-        } else {
-            
-        value65 = value66;
-        dir65 = dir66;
-        }
-        } else {
-            if (value56 > value57) {
-            
-        value65 = value57;
-        dir65 = dir57;
+        value65 = value55;
+        dir65 = dir55;
         } else {
             
         value65 = value56;
         dir65 = dir56;
         }
-        }
         } else {
-            if (value55 > value66) {
-            if (value66 > value57) {
+            if (value57 > value55) {
+            
+        value65 = value55;
+        dir65 = dir55;
+        } else {
             
         value65 = value57;
         dir65 = dir57;
+        }
+        }
+        } else {
+            if (value66 > value56) {
+            if (value56 > value55) {
+            
+        value65 = value55;
+        dir65 = dir55;
+        } else {
+            
+        value65 = value56;
+        dir65 = dir56;
+        }
+        } else {
+            if (value66 > value55) {
+            
+        value65 = value55;
+        dir65 = dir55;
         } else {
             
         value65 = value66;
         dir65 = dir66;
-        }
-        } else {
-            if (value55 > value57) {
-            
-        value65 = value57;
-        dir65 = dir57;
-        } else {
-            
-        value65 = value55;
-        dir65 = dir55;
         }
         }
         }
@@ -31722,48 +31722,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, -3)
-        if (value68 > value59) {
-            if (value59 > value60) {
-            if (value60 > value61) {
-            
-        value69 = value61;
-        dir69 = dir61;
-        } else {
-            
-        value69 = value60;
-        dir69 = dir60;
-        }
-        } else {
-            if (value59 > value61) {
-            
-        value69 = value61;
-        dir69 = dir61;
-        } else {
+        if (value61 > value60) {
+            if (value60 > value68) {
+            if (value68 > value59) {
             
         value69 = value59;
         dir69 = dir59;
-        }
-        }
-        } else {
-            if (value68 > value60) {
-            if (value60 > value61) {
-            
-        value69 = value61;
-        dir69 = dir61;
-        } else {
-            
-        value69 = value60;
-        dir69 = dir60;
-        }
-        } else {
-            if (value68 > value61) {
-            
-        value69 = value61;
-        dir69 = dir61;
         } else {
             
         value69 = value68;
         dir69 = dir68;
+        }
+        } else {
+            if (value60 > value59) {
+            
+        value69 = value59;
+        dir69 = dir59;
+        } else {
+            
+        value69 = value60;
+        dir69 = dir60;
+        }
+        }
+        } else {
+            if (value61 > value68) {
+            if (value68 > value59) {
+            
+        value69 = value59;
+        dir69 = dir59;
+        } else {
+            
+        value69 = value68;
+        dir69 = dir68;
+        }
+        } else {
+            if (value61 > value59) {
+            
+        value69 = value59;
+        dir69 = dir59;
+        } else {
+            
+        value69 = value61;
+        dir69 = dir61;
         }
         }
         }
@@ -31777,25 +31777,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, 4)
-        if (value12 > value13) {
-            if (value13 > value14) {
+        if (value14 > value13) {
+            if (value13 > value12) {
             
-        value4 = value14;
-        dir4 = dir14;
+        value4 = value12;
+        dir4 = dir12;
         } else {
             
         value4 = value13;
         dir4 = dir13;
         }
         } else {
-            if (value12 > value14) {
-            
-        value4 = value14;
-        dir4 = dir14;
-        } else {
+            if (value14 > value12) {
             
         value4 = value12;
         dir4 = dir12;
+        } else {
+            
+        value4 = value14;
+        dir4 = dir14;
         }
         }
         
@@ -31870,25 +31870,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (0, -4)
-        if (value66 > value67) {
-            if (value67 > value68) {
+        if (value68 > value67) {
+            if (value67 > value66) {
             
-        value76 = value68;
-        dir76 = dir68;
+        value76 = value66;
+        dir76 = dir66;
         } else {
             
         value76 = value67;
         dir76 = dir67;
         }
         } else {
-            if (value66 > value68) {
-            
-        value76 = value68;
-        dir76 = dir68;
-        } else {
+            if (value68 > value66) {
             
         value76 = value66;
         dir76 = dir66;
+        } else {
+            
+        value76 = value68;
+        dir76 = dir68;
         }
         }
         
@@ -31901,16 +31901,16 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, 4)
-        if (value11 > value12) {
-            if (value12 > value13) {
-            if (value13 > value4) {
+        if (value13 > value12) {
+            if (value12 > value11) {
+            if (value11 > value4) {
             
         value3 = value4;
         dir3 = dir4;
         } else {
             
-        value3 = value13;
-        dir3 = dir13;
+        value3 = value11;
+        dir3 = dir11;
         }
         } else {
             if (value12 > value4) {
@@ -31924,17 +31924,7 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
-            if (value11 > value13) {
-            if (value13 > value4) {
-            
-        value3 = value4;
-        dir3 = dir4;
-        } else {
-            
-        value3 = value13;
-        dir3 = dir13;
-        }
-        } else {
+            if (value13 > value11) {
             if (value11 > value4) {
             
         value3 = value4;
@@ -31943,6 +31933,16 @@ public class BabyVision extends BaseRobot {
             
         value3 = value11;
         dir3 = dir11;
+        }
+        } else {
+            if (value13 > value4) {
+            
+        value3 = value4;
+        dir3 = dir4;
+        } else {
+            
+        value3 = value13;
+        dir3 = dir13;
         }
         }
         }
@@ -31956,22 +31956,22 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, 4)
-        if (value13 > value14) {
-            if (value14 > value4) {
-            if (value4 > value15) {
-            
-        value5 = value15;
-        dir5 = dir15;
-        } else {
+        if (value15 > value14) {
+            if (value14 > value13) {
+            if (value13 > value4) {
             
         value5 = value4;
         dir5 = dir4;
+        } else {
+            
+        value5 = value13;
+        dir5 = dir13;
         }
         } else {
-            if (value14 > value15) {
+            if (value14 > value4) {
             
-        value5 = value15;
-        dir5 = dir15;
+        value5 = value4;
+        dir5 = dir4;
         } else {
             
         value5 = value14;
@@ -31979,25 +31979,25 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
+            if (value15 > value13) {
             if (value13 > value4) {
-            if (value4 > value15) {
-            
-        value5 = value15;
-        dir5 = dir15;
-        } else {
             
         value5 = value4;
         dir5 = dir4;
-        }
-        } else {
-            if (value13 > value15) {
-            
-        value5 = value15;
-        dir5 = dir15;
         } else {
             
         value5 = value13;
         dir5 = dir13;
+        }
+        } else {
+            if (value15 > value4) {
+            
+        value5 = value4;
+        dir5 = dir4;
+        } else {
+            
+        value5 = value15;
+        dir5 = dir15;
         }
         }
         }
@@ -32011,29 +32011,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-4, 1)
-        if (value36 > value37) {
-            if (value37 > value28) {
-            if (value28 > value19) {
-            
-        value27 = value19;
-        dir27 = dir19;
-        } else {
-            
-        value27 = value28;
-        dir27 = dir28;
-        }
-        } else {
-            if (value37 > value19) {
-            
-        value27 = value19;
-        dir27 = dir19;
-        } else {
-            
-        value27 = value37;
-        dir27 = dir37;
-        }
-        }
-        } else {
+        if (value37 > value36) {
             if (value36 > value28) {
             if (value28 > value19) {
             
@@ -32055,6 +32033,28 @@ public class BabyVision extends BaseRobot {
         dir27 = dir36;
         }
         }
+        } else {
+            if (value37 > value28) {
+            if (value28 > value19) {
+            
+        value27 = value19;
+        dir27 = dir19;
+        } else {
+            
+        value27 = value28;
+        dir27 = dir28;
+        }
+        } else {
+            if (value37 > value19) {
+            
+        value27 = value19;
+        dir27 = dir19;
+        } else {
+            
+        value27 = value37;
+        dir27 = dir37;
+        }
+        }
         }
         
         value27 += 10 + passability27*20;
@@ -32066,18 +32066,8 @@ public class BabyVision extends BaseRobot {
         
 
         // (4, 1)
-        if (value43 > value34) {
-            if (value34 > value44) {
-            if (value44 > value25) {
-            
-        value35 = value25;
-        dir35 = dir25;
-        } else {
-            
-        value35 = value44;
-        dir35 = dir44;
-        }
-        } else {
+        if (value44 > value43) {
+            if (value43 > value34) {
             if (value34 > value25) {
             
         value35 = value25;
@@ -32086,18 +32076,6 @@ public class BabyVision extends BaseRobot {
             
         value35 = value34;
         dir35 = dir34;
-        }
-        }
-        } else {
-            if (value43 > value44) {
-            if (value44 > value25) {
-            
-        value35 = value25;
-        dir35 = dir25;
-        } else {
-            
-        value35 = value44;
-        dir35 = dir44;
         }
         } else {
             if (value43 > value25) {
@@ -32108,6 +32086,28 @@ public class BabyVision extends BaseRobot {
             
         value35 = value43;
         dir35 = dir43;
+        }
+        }
+        } else {
+            if (value44 > value34) {
+            if (value34 > value25) {
+            
+        value35 = value25;
+        dir35 = dir25;
+        } else {
+            
+        value35 = value34;
+        dir35 = dir34;
+        }
+        } else {
+            if (value44 > value25) {
+            
+        value35 = value25;
+        dir35 = dir25;
+        } else {
+            
+        value35 = value44;
+        dir35 = dir44;
         }
         }
         }
@@ -32122,21 +32122,21 @@ public class BabyVision extends BaseRobot {
 
         // (-4, -1)
         if (value55 > value46) {
-            if (value46 > value36) {
-            if (value36 > value37) {
-            
-        value45 = value37;
-        dir45 = dir37;
-        } else {
+            if (value46 > value37) {
+            if (value37 > value36) {
             
         value45 = value36;
         dir45 = dir36;
-        }
         } else {
-            if (value46 > value37) {
             
         value45 = value37;
         dir45 = dir37;
+        }
+        } else {
+            if (value46 > value36) {
+            
+        value45 = value36;
+        dir45 = dir36;
         } else {
             
         value45 = value46;
@@ -32144,21 +32144,21 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
-            if (value55 > value36) {
-            if (value36 > value37) {
-            
-        value45 = value37;
-        dir45 = dir37;
-        } else {
+            if (value55 > value37) {
+            if (value37 > value36) {
             
         value45 = value36;
         dir45 = dir36;
-        }
         } else {
-            if (value55 > value37) {
             
         value45 = value37;
         dir45 = dir37;
+        }
+        } else {
+            if (value55 > value36) {
+            
+        value45 = value36;
+        dir45 = dir36;
         } else {
             
         value45 = value55;
@@ -32176,48 +32176,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (4, -1)
-        if (value61 > value52) {
+        if (value44 > value61) {
+            if (value61 > value52) {
             if (value52 > value43) {
-            if (value43 > value44) {
-            
-        value53 = value44;
-        dir53 = dir44;
-        } else {
             
         value53 = value43;
         dir53 = dir43;
-        }
-        } else {
-            if (value52 > value44) {
-            
-        value53 = value44;
-        dir53 = dir44;
         } else {
             
         value53 = value52;
         dir53 = dir52;
         }
-        }
         } else {
             if (value61 > value43) {
-            if (value43 > value44) {
-            
-        value53 = value44;
-        dir53 = dir44;
-        } else {
             
         value53 = value43;
         dir53 = dir43;
-        }
-        } else {
-            if (value61 > value44) {
-            
-        value53 = value44;
-        dir53 = dir44;
         } else {
             
         value53 = value61;
         dir53 = dir61;
+        }
+        }
+        } else {
+            if (value44 > value52) {
+            if (value52 > value43) {
+            
+        value53 = value43;
+        dir53 = dir43;
+        } else {
+            
+        value53 = value52;
+        dir53 = dir52;
+        }
+        } else {
+            if (value44 > value43) {
+            
+        value53 = value43;
+        dir53 = dir43;
+        } else {
+            
+        value53 = value44;
+        dir53 = dir44;
         }
         }
         }
@@ -32231,48 +32231,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (-1, -4)
-        if (value65 > value66) {
-            if (value66 > value76) {
-            if (value76 > value67) {
+        if (value76 > value67) {
+            if (value67 > value66) {
+            if (value66 > value65) {
             
-        value75 = value67;
-        dir75 = dir67;
-        } else {
-            
-        value75 = value76;
-        dir75 = dir76;
-        }
-        } else {
-            if (value66 > value67) {
-            
-        value75 = value67;
-        dir75 = dir67;
+        value75 = value65;
+        dir75 = dir65;
         } else {
             
         value75 = value66;
         dir75 = dir66;
         }
-        }
         } else {
-            if (value65 > value76) {
-            if (value76 > value67) {
+            if (value67 > value65) {
+            
+        value75 = value65;
+        dir75 = dir65;
+        } else {
             
         value75 = value67;
         dir75 = dir67;
+        }
+        }
+        } else {
+            if (value76 > value66) {
+            if (value66 > value65) {
+            
+        value75 = value65;
+        dir75 = dir65;
+        } else {
+            
+        value75 = value66;
+        dir75 = dir66;
+        }
+        } else {
+            if (value76 > value65) {
+            
+        value75 = value65;
+        dir75 = dir65;
         } else {
             
         value75 = value76;
         dir75 = dir76;
-        }
-        } else {
-            if (value65 > value67) {
-            
-        value75 = value67;
-        dir75 = dir67;
-        } else {
-            
-        value75 = value65;
-        dir75 = dir65;
         }
         }
         }
@@ -32286,48 +32286,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (1, -4)
-        if (value76 > value67) {
-            if (value67 > value68) {
-            if (value68 > value69) {
-            
-        value77 = value69;
-        dir77 = dir69;
-        } else {
-            
-        value77 = value68;
-        dir77 = dir68;
-        }
-        } else {
-            if (value67 > value69) {
-            
-        value77 = value69;
-        dir77 = dir69;
-        } else {
+        if (value69 > value68) {
+            if (value68 > value76) {
+            if (value76 > value67) {
             
         value77 = value67;
         dir77 = dir67;
-        }
-        }
-        } else {
-            if (value76 > value68) {
-            if (value68 > value69) {
-            
-        value77 = value69;
-        dir77 = dir69;
-        } else {
-            
-        value77 = value68;
-        dir77 = dir68;
-        }
-        } else {
-            if (value76 > value69) {
-            
-        value77 = value69;
-        dir77 = dir69;
         } else {
             
         value77 = value76;
         dir77 = dir76;
+        }
+        } else {
+            if (value68 > value67) {
+            
+        value77 = value67;
+        dir77 = dir67;
+        } else {
+            
+        value77 = value68;
+        dir77 = dir68;
+        }
+        }
+        } else {
+            if (value69 > value76) {
+            if (value76 > value67) {
+            
+        value77 = value67;
+        dir77 = dir67;
+        } else {
+            
+        value77 = value76;
+        dir77 = dir76;
+        }
+        } else {
+            if (value69 > value67) {
+            
+        value77 = value67;
+        dir77 = dir67;
+        } else {
+            
+        value77 = value69;
+        dir77 = dir69;
         }
         }
         }
@@ -32341,17 +32341,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-3, 3)
-        if (value19 > value20) {
-            if (value20 > value11) {
-            
-        value10 = value11;
-        dir10 = dir11;
-        } else {
-            
-        value10 = value20;
-        dir10 = dir20;
-        }
-        } else {
+        if (value20 > value19) {
             if (value19 > value11) {
             
         value10 = value11;
@@ -32360,6 +32350,16 @@ public class BabyVision extends BaseRobot {
             
         value10 = value19;
         dir10 = dir19;
+        }
+        } else {
+            if (value20 > value11) {
+            
+        value10 = value11;
+        dir10 = dir11;
+        } else {
+            
+        value10 = value20;
+        dir10 = dir20;
         }
         }
         
@@ -32372,17 +32372,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (3, 3)
-        if (value24 > value25) {
-            if (value25 > value15) {
-            
-        value16 = value15;
-        dir16 = dir15;
-        } else {
-            
-        value16 = value25;
-        dir16 = dir25;
-        }
-        } else {
+        if (value25 > value24) {
             if (value24 > value15) {
             
         value16 = value15;
@@ -32391,6 +32381,16 @@ public class BabyVision extends BaseRobot {
             
         value16 = value24;
         dir16 = dir24;
+        }
+        } else {
+            if (value25 > value15) {
+            
+        value16 = value15;
+        dir16 = dir15;
+        } else {
+            
+        value16 = value25;
+        dir16 = dir25;
         }
         }
         
@@ -32403,25 +32403,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (-3, -3)
-        if (value55 > value65) {
-            if (value65 > value56) {
+        if (value65 > value56) {
+            if (value56 > value55) {
+            
+        value64 = value55;
+        dir64 = dir55;
+        } else {
             
         value64 = value56;
         dir64 = dir56;
+        }
+        } else {
+            if (value65 > value55) {
+            
+        value64 = value55;
+        dir64 = dir55;
         } else {
             
         value64 = value65;
         dir64 = dir65;
-        }
-        } else {
-            if (value55 > value56) {
-            
-        value64 = value56;
-        dir64 = dir56;
-        } else {
-            
-        value64 = value55;
-        dir64 = dir55;
         }
         }
         
@@ -32434,25 +32434,25 @@ public class BabyVision extends BaseRobot {
         
 
         // (3, -3)
-        if (value69 > value60) {
-            if (value60 > value61) {
-            
-        value70 = value61;
-        dir70 = dir61;
-        } else {
+        if (value61 > value69) {
+            if (value69 > value60) {
             
         value70 = value60;
         dir70 = dir60;
-        }
-        } else {
-            if (value69 > value61) {
-            
-        value70 = value61;
-        dir70 = dir61;
         } else {
             
         value70 = value69;
         dir70 = dir69;
+        }
+        } else {
+            if (value61 > value60) {
+            
+        value70 = value60;
+        dir70 = dir60;
+        } else {
+            
+        value70 = value61;
+        dir70 = dir61;
         }
         }
         
@@ -32465,16 +32465,16 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, 4)
-        if (value10 > value11) {
-            if (value11 > value12) {
-            if (value12 > value3) {
+        if (value12 > value11) {
+            if (value11 > value10) {
+            if (value10 > value3) {
             
         value2 = value3;
         dir2 = dir3;
         } else {
             
-        value2 = value12;
-        dir2 = dir12;
+        value2 = value10;
+        dir2 = dir10;
         }
         } else {
             if (value11 > value3) {
@@ -32488,17 +32488,7 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
-            if (value10 > value12) {
-            if (value12 > value3) {
-            
-        value2 = value3;
-        dir2 = dir3;
-        } else {
-            
-        value2 = value12;
-        dir2 = dir12;
-        }
-        } else {
+            if (value12 > value10) {
             if (value10 > value3) {
             
         value2 = value3;
@@ -32507,6 +32497,16 @@ public class BabyVision extends BaseRobot {
             
         value2 = value10;
         dir2 = dir10;
+        }
+        } else {
+            if (value12 > value3) {
+            
+        value2 = value3;
+        dir2 = dir3;
+        } else {
+            
+        value2 = value12;
+        dir2 = dir12;
         }
         }
         }
@@ -32520,22 +32520,22 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, 4)
-        if (value14 > value15) {
-            if (value15 > value5) {
-            if (value5 > value16) {
-            
-        value6 = value16;
-        dir6 = dir16;
-        } else {
+        if (value16 > value15) {
+            if (value15 > value14) {
+            if (value14 > value5) {
             
         value6 = value5;
         dir6 = dir5;
+        } else {
+            
+        value6 = value14;
+        dir6 = dir14;
         }
         } else {
-            if (value15 > value16) {
+            if (value15 > value5) {
             
-        value6 = value16;
-        dir6 = dir16;
+        value6 = value5;
+        dir6 = dir5;
         } else {
             
         value6 = value15;
@@ -32543,25 +32543,25 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
+            if (value16 > value14) {
             if (value14 > value5) {
-            if (value5 > value16) {
-            
-        value6 = value16;
-        dir6 = dir16;
-        } else {
             
         value6 = value5;
         dir6 = dir5;
-        }
-        } else {
-            if (value14 > value16) {
-            
-        value6 = value16;
-        dir6 = dir16;
         } else {
             
         value6 = value14;
         dir6 = dir14;
+        }
+        } else {
+            if (value16 > value5) {
+            
+        value6 = value5;
+        dir6 = dir5;
+        } else {
+            
+        value6 = value16;
+        dir6 = dir16;
         }
         }
         }
@@ -32575,29 +32575,7 @@ public class BabyVision extends BaseRobot {
         
 
         // (-4, 2)
-        if (value27 > value28) {
-            if (value28 > value19) {
-            if (value19 > value10) {
-            
-        value18 = value10;
-        dir18 = dir10;
-        } else {
-            
-        value18 = value19;
-        dir18 = dir19;
-        }
-        } else {
-            if (value28 > value10) {
-            
-        value18 = value10;
-        dir18 = dir10;
-        } else {
-            
-        value18 = value28;
-        dir18 = dir28;
-        }
-        }
-        } else {
+        if (value28 > value27) {
             if (value27 > value19) {
             if (value19 > value10) {
             
@@ -32619,6 +32597,28 @@ public class BabyVision extends BaseRobot {
         dir18 = dir27;
         }
         }
+        } else {
+            if (value28 > value19) {
+            if (value19 > value10) {
+            
+        value18 = value10;
+        dir18 = dir10;
+        } else {
+            
+        value18 = value19;
+        dir18 = dir19;
+        }
+        } else {
+            if (value28 > value10) {
+            
+        value18 = value10;
+        dir18 = dir10;
+        } else {
+            
+        value18 = value28;
+        dir18 = dir28;
+        }
+        }
         }
         
         value18 += 10 + passability18*20;
@@ -32630,18 +32630,8 @@ public class BabyVision extends BaseRobot {
         
 
         // (4, 2)
-        if (value34 > value25) {
-            if (value25 > value35) {
-            if (value35 > value16) {
-            
-        value26 = value16;
-        dir26 = dir16;
-        } else {
-            
-        value26 = value35;
-        dir26 = dir35;
-        }
-        } else {
+        if (value35 > value34) {
+            if (value34 > value25) {
             if (value25 > value16) {
             
         value26 = value16;
@@ -32650,18 +32640,6 @@ public class BabyVision extends BaseRobot {
             
         value26 = value25;
         dir26 = dir25;
-        }
-        }
-        } else {
-            if (value34 > value35) {
-            if (value35 > value16) {
-            
-        value26 = value16;
-        dir26 = dir16;
-        } else {
-            
-        value26 = value35;
-        dir26 = dir35;
         }
         } else {
             if (value34 > value16) {
@@ -32672,6 +32650,28 @@ public class BabyVision extends BaseRobot {
             
         value26 = value34;
         dir26 = dir34;
+        }
+        }
+        } else {
+            if (value35 > value25) {
+            if (value25 > value16) {
+            
+        value26 = value16;
+        dir26 = dir16;
+        } else {
+            
+        value26 = value25;
+        dir26 = dir25;
+        }
+        } else {
+            if (value35 > value16) {
+            
+        value26 = value16;
+        dir26 = dir16;
+        } else {
+            
+        value26 = value35;
+        dir26 = dir35;
         }
         }
         }
@@ -32686,21 +32686,21 @@ public class BabyVision extends BaseRobot {
 
         // (-4, -2)
         if (value64 > value55) {
-            if (value55 > value45) {
-            if (value45 > value46) {
-            
-        value54 = value46;
-        dir54 = dir46;
-        } else {
+            if (value55 > value46) {
+            if (value46 > value45) {
             
         value54 = value45;
         dir54 = dir45;
-        }
         } else {
-            if (value55 > value46) {
             
         value54 = value46;
         dir54 = dir46;
+        }
+        } else {
+            if (value55 > value45) {
+            
+        value54 = value45;
+        dir54 = dir45;
         } else {
             
         value54 = value55;
@@ -32708,21 +32708,21 @@ public class BabyVision extends BaseRobot {
         }
         }
         } else {
-            if (value64 > value45) {
-            if (value45 > value46) {
-            
-        value54 = value46;
-        dir54 = dir46;
-        } else {
+            if (value64 > value46) {
+            if (value46 > value45) {
             
         value54 = value45;
         dir54 = dir45;
-        }
         } else {
-            if (value64 > value46) {
             
         value54 = value46;
         dir54 = dir46;
+        }
+        } else {
+            if (value64 > value45) {
+            
+        value54 = value45;
+        dir54 = dir45;
         } else {
             
         value54 = value64;
@@ -32740,48 +32740,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (4, -2)
-        if (value70 > value61) {
+        if (value53 > value70) {
+            if (value70 > value61) {
             if (value61 > value52) {
-            if (value52 > value53) {
-            
-        value62 = value53;
-        dir62 = dir53;
-        } else {
             
         value62 = value52;
         dir62 = dir52;
-        }
-        } else {
-            if (value61 > value53) {
-            
-        value62 = value53;
-        dir62 = dir53;
         } else {
             
         value62 = value61;
         dir62 = dir61;
         }
-        }
         } else {
             if (value70 > value52) {
-            if (value52 > value53) {
-            
-        value62 = value53;
-        dir62 = dir53;
-        } else {
             
         value62 = value52;
         dir62 = dir52;
-        }
-        } else {
-            if (value70 > value53) {
-            
-        value62 = value53;
-        dir62 = dir53;
         } else {
             
         value62 = value70;
         dir62 = dir70;
+        }
+        }
+        } else {
+            if (value53 > value61) {
+            if (value61 > value52) {
+            
+        value62 = value52;
+        dir62 = dir52;
+        } else {
+            
+        value62 = value61;
+        dir62 = dir61;
+        }
+        } else {
+            if (value53 > value52) {
+            
+        value62 = value52;
+        dir62 = dir52;
+        } else {
+            
+        value62 = value53;
+        dir62 = dir53;
         }
         }
         }
@@ -32795,48 +32795,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (-2, -4)
-        if (value64 > value65) {
-            if (value65 > value75) {
-            if (value75 > value66) {
+        if (value75 > value66) {
+            if (value66 > value65) {
+            if (value65 > value64) {
             
-        value74 = value66;
-        dir74 = dir66;
-        } else {
-            
-        value74 = value75;
-        dir74 = dir75;
-        }
-        } else {
-            if (value65 > value66) {
-            
-        value74 = value66;
-        dir74 = dir66;
+        value74 = value64;
+        dir74 = dir64;
         } else {
             
         value74 = value65;
         dir74 = dir65;
         }
-        }
         } else {
-            if (value64 > value75) {
-            if (value75 > value66) {
+            if (value66 > value64) {
+            
+        value74 = value64;
+        dir74 = dir64;
+        } else {
             
         value74 = value66;
         dir74 = dir66;
+        }
+        }
+        } else {
+            if (value75 > value65) {
+            if (value65 > value64) {
+            
+        value74 = value64;
+        dir74 = dir64;
+        } else {
+            
+        value74 = value65;
+        dir74 = dir65;
+        }
+        } else {
+            if (value75 > value64) {
+            
+        value74 = value64;
+        dir74 = dir64;
         } else {
             
         value74 = value75;
         dir74 = dir75;
-        }
-        } else {
-            if (value64 > value66) {
-            
-        value74 = value66;
-        dir74 = dir66;
-        } else {
-            
-        value74 = value64;
-        dir74 = dir64;
         }
         }
         }
@@ -32850,48 +32850,48 @@ public class BabyVision extends BaseRobot {
         
 
         // (2, -4)
-        if (value77 > value68) {
-            if (value68 > value69) {
-            if (value69 > value70) {
-            
-        value78 = value70;
-        dir78 = dir70;
-        } else {
-            
-        value78 = value69;
-        dir78 = dir69;
-        }
-        } else {
-            if (value68 > value70) {
-            
-        value78 = value70;
-        dir78 = dir70;
-        } else {
+        if (value70 > value69) {
+            if (value69 > value77) {
+            if (value77 > value68) {
             
         value78 = value68;
         dir78 = dir68;
-        }
-        }
-        } else {
-            if (value77 > value69) {
-            if (value69 > value70) {
-            
-        value78 = value70;
-        dir78 = dir70;
-        } else {
-            
-        value78 = value69;
-        dir78 = dir69;
-        }
-        } else {
-            if (value77 > value70) {
-            
-        value78 = value70;
-        dir78 = dir70;
         } else {
             
         value78 = value77;
         dir78 = dir77;
+        }
+        } else {
+            if (value69 > value68) {
+            
+        value78 = value68;
+        dir78 = dir68;
+        } else {
+            
+        value78 = value69;
+        dir78 = dir69;
+        }
+        }
+        } else {
+            if (value70 > value77) {
+            if (value77 > value68) {
+            
+        value78 = value68;
+        dir78 = dir68;
+        } else {
+            
+        value78 = value77;
+        dir78 = dir77;
+        }
+        } else {
+            if (value70 > value68) {
+            
+        value78 = value68;
+        dir78 = dir68;
+        } else {
+            
+        value78 = value70;
+        dir78 = dir70;
         }
         }
         }

@@ -76,7 +76,7 @@ public class Comms extends BaseRobot {
     {% endif %}
     {% endfor %}
 
-    public static void readSqueaks() {
+    public static void readSqueaks() throws GameActionException {
         {% macro readRound(round) %}
         for(Message msg : rc.readSqueaks({{ round }})) {
             int message = msg.getBytes();
@@ -84,7 +84,7 @@ public class Comms extends BaseRobot {
                 {% for entry in squeakComms %}
                 case {{ entry.packet_index }}: // {{ entry.datatype|capitalize }}
                     {% if entry.datatype == "enemyking"%}
-                    MapLocation enemyKingLoc = Utils.intToLoc(message >> {{ entry.prefix_bits}});
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> {{ entry.prefix_bits}});
                     if(EnemyTracker.nearestEnemyKing == null 
                         || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     {% elif entry.datatype == "buildking"%}
@@ -92,9 +92,8 @@ public class Comms extends BaseRobot {
                     upgradeLocExpiration = {{ round }};
                     {% elif entry.datatype == "baitcat"%}
                     {% elif entry.datatype == "cheesemine"%}
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >> {{ entry.prefix_bits}});
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> {{ entry.prefix_bits}});
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
-                    
                     {% endif%}
                     break;
                 {% endfor %}

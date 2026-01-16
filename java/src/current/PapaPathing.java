@@ -645,9 +645,10 @@ public class PapaPathing extends BaseRobot {
             return;
         }*/
 
-        // Finally get the best direction from semi-BFS (greedy select nearest bfs)
+        // Finally get the best direction from BFS, if not found then greedy select nearest bfs
         Direction bestDir = PapaVision.getBFSDir(currentBugPosition);
         
+        if(rc.getType() == UnitType.RAT_KING) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir), 255, 255, 0);
 
         if(bestDir == null) {
             //resetPathing(target);
@@ -1387,8 +1388,8 @@ public class PapaPathing extends BaseRobot {
     public static void move(Direction dir) throws GameActionException {
         MapLocation loc = rc.getLocation().add(dir);
         
-        if(!safeForKing(dir)) {
-            //System.out.println(loc + " not safe for king!");
+        if(Constants.RAT_KING_ESCORT && !safeForKing(dir)) {
+            System.out.println(loc + " not safe for king!");
             return;
         }
         

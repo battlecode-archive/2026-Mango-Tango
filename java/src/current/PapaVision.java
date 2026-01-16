@@ -7534,7 +7534,7 @@ public class PapaVision extends BaseRobot {
                         + passability72
                         + passability61
                         + passability50;
-            if(dirtCount60 > 0 && map60 != null) rc.setIndicatorDot(loc60, Math.min(dirtCount60*40, 255),0,0);
+            //if(dirtCount60 > 0 && map60 != null) rc.setIndicatorDot(loc60, Math.min(dirtCount60*40, 255),0,0);
             dirtCount49 = 0
                         + passability59
                         + passability48
@@ -7545,7 +7545,7 @@ public class PapaVision extends BaseRobot {
                         + passability61
                         + passability50
                         + passability39;
-            if(dirtCount49 > 0 && map49 != null) rc.setIndicatorDot(loc49, Math.min(dirtCount49*40, 255),0,0);
+            //if(dirtCount49 > 0 && map49 != null) rc.setIndicatorDot(loc49, Math.min(dirtCount49*40, 255),0,0);
             dirtCount59 = 0
                         + passability69
                         + passability58
@@ -7556,7 +7556,7 @@ public class PapaVision extends BaseRobot {
                         + passability71
                         + passability60
                         + passability49;
-            if(dirtCount59 > 0 && map59 != null) rc.setIndicatorDot(loc59, Math.min(dirtCount59*40, 255),0,0);
+            //if(dirtCount59 > 0 && map59 != null) rc.setIndicatorDot(loc59, Math.min(dirtCount59*40, 255),0,0);
             dirtCount61 = 0
                         + passability71
                         + passability60
@@ -7567,7 +7567,7 @@ public class PapaVision extends BaseRobot {
                         + passability73
                         + passability62
                         + passability51;
-            if(dirtCount61 > 0 && map61 != null) rc.setIndicatorDot(loc61, Math.min(dirtCount61*40, 255),0,0);
+            //if(dirtCount61 > 0 && map61 != null) rc.setIndicatorDot(loc61, Math.min(dirtCount61*40, 255),0,0);
             dirtCount71 = 0
                         + passability81
                         + passability70
@@ -7578,7 +7578,7 @@ public class PapaVision extends BaseRobot {
                         + passability83
                         + passability72
                         + passability61;
-            if(dirtCount71 > 0 && map71 != null) rc.setIndicatorDot(loc71, Math.min(dirtCount71*40, 255),0,0);
+            //if(dirtCount71 > 0 && map71 != null) rc.setIndicatorDot(loc71, Math.min(dirtCount71*40, 255),0,0);
             dirtCount48 = 0
                         + passability58
                         + passability47
@@ -7589,7 +7589,7 @@ public class PapaVision extends BaseRobot {
                         + passability60
                         + passability49
                         + passability38;
-            if(dirtCount48 > 0 && map48 != null) rc.setIndicatorDot(loc48, Math.min(dirtCount48*40, 255),0,0);
+            //if(dirtCount48 > 0 && map48 != null) rc.setIndicatorDot(loc48, Math.min(dirtCount48*40, 255),0,0);
             dirtCount50 = 0
                         + passability60
                         + passability49
@@ -7600,7 +7600,7 @@ public class PapaVision extends BaseRobot {
                         + passability62
                         + passability51
                         + passability40;
-            if(dirtCount50 > 0 && map50 != null) rc.setIndicatorDot(loc50, Math.min(dirtCount50*40, 255),0,0);
+            //if(dirtCount50 > 0 && map50 != null) rc.setIndicatorDot(loc50, Math.min(dirtCount50*40, 255),0,0);
             dirtCount70 = 0
                         + passability80
                         + passability69
@@ -7611,7 +7611,7 @@ public class PapaVision extends BaseRobot {
                         + passability82
                         + passability71
                         + passability60;
-            if(dirtCount70 > 0 && map70 != null) rc.setIndicatorDot(loc70, Math.min(dirtCount70*40, 255),0,0);
+            //if(dirtCount70 > 0 && map70 != null) rc.setIndicatorDot(loc70, Math.min(dirtCount70*40, 255),0,0);
             dirtCount72 = 0
                         + passability82
                         + passability71
@@ -7622,7 +7622,7 @@ public class PapaVision extends BaseRobot {
                         + passability84
                         + passability73
                         + passability62;
-            if(dirtCount72 > 0 && map72 != null) rc.setIndicatorDot(loc72, Math.min(dirtCount72*40, 255),0,0);
+            //if(dirtCount72 > 0 && map72 != null) rc.setIndicatorDot(loc72, Math.min(dirtCount72*40, 255),0,0);
             dirtCount38 = 0
                         + passability48
                         + passability37
@@ -7633,7 +7633,7 @@ public class PapaVision extends BaseRobot {
                         + passability50
                         + passability39
                         + passability28;
-            if(dirtCount38 > 0 && map38 != null) rc.setIndicatorDot(loc38, Math.min(dirtCount38*40, 255),0,0);
+            //if(dirtCount38 > 0 && map38 != null) rc.setIndicatorDot(loc38, Math.min(dirtCount38*40, 255),0,0);
             dirtCount58 = 0
                         + passability68
                         + passability57
@@ -7644,7 +7644,7 @@ public class PapaVision extends BaseRobot {
                         + passability70
                         + passability59
                         + passability48;
-            if(dirtCount58 > 0 && map58 != null) rc.setIndicatorDot(loc58, Math.min(dirtCount58*40, 255),0,0);
+            //if(dirtCount58 > 0 && map58 != null) rc.setIndicatorDot(loc58, Math.min(dirtCount58*40, 255),0,0);
             dirtCount62 = 0
                         + passability72
                         + passability61
@@ -7655,7 +7655,7 @@ public class PapaVision extends BaseRobot {
                         + passability74
                         + passability63
                         + passability52;
-            if(dirtCount62 > 0 && map62 != null) rc.setIndicatorDot(loc62, Math.min(dirtCount62*40, 255),0,0);
+            //if(dirtCount62 > 0 && map62 != null) rc.setIndicatorDot(loc62, Math.min(dirtCount62*40, 255),0,0);
             dirtCount82 = 0
                         + passability92
                         + passability81
@@ -7666,7 +7666,7 @@ public class PapaVision extends BaseRobot {
                         + passability94
                         + passability83
                         + passability72;
-            if(dirtCount82 > 0 && map82 != null) rc.setIndicatorDot(loc82, Math.min(dirtCount82*40, 255),0,0);
+            //if(dirtCount82 > 0 && map82 != null) rc.setIndicatorDot(loc82, Math.min(dirtCount82*40, 255),0,0);
             dirtCount37 = 0
                         + passability47
                         + passability36
@@ -7677,7 +7677,7 @@ public class PapaVision extends BaseRobot {
                         + passability49
                         + passability38
                         + passability27;
-            if(dirtCount37 > 0 && map37 != null) rc.setIndicatorDot(loc37, Math.min(dirtCount37*40, 255),0,0);
+            //if(dirtCount37 > 0 && map37 != null) rc.setIndicatorDot(loc37, Math.min(dirtCount37*40, 255),0,0);
             dirtCount39 = 0
                         + passability49
                         + passability38
@@ -7688,7 +7688,7 @@ public class PapaVision extends BaseRobot {
                         + passability51
                         + passability40
                         + passability29;
-            if(dirtCount39 > 0 && map39 != null) rc.setIndicatorDot(loc39, Math.min(dirtCount39*40, 255),0,0);
+            //if(dirtCount39 > 0 && map39 != null) rc.setIndicatorDot(loc39, Math.min(dirtCount39*40, 255),0,0);
             dirtCount47 = 0
                         + passability57
                         + passability46
@@ -7699,7 +7699,7 @@ public class PapaVision extends BaseRobot {
                         + passability59
                         + passability48
                         + passability37;
-            if(dirtCount47 > 0 && map47 != null) rc.setIndicatorDot(loc47, Math.min(dirtCount47*40, 255),0,0);
+            //if(dirtCount47 > 0 && map47 != null) rc.setIndicatorDot(loc47, Math.min(dirtCount47*40, 255),0,0);
             dirtCount51 = 0
                         + passability61
                         + passability50
@@ -7710,7 +7710,7 @@ public class PapaVision extends BaseRobot {
                         + passability63
                         + passability52
                         + passability41;
-            if(dirtCount51 > 0 && map51 != null) rc.setIndicatorDot(loc51, Math.min(dirtCount51*40, 255),0,0);
+            //if(dirtCount51 > 0 && map51 != null) rc.setIndicatorDot(loc51, Math.min(dirtCount51*40, 255),0,0);
             dirtCount69 = 0
                         + passability79
                         + passability68
@@ -7721,7 +7721,7 @@ public class PapaVision extends BaseRobot {
                         + passability81
                         + passability70
                         + passability59;
-            if(dirtCount69 > 0 && map69 != null) rc.setIndicatorDot(loc69, Math.min(dirtCount69*40, 255),0,0);
+            //if(dirtCount69 > 0 && map69 != null) rc.setIndicatorDot(loc69, Math.min(dirtCount69*40, 255),0,0);
             dirtCount73 = 0
                         + passability83
                         + passability72
@@ -7732,7 +7732,7 @@ public class PapaVision extends BaseRobot {
                         + passability85
                         + passability74
                         + passability63;
-            if(dirtCount73 > 0 && map73 != null) rc.setIndicatorDot(loc73, Math.min(dirtCount73*40, 255),0,0);
+            //if(dirtCount73 > 0 && map73 != null) rc.setIndicatorDot(loc73, Math.min(dirtCount73*40, 255),0,0);
             dirtCount81 = 0
                         + passability91
                         + passability80
@@ -7743,7 +7743,7 @@ public class PapaVision extends BaseRobot {
                         + passability93
                         + passability82
                         + passability71;
-            if(dirtCount81 > 0 && map81 != null) rc.setIndicatorDot(loc81, Math.min(dirtCount81*40, 255),0,0);
+            //if(dirtCount81 > 0 && map81 != null) rc.setIndicatorDot(loc81, Math.min(dirtCount81*40, 255),0,0);
             dirtCount83 = 0
                         + passability93
                         + passability82
@@ -7754,7 +7754,7 @@ public class PapaVision extends BaseRobot {
                         + passability95
                         + passability84
                         + passability73;
-            if(dirtCount83 > 0 && map83 != null) rc.setIndicatorDot(loc83, Math.min(dirtCount83*40, 255),0,0);
+            //if(dirtCount83 > 0 && map83 != null) rc.setIndicatorDot(loc83, Math.min(dirtCount83*40, 255),0,0);
             dirtCount36 = 0
                         + passability46
                         + passability35
@@ -7765,7 +7765,7 @@ public class PapaVision extends BaseRobot {
                         + passability48
                         + passability37
                         + passability26;
-            if(dirtCount36 > 0 && map36 != null) rc.setIndicatorDot(loc36, Math.min(dirtCount36*40, 255),0,0);
+            //if(dirtCount36 > 0 && map36 != null) rc.setIndicatorDot(loc36, Math.min(dirtCount36*40, 255),0,0);
             dirtCount40 = 0
                         + passability50
                         + passability39
@@ -7776,7 +7776,7 @@ public class PapaVision extends BaseRobot {
                         + passability52
                         + passability41
                         + passability30;
-            if(dirtCount40 > 0 && map40 != null) rc.setIndicatorDot(loc40, Math.min(dirtCount40*40, 255),0,0);
+            //if(dirtCount40 > 0 && map40 != null) rc.setIndicatorDot(loc40, Math.min(dirtCount40*40, 255),0,0);
             dirtCount80 = 0
                         + passability90
                         + passability79
@@ -7787,7 +7787,7 @@ public class PapaVision extends BaseRobot {
                         + passability92
                         + passability81
                         + passability70;
-            if(dirtCount80 > 0 && map80 != null) rc.setIndicatorDot(loc80, Math.min(dirtCount80*40, 255),0,0);
+            //if(dirtCount80 > 0 && map80 != null) rc.setIndicatorDot(loc80, Math.min(dirtCount80*40, 255),0,0);
             dirtCount84 = 0
                         + passability94
                         + passability83
@@ -7798,7 +7798,7 @@ public class PapaVision extends BaseRobot {
                         + passability96
                         + passability85
                         + passability74;
-            if(dirtCount84 > 0 && map84 != null) rc.setIndicatorDot(loc84, Math.min(dirtCount84*40, 255),0,0);
+            //if(dirtCount84 > 0 && map84 != null) rc.setIndicatorDot(loc84, Math.min(dirtCount84*40, 255),0,0);
             dirtCount27 = 0
                         + passability37
                         + passability26
@@ -7809,7 +7809,7 @@ public class PapaVision extends BaseRobot {
                         + passability39
                         + passability28
                         + passability17;
-            if(dirtCount27 > 0 && map27 != null) rc.setIndicatorDot(loc27, Math.min(dirtCount27*40, 255),0,0);
+            //if(dirtCount27 > 0 && map27 != null) rc.setIndicatorDot(loc27, Math.min(dirtCount27*40, 255),0,0);
             dirtCount57 = 0
                         + passability67
                         + passability56
@@ -7820,7 +7820,7 @@ public class PapaVision extends BaseRobot {
                         + passability69
                         + passability58
                         + passability47;
-            if(dirtCount57 > 0 && map57 != null) rc.setIndicatorDot(loc57, Math.min(dirtCount57*40, 255),0,0);
+            //if(dirtCount57 > 0 && map57 != null) rc.setIndicatorDot(loc57, Math.min(dirtCount57*40, 255),0,0);
             dirtCount63 = 0
                         + passability73
                         + passability62
@@ -7831,7 +7831,7 @@ public class PapaVision extends BaseRobot {
                         + passability75
                         + passability64
                         + passability53;
-            if(dirtCount63 > 0 && map63 != null) rc.setIndicatorDot(loc63, Math.min(dirtCount63*40, 255),0,0);
+            //if(dirtCount63 > 0 && map63 != null) rc.setIndicatorDot(loc63, Math.min(dirtCount63*40, 255),0,0);
             dirtCount93 = 0
                         + passability103
                         + passability92
@@ -7842,7 +7842,7 @@ public class PapaVision extends BaseRobot {
                         + passability105
                         + passability94
                         + passability83;
-            if(dirtCount93 > 0 && map93 != null) rc.setIndicatorDot(loc93, Math.min(dirtCount93*40, 255),0,0);
+            //if(dirtCount93 > 0 && map93 != null) rc.setIndicatorDot(loc93, Math.min(dirtCount93*40, 255),0,0);
             dirtCount26 = 0
                         + passability36
                         + passability25
@@ -7853,7 +7853,7 @@ public class PapaVision extends BaseRobot {
                         + passability38
                         + passability27
                         + passability16;
-            if(dirtCount26 > 0 && map26 != null) rc.setIndicatorDot(loc26, Math.min(dirtCount26*40, 255),0,0);
+            //if(dirtCount26 > 0 && map26 != null) rc.setIndicatorDot(loc26, Math.min(dirtCount26*40, 255),0,0);
             dirtCount28 = 0
                         + passability38
                         + passability27
@@ -7864,7 +7864,7 @@ public class PapaVision extends BaseRobot {
                         + passability40
                         + passability29
                         + passability18;
-            if(dirtCount28 > 0 && map28 != null) rc.setIndicatorDot(loc28, Math.min(dirtCount28*40, 255),0,0);
+            //if(dirtCount28 > 0 && map28 != null) rc.setIndicatorDot(loc28, Math.min(dirtCount28*40, 255),0,0);
             dirtCount46 = 0
                         + passability56
                         + passability45
@@ -7875,7 +7875,7 @@ public class PapaVision extends BaseRobot {
                         + passability58
                         + passability47
                         + passability36;
-            if(dirtCount46 > 0 && map46 != null) rc.setIndicatorDot(loc46, Math.min(dirtCount46*40, 255),0,0);
+            //if(dirtCount46 > 0 && map46 != null) rc.setIndicatorDot(loc46, Math.min(dirtCount46*40, 255),0,0);
             dirtCount52 = 0
                         + passability62
                         + passability51
@@ -7886,7 +7886,7 @@ public class PapaVision extends BaseRobot {
                         + passability64
                         + passability53
                         + passability42;
-            if(dirtCount52 > 0 && map52 != null) rc.setIndicatorDot(loc52, Math.min(dirtCount52*40, 255),0,0);
+            //if(dirtCount52 > 0 && map52 != null) rc.setIndicatorDot(loc52, Math.min(dirtCount52*40, 255),0,0);
             dirtCount68 = 0
                         + passability78
                         + passability67
@@ -7897,7 +7897,7 @@ public class PapaVision extends BaseRobot {
                         + passability80
                         + passability69
                         + passability58;
-            if(dirtCount68 > 0 && map68 != null) rc.setIndicatorDot(loc68, Math.min(dirtCount68*40, 255),0,0);
+            //if(dirtCount68 > 0 && map68 != null) rc.setIndicatorDot(loc68, Math.min(dirtCount68*40, 255),0,0);
             dirtCount74 = 0
                         + passability84
                         + passability73
@@ -7908,7 +7908,7 @@ public class PapaVision extends BaseRobot {
                         + passability86
                         + passability75
                         + passability64;
-            if(dirtCount74 > 0 && map74 != null) rc.setIndicatorDot(loc74, Math.min(dirtCount74*40, 255),0,0);
+            //if(dirtCount74 > 0 && map74 != null) rc.setIndicatorDot(loc74, Math.min(dirtCount74*40, 255),0,0);
             dirtCount92 = 0
                         + passability102
                         + passability91
@@ -7919,7 +7919,7 @@ public class PapaVision extends BaseRobot {
                         + passability104
                         + passability93
                         + passability82;
-            if(dirtCount92 > 0 && map92 != null) rc.setIndicatorDot(loc92, Math.min(dirtCount92*40, 255),0,0);
+            //if(dirtCount92 > 0 && map92 != null) rc.setIndicatorDot(loc92, Math.min(dirtCount92*40, 255),0,0);
             dirtCount94 = 0
                         + passability104
                         + passability93
@@ -7930,7 +7930,7 @@ public class PapaVision extends BaseRobot {
                         + passability106
                         + passability95
                         + passability84;
-            if(dirtCount94 > 0 && map94 != null) rc.setIndicatorDot(loc94, Math.min(dirtCount94*40, 255),0,0);
+            //if(dirtCount94 > 0 && map94 != null) rc.setIndicatorDot(loc94, Math.min(dirtCount94*40, 255),0,0);
             dirtCount25 = 0
                         + passability35
                         + passability24
@@ -7941,7 +7941,7 @@ public class PapaVision extends BaseRobot {
                         + passability37
                         + passability26
                         + passability15;
-            if(dirtCount25 > 0 && map25 != null) rc.setIndicatorDot(loc25, Math.min(dirtCount25*40, 255),0,0);
+            //if(dirtCount25 > 0 && map25 != null) rc.setIndicatorDot(loc25, Math.min(dirtCount25*40, 255),0,0);
             dirtCount29 = 0
                         + passability39
                         + passability28
@@ -7952,7 +7952,7 @@ public class PapaVision extends BaseRobot {
                         + passability41
                         + passability30
                         + passability19;
-            if(dirtCount29 > 0 && map29 != null) rc.setIndicatorDot(loc29, Math.min(dirtCount29*40, 255),0,0);
+            //if(dirtCount29 > 0 && map29 != null) rc.setIndicatorDot(loc29, Math.min(dirtCount29*40, 255),0,0);
             dirtCount35 = 0
                         + passability45
                         + passability34
@@ -7963,7 +7963,7 @@ public class PapaVision extends BaseRobot {
                         + passability47
                         + passability36
                         + passability25;
-            if(dirtCount35 > 0 && map35 != null) rc.setIndicatorDot(loc35, Math.min(dirtCount35*40, 255),0,0);
+            //if(dirtCount35 > 0 && map35 != null) rc.setIndicatorDot(loc35, Math.min(dirtCount35*40, 255),0,0);
             dirtCount41 = 0
                         + passability51
                         + passability40
@@ -7974,7 +7974,7 @@ public class PapaVision extends BaseRobot {
                         + passability53
                         + passability42
                         + passability31;
-            if(dirtCount41 > 0 && map41 != null) rc.setIndicatorDot(loc41, Math.min(dirtCount41*40, 255),0,0);
+            //if(dirtCount41 > 0 && map41 != null) rc.setIndicatorDot(loc41, Math.min(dirtCount41*40, 255),0,0);
             dirtCount79 = 0
                         + passability89
                         + passability78
@@ -7985,7 +7985,7 @@ public class PapaVision extends BaseRobot {
                         + passability91
                         + passability80
                         + passability69;
-            if(dirtCount79 > 0 && map79 != null) rc.setIndicatorDot(loc79, Math.min(dirtCount79*40, 255),0,0);
+            //if(dirtCount79 > 0 && map79 != null) rc.setIndicatorDot(loc79, Math.min(dirtCount79*40, 255),0,0);
             dirtCount85 = 0
                         + passability95
                         + passability84
@@ -7996,7 +7996,7 @@ public class PapaVision extends BaseRobot {
                         + passability97
                         + passability86
                         + passability75;
-            if(dirtCount85 > 0 && map85 != null) rc.setIndicatorDot(loc85, Math.min(dirtCount85*40, 255),0,0);
+            //if(dirtCount85 > 0 && map85 != null) rc.setIndicatorDot(loc85, Math.min(dirtCount85*40, 255),0,0);
             dirtCount91 = 0
                         + passability101
                         + passability90
@@ -8007,7 +8007,7 @@ public class PapaVision extends BaseRobot {
                         + passability103
                         + passability92
                         + passability81;
-            if(dirtCount91 > 0 && map91 != null) rc.setIndicatorDot(loc91, Math.min(dirtCount91*40, 255),0,0);
+            //if(dirtCount91 > 0 && map91 != null) rc.setIndicatorDot(loc91, Math.min(dirtCount91*40, 255),0,0);
             dirtCount95 = 0
                         + passability105
                         + passability94
@@ -8018,7 +8018,7 @@ public class PapaVision extends BaseRobot {
                         + passability107
                         + passability96
                         + passability85;
-            if(dirtCount95 > 0 && map95 != null) rc.setIndicatorDot(loc95, Math.min(dirtCount95*40, 255),0,0);
+            //if(dirtCount95 > 0 && map95 != null) rc.setIndicatorDot(loc95, Math.min(dirtCount95*40, 255),0,0);
             dirtCount16 = 0
                         + passability26
                         + passability15
@@ -8027,7 +8027,7 @@ public class PapaVision extends BaseRobot {
                         + passability5
                         + passability28
                         + passability17;
-            if(dirtCount16 > 0 && map16 != null) rc.setIndicatorDot(loc16, Math.min(dirtCount16*40, 255),0,0);
+            //if(dirtCount16 > 0 && map16 != null) rc.setIndicatorDot(loc16, Math.min(dirtCount16*40, 255),0,0);
             dirtCount56 = 0
                         + passability55
                         + passability67
@@ -8036,7 +8036,7 @@ public class PapaVision extends BaseRobot {
                         + passability68
                         + passability57
                         + passability46;
-            if(dirtCount56 > 0 && map56 != null) rc.setIndicatorDot(loc56, Math.min(dirtCount56*40, 255),0,0);
+            //if(dirtCount56 > 0 && map56 != null) rc.setIndicatorDot(loc56, Math.min(dirtCount56*40, 255),0,0);
             dirtCount64 = 0
                         + passability74
                         + passability63
@@ -8045,7 +8045,7 @@ public class PapaVision extends BaseRobot {
                         + passability64
                         + passability53
                         + passability65;
-            if(dirtCount64 > 0 && map64 != null) rc.setIndicatorDot(loc64, Math.min(dirtCount64*40, 255),0,0);
+            //if(dirtCount64 > 0 && map64 != null) rc.setIndicatorDot(loc64, Math.min(dirtCount64*40, 255),0,0);
             dirtCount104 = 0
                         + passability103
                         + passability92
@@ -8054,7 +8054,7 @@ public class PapaVision extends BaseRobot {
                         + passability93
                         + passability105
                         + passability94;
-            if(dirtCount104 > 0 && map104 != null) rc.setIndicatorDot(loc104, Math.min(dirtCount104*40, 255),0,0);
+            //if(dirtCount104 > 0 && map104 != null) rc.setIndicatorDot(loc104, Math.min(dirtCount104*40, 255),0,0);
             dirtCount15 = 0
                         + passability25
                         + passability14
@@ -8063,7 +8063,7 @@ public class PapaVision extends BaseRobot {
                         + passability27
                         + passability16
                         + passability5;
-            if(dirtCount15 > 0 && map15 != null) rc.setIndicatorDot(loc15, Math.min(dirtCount15*40, 255),0,0);
+            //if(dirtCount15 > 0 && map15 != null) rc.setIndicatorDot(loc15, Math.min(dirtCount15*40, 255),0,0);
             dirtCount17 = 0
                         + passability27
                         + passability16
@@ -8072,7 +8072,7 @@ public class PapaVision extends BaseRobot {
                         + passability17
                         + passability29
                         + passability18;
-            if(dirtCount17 > 0 && map17 != null) rc.setIndicatorDot(loc17, Math.min(dirtCount17*40, 255),0,0);
+            //if(dirtCount17 > 0 && map17 != null) rc.setIndicatorDot(loc17, Math.min(dirtCount17*40, 255),0,0);
             dirtCount45 = 0
                         + passability55
                         + passability56
@@ -8081,7 +8081,7 @@ public class PapaVision extends BaseRobot {
                         + passability57
                         + passability46
                         + passability35;
-            if(dirtCount45 > 0 && map45 != null) rc.setIndicatorDot(loc45, Math.min(dirtCount45*40, 255),0,0);
+            //if(dirtCount45 > 0 && map45 != null) rc.setIndicatorDot(loc45, Math.min(dirtCount45*40, 255),0,0);
             dirtCount53 = 0
                         + passability63
                         + passability52
@@ -8090,7 +8090,7 @@ public class PapaVision extends BaseRobot {
                         + passability53
                         + passability42
                         + passability65;
-            if(dirtCount53 > 0 && map53 != null) rc.setIndicatorDot(loc53, Math.min(dirtCount53*40, 255),0,0);
+            //if(dirtCount53 > 0 && map53 != null) rc.setIndicatorDot(loc53, Math.min(dirtCount53*40, 255),0,0);
             dirtCount67 = 0
                         + passability55
                         + passability78
@@ -8099,7 +8099,7 @@ public class PapaVision extends BaseRobot {
                         + passability79
                         + passability68
                         + passability57;
-            if(dirtCount67 > 0 && map67 != null) rc.setIndicatorDot(loc67, Math.min(dirtCount67*40, 255),0,0);
+            //if(dirtCount67 > 0 && map67 != null) rc.setIndicatorDot(loc67, Math.min(dirtCount67*40, 255),0,0);
             dirtCount75 = 0
                         + passability85
                         + passability74
@@ -8108,7 +8108,7 @@ public class PapaVision extends BaseRobot {
                         + passability75
                         + passability64
                         + passability65;
-            if(dirtCount75 > 0 && map75 != null) rc.setIndicatorDot(loc75, Math.min(dirtCount75*40, 255),0,0);
+            //if(dirtCount75 > 0 && map75 != null) rc.setIndicatorDot(loc75, Math.min(dirtCount75*40, 255),0,0);
             dirtCount103 = 0
                         + passability102
                         + passability91
@@ -8117,7 +8117,7 @@ public class PapaVision extends BaseRobot {
                         + passability115
                         + passability104
                         + passability93;
-            if(dirtCount103 > 0 && map103 != null) rc.setIndicatorDot(loc103, Math.min(dirtCount103*40, 255),0,0);
+            //if(dirtCount103 > 0 && map103 != null) rc.setIndicatorDot(loc103, Math.min(dirtCount103*40, 255),0,0);
             dirtCount105 = 0
                         + passability115
                         + passability104
@@ -8126,7 +8126,7 @@ public class PapaVision extends BaseRobot {
                         + passability94
                         + passability106
                         + passability95;
-            if(dirtCount105 > 0 && map105 != null) rc.setIndicatorDot(loc105, Math.min(dirtCount105*40, 255),0,0);
+            //if(dirtCount105 > 0 && map105 != null) rc.setIndicatorDot(loc105, Math.min(dirtCount105*40, 255),0,0);
             dirtCount24 = 0
                         + passability34
                         + passability23
@@ -8136,7 +8136,7 @@ public class PapaVision extends BaseRobot {
                         + passability36
                         + passability25
                         + passability14;
-            if(dirtCount24 > 0 && map24 != null) rc.setIndicatorDot(loc24, Math.min(dirtCount24*40, 255),0,0);
+            //if(dirtCount24 > 0 && map24 != null) rc.setIndicatorDot(loc24, Math.min(dirtCount24*40, 255),0,0);
             dirtCount30 = 0
                         + passability40
                         + passability29
@@ -8146,7 +8146,7 @@ public class PapaVision extends BaseRobot {
                         + passability19
                         + passability42
                         + passability31;
-            if(dirtCount30 > 0 && map30 != null) rc.setIndicatorDot(loc30, Math.min(dirtCount30*40, 255),0,0);
+            //if(dirtCount30 > 0 && map30 != null) rc.setIndicatorDot(loc30, Math.min(dirtCount30*40, 255),0,0);
             dirtCount90 = 0
                         + passability89
                         + passability78
@@ -8156,7 +8156,7 @@ public class PapaVision extends BaseRobot {
                         + passability102
                         + passability91
                         + passability80;
-            if(dirtCount90 > 0 && map90 != null) rc.setIndicatorDot(loc90, Math.min(dirtCount90*40, 255),0,0);
+            //if(dirtCount90 > 0 && map90 != null) rc.setIndicatorDot(loc90, Math.min(dirtCount90*40, 255),0,0);
             dirtCount96 = 0
                         + passability106
                         + passability95
@@ -8166,7 +8166,7 @@ public class PapaVision extends BaseRobot {
                         + passability85
                         + passability97
                         + passability86;
-            if(dirtCount96 > 0 && map96 != null) rc.setIndicatorDot(loc96, Math.min(dirtCount96*40, 255),0,0);
+            //if(dirtCount96 > 0 && map96 != null) rc.setIndicatorDot(loc96, Math.min(dirtCount96*40, 255),0,0);
             dirtCount14 = 0
                         + passability24
                         + passability13
@@ -8174,7 +8174,7 @@ public class PapaVision extends BaseRobot {
                         + passability14
                         + passability26
                         + passability15;
-            if(dirtCount14 > 0 && map14 != null) rc.setIndicatorDot(loc14, Math.min(dirtCount14*40, 255),0,0);
+            //if(dirtCount14 > 0 && map14 != null) rc.setIndicatorDot(loc14, Math.min(dirtCount14*40, 255),0,0);
             dirtCount18 = 0
                         + passability28
                         + passability17
@@ -8182,7 +8182,7 @@ public class PapaVision extends BaseRobot {
                         + passability18
                         + passability30
                         + passability19;
-            if(dirtCount18 > 0 && map18 != null) rc.setIndicatorDot(loc18, Math.min(dirtCount18*40, 255),0,0);
+            //if(dirtCount18 > 0 && map18 != null) rc.setIndicatorDot(loc18, Math.min(dirtCount18*40, 255),0,0);
             dirtCount34 = 0
                         + passability45
                         + passability34
@@ -8190,7 +8190,7 @@ public class PapaVision extends BaseRobot {
                         + passability46
                         + passability35
                         + passability24;
-            if(dirtCount34 > 0 && map34 != null) rc.setIndicatorDot(loc34, Math.min(dirtCount34*40, 255),0,0);
+            //if(dirtCount34 > 0 && map34 != null) rc.setIndicatorDot(loc34, Math.min(dirtCount34*40, 255),0,0);
             dirtCount42 = 0
                         + passability52
                         + passability41
@@ -8198,7 +8198,7 @@ public class PapaVision extends BaseRobot {
                         + passability53
                         + passability42
                         + passability31;
-            if(dirtCount42 > 0 && map42 != null) rc.setIndicatorDot(loc42, Math.min(dirtCount42*40, 255),0,0);
+            //if(dirtCount42 > 0 && map42 != null) rc.setIndicatorDot(loc42, Math.min(dirtCount42*40, 255),0,0);
             dirtCount78 = 0
                         + passability89
                         + passability78
@@ -8206,7 +8206,7 @@ public class PapaVision extends BaseRobot {
                         + passability90
                         + passability79
                         + passability68;
-            if(dirtCount78 > 0 && map78 != null) rc.setIndicatorDot(loc78, Math.min(dirtCount78*40, 255),0,0);
+            //if(dirtCount78 > 0 && map78 != null) rc.setIndicatorDot(loc78, Math.min(dirtCount78*40, 255),0,0);
             dirtCount86 = 0
                         + passability96
                         + passability85
@@ -8214,7 +8214,7 @@ public class PapaVision extends BaseRobot {
                         + passability97
                         + passability86
                         + passability75;
-            if(dirtCount86 > 0 && map86 != null) rc.setIndicatorDot(loc86, Math.min(dirtCount86*40, 255),0,0);
+            //if(dirtCount86 > 0 && map86 != null) rc.setIndicatorDot(loc86, Math.min(dirtCount86*40, 255),0,0);
             dirtCount102 = 0
                         + passability101
                         + passability90
@@ -8222,7 +8222,7 @@ public class PapaVision extends BaseRobot {
                         + passability91
                         + passability103
                         + passability92;
-            if(dirtCount102 > 0 && map102 != null) rc.setIndicatorDot(loc102, Math.min(dirtCount102*40, 255),0,0);
+            //if(dirtCount102 > 0 && map102 != null) rc.setIndicatorDot(loc102, Math.min(dirtCount102*40, 255),0,0);
             dirtCount106 = 0
                         + passability105
                         + passability94
@@ -8230,87 +8230,87 @@ public class PapaVision extends BaseRobot {
                         + passability95
                         + passability107
                         + passability96;
-            if(dirtCount106 > 0 && map106 != null) rc.setIndicatorDot(loc106, Math.min(dirtCount106*40, 255),0,0);
+            //if(dirtCount106 > 0 && map106 != null) rc.setIndicatorDot(loc106, Math.min(dirtCount106*40, 255),0,0);
             dirtCount5 = 0
                         + passability15
                         + passability16
                         + passability5
                         + passability17;
-            if(dirtCount5 > 0 && map5 != null) rc.setIndicatorDot(loc5, Math.min(dirtCount5*40, 255),0,0);
+            //if(dirtCount5 > 0 && map5 != null) rc.setIndicatorDot(loc5, Math.min(dirtCount5*40, 255),0,0);
             dirtCount13 = 0
                         + passability23
                         + passability24
                         + passability13
                         + passability25
                         + passability14;
-            if(dirtCount13 > 0 && map13 != null) rc.setIndicatorDot(loc13, Math.min(dirtCount13*40, 255),0,0);
+            //if(dirtCount13 > 0 && map13 != null) rc.setIndicatorDot(loc13, Math.min(dirtCount13*40, 255),0,0);
             dirtCount19 = 0
                         + passability29
                         + passability18
                         + passability30
                         + passability19
                         + passability31;
-            if(dirtCount19 > 0 && map19 != null) rc.setIndicatorDot(loc19, Math.min(dirtCount19*40, 255),0,0);
+            //if(dirtCount19 > 0 && map19 != null) rc.setIndicatorDot(loc19, Math.min(dirtCount19*40, 255),0,0);
             dirtCount23 = 0
                         + passability34
                         + passability23
                         + passability35
                         + passability24
                         + passability13;
-            if(dirtCount23 > 0 && map23 != null) rc.setIndicatorDot(loc23, Math.min(dirtCount23*40, 255),0,0);
+            //if(dirtCount23 > 0 && map23 != null) rc.setIndicatorDot(loc23, Math.min(dirtCount23*40, 255),0,0);
             dirtCount31 = 0
                         + passability41
                         + passability30
                         + passability19
                         + passability42
                         + passability31;
-            if(dirtCount31 > 0 && map31 != null) rc.setIndicatorDot(loc31, Math.min(dirtCount31*40, 255),0,0);
+            //if(dirtCount31 > 0 && map31 != null) rc.setIndicatorDot(loc31, Math.min(dirtCount31*40, 255),0,0);
             dirtCount55 = 0
                         + passability55
                         + passability67
                         + passability56
                         + passability45;
-            if(dirtCount55 > 0 && map55 != null) rc.setIndicatorDot(loc55, Math.min(dirtCount55*40, 255),0,0);
+            //if(dirtCount55 > 0 && map55 != null) rc.setIndicatorDot(loc55, Math.min(dirtCount55*40, 255),0,0);
             dirtCount65 = 0
                         + passability75
                         + passability64
                         + passability53
                         + passability65;
-            if(dirtCount65 > 0 && map65 != null) rc.setIndicatorDot(loc65, Math.min(dirtCount65*40, 255),0,0);
+            //if(dirtCount65 > 0 && map65 != null) rc.setIndicatorDot(loc65, Math.min(dirtCount65*40, 255),0,0);
             dirtCount89 = 0
                         + passability89
                         + passability78
                         + passability101
                         + passability90
                         + passability79;
-            if(dirtCount89 > 0 && map89 != null) rc.setIndicatorDot(loc89, Math.min(dirtCount89*40, 255),0,0);
+            //if(dirtCount89 > 0 && map89 != null) rc.setIndicatorDot(loc89, Math.min(dirtCount89*40, 255),0,0);
             dirtCount97 = 0
                         + passability107
                         + passability96
                         + passability85
                         + passability97
                         + passability86;
-            if(dirtCount97 > 0 && map97 != null) rc.setIndicatorDot(loc97, Math.min(dirtCount97*40, 255),0,0);
+            //if(dirtCount97 > 0 && map97 != null) rc.setIndicatorDot(loc97, Math.min(dirtCount97*40, 255),0,0);
             dirtCount101 = 0
                         + passability89
                         + passability101
                         + passability90
                         + passability102
                         + passability91;
-            if(dirtCount101 > 0 && map101 != null) rc.setIndicatorDot(loc101, Math.min(dirtCount101*40, 255),0,0);
+            //if(dirtCount101 > 0 && map101 != null) rc.setIndicatorDot(loc101, Math.min(dirtCount101*40, 255),0,0);
             dirtCount107 = 0
                         + passability106
                         + passability95
                         + passability107
                         + passability96
                         + passability97;
-            if(dirtCount107 > 0 && map107 != null) rc.setIndicatorDot(loc107, Math.min(dirtCount107*40, 255),0,0);
+            //if(dirtCount107 > 0 && map107 != null) rc.setIndicatorDot(loc107, Math.min(dirtCount107*40, 255),0,0);
             dirtCount115 = 0
                         + passability103
                         + passability115
                         + passability104
                         + passability105;
-            if(dirtCount115 > 0 && map115 != null) rc.setIndicatorDot(loc115, Math.min(dirtCount115*40, 255),0,0);
+            //if(dirtCount115 > 0 && map115 != null) rc.setIndicatorDot(loc115, Math.min(dirtCount115*40, 255),0,0);
     }
 
     public static int getDirtCount(MapLocation loc) {
@@ -8569,25 +8569,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, -1)
-        if (value59 > value60) {
-            if (value60 > value61) {
+        if (value61 > value60) {
+            if (value60 > value59) {
             
-        value71 = value61;
-        dir71 = dir61;
+        value71 = value59;
+        dir71 = dir59;
         } else {
             
         value71 = value60;
         dir71 = Direction.SOUTH;
         }
         } else {
-            if (value59 > value61) {
-            
-        value71 = value61;
-        dir71 = dir61;
-        } else {
+            if (value61 > value59) {
             
         value71 = value59;
         dir71 = dir59;
+        } else {
+            
+        value71 = value61;
+        dir71 = dir61;
         }
         }
         
@@ -8600,17 +8600,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, 1)
-        if (value59 > value60) {
-            if (value60 > value49) {
-            
-        value48 = value49;
-        dir48 = dir49;
-        } else {
-            
-        value48 = value60;
-        dir48 = Direction.NORTHWEST;
-        }
-        } else {
+        if (value60 > value59) {
             if (value59 > value49) {
             
         value48 = value49;
@@ -8619,6 +8609,16 @@ public class PapaVision extends BaseRobot {
             
         value48 = value59;
         dir48 = dir59;
+        }
+        } else {
+            if (value60 > value49) {
+            
+        value48 = value49;
+        dir48 = dir49;
+        } else {
+            
+        value48 = value60;
+        dir48 = Direction.NORTHWEST;
         }
         }
         
@@ -8631,17 +8631,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, 1)
-        if (value60 > value61) {
-            if (value61 > value49) {
-            
-        value50 = value49;
-        dir50 = dir49;
-        } else {
-            
-        value50 = value61;
-        dir50 = dir61;
-        }
-        } else {
+        if (value61 > value60) {
             if (value60 > value49) {
             
         value50 = value49;
@@ -8650,6 +8640,16 @@ public class PapaVision extends BaseRobot {
             
         value50 = value60;
         dir50 = Direction.NORTHEAST;
+        }
+        } else {
+            if (value61 > value49) {
+            
+        value50 = value49;
+        dir50 = dir49;
+        } else {
+            
+        value50 = value61;
+        dir50 = dir61;
         }
         }
         
@@ -8662,25 +8662,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, -1)
-        if (value59 > value71) {
-            if (value71 > value60) {
+        if (value71 > value60) {
+            if (value60 > value59) {
+            
+        value70 = value59;
+        dir70 = dir59;
+        } else {
             
         value70 = value60;
         dir70 = Direction.SOUTHWEST;
+        }
+        } else {
+            if (value71 > value59) {
+            
+        value70 = value59;
+        dir70 = dir59;
         } else {
             
         value70 = value71;
         dir70 = dir71;
-        }
-        } else {
-            if (value59 > value60) {
-            
-        value70 = value60;
-        dir70 = Direction.SOUTHWEST;
-        } else {
-            
-        value70 = value59;
-        dir70 = dir59;
         }
         }
         
@@ -8693,25 +8693,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, -1)
-        if (value71 > value60) {
-            if (value60 > value61) {
-            
-        value72 = value61;
-        dir72 = dir61;
-        } else {
+        if (value61 > value71) {
+            if (value71 > value60) {
             
         value72 = value60;
         dir72 = Direction.SOUTHEAST;
-        }
-        } else {
-            if (value71 > value61) {
-            
-        value72 = value61;
-        dir72 = dir61;
         } else {
             
         value72 = value71;
         dir72 = dir71;
+        }
+        } else {
+            if (value61 > value60) {
+            
+        value72 = value60;
+        dir72 = Direction.SOUTHEAST;
+        } else {
+            
+        value72 = value61;
+        dir72 = dir61;
         }
         }
         
@@ -8724,25 +8724,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, 2)
-        if (value48 > value49) {
-            if (value49 > value50) {
+        if (value50 > value49) {
+            if (value49 > value48) {
             
-        value38 = value50;
-        dir38 = dir50;
+        value38 = value48;
+        dir38 = dir48;
         } else {
             
         value38 = value49;
         dir38 = dir49;
         }
         } else {
-            if (value48 > value50) {
-            
-        value38 = value50;
-        dir38 = dir50;
-        } else {
+            if (value50 > value48) {
             
         value38 = value48;
         dir38 = dir48;
+        } else {
+            
+        value38 = value50;
+        dir38 = dir50;
         }
         }
         
@@ -8817,25 +8817,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, -2)
-        if (value70 > value71) {
-            if (value71 > value72) {
+        if (value72 > value71) {
+            if (value71 > value70) {
             
-        value82 = value72;
-        dir82 = dir72;
+        value82 = value70;
+        dir82 = dir70;
         } else {
             
         value82 = value71;
         dir82 = dir71;
         }
         } else {
-            if (value70 > value72) {
-            
-        value82 = value72;
-        dir82 = dir72;
-        } else {
+            if (value72 > value70) {
             
         value82 = value70;
         dir82 = dir70;
+        } else {
+            
+        value82 = value72;
+        dir82 = dir72;
         }
         }
         
@@ -8848,17 +8848,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, 2)
-        if (value48 > value49) {
-            if (value49 > value38) {
-            
-        value37 = value38;
-        dir37 = dir38;
-        } else {
-            
-        value37 = value49;
-        dir37 = dir49;
-        }
-        } else {
+        if (value49 > value48) {
             if (value48 > value38) {
             
         value37 = value38;
@@ -8867,6 +8857,16 @@ public class PapaVision extends BaseRobot {
             
         value37 = value48;
         dir37 = dir48;
+        }
+        } else {
+            if (value49 > value38) {
+            
+        value37 = value38;
+        dir37 = dir38;
+        } else {
+            
+        value37 = value49;
+        dir37 = dir49;
         }
         }
         
@@ -8879,17 +8879,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, 2)
-        if (value49 > value50) {
-            if (value50 > value38) {
-            
-        value39 = value38;
-        dir39 = dir38;
-        } else {
-            
-        value39 = value50;
-        dir39 = dir50;
-        }
-        } else {
+        if (value50 > value49) {
             if (value49 > value38) {
             
         value39 = value38;
@@ -8898,6 +8888,16 @@ public class PapaVision extends BaseRobot {
             
         value39 = value49;
         dir39 = dir49;
+        }
+        } else {
+            if (value50 > value38) {
+            
+        value39 = value38;
+        dir39 = dir38;
+        } else {
+            
+        value39 = value50;
+        dir39 = dir50;
         }
         }
         
@@ -8910,29 +8910,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, 1)
-        if (value58 > value59) {
-            if (value59 > value48) {
-            if (value48 > value37) {
-            
-        value47 = value37;
-        dir47 = dir37;
-        } else {
-            
-        value47 = value48;
-        dir47 = dir48;
-        }
-        } else {
-            if (value59 > value37) {
-            
-        value47 = value37;
-        dir47 = dir37;
-        } else {
-            
-        value47 = value59;
-        dir47 = dir59;
-        }
-        }
-        } else {
+        if (value59 > value58) {
             if (value58 > value48) {
             if (value48 > value37) {
             
@@ -8954,6 +8932,28 @@ public class PapaVision extends BaseRobot {
         dir47 = dir58;
         }
         }
+        } else {
+            if (value59 > value48) {
+            if (value48 > value37) {
+            
+        value47 = value37;
+        dir47 = dir37;
+        } else {
+            
+        value47 = value48;
+        dir47 = dir48;
+        }
+        } else {
+            if (value59 > value37) {
+            
+        value47 = value37;
+        dir47 = dir37;
+        } else {
+            
+        value47 = value59;
+        dir47 = dir59;
+        }
+        }
         }
         
         value47 += 10 + passability47*20;
@@ -8965,18 +8965,8 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, 1)
-        if (value61 > value50) {
-            if (value50 > value62) {
-            if (value62 > value39) {
-            
-        value51 = value39;
-        dir51 = dir39;
-        } else {
-            
-        value51 = value62;
-        dir51 = dir62;
-        }
-        } else {
+        if (value62 > value61) {
+            if (value61 > value50) {
             if (value50 > value39) {
             
         value51 = value39;
@@ -8985,18 +8975,6 @@ public class PapaVision extends BaseRobot {
             
         value51 = value50;
         dir51 = dir50;
-        }
-        }
-        } else {
-            if (value61 > value62) {
-            if (value62 > value39) {
-            
-        value51 = value39;
-        dir51 = dir39;
-        } else {
-            
-        value51 = value62;
-        dir51 = dir62;
         }
         } else {
             if (value61 > value39) {
@@ -9007,6 +8985,28 @@ public class PapaVision extends BaseRobot {
             
         value51 = value61;
         dir51 = dir61;
+        }
+        }
+        } else {
+            if (value62 > value50) {
+            if (value50 > value39) {
+            
+        value51 = value39;
+        dir51 = dir39;
+        } else {
+            
+        value51 = value50;
+        dir51 = dir50;
+        }
+        } else {
+            if (value62 > value39) {
+            
+        value51 = value39;
+        dir51 = dir39;
+        } else {
+            
+        value51 = value62;
+        dir51 = dir62;
         }
         }
         }
@@ -9020,21 +9020,21 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, -1)
-        if (value70 > value58) {
-            if (value58 > value59) {
-            
-        value69 = value59;
-        dir69 = dir59;
-        } else {
+        if (value70 > value59) {
+            if (value59 > value58) {
             
         value69 = value58;
         dir69 = dir58;
-        }
         } else {
-            if (value70 > value59) {
             
         value69 = value59;
         dir69 = dir59;
+        }
+        } else {
+            if (value70 > value58) {
+            
+        value69 = value58;
+        dir69 = dir58;
         } else {
             
         value69 = value70;
@@ -9051,25 +9051,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, -1)
-        if (value72 > value61) {
-            if (value61 > value62) {
-            
-        value73 = value62;
-        dir73 = dir62;
-        } else {
+        if (value62 > value72) {
+            if (value72 > value61) {
             
         value73 = value61;
         dir73 = dir61;
-        }
-        } else {
-            if (value72 > value62) {
-            
-        value73 = value62;
-        dir73 = dir62;
         } else {
             
         value73 = value72;
         dir73 = dir72;
+        }
+        } else {
+            if (value62 > value61) {
+            
+        value73 = value61;
+        dir73 = dir61;
+        } else {
+            
+        value73 = value62;
+        dir73 = dir62;
         }
         }
         
@@ -9082,48 +9082,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, -2)
-        if (value69 > value70) {
-            if (value70 > value82) {
-            if (value82 > value71) {
+        if (value82 > value71) {
+            if (value71 > value70) {
+            if (value70 > value69) {
             
-        value81 = value71;
-        dir81 = dir71;
-        } else {
-            
-        value81 = value82;
-        dir81 = dir82;
-        }
-        } else {
-            if (value70 > value71) {
-            
-        value81 = value71;
-        dir81 = dir71;
+        value81 = value69;
+        dir81 = dir69;
         } else {
             
         value81 = value70;
         dir81 = dir70;
         }
-        }
         } else {
-            if (value69 > value82) {
-            if (value82 > value71) {
+            if (value71 > value69) {
+            
+        value81 = value69;
+        dir81 = dir69;
+        } else {
             
         value81 = value71;
         dir81 = dir71;
+        }
+        }
+        } else {
+            if (value82 > value70) {
+            if (value70 > value69) {
+            
+        value81 = value69;
+        dir81 = dir69;
+        } else {
+            
+        value81 = value70;
+        dir81 = dir70;
+        }
+        } else {
+            if (value82 > value69) {
+            
+        value81 = value69;
+        dir81 = dir69;
         } else {
             
         value81 = value82;
         dir81 = dir82;
-        }
-        } else {
-            if (value69 > value71) {
-            
-        value81 = value71;
-        dir81 = dir71;
-        } else {
-            
-        value81 = value69;
-        dir81 = dir69;
         }
         }
         }
@@ -9137,48 +9137,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, -2)
-        if (value82 > value71) {
-            if (value71 > value72) {
-            if (value72 > value73) {
-            
-        value83 = value73;
-        dir83 = dir73;
-        } else {
-            
-        value83 = value72;
-        dir83 = dir72;
-        }
-        } else {
-            if (value71 > value73) {
-            
-        value83 = value73;
-        dir83 = dir73;
-        } else {
+        if (value73 > value72) {
+            if (value72 > value82) {
+            if (value82 > value71) {
             
         value83 = value71;
         dir83 = dir71;
-        }
-        }
-        } else {
-            if (value82 > value72) {
-            if (value72 > value73) {
-            
-        value83 = value73;
-        dir83 = dir73;
-        } else {
-            
-        value83 = value72;
-        dir83 = dir72;
-        }
-        } else {
-            if (value82 > value73) {
-            
-        value83 = value73;
-        dir83 = dir73;
         } else {
             
         value83 = value82;
         dir83 = dir82;
+        }
+        } else {
+            if (value72 > value71) {
+            
+        value83 = value71;
+        dir83 = dir71;
+        } else {
+            
+        value83 = value72;
+        dir83 = dir72;
+        }
+        }
+        } else {
+            if (value73 > value82) {
+            if (value82 > value71) {
+            
+        value83 = value71;
+        dir83 = dir71;
+        } else {
+            
+        value83 = value82;
+        dir83 = dir82;
+        }
+        } else {
+            if (value73 > value71) {
+            
+        value83 = value71;
+        dir83 = dir71;
+        } else {
+            
+        value83 = value73;
+        dir83 = dir73;
         }
         }
         }
@@ -9192,17 +9192,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, 2)
-        if (value47 > value48) {
-            if (value48 > value37) {
-            
-        value36 = value37;
-        dir36 = dir37;
-        } else {
-            
-        value36 = value48;
-        dir36 = dir48;
-        }
-        } else {
+        if (value48 > value47) {
             if (value47 > value37) {
             
         value36 = value37;
@@ -9211,6 +9201,16 @@ public class PapaVision extends BaseRobot {
             
         value36 = value47;
         dir36 = dir47;
+        }
+        } else {
+            if (value48 > value37) {
+            
+        value36 = value37;
+        dir36 = dir37;
+        } else {
+            
+        value36 = value48;
+        dir36 = dir48;
         }
         }
         
@@ -9223,17 +9223,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, 2)
-        if (value50 > value51) {
-            if (value51 > value39) {
-            
-        value40 = value39;
-        dir40 = dir39;
-        } else {
-            
-        value40 = value51;
-        dir40 = dir51;
-        }
-        } else {
+        if (value51 > value50) {
             if (value50 > value39) {
             
         value40 = value39;
@@ -9242,6 +9232,16 @@ public class PapaVision extends BaseRobot {
             
         value40 = value50;
         dir40 = dir50;
+        }
+        } else {
+            if (value51 > value39) {
+            
+        value40 = value39;
+        dir40 = dir39;
+        } else {
+            
+        value40 = value51;
+        dir40 = dir51;
         }
         }
         
@@ -9254,25 +9254,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, -2)
-        if (value69 > value81) {
-            if (value81 > value70) {
+        if (value81 > value70) {
+            if (value70 > value69) {
+            
+        value80 = value69;
+        dir80 = dir69;
+        } else {
             
         value80 = value70;
         dir80 = dir70;
+        }
+        } else {
+            if (value81 > value69) {
+            
+        value80 = value69;
+        dir80 = dir69;
         } else {
             
         value80 = value81;
         dir80 = dir81;
-        }
-        } else {
-            if (value69 > value70) {
-            
-        value80 = value70;
-        dir80 = dir70;
-        } else {
-            
-        value80 = value69;
-        dir80 = dir69;
         }
         }
         
@@ -9285,25 +9285,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, -2)
-        if (value83 > value72) {
-            if (value72 > value73) {
-            
-        value84 = value73;
-        dir84 = dir73;
-        } else {
+        if (value73 > value83) {
+            if (value83 > value72) {
             
         value84 = value72;
         dir84 = dir72;
-        }
-        } else {
-            if (value83 > value73) {
-            
-        value84 = value73;
-        dir84 = dir73;
         } else {
             
         value84 = value83;
         dir84 = dir83;
+        }
+        } else {
+            if (value73 > value72) {
+            
+        value84 = value72;
+        dir84 = dir72;
+        } else {
+            
+        value84 = value73;
+        dir84 = dir73;
         }
         }
         
@@ -9316,25 +9316,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, 3)
-        if (value37 > value38) {
-            if (value38 > value39) {
+        if (value39 > value38) {
+            if (value38 > value37) {
             
-        value27 = value39;
-        dir27 = dir39;
+        value27 = value37;
+        dir27 = dir37;
         } else {
             
         value27 = value38;
         dir27 = dir38;
         }
         } else {
-            if (value37 > value39) {
-            
-        value27 = value39;
-        dir27 = dir39;
-        } else {
+            if (value39 > value37) {
             
         value27 = value37;
         dir27 = dir37;
+        } else {
+            
+        value27 = value39;
+        dir27 = dir39;
         }
         }
         
@@ -9409,25 +9409,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, -3)
-        if (value81 > value82) {
-            if (value82 > value83) {
+        if (value83 > value82) {
+            if (value82 > value81) {
             
-        value93 = value83;
-        dir93 = dir83;
+        value93 = value81;
+        dir93 = dir81;
         } else {
             
         value93 = value82;
         dir93 = dir82;
         }
         } else {
-            if (value81 > value83) {
-            
-        value93 = value83;
-        dir93 = dir83;
-        } else {
+            if (value83 > value81) {
             
         value93 = value81;
         dir93 = dir81;
+        } else {
+            
+        value93 = value83;
+        dir93 = dir83;
         }
         }
         
@@ -9440,22 +9440,22 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, 3)
-        if (value36 > value37) {
-            if (value37 > value38) {
-            if (value38 > value27) {
+        if (value38 > value37) {
+            if (value37 > value27) {
+            if (value27 > value36) {
+            
+        value26 = value36;
+        dir26 = dir36;
+        } else {
             
         value26 = value27;
         dir26 = dir27;
-        } else {
-            
-        value26 = value38;
-        dir26 = dir38;
         }
         } else {
-            if (value37 > value27) {
+            if (value37 > value36) {
             
-        value26 = value27;
-        dir26 = dir27;
+        value26 = value36;
+        dir26 = dir36;
         } else {
             
         value26 = value37;
@@ -9463,25 +9463,25 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
-            if (value36 > value38) {
             if (value38 > value27) {
+            if (value27 > value36) {
+            
+        value26 = value36;
+        dir26 = dir36;
+        } else {
             
         value26 = value27;
         dir26 = dir27;
+        }
+        } else {
+            if (value38 > value36) {
+            
+        value26 = value36;
+        dir26 = dir36;
         } else {
             
         value26 = value38;
         dir26 = dir38;
-        }
-        } else {
-            if (value36 > value27) {
-            
-        value26 = value27;
-        dir26 = dir27;
-        } else {
-            
-        value26 = value36;
-        dir26 = dir36;
         }
         }
         }
@@ -9495,22 +9495,22 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, 3)
-        if (value38 > value39) {
-            if (value39 > value27) {
-            if (value27 > value40) {
-            
-        value28 = value40;
-        dir28 = dir40;
-        } else {
+        if (value40 > value39) {
+            if (value39 > value38) {
+            if (value38 > value27) {
             
         value28 = value27;
         dir28 = dir27;
+        } else {
+            
+        value28 = value38;
+        dir28 = dir38;
         }
         } else {
-            if (value39 > value40) {
+            if (value39 > value27) {
             
-        value28 = value40;
-        dir28 = dir40;
+        value28 = value27;
+        dir28 = dir27;
         } else {
             
         value28 = value39;
@@ -9518,25 +9518,25 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
+            if (value40 > value38) {
             if (value38 > value27) {
-            if (value27 > value40) {
-            
-        value28 = value40;
-        dir28 = dir40;
-        } else {
             
         value28 = value27;
         dir28 = dir27;
-        }
-        } else {
-            if (value38 > value40) {
-            
-        value28 = value40;
-        dir28 = dir40;
         } else {
             
         value28 = value38;
         dir28 = dir38;
+        }
+        } else {
+            if (value40 > value27) {
+            
+        value28 = value27;
+        dir28 = dir27;
+        } else {
+            
+        value28 = value40;
+        dir28 = dir40;
         }
         }
         }
@@ -9550,29 +9550,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, 1)
-        if (value57 > value58) {
-            if (value58 > value47) {
-            if (value47 > value36) {
-            
-        value46 = value36;
-        dir46 = dir36;
-        } else {
-            
-        value46 = value47;
-        dir46 = dir47;
-        }
-        } else {
-            if (value58 > value36) {
-            
-        value46 = value36;
-        dir46 = dir36;
-        } else {
-            
-        value46 = value58;
-        dir46 = dir58;
-        }
-        }
-        } else {
+        if (value58 > value57) {
             if (value57 > value47) {
             if (value47 > value36) {
             
@@ -9594,6 +9572,28 @@ public class PapaVision extends BaseRobot {
         dir46 = dir57;
         }
         }
+        } else {
+            if (value58 > value47) {
+            if (value47 > value36) {
+            
+        value46 = value36;
+        dir46 = dir36;
+        } else {
+            
+        value46 = value47;
+        dir46 = dir47;
+        }
+        } else {
+            if (value58 > value36) {
+            
+        value46 = value36;
+        dir46 = dir36;
+        } else {
+            
+        value46 = value58;
+        dir46 = dir58;
+        }
+        }
         }
         
         value46 += 10 + passability46*20;
@@ -9605,18 +9605,8 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, 1)
-        if (value62 > value51) {
-            if (value51 > value63) {
-            if (value63 > value40) {
-            
-        value52 = value40;
-        dir52 = dir40;
-        } else {
-            
-        value52 = value63;
-        dir52 = dir63;
-        }
-        } else {
+        if (value63 > value62) {
+            if (value62 > value51) {
             if (value51 > value40) {
             
         value52 = value40;
@@ -9625,18 +9615,6 @@ public class PapaVision extends BaseRobot {
             
         value52 = value51;
         dir52 = dir51;
-        }
-        }
-        } else {
-            if (value62 > value63) {
-            if (value63 > value40) {
-            
-        value52 = value40;
-        dir52 = dir40;
-        } else {
-            
-        value52 = value63;
-        dir52 = dir63;
         }
         } else {
             if (value62 > value40) {
@@ -9647,6 +9625,28 @@ public class PapaVision extends BaseRobot {
             
         value52 = value62;
         dir52 = dir62;
+        }
+        }
+        } else {
+            if (value63 > value51) {
+            if (value51 > value40) {
+            
+        value52 = value40;
+        dir52 = dir40;
+        } else {
+            
+        value52 = value51;
+        dir52 = dir51;
+        }
+        } else {
+            if (value63 > value40) {
+            
+        value52 = value40;
+        dir52 = dir40;
+        } else {
+            
+        value52 = value63;
+        dir52 = dir63;
         }
         }
         }
@@ -9661,21 +9661,21 @@ public class PapaVision extends BaseRobot {
 
         // (-3, -1)
         if (value80 > value69) {
-            if (value69 > value57) {
-            if (value57 > value58) {
-            
-        value68 = value58;
-        dir68 = dir58;
-        } else {
+            if (value69 > value58) {
+            if (value58 > value57) {
             
         value68 = value57;
         dir68 = dir57;
-        }
         } else {
-            if (value69 > value58) {
             
         value68 = value58;
         dir68 = dir58;
+        }
+        } else {
+            if (value69 > value57) {
+            
+        value68 = value57;
+        dir68 = dir57;
         } else {
             
         value68 = value69;
@@ -9683,21 +9683,21 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
-            if (value80 > value57) {
-            if (value57 > value58) {
-            
-        value68 = value58;
-        dir68 = dir58;
-        } else {
+            if (value80 > value58) {
+            if (value58 > value57) {
             
         value68 = value57;
         dir68 = dir57;
-        }
         } else {
-            if (value80 > value58) {
             
         value68 = value58;
         dir68 = dir58;
+        }
+        } else {
+            if (value80 > value57) {
+            
+        value68 = value57;
+        dir68 = dir57;
         } else {
             
         value68 = value80;
@@ -9715,44 +9715,44 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, -1)
-        if (value84 > value73) {
+        if (value84 > value63) {
+            if (value63 > value73) {
             if (value73 > value62) {
-            if (value62 > value63) {
-            
-        value74 = value63;
-        dir74 = dir63;
-        } else {
             
         value74 = value62;
         dir74 = dir62;
-        }
-        } else {
-            if (value73 > value63) {
-            
-        value74 = value63;
-        dir74 = dir63;
         } else {
             
         value74 = value73;
         dir74 = dir73;
         }
-        }
         } else {
-            if (value84 > value62) {
-            if (value62 > value63) {
-            
-        value74 = value63;
-        dir74 = dir63;
-        } else {
+            if (value63 > value62) {
             
         value74 = value62;
         dir74 = dir62;
-        }
         } else {
-            if (value84 > value63) {
             
         value74 = value63;
         dir74 = dir63;
+        }
+        }
+        } else {
+            if (value84 > value73) {
+            if (value73 > value62) {
+            
+        value74 = value62;
+        dir74 = dir62;
+        } else {
+            
+        value74 = value73;
+        dir74 = dir73;
+        }
+        } else {
+            if (value84 > value62) {
+            
+        value74 = value62;
+        dir74 = dir62;
         } else {
             
         value74 = value84;
@@ -9770,48 +9770,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, -3)
-        if (value80 > value81) {
-            if (value81 > value93) {
-            if (value93 > value82) {
+        if (value93 > value82) {
+            if (value82 > value81) {
+            if (value81 > value80) {
             
-        value92 = value82;
-        dir92 = dir82;
-        } else {
-            
-        value92 = value93;
-        dir92 = dir93;
-        }
-        } else {
-            if (value81 > value82) {
-            
-        value92 = value82;
-        dir92 = dir82;
+        value92 = value80;
+        dir92 = dir80;
         } else {
             
         value92 = value81;
         dir92 = dir81;
         }
-        }
         } else {
-            if (value80 > value93) {
-            if (value93 > value82) {
+            if (value82 > value80) {
+            
+        value92 = value80;
+        dir92 = dir80;
+        } else {
             
         value92 = value82;
         dir92 = dir82;
+        }
+        }
+        } else {
+            if (value93 > value81) {
+            if (value81 > value80) {
+            
+        value92 = value80;
+        dir92 = dir80;
+        } else {
+            
+        value92 = value81;
+        dir92 = dir81;
+        }
+        } else {
+            if (value93 > value80) {
+            
+        value92 = value80;
+        dir92 = dir80;
         } else {
             
         value92 = value93;
         dir92 = dir93;
-        }
-        } else {
-            if (value80 > value82) {
-            
-        value92 = value82;
-        dir92 = dir82;
-        } else {
-            
-        value92 = value80;
-        dir92 = dir80;
         }
         }
         }
@@ -9825,48 +9825,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, -3)
-        if (value93 > value82) {
-            if (value82 > value83) {
-            if (value83 > value84) {
-            
-        value94 = value84;
-        dir94 = dir84;
-        } else {
-            
-        value94 = value83;
-        dir94 = dir83;
-        }
-        } else {
-            if (value82 > value84) {
-            
-        value94 = value84;
-        dir94 = dir84;
-        } else {
+        if (value84 > value83) {
+            if (value83 > value93) {
+            if (value93 > value82) {
             
         value94 = value82;
         dir94 = dir82;
-        }
-        }
-        } else {
-            if (value93 > value83) {
-            if (value83 > value84) {
-            
-        value94 = value84;
-        dir94 = dir84;
-        } else {
-            
-        value94 = value83;
-        dir94 = dir83;
-        }
-        } else {
-            if (value93 > value84) {
-            
-        value94 = value84;
-        dir94 = dir84;
         } else {
             
         value94 = value93;
         dir94 = dir93;
+        }
+        } else {
+            if (value83 > value82) {
+            
+        value94 = value82;
+        dir94 = dir82;
+        } else {
+            
+        value94 = value83;
+        dir94 = dir83;
+        }
+        }
+        } else {
+            if (value84 > value93) {
+            if (value93 > value82) {
+            
+        value94 = value82;
+        dir94 = dir82;
+        } else {
+            
+        value94 = value93;
+        dir94 = dir93;
+        }
+        } else {
+            if (value84 > value82) {
+            
+        value94 = value82;
+        dir94 = dir82;
+        } else {
+            
+        value94 = value84;
+        dir94 = dir84;
         }
         }
         }
@@ -9880,17 +9880,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, 3)
-        if (value36 > value37) {
-            if (value37 > value26) {
-            
-        value25 = value26;
-        dir25 = dir26;
-        } else {
-            
-        value25 = value37;
-        dir25 = dir37;
-        }
-        } else {
+        if (value37 > value36) {
             if (value36 > value26) {
             
         value25 = value26;
@@ -9899,6 +9889,16 @@ public class PapaVision extends BaseRobot {
             
         value25 = value36;
         dir25 = dir36;
+        }
+        } else {
+            if (value37 > value26) {
+            
+        value25 = value26;
+        dir25 = dir26;
+        } else {
+            
+        value25 = value37;
+        dir25 = dir37;
         }
         }
         
@@ -9911,17 +9911,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, 3)
-        if (value39 > value40) {
-            if (value40 > value28) {
-            
-        value29 = value28;
-        dir29 = dir28;
-        } else {
-            
-        value29 = value40;
-        dir29 = dir40;
-        }
-        } else {
+        if (value40 > value39) {
             if (value39 > value28) {
             
         value29 = value28;
@@ -9930,6 +9920,16 @@ public class PapaVision extends BaseRobot {
             
         value29 = value39;
         dir29 = dir39;
+        }
+        } else {
+            if (value40 > value28) {
+            
+        value29 = value28;
+        dir29 = dir28;
+        } else {
+            
+        value29 = value40;
+        dir29 = dir40;
         }
         }
         
@@ -9942,29 +9942,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, 2)
-        if (value46 > value47) {
-            if (value47 > value36) {
-            if (value36 > value25) {
-            
-        value35 = value25;
-        dir35 = dir25;
-        } else {
-            
-        value35 = value36;
-        dir35 = dir36;
-        }
-        } else {
-            if (value47 > value25) {
-            
-        value35 = value25;
-        dir35 = dir25;
-        } else {
-            
-        value35 = value47;
-        dir35 = dir47;
-        }
-        }
-        } else {
+        if (value47 > value46) {
             if (value46 > value36) {
             if (value36 > value25) {
             
@@ -9986,6 +9964,28 @@ public class PapaVision extends BaseRobot {
         dir35 = dir46;
         }
         }
+        } else {
+            if (value47 > value36) {
+            if (value36 > value25) {
+            
+        value35 = value25;
+        dir35 = dir25;
+        } else {
+            
+        value35 = value36;
+        dir35 = dir36;
+        }
+        } else {
+            if (value47 > value25) {
+            
+        value35 = value25;
+        dir35 = dir25;
+        } else {
+            
+        value35 = value47;
+        dir35 = dir47;
+        }
+        }
         }
         
         value35 += 10 + passability35*20;
@@ -9997,18 +9997,8 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, 2)
-        if (value51 > value40) {
-            if (value40 > value52) {
-            if (value52 > value29) {
-            
-        value41 = value29;
-        dir41 = dir29;
-        } else {
-            
-        value41 = value52;
-        dir41 = dir52;
-        }
-        } else {
+        if (value52 > value51) {
+            if (value51 > value40) {
             if (value40 > value29) {
             
         value41 = value29;
@@ -10017,18 +10007,6 @@ public class PapaVision extends BaseRobot {
             
         value41 = value40;
         dir41 = dir40;
-        }
-        }
-        } else {
-            if (value51 > value52) {
-            if (value52 > value29) {
-            
-        value41 = value29;
-        dir41 = dir29;
-        } else {
-            
-        value41 = value52;
-        dir41 = dir52;
         }
         } else {
             if (value51 > value29) {
@@ -10039,6 +10017,28 @@ public class PapaVision extends BaseRobot {
             
         value41 = value51;
         dir41 = dir51;
+        }
+        }
+        } else {
+            if (value52 > value40) {
+            if (value40 > value29) {
+            
+        value41 = value29;
+        dir41 = dir29;
+        } else {
+            
+        value41 = value40;
+        dir41 = dir40;
+        }
+        } else {
+            if (value52 > value29) {
+            
+        value41 = value29;
+        dir41 = dir29;
+        } else {
+            
+        value41 = value52;
+        dir41 = dir52;
         }
         }
         }
@@ -10052,21 +10052,21 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, -2)
-        if (value80 > value68) {
-            if (value68 > value69) {
-            
-        value79 = value69;
-        dir79 = dir69;
-        } else {
+        if (value80 > value69) {
+            if (value69 > value68) {
             
         value79 = value68;
         dir79 = dir68;
-        }
         } else {
-            if (value80 > value69) {
             
         value79 = value69;
         dir79 = dir69;
+        }
+        } else {
+            if (value80 > value68) {
+            
+        value79 = value68;
+        dir79 = dir68;
         } else {
             
         value79 = value80;
@@ -10083,25 +10083,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, -2)
-        if (value84 > value73) {
-            if (value73 > value74) {
-            
-        value85 = value74;
-        dir85 = dir74;
-        } else {
+        if (value74 > value84) {
+            if (value84 > value73) {
             
         value85 = value73;
         dir85 = dir73;
-        }
-        } else {
-            if (value84 > value74) {
-            
-        value85 = value74;
-        dir85 = dir74;
         } else {
             
         value85 = value84;
         dir85 = dir84;
+        }
+        } else {
+            if (value74 > value73) {
+            
+        value85 = value73;
+        dir85 = dir73;
+        } else {
+            
+        value85 = value74;
+        dir85 = dir74;
         }
         }
         
@@ -10114,48 +10114,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, -3)
-        if (value79 > value80) {
-            if (value80 > value92) {
-            if (value92 > value81) {
+        if (value92 > value81) {
+            if (value81 > value80) {
+            if (value80 > value79) {
             
-        value91 = value81;
-        dir91 = dir81;
-        } else {
-            
-        value91 = value92;
-        dir91 = dir92;
-        }
-        } else {
-            if (value80 > value81) {
-            
-        value91 = value81;
-        dir91 = dir81;
+        value91 = value79;
+        dir91 = dir79;
         } else {
             
         value91 = value80;
         dir91 = dir80;
         }
-        }
         } else {
-            if (value79 > value92) {
-            if (value92 > value81) {
+            if (value81 > value79) {
+            
+        value91 = value79;
+        dir91 = dir79;
+        } else {
             
         value91 = value81;
         dir91 = dir81;
+        }
+        }
+        } else {
+            if (value92 > value80) {
+            if (value80 > value79) {
+            
+        value91 = value79;
+        dir91 = dir79;
+        } else {
+            
+        value91 = value80;
+        dir91 = dir80;
+        }
+        } else {
+            if (value92 > value79) {
+            
+        value91 = value79;
+        dir91 = dir79;
         } else {
             
         value91 = value92;
         dir91 = dir92;
-        }
-        } else {
-            if (value79 > value81) {
-            
-        value91 = value81;
-        dir91 = dir81;
-        } else {
-            
-        value91 = value79;
-        dir91 = dir79;
         }
         }
         }
@@ -10169,48 +10169,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, -3)
-        if (value94 > value83) {
-            if (value83 > value84) {
-            if (value84 > value85) {
-            
-        value95 = value85;
-        dir95 = dir85;
-        } else {
-            
-        value95 = value84;
-        dir95 = dir84;
-        }
-        } else {
-            if (value83 > value85) {
-            
-        value95 = value85;
-        dir95 = dir85;
-        } else {
+        if (value85 > value84) {
+            if (value84 > value94) {
+            if (value94 > value83) {
             
         value95 = value83;
         dir95 = dir83;
-        }
-        }
-        } else {
-            if (value94 > value84) {
-            if (value84 > value85) {
-            
-        value95 = value85;
-        dir95 = dir85;
-        } else {
-            
-        value95 = value84;
-        dir95 = dir84;
-        }
-        } else {
-            if (value94 > value85) {
-            
-        value95 = value85;
-        dir95 = dir85;
         } else {
             
         value95 = value94;
         dir95 = dir94;
+        }
+        } else {
+            if (value84 > value83) {
+            
+        value95 = value83;
+        dir95 = dir83;
+        } else {
+            
+        value95 = value84;
+        dir95 = dir84;
+        }
+        }
+        } else {
+            if (value85 > value94) {
+            if (value94 > value83) {
+            
+        value95 = value83;
+        dir95 = dir83;
+        } else {
+            
+        value95 = value94;
+        dir95 = dir94;
+        }
+        } else {
+            if (value85 > value83) {
+            
+        value95 = value83;
+        dir95 = dir83;
+        } else {
+            
+        value95 = value85;
+        dir95 = dir85;
         }
         }
         }
@@ -10224,25 +10224,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, 4)
-        if (value26 > value27) {
-            if (value27 > value28) {
+        if (value28 > value27) {
+            if (value27 > value26) {
             
-        value16 = value28;
-        dir16 = dir28;
+        value16 = value26;
+        dir16 = dir26;
         } else {
             
         value16 = value27;
         dir16 = dir27;
         }
         } else {
-            if (value26 > value28) {
-            
-        value16 = value28;
-        dir16 = dir28;
-        } else {
+            if (value28 > value26) {
             
         value16 = value26;
         dir16 = dir26;
+        } else {
+            
+        value16 = value28;
+        dir16 = dir28;
         }
         }
         
@@ -10317,25 +10317,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, -4)
-        if (value92 > value93) {
-            if (value93 > value94) {
+        if (value94 > value93) {
+            if (value93 > value92) {
             
-        value104 = value94;
-        dir104 = dir94;
+        value104 = value92;
+        dir104 = dir92;
         } else {
             
         value104 = value93;
         dir104 = dir93;
         }
         } else {
-            if (value92 > value94) {
-            
-        value104 = value94;
-        dir104 = dir94;
-        } else {
+            if (value94 > value92) {
             
         value104 = value92;
         dir104 = dir92;
+        } else {
+            
+        value104 = value94;
+        dir104 = dir94;
         }
         }
         
@@ -10348,16 +10348,16 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, 4)
-        if (value25 > value26) {
-            if (value26 > value27) {
-            if (value27 > value16) {
+        if (value27 > value26) {
+            if (value26 > value25) {
+            if (value25 > value16) {
             
         value15 = value16;
         dir15 = dir16;
         } else {
             
-        value15 = value27;
-        dir15 = dir27;
+        value15 = value25;
+        dir15 = dir25;
         }
         } else {
             if (value26 > value16) {
@@ -10371,17 +10371,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
-            if (value25 > value27) {
-            if (value27 > value16) {
-            
-        value15 = value16;
-        dir15 = dir16;
-        } else {
-            
-        value15 = value27;
-        dir15 = dir27;
-        }
-        } else {
+            if (value27 > value25) {
             if (value25 > value16) {
             
         value15 = value16;
@@ -10390,6 +10380,16 @@ public class PapaVision extends BaseRobot {
             
         value15 = value25;
         dir15 = dir25;
+        }
+        } else {
+            if (value27 > value16) {
+            
+        value15 = value16;
+        dir15 = dir16;
+        } else {
+            
+        value15 = value27;
+        dir15 = dir27;
         }
         }
         }
@@ -10403,22 +10403,22 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, 4)
-        if (value27 > value28) {
-            if (value28 > value16) {
-            if (value16 > value29) {
-            
-        value17 = value29;
-        dir17 = dir29;
-        } else {
+        if (value29 > value28) {
+            if (value28 > value27) {
+            if (value27 > value16) {
             
         value17 = value16;
         dir17 = dir16;
+        } else {
+            
+        value17 = value27;
+        dir17 = dir27;
         }
         } else {
-            if (value28 > value29) {
+            if (value28 > value16) {
             
-        value17 = value29;
-        dir17 = dir29;
+        value17 = value16;
+        dir17 = dir16;
         } else {
             
         value17 = value28;
@@ -10426,25 +10426,25 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
+            if (value29 > value27) {
             if (value27 > value16) {
-            if (value16 > value29) {
-            
-        value17 = value29;
-        dir17 = dir29;
-        } else {
             
         value17 = value16;
         dir17 = dir16;
-        }
-        } else {
-            if (value27 > value29) {
-            
-        value17 = value29;
-        dir17 = dir29;
         } else {
             
         value17 = value27;
         dir17 = dir27;
+        }
+        } else {
+            if (value29 > value16) {
+            
+        value17 = value16;
+        dir17 = dir16;
+        } else {
+            
+        value17 = value29;
+        dir17 = dir29;
         }
         }
         }
@@ -10458,29 +10458,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-4, 1)
-        if (value56 > value57) {
-            if (value57 > value46) {
-            if (value46 > value35) {
-            
-        value45 = value35;
-        dir45 = dir35;
-        } else {
-            
-        value45 = value46;
-        dir45 = dir46;
-        }
-        } else {
-            if (value57 > value35) {
-            
-        value45 = value35;
-        dir45 = dir35;
-        } else {
-            
-        value45 = value57;
-        dir45 = dir57;
-        }
-        }
-        } else {
+        if (value57 > value56) {
             if (value56 > value46) {
             if (value46 > value35) {
             
@@ -10502,6 +10480,28 @@ public class PapaVision extends BaseRobot {
         dir45 = dir56;
         }
         }
+        } else {
+            if (value57 > value46) {
+            if (value46 > value35) {
+            
+        value45 = value35;
+        dir45 = dir35;
+        } else {
+            
+        value45 = value46;
+        dir45 = dir46;
+        }
+        } else {
+            if (value57 > value35) {
+            
+        value45 = value35;
+        dir45 = dir35;
+        } else {
+            
+        value45 = value57;
+        dir45 = dir57;
+        }
+        }
         }
         
         value45 += 10 + passability45*20;
@@ -10513,18 +10513,8 @@ public class PapaVision extends BaseRobot {
         
 
         // (4, 1)
-        if (value63 > value52) {
-            if (value52 > value64) {
-            if (value64 > value41) {
-            
-        value53 = value41;
-        dir53 = dir41;
-        } else {
-            
-        value53 = value64;
-        dir53 = dir64;
-        }
-        } else {
+        if (value64 > value63) {
+            if (value63 > value52) {
             if (value52 > value41) {
             
         value53 = value41;
@@ -10533,18 +10523,6 @@ public class PapaVision extends BaseRobot {
             
         value53 = value52;
         dir53 = dir52;
-        }
-        }
-        } else {
-            if (value63 > value64) {
-            if (value64 > value41) {
-            
-        value53 = value41;
-        dir53 = dir41;
-        } else {
-            
-        value53 = value64;
-        dir53 = dir64;
         }
         } else {
             if (value63 > value41) {
@@ -10555,6 +10533,28 @@ public class PapaVision extends BaseRobot {
             
         value53 = value63;
         dir53 = dir63;
+        }
+        }
+        } else {
+            if (value64 > value52) {
+            if (value52 > value41) {
+            
+        value53 = value41;
+        dir53 = dir41;
+        } else {
+            
+        value53 = value52;
+        dir53 = dir52;
+        }
+        } else {
+            if (value64 > value41) {
+            
+        value53 = value41;
+        dir53 = dir41;
+        } else {
+            
+        value53 = value64;
+        dir53 = dir64;
         }
         }
         }
@@ -10569,21 +10569,21 @@ public class PapaVision extends BaseRobot {
 
         // (-4, -1)
         if (value79 > value68) {
-            if (value68 > value56) {
-            if (value56 > value57) {
-            
-        value67 = value57;
-        dir67 = dir57;
-        } else {
+            if (value68 > value57) {
+            if (value57 > value56) {
             
         value67 = value56;
         dir67 = dir56;
-        }
         } else {
-            if (value68 > value57) {
             
         value67 = value57;
         dir67 = dir57;
+        }
+        } else {
+            if (value68 > value56) {
+            
+        value67 = value56;
+        dir67 = dir56;
         } else {
             
         value67 = value68;
@@ -10591,21 +10591,21 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
-            if (value79 > value56) {
-            if (value56 > value57) {
-            
-        value67 = value57;
-        dir67 = dir57;
-        } else {
+            if (value79 > value57) {
+            if (value57 > value56) {
             
         value67 = value56;
         dir67 = dir56;
-        }
         } else {
-            if (value79 > value57) {
             
         value67 = value57;
         dir67 = dir57;
+        }
+        } else {
+            if (value79 > value56) {
+            
+        value67 = value56;
+        dir67 = dir56;
         } else {
             
         value67 = value79;
@@ -10623,48 +10623,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (4, -1)
-        if (value85 > value74) {
+        if (value64 > value85) {
+            if (value85 > value74) {
             if (value74 > value63) {
-            if (value63 > value64) {
-            
-        value75 = value64;
-        dir75 = dir64;
-        } else {
             
         value75 = value63;
         dir75 = dir63;
-        }
-        } else {
-            if (value74 > value64) {
-            
-        value75 = value64;
-        dir75 = dir64;
         } else {
             
         value75 = value74;
         dir75 = dir74;
         }
-        }
         } else {
             if (value85 > value63) {
-            if (value63 > value64) {
-            
-        value75 = value64;
-        dir75 = dir64;
-        } else {
             
         value75 = value63;
         dir75 = dir63;
-        }
-        } else {
-            if (value85 > value64) {
-            
-        value75 = value64;
-        dir75 = dir64;
         } else {
             
         value75 = value85;
         dir75 = dir85;
+        }
+        }
+        } else {
+            if (value64 > value74) {
+            if (value74 > value63) {
+            
+        value75 = value63;
+        dir75 = dir63;
+        } else {
+            
+        value75 = value74;
+        dir75 = dir74;
+        }
+        } else {
+            if (value64 > value63) {
+            
+        value75 = value63;
+        dir75 = dir63;
+        } else {
+            
+        value75 = value64;
+        dir75 = dir64;
         }
         }
         }
@@ -10678,48 +10678,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (-1, -4)
-        if (value91 > value92) {
-            if (value92 > value104) {
-            if (value104 > value93) {
+        if (value104 > value93) {
+            if (value93 > value92) {
+            if (value92 > value91) {
             
-        value103 = value93;
-        dir103 = dir93;
-        } else {
-            
-        value103 = value104;
-        dir103 = dir104;
-        }
-        } else {
-            if (value92 > value93) {
-            
-        value103 = value93;
-        dir103 = dir93;
+        value103 = value91;
+        dir103 = dir91;
         } else {
             
         value103 = value92;
         dir103 = dir92;
         }
-        }
         } else {
-            if (value91 > value104) {
-            if (value104 > value93) {
+            if (value93 > value91) {
+            
+        value103 = value91;
+        dir103 = dir91;
+        } else {
             
         value103 = value93;
         dir103 = dir93;
+        }
+        }
+        } else {
+            if (value104 > value92) {
+            if (value92 > value91) {
+            
+        value103 = value91;
+        dir103 = dir91;
+        } else {
+            
+        value103 = value92;
+        dir103 = dir92;
+        }
+        } else {
+            if (value104 > value91) {
+            
+        value103 = value91;
+        dir103 = dir91;
         } else {
             
         value103 = value104;
         dir103 = dir104;
-        }
-        } else {
-            if (value91 > value93) {
-            
-        value103 = value93;
-        dir103 = dir93;
-        } else {
-            
-        value103 = value91;
-        dir103 = dir91;
         }
         }
         }
@@ -10733,48 +10733,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (1, -4)
-        if (value104 > value93) {
-            if (value93 > value94) {
-            if (value94 > value95) {
-            
-        value105 = value95;
-        dir105 = dir95;
-        } else {
-            
-        value105 = value94;
-        dir105 = dir94;
-        }
-        } else {
-            if (value93 > value95) {
-            
-        value105 = value95;
-        dir105 = dir95;
-        } else {
+        if (value95 > value94) {
+            if (value94 > value104) {
+            if (value104 > value93) {
             
         value105 = value93;
         dir105 = dir93;
-        }
-        }
-        } else {
-            if (value104 > value94) {
-            if (value94 > value95) {
-            
-        value105 = value95;
-        dir105 = dir95;
-        } else {
-            
-        value105 = value94;
-        dir105 = dir94;
-        }
-        } else {
-            if (value104 > value95) {
-            
-        value105 = value95;
-        dir105 = dir95;
         } else {
             
         value105 = value104;
         dir105 = dir104;
+        }
+        } else {
+            if (value94 > value93) {
+            
+        value105 = value93;
+        dir105 = dir93;
+        } else {
+            
+        value105 = value94;
+        dir105 = dir94;
+        }
+        }
+        } else {
+            if (value95 > value104) {
+            if (value104 > value93) {
+            
+        value105 = value93;
+        dir105 = dir93;
+        } else {
+            
+        value105 = value104;
+        dir105 = dir104;
+        }
+        } else {
+            if (value95 > value93) {
+            
+        value105 = value93;
+        dir105 = dir93;
+        } else {
+            
+        value105 = value95;
+        dir105 = dir95;
         }
         }
         }
@@ -10788,17 +10788,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, 3)
-        if (value35 > value36) {
-            if (value36 > value25) {
-            
-        value24 = value25;
-        dir24 = dir25;
-        } else {
-            
-        value24 = value36;
-        dir24 = dir36;
-        }
-        } else {
+        if (value36 > value35) {
             if (value35 > value25) {
             
         value24 = value25;
@@ -10807,6 +10797,16 @@ public class PapaVision extends BaseRobot {
             
         value24 = value35;
         dir24 = dir35;
+        }
+        } else {
+            if (value36 > value25) {
+            
+        value24 = value25;
+        dir24 = dir25;
+        } else {
+            
+        value24 = value36;
+        dir24 = dir36;
         }
         }
         
@@ -10819,17 +10819,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, 3)
-        if (value40 > value41) {
-            if (value41 > value29) {
-            
-        value30 = value29;
-        dir30 = dir29;
-        } else {
-            
-        value30 = value41;
-        dir30 = dir41;
-        }
-        } else {
+        if (value41 > value40) {
             if (value40 > value29) {
             
         value30 = value29;
@@ -10838,6 +10828,16 @@ public class PapaVision extends BaseRobot {
             
         value30 = value40;
         dir30 = dir40;
+        }
+        } else {
+            if (value41 > value29) {
+            
+        value30 = value29;
+        dir30 = dir29;
+        } else {
+            
+        value30 = value41;
+        dir30 = dir41;
         }
         }
         
@@ -10850,25 +10850,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, -3)
-        if (value79 > value91) {
-            if (value91 > value80) {
+        if (value91 > value80) {
+            if (value80 > value79) {
+            
+        value90 = value79;
+        dir90 = dir79;
+        } else {
             
         value90 = value80;
         dir90 = dir80;
+        }
+        } else {
+            if (value91 > value79) {
+            
+        value90 = value79;
+        dir90 = dir79;
         } else {
             
         value90 = value91;
         dir90 = dir91;
-        }
-        } else {
-            if (value79 > value80) {
-            
-        value90 = value80;
-        dir90 = dir80;
-        } else {
-            
-        value90 = value79;
-        dir90 = dir79;
         }
         }
         
@@ -10881,25 +10881,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, -3)
-        if (value95 > value84) {
-            if (value84 > value85) {
-            
-        value96 = value85;
-        dir96 = dir85;
-        } else {
+        if (value85 > value95) {
+            if (value95 > value84) {
             
         value96 = value84;
         dir96 = dir84;
-        }
-        } else {
-            if (value95 > value85) {
-            
-        value96 = value85;
-        dir96 = dir85;
         } else {
             
         value96 = value95;
         dir96 = dir95;
+        }
+        } else {
+            if (value85 > value84) {
+            
+        value96 = value84;
+        dir96 = dir84;
+        } else {
+            
+        value96 = value85;
+        dir96 = dir85;
         }
         }
         
@@ -10912,16 +10912,16 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, 4)
-        if (value24 > value25) {
-            if (value25 > value26) {
-            if (value26 > value15) {
+        if (value26 > value25) {
+            if (value25 > value24) {
+            if (value24 > value15) {
             
         value14 = value15;
         dir14 = dir15;
         } else {
             
-        value14 = value26;
-        dir14 = dir26;
+        value14 = value24;
+        dir14 = dir24;
         }
         } else {
             if (value25 > value15) {
@@ -10935,17 +10935,7 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
-            if (value24 > value26) {
-            if (value26 > value15) {
-            
-        value14 = value15;
-        dir14 = dir15;
-        } else {
-            
-        value14 = value26;
-        dir14 = dir26;
-        }
-        } else {
+            if (value26 > value24) {
             if (value24 > value15) {
             
         value14 = value15;
@@ -10954,6 +10944,16 @@ public class PapaVision extends BaseRobot {
             
         value14 = value24;
         dir14 = dir24;
+        }
+        } else {
+            if (value26 > value15) {
+            
+        value14 = value15;
+        dir14 = dir15;
+        } else {
+            
+        value14 = value26;
+        dir14 = dir26;
         }
         }
         }
@@ -10967,22 +10967,22 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, 4)
-        if (value28 > value29) {
-            if (value29 > value17) {
-            if (value17 > value30) {
-            
-        value18 = value30;
-        dir18 = dir30;
-        } else {
+        if (value30 > value29) {
+            if (value29 > value28) {
+            if (value28 > value17) {
             
         value18 = value17;
         dir18 = dir17;
+        } else {
+            
+        value18 = value28;
+        dir18 = dir28;
         }
         } else {
-            if (value29 > value30) {
+            if (value29 > value17) {
             
-        value18 = value30;
-        dir18 = dir30;
+        value18 = value17;
+        dir18 = dir17;
         } else {
             
         value18 = value29;
@@ -10990,25 +10990,25 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
+            if (value30 > value28) {
             if (value28 > value17) {
-            if (value17 > value30) {
-            
-        value18 = value30;
-        dir18 = dir30;
-        } else {
             
         value18 = value17;
         dir18 = dir17;
-        }
-        } else {
-            if (value28 > value30) {
-            
-        value18 = value30;
-        dir18 = dir30;
         } else {
             
         value18 = value28;
         dir18 = dir28;
+        }
+        } else {
+            if (value30 > value17) {
+            
+        value18 = value17;
+        dir18 = dir17;
+        } else {
+            
+        value18 = value30;
+        dir18 = dir30;
         }
         }
         }
@@ -11022,29 +11022,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-4, 2)
-        if (value45 > value46) {
-            if (value46 > value35) {
-            if (value35 > value24) {
-            
-        value34 = value24;
-        dir34 = dir24;
-        } else {
-            
-        value34 = value35;
-        dir34 = dir35;
-        }
-        } else {
-            if (value46 > value24) {
-            
-        value34 = value24;
-        dir34 = dir24;
-        } else {
-            
-        value34 = value46;
-        dir34 = dir46;
-        }
-        }
-        } else {
+        if (value46 > value45) {
             if (value45 > value35) {
             if (value35 > value24) {
             
@@ -11066,6 +11044,28 @@ public class PapaVision extends BaseRobot {
         dir34 = dir45;
         }
         }
+        } else {
+            if (value46 > value35) {
+            if (value35 > value24) {
+            
+        value34 = value24;
+        dir34 = dir24;
+        } else {
+            
+        value34 = value35;
+        dir34 = dir35;
+        }
+        } else {
+            if (value46 > value24) {
+            
+        value34 = value24;
+        dir34 = dir24;
+        } else {
+            
+        value34 = value46;
+        dir34 = dir46;
+        }
+        }
         }
         
         value34 += 10 + passability34*20;
@@ -11077,18 +11077,8 @@ public class PapaVision extends BaseRobot {
         
 
         // (4, 2)
-        if (value52 > value41) {
-            if (value41 > value53) {
-            if (value53 > value30) {
-            
-        value42 = value30;
-        dir42 = dir30;
-        } else {
-            
-        value42 = value53;
-        dir42 = dir53;
-        }
-        } else {
+        if (value53 > value52) {
+            if (value52 > value41) {
             if (value41 > value30) {
             
         value42 = value30;
@@ -11097,18 +11087,6 @@ public class PapaVision extends BaseRobot {
             
         value42 = value41;
         dir42 = dir41;
-        }
-        }
-        } else {
-            if (value52 > value53) {
-            if (value53 > value30) {
-            
-        value42 = value30;
-        dir42 = dir30;
-        } else {
-            
-        value42 = value53;
-        dir42 = dir53;
         }
         } else {
             if (value52 > value30) {
@@ -11119,6 +11097,28 @@ public class PapaVision extends BaseRobot {
             
         value42 = value52;
         dir42 = dir52;
+        }
+        }
+        } else {
+            if (value53 > value41) {
+            if (value41 > value30) {
+            
+        value42 = value30;
+        dir42 = dir30;
+        } else {
+            
+        value42 = value41;
+        dir42 = dir41;
+        }
+        } else {
+            if (value53 > value30) {
+            
+        value42 = value30;
+        dir42 = dir30;
+        } else {
+            
+        value42 = value53;
+        dir42 = dir53;
         }
         }
         }
@@ -11133,21 +11133,21 @@ public class PapaVision extends BaseRobot {
 
         // (-4, -2)
         if (value90 > value79) {
-            if (value79 > value67) {
-            if (value67 > value68) {
-            
-        value78 = value68;
-        dir78 = dir68;
-        } else {
+            if (value79 > value68) {
+            if (value68 > value67) {
             
         value78 = value67;
         dir78 = dir67;
-        }
         } else {
-            if (value79 > value68) {
             
         value78 = value68;
         dir78 = dir68;
+        }
+        } else {
+            if (value79 > value67) {
+            
+        value78 = value67;
+        dir78 = dir67;
         } else {
             
         value78 = value79;
@@ -11155,21 +11155,21 @@ public class PapaVision extends BaseRobot {
         }
         }
         } else {
-            if (value90 > value67) {
-            if (value67 > value68) {
-            
-        value78 = value68;
-        dir78 = dir68;
-        } else {
+            if (value90 > value68) {
+            if (value68 > value67) {
             
         value78 = value67;
         dir78 = dir67;
-        }
         } else {
-            if (value90 > value68) {
             
         value78 = value68;
         dir78 = dir68;
+        }
+        } else {
+            if (value90 > value67) {
+            
+        value78 = value67;
+        dir78 = dir67;
         } else {
             
         value78 = value90;
@@ -11187,48 +11187,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (4, -2)
-        if (value96 > value85) {
+        if (value75 > value96) {
+            if (value96 > value85) {
             if (value85 > value74) {
-            if (value74 > value75) {
-            
-        value86 = value75;
-        dir86 = dir75;
-        } else {
             
         value86 = value74;
         dir86 = dir74;
-        }
-        } else {
-            if (value85 > value75) {
-            
-        value86 = value75;
-        dir86 = dir75;
         } else {
             
         value86 = value85;
         dir86 = dir85;
         }
-        }
         } else {
             if (value96 > value74) {
-            if (value74 > value75) {
-            
-        value86 = value75;
-        dir86 = dir75;
-        } else {
             
         value86 = value74;
         dir86 = dir74;
-        }
-        } else {
-            if (value96 > value75) {
-            
-        value86 = value75;
-        dir86 = dir75;
         } else {
             
         value86 = value96;
         dir86 = dir96;
+        }
+        }
+        } else {
+            if (value75 > value85) {
+            if (value85 > value74) {
+            
+        value86 = value74;
+        dir86 = dir74;
+        } else {
+            
+        value86 = value85;
+        dir86 = dir85;
+        }
+        } else {
+            if (value75 > value74) {
+            
+        value86 = value74;
+        dir86 = dir74;
+        } else {
+            
+        value86 = value75;
+        dir86 = dir75;
         }
         }
         }
@@ -11242,48 +11242,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (-2, -4)
-        if (value90 > value91) {
-            if (value91 > value103) {
-            if (value103 > value92) {
+        if (value103 > value92) {
+            if (value92 > value91) {
+            if (value91 > value90) {
             
-        value102 = value92;
-        dir102 = dir92;
-        } else {
-            
-        value102 = value103;
-        dir102 = dir103;
-        }
-        } else {
-            if (value91 > value92) {
-            
-        value102 = value92;
-        dir102 = dir92;
+        value102 = value90;
+        dir102 = dir90;
         } else {
             
         value102 = value91;
         dir102 = dir91;
         }
-        }
         } else {
-            if (value90 > value103) {
-            if (value103 > value92) {
+            if (value92 > value90) {
+            
+        value102 = value90;
+        dir102 = dir90;
+        } else {
             
         value102 = value92;
         dir102 = dir92;
+        }
+        }
+        } else {
+            if (value103 > value91) {
+            if (value91 > value90) {
+            
+        value102 = value90;
+        dir102 = dir90;
+        } else {
+            
+        value102 = value91;
+        dir102 = dir91;
+        }
+        } else {
+            if (value103 > value90) {
+            
+        value102 = value90;
+        dir102 = dir90;
         } else {
             
         value102 = value103;
         dir102 = dir103;
-        }
-        } else {
-            if (value90 > value92) {
-            
-        value102 = value92;
-        dir102 = dir92;
-        } else {
-            
-        value102 = value90;
-        dir102 = dir90;
         }
         }
         }
@@ -11297,48 +11297,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (2, -4)
-        if (value105 > value94) {
-            if (value94 > value95) {
-            if (value95 > value96) {
-            
-        value106 = value96;
-        dir106 = dir96;
-        } else {
-            
-        value106 = value95;
-        dir106 = dir95;
-        }
-        } else {
-            if (value94 > value96) {
-            
-        value106 = value96;
-        dir106 = dir96;
-        } else {
+        if (value96 > value95) {
+            if (value95 > value105) {
+            if (value105 > value94) {
             
         value106 = value94;
         dir106 = dir94;
-        }
-        }
-        } else {
-            if (value105 > value95) {
-            if (value95 > value96) {
-            
-        value106 = value96;
-        dir106 = dir96;
-        } else {
-            
-        value106 = value95;
-        dir106 = dir95;
-        }
-        } else {
-            if (value105 > value96) {
-            
-        value106 = value96;
-        dir106 = dir96;
         } else {
             
         value106 = value105;
         dir106 = dir105;
+        }
+        } else {
+            if (value95 > value94) {
+            
+        value106 = value94;
+        dir106 = dir94;
+        } else {
+            
+        value106 = value95;
+        dir106 = dir95;
+        }
+        }
+        } else {
+            if (value96 > value105) {
+            if (value105 > value94) {
+            
+        value106 = value94;
+        dir106 = dir94;
+        } else {
+            
+        value106 = value105;
+        dir106 = dir105;
+        }
+        } else {
+            if (value96 > value94) {
+            
+        value106 = value94;
+        dir106 = dir94;
+        } else {
+            
+        value106 = value96;
+        dir106 = dir96;
         }
         }
         }
@@ -11352,25 +11352,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, 5)
-        if (value15 > value16) {
-            if (value16 > value17) {
+        if (value17 > value16) {
+            if (value16 > value15) {
             
-        value5 = value17;
-        dir5 = dir17;
+        value5 = value15;
+        dir5 = dir15;
         } else {
             
         value5 = value16;
         dir5 = dir16;
         }
         } else {
-            if (value15 > value17) {
-            
-        value5 = value17;
-        dir5 = dir17;
-        } else {
+            if (value17 > value15) {
             
         value5 = value15;
         dir5 = dir15;
+        } else {
+            
+        value5 = value17;
+        dir5 = dir17;
         }
         }
         
@@ -11383,17 +11383,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, 4)
-        if (value24 > value25) {
-            if (value25 > value14) {
-            
-        value13 = value14;
-        dir13 = dir14;
-        } else {
-            
-        value13 = value25;
-        dir13 = dir25;
-        }
-        } else {
+        if (value25 > value24) {
             if (value24 > value14) {
             
         value13 = value14;
@@ -11402,6 +11392,16 @@ public class PapaVision extends BaseRobot {
             
         value13 = value24;
         dir13 = dir24;
+        }
+        } else {
+            if (value25 > value14) {
+            
+        value13 = value14;
+        dir13 = dir14;
+        } else {
+            
+        value13 = value25;
+        dir13 = dir25;
         }
         }
         
@@ -11414,17 +11414,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, 4)
-        if (value29 > value30) {
-            if (value30 > value18) {
-            
-        value19 = value18;
-        dir19 = dir18;
-        } else {
-            
-        value19 = value30;
-        dir19 = dir30;
-        }
-        } else {
+        if (value30 > value29) {
             if (value29 > value18) {
             
         value19 = value18;
@@ -11433,6 +11423,16 @@ public class PapaVision extends BaseRobot {
             
         value19 = value29;
         dir19 = dir29;
+        }
+        } else {
+            if (value30 > value18) {
+            
+        value19 = value18;
+        dir19 = dir18;
+        } else {
+            
+        value19 = value30;
+        dir19 = dir30;
         }
         }
         
@@ -11445,29 +11445,7 @@ public class PapaVision extends BaseRobot {
         
 
         // (-4, 3)
-        if (value34 > value35) {
-            if (value35 > value24) {
-            if (value24 > value13) {
-            
-        value23 = value13;
-        dir23 = dir13;
-        } else {
-            
-        value23 = value24;
-        dir23 = dir24;
-        }
-        } else {
-            if (value35 > value13) {
-            
-        value23 = value13;
-        dir23 = dir13;
-        } else {
-            
-        value23 = value35;
-        dir23 = dir35;
-        }
-        }
-        } else {
+        if (value35 > value34) {
             if (value34 > value24) {
             if (value24 > value13) {
             
@@ -11489,6 +11467,28 @@ public class PapaVision extends BaseRobot {
         dir23 = dir34;
         }
         }
+        } else {
+            if (value35 > value24) {
+            if (value24 > value13) {
+            
+        value23 = value13;
+        dir23 = dir13;
+        } else {
+            
+        value23 = value24;
+        dir23 = dir24;
+        }
+        } else {
+            if (value35 > value13) {
+            
+        value23 = value13;
+        dir23 = dir13;
+        } else {
+            
+        value23 = value35;
+        dir23 = dir35;
+        }
+        }
         }
         
         value23 += 10 + passability23*20;
@@ -11500,18 +11500,8 @@ public class PapaVision extends BaseRobot {
         
 
         // (4, 3)
-        if (value41 > value30) {
-            if (value30 > value42) {
-            if (value42 > value19) {
-            
-        value31 = value19;
-        dir31 = dir19;
-        } else {
-            
-        value31 = value42;
-        dir31 = dir42;
-        }
-        } else {
+        if (value42 > value41) {
+            if (value41 > value30) {
             if (value30 > value19) {
             
         value31 = value19;
@@ -11520,18 +11510,6 @@ public class PapaVision extends BaseRobot {
             
         value31 = value30;
         dir31 = dir30;
-        }
-        }
-        } else {
-            if (value41 > value42) {
-            if (value42 > value19) {
-            
-        value31 = value19;
-        dir31 = dir19;
-        } else {
-            
-        value31 = value42;
-        dir31 = dir42;
         }
         } else {
             if (value41 > value19) {
@@ -11542,6 +11520,28 @@ public class PapaVision extends BaseRobot {
             
         value31 = value41;
         dir31 = dir41;
+        }
+        }
+        } else {
+            if (value42 > value30) {
+            if (value30 > value19) {
+            
+        value31 = value19;
+        dir31 = dir19;
+        } else {
+            
+        value31 = value30;
+        dir31 = dir30;
+        }
+        } else {
+            if (value42 > value19) {
+            
+        value31 = value19;
+        dir31 = dir19;
+        } else {
+            
+        value31 = value42;
+        dir31 = dir42;
         }
         }
         }
@@ -11617,21 +11617,21 @@ public class PapaVision extends BaseRobot {
         
 
         // (-4, -3)
-        if (value90 > value78) {
-            if (value78 > value79) {
-            
-        value89 = value79;
-        dir89 = dir79;
-        } else {
+        if (value90 > value79) {
+            if (value79 > value78) {
             
         value89 = value78;
         dir89 = dir78;
-        }
         } else {
-            if (value90 > value79) {
             
         value89 = value79;
         dir89 = dir79;
+        }
+        } else {
+            if (value90 > value78) {
+            
+        value89 = value78;
+        dir89 = dir78;
         } else {
             
         value89 = value90;
@@ -11648,25 +11648,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (4, -3)
-        if (value96 > value85) {
-            if (value85 > value86) {
-            
-        value97 = value86;
-        dir97 = dir86;
-        } else {
+        if (value86 > value96) {
+            if (value96 > value85) {
             
         value97 = value85;
         dir97 = dir85;
-        }
-        } else {
-            if (value96 > value86) {
-            
-        value97 = value86;
-        dir97 = dir86;
         } else {
             
         value97 = value96;
         dir97 = dir96;
+        }
+        } else {
+            if (value86 > value85) {
+            
+        value97 = value85;
+        dir97 = dir85;
+        } else {
+            
+        value97 = value86;
+        dir97 = dir86;
         }
         }
         
@@ -11679,48 +11679,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (-3, -4)
-        if (value89 > value90) {
-            if (value90 > value102) {
-            if (value102 > value91) {
+        if (value102 > value91) {
+            if (value91 > value90) {
+            if (value90 > value89) {
             
-        value101 = value91;
-        dir101 = dir91;
-        } else {
-            
-        value101 = value102;
-        dir101 = dir102;
-        }
-        } else {
-            if (value90 > value91) {
-            
-        value101 = value91;
-        dir101 = dir91;
+        value101 = value89;
+        dir101 = dir89;
         } else {
             
         value101 = value90;
         dir101 = dir90;
         }
-        }
         } else {
-            if (value89 > value102) {
-            if (value102 > value91) {
+            if (value91 > value89) {
+            
+        value101 = value89;
+        dir101 = dir89;
+        } else {
             
         value101 = value91;
         dir101 = dir91;
+        }
+        }
+        } else {
+            if (value102 > value90) {
+            if (value90 > value89) {
+            
+        value101 = value89;
+        dir101 = dir89;
+        } else {
+            
+        value101 = value90;
+        dir101 = dir90;
+        }
+        } else {
+            if (value102 > value89) {
+            
+        value101 = value89;
+        dir101 = dir89;
         } else {
             
         value101 = value102;
         dir101 = dir102;
-        }
-        } else {
-            if (value89 > value91) {
-            
-        value101 = value91;
-        dir101 = dir91;
-        } else {
-            
-        value101 = value89;
-        dir101 = dir89;
         }
         }
         }
@@ -11734,48 +11734,48 @@ public class PapaVision extends BaseRobot {
         
 
         // (3, -4)
-        if (value106 > value95) {
-            if (value95 > value96) {
-            if (value96 > value97) {
-            
-        value107 = value97;
-        dir107 = dir97;
-        } else {
-            
-        value107 = value96;
-        dir107 = dir96;
-        }
-        } else {
-            if (value95 > value97) {
-            
-        value107 = value97;
-        dir107 = dir97;
-        } else {
+        if (value97 > value96) {
+            if (value96 > value106) {
+            if (value106 > value95) {
             
         value107 = value95;
         dir107 = dir95;
-        }
-        }
-        } else {
-            if (value106 > value96) {
-            if (value96 > value97) {
-            
-        value107 = value97;
-        dir107 = dir97;
-        } else {
-            
-        value107 = value96;
-        dir107 = dir96;
-        }
-        } else {
-            if (value106 > value97) {
-            
-        value107 = value97;
-        dir107 = dir97;
         } else {
             
         value107 = value106;
         dir107 = dir106;
+        }
+        } else {
+            if (value96 > value95) {
+            
+        value107 = value95;
+        dir107 = dir95;
+        } else {
+            
+        value107 = value96;
+        dir107 = dir96;
+        }
+        }
+        } else {
+            if (value97 > value106) {
+            if (value106 > value95) {
+            
+        value107 = value95;
+        dir107 = dir95;
+        } else {
+            
+        value107 = value106;
+        dir107 = dir106;
+        }
+        } else {
+            if (value97 > value95) {
+            
+        value107 = value95;
+        dir107 = dir95;
+        } else {
+            
+        value107 = value97;
+        dir107 = dir97;
         }
         }
         }
@@ -11789,25 +11789,25 @@ public class PapaVision extends BaseRobot {
         
 
         // (0, -5)
-        if (value103 > value104) {
-            if (value104 > value105) {
+        if (value105 > value104) {
+            if (value104 > value103) {
             
-        value115 = value105;
-        dir115 = dir105;
+        value115 = value103;
+        dir115 = dir103;
         } else {
             
         value115 = value104;
         dir115 = dir104;
         }
         } else {
-            if (value103 > value105) {
-            
-        value115 = value105;
-        dir115 = dir105;
-        } else {
+            if (value105 > value103) {
             
         value115 = value103;
         dir115 = dir103;
+        } else {
+            
+        value115 = value105;
+        dir115 = dir105;
         }
         }
         

@@ -23,6 +23,7 @@ public class Constants {
     public static final int SPONSOR_ATTACK_DURING_STABILITY = 1; // ceil(sqrt(5))=3
     
     public static final int NEW_RAT_KING_HEALTH = 300;
+    public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields
 
     public static final int CAT_BFS_PENALTY = 1;
 }

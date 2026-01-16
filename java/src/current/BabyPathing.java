@@ -647,9 +647,10 @@ public class BabyPathing extends BaseRobot {
             return;
         }*/
 
-        // Finally get the best direction from semi-BFS (greedy select nearest bfs)
+        // Finally get the best direction from BFS, if not found then greedy select nearest bfs
         Direction bestDir = BabyVision.getBFSDir(currentBugPosition);
         
+        if(rc.getType() == UnitType.RAT_KING) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir), 255, 255, 0);
 
         if(bestDir == null) {
             //resetPathing(target);
