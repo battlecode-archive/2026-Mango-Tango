@@ -1,6 +1,6 @@
 
 
-package sprint1;
+package traps;
 import battlecode.common.*;
 
 public class CatManager extends BaseRobot {
@@ -57,11 +57,33 @@ public class CatManager extends BaseRobot {
 
 
     public static void tryAttackKitty() throws GameActionException {
-        if(nearestCat == null) return;
-        MapLocation atkPart = Utils.getAttackableCatPart(nearestCat.getLocation());
-        if(atkPart != null) {
-            rc.attack(atkPart);
+        if(!rc.isActionReady()) return;
+        for(RobotInfo r : cats) {
+            if(r.getType() == UnitType.CAT) {
+                MapLocation atkPart = r.getLocation();
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+                atkPart = atkPart.translate(0,1);
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+                atkPart = atkPart.translate(1, 0);
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+                atkPart = atkPart.translate(0, -1);
+                if (rc.canAttack(atkPart)) {
+                    rc.attack(atkPart);
+                    return;
+                }
+            }
         }
+
+        
     }
 
     public static MapLocation getNearestCatPart(MapLocation cat, MapLocation other) {

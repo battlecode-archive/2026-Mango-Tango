@@ -1,4 +1,4 @@
-package sprint1;
+package traps;
 import battlecode.common.*;
 
 public class KingMicro extends BaseRobot {
@@ -115,7 +115,7 @@ public class KingMicro extends BaseRobot {
             this.dir = dir;
 
             loc = rc.getLocation().add(dir);
-            if (!rc.canMove(dir) || dir == Direction.CENTER) {
+            if (!rc.canMove(dir) && dir != Direction.CENTER) {
                 canReach = false;
             }
             dirtCount = PapaVision.getDirtCount(loc);

@@ -171,7 +171,8 @@ public class BabyMicro extends BaseRobot {
                 }
             }
             Baby.tryRatNap(); // Possible that we can ratnap before we turn
-
+            if(!rc.canTurn()) return true; // Nothing left to micro so exit out
+            Direction bestTurn = null;
             // This is turning after doing a strafe
             if(bestMicro.canGetRatNapped && rc.canTurn()) {
                 System.out.println("Strafing!");
@@ -184,7 +185,8 @@ public class BabyMicro extends BaseRobot {
                 
                 if(bestMicro.secondClosestBabyDir != null) rc.turn(bestMicro.secondClosestBabyDir);
             } else if(bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir && rc.canTurn()) {
-                rc.turn(bestMicro.closestBabyDir);
+                if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
+                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
             }
 
             if (bestMicro.canAttackCat && bestMicro.alreadyFacingDir && rc.canTurn()) {
@@ -197,6 +199,8 @@ public class BabyMicro extends BaseRobot {
                 if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
                 else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
             }
+
+            if(bestTurn != null) rc.turn(bestTurn);
         }
 
         return true;

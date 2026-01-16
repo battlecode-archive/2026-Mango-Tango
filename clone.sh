@@ -1,9 +1,9 @@
+#!/bin/bash
 ###
 # Om noms clone.sh
 # https://github.com/CyrilSharma/Battlecode2025/blob/main/clone.sh
 ###
 
-#!/bin/bash
 
 # Hardcoded source directory and base path for new directory
 SOURCE_DIR="java/src/current"

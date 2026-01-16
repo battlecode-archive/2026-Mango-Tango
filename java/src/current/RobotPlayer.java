@@ -15,17 +15,18 @@ public class RobotPlayer {
         try {
             switch (rc.getType()) {
                 case RAT_KING:
-                    King.init(rc);
+                    King.initBot(rc);
                     King.loop();
                     break;
                 case BABY_RAT:
-                    Baby.init(rc);
+                    Baby.initBot(rc);
                     Baby.loop();
                     break;
                 default:
                     Debug.fail("Running cat???");
             };
-            King.init(rc);
+            System.out.println("Upgrading!");
+            King.initBot(rc);
             King.loop();
         } catch (GameActionException e) {
             System.out.println("Exception = ");

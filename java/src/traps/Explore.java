@@ -1,4 +1,4 @@
-package sprint1;
+package traps;
 import battlecode.common.*;
 
 public class Explore extends BaseRobot {

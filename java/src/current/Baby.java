@@ -12,7 +12,7 @@ public class Baby extends BaseRobot {
     static boolean justSpawned = true;
     
 
-    static public void init(RobotController rc) {
+    static public void initBot(RobotController rc) {
         BaseRobot.init(rc);
     }
 
@@ -22,8 +22,9 @@ public class Baby extends BaseRobot {
             Debug.start();
             
 
+            if (rc.getType() == UnitType.RAT_KING) return; // Band-aid solution
+            
             if(justSpawned) PredictEnemyKing();
-
             initTurn();
             startTurn();
 
@@ -31,14 +32,17 @@ public class Baby extends BaseRobot {
             //System.out.println((int)'~');
             //rc.resign();
 
-            if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
+            if(tryUpgrade()) {
+                System.out.println("Upgrading"); // This does not get called for some reason
+                return; // If we upgrade, get out of this class and go to king
+            }
             tryTransferCheese();
 
             tryRatNap();
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            tryPlaceRatTrap();
+            //tryPlaceRatTrap();
             pickUpCheese();
 
             
@@ -69,7 +73,7 @@ Debug.addBytecodeMeasure(" Micro ");
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            tryPlaceRatTrap();
+            //tryPlaceRatTrap();
             
 
             CatManager.tryAttackKitty();
@@ -354,8 +358,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static void tryTransferCheese() throws GameActionException {
-        if(rc.canTransferCheese(nearestRatKing, rc.getRawCheese())) {
-            rc.transferCheese(nearestRatKing, rc.getRawCheese());
+        if(rc.canTransferCheese(nearestRatKingPart, rc.getRawCheese())) {
+            rc.transferCheese(nearestRatKingPart, rc.getRawCheese());
         }
     }
 
@@ -363,6 +367,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         if (!rc.isActionReady() && enemies.length > 0) return;
 
         for (RobotInfo ally : rc.senseNearbyRobots(2, team)) {
+            if(ally.getType() == UnitType.RAT_KING) continue;
             if (!rc.canCarryRat(ally.getLocation()) || ally.getCarryingRobot() != null) continue;
 
             Direction allyDir = ally.getDirection();
@@ -384,14 +389,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     
 
     public static void tryRatNap() throws GameActionException {
-        //if (!rc.isActionReady()) return;
+        if (!rc.isActionReady()) return;
         //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
         MapLocation loc = rc.getLocation().add(rc.getDirection());
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
         loc = rc.getLocation().add(rc.getDirection().rotateLeft());
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
             rc.carryRat(loc);
-            System.out.println("pick!" + rc.isActionReady());
         }
         loc = rc.getLocation().add(rc.getDirection().rotateRight());
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);

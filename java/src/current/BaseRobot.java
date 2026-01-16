@@ -16,6 +16,8 @@ public class BaseRobot {
     public static int cheeseCount = 0;
 
     public static MapLocation nearestRatKing;
+    public static MapLocation nearestRatKingPart;
+
     public static int numAliveKings = 0;
     
     public static MapLocation kingLoc0 = null;
@@ -97,7 +99,7 @@ public class BaseRobot {
     public static void tryAttackEnemy() throws GameActionException {
         if(!rc.isActionReady()) return;
 
-        int atkDist = rc.getType().isRatKingType() ? 25 : 2;
+        int atkDist = rc.getType().isRatKingType() ? 25 : GameConstants.ATTACK_DISTANCE_SQUARED;
         // Determine best enemy to attack
         RobotInfo bestEnemy = null;
         for(RobotInfo enemy : enemies) {
@@ -115,7 +117,12 @@ public class BaseRobot {
         if(bestEnemy == null) return;
         
         if(bestEnemy.getType().isRatKingType()) {
-            rc.attack(Utils.getAttackableKingPart(bestEnemy.getLocation()), Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
+            MapLocation atkLoc = Utils.getAttackableKingPart(bestEnemy.getLocation());
+            if(atkLoc != null) {
+                rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
+            } else {
+                System.out.println("Could not attack");
+            }
             return;
         }
         MapLocation loc = bestEnemy.getLocation();
@@ -312,6 +319,7 @@ public class BaseRobot {
             isKingAlive4 = false;
         }
         
+        if(nearestRatKing != null) nearestRatKingPart = Utils.getNearestKingPart(nearestRatKing);
     }
 
     public static void tryPlaceCatTrap() throws GameActionException {

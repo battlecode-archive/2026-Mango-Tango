@@ -1,4 +1,4 @@
-package sprint1;
+package traps;
 import battlecode.common.*;
 
 // Hacks that reduce bytecode

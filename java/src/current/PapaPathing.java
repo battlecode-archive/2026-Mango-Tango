@@ -1388,7 +1388,7 @@ public class PapaPathing extends BaseRobot {
         MapLocation loc = rc.getLocation().add(dir);
         
         if(!safeForKing(dir)) {
-            System.out.println(loc + " not safe for king!");
+            //System.out.println(loc + " not safe for king!");
             return;
         }
         

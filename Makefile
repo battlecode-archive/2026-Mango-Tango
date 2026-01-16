@@ -62,7 +62,7 @@ pullMatches:
 	uv run modal volume get battlecode-vol / tester/matches --force
 
 clone: all
-	sh clone.sh $(BASELINE)
+	./clone.sh $(BASELINE)
 
 zip: MODE := True
 zip: all

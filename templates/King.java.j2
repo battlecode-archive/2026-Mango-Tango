@@ -9,9 +9,9 @@ public class King extends BaseRobot {
     public static int ratkingID = -1;
     public static MapLocation corner;
     
-    static public void init(RobotController rc) {
+    static public void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
-        if(rc.getRoundNum() == 1) ratkingID = 0;
+        getNewID();
 
         corner = Utils.nearestCorner(rc.getLocation());
     }
@@ -56,9 +56,6 @@ public class King extends BaseRobot {
 
 
             
-
-
-            
             endTurn();
 
             {% if not prod %}
@@ -74,7 +71,6 @@ public class King extends BaseRobot {
     static public void startTurn() throws GameActionException {
         Comms.pull();
         computeAllyKingInfo();
-        if(ratkingID==-1) ratkingID = numAliveKings;
 
         CatManager.update();
         {{ debug.addBytecodeMeasure('"Sense"') }}
@@ -104,9 +100,20 @@ public class King extends BaseRobot {
 
         // Nuking king if it seems to be useless
         if((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) && numAliveKings > 2 && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND && roundNum < Constants.BUILD_KING_ROUND) rc.disintegrate();
-
         Comms.push();
 
+    }
+
+    static public void getNewID() throws GameActionException {
+        if(ratkingID != -1) return;
+        int heart;
+        {% for id in range(MAX_RAT_KING) %}
+        heart = Comms.readRatkingHeartbeat({{ id }});
+        if (heart == 0) {
+            ratkingID = {{ id }};
+            return;
+        }
+        {% endfor %}
     }
 
     static public void trySpawn() throws GameActionException {

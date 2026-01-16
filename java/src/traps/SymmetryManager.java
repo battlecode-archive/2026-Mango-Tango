@@ -1,4 +1,4 @@
-package sprint1;
+package traps;
 import battlecode.common.*;
 
 public class SymmetryManager extends BaseRobot {
@@ -27,5 +27,36 @@ public class SymmetryManager extends BaseRobot {
             case R-> new MapLocation(mapW - loc.x - 1, mapH - loc.y - 1);
             default -> null;
         };
+    }
+
+    public static int getMaximumSymmetricDistance(MapLocation loc) {
+        int x = loc.x;
+        int y = loc.y;
+
+        int maxDist = 0;
+
+        // Horizontal symmetry
+        if ((discardedSyms & H) == 0) {
+            int dx = (mapW - 1 - x) - x;
+            int dist = dx * dx;
+            if (dist > maxDist) maxDist = dist;
+        }
+
+        // Vertical symmetry
+        if ((discardedSyms & V) == 0) {
+            int dy = (mapH - 1 - y) - y;
+            int dist = dy * dy;
+            if (dist > maxDist) maxDist = dist;
+        }
+
+        // Rotational symmetry
+        if ((discardedSyms & R) == 0) {
+            int dx = (mapW - 1 - x) - x;
+            int dy = (mapH - 1 - y) - y;
+            int dist = dx * dx + dy * dy;
+            if (dist > maxDist) maxDist = dist;
+        }
+
+        return maxDist;
     }
 }

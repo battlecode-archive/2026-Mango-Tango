@@ -9,9 +9,9 @@ public class King extends BaseRobot {
     public static int ratkingID = -1;
     public static MapLocation corner;
     
-    static public void init(RobotController rc) {
+    static public void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
-        if(rc.getRoundNum() == 1) ratkingID = 0;
+        getNewID();
 
         corner = Utils.nearestCorner(rc.getLocation());
     }
@@ -68,9 +68,6 @@ Debug.addBytecodeMeasure("BFS");
 
 
             
-
-
-            
             endTurn();
 
             
@@ -86,7 +83,6 @@ Debug.addBytecodeMeasure("BFS");
     static public void startTurn() throws GameActionException {
         Comms.pull();
         computeAllyKingInfo();
-        if(ratkingID==-1) ratkingID = numAliveKings;
 
         CatManager.update();
         
@@ -122,9 +118,44 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         // Nuking king if it seems to be useless
         if((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) && numAliveKings > 2 && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND && roundNum < Constants.BUILD_KING_ROUND) rc.disintegrate();
-
         Comms.push();
 
+    }
+
+    static public void getNewID() throws GameActionException {
+        if(ratkingID != -1) return;
+        int heart;
+        
+        heart = Comms.readRatkingHeartbeat(0);
+        if (heart == 0) {
+            ratkingID = 0;
+            return;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(1);
+        if (heart == 0) {
+            ratkingID = 1;
+            return;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(2);
+        if (heart == 0) {
+            ratkingID = 2;
+            return;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(3);
+        if (heart == 0) {
+            ratkingID = 3;
+            return;
+        }
+        
+        heart = Comms.readRatkingHeartbeat(4);
+        if (heart == 0) {
+            ratkingID = 4;
+            return;
+        }
+        
     }
 
     static public void trySpawn() throws GameActionException {
