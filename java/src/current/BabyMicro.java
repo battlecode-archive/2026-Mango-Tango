@@ -154,11 +154,16 @@ public class BabyMicro extends BaseRobot {
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
 
+        if(bestMicro.canGetRatNapped > 0) {
+            Debug.debugStr.append("GettingNapped");
+        }
+
         if (bestMicro.canReach) {
 
 
             // We strafe if we have risk of getting ratnapped or we can ratnap
-            if(!bestMicro.alreadyFacingDir && !(bestMicro.canGetRatNapped || bestMicro.canRatNap) && rc.canTurn()) rc.turn(bestMicro.dir);
+            if(!bestMicro.alreadyFacingDir && !(bestMicro.canGetRatNapped > 0 || bestMicro.canRatNap) && rc.canTurn()) rc.turn(bestMicro.dir);
+            else System.out.println("Strafing!");
 
             if(bestMicro.dir != Direction.CENTER) {
                 if(rc.canMove(bestMicro.dir)) {
@@ -170,34 +175,43 @@ public class BabyMicro extends BaseRobot {
             Baby.tryRatNap(); // Possible that we can ratnap before we turn
             if(!rc.canTurn()) return true; // Nothing left to micro so exit out
             Direction bestTurn = null;
-            // This is turning after doing a strafe
-            if(bestMicro.canGetRatNapped && rc.canTurn()) {
-                System.out.println("Strafing!");
-                if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
-                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
+
+            
+            // Defensive against ratnap
+            if(bestMicro.canGetRatNapped > 0) {
+                if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
+                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
+                
             }
             
-            // If we can ratnap, it needs to be in vision
-            if(bestMicro.canRatNap && bestMicro.alreadyFacingDir && rc.canTurn()) {
-                
-                if(bestMicro.secondClosestBabyDir != null) rc.turn(bestMicro.secondClosestBabyDir);
-            } else if(bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir && rc.canTurn()) {
-                if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
-                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
+            // Offensive ratnap
+            if(bestTurn == null && bestMicro.canRatNap && bestMicro.alreadyFacingDir) {
+                if(bestMicro.secondClosestBabyDir != null) bestTurn = bestMicro.secondClosestBabyDir;
+            } 
+            
+            // Offensive attack
+            if(bestTurn == null && bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir) {
+                if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
+                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
             }
 
-            if (bestMicro.canAttackCat && bestMicro.alreadyFacingDir && rc.canTurn()) {
+            // Offensive against cat
+            if (bestTurn == null && bestMicro.closestCatDist < 999 && bestMicro.alreadyFacingDir && rc.canTurn()) {
                 Direction dir = rc.getLocation().directionTo(CatManager.nearestCatPart);
-                if(dir != Direction.CENTER) rc.turn(dir);
+                if(dir != Direction.CENTER) bestTurn = dir;
             }
 
             // Turn to closest baby to reduce possibility of getting ratnapped
-            if(bestMicro.alreadyFacingDir && bestMicro.closestBabyDir != null && rc.canTurn()) {
-                if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
-                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
+            if(bestTurn == null && bestMicro.alreadyFacingDir && bestMicro.closestBabyDir != null && rc.canTurn()) {
+                if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
+                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
             }
 
-            if(bestTurn != null) rc.turn(bestTurn);
+            if(bestTurn != null) {
+                rc.turn(bestTurn);
+            } else {
+                System.out.println("No turn dir!");
+            }
         }
 
         return true;
@@ -226,7 +240,7 @@ public class BabyMicro extends BaseRobot {
         int enemyInOurVision = 0;
         int enemyInOurCenter = 0;
 
-        boolean canGetRatNapped = false;
+        int canGetRatNapped = 0;
         
         Direction nextLookDir = null;
 
@@ -273,8 +287,14 @@ public class BabyMicro extends BaseRobot {
             }
 
             if (dist <= 8) {
-                if(rc.getHealth() < unit.getHealth() || !canSeeEnemy) {
-                    canGetRatNapped = true;
+                // A rat can always flank and ratnap at distance 1
+                // oxo
+                // xRx
+                // oxo
+
+                boolean gettingNapped = false;
+                if(rc.getCarrying() == null && (rc.getHealth() < unit.getHealth() || dist == 1)) {
+                    gettingNapped = true;
                 }
                 if (dist <= 2) {
                     babiesInAttackRange++;
@@ -284,9 +304,11 @@ public class BabyMicro extends BaseRobot {
                         }
                         if((rc.getHealth() > unit.getHealth() || !canSeeUs)) {
                             canRatNap = true;
+                            gettingNapped = false;
                         }
                     }
                 }
+                if(gettingNapped) canGetRatNapped++;
             }
 
             //if(Utils.inCenterBabyVision(loc, dir == Direction.CENTER ? rc.getDirection() : dir, unitLoc)) {
@@ -324,10 +346,9 @@ public class BabyMicro extends BaseRobot {
                 case STATE_OFFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
-                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped ? false : true;
+                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     
-                    if (canRatNap && !M.canRatNap) return true;
-                    if (!canRatNap && M.canRatNap) return false;
+                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
                     
                     
                     if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
@@ -340,11 +361,10 @@ public class BabyMicro extends BaseRobot {
                 case STATE_DEFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
-                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped ? false : true;
+                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
 
-                    if (canRatNap && !M.canRatNap) return true;
-                    if (!canRatNap && M.canRatNap) return false;
+                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
 
                     if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;

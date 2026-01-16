@@ -137,6 +137,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     static public void endTurn() throws GameActionException {
+        
+
         if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.push();
 

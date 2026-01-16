@@ -85,6 +85,9 @@ SQUEAK_SCHEMA = {
     },
     'buildking': {
         'bits': 0
+    },
+    'cheesemine': {
+        'bits': 12
     }
 }
 
