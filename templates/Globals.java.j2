@@ -13,6 +13,8 @@ public class Globals extends BaseRobot {
     public static int maxNumBabyRats = 0;
     public static int ratBuildCost = GameConstants.BUILD_ROBOT_BASE_COST;
     public static int ratBuildCostBuffer = ratBuildCost * Constants.RAT_BUILD_BUFFER;
+    
+    public static boolean allowedToUpgrade = true;
 
     public static void calculate() throws GameActionException {
         totalCheese = rc.getAllCheese();
@@ -40,6 +42,6 @@ public class Globals extends BaseRobot {
         maxNumBabyRats = minNumBabyRats + GameConstants.NUM_ROBOTS_FOR_COST_INCREASE-1;
         //Debug.debugStr.append("stability " + avgCheeseFlow);
 
-
+        allowedToUpgrade = (roundNum <= GameConstants.RAT_KING_CUTOFF_ROUND) || (numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS_AFTER_CUTOFF);
     }
 }

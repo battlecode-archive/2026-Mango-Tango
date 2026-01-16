@@ -33,10 +33,13 @@ public class Baby extends BaseRobot {
 
             if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
             tryTransferCheese();
-            attackEnemyKing();
+
             tryRatNap();
+            tryThrowRat();
+            attackEnemyKing();
             tryAttackEnemy();
             tryPlaceRatTrap();
+            pickUpCheese();
 
             
 
@@ -52,17 +55,7 @@ Debug.addBytecodeMeasure(" Attack ");
 Debug.addBytecodeMeasure(" Micro ");
 
 
-            tryAttackEnemy();
-            tryPlaceRatTrap();
             
-
-            CatManager.tryAttackKitty();
-
-            pickUpCheese();
-            
-
-Debug.addBytecodeMeasure(" Attack2 ");
-
 
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
@@ -71,20 +64,32 @@ Debug.addBytecodeMeasure(" Attack2 ");
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
 
-            //if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
-            
-            pickUpCheese();
-            tryTransferCheese();
-            attackEnemyKing();
 
             tryRatNap();
+            tryThrowRat();
+            attackEnemyKing();
+            tryAttackEnemy();
+            tryPlaceRatTrap();
+            
+
+            CatManager.tryAttackKitty();
+            pickUpCheese();
+
+            
+
+Debug.addBytecodeMeasure(" Attack2 ");
+
+
+            //if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
+            
+            tryTransferCheese();
+
             //BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
             tryBlockCatFromKing();
             tryBaitCat();
             tryPlaceCatTrap();
-            CatManager.tryAttackKitty();
 
             tryBoostAlly();
 
@@ -156,6 +161,104 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
         // Enemy king ID is always one val away.
         EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
+    }
+
+    public static void tryThrowRat() throws GameActionException {
+        if(rc.getCarrying() == null || !rc.canThrowRat()) return;
+        if(rc.getCarrying().getTeam() == team) return; 
+        boolean possible = false;
+        
+
+        Direction dir = rc.getDirection();
+        MapLocation throwDest = rc.getLocation().add(dir);
+        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+            throwDest = throwDest.add(dir);
+            if(rc.canSenseLocation(throwDest)) {
+                if(rc.canSenseRobotAtLocation(throwDest)) {
+                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
+                        rc.throwRat();
+                        return;
+                    }
+                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
+                        rc.throwRat();
+                        return;
+                } else {
+                    possible = true;
+                }
+            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
+                System.out.println("Throwing against wall!");
+                rc.throwRat();
+                return;
+            }
+        }
+
+        if(!rc.canTurn()) return;
+
+        dir = dir.rotateLeft();
+        
+        throwDest = rc.getLocation().add(dir);
+        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+            throwDest = throwDest.add(dir);
+            if(rc.canSenseLocation(throwDest)) {
+                if(rc.canSenseRobotAtLocation(throwDest)) {
+                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                    }
+                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                }
+            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
+                System.out.println("Throwing against wall!");
+                rc.turn(dir);
+                rc.throwRat();
+                return;
+            }
+        }
+
+        
+        
+        dir = rc.getDirection().rotateRight();
+        
+        throwDest = rc.getLocation().add(dir);
+        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
+            throwDest = throwDest.add(dir);
+            if(rc.canSenseLocation(throwDest)) {
+                if(rc.canSenseRobotAtLocation(throwDest)) {
+                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                    }
+                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
+                        rc.turn(dir);
+                        rc.throwRat();
+                        return;
+                }
+            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
+                System.out.println("Throwing against wall!");
+                rc.turn(dir);
+                rc.throwRat();
+                return;
+            }
+        }
+
+        
+
+
+        if(EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.distanceSquaredTo(rc.getLocation()) <= 8) {
+            if(rc.getDirection() == rc.getLocation().directionTo(EnemyTracker.nearestEnemyKingPart)) {
+                rc.throwRat();
+            } else {
+                possible = false; // TODO: Temporary fix for round counter
+            }
+        }
+
+        // TODO: add a counter for rounds held and once the limit is reach throw.
+        if(possible) rc.throwRat();
     }
 
     public static void attackEnemyKing() throws GameActionException {
@@ -338,17 +441,25 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             }
         }
         
-
-        if (rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD || (rushDefenseTarget != null) || (rc.getAllCheese() - rc.getRawCheese() < 0)) {
-            if(!(cheeseCount >= 20 && rc.getRawCheese() < 200)) {
-                Debug.debugStr.append("Returing ");
-                if(rushDefenseTarget != null) return rushDefenseTarget;
-                else return nearestRatKing;
-            } 
+        
+        if (((rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD  || rc.getAllCheese() - rc.getRawCheese() < 0) && (cheeseCount < 20 || rc.getRawCheese() >= 200))
+            || (rushDefenseTarget != null)
+            || (Globals.allowedToUpgrade && roundNum > Constants.BUILD_KING_ROUND)) {
+                
+            Debug.debugStr.append("Returing ");
+            
+            if (rushDefenseTarget != null) return rushDefenseTarget;
+            else if ((roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this
+                Direction toCenter = nearestRatKing.directionTo(centerLoc);
+                return nearestRatKing.add(toCenter).add(toCenter).add(toCenter).add(toCenter);
+            } else {
+                return nearestRatKing;
+            }
+            
         }
 
         if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
-        if(roundNum <= GameConstants.RAT_KING_CUTOFF_ROUND && upgradeLoc != null) {
+        if (Globals.allowedToUpgrade && upgradeLoc != null) {
             if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2)) return null;
             return upgradeLoc;
         }
@@ -364,8 +475,12 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static boolean tryUpgrade() throws GameActionException {
-        if(roundNum > GameConstants.RAT_KING_CUTOFF_ROUND) return false;
-        if(rc.getRawCheese() > 200 && rc.canBecomeRatKing()) rc.becomeRatKing(); 
+        if (!Globals.allowedToUpgrade) return false;
+        if (roundNum >= Constants.BUILD_KING_ROUND && rc.canBecomeRatKing()) {
+            rc.becomeRatKing();
+            return true;
+        }
+        if (rc.getRawCheese() > 200 && rc.canBecomeRatKing()) rc.becomeRatKing(); 
         if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS 
         && ((CheeseMineTracker.nearestMine != null 
             && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  

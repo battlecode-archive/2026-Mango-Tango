@@ -57,10 +57,6 @@ public class BabyMicro extends BaseRobot {
 
     public static boolean tryMicro() throws GameActionException {
         if(!shouldMicro()) return false;
-        
-
-        Baby.tryRatNap();
-        tryThrowRat();
 
         microInfos = new MicroInfo[9];
         microInfos[0] = new MicroInfo(Direction.CENTER);
@@ -138,8 +134,10 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
-        if(rc.getHealth() > 50 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) state = STATE_OFFENSIVE;
-        else {
+        if((rc.getHealth() > 50 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
+        && 10*(1.0 + (double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20) {
+            state = STATE_OFFENSIVE;
+        } else {
             state = STATE_DEFENSIVE;
         }
 
@@ -163,15 +161,23 @@ public class BabyMicro extends BaseRobot {
                 rc.turn(bestMicro.dir);
             }*/
 
-            // TODO: Sometimes we might want to strafe backwards
-            if(!bestMicro.alreadyFacingDir && rc.canTurn()) rc.turn(bestMicro.dir);
+            // We strafe backwards if we can get ratnapped
+            if(!bestMicro.alreadyFacingDir && !bestMicro.canGetRatNapped && rc.canTurn()) rc.turn(bestMicro.dir);
             if(bestMicro.dir != Direction.CENTER) {
                 if(rc.canMove(bestMicro.dir)) {
                     rc.move(bestMicro.dir);
                 } else if(rc.canRemoveDirt(bestMicro.loc)) { // Good location to go, but dirt blocking it. We remove it and don't move there yet because we have no action
                     rc.removeDirt(bestMicro.loc);
                 }
-            } 
+            }
+            Baby.tryRatNap(); // Possible that we can ratnap before we turn
+
+            // This is turning after doing a strafe
+            if(bestMicro.canGetRatNapped && rc.canTurn()) {
+                System.out.println("Strafing!");
+                if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
+                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
+            }
             
             // If we can ratnap, it needs to be in vision
             if(bestMicro.canRatNap && bestMicro.alreadyFacingDir && rc.canTurn()) {
@@ -180,107 +186,23 @@ public class BabyMicro extends BaseRobot {
             } else if(bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir && rc.canTurn()) {
                 rc.turn(bestMicro.closestBabyDir);
             }
-            Baby.tryRatNap();
 
             if (bestMicro.canAttackCat && bestMicro.alreadyFacingDir && rc.canTurn()) {
                 Direction dir = rc.getLocation().directionTo(CatManager.nearestCatPart);
                 if(dir != Direction.CENTER) rc.turn(dir);
             }
-        }
 
-        
-        tryThrowRat();
+            // Turn to closest baby to reduce possibility of getting ratnapped
+            if(bestMicro.alreadyFacingDir && bestMicro.closestBabyDir != null && rc.canTurn()) {
+                if (bestMicro.closestBabyDir != Direction.CENTER) rc.turn(bestMicro.closestBabyDir);
+                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) rc.turn(bestMicro.secondClosestBabyDir);
+            }
+        }
 
         return true;
     }
 
-    private static void tryThrowRat() throws GameActionException {
-        if(rc.getCarrying() == null || !rc.canThrowRat()) return;
-        if(rc.getCarrying().getTeam() == team) return; 
-        boolean possible = false;
-        
-
-        Direction dir = rc.getDirection();
-        MapLocation throwDest = rc.getLocation().add(dir);
-        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
-            throwDest = throwDest.add(dir);
-            if(rc.canSenseLocation(throwDest)) {
-                if(rc.canSenseRobotAtLocation(throwDest)) {
-                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
-                        rc.throwRat();
-                        return;
-                    }
-                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
-                        rc.throwRat();
-                        return;
-                } else {
-                    possible = true;
-                }
-            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
-                System.out.println("Throwing against wall!");
-                rc.throwRat();
-                return;
-            }
-        }
-
-        if(!rc.canTurn()) return;
-
-        dir = dir.rotateLeft();
-        
-        throwDest = rc.getLocation().add(dir);
-        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
-            throwDest = throwDest.add(dir);
-            if(rc.canSenseLocation(throwDest)) {
-                if(rc.canSenseRobotAtLocation(throwDest)) {
-                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
-                        rc.turn(dir);
-                        rc.throwRat();
-                        return;
-                    }
-                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
-                        rc.turn(dir);
-                        rc.throwRat();
-                        return;
-                }
-            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
-                System.out.println("Throwing against wall!");
-                rc.turn(dir);
-                rc.throwRat();
-                return;
-            }
-        }
-
-        
-        
-        dir = rc.getDirection().rotateRight();
-        
-        throwDest = rc.getLocation().add(dir);
-        if(rc.canSenseLocation(throwDest) && rc.senseMapInfo(throwDest).isPassable() && !rc.canSenseRobotAtLocation(throwDest)) {
-            throwDest = throwDest.add(dir);
-            if(rc.canSenseLocation(throwDest)) {
-                if(rc.canSenseRobotAtLocation(throwDest)) {
-                    if(rc.senseRobotAtLocation(throwDest).getTeam() == opponent) {
-                        rc.turn(dir);
-                        rc.throwRat();
-                        return;
-                    }
-                } else if(!rc.senseMapInfo(throwDest).isPassable()) {
-                        rc.turn(dir);
-                        rc.throwRat();
-                        return;
-                }
-            } else if(rc.onTheMap(rc.getLocation().add(dir))) {
-                System.out.println("Throwing against wall!");
-                rc.turn(dir);
-                rc.throwRat();
-                return;
-            }
-        }
-
-        
-
-        if(rc.canThrowRat() && possible) rc.throwRat();
-    }
+    
 
     
 

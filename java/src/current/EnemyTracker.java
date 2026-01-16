@@ -6,6 +6,7 @@ public class EnemyTracker extends BaseRobot {
     public static FastLocIDSet enemyKings = new FastLocIDSet();
     public static MapLocation[] enemyKingLocations = new MapLocation[0]; // Allocate of size zero
     public static MapLocation nearestEnemyKing = null;
+    public static MapLocation nearestEnemyKingPart = null;
 
     public static FastEnemySet2 babyRats = new FastEnemySet2();
     public static MapLocation nearestEnemyBaby = null;
@@ -28,9 +29,11 @@ public class EnemyTracker extends BaseRobot {
             int d = myloc.distanceSquaredTo(loc);
             if(d < bestDist) {
                 nearestEnemyKing = loc;
+                nearestEnemyKingPart = Utils.getNearestKingPart(nearestEnemyKing);
                 bestDist = d;
             }
         }
+        
 
         boolean shouldUpdateBaby = false;
         nearestEnemyBaby = null;

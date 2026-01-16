@@ -12,6 +12,7 @@ public class BaseRobot {
     public static MapLocation target;
     public static MapLocation exploreTarget;
     public static MapLocation nearestCheeseLoc;
+    public static MapLocation centerLoc;
     public static int cheeseCount = 0;
 
     public static MapLocation nearestRatKing;
@@ -39,6 +40,7 @@ public class BaseRobot {
         FastMath.init();
         Explore.initExploreDirection();
         exploreTarget = Explore.getExploreTarget();
+        centerLoc = new MapLocation(mapW / 2, mapH / 2);
     }
 
     public static RobotInfo[] allies;

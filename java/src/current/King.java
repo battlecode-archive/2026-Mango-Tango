@@ -206,17 +206,18 @@ Debug.addBytecodeMeasure("EnemyTracker");
                         closestTrapDist = d;
                     }
                 }
+
+                if(catPart != null && info.getTrap() == TrapType.CAT_TRAP && loc.distanceSquaredTo(catPart) >= 30) {
+                    if(rc.canRemoveCatTrap(loc)) rc.removeCatTrap(loc);
+                }
+                
                 if(rc.canPlaceDirt(loc)) {
-                    
+                    if (PapaVision.getDirtCount(loc) > 0) continue;
                     int d = catPart.distanceSquaredTo(loc);
                     if(d < closestDirtDist) {
                         closestDirtLoc = loc;
                         closestDirtDist = d;
                     }
-                }
-
-                if(catPart != null && info.getTrap() == TrapType.CAT_TRAP && loc.distanceSquaredTo(catPart) >= 30) {
-                    if(rc.canRemoveCatTrap(loc)) rc.removeCatTrap(loc);
                 }
             }
 
