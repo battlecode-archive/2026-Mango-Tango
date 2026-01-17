@@ -649,8 +649,6 @@ public class BabyPathing extends BaseRobot {
 
         // Finally get the best direction from BFS, if not found then greedy select nearest bfs
         Direction bestDir = BabyVision.getBFSDir(currentBugPosition);
-        
-        if(rc.getType() == UnitType.RAT_KING) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir), 255, 255, 0);
 
         if(bestDir == null) {
             //resetPathing(target);
@@ -1374,9 +1372,6 @@ public class BabyPathing extends BaseRobot {
         }
         if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
         
-
-        // TODO: This fixes a bug in the engine, remove after bugfix
-        if(rc.canSenseRobotAtLocation(loc)) return;
 
         rc.move(dir);
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {

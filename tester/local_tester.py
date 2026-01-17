@@ -13,9 +13,11 @@ from common import read_maps, parse_results_text
 
 a_wins, b_wins = 0, 0
 
+TOTAL_CORES = os.cpu_count()
+NUM_CORES = TOTAL_CORES // 2
+if NUM_CORES % 2 == 1:
+    NUM_CORES = NUM_CORES + 1
 
-NUM_CORES = 2
-assert NUM_CORES % 2 == 0
 NUM_CORES_PER_SIDE = NUM_CORES // 2
 
 global counter
