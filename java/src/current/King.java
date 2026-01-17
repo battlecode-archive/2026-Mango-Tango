@@ -191,30 +191,27 @@ Debug.addBytecodeMeasure("EnemyTracker");
                         bestDist = dist;
                     }
                 }
-                if (!Utils.isNearMapEdge(loc, 3) && rc.getLocation().distanceSquaredTo(loc) >= 8) locs[index++] = loc;
+                if (!Utils.isNearMapEdge(loc, 3)) locs[index++] = loc;
                 if (backup == null) backup = loc;
             }
         }
         if (index != 0) {
             // Beware of modulo bias here
             if (bestLoc == null) bestLoc = locs[FastMath.rand256() % index];
-
-            if (rc.canTurn()){
-                if (EnemyTracker.nearestEnemyBaby != null && !bestLoc.equals(EnemyTracker.nearestEnemyBaby)) {
-                    rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
-                } else {
-                    rc.turn(rc.getLocation().directionTo(bestLoc));
-                }
-            } 
-            rc.buildRat(bestLoc);
         } else if (backup != null) {
-            rc.buildRat(backup);
+            bestLoc = backup;
+        } else {
+            return; // No spawn location
         }
 
-        /*if(bestLoc != null) {
-            if(rc.canTurn()) rc.turn(rc.getLocation().directionTo(bestLoc));
-            rc.buildRat(bestLoc);
-        }*/
+        if (rc.canTurn()) {
+            if (EnemyTracker.nearestEnemyBaby != null && bestLoc.directionTo(EnemyTracker.nearestEnemyBaby) != Direction.CENTER) {
+                rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
+            } else {
+                rc.turn(rc.getLocation().directionTo(bestLoc));
+            }
+        } 
+        rc.buildRat(bestLoc);
     }
 
     static public void tryDigDirt() throws GameActionException {

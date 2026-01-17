@@ -127,6 +127,7 @@ public class BabyMicro extends BaseRobot {
             if (!bestMicro.canRatNap) {
                 Baby.attackEnemyKing();
                 tryAttackEnemy();
+                CatManager.tryAttackKitty();
             }
 
             // We strafe if we have risk of getting ratnapped or we can ratnap

@@ -7,10 +7,7 @@ public class Explore extends BaseRobot {
     public static Direction exploreDir;
 
     public static void initExploreDirection() {
-
-        // TODO: Employ a heuristic such as enemy territory or allies.
-
-        setExploreDirection(Utils.moveableDirections[FastMath.rand8()]);
+        setExploreDirection(rc.getDirection());
     }
 
     public static MapLocation getExploreTarget() {
@@ -18,7 +15,7 @@ public class Explore extends BaseRobot {
         return exploreTarget;
     }
 
-    static void setExploreDirection(Direction dir) {
+    public static void setExploreDirection(Direction dir) {
         exploreDir = dir;
         int diffX = 1000000, diffY = 1000000;
         if (dir.dx > 0) diffX = mapW - rc.getLocation().x - 1;

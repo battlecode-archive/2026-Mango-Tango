@@ -28,6 +28,9 @@ Then we obviously shouldn't do this.
 
 Transfer cheese to baby rats that are closer to target
 
+**King Ideas**
+We can transfer cheese through walls. On maps like pop the cork this is super useful
+
 **Macro Ideas**
 If a rat brings a large amount of cheese from a mine, then this mine might be worth visiting
 for the rat king. This should make us really strong on maps like cheeseguardian
