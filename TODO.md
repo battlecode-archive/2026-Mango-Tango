@@ -1,5 +1,6 @@
 **Comms**
-Squeak if we see nearby enemy to warn of possible flanks
+Squeak if we see nearby enemy to warn of possible flanks.
+Test without the catbaiter
 
 **Exploration**
 Cycle through known cheesemines
