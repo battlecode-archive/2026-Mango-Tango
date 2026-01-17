@@ -131,7 +131,8 @@ public class BaseRobot {
             if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt <= Constants.ONE_SHOT_THRESHOLD_SQRT) {
                 rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
             } else {
-                rc.attack(loc, (Globals.spendableCheese > Constants.CHEESE_BUFFER && Globals.avgCheeseFlow > 0) ? Constants.SPONSOR_ATTACK_DURING_STABILITY : 0);
+                int healthDiff = bestEnemy.getHealth() - rc.getHealth() - GameConstants.RAT_BITE_DAMAGE;
+                rc.attack(loc, (healthDiff > 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
             }
         }
     }

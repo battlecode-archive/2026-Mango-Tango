@@ -15,7 +15,9 @@ public class BabyMicro extends BaseRobot {
     static MicroInfo[] microInfos;
 
     private static boolean shouldMicro() throws GameActionException {
-        if (rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
+        if (!(rc.isActionReady() || rc.isMovementReady())) return false;
+        // TODO: This should maybe not be here
+        //if (rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
         // If any enemy is within attacking range
         for (RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();
@@ -86,11 +88,12 @@ public class BabyMicro extends BaseRobot {
             microInfos[8].updateCat();
             
         }
-
+        int mostHealth = 0;
         for(RobotInfo enemy : enemies) {
             unitLoc = enemy.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= 1000000) continue;
             unit = enemy;
+            if(unit.getHealth() > mostHealth) mostHealth = unit.getHealth();
             if(enemy.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 microInfos[0].updateEnemyKing();
@@ -134,7 +137,7 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
-        if(rc.isActionReady() && (rc.getHealth() > 50 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
+        if(rc.isActionReady() && (rc.getHealth() >= mostHealth || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
         && 10*(1.0 + (double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20) {
             state = STATE_OFFENSIVE;
             Debug.debugStr.append("OffenseMicro ");
@@ -158,12 +161,23 @@ public class BabyMicro extends BaseRobot {
             Debug.debugStr.append("GettingNapped");
         }
 
+        
+
         if (bestMicro.canReach) {
 
+            if (!bestMicro.canRatNap) {
+                Baby.attackEnemyKing();
+                tryAttackEnemy();
+            }
 
             // We strafe if we have risk of getting ratnapped or we can ratnap
-            if(!bestMicro.alreadyFacingDir && !(bestMicro.canGetRatNapped > 0 || bestMicro.canRatNap) && rc.canTurn()) rc.turn(bestMicro.dir);
-            else System.out.println("Strafing!");
+            if(!bestMicro.alreadyFacingDir && !bestMicro.needStrafe && rc.canTurn()) {
+                rc.turn(bestMicro.dir);
+            } else {
+                //System.out.println("Strafing!");
+                if(bestMicro.needStrafe) System.out.println("Strafedefense!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+            }
+
 
             if(bestMicro.dir != Direction.CENTER) {
                 if(rc.canMove(bestMicro.dir)) {
@@ -239,12 +253,14 @@ public class BabyMicro extends BaseRobot {
         boolean canRatNap = false;
         int enemyInOurVision = 0;
         int enemyInOurCenter = 0;
+        boolean needStrafe = false; // True if we can not see the enemy unless we strafe
 
-        int canGetRatNapped = 0;
+        int canGetRatNapped = 0; // This is if we can not prevent a ratnap
         
         Direction nextLookDir = null;
 
         Direction dir;
+        Direction curDir;
         MapLocation loc;
         boolean canReach = true;
         boolean alreadyFacingDir = false;
@@ -257,6 +273,7 @@ public class BabyMicro extends BaseRobot {
             if (!rc.canMove(dir) && dir != Direction.CENTER) {
                 canReach = false;
             }
+            curDir = rc.getDirection();
 
             if(rc.getDirection() == dir || dir == Direction.CENTER) alreadyFacingDir = true;
         }
@@ -269,9 +286,18 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateEnemyBaby() throws GameActionException {
-            boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); //Utils.canBabySee(loc, dir, unitLoc);
-            if (canSeeEnemy) enemyInOurVision++;
-            boolean canSeeUs = unitLoc.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, unit.getDirection(), 90);//Utils.canBabySee(unitLoc, unit.getDirection(), loc);
+            boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); // Can see enemy without strafing
+            
+
+            // Can see enemy only by strafing
+            boolean canSeeEnemyStrafe = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared); 
+            if (canSeeEnemyStrafe) {
+                enemyInOurVision++;
+                if(canSeeEnemy || alreadyFacingDir) canSeeEnemyStrafe = false;
+            }
+
+
+            boolean canSeeUs = unitLoc.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, unit.getDirection(), 90); // Enemy can see us
             if (canSeeUs) inBabiesVision++;
             int dist = unitLoc.distanceSquaredTo(loc);
 
@@ -292,19 +318,28 @@ public class BabyMicro extends BaseRobot {
                 // xRx
                 // oxo
 
+                // This guarantees that we can get ratnapped
                 boolean gettingNapped = false;
-                if(rc.getCarrying() == null && (rc.getHealth() < unit.getHealth() || dist == 1)) {
+                if(unit.getCarryingRobot() == null && (rc.getHealth() < unit.getHealth() || dist == 1)) {
                     gettingNapped = true;
                 }
+
+                // We moved somewhere the enemy can not see us
+                if(canSeeEnemyStrafe) needStrafe = true;
+
                 if (dist <= 2) {
                     babiesInAttackRange++;
                     if(rc.isActionReady()) {
                         if((alreadyFacingDir || canSeeEnemy)) {
                             canAttack++;
-                        }
+                        } /*else if(canSeeEnemyStrafe) {
+                            canStrafeAttack++;
+                            needStrafe = true;
+                        }*/
+
                         if((rc.getHealth() > unit.getHealth() || !canSeeUs)) {
                             canRatNap = true;
-                            gettingNapped = false;
+                            gettingNapped = false; // If we can ratnap first then they can not ratnap us
                         }
                     }
                 }
@@ -312,10 +347,10 @@ public class BabyMicro extends BaseRobot {
             }
 
             //if(Utils.inCenterBabyVision(loc, dir == Direction.CENTER ? rc.getDirection() : dir, unitLoc)) {
-            if(loc.isWithinDistanceSquared(unitLoc, 10) && Utils.babyCenterTable[(dir == Direction.CENTER ? rc.getDirection() : dir).ordinal()].charAt((loc.x - unitLoc.x + 4 ) * 9 + (loc.y - unitLoc.y + 4)) == '1') {
+           /* if(loc.isWithinDistanceSquared(unitLoc, 10) && Utils.babyCenterTable[(dir == Direction.CENTER ? rc.getDirection() : dir).ordinal()].charAt((loc.x - unitLoc.x + 4 ) * 9 + (loc.y - unitLoc.y + 4)) == '1') {
                 enemyInOurCenter++;
                 //rc.setIndicatorLine(loc, unitLoc, 255, 255, 0);
-            }
+            }*/
             
             if (dist < closestBabyDist) {
                 closestBabyDist = dist;
@@ -349,9 +384,9 @@ public class BabyMicro extends BaseRobot {
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     
                     if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+                    if (needStrafe != M.needStrafe) return needStrafe ? false : true;
                     
-                    
-                    if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
+                    //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
@@ -365,8 +400,9 @@ public class BabyMicro extends BaseRobot {
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
 
                     if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+                    if (needStrafe != M.needStrafe) return needStrafe ? false : true;
 
-                    if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
+                    //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
 

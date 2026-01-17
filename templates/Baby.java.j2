@@ -43,10 +43,6 @@ public class Baby extends BaseRobot {
 
             tryRatNap();
             tryThrowRat();
-            attackEnemyKing();
-            tryAttackEnemy();
-            tryPlaceRatTrap();
-            pickUpCheese();
 
             {{ debug.addBytecodeMeasure('" Attack "') }}
             //BabyVision.printSeen();
@@ -61,6 +57,13 @@ public class Baby extends BaseRobot {
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
             if(!micro) {
+                
+                
+                attackEnemyKing();
+                tryAttackEnemy();
+                tryPlaceRatTrap();
+                pickUpCheese();
+
                 MapLocation newTarget = getTarget();
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
@@ -161,7 +164,7 @@ public class Baby extends BaseRobot {
 
         /* We find the best throwing direction:
 
-            1. Enemy king
+            1. Enemy king/cat
             2. Enemy baby rat
             3. Wall
             4. Map Border
@@ -175,12 +178,17 @@ public class Baby extends BaseRobot {
         {% if depth <= 2 %} {# Exit recursion if we are deep enough#}
         {{ loc }} = {{ loc }}.add({{ dir }});
         if(rc.canSenseLocation({{ loc }})) {
-            if(rc.canSenseRobotAtLocation({{ loc }}) && rc.senseRobotAtLocation({{ loc }}).getTeam() == opponent) {
-                score = {{ depth + 100 }};
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared({{ loc }}, 2)) {
+                score = {{ depth + 0 }};
+            } else if(rc.canSenseRobotAtLocation({{ loc }})) {
+                RobotInfo r = rc.senseRobotAtLocation({{ loc }});
+                if (r.getTeam() == opponent) {
+                    score = {{ depth + 100 }};
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = {{ depth }};
+                }
             } else if(!rc.senseMapInfo({{ loc }}).isPassable()) {
                 score = {{ depth + 200 }};
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared({{ loc }}, 2)) {
-                score = {{ depth + 0 }};
             } else {
                 // Nothing at this location so we move along in the same direction
                 {{ recurseEval(dir, loc, depth+1) }}
@@ -189,7 +197,12 @@ public class Baby extends BaseRobot {
             score = {{ depth + 300 }};
         }
         {% else %}
-        score = {{ depth + 400 }}; // Nothing in the line of sight
+        // Nothing in the line of sight
+        if ({{ loc }}.distanceSquaredTo(nearestRatKing) < distToKing) {
+            score = {{ depth + 500 }}; 
+        } else {
+            score = {{ depth + 400 }}; 
+        }
         {% endif%}
         {% endmacro%}
 
@@ -213,7 +226,7 @@ public class Baby extends BaseRobot {
         
         int bestScore = 9999;
         int score = bestScore;
-
+        int distToKing = rc.getLocation().distanceSquaredTo(nearestRatKing);
 
         Direction forward = rc.getDirection();
         {{ tryThrow('forward', 'throwForward', False) }}

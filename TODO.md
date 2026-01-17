@@ -26,6 +26,7 @@ Consider rc.turn() even if we are already looking this direction.
 However, we need to investigate if the turn cooldown can be more than regular. 
 Then we obviously shouldn't do this.
 
+Transfer cheese to baby rats that are closer to target
 
 **Macro Ideas**
 If a rat brings a large amount of cheese from a mine, then this mine might be worth visiting

@@ -43,10 +43,6 @@ public class Baby extends BaseRobot {
 
             tryRatNap();
             tryThrowRat();
-            attackEnemyKing();
-            tryAttackEnemy();
-            tryPlaceRatTrap();
-            pickUpCheese();
 
             
 
@@ -67,6 +63,13 @@ Debug.addBytecodeMeasure(" Micro ");
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
             if(!micro) {
+                
+                
+                attackEnemyKing();
+                tryAttackEnemy();
+                tryPlaceRatTrap();
+                pickUpCheese();
+
                 MapLocation newTarget = getTarget();
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
@@ -178,11 +181,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     public static void tryThrowRat() throws GameActionException {
         if(!rc.isActionReady() || rc.getCarrying() == null || rc.getCarrying().getTeam() == team) return;
 
-        
+        // TODO: throw to cats
 
         /* We find the best throwing direction:
 
-            1. Enemy king
+            1. Enemy king/cat
             2. Enemy baby rat
             3. Wall
             4. Map Border
@@ -201,7 +204,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
         int bestScore = 9999;
         int score = bestScore;
-
+        int distToKing = rc.getLocation().distanceSquaredTo(nearestRatKing);
 
         Direction forward = rc.getDirection();
         
@@ -211,41 +214,61 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwForward = throwForward.add(forward);
         if(rc.canSenseLocation(throwForward)) {
-            if(rc.canSenseRobotAtLocation(throwForward) && rc.senseRobotAtLocation(throwForward).getTeam() == opponent) {
-                score = 100;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
+                score = 0;
+            } else if(rc.canSenseRobotAtLocation(throwForward)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwForward);
+                if (r.getTeam() == opponent) {
+                    score = 100;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 0;
+                }
             } else if(!rc.senseMapInfo(throwForward).isPassable()) {
                 score = 200;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
-                score = 0;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
          
         throwForward = throwForward.add(forward);
         if(rc.canSenseLocation(throwForward)) {
-            if(rc.canSenseRobotAtLocation(throwForward) && rc.senseRobotAtLocation(throwForward).getTeam() == opponent) {
-                score = 101;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
+                score = 1;
+            } else if(rc.canSenseRobotAtLocation(throwForward)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwForward);
+                if (r.getTeam() == opponent) {
+                    score = 101;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 1;
+                }
             } else if(!rc.senseMapInfo(throwForward).isPassable()) {
                 score = 201;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
-                score = 1;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
          
         throwForward = throwForward.add(forward);
         if(rc.canSenseLocation(throwForward)) {
-            if(rc.canSenseRobotAtLocation(throwForward) && rc.senseRobotAtLocation(throwForward).getTeam() == opponent) {
-                score = 102;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
+                score = 2;
+            } else if(rc.canSenseRobotAtLocation(throwForward)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwForward);
+                if (r.getTeam() == opponent) {
+                    score = 102;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 2;
+                }
             } else if(!rc.senseMapInfo(throwForward).isPassable()) {
                 score = 202;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
-                score = 2;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
         
-        score = 403; // Nothing in the line of sight
+        // Nothing in the line of sight
+        if (throwForward.distanceSquaredTo(nearestRatKing) < distToKing) {
+            score = 503; 
+        } else {
+            score = 403; 
+        }
         
         
             }
@@ -284,41 +307,61 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwLeft = throwLeft.add(left);
         if(rc.canSenseLocation(throwLeft)) {
-            if(rc.canSenseRobotAtLocation(throwLeft) && rc.senseRobotAtLocation(throwLeft).getTeam() == opponent) {
-                score = 100;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
+                score = 0;
+            } else if(rc.canSenseRobotAtLocation(throwLeft)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwLeft);
+                if (r.getTeam() == opponent) {
+                    score = 100;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 0;
+                }
             } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
                 score = 200;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
-                score = 0;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
          
         throwLeft = throwLeft.add(left);
         if(rc.canSenseLocation(throwLeft)) {
-            if(rc.canSenseRobotAtLocation(throwLeft) && rc.senseRobotAtLocation(throwLeft).getTeam() == opponent) {
-                score = 101;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
+                score = 1;
+            } else if(rc.canSenseRobotAtLocation(throwLeft)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwLeft);
+                if (r.getTeam() == opponent) {
+                    score = 101;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 1;
+                }
             } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
                 score = 201;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
-                score = 1;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
          
         throwLeft = throwLeft.add(left);
         if(rc.canSenseLocation(throwLeft)) {
-            if(rc.canSenseRobotAtLocation(throwLeft) && rc.senseRobotAtLocation(throwLeft).getTeam() == opponent) {
-                score = 102;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
+                score = 2;
+            } else if(rc.canSenseRobotAtLocation(throwLeft)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwLeft);
+                if (r.getTeam() == opponent) {
+                    score = 102;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 2;
+                }
             } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
                 score = 202;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
-                score = 2;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
         
-        score = 403; // Nothing in the line of sight
+        // Nothing in the line of sight
+        if (throwLeft.distanceSquaredTo(nearestRatKing) < distToKing) {
+            score = 503; 
+        } else {
+            score = 403; 
+        }
         
         
             }
@@ -356,41 +399,61 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwRight = throwRight.add(right);
         if(rc.canSenseLocation(throwRight)) {
-            if(rc.canSenseRobotAtLocation(throwRight) && rc.senseRobotAtLocation(throwRight).getTeam() == opponent) {
-                score = 100;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
+                score = 0;
+            } else if(rc.canSenseRobotAtLocation(throwRight)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwRight);
+                if (r.getTeam() == opponent) {
+                    score = 100;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 0;
+                }
             } else if(!rc.senseMapInfo(throwRight).isPassable()) {
                 score = 200;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
-                score = 0;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
          
         throwRight = throwRight.add(right);
         if(rc.canSenseLocation(throwRight)) {
-            if(rc.canSenseRobotAtLocation(throwRight) && rc.senseRobotAtLocation(throwRight).getTeam() == opponent) {
-                score = 101;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
+                score = 1;
+            } else if(rc.canSenseRobotAtLocation(throwRight)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwRight);
+                if (r.getTeam() == opponent) {
+                    score = 101;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 1;
+                }
             } else if(!rc.senseMapInfo(throwRight).isPassable()) {
                 score = 201;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
-                score = 1;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
          
         throwRight = throwRight.add(right);
         if(rc.canSenseLocation(throwRight)) {
-            if(rc.canSenseRobotAtLocation(throwRight) && rc.senseRobotAtLocation(throwRight).getTeam() == opponent) {
-                score = 102;
+            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
+                score = 2;
+            } else if(rc.canSenseRobotAtLocation(throwRight)) {
+                RobotInfo r = rc.senseRobotAtLocation(throwRight);
+                if (r.getTeam() == opponent) {
+                    score = 102;
+                } else if(r.getTeam() == Team.NEUTRAL) {
+                    score = 2;
+                }
             } else if(!rc.senseMapInfo(throwRight).isPassable()) {
                 score = 202;
-            } else if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
-                score = 2;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
         
-        score = 403; // Nothing in the line of sight
+        // Nothing in the line of sight
+        if (throwRight.distanceSquaredTo(nearestRatKing) < distToKing) {
+            score = 503; 
+        } else {
+            score = 403; 
+        }
         
         
             }
