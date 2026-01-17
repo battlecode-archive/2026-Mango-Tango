@@ -647,8 +647,6 @@ public class PapaPathing extends BaseRobot {
 
         // Finally get the best direction from BFS, if not found then greedy select nearest bfs
         Direction bestDir = PapaVision.getBFSDir(currentBugPosition);
-        
-        if(rc.getType() == UnitType.RAT_KING) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir), 255, 255, 0);
 
         if(bestDir == null) {
             //resetPathing(target);
@@ -1394,9 +1392,6 @@ public class PapaPathing extends BaseRobot {
         }
         
 
-        // TODO: This fixes a bug in the engine, remove after bugfix
-        if(rc.canSenseRobotAtLocation(loc)) return;
-
         rc.move(dir);
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
@@ -1552,6 +1547,9 @@ public class PapaPathing extends BaseRobot {
 
         
         // TODO: Remove one dirt block
+        if (rc.canMove(dir)) {
+            System.out.println("Cant move");
+        }
         return rc.canMove(dir);
         
     }
