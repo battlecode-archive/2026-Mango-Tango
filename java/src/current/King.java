@@ -264,6 +264,9 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
         if (CheeseMineTracker.nearestMine != null) {
+            
+            //if(rc.canSenseRobotAtLocation(CheeseMineTracker.currentMine)) CheeseMineTracker.nextMine();
+
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
             return CheeseMineTracker.nearestMine;
         }

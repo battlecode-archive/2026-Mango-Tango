@@ -49,7 +49,6 @@ public class CheeseMineTracker extends BaseRobot {
 
         int newIndex = (cheeseMineIndex+1) % numCheeseMines;
         currentMine = new MapLocation((int) cheeseMines.keys.charAt(newIndex*3 + 1), (int) cheeseMines.keys.charAt(newIndex*3 + 2));
-        //if(rc.getLocation().distanceSquaredTo())
         cheeseMineIndex = newIndex;
 
         return currentMine;

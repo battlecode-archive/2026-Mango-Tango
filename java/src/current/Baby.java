@@ -13,8 +13,9 @@ public class Baby extends BaseRobot {
     
     public static int carryingTime = 0;
 
-    static public void initBot(RobotController rc) {
+    static public void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
+        PredictEnemyKing();
     }
 
     static public void loop() throws GameActionException {
@@ -27,7 +28,6 @@ public class Baby extends BaseRobot {
             
             
 
-            if(justSpawned) PredictEnemyKing();
             initTurn();
             startTurn();
 
@@ -162,20 +162,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static void PredictEnemyKing() throws GameActionException {
-        if(roundNum > 5) return;
-
-        // We figure out the id
-        int kingID = 0;
-        for(RobotInfo r : rc.senseNearbyRobots(-1, team)) {
-            if(r.getType() == UnitType.RAT_KING) {
-                kingID = r.getID();
-            }
-        }
-
-        EnemyTracker.enemyKingLocations = new MapLocation[1];
+        //if(Utils.getMaximumSymmetricDistance(rc.getLocation()) > 100) return;
+        //EnemyTracker.enemyKingLocations = new MapLocation[1];
         
         // Enemy king ID is always one val away.
-        EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
+        //EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
     }
 
     public static void tryThrowRat() throws GameActionException {
