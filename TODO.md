@@ -1,13 +1,31 @@
 **Comms**
-use Ratking.Lowhp to build a new ratking
+Squeak if we see nearby enemy to warn of possible flanks
 
 **Exploration**
+Cycle through known cheesemines
+XSquare style exploration, Spawn enemies 
+with explore target set to the direction they were spawned
 
 
 **Vision**
 What does Chirality do exactly and can we use it to determine symmetry?
 
+**Attack**
+Test if attacking rats are better than placing traps with King. Maybe a combo works best?
+If enemies > x, then activate traps?
+
 **Micro**
+If we can kill a fellow rat by attack, we should prioritize over ratnap
+
+If we are holding a rat and we can not see any other rats we are stuck with a move cooldown
+but we can still turn and scan surrounding, perhaps finding a good wall
+
+When we throw a rat we sometimes turn our backs to enemies. 
+Consider rc.turn() even if we are already looking this direction. 
+However, we need to investigate if the turn cooldown can be more than regular. 
+Then we obviously shouldn't do this.
 
 
 **Macro Ideas**
+If a rat brings a large amount of cheese from a mine, then this mine might be worth visiting
+for the rat king. This should make us really strong on maps like cheeseguardian
