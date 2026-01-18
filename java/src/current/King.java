@@ -192,8 +192,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
                         bestDist = dist;
                     }
                 }
-                //if (!Utils.isNearMapEdge(loc, 2)) 
-                locs[index++] = loc;
+                if (!Utils.isNearMapEdge(loc, 2)) locs[index++] = loc;
                 if (backup == null) backup = loc;
             }
         }

@@ -570,8 +570,6 @@ public class BabyPathing extends BaseRobot {
             return;
         }
 
-        
-
         // Reset target if it changed too much
         if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
             resetPathing(target);

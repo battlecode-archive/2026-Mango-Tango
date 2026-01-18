@@ -576,13 +576,6 @@ public class PapaPathing extends BaseRobot {
             return;
         }
 
-        
-        // Since the adjacency can not be calculate before we see the next tile we just reset the bug if it happens to land on an adjacent wall
-        if(currentBugPosition != null && PapaVision.getDirtCount(currentBugPosition) >= 999) {
-            //resetPathing(target);
-        }
-        
-
         // Reset target if it changed too much
         if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
             resetPathing(target);
