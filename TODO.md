@@ -7,6 +7,10 @@ Cycle through known cheesemines
 
 
 **Vision**
+It is obvious where the cat waypoints are and cats follow this much more strictly now.
+Sometimes our king is in the line of this.
+
+
 What does Chirality do exactly and can we use it to determine symmetry?
 
 **Attack**
@@ -29,7 +33,7 @@ Transfer cheese to baby rats that are closer to target
 If we can not see an enemy and we got lost health, we know there is an enemy behind. But they would ratnap us instead of attack
 
 **King Ideas**
-Update kingmicro to new standards, compare function is still old
+On ZeroDay the king is stuck in a box and we need to make sure the king is not blocking too many rats.
 
 Sponsor king attacks on baby rats
 King needs to be able to break dirt for path finding

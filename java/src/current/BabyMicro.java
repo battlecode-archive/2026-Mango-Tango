@@ -473,7 +473,7 @@ public class BabyMicro extends BaseRobot {
             //if (inCatVision == 0 &&  closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
 
             // If our health is better than target then we should be agressive
-            if(aggressive && closestBabyHealth <= rc.getHealth()) {
+            if(aggressive && (closestBabyHealth <= rc.getHealth() || inBabiesVision == 0)) {
                 if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                 
                 if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
