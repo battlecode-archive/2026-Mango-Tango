@@ -308,9 +308,15 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% endfor %}
     }
 
+    {% if not baby %}
+
+    public static void printDirt() throws GameActionException {
+        {%- for key, value in visible.items() %}
+        if(rc.onTheMap({{ value.loc_var }}) && dirtCount{{ value.id }} > 0) rc.setIndicatorDot({{ value.loc_var }}, Math.min(dirtCount{{ value.id }}*40, 255), 255, 255);
+        {% endfor %}
+    }
 
     
-    {% if not baby %}
     public static void countAdjacentDirt() throws GameActionException {
 
         // TODO: Can be optimized if we remove the "0 +"
@@ -342,11 +348,8 @@ public class {{ robotName }}Vision extends BaseRobot {
             switch(dy) {
             {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
             {% set loc = getLocation(x,y) -%}
-                case {{ y }}: 
-                {%- if (nx, ny) in visible25 %}
-                    {%- set adjacent = visible25[(nx, ny)] %}
-                    return dirtCount{{ adjacent.id }};
-                {%- endif %}
+                case {{ y }}:
+                    return dirtCount{{ loc.id }};
             {% endfor %}
             }
             break;
@@ -406,8 +409,11 @@ public class {{ robotName }}Vision extends BaseRobot {
         // {{ key }}
         {{ recurse(value, validDirs) }}
         
+        {% if baby %}
         {{ value.value_var }} += 10 + passability{{ value.id }}*20;
-
+        {% else %}
+        {{ value.value_var }} += 10 + dirtCount{{ value.id }}*20;
+        {% endif %}
         {% set _ = value.update({'bfsNext': True}) %}
         {% endmacro %}
 

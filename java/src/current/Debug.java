@@ -15,10 +15,13 @@ public class Debug extends BaseRobot {
     static void flush() {
         debugStr.append(" t=" + Clock.getTimeLeft()/1000000000);
         rc.setIndicatorString(debugStr.toString());
+        
+        
         if(Clock.getBytecodeNum() > rc.getType().bytecodeLimit) {
             System.out.println("Robot at " + rc.getLocation().toString() + " exceeded bytecode limit!");
-            if(autoResign) rc.resign();
+            rc.resign();
         }
+        
         
         debugStr = new StringBuilder();
     }

@@ -5,6 +5,7 @@ public class CheeseMineTracker extends BaseRobot {
 
     public static FastLocSet cheeseMines = new FastLocSet();
     public static MapLocation nearestMine = null;
+    public static MapLocation farthestMine = null;
     public static boolean visitedMine = false;
 
     public static int numCheeseMines = 0;
@@ -29,12 +30,18 @@ public class CheeseMineTracker extends BaseRobot {
 
 
         int bestDist = 9999;
+        int farthestDist = 0;
         for (int i = 1; i < cheeseMines.keys.length(); i += 3) {
             MapLocation loc = new MapLocation((int) cheeseMines.keys.charAt(i), (int) cheeseMines.keys.charAt(i + 1));
-            if(rc.getLocation().distanceSquaredTo(loc) < bestDist) {
-                bestDist = rc.getLocation().distanceSquaredTo(loc);
+            int dist = rc.getLocation().distanceSquaredTo(loc);
+            if(dist < bestDist) {
+                bestDist = dist;
                 nearestMine = loc;
                 if(currentMine == null) currentMine = loc;
+            }
+            if(dist > farthestDist) {
+                farthestDist = dist;
+                farthestMine = loc;
             }
         }
 

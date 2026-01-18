@@ -91,6 +91,12 @@ public class KingMicro extends BaseRobot {
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
         
+
+        System.out.println(bestMicro.dir.toString());
+        if(!bestMicro.canReach) {
+            King.tryDigInDirection(bestMicro.dir);
+        }
+
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
             if(rc.canTurn()) rc.turn(bestMicro.dir);
             if(rc.canMove(bestMicro.dir)) rc.move(bestMicro.dir);
@@ -118,10 +124,10 @@ public class KingMicro extends BaseRobot {
             this.dir = dir;
 
             loc = rc.getLocation().add(dir);
+            dirtCount = PapaVision.getDirtCount(loc);
             if (!rc.canMove(dir) && dir != Direction.CENTER) {
                 canReach = false;
             }
-            dirtCount = PapaVision.getDirtCount(loc);
         }
 
         void updateCat() {

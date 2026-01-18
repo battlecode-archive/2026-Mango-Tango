@@ -8,6 +8,9 @@ public class PapaPathing extends BaseRobot {
     
     
 
+    
+    
+    
     public static MapLocation currentTarget;
 
     public static boolean useHeuristicTurnDirection = true;
@@ -531,6 +534,15 @@ public class PapaPathing extends BaseRobot {
     private static FastLocSet visistedLocs = new FastLocSet();
 
     public static void pathTo(MapLocation target) throws GameActionException {
+        
+        // This allows the king to dig dirt on every round
+        if(rc.isActionReady() && currentBugPosition != null) {
+            Direction temp = PapaVision.getBFSDir(currentBugPosition);
+            if(temp != null && temp != Direction.CENTER && (PapaVision.getDirtCount(rc.getLocation().add(temp)) > 0)) {
+                King.tryDigInDirection(temp);
+            }
+        }
+        
         if (!rc.isMovementReady()) return;
 
         rc.setIndicatorDot(target, 200,0,0);
@@ -563,6 +575,13 @@ public class PapaPathing extends BaseRobot {
             Debug.debugStr.append("Stuck");
             return;
         }
+
+        
+        // Since the adjacency can not be calculate before we see the next tile we just reset the bug if it happens to land on an adjacent wall
+        if(currentBugPosition != null && PapaVision.getDirtCount(currentBugPosition) >= 999) {
+            //resetPathing(target);
+        }
+        
 
         // Reset target if it changed too much
         if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
@@ -754,7 +773,7 @@ public class PapaPathing extends BaseRobot {
 
         // This finishes the simulation if next currentBugPosition can be outside of vision range
         
-        if(currentBugPosition.distanceSquaredTo(myloc) > 14) {
+        if(currentBugPosition.distanceSquaredTo(myloc) > 13) {
             doneSimulating = true;
             return;
         }
@@ -767,11 +786,10 @@ public class PapaPathing extends BaseRobot {
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
 
-        // Looping over all directions is kind of not great.
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTH);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -787,7 +805,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHEAST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -803,7 +821,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.EAST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -819,7 +837,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHEAST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -835,7 +853,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTH);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -851,7 +869,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHWEST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -867,7 +885,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.WEST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -883,7 +901,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHWEST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -899,7 +917,7 @@ public class PapaPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.CENTER);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, 13)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -1009,7 +1027,7 @@ public class PapaPathing extends BaseRobot {
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
          // TODO: This should be dirtadjacent from PapaVision
-        if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+        if (newLoc.isWithinDistanceSquared(myloc, 13)) {
         
             if(rc.onTheMap(newLoc)) {
                 if (canMove(newLoc)) {
@@ -1390,9 +1408,10 @@ public class PapaPathing extends BaseRobot {
             System.out.println(loc + " not safe for king!");
             return;
         }
-        
+        if(rc.canMove(dir)) rc.move(dir);
 
-        rc.move(dir);
+        
+        
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }
@@ -1411,127 +1430,127 @@ public class PapaPathing extends BaseRobot {
         switch (dx) {
             case -5:
                 switch (dy) {
-                    case 0:  return PapaVision.dirtCount55 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount55 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case -4:
                 switch (dy) {
-                    case -3:  return PapaVision.dirtCount89 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount78 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount67 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount56 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount45 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount34 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount23 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount89 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount78 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount67 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount56 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount45 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount34 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount23 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case -3:
                 switch (dy) {
-                    case -4:  return PapaVision.dirtCount101 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount90 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount79 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount68 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount57 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount46 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount35 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount24 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount13 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount101 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount90 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount79 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount68 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount57 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount46 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount35 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount24 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount13 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case -2:
                 switch (dy) {
-                    case -4:  return PapaVision.dirtCount102 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount91 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount80 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount69 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount58 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount47 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount36 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount25 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount14 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount102 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount91 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount80 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount69 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount58 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount47 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount36 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount25 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount14 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case -1:
                 switch (dy) {
-                    case -4:  return PapaVision.dirtCount103 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount92 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount81 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount70 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount59 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount48 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount37 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount26 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount15 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount103 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount92 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount81 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount70 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount59 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount48 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount37 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount26 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount15 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case 0:
                 switch (dy) {
-                    case -5:  return PapaVision.dirtCount115 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -4:  return PapaVision.dirtCount104 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount93 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount82 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount71 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount60 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount49 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount38 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount27 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount16 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 5:  return PapaVision.dirtCount5 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -5:  return PapaVision.dirtCount115 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount104 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount93 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount82 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount71 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount60 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount49 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount38 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount27 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount16 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 5:  return PapaVision.dirtCount5 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case 1:
                 switch (dy) {
-                    case -4:  return PapaVision.dirtCount105 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount94 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount83 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount72 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount61 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount50 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount39 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount28 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount17 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount105 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount94 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount83 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount72 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount61 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount50 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount39 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount28 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount17 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case 2:
                 switch (dy) {
-                    case -4:  return PapaVision.dirtCount106 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount95 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount84 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount73 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount62 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount51 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount40 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount29 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount18 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount106 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount95 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount84 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount73 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount62 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount51 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount40 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount29 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount18 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case 3:
                 switch (dy) {
-                    case -4:  return PapaVision.dirtCount107 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -3:  return PapaVision.dirtCount96 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount85 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount74 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount63 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount52 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount41 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount30 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 4:  return PapaVision.dirtCount19 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -4:  return PapaVision.dirtCount107 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount96 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount85 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount74 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount63 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount52 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount41 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount30 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 4:  return PapaVision.dirtCount19 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case 4:
                 switch (dy) {
-                    case -3:  return PapaVision.dirtCount97 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -2:  return PapaVision.dirtCount86 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case -1:  return PapaVision.dirtCount75 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 0:  return PapaVision.dirtCount64 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 1:  return PapaVision.dirtCount53 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 2:  return PapaVision.dirtCount42 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
-                    case 3:  return PapaVision.dirtCount31 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -3:  return PapaVision.dirtCount97 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -2:  return PapaVision.dirtCount86 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case -1:  return PapaVision.dirtCount75 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount64 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 1:  return PapaVision.dirtCount53 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 2:  return PapaVision.dirtCount42 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 3:  return PapaVision.dirtCount31 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
             case 5:
                 switch (dy) {
-                    case 0:  return PapaVision.dirtCount65 > 0 ? false : true; // We can change this include moves where we delete the dirt ourselves
+                    case 0:  return PapaVision.dirtCount65 > 999 ? false : true; // We can change this include moves where we delete the dirt ourselves
                 }
                 break;
         }
@@ -1547,10 +1566,7 @@ public class PapaPathing extends BaseRobot {
 
         
         // TODO: Remove one dirt block
-        if (rc.canMove(dir)) {
-            System.out.println("Cant move");
-        }
-        return rc.canMove(dir);
+        return rc.canMove(dir) || (PapaVision.getDirtCount(rc.getLocation().add(dir)) < 999);
         
     }
 

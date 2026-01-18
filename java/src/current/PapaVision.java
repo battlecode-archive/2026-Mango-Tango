@@ -7518,8 +7518,173 @@ public class PapaVision extends BaseRobot {
         
     }
 
-
     
+
+    public static void printDirt() throws GameActionException {
+        if(rc.onTheMap(loc60) && dirtCount60 > 0) rc.setIndicatorDot(loc60, Math.min(dirtCount60*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc49) && dirtCount49 > 0) rc.setIndicatorDot(loc49, Math.min(dirtCount49*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc59) && dirtCount59 > 0) rc.setIndicatorDot(loc59, Math.min(dirtCount59*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc61) && dirtCount61 > 0) rc.setIndicatorDot(loc61, Math.min(dirtCount61*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc71) && dirtCount71 > 0) rc.setIndicatorDot(loc71, Math.min(dirtCount71*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc48) && dirtCount48 > 0) rc.setIndicatorDot(loc48, Math.min(dirtCount48*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc50) && dirtCount50 > 0) rc.setIndicatorDot(loc50, Math.min(dirtCount50*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc70) && dirtCount70 > 0) rc.setIndicatorDot(loc70, Math.min(dirtCount70*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc72) && dirtCount72 > 0) rc.setIndicatorDot(loc72, Math.min(dirtCount72*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc38) && dirtCount38 > 0) rc.setIndicatorDot(loc38, Math.min(dirtCount38*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc58) && dirtCount58 > 0) rc.setIndicatorDot(loc58, Math.min(dirtCount58*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc62) && dirtCount62 > 0) rc.setIndicatorDot(loc62, Math.min(dirtCount62*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc82) && dirtCount82 > 0) rc.setIndicatorDot(loc82, Math.min(dirtCount82*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc37) && dirtCount37 > 0) rc.setIndicatorDot(loc37, Math.min(dirtCount37*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc39) && dirtCount39 > 0) rc.setIndicatorDot(loc39, Math.min(dirtCount39*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc47) && dirtCount47 > 0) rc.setIndicatorDot(loc47, Math.min(dirtCount47*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc51) && dirtCount51 > 0) rc.setIndicatorDot(loc51, Math.min(dirtCount51*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc69) && dirtCount69 > 0) rc.setIndicatorDot(loc69, Math.min(dirtCount69*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc73) && dirtCount73 > 0) rc.setIndicatorDot(loc73, Math.min(dirtCount73*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc81) && dirtCount81 > 0) rc.setIndicatorDot(loc81, Math.min(dirtCount81*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc83) && dirtCount83 > 0) rc.setIndicatorDot(loc83, Math.min(dirtCount83*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc36) && dirtCount36 > 0) rc.setIndicatorDot(loc36, Math.min(dirtCount36*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc40) && dirtCount40 > 0) rc.setIndicatorDot(loc40, Math.min(dirtCount40*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc80) && dirtCount80 > 0) rc.setIndicatorDot(loc80, Math.min(dirtCount80*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc84) && dirtCount84 > 0) rc.setIndicatorDot(loc84, Math.min(dirtCount84*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc27) && dirtCount27 > 0) rc.setIndicatorDot(loc27, Math.min(dirtCount27*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc57) && dirtCount57 > 0) rc.setIndicatorDot(loc57, Math.min(dirtCount57*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc63) && dirtCount63 > 0) rc.setIndicatorDot(loc63, Math.min(dirtCount63*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc93) && dirtCount93 > 0) rc.setIndicatorDot(loc93, Math.min(dirtCount93*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc26) && dirtCount26 > 0) rc.setIndicatorDot(loc26, Math.min(dirtCount26*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc28) && dirtCount28 > 0) rc.setIndicatorDot(loc28, Math.min(dirtCount28*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc46) && dirtCount46 > 0) rc.setIndicatorDot(loc46, Math.min(dirtCount46*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc52) && dirtCount52 > 0) rc.setIndicatorDot(loc52, Math.min(dirtCount52*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc68) && dirtCount68 > 0) rc.setIndicatorDot(loc68, Math.min(dirtCount68*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc74) && dirtCount74 > 0) rc.setIndicatorDot(loc74, Math.min(dirtCount74*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc92) && dirtCount92 > 0) rc.setIndicatorDot(loc92, Math.min(dirtCount92*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc94) && dirtCount94 > 0) rc.setIndicatorDot(loc94, Math.min(dirtCount94*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc25) && dirtCount25 > 0) rc.setIndicatorDot(loc25, Math.min(dirtCount25*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc29) && dirtCount29 > 0) rc.setIndicatorDot(loc29, Math.min(dirtCount29*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc35) && dirtCount35 > 0) rc.setIndicatorDot(loc35, Math.min(dirtCount35*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc41) && dirtCount41 > 0) rc.setIndicatorDot(loc41, Math.min(dirtCount41*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc79) && dirtCount79 > 0) rc.setIndicatorDot(loc79, Math.min(dirtCount79*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc85) && dirtCount85 > 0) rc.setIndicatorDot(loc85, Math.min(dirtCount85*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc91) && dirtCount91 > 0) rc.setIndicatorDot(loc91, Math.min(dirtCount91*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc95) && dirtCount95 > 0) rc.setIndicatorDot(loc95, Math.min(dirtCount95*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc16) && dirtCount16 > 0) rc.setIndicatorDot(loc16, Math.min(dirtCount16*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc56) && dirtCount56 > 0) rc.setIndicatorDot(loc56, Math.min(dirtCount56*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc64) && dirtCount64 > 0) rc.setIndicatorDot(loc64, Math.min(dirtCount64*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc104) && dirtCount104 > 0) rc.setIndicatorDot(loc104, Math.min(dirtCount104*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc15) && dirtCount15 > 0) rc.setIndicatorDot(loc15, Math.min(dirtCount15*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc17) && dirtCount17 > 0) rc.setIndicatorDot(loc17, Math.min(dirtCount17*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc45) && dirtCount45 > 0) rc.setIndicatorDot(loc45, Math.min(dirtCount45*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc53) && dirtCount53 > 0) rc.setIndicatorDot(loc53, Math.min(dirtCount53*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc67) && dirtCount67 > 0) rc.setIndicatorDot(loc67, Math.min(dirtCount67*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc75) && dirtCount75 > 0) rc.setIndicatorDot(loc75, Math.min(dirtCount75*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc103) && dirtCount103 > 0) rc.setIndicatorDot(loc103, Math.min(dirtCount103*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc105) && dirtCount105 > 0) rc.setIndicatorDot(loc105, Math.min(dirtCount105*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc24) && dirtCount24 > 0) rc.setIndicatorDot(loc24, Math.min(dirtCount24*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc30) && dirtCount30 > 0) rc.setIndicatorDot(loc30, Math.min(dirtCount30*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc90) && dirtCount90 > 0) rc.setIndicatorDot(loc90, Math.min(dirtCount90*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc96) && dirtCount96 > 0) rc.setIndicatorDot(loc96, Math.min(dirtCount96*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc14) && dirtCount14 > 0) rc.setIndicatorDot(loc14, Math.min(dirtCount14*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc18) && dirtCount18 > 0) rc.setIndicatorDot(loc18, Math.min(dirtCount18*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc34) && dirtCount34 > 0) rc.setIndicatorDot(loc34, Math.min(dirtCount34*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc42) && dirtCount42 > 0) rc.setIndicatorDot(loc42, Math.min(dirtCount42*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc78) && dirtCount78 > 0) rc.setIndicatorDot(loc78, Math.min(dirtCount78*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc86) && dirtCount86 > 0) rc.setIndicatorDot(loc86, Math.min(dirtCount86*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc102) && dirtCount102 > 0) rc.setIndicatorDot(loc102, Math.min(dirtCount102*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc106) && dirtCount106 > 0) rc.setIndicatorDot(loc106, Math.min(dirtCount106*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc5) && dirtCount5 > 0) rc.setIndicatorDot(loc5, Math.min(dirtCount5*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc13) && dirtCount13 > 0) rc.setIndicatorDot(loc13, Math.min(dirtCount13*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc19) && dirtCount19 > 0) rc.setIndicatorDot(loc19, Math.min(dirtCount19*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc23) && dirtCount23 > 0) rc.setIndicatorDot(loc23, Math.min(dirtCount23*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc31) && dirtCount31 > 0) rc.setIndicatorDot(loc31, Math.min(dirtCount31*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc55) && dirtCount55 > 0) rc.setIndicatorDot(loc55, Math.min(dirtCount55*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc65) && dirtCount65 > 0) rc.setIndicatorDot(loc65, Math.min(dirtCount65*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc89) && dirtCount89 > 0) rc.setIndicatorDot(loc89, Math.min(dirtCount89*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc97) && dirtCount97 > 0) rc.setIndicatorDot(loc97, Math.min(dirtCount97*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc101) && dirtCount101 > 0) rc.setIndicatorDot(loc101, Math.min(dirtCount101*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc107) && dirtCount107 > 0) rc.setIndicatorDot(loc107, Math.min(dirtCount107*40, 255), 255, 255);
+        
+        if(rc.onTheMap(loc115) && dirtCount115 > 0) rc.setIndicatorDot(loc115, Math.min(dirtCount115*40, 255), 255, 255);
+        
+    }
+
     
     public static void countAdjacentDirt() throws GameActionException {
 
@@ -8323,176 +8488,297 @@ public class PapaVision extends BaseRobot {
         case -5:
             switch(dy) {
             case -5:
+                    return dirtCount110;
             case -4:
+                    return dirtCount99;
             case -3:
+                    return dirtCount88;
             case -2:
+                    return dirtCount77;
             case -1:
+                    return dirtCount66;
             case 0:
+                    return dirtCount55;
             case 1:
+                    return dirtCount44;
             case 2:
+                    return dirtCount33;
             case 3:
+                    return dirtCount22;
             case 4:
+                    return dirtCount11;
             case 5:
+                    return dirtCount0;
             
             }
             break;
         case -4:
             switch(dy) {
             case -5:
+                    return dirtCount111;
             case -4:
+                    return dirtCount100;
             case -3:
+                    return dirtCount89;
             case -2:
+                    return dirtCount78;
             case -1:
+                    return dirtCount67;
             case 0:
+                    return dirtCount56;
             case 1:
+                    return dirtCount45;
             case 2:
+                    return dirtCount34;
             case 3:
+                    return dirtCount23;
             case 4:
+                    return dirtCount12;
             case 5:
+                    return dirtCount1;
             
             }
             break;
         case -3:
             switch(dy) {
             case -5:
+                    return dirtCount112;
             case -4:
+                    return dirtCount101;
             case -3:
+                    return dirtCount90;
             case -2:
+                    return dirtCount79;
             case -1:
+                    return dirtCount68;
             case 0:
+                    return dirtCount57;
             case 1:
+                    return dirtCount46;
             case 2:
+                    return dirtCount35;
             case 3:
+                    return dirtCount24;
             case 4:
+                    return dirtCount13;
             case 5:
+                    return dirtCount2;
             
             }
             break;
         case -2:
             switch(dy) {
             case -5:
+                    return dirtCount113;
             case -4:
+                    return dirtCount102;
             case -3:
+                    return dirtCount91;
             case -2:
+                    return dirtCount80;
             case -1:
+                    return dirtCount69;
             case 0:
+                    return dirtCount58;
             case 1:
+                    return dirtCount47;
             case 2:
+                    return dirtCount36;
             case 3:
+                    return dirtCount25;
             case 4:
+                    return dirtCount14;
             case 5:
+                    return dirtCount3;
             
             }
             break;
         case -1:
             switch(dy) {
             case -5:
+                    return dirtCount114;
             case -4:
+                    return dirtCount103;
             case -3:
+                    return dirtCount92;
             case -2:
+                    return dirtCount81;
             case -1:
+                    return dirtCount70;
             case 0:
+                    return dirtCount59;
             case 1:
+                    return dirtCount48;
             case 2:
+                    return dirtCount37;
             case 3:
+                    return dirtCount26;
             case 4:
+                    return dirtCount15;
             case 5:
+                    return dirtCount4;
             
             }
             break;
         case 0:
             switch(dy) {
             case -5:
+                    return dirtCount115;
             case -4:
+                    return dirtCount104;
             case -3:
+                    return dirtCount93;
             case -2:
+                    return dirtCount82;
             case -1:
+                    return dirtCount71;
             case 0:
+                    return dirtCount60;
             case 1:
+                    return dirtCount49;
             case 2:
+                    return dirtCount38;
             case 3:
+                    return dirtCount27;
             case 4:
+                    return dirtCount16;
             case 5:
+                    return dirtCount5;
             
             }
             break;
         case 1:
             switch(dy) {
             case -5:
+                    return dirtCount116;
             case -4:
+                    return dirtCount105;
             case -3:
+                    return dirtCount94;
             case -2:
+                    return dirtCount83;
             case -1:
+                    return dirtCount72;
             case 0:
+                    return dirtCount61;
             case 1:
+                    return dirtCount50;
             case 2:
+                    return dirtCount39;
             case 3:
+                    return dirtCount28;
             case 4:
+                    return dirtCount17;
             case 5:
+                    return dirtCount6;
             
             }
             break;
         case 2:
             switch(dy) {
             case -5:
+                    return dirtCount117;
             case -4:
+                    return dirtCount106;
             case -3:
+                    return dirtCount95;
             case -2:
+                    return dirtCount84;
             case -1:
+                    return dirtCount73;
             case 0:
+                    return dirtCount62;
             case 1:
+                    return dirtCount51;
             case 2:
+                    return dirtCount40;
             case 3:
+                    return dirtCount29;
             case 4:
+                    return dirtCount18;
             case 5:
+                    return dirtCount7;
             
             }
             break;
         case 3:
             switch(dy) {
             case -5:
+                    return dirtCount118;
             case -4:
+                    return dirtCount107;
             case -3:
+                    return dirtCount96;
             case -2:
+                    return dirtCount85;
             case -1:
+                    return dirtCount74;
             case 0:
+                    return dirtCount63;
             case 1:
+                    return dirtCount52;
             case 2:
+                    return dirtCount41;
             case 3:
+                    return dirtCount30;
             case 4:
+                    return dirtCount19;
             case 5:
+                    return dirtCount8;
             
             }
             break;
         case 4:
             switch(dy) {
             case -5:
+                    return dirtCount119;
             case -4:
+                    return dirtCount108;
             case -3:
+                    return dirtCount97;
             case -2:
+                    return dirtCount86;
             case -1:
+                    return dirtCount75;
             case 0:
+                    return dirtCount64;
             case 1:
+                    return dirtCount53;
             case 2:
+                    return dirtCount42;
             case 3:
+                    return dirtCount31;
             case 4:
+                    return dirtCount20;
             case 5:
+                    return dirtCount9;
             
             }
             break;
         case 5:
             switch(dy) {
             case -5:
+                    return dirtCount120;
             case -4:
+                    return dirtCount109;
             case -3:
+                    return dirtCount98;
             case -2:
+                    return dirtCount87;
             case -1:
+                    return dirtCount76;
             case 0:
+                    return dirtCount65;
             case 1:
+                    return dirtCount54;
             case 2:
+                    return dirtCount43;
             case 3:
+                    return dirtCount32;
             case 4:
+                    return dirtCount21;
             case 5:
+                    return dirtCount10;
             
             }
             break;
@@ -8522,8 +8808,9 @@ public class PapaVision extends BaseRobot {
         value49 = value60;
         dir49 = Direction.NORTH;
         
-        value49 += 10 + passability49*20;
-
+        
+        value49 += 10 + dirtCount49*20;
+        
         
         
             
@@ -8541,8 +8828,9 @@ public class PapaVision extends BaseRobot {
         dir59 = Direction.WEST;
         }
         
-        value59 += 10 + passability59*20;
-
+        
+        value59 += 10 + dirtCount59*20;
+        
         
         
             
@@ -8560,8 +8848,9 @@ public class PapaVision extends BaseRobot {
         dir61 = Direction.EAST;
         }
         
-        value61 += 10 + passability61*20;
-
+        
+        value61 += 10 + dirtCount61*20;
+        
         
         
             
@@ -8591,8 +8880,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value71 += 10 + passability71*20;
-
+        
+        value71 += 10 + dirtCount71*20;
+        
         
         
             
@@ -8622,8 +8912,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value48 += 10 + passability48*20;
-
+        
+        value48 += 10 + dirtCount48*20;
+        
         
         
             
@@ -8653,8 +8944,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value50 += 10 + passability50*20;
-
+        
+        value50 += 10 + dirtCount50*20;
+        
         
         
             
@@ -8684,8 +8976,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value70 += 10 + passability70*20;
-
+        
+        value70 += 10 + dirtCount70*20;
+        
         
         
             
@@ -8715,8 +9008,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value72 += 10 + passability72*20;
-
+        
+        value72 += 10 + dirtCount72*20;
+        
         
         
             
@@ -8746,8 +9040,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value38 += 10 + passability38*20;
-
+        
+        value38 += 10 + dirtCount38*20;
+        
         
         
             
@@ -8777,8 +9072,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value58 += 10 + passability58*20;
-
+        
+        value58 += 10 + dirtCount58*20;
+        
         
         
             
@@ -8808,8 +9104,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value62 += 10 + passability62*20;
-
+        
+        value62 += 10 + dirtCount62*20;
+        
         
         
             
@@ -8839,8 +9136,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value82 += 10 + passability82*20;
-
+        
+        value82 += 10 + dirtCount82*20;
+        
         
         
             
@@ -8870,8 +9168,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value37 += 10 + passability37*20;
-
+        
+        value37 += 10 + dirtCount37*20;
+        
         
         
             
@@ -8901,8 +9200,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value39 += 10 + passability39*20;
-
+        
+        value39 += 10 + dirtCount39*20;
+        
         
         
             
@@ -8956,8 +9256,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value47 += 10 + passability47*20;
-
+        
+        value47 += 10 + dirtCount47*20;
+        
         
         
             
@@ -9011,8 +9312,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value51 += 10 + passability51*20;
-
+        
+        value51 += 10 + dirtCount51*20;
+        
         
         
             
@@ -9042,8 +9344,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value69 += 10 + passability69*20;
-
+        
+        value69 += 10 + dirtCount69*20;
+        
         
         
             
@@ -9073,8 +9376,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value73 += 10 + passability73*20;
-
+        
+        value73 += 10 + dirtCount73*20;
+        
         
         
             
@@ -9128,8 +9432,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value81 += 10 + passability81*20;
-
+        
+        value81 += 10 + dirtCount81*20;
+        
         
         
             
@@ -9183,8 +9488,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value83 += 10 + passability83*20;
-
+        
+        value83 += 10 + dirtCount83*20;
+        
         
         
             
@@ -9214,8 +9520,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value36 += 10 + passability36*20;
-
+        
+        value36 += 10 + dirtCount36*20;
+        
         
         
             
@@ -9245,8 +9552,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value40 += 10 + passability40*20;
-
+        
+        value40 += 10 + dirtCount40*20;
+        
         
         
             
@@ -9276,8 +9584,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value80 += 10 + passability80*20;
-
+        
+        value80 += 10 + dirtCount80*20;
+        
         
         
             
@@ -9307,8 +9616,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value84 += 10 + passability84*20;
-
+        
+        value84 += 10 + dirtCount84*20;
+        
         
         
             
@@ -9338,8 +9648,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value27 += 10 + passability27*20;
-
+        
+        value27 += 10 + dirtCount27*20;
+        
         
         
             
@@ -9369,8 +9680,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value57 += 10 + passability57*20;
-
+        
+        value57 += 10 + dirtCount57*20;
+        
         
         
             
@@ -9400,8 +9712,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value63 += 10 + passability63*20;
-
+        
+        value63 += 10 + dirtCount63*20;
+        
         
         
             
@@ -9431,8 +9744,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value93 += 10 + passability93*20;
-
+        
+        value93 += 10 + dirtCount93*20;
+        
         
         
             
@@ -9486,8 +9800,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value26 += 10 + passability26*20;
-
+        
+        value26 += 10 + dirtCount26*20;
+        
         
         
             
@@ -9541,8 +9856,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value28 += 10 + passability28*20;
-
+        
+        value28 += 10 + dirtCount28*20;
+        
         
         
             
@@ -9596,8 +9912,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value46 += 10 + passability46*20;
-
+        
+        value46 += 10 + dirtCount46*20;
+        
         
         
             
@@ -9651,8 +9968,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value52 += 10 + passability52*20;
-
+        
+        value52 += 10 + dirtCount52*20;
+        
         
         
             
@@ -9706,8 +10024,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value68 += 10 + passability68*20;
-
+        
+        value68 += 10 + dirtCount68*20;
+        
         
         
             
@@ -9761,8 +10080,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value74 += 10 + passability74*20;
-
+        
+        value74 += 10 + dirtCount74*20;
+        
         
         
             
@@ -9816,8 +10136,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value92 += 10 + passability92*20;
-
+        
+        value92 += 10 + dirtCount92*20;
+        
         
         
             
@@ -9871,8 +10192,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value94 += 10 + passability94*20;
-
+        
+        value94 += 10 + dirtCount94*20;
+        
         
         
             
@@ -9902,8 +10224,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value25 += 10 + passability25*20;
-
+        
+        value25 += 10 + dirtCount25*20;
+        
         
         
             
@@ -9933,8 +10256,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value29 += 10 + passability29*20;
-
+        
+        value29 += 10 + dirtCount29*20;
+        
         
         
             
@@ -9988,8 +10312,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value35 += 10 + passability35*20;
-
+        
+        value35 += 10 + dirtCount35*20;
+        
         
         
             
@@ -10043,8 +10368,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value41 += 10 + passability41*20;
-
+        
+        value41 += 10 + dirtCount41*20;
+        
         
         
             
@@ -10074,8 +10400,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value79 += 10 + passability79*20;
-
+        
+        value79 += 10 + dirtCount79*20;
+        
         
         
             
@@ -10105,8 +10432,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value85 += 10 + passability85*20;
-
+        
+        value85 += 10 + dirtCount85*20;
+        
         
         
             
@@ -10160,8 +10488,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value91 += 10 + passability91*20;
-
+        
+        value91 += 10 + dirtCount91*20;
+        
         
         
             
@@ -10215,8 +10544,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value95 += 10 + passability95*20;
-
+        
+        value95 += 10 + dirtCount95*20;
+        
         
         
             
@@ -10246,8 +10576,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value16 += 10 + passability16*20;
-
+        
+        value16 += 10 + dirtCount16*20;
+        
         
         
             
@@ -10277,8 +10608,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value56 += 10 + passability56*20;
-
+        
+        value56 += 10 + dirtCount56*20;
+        
         
         
             
@@ -10308,8 +10640,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value64 += 10 + passability64*20;
-
+        
+        value64 += 10 + dirtCount64*20;
+        
         
         
             
@@ -10339,8 +10672,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value104 += 10 + passability104*20;
-
+        
+        value104 += 10 + dirtCount104*20;
+        
         
         
             
@@ -10394,8 +10728,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value15 += 10 + passability15*20;
-
+        
+        value15 += 10 + dirtCount15*20;
+        
         
         
             
@@ -10449,8 +10784,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value17 += 10 + passability17*20;
-
+        
+        value17 += 10 + dirtCount17*20;
+        
         
         
             
@@ -10504,8 +10840,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value45 += 10 + passability45*20;
-
+        
+        value45 += 10 + dirtCount45*20;
+        
         
         
             
@@ -10559,8 +10896,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value53 += 10 + passability53*20;
-
+        
+        value53 += 10 + dirtCount53*20;
+        
         
         
             
@@ -10614,8 +10952,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value67 += 10 + passability67*20;
-
+        
+        value67 += 10 + dirtCount67*20;
+        
         
         
             
@@ -10669,8 +11008,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value75 += 10 + passability75*20;
-
+        
+        value75 += 10 + dirtCount75*20;
+        
         
         
             
@@ -10724,8 +11064,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value103 += 10 + passability103*20;
-
+        
+        value103 += 10 + dirtCount103*20;
+        
         
         
             
@@ -10779,8 +11120,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value105 += 10 + passability105*20;
-
+        
+        value105 += 10 + dirtCount105*20;
+        
         
         
             
@@ -10810,8 +11152,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value24 += 10 + passability24*20;
-
+        
+        value24 += 10 + dirtCount24*20;
+        
         
         
             
@@ -10841,8 +11184,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value30 += 10 + passability30*20;
-
+        
+        value30 += 10 + dirtCount30*20;
+        
         
         
             
@@ -10872,8 +11216,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value90 += 10 + passability90*20;
-
+        
+        value90 += 10 + dirtCount90*20;
+        
         
         
             
@@ -10903,8 +11248,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value96 += 10 + passability96*20;
-
+        
+        value96 += 10 + dirtCount96*20;
+        
         
         
             
@@ -10958,8 +11304,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value14 += 10 + passability14*20;
-
+        
+        value14 += 10 + dirtCount14*20;
+        
         
         
             
@@ -11013,8 +11360,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value18 += 10 + passability18*20;
-
+        
+        value18 += 10 + dirtCount18*20;
+        
         
         
             
@@ -11068,8 +11416,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value34 += 10 + passability34*20;
-
+        
+        value34 += 10 + dirtCount34*20;
+        
         
         
             
@@ -11123,8 +11472,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value42 += 10 + passability42*20;
-
+        
+        value42 += 10 + dirtCount42*20;
+        
         
         
             
@@ -11178,8 +11528,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value78 += 10 + passability78*20;
-
+        
+        value78 += 10 + dirtCount78*20;
+        
         
         
             
@@ -11233,8 +11584,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value86 += 10 + passability86*20;
-
+        
+        value86 += 10 + dirtCount86*20;
+        
         
         
             
@@ -11288,8 +11640,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value102 += 10 + passability102*20;
-
+        
+        value102 += 10 + dirtCount102*20;
+        
         
         
             
@@ -11343,8 +11696,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value106 += 10 + passability106*20;
-
+        
+        value106 += 10 + dirtCount106*20;
+        
         
         
             
@@ -11374,8 +11728,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value5 += 10 + passability5*20;
-
+        
+        value5 += 10 + dirtCount5*20;
+        
         
         
             
@@ -11405,8 +11760,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value13 += 10 + passability13*20;
-
+        
+        value13 += 10 + dirtCount13*20;
+        
         
         
             
@@ -11436,8 +11792,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value19 += 10 + passability19*20;
-
+        
+        value19 += 10 + dirtCount19*20;
+        
         
         
             
@@ -11491,8 +11848,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value23 += 10 + passability23*20;
-
+        
+        value23 += 10 + dirtCount23*20;
+        
         
         
             
@@ -11546,8 +11904,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value31 += 10 + passability31*20;
-
+        
+        value31 += 10 + dirtCount31*20;
+        
         
         
             
@@ -11577,8 +11936,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value55 += 10 + passability55*20;
-
+        
+        value55 += 10 + dirtCount55*20;
+        
         
         
             
@@ -11608,8 +11968,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value65 += 10 + passability65*20;
-
+        
+        value65 += 10 + dirtCount65*20;
+        
         
         
             
@@ -11639,8 +12000,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value89 += 10 + passability89*20;
-
+        
+        value89 += 10 + dirtCount89*20;
+        
         
         
             
@@ -11670,8 +12032,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value97 += 10 + passability97*20;
-
+        
+        value97 += 10 + dirtCount97*20;
+        
         
         
             
@@ -11725,8 +12088,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value101 += 10 + passability101*20;
-
+        
+        value101 += 10 + dirtCount101*20;
+        
         
         
             
@@ -11780,8 +12144,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value107 += 10 + passability107*20;
-
+        
+        value107 += 10 + dirtCount107*20;
+        
         
         
             
@@ -11811,8 +12176,9 @@ public class PapaVision extends BaseRobot {
         }
         }
         
-        value115 += 10 + passability115*20;
-
+        
+        value115 += 10 + dirtCount115*20;
+        
         
         
             

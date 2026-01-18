@@ -62,6 +62,12 @@ SCHEMA = {
             'lowhp': 1
         }
     },
+    'upgrade': {
+        'slots': 1,
+        'bits': {
+            'loc': 12
+        }
+    },
     'enemyking': {
         'slots': 2,
         'bits': {

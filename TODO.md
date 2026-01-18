@@ -4,8 +4,6 @@ Test without the catbaiter
 
 **Exploration**
 Cycle through known cheesemines
-XSquare style exploration, Spawn enemies 
-with explore target set to the direction they were spawned
 
 
 **Vision**
@@ -29,6 +27,8 @@ Then we obviously shouldn't do this.
 Transfer cheese to baby rats that are closer to target
 
 **King Ideas**
+Sponsor king attacks on baby rats
+King needs to be able to break dirt for path finding
 We can transfer cheese through walls. On maps like pop the cork this is super useful
 
 **Macro Ideas**

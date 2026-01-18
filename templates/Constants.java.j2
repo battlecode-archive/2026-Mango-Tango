@@ -20,7 +20,7 @@ public class Constants {
 
     public static final int DEFEND_RUSH_DISTANCE = 100;
     public static final int ONE_SHOT_THRESHOLD_SQRT = 3; // 3->9
-    public static final int SPONSOR_ATTACK_DURING_STABILITY = 1; // ceil(sqrt(5))=3
+    public static final int SPONSOR_ATTACK_DURING_STABILITY = 5; // ceil(sqrt(5))=3
     
     public static final int NEW_RAT_KING_HEALTH = 300;
     public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields

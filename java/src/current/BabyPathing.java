@@ -8,6 +8,9 @@ public class BabyPathing extends BaseRobot {
     
     
 
+    
+    
+    
     public static MapLocation currentTarget;
 
     public static boolean useHeuristicTurnDirection = true;
@@ -531,6 +534,7 @@ public class BabyPathing extends BaseRobot {
     private static FastLocSet visistedLocs = new FastLocSet();
 
     public static void pathTo(MapLocation target) throws GameActionException {
+        
         if (!rc.isMovementReady()) return;
 
         rc.setIndicatorDot(target, 200,0,0);
@@ -565,6 +569,8 @@ public class BabyPathing extends BaseRobot {
             Debug.debugStr.append("Stuck");
             return;
         }
+
+        
 
         // Reset target if it changed too much
         if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
@@ -655,7 +661,7 @@ public class BabyPathing extends BaseRobot {
             // If we know very little about bestLoc we should look at it
             bestDir = rc.getLocation().directionTo(currentBugPosition);
             
-            if(bestDir != Direction.CENTER && rc.getLocation().distanceSquaredTo(currentBugPosition) <= rc.getType().visionConeRadiusSquared && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+            if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)  && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
             
         }
 
@@ -772,11 +778,10 @@ public class BabyPathing extends BaseRobot {
         int closestDist = currentBugPosition.distanceSquaredTo(currentTarget);
         MapLocation bestLoc = currentBugPosition;
 
-        // Looping over all directions is kind of not great.
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTH);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -792,7 +797,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHEAST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -808,7 +813,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.EAST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -824,7 +829,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHEAST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -840,7 +845,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTH);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -856,7 +861,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHWEST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -872,7 +877,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.WEST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -888,7 +893,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHWEST);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -904,7 +909,7 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.CENTER);
-            if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -1371,9 +1376,9 @@ public class BabyPathing extends BaseRobot {
             }
         }
         if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
-        
-
         rc.move(dir);
+        
+        
         if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
             setCurrentPosition();
         }

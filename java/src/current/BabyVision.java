@@ -30053,8 +30053,6 @@ public class BabyVision extends BaseRobot {
         
     }
 
-
-    
     
 
 
@@ -30075,8 +30073,9 @@ public class BabyVision extends BaseRobot {
         value31 = value40;
         dir31 = Direction.NORTH;
         
+        
         value31 += 10 + passability31*20;
-
+        
         
         
             
@@ -30094,8 +30093,9 @@ public class BabyVision extends BaseRobot {
         dir39 = Direction.WEST;
         }
         
+        
         value39 += 10 + passability39*20;
-
+        
         
         
             
@@ -30113,8 +30113,9 @@ public class BabyVision extends BaseRobot {
         dir41 = Direction.EAST;
         }
         
+        
         value41 += 10 + passability41*20;
-
+        
         
         
             
@@ -30144,8 +30145,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value49 += 10 + passability49*20;
-
+        
         
         
             
@@ -30175,8 +30177,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value30 += 10 + passability30*20;
-
+        
         
         
             
@@ -30206,8 +30209,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value32 += 10 + passability32*20;
-
+        
         
         
             
@@ -30237,8 +30241,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value48 += 10 + passability48*20;
-
+        
         
         
             
@@ -30268,8 +30273,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value50 += 10 + passability50*20;
-
+        
         
         
             
@@ -30299,8 +30305,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value22 += 10 + passability22*20;
-
+        
         
         
             
@@ -30330,8 +30337,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value38 += 10 + passability38*20;
-
+        
         
         
             
@@ -30361,8 +30369,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value42 += 10 + passability42*20;
-
+        
         
         
             
@@ -30392,8 +30401,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value58 += 10 + passability58*20;
-
+        
         
         
             
@@ -30423,8 +30433,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value21 += 10 + passability21*20;
-
+        
         
         
             
@@ -30454,8 +30465,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value23 += 10 + passability23*20;
-
+        
         
         
             
@@ -30509,8 +30521,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value29 += 10 + passability29*20;
-
+        
         
         
             
@@ -30564,8 +30577,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value33 += 10 + passability33*20;
-
+        
         
         
             
@@ -30595,8 +30609,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value47 += 10 + passability47*20;
-
+        
         
         
             
@@ -30626,8 +30641,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value51 += 10 + passability51*20;
-
+        
         
         
             
@@ -30681,8 +30697,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value57 += 10 + passability57*20;
-
+        
         
         
             
@@ -30736,8 +30753,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value59 += 10 + passability59*20;
-
+        
         
         
             
@@ -30767,8 +30785,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value20 += 10 + passability20*20;
-
+        
         
         
             
@@ -30798,8 +30817,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value24 += 10 + passability24*20;
-
+        
         
         
             
@@ -30829,8 +30849,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value56 += 10 + passability56*20;
-
+        
         
         
             
@@ -30860,8 +30881,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value60 += 10 + passability60*20;
-
+        
         
         
             
@@ -30891,8 +30913,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value13 += 10 + passability13*20;
-
+        
         
         
             
@@ -30922,8 +30945,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value37 += 10 + passability37*20;
-
+        
         
         
             
@@ -30953,8 +30977,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value43 += 10 + passability43*20;
-
+        
         
         
             
@@ -30984,8 +31009,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value67 += 10 + passability67*20;
-
+        
         
         
             
@@ -31039,8 +31065,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value12 += 10 + passability12*20;
-
+        
         
         
             
@@ -31094,8 +31121,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value14 += 10 + passability14*20;
-
+        
         
         
             
@@ -31149,8 +31177,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value28 += 10 + passability28*20;
-
+        
         
         
             
@@ -31204,8 +31233,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value34 += 10 + passability34*20;
-
+        
         
         
             
@@ -31259,8 +31289,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value46 += 10 + passability46*20;
-
+        
         
         
             
@@ -31314,8 +31345,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value52 += 10 + passability52*20;
-
+        
         
         
             
@@ -31369,8 +31401,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value66 += 10 + passability66*20;
-
+        
         
         
             
@@ -31424,8 +31457,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value68 += 10 + passability68*20;
-
+        
         
         
             
@@ -31455,8 +31489,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value11 += 10 + passability11*20;
-
+        
         
         
             
@@ -31486,8 +31521,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value15 += 10 + passability15*20;
-
+        
         
         
             
@@ -31541,8 +31577,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value19 += 10 + passability19*20;
-
+        
         
         
             
@@ -31596,8 +31633,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value25 += 10 + passability25*20;
-
+        
         
         
             
@@ -31627,8 +31665,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value55 += 10 + passability55*20;
-
+        
         
         
             
@@ -31658,8 +31697,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value61 += 10 + passability61*20;
-
+        
         
         
             
@@ -31713,8 +31753,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value65 += 10 + passability65*20;
-
+        
         
         
             
@@ -31768,8 +31809,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value69 += 10 + passability69*20;
-
+        
         
         
             
@@ -31799,8 +31841,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value4 += 10 + passability4*20;
-
+        
         
         
             
@@ -31830,8 +31873,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value36 += 10 + passability36*20;
-
+        
         
         
             
@@ -31861,8 +31905,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value44 += 10 + passability44*20;
-
+        
         
         
             
@@ -31892,8 +31937,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value76 += 10 + passability76*20;
-
+        
         
         
             
@@ -31947,8 +31993,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value3 += 10 + passability3*20;
-
+        
         
         
             
@@ -32002,8 +32049,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value5 += 10 + passability5*20;
-
+        
         
         
             
@@ -32057,8 +32105,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value27 += 10 + passability27*20;
-
+        
         
         
             
@@ -32112,8 +32161,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value35 += 10 + passability35*20;
-
+        
         
         
             
@@ -32167,8 +32217,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value45 += 10 + passability45*20;
-
+        
         
         
             
@@ -32222,8 +32273,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value53 += 10 + passability53*20;
-
+        
         
         
             
@@ -32277,8 +32329,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value75 += 10 + passability75*20;
-
+        
         
         
             
@@ -32332,8 +32385,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value77 += 10 + passability77*20;
-
+        
         
         
             
@@ -32363,8 +32417,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value10 += 10 + passability10*20;
-
+        
         
         
             
@@ -32394,8 +32449,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value16 += 10 + passability16*20;
-
+        
         
         
             
@@ -32425,8 +32481,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value64 += 10 + passability64*20;
-
+        
         
         
             
@@ -32456,8 +32513,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value70 += 10 + passability70*20;
-
+        
         
         
             
@@ -32511,8 +32569,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value2 += 10 + passability2*20;
-
+        
         
         
             
@@ -32566,8 +32625,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value6 += 10 + passability6*20;
-
+        
         
         
             
@@ -32621,8 +32681,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value18 += 10 + passability18*20;
-
+        
         
         
             
@@ -32676,8 +32737,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value26 += 10 + passability26*20;
-
+        
         
         
             
@@ -32731,8 +32793,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value54 += 10 + passability54*20;
-
+        
         
         
             
@@ -32786,8 +32849,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value62 += 10 + passability62*20;
-
+        
         
         
             
@@ -32841,8 +32905,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value74 += 10 + passability74*20;
-
+        
         
         
             
@@ -32896,8 +32961,9 @@ public class BabyVision extends BaseRobot {
         }
         }
         
+        
         value78 += 10 + passability78*20;
-
+        
         
         
             

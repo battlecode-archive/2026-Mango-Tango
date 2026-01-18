@@ -482,10 +482,24 @@ public class Comms extends BaseRobot {
     
     
         
+    public static int readUpgradeLoc() throws GameActionException {
+        return ((buf17 >>> 6)) | ((buf18 & 255) << 4);
+    }
+        
+    public static void writeUpgradeLoc(int value) throws GameActionException {
+        
+        Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on upgrade.loc");
+        
+        buf17 = (buf17 & 63) | ((value << 6) & 1023);buf18 = (buf18 & 768) | ((value >> 4) & 1023);dirty17 = true;dirty18 = true;
+    }
+    
+    
+    
+        
     public static int readEnemykingLoc(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return ((buf17 >>> 6)) | ((buf18 & 255) << 4);
-        case 1: return ((buf18 >>> 8)) | ((buf19 & 1023) << 2);
+        case 0: return ((buf18 >>> 8)) | ((buf19 & 1023) << 2);
+        case 1: return ((buf20 >>> 0)) | ((buf21 & 3) << 10);
         
             default: Debug.fail("Invalid idx in enemyking.loc"); return -1;
         }
@@ -497,10 +511,10 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf17 = (buf17 & 63) | ((value << 6) & 1023);buf18 = (buf18 & 768) | ((value >> 4) & 1023);dirty17 = true;dirty18 = true;
+             buf18 = (buf18 & 255) | ((value << 8) & 1023);buf19 = (buf19 & 0) | ((value >> 2) & 1023);dirty18 = true;dirty19 = true;
              break;
         case 1:
-             buf18 = (buf18 & 255) | ((value << 8) & 1023);buf19 = (buf19 & 0) | ((value >> 2) & 1023);dirty18 = true;dirty19 = true;
+             buf20 = (buf20 & 0) | ((value << 0) & 1023);buf21 = (buf21 & 1020) | ((value >> 10) & 1023);dirty20 = true;dirty21 = true;
              break;
         
             default: Debug.fail("Comms: invalid idx in enemyking.loc");
@@ -511,14 +525,14 @@ public class Comms extends BaseRobot {
     
         
     public static int readSymmetrySym() throws GameActionException {
-        return (buf20 & 7);
+        return (buf21 >>> 2) & 7;
     }
         
     public static void writeSymmetrySym(int value) throws GameActionException {
         
         Debug.assertThat((0<= value) && (value <= 7), "Writing more than allowed on symmetry.sym");
         
-        buf20 = (buf20 & 1016) | value;dirty20 = true;
+        buf21 = (buf21 & 995) | (value << 2);dirty21 = true;
     }
     
     

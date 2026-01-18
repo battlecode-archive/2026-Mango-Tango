@@ -32,7 +32,6 @@ public class King extends BaseRobot {
 
             tryAttackEnemy();
             tryPlaceRatTrap();
-            tryBlockCat();
             
 
 Debug.addBytecodeMeasure("BlockAttack");
@@ -44,10 +43,8 @@ Debug.addBytecodeMeasure("BlockAttack");
 Debug.addBytecodeMeasure("Micro");
 
 
-            tryDigDirt();
-
+            tryBlockCat();
             pickUpCheese();
-
 
             // If best micro move was no move, then don't move
             if(!micro)  {
@@ -56,13 +53,14 @@ Debug.addBytecodeMeasure("Micro");
 
 Debug.addBytecodeMeasure("Update Vision");
 
+                PapaVision.countAdjacentDirt();
                 PapaVision.computeDists();
                 //
 
 Debug.addBytecodeMeasure("BFS");
 
                 
-                PapaVision.countAdjacentDirt();
+                PapaVision.printDirt();  
 
                 PapaPathing.pathTo(getTarget());
             }
@@ -112,6 +110,9 @@ Debug.addBytecodeMeasure("EnemyTracker");
         Comms.writeRatkingHeartbeat(ratkingID, 1 + (roundNum % 3));
         if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
             Comms.writeRatkingLowhp(ratkingID, 1);
+            if(numAliveKings > 1) {
+                // Upgrade loc maybe?
+            }
         } else {
             Comms.writeRatkingLowhp(ratkingID, 0);
         }
@@ -191,7 +192,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
                         bestDist = dist;
                     }
                 }
-                if (!Utils.isNearMapEdge(loc, 3)) locs[index++] = loc;
+                //if (!Utils.isNearMapEdge(loc, 2)) 
+                locs[index++] = loc;
                 if (backup == null) backup = loc;
             }
         }
@@ -214,11 +216,31 @@ Debug.addBytecodeMeasure("EnemyTracker");
         rc.buildRat(bestLoc);
     }
 
-    static public void tryDigDirt() throws GameActionException {
-        if(Globals.spendableCheese < GameConstants.DIG_DIRT_CHEESE_COST || rc.getDirt() > 5) return;
+    public static void tryDigDirt() throws GameActionException {
+        if(!rc.isActionReady()) return;
         for(MapInfo mi : rc.senseNearbyMapInfos()) {
             if(rc.canRemoveDirt(mi.getMapLocation())) rc.removeDirt(mi.getMapLocation());
         }
+    }
+
+    public static void tryDigInDirection(Direction dir) throws GameActionException {
+        if(!rc.isActionReady()) return;
+        int digDist = dir == Direction.CENTER ? 8 : 5;
+        MapLocation bestLoc = null;
+        int bestDist = 999;
+        for(MapInfo mi : rc.senseNearbyMapInfos(rc.getLocation().add(dir), digDist)) {
+            if(rc.canRemoveDirt(mi.getMapLocation())) {
+                if (CatManager.nearestCat != null) {
+                    int dist = CatManager.nearestCat.getLocation().distanceSquaredTo(mi.getMapLocation());
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestLoc = mi.getMapLocation();
+                    }
+                }
+                if(bestLoc == null) bestLoc = mi.getMapLocation();
+            }
+        }
+        if (bestLoc != null) rc.removeDirt(bestLoc);
     }
 
     public static void tryBlockCat() throws GameActionException {
@@ -254,8 +276,12 @@ Debug.addBytecodeMeasure("EnemyTracker");
                 }
             }
 
-            if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart))) if(closestDirtLoc != null && rc.canPlaceDirt(closestDirtLoc)) rc.placeDirt(closestDirtLoc);
-                
+            if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart)) && closestDirtLoc != null) {
+                int delta = Math.abs(rc.getLocation().directionTo(closestDirtLoc).ordinal() - Utils.getNearestKingPart(rc.getLocation(), catPart).directionTo(catPart).ordinal());
+                delta = Math.min(delta, 8 - delta);
+                if(delta >= 1) rc.placeDirt(closestDirtLoc);
+            }
+            
             if(closestTrapLoc != null && closestTrapDist <= 8 && rc.isActionReady()) rc.placeCatTrap(closestTrapLoc);
         }
     }
@@ -263,12 +289,18 @@ Debug.addBytecodeMeasure("EnemyTracker");
     public static MapLocation getTarget() throws GameActionException {
 
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
-        if (CheeseMineTracker.nearestMine != null) {
-            
-            //if(rc.canSenseRobotAtLocation(CheeseMineTracker.currentMine)) CheeseMineTracker.nextMine();
+        if (CheeseMineTracker.currentMine != null) {
 
-            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
-            return CheeseMineTracker.nearestMine;
+            /*if (rc.canSenseRobotAtLocation(CheeseMineTracker.currentMine)) {
+                RobotInfo r = rc.senseRobotAtLocation(CheeseMineTracker.currentMine);
+                if (r.getType() == UnitType.RAT_KING) {
+                    System.out.println("Moving to next mine");
+                    CheeseMineTracker.nextMine();
+                }
+            }*/
+
+            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.currentMine, 255, 0, 0);
+            return CheeseMineTracker.currentMine;
         }
         // No target, return explore target
         return Explore.getExploreTarget();
