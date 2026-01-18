@@ -576,8 +576,8 @@ public class PapaPathing extends BaseRobot {
             return;
         }
 
-        // Reset target if it changed too much
-        if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
+        // Reset target only when it changed too much
+        if((currentTarget == null) || (!target.isWithinDistanceSquared(currentTarget,2))) {
             resetPathing(target);
         } else {
             setCurrentPosition();
@@ -766,7 +766,7 @@ public class PapaPathing extends BaseRobot {
 
         // This finishes the simulation if next currentBugPosition can be outside of vision range
         
-        if(currentBugPosition.distanceSquaredTo(myloc) > 13) {
+        if(!currentBugPosition.isWithinDistanceSquared(myloc, 13)) {
             doneSimulating = true;
             return;
         }
@@ -1019,7 +1019,7 @@ public class PapaPathing extends BaseRobot {
 
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
-         // TODO: This should be dirtadjacent from PapaVision
+        
         if (newLoc.isWithinDistanceSquared(myloc, 13)) {
         
             if(rc.onTheMap(newLoc)) {
@@ -1041,8 +1041,7 @@ public class PapaPathing extends BaseRobot {
                 
             leftLoop: {
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1061,8 +1060,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1081,8 +1079,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1101,8 +1098,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1121,8 +1117,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1141,8 +1136,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1161,8 +1155,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1181,8 +1174,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateRight();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateRight());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1207,8 +1199,7 @@ public class PapaPathing extends BaseRobot {
                 
             leftLoop: {
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1227,8 +1218,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1247,8 +1237,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1267,8 +1256,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1287,8 +1275,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1307,8 +1294,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1327,8 +1313,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1347,8 +1332,7 @@ public class PapaPathing extends BaseRobot {
 
                 currentBugDirection = currentBugDirection.rotateLeft();
                 
-                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());// TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {if (rc.onTheMap(newLoc)) {
+                newLoc = currentBugPosition.add(currentBugDirection.rotateLeft());if (newLoc.isWithinDistanceSquared(myloc, 13)) {if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
                             currentLoc = newLoc;
                             break leftLoop;
@@ -1405,7 +1389,7 @@ public class PapaPathing extends BaseRobot {
 
         
         
-        if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
+        if (!rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)) {
             setCurrentPosition();
         }
 
@@ -1660,3500 +1644,3500 @@ public class PapaPathing extends BaseRobot {
         findCurrentBugPosition: {
             switch (pathLength - 1) {
                 case 499: {
-                    if (bugPath499.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath499.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath499;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 498: {
-                    if (bugPath498.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath498.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath498;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 497: {
-                    if (bugPath497.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath497.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath497;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 496: {
-                    if (bugPath496.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath496.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath496;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 495: {
-                    if (bugPath495.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath495.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath495;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 494: {
-                    if (bugPath494.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath494.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath494;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 493: {
-                    if (bugPath493.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath493.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath493;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 492: {
-                    if (bugPath492.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath492.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath492;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 491: {
-                    if (bugPath491.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath491.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath491;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 490: {
-                    if (bugPath490.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath490.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath490;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 489: {
-                    if (bugPath489.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath489.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath489;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 488: {
-                    if (bugPath488.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath488.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath488;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 487: {
-                    if (bugPath487.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath487.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath487;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 486: {
-                    if (bugPath486.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath486.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath486;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 485: {
-                    if (bugPath485.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath485.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath485;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 484: {
-                    if (bugPath484.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath484.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath484;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 483: {
-                    if (bugPath483.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath483.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath483;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 482: {
-                    if (bugPath482.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath482.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath482;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 481: {
-                    if (bugPath481.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath481.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath481;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 480: {
-                    if (bugPath480.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath480.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath480;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 479: {
-                    if (bugPath479.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath479.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath479;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 478: {
-                    if (bugPath478.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath478.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath478;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 477: {
-                    if (bugPath477.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath477.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath477;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 476: {
-                    if (bugPath476.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath476.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath476;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 475: {
-                    if (bugPath475.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath475.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath475;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 474: {
-                    if (bugPath474.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath474.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath474;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 473: {
-                    if (bugPath473.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath473.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath473;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 472: {
-                    if (bugPath472.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath472.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath472;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 471: {
-                    if (bugPath471.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath471.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath471;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 470: {
-                    if (bugPath470.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath470.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath470;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 469: {
-                    if (bugPath469.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath469.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath469;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 468: {
-                    if (bugPath468.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath468.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath468;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 467: {
-                    if (bugPath467.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath467.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath467;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 466: {
-                    if (bugPath466.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath466.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath466;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 465: {
-                    if (bugPath465.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath465.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath465;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 464: {
-                    if (bugPath464.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath464.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath464;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 463: {
-                    if (bugPath463.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath463.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath463;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 462: {
-                    if (bugPath462.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath462.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath462;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 461: {
-                    if (bugPath461.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath461.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath461;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 460: {
-                    if (bugPath460.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath460.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath460;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 459: {
-                    if (bugPath459.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath459.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath459;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 458: {
-                    if (bugPath458.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath458.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath458;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 457: {
-                    if (bugPath457.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath457.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath457;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 456: {
-                    if (bugPath456.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath456.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath456;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 455: {
-                    if (bugPath455.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath455.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath455;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 454: {
-                    if (bugPath454.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath454.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath454;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 453: {
-                    if (bugPath453.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath453.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath453;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 452: {
-                    if (bugPath452.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath452.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath452;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 451: {
-                    if (bugPath451.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath451.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath451;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 450: {
-                    if (bugPath450.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath450.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath450;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 449: {
-                    if (bugPath449.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath449.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath449;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 448: {
-                    if (bugPath448.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath448.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath448;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 447: {
-                    if (bugPath447.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath447.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath447;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 446: {
-                    if (bugPath446.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath446.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath446;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 445: {
-                    if (bugPath445.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath445.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath445;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 444: {
-                    if (bugPath444.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath444.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath444;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 443: {
-                    if (bugPath443.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath443.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath443;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 442: {
-                    if (bugPath442.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath442.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath442;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 441: {
-                    if (bugPath441.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath441.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath441;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 440: {
-                    if (bugPath440.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath440.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath440;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 439: {
-                    if (bugPath439.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath439.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath439;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 438: {
-                    if (bugPath438.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath438.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath438;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 437: {
-                    if (bugPath437.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath437.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath437;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 436: {
-                    if (bugPath436.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath436.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath436;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 435: {
-                    if (bugPath435.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath435.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath435;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 434: {
-                    if (bugPath434.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath434.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath434;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 433: {
-                    if (bugPath433.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath433.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath433;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 432: {
-                    if (bugPath432.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath432.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath432;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 431: {
-                    if (bugPath431.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath431.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath431;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 430: {
-                    if (bugPath430.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath430.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath430;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 429: {
-                    if (bugPath429.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath429.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath429;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 428: {
-                    if (bugPath428.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath428.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath428;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 427: {
-                    if (bugPath427.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath427.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath427;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 426: {
-                    if (bugPath426.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath426.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath426;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 425: {
-                    if (bugPath425.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath425.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath425;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 424: {
-                    if (bugPath424.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath424.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath424;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 423: {
-                    if (bugPath423.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath423.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath423;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 422: {
-                    if (bugPath422.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath422.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath422;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 421: {
-                    if (bugPath421.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath421.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath421;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 420: {
-                    if (bugPath420.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath420.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath420;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 419: {
-                    if (bugPath419.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath419.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath419;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 418: {
-                    if (bugPath418.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath418.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath418;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 417: {
-                    if (bugPath417.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath417.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath417;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 416: {
-                    if (bugPath416.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath416.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath416;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 415: {
-                    if (bugPath415.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath415.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath415;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 414: {
-                    if (bugPath414.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath414.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath414;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 413: {
-                    if (bugPath413.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath413.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath413;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 412: {
-                    if (bugPath412.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath412.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath412;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 411: {
-                    if (bugPath411.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath411.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath411;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 410: {
-                    if (bugPath410.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath410.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath410;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 409: {
-                    if (bugPath409.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath409.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath409;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 408: {
-                    if (bugPath408.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath408.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath408;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 407: {
-                    if (bugPath407.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath407.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath407;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 406: {
-                    if (bugPath406.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath406.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath406;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 405: {
-                    if (bugPath405.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath405.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath405;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 404: {
-                    if (bugPath404.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath404.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath404;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 403: {
-                    if (bugPath403.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath403.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath403;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 402: {
-                    if (bugPath402.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath402.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath402;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 401: {
-                    if (bugPath401.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath401.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath401;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 400: {
-                    if (bugPath400.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath400.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath400;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 399: {
-                    if (bugPath399.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath399.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath399;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 398: {
-                    if (bugPath398.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath398.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath398;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 397: {
-                    if (bugPath397.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath397.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath397;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 396: {
-                    if (bugPath396.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath396.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath396;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 395: {
-                    if (bugPath395.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath395.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath395;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 394: {
-                    if (bugPath394.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath394.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath394;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 393: {
-                    if (bugPath393.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath393.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath393;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 392: {
-                    if (bugPath392.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath392.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath392;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 391: {
-                    if (bugPath391.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath391.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath391;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 390: {
-                    if (bugPath390.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath390.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath390;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 389: {
-                    if (bugPath389.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath389.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath389;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 388: {
-                    if (bugPath388.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath388.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath388;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 387: {
-                    if (bugPath387.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath387.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath387;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 386: {
-                    if (bugPath386.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath386.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath386;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 385: {
-                    if (bugPath385.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath385.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath385;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 384: {
-                    if (bugPath384.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath384.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath384;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 383: {
-                    if (bugPath383.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath383.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath383;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 382: {
-                    if (bugPath382.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath382.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath382;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 381: {
-                    if (bugPath381.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath381.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath381;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 380: {
-                    if (bugPath380.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath380.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath380;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 379: {
-                    if (bugPath379.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath379.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath379;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 378: {
-                    if (bugPath378.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath378.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath378;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 377: {
-                    if (bugPath377.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath377.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath377;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 376: {
-                    if (bugPath376.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath376.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath376;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 375: {
-                    if (bugPath375.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath375.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath375;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 374: {
-                    if (bugPath374.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath374.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath374;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 373: {
-                    if (bugPath373.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath373.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath373;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 372: {
-                    if (bugPath372.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath372.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath372;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 371: {
-                    if (bugPath371.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath371.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath371;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 370: {
-                    if (bugPath370.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath370.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath370;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 369: {
-                    if (bugPath369.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath369.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath369;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 368: {
-                    if (bugPath368.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath368.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath368;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 367: {
-                    if (bugPath367.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath367.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath367;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 366: {
-                    if (bugPath366.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath366.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath366;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 365: {
-                    if (bugPath365.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath365.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath365;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 364: {
-                    if (bugPath364.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath364.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath364;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 363: {
-                    if (bugPath363.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath363.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath363;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 362: {
-                    if (bugPath362.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath362.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath362;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 361: {
-                    if (bugPath361.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath361.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath361;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 360: {
-                    if (bugPath360.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath360.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath360;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 359: {
-                    if (bugPath359.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath359.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath359;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 358: {
-                    if (bugPath358.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath358.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath358;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 357: {
-                    if (bugPath357.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath357.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath357;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 356: {
-                    if (bugPath356.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath356.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath356;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 355: {
-                    if (bugPath355.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath355.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath355;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 354: {
-                    if (bugPath354.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath354.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath354;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 353: {
-                    if (bugPath353.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath353.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath353;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 352: {
-                    if (bugPath352.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath352.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath352;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 351: {
-                    if (bugPath351.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath351.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath351;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 350: {
-                    if (bugPath350.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath350.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath350;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 349: {
-                    if (bugPath349.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath349.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath349;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 348: {
-                    if (bugPath348.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath348.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath348;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 347: {
-                    if (bugPath347.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath347.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath347;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 346: {
-                    if (bugPath346.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath346.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath346;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 345: {
-                    if (bugPath345.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath345.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath345;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 344: {
-                    if (bugPath344.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath344.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath344;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 343: {
-                    if (bugPath343.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath343.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath343;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 342: {
-                    if (bugPath342.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath342.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath342;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 341: {
-                    if (bugPath341.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath341.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath341;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 340: {
-                    if (bugPath340.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath340.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath340;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 339: {
-                    if (bugPath339.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath339.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath339;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 338: {
-                    if (bugPath338.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath338.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath338;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 337: {
-                    if (bugPath337.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath337.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath337;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 336: {
-                    if (bugPath336.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath336.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath336;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 335: {
-                    if (bugPath335.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath335.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath335;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 334: {
-                    if (bugPath334.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath334.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath334;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 333: {
-                    if (bugPath333.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath333.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath333;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 332: {
-                    if (bugPath332.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath332.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath332;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 331: {
-                    if (bugPath331.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath331.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath331;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 330: {
-                    if (bugPath330.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath330.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath330;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 329: {
-                    if (bugPath329.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath329.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath329;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 328: {
-                    if (bugPath328.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath328.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath328;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 327: {
-                    if (bugPath327.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath327.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath327;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 326: {
-                    if (bugPath326.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath326.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath326;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 325: {
-                    if (bugPath325.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath325.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath325;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 324: {
-                    if (bugPath324.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath324.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath324;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 323: {
-                    if (bugPath323.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath323.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath323;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 322: {
-                    if (bugPath322.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath322.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath322;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 321: {
-                    if (bugPath321.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath321.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath321;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 320: {
-                    if (bugPath320.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath320.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath320;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 319: {
-                    if (bugPath319.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath319.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath319;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 318: {
-                    if (bugPath318.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath318.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath318;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 317: {
-                    if (bugPath317.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath317.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath317;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 316: {
-                    if (bugPath316.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath316.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath316;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 315: {
-                    if (bugPath315.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath315.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath315;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 314: {
-                    if (bugPath314.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath314.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath314;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 313: {
-                    if (bugPath313.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath313.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath313;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 312: {
-                    if (bugPath312.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath312.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath312;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 311: {
-                    if (bugPath311.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath311.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath311;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 310: {
-                    if (bugPath310.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath310.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath310;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 309: {
-                    if (bugPath309.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath309.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath309;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 308: {
-                    if (bugPath308.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath308.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath308;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 307: {
-                    if (bugPath307.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath307.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath307;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 306: {
-                    if (bugPath306.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath306.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath306;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 305: {
-                    if (bugPath305.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath305.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath305;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 304: {
-                    if (bugPath304.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath304.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath304;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 303: {
-                    if (bugPath303.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath303.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath303;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 302: {
-                    if (bugPath302.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath302.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath302;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 301: {
-                    if (bugPath301.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath301.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath301;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 300: {
-                    if (bugPath300.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath300.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath300;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 299: {
-                    if (bugPath299.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath299.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath299;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 298: {
-                    if (bugPath298.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath298.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath298;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 297: {
-                    if (bugPath297.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath297.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath297;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 296: {
-                    if (bugPath296.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath296.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath296;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 295: {
-                    if (bugPath295.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath295.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath295;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 294: {
-                    if (bugPath294.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath294.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath294;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 293: {
-                    if (bugPath293.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath293.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath293;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 292: {
-                    if (bugPath292.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath292.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath292;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 291: {
-                    if (bugPath291.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath291.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath291;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 290: {
-                    if (bugPath290.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath290.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath290;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 289: {
-                    if (bugPath289.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath289.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath289;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 288: {
-                    if (bugPath288.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath288.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath288;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 287: {
-                    if (bugPath287.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath287.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath287;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 286: {
-                    if (bugPath286.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath286.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath286;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 285: {
-                    if (bugPath285.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath285.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath285;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 284: {
-                    if (bugPath284.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath284.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath284;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 283: {
-                    if (bugPath283.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath283.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath283;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 282: {
-                    if (bugPath282.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath282.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath282;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 281: {
-                    if (bugPath281.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath281.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath281;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 280: {
-                    if (bugPath280.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath280.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath280;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 279: {
-                    if (bugPath279.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath279.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath279;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 278: {
-                    if (bugPath278.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath278.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath278;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 277: {
-                    if (bugPath277.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath277.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath277;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 276: {
-                    if (bugPath276.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath276.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath276;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 275: {
-                    if (bugPath275.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath275.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath275;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 274: {
-                    if (bugPath274.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath274.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath274;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 273: {
-                    if (bugPath273.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath273.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath273;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 272: {
-                    if (bugPath272.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath272.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath272;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 271: {
-                    if (bugPath271.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath271.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath271;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 270: {
-                    if (bugPath270.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath270.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath270;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 269: {
-                    if (bugPath269.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath269.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath269;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 268: {
-                    if (bugPath268.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath268.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath268;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 267: {
-                    if (bugPath267.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath267.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath267;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 266: {
-                    if (bugPath266.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath266.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath266;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 265: {
-                    if (bugPath265.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath265.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath265;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 264: {
-                    if (bugPath264.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath264.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath264;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 263: {
-                    if (bugPath263.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath263.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath263;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 262: {
-                    if (bugPath262.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath262.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath262;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 261: {
-                    if (bugPath261.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath261.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath261;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 260: {
-                    if (bugPath260.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath260.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath260;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 259: {
-                    if (bugPath259.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath259.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath259;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 258: {
-                    if (bugPath258.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath258.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath258;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 257: {
-                    if (bugPath257.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath257.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath257;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 256: {
-                    if (bugPath256.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath256.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath256;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 255: {
-                    if (bugPath255.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath255.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath255;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 254: {
-                    if (bugPath254.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath254.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath254;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 253: {
-                    if (bugPath253.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath253.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath253;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 252: {
-                    if (bugPath252.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath252.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath252;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 251: {
-                    if (bugPath251.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath251.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath251;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 250: {
-                    if (bugPath250.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath250.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath250;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 249: {
-                    if (bugPath249.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath249.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath249;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 248: {
-                    if (bugPath248.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath248.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath248;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 247: {
-                    if (bugPath247.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath247.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath247;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 246: {
-                    if (bugPath246.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath246.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath246;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 245: {
-                    if (bugPath245.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath245.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath245;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 244: {
-                    if (bugPath244.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath244.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath244;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 243: {
-                    if (bugPath243.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath243.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath243;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 242: {
-                    if (bugPath242.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath242.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath242;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 241: {
-                    if (bugPath241.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath241.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath241;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 240: {
-                    if (bugPath240.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath240.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath240;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 239: {
-                    if (bugPath239.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath239.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath239;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 238: {
-                    if (bugPath238.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath238.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath238;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 237: {
-                    if (bugPath237.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath237.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath237;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 236: {
-                    if (bugPath236.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath236.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath236;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 235: {
-                    if (bugPath235.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath235.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath235;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 234: {
-                    if (bugPath234.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath234.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath234;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 233: {
-                    if (bugPath233.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath233.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath233;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 232: {
-                    if (bugPath232.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath232.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath232;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 231: {
-                    if (bugPath231.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath231.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath231;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 230: {
-                    if (bugPath230.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath230.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath230;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 229: {
-                    if (bugPath229.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath229.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath229;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 228: {
-                    if (bugPath228.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath228.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath228;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 227: {
-                    if (bugPath227.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath227.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath227;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 226: {
-                    if (bugPath226.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath226.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath226;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 225: {
-                    if (bugPath225.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath225.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath225;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 224: {
-                    if (bugPath224.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath224.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath224;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 223: {
-                    if (bugPath223.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath223.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath223;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 222: {
-                    if (bugPath222.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath222.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath222;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 221: {
-                    if (bugPath221.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath221.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath221;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 220: {
-                    if (bugPath220.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath220.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath220;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 219: {
-                    if (bugPath219.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath219.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath219;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 218: {
-                    if (bugPath218.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath218.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath218;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 217: {
-                    if (bugPath217.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath217.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath217;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 216: {
-                    if (bugPath216.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath216.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath216;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 215: {
-                    if (bugPath215.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath215.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath215;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 214: {
-                    if (bugPath214.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath214.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath214;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 213: {
-                    if (bugPath213.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath213.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath213;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 212: {
-                    if (bugPath212.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath212.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath212;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 211: {
-                    if (bugPath211.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath211.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath211;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 210: {
-                    if (bugPath210.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath210.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath210;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 209: {
-                    if (bugPath209.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath209.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath209;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 208: {
-                    if (bugPath208.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath208.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath208;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 207: {
-                    if (bugPath207.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath207.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath207;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 206: {
-                    if (bugPath206.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath206.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath206;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 205: {
-                    if (bugPath205.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath205.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath205;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 204: {
-                    if (bugPath204.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath204.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath204;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 203: {
-                    if (bugPath203.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath203.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath203;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 202: {
-                    if (bugPath202.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath202.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath202;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 201: {
-                    if (bugPath201.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath201.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath201;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 200: {
-                    if (bugPath200.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath200.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath200;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 199: {
-                    if (bugPath199.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath199.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath199;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 198: {
-                    if (bugPath198.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath198.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath198;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 197: {
-                    if (bugPath197.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath197.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath197;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 196: {
-                    if (bugPath196.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath196.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath196;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 195: {
-                    if (bugPath195.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath195.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath195;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 194: {
-                    if (bugPath194.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath194.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath194;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 193: {
-                    if (bugPath193.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath193.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath193;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 192: {
-                    if (bugPath192.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath192.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath192;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 191: {
-                    if (bugPath191.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath191.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath191;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 190: {
-                    if (bugPath190.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath190.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath190;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 189: {
-                    if (bugPath189.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath189.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath189;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 188: {
-                    if (bugPath188.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath188.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath188;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 187: {
-                    if (bugPath187.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath187.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath187;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 186: {
-                    if (bugPath186.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath186.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath186;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 185: {
-                    if (bugPath185.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath185.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath185;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 184: {
-                    if (bugPath184.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath184.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath184;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 183: {
-                    if (bugPath183.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath183.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath183;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 182: {
-                    if (bugPath182.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath182.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath182;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 181: {
-                    if (bugPath181.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath181.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath181;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 180: {
-                    if (bugPath180.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath180.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath180;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 179: {
-                    if (bugPath179.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath179.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath179;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 178: {
-                    if (bugPath178.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath178.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath178;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 177: {
-                    if (bugPath177.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath177.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath177;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 176: {
-                    if (bugPath176.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath176.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath176;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 175: {
-                    if (bugPath175.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath175.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath175;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 174: {
-                    if (bugPath174.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath174.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath174;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 173: {
-                    if (bugPath173.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath173.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath173;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 172: {
-                    if (bugPath172.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath172.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath172;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 171: {
-                    if (bugPath171.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath171.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath171;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 170: {
-                    if (bugPath170.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath170.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath170;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 169: {
-                    if (bugPath169.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath169.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath169;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 168: {
-                    if (bugPath168.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath168.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath168;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 167: {
-                    if (bugPath167.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath167.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath167;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 166: {
-                    if (bugPath166.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath166.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath166;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 165: {
-                    if (bugPath165.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath165.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath165;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 164: {
-                    if (bugPath164.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath164.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath164;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 163: {
-                    if (bugPath163.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath163.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath163;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 162: {
-                    if (bugPath162.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath162.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath162;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 161: {
-                    if (bugPath161.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath161.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath161;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 160: {
-                    if (bugPath160.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath160.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath160;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 159: {
-                    if (bugPath159.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath159.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath159;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 158: {
-                    if (bugPath158.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath158.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath158;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 157: {
-                    if (bugPath157.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath157.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath157;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 156: {
-                    if (bugPath156.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath156.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath156;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 155: {
-                    if (bugPath155.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath155.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath155;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 154: {
-                    if (bugPath154.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath154.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath154;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 153: {
-                    if (bugPath153.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath153.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath153;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 152: {
-                    if (bugPath152.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath152.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath152;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 151: {
-                    if (bugPath151.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath151.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath151;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 150: {
-                    if (bugPath150.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath150.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath150;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 149: {
-                    if (bugPath149.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath149.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath149;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 148: {
-                    if (bugPath148.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath148.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath148;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 147: {
-                    if (bugPath147.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath147.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath147;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 146: {
-                    if (bugPath146.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath146.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath146;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 145: {
-                    if (bugPath145.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath145.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath145;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 144: {
-                    if (bugPath144.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath144.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath144;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 143: {
-                    if (bugPath143.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath143.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath143;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 142: {
-                    if (bugPath142.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath142.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath142;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 141: {
-                    if (bugPath141.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath141.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath141;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 140: {
-                    if (bugPath140.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath140.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath140;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 139: {
-                    if (bugPath139.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath139.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath139;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 138: {
-                    if (bugPath138.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath138.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath138;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 137: {
-                    if (bugPath137.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath137.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath137;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 136: {
-                    if (bugPath136.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath136.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath136;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 135: {
-                    if (bugPath135.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath135.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath135;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 134: {
-                    if (bugPath134.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath134.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath134;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 133: {
-                    if (bugPath133.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath133.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath133;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 132: {
-                    if (bugPath132.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath132.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath132;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 131: {
-                    if (bugPath131.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath131.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath131;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 130: {
-                    if (bugPath130.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath130.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath130;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 129: {
-                    if (bugPath129.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath129.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath129;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 128: {
-                    if (bugPath128.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath128.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath128;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 127: {
-                    if (bugPath127.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath127.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath127;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 126: {
-                    if (bugPath126.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath126.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath126;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 125: {
-                    if (bugPath125.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath125.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath125;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 124: {
-                    if (bugPath124.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath124.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath124;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 123: {
-                    if (bugPath123.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath123.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath123;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 122: {
-                    if (bugPath122.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath122.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath122;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 121: {
-                    if (bugPath121.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath121.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath121;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 120: {
-                    if (bugPath120.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath120.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath120;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 119: {
-                    if (bugPath119.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath119.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath119;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 118: {
-                    if (bugPath118.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath118.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath118;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 117: {
-                    if (bugPath117.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath117.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath117;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 116: {
-                    if (bugPath116.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath116.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath116;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 115: {
-                    if (bugPath115.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath115.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath115;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 114: {
-                    if (bugPath114.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath114.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath114;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 113: {
-                    if (bugPath113.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath113.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath113;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 112: {
-                    if (bugPath112.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath112.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath112;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 111: {
-                    if (bugPath111.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath111.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath111;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 110: {
-                    if (bugPath110.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath110.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath110;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 109: {
-                    if (bugPath109.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath109.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath109;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 108: {
-                    if (bugPath108.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath108.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath108;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 107: {
-                    if (bugPath107.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath107.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath107;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 106: {
-                    if (bugPath106.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath106.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath106;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 105: {
-                    if (bugPath105.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath105.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath105;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 104: {
-                    if (bugPath104.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath104.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath104;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 103: {
-                    if (bugPath103.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath103.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath103;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 102: {
-                    if (bugPath102.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath102.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath102;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 101: {
-                    if (bugPath101.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath101.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath101;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 100: {
-                    if (bugPath100.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath100.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath100;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 99: {
-                    if (bugPath99.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath99.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath99;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 98: {
-                    if (bugPath98.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath98.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath98;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 97: {
-                    if (bugPath97.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath97.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath97;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 96: {
-                    if (bugPath96.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath96.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath96;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 95: {
-                    if (bugPath95.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath95.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath95;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 94: {
-                    if (bugPath94.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath94.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath94;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 93: {
-                    if (bugPath93.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath93.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath93;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 92: {
-                    if (bugPath92.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath92.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath92;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 91: {
-                    if (bugPath91.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath91.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath91;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 90: {
-                    if (bugPath90.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath90.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath90;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 89: {
-                    if (bugPath89.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath89.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath89;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 88: {
-                    if (bugPath88.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath88.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath88;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 87: {
-                    if (bugPath87.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath87.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath87;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 86: {
-                    if (bugPath86.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath86.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath86;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 85: {
-                    if (bugPath85.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath85.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath85;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 84: {
-                    if (bugPath84.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath84.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath84;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 83: {
-                    if (bugPath83.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath83.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath83;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 82: {
-                    if (bugPath82.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath82.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath82;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 81: {
-                    if (bugPath81.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath81.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath81;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 80: {
-                    if (bugPath80.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath80.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath80;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 79: {
-                    if (bugPath79.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath79.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath79;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 78: {
-                    if (bugPath78.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath78.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath78;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 77: {
-                    if (bugPath77.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath77.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath77;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 76: {
-                    if (bugPath76.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath76.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath76;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 75: {
-                    if (bugPath75.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath75.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath75;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 74: {
-                    if (bugPath74.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath74.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath74;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 73: {
-                    if (bugPath73.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath73.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath73;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 72: {
-                    if (bugPath72.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath72.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath72;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 71: {
-                    if (bugPath71.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath71.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath71;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 70: {
-                    if (bugPath70.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath70.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath70;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 69: {
-                    if (bugPath69.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath69.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath69;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 68: {
-                    if (bugPath68.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath68.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath68;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 67: {
-                    if (bugPath67.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath67.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath67;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 66: {
-                    if (bugPath66.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath66.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath66;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 65: {
-                    if (bugPath65.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath65.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath65;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 64: {
-                    if (bugPath64.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath64.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath64;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 63: {
-                    if (bugPath63.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath63.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath63;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 62: {
-                    if (bugPath62.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath62.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath62;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 61: {
-                    if (bugPath61.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath61.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath61;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 60: {
-                    if (bugPath60.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath60.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath60;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 59: {
-                    if (bugPath59.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath59.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath59;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 58: {
-                    if (bugPath58.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath58.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath58;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 57: {
-                    if (bugPath57.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath57.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath57;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 56: {
-                    if (bugPath56.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath56.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath56;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 55: {
-                    if (bugPath55.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath55.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath55;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 54: {
-                    if (bugPath54.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath54.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath54;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 53: {
-                    if (bugPath53.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath53.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath53;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 52: {
-                    if (bugPath52.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath52.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath52;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 51: {
-                    if (bugPath51.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath51.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath51;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 50: {
-                    if (bugPath50.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath50.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath50;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 49: {
-                    if (bugPath49.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath49.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath49;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 48: {
-                    if (bugPath48.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath48.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath48;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 47: {
-                    if (bugPath47.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath47.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath47;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 46: {
-                    if (bugPath46.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath46.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath46;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 45: {
-                    if (bugPath45.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath45.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath45;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 44: {
-                    if (bugPath44.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath44.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath44;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 43: {
-                    if (bugPath43.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath43.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath43;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 42: {
-                    if (bugPath42.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath42.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath42;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 41: {
-                    if (bugPath41.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath41.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath41;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 40: {
-                    if (bugPath40.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath40.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath40;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 39: {
-                    if (bugPath39.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath39.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath39;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 38: {
-                    if (bugPath38.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath38.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath38;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 37: {
-                    if (bugPath37.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath37.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath37;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 36: {
-                    if (bugPath36.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath36.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath36;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 35: {
-                    if (bugPath35.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath35.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath35;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 34: {
-                    if (bugPath34.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath34.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath34;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 33: {
-                    if (bugPath33.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath33.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath33;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 32: {
-                    if (bugPath32.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath32.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath32;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 31: {
-                    if (bugPath31.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath31.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath31;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 30: {
-                    if (bugPath30.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath30.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath30;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 29: {
-                    if (bugPath29.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath29.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath29;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 28: {
-                    if (bugPath28.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath28.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath28;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 27: {
-                    if (bugPath27.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath27.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath27;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 26: {
-                    if (bugPath26.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath26.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath26;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 25: {
-                    if (bugPath25.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath25.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath25;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 24: {
-                    if (bugPath24.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath24.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath24;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 23: {
-                    if (bugPath23.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath23.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath23;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 22: {
-                    if (bugPath22.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath22.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath22;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 21: {
-                    if (bugPath21.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath21.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath21;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 20: {
-                    if (bugPath20.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath20.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath20;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 19: {
-                    if (bugPath19.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath19.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath19;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 18: {
-                    if (bugPath18.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath18.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath18;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 17: {
-                    if (bugPath17.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath17.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath17;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 16: {
-                    if (bugPath16.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath16.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath16;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 15: {
-                    if (bugPath15.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath15.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath15;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 14: {
-                    if (bugPath14.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath14.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath14;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 13: {
-                    if (bugPath13.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath13.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath13;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 12: {
-                    if (bugPath12.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath12.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath12;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 11: {
-                    if (bugPath11.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath11.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath11;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 10: {
-                    if (bugPath10.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath10.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath10;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 9: {
-                    if (bugPath9.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath9.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath9;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 8: {
-                    if (bugPath8.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath8.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath8;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 7: {
-                    if (bugPath7.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath7.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath7;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 6: {
-                    if (bugPath6.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath6.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath6;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 5: {
-                    if (bugPath5.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath5.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath5;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 4: {
-                    if (bugPath4.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath4.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath4;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 3: {
-                    if (bugPath3.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath3.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath3;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 2: {
-                    if (bugPath2.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath2.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath2;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 1: {
-                    if (bugPath1.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath1.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath1;
                         break findCurrentBugPosition;
                     }
                 }
                 
                 case 0: {
-                    if (bugPath0.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath0.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath0;
                         break findCurrentBugPosition;
                     }

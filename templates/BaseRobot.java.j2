@@ -161,6 +161,8 @@ public class BaseRobot {
     }
 
     public static void pickUpCheese() throws GameActionException {
+        // Shhhhh, secret strategy: When rat kings pick up cheese they don't contribute to transferred cheese so we try to avoid picking up in a stale game
+        if (rc.getType() == UnitType.RAT_KING && rc.getAllCheese() > 1000) return;
         int bestDist = 9999;
         cheeseCount = 0;
         if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;

@@ -29,6 +29,17 @@ public class SymmetryManager extends BaseRobot {
         };
     }
 
+    public static void checkSpawn(MapLocation loc) {
+        int x = loc.x;
+        int y = loc.y;
+
+        int symX = mapW - 2*x - 1;
+        int symY = mapH - 2*y - 1;
+
+        int distH = symX*symX;
+        int distV = symY*symY;
+    }
+
     public static int getMaximumSymmetricDistance(MapLocation loc) {
         int x = loc.x;
         int y = loc.y;

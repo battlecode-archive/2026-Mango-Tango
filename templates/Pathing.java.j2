@@ -82,8 +82,8 @@ public class {{ robotName }}Pathing extends BaseRobot {
             return;
         }
 
-        // Reset target if it changed too much
-        if((currentTarget == null) || (target.distanceSquaredTo(currentTarget) > 2)) {
+        // Reset target only when it changed too much
+        if((currentTarget == null) || (!target.isWithinDistanceSquared(currentTarget,2))) {
             resetPathing(target);
         } else {
             setCurrentPosition();
@@ -189,12 +189,12 @@ public class {{ robotName }}Pathing extends BaseRobot {
         // This finishes the simulation if next currentBugPosition can be outside of vision range
         {% if baby %}
         // TODO: We can kind of sense adjacent areas with rc.canMove()
-        if(currentBugPosition.distanceSquaredTo(myloc) > 10 || !rc.canSenseLocation(currentBugPosition)) {
+        if(!currentBugPosition.isWithinDistanceSquared(myloc, 10) || !rc.canSenseLocation(currentBugPosition)) {
             doneSimulating = true;
             return;
         }
         {% else %}
-        if(currentBugPosition.distanceSquaredTo(myloc) > {{ VISION_RADIUS_GUARANTEE }}) {
+        if(!currentBugPosition.isWithinDistanceSquared(myloc, {{ VISION_RADIUS_GUARANTEE }})) {
             doneSimulating = true;
             return;
         }
@@ -278,8 +278,8 @@ public class {{ robotName }}Pathing extends BaseRobot {
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
         {% if baby %}
-        if (newLoc.distanceSquaredTo(myloc) <= 2 || {{ robotName }}Vision.isSeen(newLoc)) {
-        {% else %} // TODO: This should be dirtadjacent from PapaVision
+        if (newLoc.isWithinDistanceSquared(myloc, 2) || {{ robotName }}Vision.isSeen(newLoc)) {
+        {% else %}
         if (newLoc.isWithinDistanceSquared(myloc, {{ VISION_RADIUS_GUARANTEE }})) {
         {% endif %}
             if(rc.onTheMap(newLoc)) {
@@ -300,9 +300,9 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 {% for i in range(8) %}
                 newLoc = currentBugPosition.add(currentBugDirection.{{ rotateFn }});
                 {%- if baby -%}
-                if (newLoc.distanceSquaredTo(myloc) <= 2 || {{ robotName }}Vision.isSeen(newLoc)) {
-                {%- else -%} // TODO: This should be dirtadjacent from PapaVision
-                if (newLoc.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                if (newLoc.isWithinDistanceSquared(myloc, 2) || {{ robotName }}Vision.isSeen(newLoc)) {
+                {%- else -%}
+                if (newLoc.isWithinDistanceSquared(myloc, {{ VISION_RADIUS_GUARANTEE }})) {
                 {%- endif -%}
                     if (rc.onTheMap(newLoc)) {
                         if (canMove(newLoc)) {
@@ -374,7 +374,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
 
         {% endif %}
         
-        if (rc.getLocation().distanceSquaredTo(currentBugPosition) > rc.getType().visionConeRadiusSquared) {
+        if (!rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)) {
             setCurrentPosition();
         }
 
@@ -473,7 +473,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
             switch (pathLength - 1) {
                 {%- for i in range(MAX_PATH_BACKUP - 1, -1, -1) %}
                 case {{i}}: {
-                    if (bugPath{{i}}.distanceSquaredTo(myloc) <= rc.getType().visionConeRadiusSquared) {
+                    if (bugPath{{i}}.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
                         currentBugPosition = bugPath{{i}};
                         break findCurrentBugPosition;
                     }
