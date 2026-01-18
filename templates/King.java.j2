@@ -14,6 +14,7 @@ public class King extends BaseRobot {
         getNewID();
 
         corner = Utils.nearestCorner(rc.getLocation());
+        if (SymmetryManager.getMaximumSymmetricDistance(rc.getLocation()) < 150) Explore.setExploreDirection(SymmetryManager.getSymmetricLoc(rc.getLocation()).directionTo(rc.getLocation()));
     }
 
     static public void loop() throws GameActionException {
