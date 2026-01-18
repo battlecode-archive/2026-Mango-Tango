@@ -90,13 +90,9 @@ public class KingMicro extends BaseRobot {
         if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
-        
-
-        if(!bestMicro.canReach) {
-            King.tryDigInDirection(bestMicro.dir);
-        }
 
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
+            King.tryDigInDirection(bestMicro.dir);
             if(rc.canTurn()) rc.turn(bestMicro.dir);
             if(rc.canMove(bestMicro.dir)) rc.move(bestMicro.dir);
         }

@@ -335,7 +335,7 @@ public class BabyMicro extends BaseRobot {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
 
-                closestBabyHealth = unit.getHealth();
+                closestBabyHealth = UnitType.BABY_RAT.health;
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
             } else if (dist < secondClosestBabyDist) {
@@ -395,6 +395,7 @@ public class BabyMicro extends BaseRobot {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
 
+                closestBabyHealth = unit.getHealth();
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
             } else if (dist < secondClosestBabyDist) {
