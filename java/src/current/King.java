@@ -29,6 +29,12 @@ public class King extends BaseRobot {
             initTurn();
             startTurn();
 
+
+            // Emergency dig
+            if(CatManager.nearestCatPart != null && CatManager.nearestCatPart.isWithinDistanceSquared(Utils.getNearestKingPart(rc.getLocation()), 2)) {
+                tryDigInDirection(CatManager.nearestCatPart.directionTo(rc.getLocation()));
+            }
+
             trySpawn();
 
             tryAttackEnemy();
@@ -122,6 +128,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
         } else {
             Comms.writeRatkingRush(ratkingID, 0);
         }
+
+        shouldBuildKing();
 
         // Nuking king if it seems to be useless
         if((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) && numAliveKings > 2 && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND && roundNum < Constants.BUILD_KING_ROUND) rc.disintegrate();
@@ -286,12 +294,19 @@ Debug.addBytecodeMeasure("EnemyTracker");
         }
     }
 
+    public static void shouldBuildKing() throws GameActionException {
+        if(CheeseMineTracker.farthestMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.farthestMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.minNumBabyRats > 20 && numAliveKings <= 1) {
+            Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.farthestMine));
+        } else {
+            Comms.writeUpgradeLoc(0);
+        }
+    }
+
     public static MapLocation getTarget() throws GameActionException {
 
-        if (nearestCheeseLoc != null) return nearestCheeseLoc;
+        //if (nearestCheeseLoc != null) return nearestCheeseLoc;
 
         if (CheeseMineTracker.nearestMine != null) {
-
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
             return CheeseMineTracker.nearestMine;
         }

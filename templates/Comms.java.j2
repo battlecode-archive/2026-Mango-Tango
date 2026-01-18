@@ -98,7 +98,7 @@ public class Comms extends BaseRobot {
                     {% elif entry.datatype == "nearenemy" %}
                     MapLocation enemyLoc = Utils.intToLoc((message >>> {{ entry.prefix_bits}}) & 4095);
                     int id = (message >>> {{ entry.prefix_bits + 12 }}) & 65535;
-                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
+                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, {{ round }}, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
                     {% endif%}
                     break;
                 {% endfor %}

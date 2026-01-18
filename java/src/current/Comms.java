@@ -610,7 +610,7 @@ public class Comms extends BaseRobot {
                     
                     MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
                     int id = (message >>> 15) & 65535;
-                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
+                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum-1, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
                     
                     break;
                 

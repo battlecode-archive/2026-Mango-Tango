@@ -186,26 +186,26 @@ public class BaseRobot {
     public static void pickUpCheese() throws GameActionException {
         // Shhhhh, secret strategy: When rat kings pick up cheese they don't contribute to transferred cheese so we try to avoid picking up in a stale game
         if (rc.canPickUpCheese(rc.getLocation())) { // Make sure to pickup the center loc. In the case of the king, no rats can reach the middle loc, so pick it up
-            rc.pickUpCheese(rc.getLocation()); return;
+            rc.pickUpCheese(rc.getLocation()); 
+            return;
         }
-        if (rc.getType() == UnitType.RAT_KING && rc.getAllCheese() > 1000) return;
 
         int bestDist = 9999;
         cheeseCount = 0;
         if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
-            cheeseCount += info.getCheeseAmount();
             int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
-            if(dist < bestDist) {
+            cheeseCount += info.getCheeseAmount();
+
+            // Too lazy to make this perfect rn. This essentially makes sure that we pickup at locs that baby rats can not reach
+            if(dist < bestDist && (rc.getType() == UnitType.BABY_RAT || PapaVision.getDirtCount(info.getMapLocation()) > 0)) {
                 bestDist = dist;
                 nearestCheeseLoc = info.getMapLocation();
             }
         }
-        
-        if(nearestCheeseLoc == null) return;
 
-        if(rc.canPickUpCheese(nearestCheeseLoc)) {
+        if(nearestCheeseLoc != null && rc.canPickUpCheese(nearestCheeseLoc)) {
             rc.pickUpCheese(nearestCheeseLoc);
         }
     }

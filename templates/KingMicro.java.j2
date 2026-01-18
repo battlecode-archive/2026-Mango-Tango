@@ -106,21 +106,16 @@ public class KingMicro extends BaseRobot {
 
 
         boolean isBetterThan(MicroInfo M) {
-            if (!canReach) return false;
-            if (!M.canReach) return true;
+            if (canReach != M.canReach) return canReach ? true : false;
             
-            if (cats < M.cats) return true;
-            if (cats > M.cats) return false;
+            if (cats != M.cats) return cats < M.cats;
 
-            if (babiesInAttackRange > M.babiesInAttackRange) return false;
-            if (babiesInAttackRange < M.babiesInAttackRange) return true;
+            if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
 
-            if (cats > 0 && closestCatDist > M.closestCatDist) return true;
-            if (cats > 0 && closestCatDist < M.closestCatDist) return false;
+            if (cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
-            if(closestBabyDist < M.closestBabyDist) return true;
-            if(closestBabyDist > M.closestBabyDist) return false;
 
+            if(closestBabyDist != M.closestBabyDist) return closestBabyDist > M.closestBabyDist;
 
             return dirtCount < M.dirtCount;
         }

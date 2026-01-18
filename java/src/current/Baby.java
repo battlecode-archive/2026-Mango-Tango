@@ -709,7 +709,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             return true;
         }
         if (rc.getRawCheese() > 200 && rc.canBecomeRatKing()) rc.becomeRatKing(); 
-        if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS 
+        if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS
         && ((CheeseMineTracker.nearestMine != null 
             && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  
             && CheeseMineTracker.nearestMine.isWithinDistanceSquared(rc.getLocation(), 2)
@@ -734,7 +734,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
         // Count number of alive ally kings and the closest
         computeAllyKingInfo();
-
+        int upgrade = Comms.readUpgradeLoc();
+        if(upgrade != 0) upgradeLoc = Utils.intToLoc(upgrade);
         Comms.readSqueaks();
     }
 }

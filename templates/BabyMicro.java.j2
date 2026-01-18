@@ -222,6 +222,7 @@ public class BabyMicro extends BaseRobot {
         int inCatVision = 0;
         int closestCatDist = 999;
         boolean canAttackCat = false;
+        int cats = 0;
 
         int inBabiesVision = 0;
         int canAttack = 0;
@@ -261,6 +262,7 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateCat() {
+            cats++;
             if (CatManager.canCatSee(unit, loc)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if (d < closestCatDist && d <= 20) closestCatDist = d;
@@ -409,7 +411,7 @@ public class BabyMicro extends BaseRobot {
 
 
         boolean isBetterThan(MicroInfo M) {
-            if (canReach != M.canReach) return canReach ? true : false;;
+            if (canReach != M.canReach) return canReach ? true : false;
 
             if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
             if (canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
@@ -418,7 +420,9 @@ public class BabyMicro extends BaseRobot {
             if(canAttackCat && (alreadyFacingDir != alreadyFacingDir)) return alreadyFacingDir ? true : false;
             
 
-            if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+            if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+            if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+            //if (inCatVision == 0 &&  closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
 
             // If our health is better than target then we should be agressive
             if(aggressive && closestBabyHealth <= rc.getHealth()) {
