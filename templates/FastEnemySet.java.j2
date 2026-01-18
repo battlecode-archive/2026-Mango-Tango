@@ -38,7 +38,7 @@ public class FastEnemySet {
                             + (char)(cheese + 0x100) + (char)(dir.getDirectionOrderNum() + 0x100)
                             + (char)((carry ? 1 : 0) + 0x100));
             size++;
-        } else {
+        } else if(round > keys.charAt(index + 4)) {
             keys.delete(index, index + 9);
             keys.append("^" + (char)(id + 0x100) + locStr 
                             + (char)(round + 0x100) + (char)(health + 0x100) 

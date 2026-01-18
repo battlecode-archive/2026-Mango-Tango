@@ -479,6 +479,9 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 400) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
                 rc.throwRat();
+                
+                Debug.addIndicatorString("throw=" + bestScore);
+                
             }
         }
     }
@@ -667,7 +670,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             || (rushDefenseTarget != null)
             || (Globals.allowedToUpgrade && roundNum > Constants.BUILD_KING_ROUND)) {
                 
-            Debug.debugStr.append("Returing ");
+            Debug.addIndicatorString("Returing ");
             
             if (rushDefenseTarget != null) return rushDefenseTarget;
             else if ((roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this

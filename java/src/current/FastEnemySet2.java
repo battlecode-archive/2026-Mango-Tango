@@ -36,7 +36,7 @@ public class FastEnemySet2 {
             keys.append("^" + (char)(id + 0x100) + locStr 
                             + (char)(round + 0x100));
             size++;
-        } else {
+        } else if(round > (int)keys.charAt(index + 4)) {
             keys.delete(index, index + 5);
             keys.append("^" + (char)(id + 0x100) + locStr 
                             + (char)(round + 0x100));

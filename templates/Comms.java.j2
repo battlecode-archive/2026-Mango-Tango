@@ -77,23 +77,28 @@ public class Comms extends BaseRobot {
     {% endfor %}
 
     public static void readSqueaks() throws GameActionException {
+        
         {% macro readRound(round) %}
         for(Message msg : rc.readSqueaks({{ round }})) {
             int message = msg.getBytes();
             switch(message & {{ squeakComms[0].prefix_mask }}) {
                 {% for entry in squeakComms %}
                 case {{ entry.packet_index }}: // {{ entry.datatype|capitalize }}
-                    {% if entry.datatype == "enemyking"%}
+                    {% if entry.datatype == "enemyking" %}
                     MapLocation enemyKingLoc = Utils.intToLoc(message >>> {{ entry.prefix_bits}});
                     if(EnemyTracker.nearestEnemyKing == null 
                         || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
-                    {% elif entry.datatype == "buildking"%}
+                    {% elif entry.datatype == "buildking" %}
                     upgradeLoc = msg.getSource();
                     upgradeLocExpiration = {{ round }};
-                    {% elif entry.datatype == "baitcat"%}
-                    {% elif entry.datatype == "cheesemine"%}
+                    {% elif entry.datatype == "baitcat" %}
+                    {% elif entry.datatype == "cheesemine" %}
                     MapLocation cheeseMineLoc = Utils.intToLoc(message >>> {{ entry.prefix_bits}});
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    {% elif entry.datatype == "nearenemy" %}
+                    MapLocation enemyLoc = Utils.intToLoc((message >>> {{ entry.prefix_bits}}) & 4095);
+                    int id = (message >>> {{ entry.prefix_bits + 12 }}) & 65535;
+                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
                     {% endif%}
                     break;
                 {% endfor %}

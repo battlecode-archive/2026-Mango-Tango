@@ -234,6 +234,9 @@ public class Baby extends BaseRobot {
             if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 400) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
                 rc.throwRat();
+                {% if not baby %}
+                Debug.addIndicatorString("throw=" + bestScore);
+                {% endif %}
             }
         }
     }
@@ -390,7 +393,7 @@ public class Baby extends BaseRobot {
             || (rushDefenseTarget != null)
             || (Globals.allowedToUpgrade && roundNum > Constants.BUILD_KING_ROUND)) {
                 
-            Debug.debugStr.append("Returing ");
+            Debug.addIndicatorString("Returing ");
             
             if (rushDefenseTarget != null) return rushDefenseTarget;
             else if ((roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this

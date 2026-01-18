@@ -44,19 +44,23 @@ public class EnemyTracker extends BaseRobot {
             MapLocation loc = new MapLocation((int)babyRats.keys.charAt(i+2), (int)babyRats.keys.charAt(i+3));
             int round = (int)(babyRats.keys.charAt(i+4)-0x100);
             // We remove so that if there is one at that location it will be added
-            if(rc.canSenseLocation(loc) || ((round - roundNum) > Constants.FORGET_ENEMY_AFTER_ROUND)) {
+            int d = myloc.distanceSquaredTo(loc);
+            if(rc.canSenseLocation(loc) || ((round - roundNum) > Constants.FORGET_ENEMY_AFTER_ROUND) || d > UnitType.BABY_RAT.visionConeRadiusSquared) {
                 babyRats.remove(loc);
                 shouldUpdateBaby = true;
+                continue;
             }
-            int d = myloc.distanceSquaredTo(loc);
             if(d < bestDist) {
                 nearestEnemyBaby = loc;
                 bestDist = d;
             }
-            
         }
 
 
+        boolean squeaked = false;
+        MapLocation bestSqueakLoc = null;
+        int bestID = 0;
+        int nearestAttackingAllyDist = 8;
         for(RobotInfo enemy : enemies) {
             if(enemy.getHealth() == 0) continue; // Robots lasts for one round after death, so skip them
             roundLastSeenEnemy = roundNum;
@@ -64,17 +68,34 @@ public class EnemyTracker extends BaseRobot {
             if(enemy.getType() == UnitType.RAT_KING) {
                 enemyKings.add(enemy.getLocation(), enemy.getID());
                 shouldUpdateKings = true;
+                squeaked = true;
                 Comms.squeakEnemyking(Utils.locToInt(enemy.getLocation()));
             } else {
                 babyRats.add(enemy.getLocation(), enemy.getID(), roundNum, 
                                 enemy.getHealth(), enemy.getRawCheeseAmount(), enemy.getDirection(),
                                 enemy.getCarryingRobot() != null);
                 shouldUpdateBaby = true;
-                if(myloc.distanceSquaredTo(enemy.getLocation()) <= bestDist) {
+                if(myloc.isWithinDistanceSquared(enemy.getLocation(), bestDist)) {
                     nearestEnemyBaby = enemy.getLocation();
                     bestDist = myloc.distanceSquaredTo(enemy.getLocation());
                 }
+
+                // Find the enemy closest to our ally
+                if(nearestAlly != null 
+                && nearestAllyLoc.isWithinDistanceSquared(enemy.getLocation(), nearestAttackingAllyDist) 
+                && !nearestAllyLoc.isWithinDistanceSquared(enemy.getLocation(), UnitType.BABY_RAT.visionConeRadiusSquared, nearestAlly.getDirection(), UnitType.BABY_RAT.visionConeAngle)) {
+                    bestSqueakLoc = enemy.getLocation();
+                    nearestAttackingAllyDist = nearestAllyLoc.distanceSquaredTo(bestSqueakLoc);
+                    bestID = enemy.getID();
+                }
             }
+        }
+
+        if(bestSqueakLoc == null && nearestAttackingAllyDist <= 8) bestSqueakLoc = nearestEnemyBaby;
+
+        if(!squeaked && bestSqueakLoc != null) {
+            rc.setIndicatorLine(rc.getLocation(), bestSqueakLoc, 255, 255, 0);
+            Comms.squeakNearenemy(bestID << 12 | Utils.locToInt(bestSqueakLoc));
         }
 
         /*

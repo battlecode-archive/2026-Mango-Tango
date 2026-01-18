@@ -69,7 +69,8 @@ public class BaseRobot {
     public static RobotInfo[] enemies;
     public static RobotInfo[] cats;
     public static MapInfo[] senseableInfos;
-    public static MapLocation nearestAlly = null;
+    public static MapLocation nearestAllyLoc = null;
+    public static RobotInfo nearestAlly = null;
 
     public static void initTurn() throws GameActionException {
         roundNum = rc.getRoundNum();
@@ -84,7 +85,8 @@ public class BaseRobot {
             int d = rc.getLocation().distanceSquaredTo(r.getLocation());
             if(d < bestDist) {
                 bestDist = d;
-                nearestAlly = r.getLocation();
+                nearestAllyLoc = r.getLocation();
+                nearestAlly = r;
             }
         }
 
@@ -132,6 +134,7 @@ public class BaseRobot {
                 rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
             } else {
                 int healthDiff = bestEnemy.getHealth() - rc.getHealth() - GameConstants.RAT_BITE_DAMAGE;
+
                 rc.attack(loc, (healthDiff > 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
             }
         }
@@ -182,7 +185,11 @@ public class BaseRobot {
 
     public static void pickUpCheese() throws GameActionException {
         // Shhhhh, secret strategy: When rat kings pick up cheese they don't contribute to transferred cheese so we try to avoid picking up in a stale game
+        if (rc.canPickUpCheese(rc.getLocation())) { // Make sure to pickup the center loc. In the case of the king, no rats can reach the middle loc, so pick it up
+            rc.pickUpCheese(rc.getLocation()); return;
+        }
         if (rc.getType() == UnitType.RAT_KING && rc.getAllCheese() > 1000) return;
+
         int bestDist = 9999;
         cheeseCount = 0;
         if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;

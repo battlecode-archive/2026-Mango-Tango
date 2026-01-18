@@ -94,6 +94,9 @@ SQUEAK_SCHEMA = {
     },
     'cheesemine': {
         'bits': 12
+    },
+    'nearenemy': {
+        'bits': 28
     }
 }
 

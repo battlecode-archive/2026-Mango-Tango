@@ -288,19 +288,18 @@ Debug.addBytecodeMeasure("EnemyTracker");
     public static MapLocation getTarget() throws GameActionException {
 
         if (nearestCheeseLoc != null) return nearestCheeseLoc;
-        if (CheeseMineTracker.currentMine != null) {
 
-            /*if (rc.canSenseRobotAtLocation(CheeseMineTracker.currentMine)) {
-                RobotInfo r = rc.senseRobotAtLocation(CheeseMineTracker.currentMine);
-                if (r.getType() == UnitType.RAT_KING) {
-                    System.out.println("Moving to next mine");
-                    CheeseMineTracker.nextMine();
-                }
-            }*/
+        if (CheeseMineTracker.nearestMine != null) {
+
+            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
+            return CheeseMineTracker.nearestMine;
+        }
+        
+        /*if (CheeseMineTracker.currentMine != null) {
 
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.currentMine, 255, 0, 0);
             return CheeseMineTracker.currentMine;
-        }
+        }*/
         // No target, return explore target
         return Explore.getExploreTarget();
     }

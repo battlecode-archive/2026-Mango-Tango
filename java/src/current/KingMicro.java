@@ -92,7 +92,6 @@ public class KingMicro extends BaseRobot {
         
         
 
-        System.out.println(bestMicro.dir.toString());
         if(!bestMicro.canReach) {
             King.tryDigInDirection(bestMicro.dir);
         }

@@ -19,16 +19,17 @@ public class BabyMicro extends BaseRobot {
         // TODO: This should maybe not be here
         //if (rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
         // If any enemy is within attacking range
+        if (EnemyTracker.nearestEnemyBaby != null) rc.setIndicatorLine(rc.getLocation(), EnemyTracker.nearestEnemyBaby, 255, 255, 255);
         for (RobotInfo enemy : enemies) {
             MapLocation loc = enemy.getLocation();
             if (BabyVision.getBFSValue(loc) >= {{ infty }}) continue;
             //if(enemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
             if(enemy.getType() == UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(loc)) <= 8) {
-                //Debug.debugStr.append("KingMicro ");
+                //Debug.addIndicatorString("KingMicro ");
                 return true;
             }
-            if(rc.getLocation().distanceSquaredTo(loc) <= 13) {
-                //Debug.debugStr.append("EnemyMicro ");
+            if(rc.getLocation().distanceSquaredTo(loc) <= 18) {
+                //Debug.addIndicatorString("EnemyMicro ");
                 return true;
             }
         }
@@ -38,14 +39,14 @@ public class BabyMicro extends BaseRobot {
         
         if (CatManager.nearestCat != null 
         && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8 && BabyVision.getBFSValue(CatManager.nearestCatPart) < {{ infty }}) {
-            //Debug.debugStr.append("CatMicro ");
+            //Debug.addIndicatorString("CatMicro ");
             return true;
         }
         
 
         /*if (CatManager.nearestCat != null 
         && (CatManager.canCatSee(CatManager.nearestCat, rc.getLocation()))) {
-            Debug.debugStr.append("CatMicro ");
+            Debug.addIndicatorString("CatMicro ");
             return true;
         }*/
 
@@ -74,13 +75,18 @@ public class BabyMicro extends BaseRobot {
             microInfos[{{ d }}].updateCat();
             {% endfor %}
         }
+        MapLocation myLoc = rc.getLocation();
         int mostHealth = 0;
-        for(RobotInfo enemy : enemies) {
-            unitLoc = enemy.getLocation();
+        for (int i = enemies.length; --i >= 0;) {
+            if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
+                System.out.println("Using too many byte code!");
+                break;
+            }
+            unit = enemies[i];
+            unitLoc = unit.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= {{ infty }}) continue;
-            unit = enemy;
             if(unit.getHealth() > mostHealth) mostHealth = unit.getHealth();
-            if(enemy.getType() == UnitType.RAT_KING) {
+            if(unit.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 {% for d in range(9) -%}
                 microInfos[{{ d }}].updateEnemyKing();
@@ -89,6 +95,19 @@ public class BabyMicro extends BaseRobot {
                 {% for d in range(9) -%}
                 microInfos[{{ d }}].updateEnemyBaby();
                 {% endfor %}
+            }
+        }
+
+        for(int i = 0; i < EnemyTracker.babyRats.keys.length() && Clock.getBytecodesLeft() >= Constants.MICRO_MIN_BYTECODE_REMAINING; i += 5) {
+            unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
+            // We remove so that if there is one at that location it will be added
+            if(!rc.canSenseLocation(unitLoc)) {
+                rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
+                System.out.println("Ghost!");
+                {% for d in range(9) -%}
+                microInfos[{{ d }}].updateGhostEnemyBaby();
+                {% endfor %}
+                
             }
         }
 
@@ -105,10 +124,10 @@ public class BabyMicro extends BaseRobot {
         if(rc.isActionReady() && (rc.getHealth() >= mostHealth || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
         && 10*(1.0 + (double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20) {
             state = STATE_OFFENSIVE;
-            Debug.debugStr.append("OffenseMicro ");
+            Debug.addIndicatorString("OffenseMicro ");
         } else {
             state = STATE_DEFENSIVE;
-            Debug.debugStr.append("DefenseMicro ");
+            Debug.addIndicatorString("DefenseMicro ");
         }
 
         MicroInfo bestMicro = microInfos[8];
@@ -117,7 +136,7 @@ public class BabyMicro extends BaseRobot {
         {% endfor %}
 
         if(bestMicro.canGetRatNapped > 0) {
-            Debug.debugStr.append("GettingNapped");
+            Debug.addIndicatorString("GettingNapped");
         }
 
         
@@ -243,6 +262,65 @@ public class BabyMicro extends BaseRobot {
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if (d < closestCatDist && d <= 20) closestCatDist = d;
             if (d <= 2) canAttackCat = true;
+        }
+
+        void updateGhostEnemyBaby() throws GameActionException {
+            boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); // Can see enemy without strafing
+            
+
+            // Can see enemy only by strafing
+            boolean canSeeEnemyStrafe = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared); 
+            if (canSeeEnemyStrafe) {
+                enemyInOurVision++;
+                if(canSeeEnemy || alreadyFacingDir) canSeeEnemyStrafe = false;
+            }
+
+
+            boolean canSeeUs = unitLoc.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared); // Enemy can see us
+            if (canSeeUs) inBabiesVision++;
+            int dist = unitLoc.distanceSquaredTo(loc);
+
+            if (dist < closestBabyDist) {
+                secondClosestBabyDist = closestBabyDist;
+                secondClosestBabyDir = closestBabyDir;
+
+                closestBabyDist = dist;
+                closestBabyDir = loc.directionTo(unitLoc);
+            } else if (dist < secondClosestBabyDist) {
+                secondClosestBabyDist = dist;
+                secondClosestBabyDir = loc.directionTo(unitLoc);
+            }
+
+            if (dist <= 8) {
+                // A rat can always flank and ratnap at distance 1
+                // oxo
+                // xRx
+                // oxo
+
+                boolean gettingNapped = true;
+
+                // We moved somewhere the enemy can not see us
+                if(canSeeEnemyStrafe) needStrafe = true;
+
+                if (dist <= 2) {
+                    babiesInAttackRange++;
+                    if(rc.isActionReady()) {
+                        if((alreadyFacingDir || canSeeEnemy)) {
+                            canAttack++;
+                        }
+
+                        if((!canSeeUs)) {
+                            canRatNap = true;
+                            gettingNapped = false; // If we can ratnap first then they can not ratnap us
+                        }
+                    }
+                }
+                if(gettingNapped) canGetRatNapped++;
+            }
+            
+            if (dist < closestBabyDist) {
+                closestBabyDist = dist;
+            }
         }
 
         void updateEnemyBaby() throws GameActionException {

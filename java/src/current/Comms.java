@@ -547,7 +547,7 @@ public class Comms extends BaseRobot {
     
     
     public static void squeakEnemyking(int val) throws GameActionException {
-        rc.squeak(1 | (val << 2));
+        rc.squeak(1 | (val << 3));
     }
     
     
@@ -559,18 +559,25 @@ public class Comms extends BaseRobot {
     
     
     public static void squeakCheesemine(int val) throws GameActionException {
-        rc.squeak(3 | (val << 2));
+        rc.squeak(3 | (val << 3));
+    }
+    
+    
+    
+    public static void squeakNearenemy(int val) throws GameActionException {
+        rc.squeak(4 | (val << 3));
     }
     
     
 
     public static void readSqueaks() throws GameActionException {
         
+        
 
         
         for(Message msg : rc.readSqueaks(roundNum-1)) {
             int message = msg.getBytes();
-            switch(message & 3) {
+            switch(message & 7) {
                 
                 case 0: // Baitcat
                     
@@ -579,7 +586,7 @@ public class Comms extends BaseRobot {
                 
                 case 1: // Enemyking
                     
-                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> 2);
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> 3);
                     if(EnemyTracker.nearestEnemyKing == null 
                         || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     
@@ -594,8 +601,16 @@ public class Comms extends BaseRobot {
                 
                 case 3: // Cheesemine
                     
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 2);
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 3);
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    
+                    break;
+                
+                case 4: // Nearenemy
+                    
+                    MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
+                    int id = (message >>> 15) & 65535;
+                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
                     
                     break;
                 
@@ -605,7 +620,7 @@ public class Comms extends BaseRobot {
         
         for(Message msg : rc.readSqueaks(roundNum)) {
             int message = msg.getBytes();
-            switch(message & 3) {
+            switch(message & 7) {
                 
                 case 0: // Baitcat
                     
@@ -614,7 +629,7 @@ public class Comms extends BaseRobot {
                 
                 case 1: // Enemyking
                     
-                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> 2);
+                    MapLocation enemyKingLoc = Utils.intToLoc(message >>> 3);
                     if(EnemyTracker.nearestEnemyKing == null 
                         || rc.getLocation().isWithinDistanceSquared(enemyKingLoc, rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing))) EnemyTracker.nearestEnemyKing = enemyKingLoc;
                     
@@ -629,8 +644,16 @@ public class Comms extends BaseRobot {
                 
                 case 3: // Cheesemine
                     
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 2);
+                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 3);
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    
+                    break;
+                
+                case 4: // Nearenemy
+                    
+                    MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
+                    int id = (message >>> 15) & 65535;
+                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
                     
                     break;
                 

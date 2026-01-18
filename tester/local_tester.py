@@ -63,6 +63,8 @@ def run_games(player1: str, player2: str, maps: list[str], timestamp: str) -> di
 
     port = random.randint(20000, 40000)
 
+    build_dir = f"build_{port}"
+
     command = (
             f"{gradle_cmd} run"
             + f" -PteamA={player1}"

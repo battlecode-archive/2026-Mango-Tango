@@ -5,7 +5,7 @@ import battlecode.common.*;
 public class Constants {
     public static final int CHEESE_RETURN_THRESHOLD = 20;
     public static final int FORGET_CAT_AFTER_ROUND = 10;
-    public static final int FORGET_ENEMY_AFTER_ROUND = 10;
+    public static final int FORGET_ENEMY_AFTER_ROUND = 3;
     public static final int BUILD_KING_ROUND = 1950;
     public static final int NUKE_KING_ALIVE_ROUND = 100; // Number of rounds of being alive before allowing suicide
     public static final int UPGRADE_ROUND_EXPIRATION = 9;
@@ -21,6 +21,7 @@ public class Constants {
     public static final int DEFEND_RUSH_DISTANCE = 100;
     public static final int ONE_SHOT_THRESHOLD_SQRT = 3; // 3->9
     public static final int SPONSOR_ATTACK_DURING_STABILITY = 5; // ceil(sqrt(5))=3
+    public static final int MICRO_MIN_BYTECODE_REMAINING = 4000;
     
     public static final int NEW_RAT_KING_HEALTH = 300;
     public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields

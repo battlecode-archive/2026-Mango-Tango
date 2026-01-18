@@ -38,9 +38,6 @@ public class SymmetryManager extends BaseRobot {
 
         int distH = symX*symX;
         int distV = symY*symY;
-        
-        //if()
-
     }
 
     public static int getMaximumSymmetricDistance(MapLocation loc) {
