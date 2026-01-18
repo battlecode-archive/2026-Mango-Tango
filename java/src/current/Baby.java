@@ -552,7 +552,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             }
         }
 
-        if(closestLoc != null && closestDist < 20) rc.placeDirt(closestLoc);
+        if(CatManager.canCatSee(Utils.getNearestKingPart(nearestRatKing, catPart)) && closestLoc != null && closestDist < 5) {
+            int delta = Math.abs(nearestRatKing.directionTo(closestLoc).ordinal() - Utils.getNearestKingPart(nearestRatKing, catPart).directionTo(catPart).ordinal());
+            delta = Math.min(delta, 8 - delta);
+            if(delta >= 1) rc.placeDirt(closestLoc);
+        }
     }
 
     public static void tryBaitCat() throws GameActionException {
