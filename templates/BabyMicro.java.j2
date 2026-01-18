@@ -10,6 +10,8 @@ public class BabyMicro extends BaseRobot {
     private static final int STATE_OFFENSIVE = 1;
     private static final int STATE_DEFENSIVE = 2;
 
+    private static boolean aggressive = true;
+
     private static int state;
 
     static MicroInfo[] microInfos;
@@ -85,7 +87,7 @@ public class BabyMicro extends BaseRobot {
             unit = enemies[i];
             unitLoc = unit.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= {{ infty }}) continue;
-            if(unit.getHealth() > mostHealth) mostHealth = unit.getHealth();
+
             if(unit.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 {% for d in range(9) -%}
@@ -121,13 +123,13 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
-        if(rc.isActionReady() && (rc.getHealth() >= mostHealth || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
+        if(rc.isActionReady() && (rc.getHealth() >= 13 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
         && 10*(1.0 + (double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20) {
-            state = STATE_OFFENSIVE;
+            aggressive = true;
             Debug.addIndicatorString("OffenseMicro ");
         } else {
-            state = STATE_DEFENSIVE;
-            Debug.addIndicatorString("DefenseMicro ");
+            aggressive = false;
+            Debug.addIndicatorString("DefenseMicro");
         }
 
         MicroInfo bestMicro = microInfos[8];
@@ -225,6 +227,7 @@ public class BabyMicro extends BaseRobot {
         int canAttack = 0;
         int babiesInAttackRange = 0; // How many babies can attack us
         boolean canAttackRatKing = false;
+        int closestBabyHealth = 0;
         int closestBabyDist = 999;
         int secondClosestBabyDist = 999;
         Direction closestBabyDir = null; // We need to store second closest so we know which direction to turn after ratnapping/killing
@@ -284,6 +287,7 @@ public class BabyMicro extends BaseRobot {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
 
+                closestBabyHealth = unit.getHealth();
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
             } else if (dist < secondClosestBabyDist) {
@@ -415,39 +419,36 @@ public class BabyMicro extends BaseRobot {
 
             if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
 
-            switch(state) {
-                case STATE_OFFENSIVE:
-                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
-                    
-                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
-                    
-                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
-                    if (needStrafe != M.needStrafe) return needStrafe ? false : true;
-                    
-                    //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
-                    if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
+            // If our health is better than target then we should be agressive
+            if(aggressive && closestBabyHealth <= rc.getHealth()) {
+                if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                
+                if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
+                
+                if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+                if (needStrafe != M.needStrafe) return needStrafe ? false : true;
+                
+                //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
+                if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
-                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
-                    if (canAttack != M.canAttack) return canAttack > M.canAttack;
+                if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                if (canAttack != M.canAttack) return canAttack > M.canAttack;
 
-                    return closestBabyDist <= M.closestBabyDist;
-                case STATE_DEFENSIVE:
-                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
-                    
-                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
-                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                return closestBabyDist <= M.closestBabyDist;
+            } else {
+                if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                
+                if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
+                if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
 
-                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
-                    if (needStrafe != M.needStrafe) return needStrafe ? false : true;
+                if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+                if (needStrafe != M.needStrafe) return needStrafe ? false : true;
 
-                    //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
-                    if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
+                //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
+                if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
-
-                    return closestBabyDist >= M.closestBabyDist;
+                return closestBabyDist >= M.closestBabyDist;
             }
-            Debug.fail("Impossible");
-            return false;
         }
     }
 }
