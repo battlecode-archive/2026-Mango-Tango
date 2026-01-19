@@ -18,6 +18,8 @@ Test if attacking rats are better than placing traps with King. Maybe a combo wo
 If enemies > x, then activate traps?
 
 **Micro**
+If a throw kills a rat then prioritize that throw.
+
 If we can kill a fellow rat by attack, we should prioritize over ratnap
 
 If we are holding a rat and we can not see any other rats we are stuck with a move cooldown

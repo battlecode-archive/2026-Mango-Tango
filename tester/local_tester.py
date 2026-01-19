@@ -74,6 +74,7 @@ def run_games(player1: str, player2: str, maps: list[str], timestamp: str) -> di
             + f" -PprofilerEnabled=false"
             + f" -PoutputVerbose=false"
             + f" -Pport={port}"
+            + f" -PcustomBuildDir={build_dir}"
         )
     proc = subprocess.Popen(
         command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd="java", shell=True

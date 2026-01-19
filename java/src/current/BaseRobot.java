@@ -135,7 +135,7 @@ public class BaseRobot {
             } else {
                 int healthDiff = bestEnemy.getHealth() - rc.getHealth();
                 if(healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) System.out.println("special attack");
-                rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+                rc.attack(loc, (Globals.spendableCheese > Constants.CHEESE_BUFFER && healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
             }
         }
     }

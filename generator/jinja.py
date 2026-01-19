@@ -479,6 +479,7 @@ def main():
     parser.add_argument("--input", required=True, help="Path to the input .java.j2 template file.")
     parser.add_argument("--output", required=True, help="Path to the output .java file.")
     parser.add_argument("--prod", required=True, help="Mode of generation (e.g., 'True' for production, 'False' for debug).")
+    parser.add_argument("--seed", type=int, default=1, required=False, help="Seed of the robot (default: 1)")
     args = parser.parse_args()
 
     print(args.input)
@@ -547,6 +548,7 @@ def main():
     env.globals['catCones'] = catCones
 
     env.globals['prod'] = (args.prod == 'True')
+    env.globals['SEED'] = args.seed
 
     template_name = os.path.basename(args.input)
 

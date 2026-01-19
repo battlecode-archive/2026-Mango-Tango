@@ -26,11 +26,10 @@ DEPS := $(JINJA_SCRIPT)
 # Location for battlecode sources
 BATTLECODE_SOURCES_DIR := sources/
 
-# The current battlecode version
-BATTLECODE_VERSION := engine.3.1.2
-
 # (False for debug, True for production)
 MODE := False
+
+SEED ?= 3
 
 # Default target
 all: $(OUTPUTS)
@@ -43,7 +42,7 @@ prod: $(OUTPUTS)
 $(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS)
 	mkdir -p $(OUTPUT_DIR)
 	rm -f $@
-	uv run $(JINJA_SCRIPT) --input $< --output $@ --prod $(MODE)
+	uv run $(JINJA_SCRIPT) --input $< --output $@ --prod $(MODE) --seed $(SEED)
 
 MAP_FILE ?= maps.txt
 
