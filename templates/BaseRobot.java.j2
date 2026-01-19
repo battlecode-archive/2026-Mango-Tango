@@ -179,7 +179,7 @@ public class BaseRobot {
             cheeseCount += info.getCheeseAmount();
 
             // Too lazy to make this perfect rn. This essentially makes sure that we pickup at locs that baby rats can not reach
-            if(dist < bestDist && (rc.getType() == UnitType.BABY_RAT || PapaVision.getDirtCount(info.getMapLocation()) > 0)) {
+            if(dist < bestDist && (rc.getType() == UnitType.BABY_RAT || PapaVision.getDirtCount(info.getMapLocation()) > 0 || rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD)) {
                 bestDist = dist;
                 nearestCheeseLoc = info.getMapLocation();
             }

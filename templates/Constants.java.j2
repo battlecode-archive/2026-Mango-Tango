@@ -25,6 +25,7 @@ public class Constants {
     
     public static final int NEW_RAT_KING_HEALTH = 300;
     public static final int NEW_RAT_KING_DISTANCE = 30;
+    public static final int RAT_KING_PICKUP_CHEESE_THRESHOLD = 1000;
     public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields
 
     public static final int CAT_BFS_PENALTY = 1;

@@ -262,7 +262,7 @@ public class King extends BaseRobot {
 
     public static MapLocation getTarget() throws GameActionException {
 
-        //if (nearestCheeseLoc != null) return nearestCheeseLoc;
+        if (rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD) return nearestCheeseLoc;
 
         if (CheeseMineTracker.nearestMine != null) {
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
