@@ -30,10 +30,15 @@ public class BabyMicro extends BaseRobot {
                 //Debug.addIndicatorString("KingMicro ");
                 return true;
             }
-            if(rc.getLocation().distanceSquaredTo(loc) <= 18) {
+            if(rc.getLocation().isWithinDistanceSquared(loc, 18)) {
                 //Debug.addIndicatorString("EnemyMicro ");
                 return true;
             }
+        }
+
+        for(int i = 0; i < EnemyTracker.babyRats.keys.length(); i += 5) {
+            unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
+            if(rc.getLocation().isWithinDistanceSquared(unitLoc, 18)) return true;
         }
 
 
@@ -103,7 +108,8 @@ public class BabyMicro extends BaseRobot {
         for(int i = 0; i < EnemyTracker.babyRats.keys.length() && Clock.getBytecodesLeft() >= Constants.MICRO_MIN_BYTECODE_REMAINING; i += 5) {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
             // We remove so that if there is one at that location it will be added
-            if(!rc.canSenseLocation(unitLoc)) {
+            if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, 18)) {
+                
                 rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
                 System.out.println("Ghost!");
                 {% for d in range(9) -%}
@@ -212,9 +218,12 @@ public class BabyMicro extends BaseRobot {
         return true;
     }
 
-    
-
-    
+    // Uses micro stuff to place trap
+    public static void dropRatTrap() throws GameActionException {
+        if (!rc.isActionReady() || EnemyTracker.nearestEnemyBaby == null)
+            return;
+        if (BabyVision.getBFSValue(unitLoc) >= {{ infty }}) return;
+    }
 
     static MapLocation unitLoc;
     static RobotInfo unit;
@@ -263,7 +272,7 @@ public class BabyMicro extends BaseRobot {
 
         void updateCat() {
             cats++;
-            if (CatManager.canCatSee(unit, loc)) inCatVision++;
+            if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared, unit.getDirection(), 180, true)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if (d < closestCatDist && d <= 20) closestCatDist = d;
             if (d <= 2) canAttackCat = true;
@@ -414,10 +423,10 @@ public class BabyMicro extends BaseRobot {
             if (canReach != M.canReach) return canReach ? true : false;
 
             if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-            if (canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
+            if (inCatVision == 0 && canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
 
             // This let's us move+turn to attack
-            if(canAttackCat && (alreadyFacingDir != alreadyFacingDir)) return alreadyFacingDir ? true : false;
+            //if(canAttackCat && inCatVision == 0 && (alreadyFacingDir != alreadyFacingDir)) return alreadyFacingDir ? true : false;
             
 
             if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;

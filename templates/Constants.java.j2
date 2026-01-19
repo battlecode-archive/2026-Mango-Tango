@@ -29,4 +29,5 @@ public class Constants {
     public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields
 
     public static final int CAT_BFS_PENALTY = 1;
+    public static final boolean BAIT_CAT = false;
 }

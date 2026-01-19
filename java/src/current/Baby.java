@@ -560,7 +560,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static void tryBaitCat() throws GameActionException {
-        if (CatManager.nearestCat == null) return;
+        if (!Constants.BAIT_CAT || CatManager.nearestCat == null) return;
 
         MapLocation cat = CatManager.nearestCat.getLocation();
         MapLocation me = rc.getLocation();

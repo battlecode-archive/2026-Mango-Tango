@@ -13,7 +13,9 @@ public class KingMicro extends BaseRobot {
         if(CatManager.nearestCatPart != null && rc.getLocation().distanceSquaredTo(CatManager.nearestCatPart) <= UnitType.RAT_KING.visionConeRadiusSquared) return true;
 
         // if enemy baby can move+attack
-        if(EnemyTracker.nearestEnemyBaby != null && Utils.getNearestKingPart(rc.getLocation(), EnemyTracker.nearestEnemyBaby).distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= 8) return true;
+        //if(EnemyTracker.nearestEnemyBaby != null && Utils.getNearestKingPart(rc.getLocation(), EnemyTracker.nearestEnemyBaby).distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= 8) return true;
+
+        if (EnemyTracker.nearestEnemyBaby != null && rc.canSenseLocation(EnemyTracker.nearestEnemyBaby)) return true;
 
         return false;
     }
