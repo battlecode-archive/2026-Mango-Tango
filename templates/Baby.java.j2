@@ -189,11 +189,8 @@ public class Baby extends BaseRobot {
         }
         {% else %}
         // Nothing in the line of sight
-        if ({{ loc }}.distanceSquaredTo(nearestRatKing) < distToKing) {
-            score = {{ depth + 500 }}; 
-        } else {
-            score = {{ depth + 400 }}; 
-        }
+        score = {{ depth + 400 }}; 
+        
         {% endif%}
         {% endmacro%}
 
@@ -202,6 +199,11 @@ public class Baby extends BaseRobot {
         MapLocation {{ loc }} = rc.getLocation().add({{ dir }});
         if(rc.canSenseLocation({{ loc }}) && rc.senseMapInfo({{ loc }}).isPassable() && !rc.canSenseRobotAtLocation({{ loc }})) {
             {{ recurseEval(dir, loc, 0) }}
+
+            if (distToKing < 100 && {{ loc }}.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
+                score += 100;
+            } 
+
             if(score < bestScore) {
                 {% if turn %}
                 bestScore = score + 4; 

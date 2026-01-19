@@ -178,17 +178,17 @@ public class BabyMicro extends BaseRobot {
             Direction bestTurn = null;
 
             
+            // Offensive ratnap
+            if(bestTurn == null && bestMicro.canRatNap && bestMicro.alreadyFacingDir) {
+                if(bestMicro.secondClosestBabyDir != null) bestTurn = bestMicro.secondClosestBabyDir;
+            } 
             // Defensive against ratnap
-            if(bestMicro.canGetRatNapped > 0) {
+            if(bestTurn == null && bestMicro.canGetRatNapped > 0) {
                 if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
                 else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
                 
             }
             
-            // Offensive ratnap
-            if(bestTurn == null && bestMicro.canRatNap && bestMicro.alreadyFacingDir) {
-                if(bestMicro.secondClosestBabyDir != null) bestTurn = bestMicro.secondClosestBabyDir;
-            } 
             
             // Offensive attack
             if(bestTurn == null && bestMicro.canAttack > 0 && bestMicro.alreadyFacingDir) {
@@ -212,6 +212,10 @@ public class BabyMicro extends BaseRobot {
                 rc.turn(bestTurn);
             } else {
                 System.out.println("No turn dir!");
+            }
+        } else {
+            if (aggressive && bestMicro.closestBabyDir != null && bestMicro.closestBabyDist >= 2) { // Remove dirt in stale positions
+                if(rc.canRemoveDirt(rc.getLocation().add(bestMicro.closestBabyDir))) rc.removeDirt(rc.getLocation().add(bestMicro.closestBabyDir));
             }
         }
 
@@ -422,19 +426,12 @@ public class BabyMicro extends BaseRobot {
         boolean isBetterThan(MicroInfo M) {
             if (canReach != M.canReach) return canReach ? true : false;
 
-            if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-            if (inCatVision == 0 && canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
-
-            // This let's us move+turn to attack
-            //if(canAttackCat && inCatVision == 0 && (alreadyFacingDir != alreadyFacingDir)) return alreadyFacingDir ? true : false;
+            // Prefer outside of catVision
             
-
-            if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
-            if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
-            //if (inCatVision == 0 &&  closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
 
             // If our health is better than target then we should be agressive
             if(aggressive && (closestBabyHealth <= rc.getHealth() || inBabiesVision == 0)) {
+
                 if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                 
                 if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
@@ -446,7 +443,13 @@ public class BabyMicro extends BaseRobot {
                 if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
                 if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+
                 if (canAttack != M.canAttack) return canAttack > M.canAttack;
+
+                if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                if (inCatVision == 0 && canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
+                if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+                if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                 return closestBabyDist <= M.closestBabyDist;
             } else {
@@ -460,6 +463,9 @@ public class BabyMicro extends BaseRobot {
 
                 //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                 if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
+
+                if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                 return closestBabyDist >= M.closestBabyDist;
             }

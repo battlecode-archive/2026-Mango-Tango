@@ -255,11 +255,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 
         
         // Nothing in the line of sight
-        if (throwForward.distanceSquaredTo(nearestRatKing) < distToKing) {
-            score = 503; 
-        } else {
-            score = 403; 
-        }
+        score = 403; 
+        
         
         
             }
@@ -280,6 +277,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
         
         
+
+            if (distToKing < 100 && throwForward.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
+                score += 100;
+            } 
+
             if(score < bestScore) {
                 
                 bestScore = score;
@@ -348,11 +350,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 
         
         // Nothing in the line of sight
-        if (throwLeft.distanceSquaredTo(nearestRatKing) < distToKing) {
-            score = 503; 
-        } else {
-            score = 403; 
-        }
+        score = 403; 
+        
         
         
             }
@@ -373,6 +372,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
         
         
+
+            if (distToKing < 100 && throwLeft.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
+                score += 100;
+            } 
+
             if(score < bestScore) {
                 
                 bestScore = score + 4; 
@@ -440,11 +444,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 
         
         // Nothing in the line of sight
-        if (throwRight.distanceSquaredTo(nearestRatKing) < distToKing) {
-            score = 503; 
-        } else {
-            score = 403; 
-        }
+        score = 403; 
+        
         
         
             }
@@ -465,6 +466,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
         
         
+
+            if (distToKing < 100 && throwRight.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
+                score += 100;
+            } 
+
             if(score < bestScore) {
                 
                 bestScore = score + 4; 
