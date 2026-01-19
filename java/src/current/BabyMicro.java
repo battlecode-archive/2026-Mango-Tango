@@ -138,8 +138,8 @@ public class BabyMicro extends BaseRobot {
             // We remove so that if there is one at that location it will be added
             if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, 18)) {
                 
-                rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
-                System.out.println("Ghost!");
+                //rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
+                //System.out.println("Ghost!");
                 microInfos[0].updateGhostEnemyBaby();
                 microInfos[1].updateGhostEnemyBaby();
                 microInfos[2].updateGhostEnemyBaby();
