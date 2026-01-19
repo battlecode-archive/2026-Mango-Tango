@@ -32,14 +32,15 @@ Then we obviously shouldn't do this.
 
 Transfer cheese to baby rats that are closer to target
 
-If we can not see an enemy and we got lost health, we know there is an enemy behind. But they would ratnap us instead of attack
+If we can not see an enemy and we got lost health, we know there is an enemy behind. They would likely be carrying something as otherwise they would ratnap us. 
+I believe a good way to respond is to move forward and look behind. This way we are guaranteed to see the enemy. 
+There is also a possibility there was a rat thrown at us, but we could kinda detect this based on the damage. However, there shouldn't be any point in computing that.
 
 **King Ideas**
 On ZeroDay the king is stuck in a box and we need to make sure the king is not blocking too many rats.
 
 Sponsor king attacks on baby rats
-King needs to be able to break dirt for path finding
-We can transfer cheese through walls. On maps like pop the cork this is super useful
+We can transfer cheese through walls. On maps like PopTheCork this is super useful
 
 **Macro Ideas**
 If a rat brings a large amount of cheese from a mine, then this mine might be worth visiting

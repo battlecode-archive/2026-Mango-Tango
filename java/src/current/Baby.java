@@ -30,7 +30,7 @@ public class Baby extends BaseRobot {
 
             initTurn();
             startTurn();
-
+            //if(roundNum > 100) rc.resign();
             //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
             //System.out.println((int)'~');
             //rc.resign();
@@ -200,19 +200,23 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         Direction forward = rc.getDirection();
         
         MapLocation throwForward = rc.getLocation().add(forward);
+        //if(rc.onTheMap(throwForward)) rc.setIndicatorLine(rc.getLocation(), throwForward, 0, score, 0);
         if(rc.canSenseLocation(throwForward) && rc.senseMapInfo(throwForward).isPassable() && !rc.canSenseRobotAtLocation(throwForward)) {
             
          
         throwForward = throwForward.add(forward);
         if(rc.canSenseLocation(throwForward)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
-                score = 0;
-            } else if(rc.canSenseRobotAtLocation(throwForward)) {
+            if(rc.canSenseRobotAtLocation(throwForward)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwForward);
-                if (r.getTeam() == opponent) {
-                    score = 100;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 0;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 100;
+                        
+                    } else {
+                        
+                        score = 0;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwForward).isPassable()) {
                 score = 200;
@@ -222,14 +226,17 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwForward = throwForward.add(forward);
         if(rc.canSenseLocation(throwForward)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
-                score = 1;
-            } else if(rc.canSenseRobotAtLocation(throwForward)) {
+            if(rc.canSenseRobotAtLocation(throwForward)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwForward);
-                if (r.getTeam() == opponent) {
-                    score = 101;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 1;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 101;
+                        
+                    } else {
+                        
+                        score = 1;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwForward).isPassable()) {
                 score = 201;
@@ -239,14 +246,17 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwForward = throwForward.add(forward);
         if(rc.canSenseLocation(throwForward)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwForward, 2)) {
-                score = 2;
-            } else if(rc.canSenseRobotAtLocation(throwForward)) {
+            if(rc.canSenseRobotAtLocation(throwForward)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwForward);
-                if (r.getTeam() == opponent) {
-                    score = 102;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 2;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 402; // If enemy rat is far away it is very likely that we miss.
+                        
+                    } else {
+                        
+                        score = 2;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwForward).isPassable()) {
                 score = 202;
@@ -280,10 +290,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
             if (distToKing < 100 && throwForward.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
                 score += 100;
-            } 
+            }
+
+            
+            score = score;
+            
 
             if(score < bestScore) {
-                
                 bestScore = score;
                 
                 bestDir = forward;
@@ -295,19 +308,23 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             Direction left = forward.rotateLeft();
             
         MapLocation throwLeft = rc.getLocation().add(left);
+        //if(rc.onTheMap(throwLeft)) rc.setIndicatorLine(rc.getLocation(), throwLeft, 0, score, 0);
         if(rc.canSenseLocation(throwLeft) && rc.senseMapInfo(throwLeft).isPassable() && !rc.canSenseRobotAtLocation(throwLeft)) {
             
          
         throwLeft = throwLeft.add(left);
         if(rc.canSenseLocation(throwLeft)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
-                score = 0;
-            } else if(rc.canSenseRobotAtLocation(throwLeft)) {
+            if(rc.canSenseRobotAtLocation(throwLeft)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwLeft);
-                if (r.getTeam() == opponent) {
-                    score = 100;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 0;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 100;
+                        
+                    } else {
+                        
+                        score = 0;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
                 score = 200;
@@ -317,14 +334,17 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwLeft = throwLeft.add(left);
         if(rc.canSenseLocation(throwLeft)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
-                score = 1;
-            } else if(rc.canSenseRobotAtLocation(throwLeft)) {
+            if(rc.canSenseRobotAtLocation(throwLeft)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwLeft);
-                if (r.getTeam() == opponent) {
-                    score = 101;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 1;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 101;
+                        
+                    } else {
+                        
+                        score = 1;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
                 score = 201;
@@ -334,14 +354,17 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwLeft = throwLeft.add(left);
         if(rc.canSenseLocation(throwLeft)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwLeft, 2)) {
-                score = 2;
-            } else if(rc.canSenseRobotAtLocation(throwLeft)) {
+            if(rc.canSenseRobotAtLocation(throwLeft)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwLeft);
-                if (r.getTeam() == opponent) {
-                    score = 102;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 2;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 402; // If enemy rat is far away it is very likely that we miss.
+                        
+                    } else {
+                        
+                        score = 2;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
                 score = 202;
@@ -375,11 +398,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
             if (distToKing < 100 && throwLeft.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
                 score += 100;
-            } 
+            }
+
+            
+            score = score + 4; 
+            
 
             if(score < bestScore) {
-                
-                bestScore = score + 4; 
+                bestScore = score;
                 
                 bestDir = left;
             }
@@ -389,19 +415,23 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             Direction right = forward.rotateRight();
             
         MapLocation throwRight = rc.getLocation().add(right);
+        //if(rc.onTheMap(throwRight)) rc.setIndicatorLine(rc.getLocation(), throwRight, 0, score, 0);
         if(rc.canSenseLocation(throwRight) && rc.senseMapInfo(throwRight).isPassable() && !rc.canSenseRobotAtLocation(throwRight)) {
             
          
         throwRight = throwRight.add(right);
         if(rc.canSenseLocation(throwRight)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
-                score = 0;
-            } else if(rc.canSenseRobotAtLocation(throwRight)) {
+            if(rc.canSenseRobotAtLocation(throwRight)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwRight);
-                if (r.getTeam() == opponent) {
-                    score = 100;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 0;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 100;
+                        
+                    } else {
+                        
+                        score = 0;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwRight).isPassable()) {
                 score = 200;
@@ -411,14 +441,17 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwRight = throwRight.add(right);
         if(rc.canSenseLocation(throwRight)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
-                score = 1;
-            } else if(rc.canSenseRobotAtLocation(throwRight)) {
+            if(rc.canSenseRobotAtLocation(throwRight)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwRight);
-                if (r.getTeam() == opponent) {
-                    score = 101;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 1;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 101;
+                        
+                    } else {
+                        
+                        score = 1;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwRight).isPassable()) {
                 score = 201;
@@ -428,14 +461,17 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          
         throwRight = throwRight.add(right);
         if(rc.canSenseLocation(throwRight)) {
-            if(EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(throwRight, 2)) {
-                score = 2;
-            } else if(rc.canSenseRobotAtLocation(throwRight)) {
+            if(rc.canSenseRobotAtLocation(throwRight)) {
                 RobotInfo r = rc.senseRobotAtLocation(throwRight);
-                if (r.getTeam() == opponent) {
-                    score = 102;
-                } else if(r.getTeam() == Team.NEUTRAL) {
-                    score = 2;
+                if(r.getTeam() != team) {
+                    if(r.getType() == UnitType.BABY_RAT) {
+                        
+                        score = 402; // If enemy rat is far away it is very likely that we miss.
+                        
+                    } else {
+                        
+                        score = 2;
+                    }
                 }
             } else if(!rc.senseMapInfo(throwRight).isPassable()) {
                 score = 202;
@@ -469,11 +505,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
             if (distToKing < 100 && throwRight.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
                 score += 100;
-            } 
+            }
+
+            
+            score = score + 4; 
+            
 
             if(score < bestScore) {
-                
-                bestScore = score + 4; 
+                bestScore = score;
                 
                 bestDir = right;
             }
@@ -484,6 +523,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         if (bestDir != null) {
             if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 400) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
+                if(rc.onTheMap(rc.getLocation().add(bestDir).add(bestDir))) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir).add(bestDir), 0, score, 0);
                 rc.throwRat();
                 
                 Debug.addIndicatorString("throw=" + bestScore);

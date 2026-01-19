@@ -112,10 +112,22 @@ public class BaseRobot {
             int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
             if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt <= Constants.ONE_SHOT_THRESHOLD_SQRT) {
                 rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
-            } else {
+            } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
                 int healthDiff = bestEnemy.getHealth() - rc.getHealth();
-                if(healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) System.out.println("special attack");
-                rc.attack(loc, (Globals.spendableCheese > Constants.CHEESE_BUFFER && healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+                if (healthDiff >= 10) { // Defensive
+                    System.out.println("defensive attack");
+                    int extraDmg = healthDiff - 10;
+                    if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
+                        rc.attack(loc, (extraDmg-1)*(extraDmg-1)+1);
+                    } else { // Too expensive to match health
+                        rc.attack(loc); // TODO: perhaps place traps
+                    }
+                } else { // Offensive attack
+                    System.out.println("offense attack");
+                    rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+                }
+            } else {
+                rc.attack(loc);
             }
         }
     }
