@@ -3,7 +3,11 @@ Squeak locations can be optimized to 7 bits by taking sender loc and relative co
 
 **Exploration**
 Cycle through known cheesemines
+Perhaps we should do this when we are low on cheese. We don't want to otherwise
+as we will miss a bunch of map coverage which is important for finding new mines 
+and better king defense.
 
+**
 
 **Vision**
 It is obvious where the cat waypoints are and cats follow this much more strictly now.
@@ -17,6 +21,10 @@ Test if attacking rats are better than placing traps with King. Maybe a combo wo
 If enemies > x, then activate traps?
 
 **Micro**
+If low on cheese, play more defensive against cat
+
+In tight spaces, we can not get flanked so dist=1 does not mean we getting napped.
+
 If a throw kills a rat then prioritize that throw.
 
 If we can kill a fellow rat by attack, we should prioritize over ratnap
@@ -37,6 +45,9 @@ There is also a possibility there was a rat thrown at us, but we could kinda det
 
 **King Ideas**
 On ZeroDay the king is stuck in a box and we need to make sure the king is not blocking too many rats.
+We might be able to detect holes with something simple such as if dirtcount >= infty and passable. So perhaps in canMoveNow()
+we add a check if the new adjacent tiles have holes and if they do we return false.
+
 
 Sponsor king attacks on baby rats
 We can transfer cheese through walls. On maps like PopTheCork this is super useful

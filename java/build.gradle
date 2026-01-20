@@ -1,5 +1,10 @@
 //////// General configuration ////////
 
+
+if (project.hasProperty("customBuildDir")) {
+    buildDir = file(project.property("customBuildDir"))
+}
+
 apply plugin: 'java'
 apply plugin: 'scala'
 
