@@ -186,12 +186,10 @@ public class BaseRobot {
 
         int bestDist = 9999;
         cheeseCount = 0;
-        if(!(nearestCheeseLoc != null 
-            && rc.canSenseLocation(nearestCheeseLoc))) {
+        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc) && rc.senseMapInfo(nearestCheeseLoc).getCheeseAmount() == 0) {
             nearestCheeseLoc = null;
-        } else {
-
         }
+
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
             MapLocation loc = info.getMapLocation();

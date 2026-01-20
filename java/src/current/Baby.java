@@ -765,10 +765,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 && (!rc.canSenseLocation(upgradeLoc) || rc.canSenseRobotAtLocation(upgradeLoc))) {
                 return null;
             }
+            Debug.addIndicatorString("Upgrading ");
             return upgradeLoc;
         }
 
-        if (nearestCheeseLoc != null) return nearestCheeseLoc;
+        if (nearestCheeseLoc != null) {
+            Debug.addIndicatorString("Cheesing ");
+            return nearestCheeseLoc;
+        }
 
         
         // TODO: maybe some hysteresis 
