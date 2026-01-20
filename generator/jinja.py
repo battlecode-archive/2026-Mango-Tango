@@ -484,6 +484,7 @@ def main():
 
     print(args.input)
     print(args.output)
+
     env = Environment(loader=FileSystemLoader(searchpath='./'))
     env.add_extension(DebugExtension)
 

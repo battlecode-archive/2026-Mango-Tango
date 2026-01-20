@@ -23,6 +23,9 @@ OUTPUTS := $(patsubst $(TEMPLATE_DIR)/%.java.j2, $(OUTPUT_DIR)/%.java, $(TEMPLAT
 # DEPS includes the Python script and all helper files
 DEPS := $(JINJA_SCRIPT)
 
+# File that stores seed and mode, used for regenerating if seed or mode changes
+STAMP_FILE := .stamp_seed_$(SEED)_mode_$(MODE)
+
 # Location for battlecode sources
 BATTLECODE_SOURCES_DIR := sources/
 
@@ -39,7 +42,7 @@ prod: MODE := True
 prod: $(OUTPUTS)
 
 # Rule to generate .java files
-$(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS)
+$(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS) $(STAMP_FILE)
 	mkdir -p $(OUTPUT_DIR)
 	rm -f $@
 	uv run $(JINJA_SCRIPT) --input $< --output $@ --prod $(MODE) --seed $(SEED)
@@ -49,6 +52,8 @@ MAP_FILE ?= maps.txt
 # local or modal
 TEST_MODE ?= local
 
+$(STAMP_FILE):
+	touch $(STAMP_FILE)
 
 # Run modal resources
 test: all
@@ -74,3 +79,4 @@ update:
 	
 clean:
 	rm -rf $(OUTPUT_DIR)
+	rm -f .stamp_*
