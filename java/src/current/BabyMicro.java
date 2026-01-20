@@ -12,11 +12,12 @@ public class BabyMicro extends BaseRobot {
     private static final int STATE_CARRYING = 3;
 
     private static int state;
+    private static boolean shouldStrafe = false;
 
     static MicroInfo[] microInfos;
 
     private static boolean shouldMicro() throws GameActionException {
-        if (!(rc.isActionReady() || rc.isMovementReady())) return false;
+        if (!(rc.isActionReady() || rc.isMovementReady() || rc.canTurn())) return false;
         // TODO: This should maybe not be here
         //if (rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
         // If any enemy is within attacking range
@@ -30,7 +31,7 @@ public class BabyMicro extends BaseRobot {
                 return true;
             }
             int d = rc.getLocation().distanceSquaredTo(loc);
-            if(d > 0 && d <= 18) {
+            if(d > 0) {
                 //Debug.addIndicatorString("EnemyMicro ");
                 return true;
             }
@@ -38,7 +39,7 @@ public class BabyMicro extends BaseRobot {
 
         for(int i = 0; i < EnemyTracker.babyRats.keys.length(); i += 5) {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
-            if(rc.getLocation().isWithinDistanceSquared(unitLoc, 18) && BabyVision.getBFSValue(unitLoc) < 1000000) return true;
+            if(rc.getLocation().isWithinDistanceSquared(unitLoc, rc.getType().visionConeRadiusSquared) && BabyVision.getBFSValue(unitLoc) < 1000000) return true;
         }
 
 
@@ -137,7 +138,7 @@ public class BabyMicro extends BaseRobot {
         for(int i = 0; i < EnemyTracker.babyRats.keys.length() && Clock.getBytecodesLeft() >= Constants.MICRO_MIN_BYTECODE_REMAINING; i += 5) {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
             // We remove so that if there is one at that location it will be added
-            if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, 18) && BabyVision.getBFSValue(unitLoc) < 1000000) {
+            if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, rc.getType().visionConeRadiusSquared) && BabyVision.getBFSValue(unitLoc) < 1000000) {
                 rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
                 //System.out.println("Ghost!");
                 microInfos[0].updateGhostEnemyBaby();
@@ -171,6 +172,9 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
+        // Determines if we will be able to move the turn after strafing
+        shouldStrafe = (rc.getMovementCooldownTurns() + GameConstants.MOVE_STRAFE_COOLDOWN + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)) < 20;
+        
         if(rc.getCarrying() != null) {
             if(rc.getCarrying().getTeam() == team) {
                 System.out.println("Carrying teammate during micro!!!!!!!!!!!!!!");
@@ -178,7 +182,7 @@ public class BabyMicro extends BaseRobot {
             Debug.addIndicatorString("CarryMicro");
             state = STATE_CARRYING;
         } else if(rc.isActionReady() && (rc.getHealth() > 13 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
-                && 10*(1.0 + (double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20) {
+                && shouldStrafe) {
             state = STATE_OFFENSIVE;
             Debug.addIndicatorString("OffenseMicro ");
         } else {
@@ -203,7 +207,12 @@ public class BabyMicro extends BaseRobot {
 
         if (bestMicro.needDig) {
             if(rc.canRemoveDirt(bestMicro.loc)) {
-                System.out.println("Digging!");
+                // Cheese strats: if opponents king is stuck we don't dig it out.
+                if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(bestMicro.loc, 8)) {
+                    System.out.println("Enemy king stuck, don't dig out!!");
+                    return false;
+                }
+                if(EnemyTracker.nearestEnemyKing != null) System.out.println("Digging!," + EnemyTracker.nearestEnemyKing.distanceSquaredTo(bestMicro.loc) + "," + EnemyTracker.roundLastSeenEnemyBaby);
                 rc.removeDirt(bestMicro.loc);
                 bestMicro = microInfos[8];
                 microInfos[0].resetAfterDig();
@@ -231,7 +240,9 @@ public class BabyMicro extends BaseRobot {
             if (!bestMicro.canRatNap && !(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady())) {
                 Baby.attackEnemyKing();
                 tryAttackEnemy();
+                tryPlaceCatTrap();
                 CatManager.tryAttackKitty();
+                tryDropTrap();
             }
 
             if(state == STATE_CARRYING && bestMicro.throwAt != null && bestMicro.closestBabyDist <= 2) {
@@ -270,7 +281,6 @@ public class BabyMicro extends BaseRobot {
             if(bestTurn == null && bestMicro.canGetRatNapped > 0) {
                 if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
                 else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
-                tryPlaceRatTrap();
             }
             
             
@@ -299,20 +309,37 @@ public class BabyMicro extends BaseRobot {
             if(bestTurn != null && bestTurn != Direction.CENTER) {
                 rc.turn(bestTurn);
             }
-        } else {
-            if (state == STATE_OFFENSIVE && bestMicro.closestBabyDir != null && bestMicro.closestBabyDist >= 2) { // Remove dirt in stale positions
-                if(rc.canRemoveDirt(rc.getLocation().add(bestMicro.closestBabyDir))) rc.removeDirt(rc.getLocation().add(bestMicro.closestBabyDir));
+
+            if(bestMicro.babiesInAttackRange >= 1 || bestMicro.canAttackRatKing) {
+                tryDropTrap();
             }
+
         }
 
         return true;
     }
 
     // Uses micro stuff to place trap
-    public static void dropRatTrap() throws GameActionException {
-        if (!rc.isActionReady() || EnemyTracker.nearestEnemyBaby == null)
-            return;
+    public static void tryDropTrap() throws GameActionException {
+        if (!rc.isActionReady() || EnemyTracker.nearestEnemyBaby == null || !Constants.USE_TRAPS) return;
         if (BabyVision.getBFSValue(unitLoc) >= 1000000) return;
+
+        MapLocation target = EnemyTracker.nearestEnemyBaby;
+        if (EnemyTracker.nearestEnemyKingPart != null) target = EnemyTracker.nearestEnemyKingPart;
+
+        Direction dir = rc.getLocation().directionTo(target);
+        MapLocation loc = rc.getLocation().add(dir);
+        if (loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
+            rc.placeRatTrap(loc);
+        }
+        loc = rc.getLocation().add(dir.rotateLeft());
+        if (loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
+            rc.placeRatTrap(loc);
+        }
+        loc = rc.getLocation().add(dir.rotateRight());
+        if (loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
+            rc.placeRatTrap(loc);
+        }
     }
 
     static MapLocation unitLoc;
@@ -325,6 +352,7 @@ public class BabyMicro extends BaseRobot {
 
         int inBabiesVision = 0;
         int canAttack = 0;
+        int urgentAttack = 0; // Enemies we need to attack to not get rat napped
         int babiesInAttackRange = 0; // How many babies can attack us
         int canBeAttackedNext = 0;
 
@@ -337,6 +365,7 @@ public class BabyMicro extends BaseRobot {
         int enemyInOurVision = 0;
         boolean needStrafe = false; // True if we can not see the enemy unless we strafe
         Direction throwAt = null;
+        int escapeMask = 0xFF;
 
         int canGetRatNapped = 0; // This is if we can not prevent a ratnap
 
@@ -477,15 +506,97 @@ public class BabyMicro extends BaseRobot {
 
             if (dist <= 8) {
                 canBeAttackedNext++;
+
+                // Masks the forced directions to avoid ratnapping
+                int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
+                if (dist == 5) { // Special case at d=5 where we have a second forced direction
+                    switch(unitLoc.x - loc.x) {
+                        
+                        case -2:
+                        switch(unitLoc.y - loc.y) {
+                        
+                            
+                            
+                            case -1:
+                            dirMask |= 1 << Direction.WEST.ordinal();
+                            break;
+                            
+                            case 1:
+                            dirMask |= 1 << Direction.WEST.ordinal();
+                            break;
+                            
+                        }
+                        break;
+                        
+                        case -1:
+                        switch(unitLoc.y - loc.y) {
+                        
+                            
+                            case -2:
+                            dirMask |= 1 << Direction.SOUTH.ordinal();
+                            break;
+                            
+                            
+                            
+                            case 2:
+                            dirMask |= 1 << Direction.NORTH.ordinal();
+                            break;
+                        }
+                        break;
+                        
+                        case 1:
+                        switch(unitLoc.y - loc.y) {
+                        
+                            
+                            case -2:
+                            dirMask |= 1 << Direction.SOUTH.ordinal();
+                            break;
+                            
+                            
+                            
+                            case 2:
+                            dirMask |= 1 << Direction.NORTH.ordinal();
+                            break;
+                        }
+                        break;
+                        
+                        case 2:
+                        switch(unitLoc.y - loc.y) {
+                        
+                            
+                            
+                            case -1:
+                            dirMask |= 1 << Direction.EAST.ordinal();
+                            break;
+                            
+                            case 1:
+                            dirMask |= 1 << Direction.EAST.ordinal();
+                            break;
+                            
+                        }
+                        break;
+                        
+                    }
+                }
+
+                
+
                 // A rat can always flank and ratnap at distance 1
                 // oxo
                 // xRx
                 // oxo
 
+                
+                int healthDiff = unit.getHealth() - rc.getHealth();
+
                 // This guarantees that we can get ratnapped
-                boolean gettingNapped = false;
-                if(unit.getCarryingRobot() == null && (rc.getHealth() < unit.getHealth() || dist == 1)) {
-                    gettingNapped = true;
+                boolean gettingNappedByHealth = false;
+                if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
+                    gettingNappedByHealth = true;
+                }
+
+                if (unit.getCarryingRobot() == null && dist == 1) {
+                    dirMask = 0; 
                 }
 
                 // We moved somewhere the enemy can not see us
@@ -497,7 +608,7 @@ public class BabyMicro extends BaseRobot {
 
                 if (dist <= 2) {
                     // There is no turning loc that can save us from two near enemies from ratnapping us
-                    if(++babiesInAttackRange >= 2) gettingNapped = true; 
+                    if(++babiesInAttackRange >= 2) gettingNappedByHealth = true; 
 
                     if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
                         needStrafe = true;
@@ -507,13 +618,23 @@ public class BabyMicro extends BaseRobot {
                         canAttack++;
                         // TODO: can kill
 
-                        if((rc.getHealth() > unit.getHealth() || !canSeeUs)) {
+
+                        if((healthDiff < 0 || !canSeeUs)) {
                             canRatNap = true;
-                            gettingNapped = false; // If we can ratnap first then they can not ratnap us
+                            gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                            dirMask = 0xFF;
+                        } else if (dist == 2 
+                                    && healthDiff > 0 
+                                    && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+                            if(++urgentAttack <= 1) {
+                                gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                dirMask = 0xFF;
+                            }
                         }
                     }
                 }
-                if(gettingNapped) canGetRatNapped++;
+                escapeMask &= dirMask;
+                if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
             }
 
             //if(Utils.inCenterBabyVision(loc, dir == Direction.CENTER ? rc.getDirection() : dir, unitLoc)) {
@@ -540,6 +661,7 @@ public class BabyMicro extends BaseRobot {
 
             // Only dig while offensive
             if (state != STATE_OFFENSIVE && needDig != M.needDig) return !needDig;
+            if (needStrafe && !shouldStrafe) return false;
 
             // If our health is better than target then we should be agressive
             switch(state) {

@@ -58,7 +58,11 @@ Debug.addBytecodeMeasure(" Attack ");
 Debug.addBytecodeMeasure(" Micro ");
 
 
-            
+            /*for(Direction dir : Direction.allDirections()) {
+                System.out.println(dir.ordinal + dir.toString());
+            }
+            rc.resign();
+            */
 
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
@@ -67,7 +71,7 @@ Debug.addBytecodeMeasure(" Micro ");
                 
                 attackEnemyKing();
                 tryAttackEnemy();
-                tryPlaceRatTrap();
+                //tryPlaceRatTrap();
                 pickUpCheese();
 
                 MapLocation newTarget = getTarget();
@@ -79,7 +83,7 @@ Debug.addBytecodeMeasure(" Micro ");
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            tryPlaceRatTrap(); // These traps give about 65% winrate
+            //ryPlaceRatTrap(); // These traps give about 65% winrate
             
 
             CatManager.tryAttackKitty();
@@ -753,9 +757,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             
         }
 
-        if (EnemyTracker.nearestEnemyKing != null) return EnemyTracker.nearestEnemyKing;
+         // Part of cheese strat
+        if (EnemyTracker.nearestEnemyKing != null && !(roundNum >= 200 && EnemyTracker.roundLastSeenEnemyBaby == 0)) return EnemyTracker.nearestEnemyKing;
+        
         if (Globals.allowedToUpgrade && upgradeLoc != null) {
-            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2)) return null;
+            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) 
+                && (!rc.canSenseLocation(upgradeLoc) || rc.canSenseRobotAtLocation(upgradeLoc))) {
+                return null;
+            }
             return upgradeLoc;
         }
 

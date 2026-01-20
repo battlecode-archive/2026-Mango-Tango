@@ -25,6 +25,10 @@ Test if attacking rats are better than placing traps with King. Maybe a combo wo
 If enemies > x, then activate traps?
 
 **Micro**
+We need a good condition for detecting if we can get ratnapped given that they have same health
+If there is an en
+
+
 If low on cheese, play more defensive against cat
 
 In tight spaces, we can not get flanked so dist=1 does not mean we are getting napped.

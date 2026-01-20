@@ -135,12 +135,13 @@ public class BaseRobot {
     }
 
     public static void tryPlaceRatTrap() throws GameActionException {
-        if (!rc.isActionReady()) return;
+        if (!rc.isActionReady() || Globals.spendableCheese <= TrapType.RAT_TRAP.buildCost) return;
 
-        if(rc.getType() == UnitType.BABY_RAT && rc.getRawCheese() <= TrapType.RAT_TRAP.buildCost*2) return;
-
+        if (rc.getType() == UnitType.BABY_RAT 
+            && !(enemies.length >= 3 || rc.getRawCheese() > TrapType.RAT_TRAP.buildCost*2)) return;
         // If we are king and outnumbered, we use the reserve
-        if(Globals.spendableCheese < TrapType.RAT_TRAP.buildCost && !(rc.getType() == UnitType.RAT_KING && allies.length  < enemies.length && rc.getAllCheese() > TrapType.RAT_TRAP.buildCost)) return;
+        if(rc.getType() == UnitType.RAT_KING && Globals.spendableCheese <= TrapType.RAT_TRAP.buildCost 
+            && !(allies.length  < enemies.length)) return;
         
 
         // TODO: We want to go for the most dense enemy locs

@@ -363,7 +363,14 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 rc.turn(dir);
             }
         }
-        if(rc.canRemoveDirt(loc)) rc.removeDirt(loc); https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
+        if(rc.canRemoveDirt(loc)) {
+            // Cheese strats: if opponents king is stuck we don't dig it out.
+            if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(loc, 8)) {
+                System.out.println("Enemy king stuck, don't dig out!!");
+                return;
+            }
+            rc.removeDirt(loc); // https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
+        }
         rc.move(dir);
         {% else %}
         if(Constants.RAT_KING_ESCORT && !safeForKing(dir)) {

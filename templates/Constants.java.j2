@@ -10,7 +10,9 @@ public class Constants {
     public static final int NUKE_KING_ALIVE_ROUND = 100; // Number of rounds of being alive before allowing suicide
     public static final int UPGRADE_ROUND_EXPIRATION = 9;
 
+    public static final boolean USE_TRAPS = true;
     public static final int PLACE_TRAP_DISTANCE_SQ = 8;
+    public static final int BABY_BUILD_TRAP_DIST = 2;
 
     public static final double EMA_ALPHA = 0.05;
     public static final double CHEESE_PENALTY_MULTIPLIER = 10.0;
