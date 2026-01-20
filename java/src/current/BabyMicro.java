@@ -137,8 +137,7 @@ public class BabyMicro extends BaseRobot {
         for(int i = 0; i < EnemyTracker.babyRats.keys.length() && Clock.getBytecodesLeft() >= Constants.MICRO_MIN_BYTECODE_REMAINING; i += 5) {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
             // We remove so that if there is one at that location it will be added
-            if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, 18)) {
-                
+            if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, 18) && BabyVision.getBFSValue(unitLoc) < 1000000) {
                 rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
                 //System.out.println("Ghost!");
                 microInfos[0].updateGhostEnemyBaby();
@@ -202,7 +201,30 @@ public class BabyMicro extends BaseRobot {
             Debug.addIndicatorString("GettingNapped");
         }
 
-        
+        if (bestMicro.needDig) {
+            if(rc.canRemoveDirt(bestMicro.loc)) {
+                System.out.println("Digging!");
+                rc.removeDirt(bestMicro.loc);
+                bestMicro = microInfos[8];
+                microInfos[0].resetAfterDig();
+                if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
+                microInfos[1].resetAfterDig();
+                if(microInfos[1].isBetterThan(bestMicro)) bestMicro = microInfos[1];
+                microInfos[2].resetAfterDig();
+                if(microInfos[2].isBetterThan(bestMicro)) bestMicro = microInfos[2];
+                microInfos[3].resetAfterDig();
+                if(microInfos[3].isBetterThan(bestMicro)) bestMicro = microInfos[3];
+                microInfos[4].resetAfterDig();
+                if(microInfos[4].isBetterThan(bestMicro)) bestMicro = microInfos[4];
+                microInfos[5].resetAfterDig();
+                if(microInfos[5].isBetterThan(bestMicro)) bestMicro = microInfos[5];
+                microInfos[6].resetAfterDig();
+                if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
+                microInfos[7].resetAfterDig();
+                if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
+                
+            }
+        }
 
         if (bestMicro.canReach) {
 
@@ -232,8 +254,6 @@ public class BabyMicro extends BaseRobot {
             if(bestMicro.dir != Direction.CENTER) {
                 if(rc.canMove(bestMicro.dir)) {
                     rc.move(bestMicro.dir);
-                } else if(rc.canRemoveDirt(bestMicro.loc)) { // Good location to go, but dirt blocking it. We remove it and don't move there yet because we have no action
-                    rc.removeDirt(bestMicro.loc);
                 }
             }
             Baby.tryRatNap(); // Possible that we can ratnap before we turn
@@ -320,20 +340,33 @@ public class BabyMicro extends BaseRobot {
 
         int canGetRatNapped = 0; // This is if we can not prevent a ratnap
 
+        boolean needDig = false;
         Direction dir;
         MapLocation loc;
-        boolean canReach = true;
+        boolean canReach = false;
         boolean alreadyFacingDir = false;
 
         MicroInfo(Direction dir) {
             this.dir = dir;
 
             loc = rc.getLocation().add(dir);
-            if (!rc.canMove(dir) && dir != Direction.CENTER) {
-                canReach = false;
+            if (rc.canMove(dir) || dir == Direction.CENTER) {
+                canReach = true;
+            } else if (rc.canRemoveDirt(loc)) {
+                canReach = true;
+                needDig = true;
             }
 
-            if(rc.getDirection() == dir || dir == Direction.CENTER) alreadyFacingDir = true;
+            if (rc.getDirection() == dir || dir == Direction.CENTER) alreadyFacingDir = true;
+        }
+
+        void resetAfterDig() {
+            canReach = dir == Direction.CENTER || rc.canMove(dir);
+            needDig = false;
+            canAttack = 0;
+            canAttackCat = false;
+            canAttackRatKing = false;
+            canRatNap = false;
         }
 
         void updateCat() {
@@ -396,7 +429,7 @@ public class BabyMicro extends BaseRobot {
                         needStrafe = true;
                     }
 
-                    if(rc.isActionReady()) {
+                    if(rc.isActionReady() && !needDig) {
                         //if((alreadyFacingDir || canSeeEnemy)) {
                         canAttack++;
                         //}
@@ -470,10 +503,9 @@ public class BabyMicro extends BaseRobot {
                         needStrafe = true;
                     }
 
-                    if(rc.isActionReady()) {
-                        //if((alreadyFacingDir || canSeeEnemy)) {
+                    if(rc.isActionReady() && !needDig) {
                         canAttack++;
-                        //}
+                        // TODO: can kill
 
                         if((rc.getHealth() > unit.getHealth() || !canSeeUs)) {
                             canRatNap = true;
@@ -506,8 +538,8 @@ public class BabyMicro extends BaseRobot {
         boolean isBetterThan(MicroInfo M) {
             if (canReach != M.canReach) return canReach ? true : false;
 
-            // Prefer outside of catVision
-            
+            // Only dig while offensive
+            if (state != STATE_OFFENSIVE && needDig != M.needDig) return !needDig;
 
             // If our health is better than target then we should be agressive
             switch(state) {

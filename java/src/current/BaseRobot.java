@@ -201,7 +201,9 @@ public class BaseRobot {
 
         int bestDist = 9999;
         cheeseCount = 0;
-        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc)) nearestCheeseLoc = null;
+        if(nearestCheeseLoc != null 
+            && rc.canSenseLocation(nearestCheeseLoc) 
+            && (rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(nearestCheeseLoc) < 1000000) : (BabyVision.getBFSValue(nearestCheeseLoc) < 1000000))) nearestCheeseLoc = null;
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
             int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());

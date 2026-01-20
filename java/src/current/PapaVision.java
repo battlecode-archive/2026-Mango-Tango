@@ -12189,7 +12189,6 @@ public class PapaVision extends BaseRobot {
     public static Direction getBFSDir(MapLocation target) throws GameActionException {        
         int dx = target.x - rc.getLocation().x;
         int dy = target.y - rc.getLocation().y;
-
         Direction bestDir = null;
         int val = 0;
         switch(dx) {
