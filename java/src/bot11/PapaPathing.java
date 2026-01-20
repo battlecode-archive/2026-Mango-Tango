@@ -572,7 +572,7 @@ public class PapaPathing extends BaseRobot {
             stuckCnt = 0;
             //visistedLocs.clear();
             //resetPathing(target);
-            Debug.debugStr.append("Stuck");
+            Debug.addIndicatorString("Stuck");
             return;
         }
 
@@ -592,10 +592,10 @@ public class PapaPathing extends BaseRobot {
             if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
-                Debug.debugStr.append("Bug");
+                Debug.addIndicatorString("Bug");
             } else {
                 greedy();
-                Debug.debugStr.append("Greedy");
+                Debug.addIndicatorString("Greedy");
             }
             appendCurrentPosition();
             
@@ -603,10 +603,10 @@ public class PapaPathing extends BaseRobot {
             if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
-                Debug.debugStr.append("Bug");
+                Debug.addIndicatorString("Bug");
             } else {
                 greedy();
-                Debug.debugStr.append("Greedy");
+                Debug.addIndicatorString("Greedy");
             }
             appendCurrentPosition();
             
@@ -614,10 +614,10 @@ public class PapaPathing extends BaseRobot {
             if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
-                Debug.debugStr.append("Bug");
+                Debug.addIndicatorString("Bug");
             } else {
                 greedy();
-                Debug.debugStr.append("Greedy");
+                Debug.addIndicatorString("Greedy");
             }
             appendCurrentPosition();
             
@@ -625,10 +625,10 @@ public class PapaPathing extends BaseRobot {
             if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
-                Debug.debugStr.append("Bug");
+                Debug.addIndicatorString("Bug");
             } else {
                 greedy();
-                Debug.debugStr.append("Greedy");
+                Debug.addIndicatorString("Greedy");
             }
             appendCurrentPosition();
             
@@ -636,10 +636,10 @@ public class PapaPathing extends BaseRobot {
             if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
             if (shouldBug) {
                 bug();
-                Debug.debugStr.append("Bug");
+                Debug.addIndicatorString("Bug");
             } else {
                 greedy();
-                Debug.debugStr.append("Greedy");
+                Debug.addIndicatorString("Greedy");
             }
             appendCurrentPosition();
             

@@ -38,7 +38,7 @@ public class BabyMicro extends BaseRobot {
 
         for(int i = 0; i < EnemyTracker.babyRats.keys.length(); i += 5) {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
-            if(rc.getLocation().isWithinDistanceSquared(unitLoc, 18)) return true;
+            if(rc.getLocation().isWithinDistanceSquared(unitLoc, 18) && BabyVision.getBFSValue(unitLoc) < 1000000) return true;
         }
 
 
@@ -553,6 +553,12 @@ public class BabyMicro extends BaseRobot {
                     if ((canAttack == 1) != (M.canAttack == 1)) return canAttack == 1;
                     if ((canAttack == 1 || canRatNap) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
+                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                    if (inCatVision == 0 && canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
+                    if (inCatVision == 0 && cats > 0 && canAttackCat && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                    if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+                    if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+
                     if (closestBabyDist <= 8 && inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
                     
                     //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
@@ -562,11 +568,6 @@ public class BabyMicro extends BaseRobot {
                     if (closestBabyDist != M.closestBabyDist) return closestBabyDist <= M.closestBabyDist;
 
 
-                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-                    if (inCatVision == 0 && canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
-                    if (inCatVision == 0 && cats > 0 && canAttackCat && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
-                    if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
-                    if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     return needStrafe ? false : true;
                 case STATE_DEFENSIVE:
@@ -574,6 +575,8 @@ public class BabyMicro extends BaseRobot {
                     
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                    if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
@@ -584,8 +587,6 @@ public class BabyMicro extends BaseRobot {
                     //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
-                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-                    if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
                     return closestBabyDist >= M.closestBabyDist;
                 case STATE_CARRYING:
 

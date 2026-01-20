@@ -63,6 +63,8 @@ public class BaseRobot {
         Explore.initExploreDirection();
         exploreTarget = Explore.getExploreTarget();
         centerLoc = new MapLocation(mapW / 2, mapH / 2);
+
+        Debug.start(); // This just makes sure that we initialize even in production mode
     }
 
     public static RobotInfo[] allies;
@@ -170,6 +172,8 @@ public class BaseRobot {
 
         if(target == null) return;
 
+        if ((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(target) >= 1000000) : (BabyVision.getBFSValue(target) >= 1000000))) return;
+
         int closestTrapDist = 999;
         MapLocation closestTrapLoc = null;
         int alreadyTraps = 0; // We count the number of traps on great locations
@@ -201,18 +205,23 @@ public class BaseRobot {
 
         int bestDist = 9999;
         cheeseCount = 0;
-        if(nearestCheeseLoc != null 
-            && rc.canSenseLocation(nearestCheeseLoc) 
-            && (rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(nearestCheeseLoc) < 1000000) : (BabyVision.getBFSValue(nearestCheeseLoc) < 1000000))) nearestCheeseLoc = null;
+        if(!(nearestCheeseLoc != null 
+            && rc.canSenseLocation(nearestCheeseLoc))) {
+            nearestCheeseLoc = null;
+        } else {
+
+        }
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
-            int dist = rc.getLocation().distanceSquaredTo(info.getMapLocation());
+            MapLocation loc = info.getMapLocation();
+            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= 1000000) : (BabyVision.getBFSValue(loc) >= 1000000))) continue;
+            int dist = rc.getLocation().distanceSquaredTo(loc);
             cheeseCount += info.getCheeseAmount();
 
             // Too lazy to make this perfect rn. This essentially makes sure that we pickup at locs that baby rats can not reach
-            if(dist < bestDist && (rc.getType() == UnitType.BABY_RAT || PapaVision.getDirtCount(info.getMapLocation()) > 0 || rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD)) {
+            if(dist < bestDist && (rc.getType() == UnitType.BABY_RAT || PapaVision.getDirtCount(loc) > 0 || rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD)) {
                 bestDist = dist;
-                nearestCheeseLoc = info.getMapLocation();
+                nearestCheeseLoc = loc;
             }
         }
 

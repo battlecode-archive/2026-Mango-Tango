@@ -34,6 +34,7 @@ public class CheeseMineTracker extends BaseRobot {
         for (int i = 1; i < cheeseMines.keys.length(); i += 3) {
             MapLocation loc = new MapLocation((int) cheeseMines.keys.charAt(i), (int) cheeseMines.keys.charAt(i + 1));
             int dist = rc.getLocation().distanceSquaredTo(loc);
+            if (rc.getType() == UnitType.RAT_KING) rc.setIndicatorDot(loc, 255, 0, 255);
             if(dist < bestDist) {
                 bestDist = dist;
                 nearestMine = loc;

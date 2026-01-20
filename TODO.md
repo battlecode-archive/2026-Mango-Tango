@@ -7,7 +7,11 @@ Perhaps we should do this when we are low on cheese. We don't want to otherwise
 as we will miss a bunch of map coverage which is important for finding new mines 
 and better king defense.
 
-**
+**Pathing**
+We still get stuck on some maze maps.
+Look to see if the boostally() function is buggy.
+
+
 
 **Vision**
 It is obvious where the cat waypoints are and cats follow this much more strictly now.
@@ -23,7 +27,7 @@ If enemies > x, then activate traps?
 **Micro**
 If low on cheese, play more defensive against cat
 
-In tight spaces, we can not get flanked so dist=1 does not mean we getting napped.
+In tight spaces, we can not get flanked so dist=1 does not mean we are getting napped.
 
 If a throw kills a rat then prioritize that throw.
 
@@ -50,7 +54,15 @@ we add a check if the new adjacent tiles have holes and if they do we return fal
 
 
 Sponsor king attacks on baby rats
+
 We can transfer cheese through walls. On maps like PopTheCork this is super useful
+Currently the distance is 9. which means we can transfer only at one spot through a wall
+We need to setup something like this:
+0x0000
+0xKKK0
+RxKKK0
+0xKKK0
+0x0000
 
 **Macro Ideas**
 If a rat brings a large amount of cheese from a mine, then this mine might be worth visiting
