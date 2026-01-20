@@ -68,8 +68,8 @@ Debug.addBytecodeMeasure("BFS");
 
                 
                 PapaVision.printDirt();  
-
-                PapaPathing.pathTo(getTarget());
+                MapLocation target = getTarget();
+                if(target != null) PapaPathing.pathTo(target);
             }
             
             //PapaVision.printBFS();
@@ -254,12 +254,11 @@ Debug.addBytecodeMeasure("EnemyTracker");
     public static void tryBlockCat() throws GameActionException {
         if(CatManager.nearestCatPart == null || !rc.isActionReady()) return;
         MapLocation catPart = CatManager.nearestCatPart;
-
         int closestTrapDist = 999;
         int closestDirtDist = 999;
         MapLocation closestTrapLoc = null;
         MapLocation closestDirtLoc = null;
-        if(rc.getLocation().distanceSquaredTo(CatManager.nearestCat.getLocation()) <= rc.getType().visionConeRadiusSquared) {
+        if(rc.getLocation().isWithinDistanceSquared(CatManager.nearestCat.getLocation(), rc.getType().visionConeRadiusSquared)) {
             for(MapInfo info : rc.senseNearbyMapInfos(-1)) {
                 MapLocation loc = info.getMapLocation();
                 if(rc.canPlaceCatTrap(loc)) {
@@ -275,16 +274,16 @@ Debug.addBytecodeMeasure("EnemyTracker");
                 }
                 
                 if(rc.canPlaceDirt(loc)) {
-                    if (PapaVision.getDirtCount(loc) > 0) continue;
-                    int d = catPart.distanceSquaredTo(loc);
+                    //if (PapaVision.getDirtCount(loc) > 0) continue;
+                    int d = catPart.distanceSquaredTo(loc) + loc.distanceSquaredTo(rc.getLocation());
                     if(d < closestDirtDist) {
                         closestDirtLoc = loc;
                         closestDirtDist = d;
                     }
                 }
             }
-
-            if(CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart)) && closestDirtLoc != null) {
+            rc.setIndicatorDot(catPart, 0,0,0);
+            if(closestDirtDist <= 8 && CatManager.canCatSee(Utils.getNearestKingPart(rc.getLocation(), catPart)) && closestDirtLoc != null) {
                 int delta = Math.abs(rc.getLocation().directionTo(closestDirtLoc).ordinal() - Utils.getNearestKingPart(rc.getLocation(), catPart).directionTo(catPart).ordinal());
                 delta = Math.min(delta, 8 - delta);
                 if(delta >= 1) rc.placeDirt(closestDirtLoc);
@@ -306,7 +305,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         if (nearestCheeseLoc != null && rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD) return nearestCheeseLoc;
 
-        if (CheeseMineTracker.nearestMine != null) {
+        if (CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) >= 25) {
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
             return CheeseMineTracker.nearestMine;
         }
@@ -317,6 +316,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
             return CheeseMineTracker.currentMine;
         }*/
         // No target, return explore target
-        return Explore.getExploreTarget();
+        return null;
+        //return Explore.getExploreTarget();
     }
 }

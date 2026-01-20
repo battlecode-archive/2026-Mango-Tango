@@ -103,6 +103,8 @@ Debug.addBytecodeMeasure(" Attack2 ");
 
             tryBoostAlly();
 
+            //tryScan();
+
             endTurn();
 
             
@@ -169,6 +171,18 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         //EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
     }
 
+    public static boolean tryScan() throws GameActionException {
+        if(!rc.canTurn() || enemies.length > 0) return false;
+
+        if (!rc.isMovementReady()) {
+            System.out.println("Scanning");
+            Debug.addIndicatorString("Scanning");
+            rc.turn(rc.getDirection().opposite());
+            return true;
+        }
+        return false;
+    }
+
     public static void tryThrowRat() throws GameActionException {
         if(!rc.isActionReady() || rc.getCarrying() == null || rc.getCarrying().getTeam() == team) return;
 
@@ -196,6 +210,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         int bestScore = 9999;
         int score = bestScore;
         int distToKing = rc.getLocation().distanceSquaredTo(nearestRatKing);
+        MapLocation throwLoc = null;
 
         Direction forward = rc.getDirection();
         
@@ -298,8 +313,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
             if(score < bestScore) {
                 bestScore = score;
-                
                 bestDir = forward;
+                throwLoc = throwForward;
             }
         }
         
@@ -406,8 +421,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
             if(score < bestScore) {
                 bestScore = score;
-                
                 bestDir = left;
+                throwLoc = throwLeft;
             }
         }
         
@@ -513,8 +528,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
             if(score < bestScore) {
                 bestScore = score;
-                
                 bestDir = right;
+                throwLoc = throwRight;
             }
         }
         
@@ -523,7 +538,13 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         if (bestDir != null) {
             if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 400) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
-                if(rc.onTheMap(rc.getLocation().add(bestDir).add(bestDir))) rc.setIndicatorLine(rc.getLocation(), rc.getLocation().add(bestDir).add(bestDir), 0, score, 0);
+                
+                if(rc.onTheMap(throwLoc)) {
+                    rc.setIndicatorLine(rc.getLocation(), throwLoc, 0, score, 0);
+                    RobotInfo throwedBot = rc.getCarrying();
+                    EnemyTracker.babyRats.add(throwLoc, throwedBot.getID(), roundNum, throwedBot.getHealth(), throwedBot.getRawCheeseAmount(), throwedBot.getDirection(), false);
+                }
+
                 rc.throwRat();
                 
                 Debug.addIndicatorString("throw=" + bestScore);

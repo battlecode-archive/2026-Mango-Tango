@@ -1,6 +1,5 @@
 **Comms**
-Squeak if we see nearby enemy to warn of possible flanks.
-Test without the catbaiter
+Squeak locations can be optimized to 7 bits by taking sender loc and relative coords
 
 **Exploration**
 Cycle through known cheesemines
