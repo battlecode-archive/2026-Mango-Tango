@@ -372,24 +372,36 @@ public class BabyMicro extends BaseRobot {
             }
 
             if (dist <= 8) {
+                canBeAttackedNext++;
                 // A rat can always flank and ratnap at distance 1
                 // oxo
                 // xRx
                 // oxo
 
+                // This guarantees that we can get ratnapped
                 boolean gettingNapped = true;
 
                 // We moved somewhere the enemy can not see us
                 if(canSeeEnemyStrafe) needStrafe = true;
 
-                if (dist <= 2) {
-                    babiesInAttackRange++;
-                    if(rc.isActionReady()) {
-                        if((alreadyFacingDir || canSeeEnemy)) {
-                            canAttack++;
-                        }
+                if (dist == 4 || dist == 8) {
+                    throwAt = loc.directionTo(unitLoc);
+                }
 
-                        if((!canSeeUs)) {
+                if (dist <= 2) {
+                    // There is no turning loc that can save us from two near enemies from ratnapping us
+                    if(++babiesInAttackRange >= 2) gettingNapped = true; 
+
+                    if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                        needStrafe = true;
+                    }
+
+                    if(rc.isActionReady()) {
+                        //if((alreadyFacingDir || canSeeEnemy)) {
+                        canAttack++;
+                        //}
+
+                        if(!canSeeUs) {
                             canRatNap = true;
                             gettingNapped = false; // If we can ratnap first then they can not ratnap us
                         }
