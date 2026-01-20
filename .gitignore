@@ -8,6 +8,7 @@
 ## MY STUFF ##
 .vscode
 tester/matches/**
+.stamps/
 
 ## PYTHON ##
 **/__pycache__

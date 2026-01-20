@@ -24,7 +24,8 @@ OUTPUTS := $(patsubst $(TEMPLATE_DIR)/%.java.j2, $(OUTPUT_DIR)/%.java, $(TEMPLAT
 DEPS := $(JINJA_SCRIPT)
 
 # File that stores seed and mode, used for regenerating if seed or mode changes
-STAMP_FILE := .stamp_seed_$(SEED)_mode_$(MODE)
+STAMP_DIR := .stamps
+STAMP_FILE := $(STAMP_DIR)/stamp_seed_$(SEED)_mode_$(MODE)
 
 # Location for battlecode sources
 BATTLECODE_SOURCES_DIR := sources/
@@ -53,6 +54,7 @@ MAP_FILE ?= maps.txt
 TEST_MODE ?= local
 
 $(STAMP_FILE):
+	mkdir -p $(STAMP_DIR)
 	touch $(STAMP_FILE)
 
 # Run modal resources
@@ -79,4 +81,4 @@ update:
 	
 clean:
 	rm -rf $(OUTPUT_DIR)
-	rm -f .stamp_*
+	rm -rf $(STAMP_DIR)
