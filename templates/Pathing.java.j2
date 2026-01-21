@@ -412,7 +412,6 @@ public class {{ robotName }}Pathing extends BaseRobot {
         }
         {% else %}
 
-        
         int dx = loc.x - myloc.x;
         int dy = loc.y - myloc.y;
         switch (dx) {
@@ -429,7 +428,6 @@ public class {{ robotName }}Pathing extends BaseRobot {
         {%- endfor %}
         }
 
-        Debug.fail("Move is out of bounds");
         return false;
         {% endif %}
     }

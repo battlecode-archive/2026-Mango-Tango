@@ -58,6 +58,10 @@ public class CatManager extends BaseRobot {
 
     public static void tryAttackKitty() throws GameActionException {
         if(!rc.isActionReady()) return;
+        if (!rc.isMovementReady() || !rc.canTurn()) { // Update if we moved
+            cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
+        }
+
         for(RobotInfo r : cats) {
             if(r.getType() == UnitType.CAT) {
                 MapLocation atkPart = r.getLocation();

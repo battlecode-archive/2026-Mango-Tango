@@ -18,7 +18,13 @@ public class BabyMicro extends BaseRobot {
 
     private static boolean shouldMicro() throws GameActionException {
         if (!(rc.isActionReady() || rc.isMovementReady() || rc.canTurn())) return false;
-        // TODO: This should maybe not be here
+
+        // Cheese strats: if opponents king is stuck we don't dig it out.
+        if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(rc.getLocation(), 18)) {
+            System.out.println("Enemy king stuck, don't dig out!!");
+            return false;
+        }
+        
         //if (rc.getCarrying() != null && rc.getCarrying().getTeam() == opponent) return true;
         // If any enemy is within attacking range
         //if (EnemyTracker.nearestEnemyBaby != null) rc.setIndicatorLine(rc.getLocation(), EnemyTracker.nearestEnemyBaby, 255, 255, 255);
@@ -205,7 +211,7 @@ public class BabyMicro extends BaseRobot {
 
             state = STATE_CARRYING;
         } else if(rc.isActionReady() && (rc.getHealth() > 20 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) && (rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20)) {
-            Debug.addIndicatorString("" + (int)(rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)));
+            Debug.addIndicatorString("cool=" + (int)(rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)));
             state = STATE_OFFENSIVE;
             
             Debug.addIndicatorString("OffenseMicro ");
@@ -237,11 +243,8 @@ public class BabyMicro extends BaseRobot {
 
         if (bestMicro.needDig) {
             if(rc.canRemoveDirt(bestMicro.loc)) {
-                // Cheese strats: if opponents king is stuck we don't dig it out.
-                if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(bestMicro.loc, 8)) {
-                    System.out.println("Enemy king stuck, don't dig out!!");
-                    return false;
-                }
+                
+                
                 //if(EnemyTracker.nearestEnemyKing != null) System.out.println("Digging!," + EnemyTracker.nearestEnemyKing.distanceSquaredTo(bestMicro.loc) + "," + EnemyTracker.roundLastSeenEnemyBaby);
                 rc.removeDirt(bestMicro.loc);
 

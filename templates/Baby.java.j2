@@ -447,7 +447,7 @@ public class Baby extends BaseRobot {
         }
 
          // Part of cheese strat
-        if (EnemyTracker.nearestEnemyKing != null && !(roundNum >= 200 && EnemyTracker.roundLastSeenEnemyBaby == 0)) return EnemyTracker.nearestEnemyKing;
+        if (EnemyTracker.nearestEnemyKing != null && !(roundNum >= 50 && EnemyTracker.roundLastSeenEnemyBaby == 0)) return EnemyTracker.nearestEnemyKing;
         
         if (Globals.allowedToUpgrade && upgradeLoc != null) {
             if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) 
