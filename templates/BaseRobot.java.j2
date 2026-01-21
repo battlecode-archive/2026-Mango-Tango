@@ -178,12 +178,6 @@ public class BaseRobot {
     }
 
     public static void pickUpCheese() throws GameActionException {
-        // Shhhhh, secret strategy: When rat kings pick up cheese they don't contribute to transferred cheese so we try to avoid picking up in a stale game
-        if (rc.canPickUpCheese(rc.getLocation())) { // Make sure to pickup the center loc. In the case of the king, no rats can reach the middle loc, so pick it up
-            rc.pickUpCheese(rc.getLocation()); 
-            return;
-        }
-
         int bestDist = 9999;
         cheeseCount = 0;
         if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc) && rc.senseMapInfo(nearestCheeseLoc).getCheeseAmount() == 0) {
@@ -198,7 +192,7 @@ public class BaseRobot {
             cheeseCount += info.getCheeseAmount();
 
             // Too lazy to make this perfect rn. This essentially makes sure that we pickup at locs that baby rats can not reach
-            if(dist < bestDist && (rc.getType() == UnitType.BABY_RAT || PapaVision.getDirtCount(loc) > 0 || rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD)) {
+            if(dist < bestDist) {
                 bestDist = dist;
                 nearestCheeseLoc = loc;
             }
