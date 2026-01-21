@@ -309,6 +309,11 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
         if (nearestCheeseLoc != null && rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD) return nearestCheeseLoc;
 
+
+        if (mostCheeseAllyAmount >= 70) {
+            return mostCheeseAlly;
+        }
+
         if (CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) >= 25) {
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
             return CheeseMineTracker.nearestMine;

@@ -73,6 +73,8 @@ public class BaseRobot {
     public static MapInfo[] senseableInfos;
     public static MapLocation nearestAllyLoc = null;
     public static RobotInfo nearestAlly = null;
+    public static MapLocation mostCheeseAlly = null;
+    public static int mostCheeseAllyAmount = 0;
 
     public static void initTurn() throws GameActionException {
         roundNum = rc.getRoundNum();
@@ -82,6 +84,9 @@ public class BaseRobot {
         senseableInfos = rc.senseNearbyMapInfos();
 
 
+        mostCheeseAlly = null;
+        
+        mostCheeseAllyAmount = 0;
         int bestDist = 9999;
         for(RobotInfo r : allies) {
             int d = rc.getLocation().distanceSquaredTo(r.getLocation());
@@ -89,6 +94,11 @@ public class BaseRobot {
                 bestDist = d;
                 nearestAllyLoc = r.getLocation();
                 nearestAlly = r;
+            }
+            int c = r.getRawCheeseAmount();
+            if(c > mostCheeseAllyAmount) {
+                mostCheeseAllyAmount = c;
+                mostCheeseAlly = r.getLocation();
             }
         }
 
@@ -207,17 +217,16 @@ public class BaseRobot {
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
             MapLocation loc = info.getMapLocation();
-            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= 1000000) : (BabyVision.getBFSValue(loc) >= 1000000))) continue;
+            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= 1000000 && !loc.isAdjacentTo(rc.getLocation())) : (BabyVision.getBFSValue(loc) >= 1000000))) continue;
             int dist = rc.getLocation().distanceSquaredTo(loc);
             cheeseCount += info.getCheeseAmount();
 
-            // Too lazy to make this perfect rn. This essentially makes sure that we pickup at locs that baby rats can not reach
             if(dist < bestDist) {
                 bestDist = dist;
                 nearestCheeseLoc = loc;
             }
         }
-
+        if(nearestCheeseLoc != null) rc.setIndicatorLine(rc.getLocation(), nearestCheeseLoc, 255, 255, 0);
         if(nearestCheeseLoc != null && rc.canPickUpCheese(nearestCheeseLoc)) {
             rc.pickUpCheese(nearestCheeseLoc);
         }

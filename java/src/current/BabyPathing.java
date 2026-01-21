@@ -1404,7 +1404,8 @@ public class BabyPathing extends BaseRobot {
         
         if(rc.canSenseLocation(loc)) {
             MapInfo mi = rc.senseMapInfo(loc);
-            return (mi.isPassable() || mi.isDirt() || loc.equals(currentTarget));
+            RobotInfo r = rc.senseRobotAtLocation(loc);
+            return (mi.isPassable() || mi.isDirt() || loc.equals(currentTarget)) && !(r != null && r.getType() == UnitType.RAT_KING); // Bug around rat kings
         } else {
             if(rc.getLocation().isAdjacentTo(loc)) return rc.canMove(rc.getLocation().directionTo(loc));
             rc.setIndicatorDot(loc, 0, 0, 255);

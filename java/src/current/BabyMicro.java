@@ -204,7 +204,8 @@ public class BabyMicro extends BaseRobot {
             
 
             state = STATE_CARRYING;
-        } else if(rc.isActionReady() && (rc.getHealth() > 20 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20))) {
+        } else if(rc.isActionReady() && (rc.getHealth() > 20 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) && (rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20)) {
+            Debug.addIndicatorString("" + (int)(rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)));
             state = STATE_OFFENSIVE;
             
             Debug.addIndicatorString("OffenseMicro ");
