@@ -43,7 +43,7 @@ prod: MODE := True
 prod: $(OUTPUTS)
 
 # Rule to generate .java files
-$(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS)
+$(OUTPUT_DIR)/%.java: $(TEMPLATE_DIR)/%.java.j2 $(DEPS) $(STAMP_FILE)
 	mkdir -p $(OUTPUT_DIR)
 	rm -f $@
 	uv run $(JINJA_SCRIPT) --input $< --output $@ --prod $(MODE) --seed $(SEED)
