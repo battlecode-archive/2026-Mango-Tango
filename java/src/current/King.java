@@ -199,7 +199,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
                 if (EnemyTracker.nearestEnemyBaby != null) {
                     int dist = loc.distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
-                    if (dist < bestDist) {
+                    if (dist < bestDist && dist != 1) {
                         bestLoc = loc;
                         bestDist = dist;
                     }
