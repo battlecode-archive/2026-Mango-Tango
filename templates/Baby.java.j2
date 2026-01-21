@@ -42,7 +42,7 @@ public class Baby extends BaseRobot {
             tryTransferCheese();
 
             tryRatNap();
-            //tryThrowRat();
+            tryThrowRat();
 
             {{ debug.addBytecodeMeasure('" Attack "') }}
             //BabyVision.printSeen();
@@ -72,12 +72,13 @@ public class Baby extends BaseRobot {
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
 
+            if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
 
             tryRatNap();
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            //tryPlaceRatTrap(); // These traps give about 65% winrate
+            //tryPlaceRatTrap();
             
 
             CatManager.tryAttackKitty();
@@ -132,8 +133,6 @@ public class Baby extends BaseRobot {
 
     static public void endTurn() throws GameActionException {
         
-
-        if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
         Comms.push();
 
 
@@ -261,7 +260,7 @@ public class Baby extends BaseRobot {
         }
 
         if (bestDir != null) {
-            if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 400) { // -1 for good measure
+            if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 200 || (enemies.length == 0 && bestScore < 400)) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
                 
                 if(rc.onTheMap(throwLoc)) {

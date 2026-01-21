@@ -55,12 +55,12 @@ public class {{ robotName }}Pathing extends BaseRobot {
         myloc = rc.getLocation();
         if (myloc.equals(target)) return;
         if (myloc.isAdjacentTo(target)) {
-            if (rc.canMove(myloc.directionTo(target))) {
-                rc.move(myloc.directionTo(target));
-            }
             {% if baby %}
             if(rc.canTurn()) rc.turn(myloc.directionTo(target));
             {% endif %}
+            if (rc.canMove(myloc.directionTo(target))) {
+                rc.move(myloc.directionTo(target));
+            }
             return;
         }
 

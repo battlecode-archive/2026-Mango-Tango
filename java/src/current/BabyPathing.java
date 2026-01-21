@@ -543,12 +543,12 @@ public class BabyPathing extends BaseRobot {
         myloc = rc.getLocation();
         if (myloc.equals(target)) return;
         if (myloc.isAdjacentTo(target)) {
-            if (rc.canMove(myloc.directionTo(target))) {
-                rc.move(myloc.directionTo(target));
-            }
             
             if(rc.canTurn()) rc.turn(myloc.directionTo(target));
             
+            if (rc.canMove(myloc.directionTo(target))) {
+                rc.move(myloc.directionTo(target));
+            }
             return;
         }
 

@@ -551,10 +551,10 @@ public class PapaPathing extends BaseRobot {
         myloc = rc.getLocation();
         if (myloc.equals(target)) return;
         if (myloc.isAdjacentTo(target)) {
+            
             if (rc.canMove(myloc.directionTo(target))) {
                 rc.move(myloc.directionTo(target));
             }
-            
             return;
         }
 
