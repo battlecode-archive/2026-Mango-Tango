@@ -27,7 +27,7 @@ public class FastEnemySet2 {
     {% endmacro %}
 
 
-    public void add(MapLocation loc, int id, int round, int health, int cheese, Direction dir, boolean carry) {
+    public void add(MapLocation loc, int id, int round, int health) {
         assert(id < 65535 - 0x100); // IDs are generate in blocks of about 4096 so this is unlikely
 
         String locStr = {{ locToStr(loc) }};

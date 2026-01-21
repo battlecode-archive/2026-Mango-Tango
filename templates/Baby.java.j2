@@ -42,7 +42,7 @@ public class Baby extends BaseRobot {
             tryTransferCheese();
 
             tryRatNap();
-            tryThrowRat();
+            //tryThrowRat();
 
             {{ debug.addBytecodeMeasure('" Attack "') }}
             //BabyVision.printSeen();
@@ -77,7 +77,7 @@ public class Baby extends BaseRobot {
             tryThrowRat();
             attackEnemyKing();
             tryAttackEnemy();
-            //ryPlaceRatTrap(); // These traps give about 65% winrate
+            //tryPlaceRatTrap(); // These traps give about 65% winrate
             
 
             CatManager.tryAttackKitty();
@@ -89,7 +89,7 @@ public class Baby extends BaseRobot {
             
             tryTransferCheese();
 
-            //BabyVision.printBFS();
+            BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
             tryBlockCatFromKing();
@@ -267,7 +267,7 @@ public class Baby extends BaseRobot {
                 if(rc.onTheMap(throwLoc)) {
                     rc.setIndicatorLine(rc.getLocation(), throwLoc, 0, score, 0);
                     RobotInfo throwedBot = rc.getCarrying();
-                    EnemyTracker.babyRats.add(throwLoc, throwedBot.getID(), roundNum, throwedBot.getHealth(), throwedBot.getRawCheeseAmount(), throwedBot.getDirection(), false);
+                    EnemyTracker.babyRats.add(throwLoc, throwedBot.getID(), roundNum, throwedBot.getHealth()); // TODO: Compute new health
                 }
 
                 rc.throwRat();

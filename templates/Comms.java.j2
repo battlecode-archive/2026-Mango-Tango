@@ -2,20 +2,20 @@ package current;
 import battlecode.common.*;
 
 public class Comms extends BaseRobot {
-    {% for i in range(64) -%}
+    {% for i in range(NUM_BUFFERS) -%}
     private static int buf{{ i }};
-    private static boolean dirty{{ i }};
+    private static int dirty{{ i }};
     {% endfor %}
 
     public static void pull() throws GameActionException {
-        {% for i in range(64) -%}
+        {% for i in range(NUM_BUFFERS) -%}
         buf{{ i }} = rc.readSharedArray({{ i }});
         {% endfor %}
     }
 
     public static void push() throws GameActionException {
-        {% for i in range(64) -%}
-        if(dirty{{ i }}) { rc.writeSharedArray({{ i }}, buf{{ i }}); dirty{{ i }} = false;}
+        {% for i in range(NUM_BUFFERS) -%}
+        switch(dirty{{ i }}) { case 1: rc.writeSharedArray({{ i }}, buf{{ i }}); dirty{{ i }} = 0;}
         {% endfor %}
     }
     {%- macro read_func(entry) -%}
@@ -98,7 +98,7 @@ public class Comms extends BaseRobot {
                     {% elif entry.datatype == "nearenemy" %}
                     MapLocation enemyLoc = Utils.intToLoc((message >>> {{ entry.prefix_bits}}) & 4095);
                     int id = (message >>> {{ entry.prefix_bits + 12 }}) & 65535;
-                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, {{ round }}, UnitType.BABY_RAT.health, 0, rc.getDirection(), false);
+                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, {{ round }}, UnitType.BABY_RAT.health);
                     {% endif%}
                     break;
                 {% endfor %}

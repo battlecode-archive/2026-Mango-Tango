@@ -46,7 +46,7 @@ public class BabyMicro extends BaseRobot {
         // Micro won't enable on cats because we BFS around it
         
         if (CatManager.nearestCat != null 
-        && CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8 && BabyVision.getBFSValue(CatManager.nearestCatPart) < 1000000) {
+        && (CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8 || CatManager.nearestCat.getLocation().isWithinDistanceSquared(rc.getLocation(), UnitType.CAT.visionConeRadiusSquared, CatManager.nearestCat.getDirection(), 180, true)) && BabyVision.getBFSValue(CatManager.nearestCatPart) < 1000000) {
             //Debug.addIndicatorString("CatMicro ");
             return true;
         }
@@ -81,6 +81,7 @@ public class BabyMicro extends BaseRobot {
         microInfos[8] = new MicroInfo(Direction.NORTHWEST);
         
 
+        boolean noCat = true;
         for(RobotInfo cat : cats) {
             unitLoc = cat.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= 1000000) continue;
@@ -96,10 +97,28 @@ public class BabyMicro extends BaseRobot {
             microInfos[7].updateCat();
             microInfos[8].updateCat();
             
+            noCat = false;
         }
+        if (CatManager.nearestCat != null && noCat) {
+            unit = CatManager.nearestCat;
+            unitLoc = unit.getLocation();
+            if (BabyVision.getBFSValue(unitLoc) < 1000000) {
+                microInfos[0].updateCat();
+                microInfos[1].updateCat();
+                microInfos[2].updateCat();
+                microInfos[3].updateCat();
+                microInfos[4].updateCat();
+                microInfos[5].updateCat();
+                microInfos[6].updateCat();
+                microInfos[7].updateCat();
+                microInfos[8].updateCat();
+                
+            }
+        }
+
+
         MapLocation myLoc = rc.getLocation();
         int mostHealth = 0;
-        Debug.addIndicatorString("num=" + enemies.length);
         for (int i = enemies.length; --i >= 0;) {
             if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
                 System.out.println("Using too many byte code!");
@@ -109,6 +128,7 @@ public class BabyMicro extends BaseRobot {
             if (rc.getCarrying() != null && rc.getCarrying().getID() == unit.getID()) continue;
             unitLoc = unit.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= 1000000) continue;
+            rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 255, 0);
             if(unit.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 microInfos[0].updateEnemyKing();
@@ -181,8 +201,7 @@ public class BabyMicro extends BaseRobot {
             }
             Debug.addIndicatorString("CarryMicro");
             state = STATE_CARRYING;
-        } else if(rc.isActionReady() && (rc.getHealth() > 13 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) 
-                && shouldStrafe) {
+        } else if(rc.isActionReady() && (rc.getHealth() > 20 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20))) {
             state = STATE_OFFENSIVE;
             Debug.addIndicatorString("OffenseMicro ");
         } else {
@@ -202,6 +221,7 @@ public class BabyMicro extends BaseRobot {
         
 
         if(bestMicro.canGetRatNapped > 0) {
+            tryDropTrap();
             Debug.addIndicatorString("GettingNapped");
         }
 
@@ -281,7 +301,7 @@ public class BabyMicro extends BaseRobot {
                 && rc.canTurn()) {
                 rc.turn(bestMicro.dir);
             } else {
-                //System.out.println("Strafing!");
+                if(!bestMicro.alreadyFacingDir && rc.canTurn()) System.out.println("Strafing!" + bestMicro.needStrafe);
                 //if(bestMicro.needStrafe) System.out.println("Strafedefense!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
             }
 
@@ -295,23 +315,10 @@ public class BabyMicro extends BaseRobot {
             if(!rc.canTurn()) return true; // Nothing left to micro so exit out
             Direction bestTurn = null;
 
-            
-            // Offensive ratnap
-            if(bestTurn == null && bestMicro.canRatNap) {
-                if(bestMicro.secondClosestBabyDir != null) bestTurn = bestMicro.secondClosestBabyDir;
-            } 
-
-            // Defensive against ratnap
-            if(bestTurn == null && bestMicro.canGetRatNapped > 0) {
-                if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
-                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
-            }
-            
-            
-            // Offensive attack
-            if(bestTurn == null && bestMicro.canAttack > 0) {
-                if (bestMicro.closestBabyDir != Direction.CENTER) bestTurn = bestMicro.closestBabyDir;
-                else if (bestMicro.secondClosestBabyDir != null && bestMicro.secondClosestBabyDir != Direction.CENTER) bestTurn = bestMicro.secondClosestBabyDir;
+            int numValidDirs = Integer.bitCount(bestMicro.escapeMask);
+            int first = Integer.numberOfTrailingZeros(bestMicro.escapeMask);
+            if(0 < numValidDirs && numValidDirs <= 2) {
+                bestTurn = Direction.values()[first];
             }
 
             // Offensive against cat
@@ -334,7 +341,7 @@ public class BabyMicro extends BaseRobot {
                 rc.turn(bestTurn);
             }
 
-            if(bestMicro.babiesInAttackRange >= 1 || bestMicro.canAttackRatKing) {
+            if(bestMicro.babiesInAttackRange >= 2 || EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.isWithinDistanceSquared(rc.getLocation(), 8)) {
                 tryDropTrap();
             }
 
@@ -345,7 +352,7 @@ public class BabyMicro extends BaseRobot {
 
     // Uses micro stuff to place trap
     public static void tryDropTrap() throws GameActionException {
-        if (!rc.isActionReady() || EnemyTracker.nearestEnemyBaby == null || !Constants.USE_TRAPS) return;
+        if (!rc.isActionReady() || (EnemyTracker.nearestEnemyBaby == null || EnemyTracker.nearestEnemyKingPart == null) || !Constants.USE_TRAPS) return;
         if (BabyVision.getBFSValue(unitLoc) >= 1000000) return;
 
         MapLocation target = EnemyTracker.nearestEnemyBaby;
@@ -376,9 +383,9 @@ public class BabyMicro extends BaseRobot {
 
         int inBabiesVision = 0;
         int canAttack = 0;
-        int urgentAttack = 0; // Enemies we need to attack to not get rat napped
         int babiesInAttackRange = 0; // How many babies can attack us
         int canBeAttackedNext = 0;
+        int closestBabyHealth = 0;
 
         boolean canAttackRatKing = false;
         int closestBabyDist = 999;
@@ -390,7 +397,7 @@ public class BabyMicro extends BaseRobot {
         boolean needStrafe = false; // True if we can not see the enemy unless we strafe
         Direction throwAt = null;
         int escapeMask = 0xFF;
-        boolean actionUsed = false;
+        boolean actionUsed = false; // This is used for rat nap detection
 
         int canGetRatNapped = 0; // This is if we can not prevent a ratnap
 
@@ -450,7 +457,8 @@ public class BabyMicro extends BaseRobot {
             if (dist < closestBabyDist) {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
-
+                
+                closestBabyHealth = 100;
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
             } else if (dist < secondClosestBabyDist) {
@@ -522,6 +530,7 @@ public class BabyMicro extends BaseRobot {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
 
+                closestBabyHealth = unit.getHealth();
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
             } else if (dist < secondClosestBabyDist) {
@@ -653,10 +662,9 @@ public class BabyMicro extends BaseRobot {
                                     && healthDiff > 0 
                                     && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
 
-                                gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                dirMask = 0xFF;
-                                actionUsed = true;
-                            
+                            gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                            dirMask = 0xFF;
+                            actionUsed = true;
                         }
                     }
                 }
@@ -690,6 +698,7 @@ public class BabyMicro extends BaseRobot {
             if (state != STATE_OFFENSIVE && needDig != M.needDig) return !needDig;
             if (needStrafe && !shouldStrafe) return false;
 
+            if (state == STATE_OFFENSIVE && closestBabyHealth > rc.getHealth()) state = STATE_DEFENSIVE;
             // If our health is better than target then we should be agressive
             switch(state) {
 

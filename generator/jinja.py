@@ -164,13 +164,13 @@ def build_comms_model(SCHEMA):
                         read_expr = f"(buf{start_int} & {mask})"
                         write_expr = (
                             f"buf{start_int} = (buf{start_int} & {(~w_mask) & (buffer_mask)}) | value;"
-                            f"dirty{start_int} = true;"
+                            f"dirty{start_int} = 1;"
                         )
                     else:
                         read_expr = f"(buf{start_int} >>> {rem}) & {mask}"
                         write_expr = (
                             f"buf{start_int} = (buf{start_int} & {(~w_mask) & (buffer_mask)}) | (value << {rem});"
-                            f"dirty{start_int} = true;"
+                            f"dirty{start_int} = 1;"
                         )
                     
                 elif end_int - start_int == 1: # Two buffers
@@ -189,8 +189,8 @@ def build_comms_model(SCHEMA):
                     write_expr = (
                         f"buf{start_int} = (buf{start_int} & {first_mask}) | ((value << {rem}) & {buffer_mask});"
                         f"buf{end_int} = (buf{end_int} & {left_mask}) | ((value >> {high_bits}) & {buffer_mask});"
-                        f"dirty{start_int} = true;"
-                        f"dirty{end_int} = true;"
+                        f"dirty{start_int} = 1;"
+                        f"dirty{end_int} = 1;"
                     )
                 else:
                     raise NotImplementedError("No support for more than two buffers!") # Probably won't need this anyway
@@ -210,7 +210,7 @@ def build_comms_model(SCHEMA):
             prefix_bits += field_bits
 
         bits_so_far += datatype_bits * slots
-    return model
+    return model, math.ceil(bits_so_far/buffersize)
 
 
 
@@ -489,7 +489,7 @@ def main():
     env.add_extension(DebugExtension)
 
     # Generate comms model
-    commsModel = build_comms_model(SCHEMA)
+    commsModel, numBufs = build_comms_model(SCHEMA)
 
     squeakComms = build_squeak_comms_model(SQUEAK_SCHEMA)
     
@@ -501,6 +501,7 @@ def main():
     env.globals['bitRightShift'] = bitRightShift
     env.globals['intDiv'] = intDiv
     env.globals['commsModel'] = commsModel
+    env.globals['NUM_BUFFERS'] = numBufs
     env.globals['squeakComms'] = squeakComms
     env.globals['MAX_RAT_KING'] = 5
     env.globals['getSortedDirs'] = getSortedDirs
