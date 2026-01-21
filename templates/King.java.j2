@@ -64,6 +64,9 @@ public class King extends BaseRobot {
             //PapaVision.printWalls();
             //PapaVision.printPassibility();
             //PapaVision.printSeen();
+
+            // Fixes locked in king
+            if(enemies.length == 0) tryDigInDirection(Direction.CENTER);
             
             endTurn();
 
@@ -192,9 +195,10 @@ public class King extends BaseRobot {
     public static void tryDigInDirection(Direction dir) throws GameActionException {
         if(!rc.isActionReady()) return;
         int digDist = dir == Direction.CENTER ? 8 : 5;
+        MapLocation digCenter = dir == Direction.CENTER ? rc.getLocation() : rc.getLocation().add(dir);
         MapLocation bestLoc = null;
         int bestDist = 999;
-        for(MapInfo mi : rc.senseNearbyMapInfos(rc.getLocation().add(dir), digDist)) {
+        for(MapInfo mi : rc.senseNearbyMapInfos(digCenter, digDist)) {
             if(rc.canRemoveDirt(mi.getMapLocation())) {
                 if (CatManager.nearestCat != null) {
                     int dist = CatManager.nearestCat.getLocation().distanceSquaredTo(mi.getMapLocation());

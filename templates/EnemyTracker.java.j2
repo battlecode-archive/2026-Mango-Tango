@@ -11,7 +11,7 @@ public class EnemyTracker extends BaseRobot {
     public static FastEnemySet2 babyRats = new FastEnemySet2();
     public static MapLocation nearestEnemyBaby = null;
 
-    public static int roundLastSeenEnemy = 0;
+    public static int roundLastSeenEnemyBaby = 0;
 
     public static void update() throws GameActionException {
         MapLocation myLoc = rc.getLocation();
@@ -64,7 +64,6 @@ public class EnemyTracker extends BaseRobot {
         int nearestAttackingAllyDist = 999;
         for(RobotInfo enemy : enemies) {
             if(enemy.getHealth() == 0) continue; // Robots lasts for one round after death, so skip them
-            roundLastSeenEnemy = roundNum;
             
             if(enemy.getType() == UnitType.RAT_KING) {
                 enemyKings.add(enemy.getLocation(), enemy.getID());
@@ -72,6 +71,7 @@ public class EnemyTracker extends BaseRobot {
                 squeaked = true;
                 Comms.squeakEnemyking(Utils.locToInt(enemy.getLocation()));
             } else {
+                roundLastSeenEnemyBaby = roundNum;
                 babyRats.add(enemy.getLocation(), enemy.getID(), roundNum, 
                                 enemy.getHealth(), enemy.getRawCheeseAmount(), enemy.getDirection(),
                                 enemy.getCarryingRobot() != null);

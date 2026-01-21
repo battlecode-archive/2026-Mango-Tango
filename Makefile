@@ -23,13 +23,10 @@ OUTPUTS := $(patsubst $(TEMPLATE_DIR)/%.java.j2, $(OUTPUT_DIR)/%.java, $(TEMPLAT
 # DEPS includes the Python script and all helper files
 DEPS := $(JINJA_SCRIPT)
 
-<<<<<<< HEAD
-=======
 # File that stores seed and mode, used for regenerating if seed or mode changes
 STAMP_DIR := .stamps
 STAMP_FILE := $(STAMP_DIR)/stamp_seed_$(SEED)_mode_$(MODE)
 
->>>>>>> 072ee45 (Updated makefile again)
 # Location for battlecode sources
 BATTLECODE_SOURCES_DIR := sources/
 
@@ -56,12 +53,9 @@ MAP_FILE ?= maps.txt
 # local or modal
 TEST_MODE ?= local
 
-<<<<<<< HEAD
-=======
 $(STAMP_FILE):
 	mkdir -p $(STAMP_DIR)
 	touch $(STAMP_FILE)
->>>>>>> 072ee45 (Updated makefile again)
 
 # Run modal resources
 test: all
@@ -86,9 +80,5 @@ update:
 	cd java && ./gradlew update
 	
 clean:
-<<<<<<< HEAD
-	rm -rf $(OUTPUT_DIR)
-=======
 	rm -rf $(OUTPUT_DIR)
 	rm -rf $(STAMP_DIR)
->>>>>>> 072ee45 (Updated makefile again)

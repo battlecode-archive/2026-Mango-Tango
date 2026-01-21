@@ -216,7 +216,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
         MapLocation throwForward = rc.getLocation().add(forward);
         //if(rc.onTheMap(throwForward)) rc.setIndicatorLine(rc.getLocation(), throwForward, 0, score, 0);
-        if(rc.canSenseLocation(throwForward) && rc.senseMapInfo(throwForward).isPassable() && !rc.canSenseRobotAtLocation(throwForward)) {
+        if(rc.canSenseLocation(throwForward) && rc.sensePassability(throwForward) && !rc.canSenseRobotAtLocation(throwForward)) {
             
          
         throwForward = throwForward.add(forward);
@@ -233,7 +233,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 0;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwForward).isPassable()) {
+            } else if(!rc.sensePassability(throwForward)) {
                 score = 200;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -253,7 +253,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 1;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwForward).isPassable()) {
+            } else if(!rc.sensePassability(throwForward)) {
                 score = 201;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -273,7 +273,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 2;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwForward).isPassable()) {
+            } else if(!rc.sensePassability(throwForward)) {
                 score = 202;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -324,7 +324,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             
         MapLocation throwLeft = rc.getLocation().add(left);
         //if(rc.onTheMap(throwLeft)) rc.setIndicatorLine(rc.getLocation(), throwLeft, 0, score, 0);
-        if(rc.canSenseLocation(throwLeft) && rc.senseMapInfo(throwLeft).isPassable() && !rc.canSenseRobotAtLocation(throwLeft)) {
+        if(rc.canSenseLocation(throwLeft) && rc.sensePassability(throwLeft) && !rc.canSenseRobotAtLocation(throwLeft)) {
             
          
         throwLeft = throwLeft.add(left);
@@ -341,7 +341,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 0;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
+            } else if(!rc.sensePassability(throwLeft)) {
                 score = 200;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -361,7 +361,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 1;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
+            } else if(!rc.sensePassability(throwLeft)) {
                 score = 201;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -381,7 +381,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 2;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwLeft).isPassable()) {
+            } else if(!rc.sensePassability(throwLeft)) {
                 score = 202;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -431,7 +431,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             
         MapLocation throwRight = rc.getLocation().add(right);
         //if(rc.onTheMap(throwRight)) rc.setIndicatorLine(rc.getLocation(), throwRight, 0, score, 0);
-        if(rc.canSenseLocation(throwRight) && rc.senseMapInfo(throwRight).isPassable() && !rc.canSenseRobotAtLocation(throwRight)) {
+        if(rc.canSenseLocation(throwRight) && rc.sensePassability(throwRight) && !rc.canSenseRobotAtLocation(throwRight)) {
             
          
         throwRight = throwRight.add(right);
@@ -448,7 +448,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 0;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwRight).isPassable()) {
+            } else if(!rc.sensePassability(throwRight)) {
                 score = 200;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -468,7 +468,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 1;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwRight).isPassable()) {
+            } else if(!rc.sensePassability(throwRight)) {
                 score = 201;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -488,7 +488,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         score = 2;
                     }
                 }
-            } else if(!rc.senseMapInfo(throwRight).isPassable()) {
+            } else if(!rc.sensePassability(throwRight)) {
                 score = 202;
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -744,7 +744,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             Debug.addIndicatorString("Returing ");
             
             if (rushDefenseTarget != null) return rushDefenseTarget;
-            else if ((roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this
+            else if (Globals.allowedToUpgrade && (roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this
                 Direction toCenter = nearestRatKing.directionTo(centerLoc);
                 return nearestRatKing.add(toCenter).add(toCenter).add(toCenter).add(toCenter);
             } else {

@@ -94,10 +94,7 @@ public class BabyMicro extends BaseRobot {
             if (rc.getCarrying() != null && rc.getCarrying().getID() == unit.getID()) continue;
             unitLoc = unit.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= {{ infty }}) continue;
-<<<<<<< HEAD
-=======
             //rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 255, 0);
->>>>>>> 0b0ada1 (Better micro and some optimizations)
             if(unit.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 {% for d in range(9) -%}
@@ -113,13 +110,8 @@ public class BabyMicro extends BaseRobot {
         for(int i = 0; i < EnemyTracker.babyRats.keys.length() && Clock.getBytecodesLeft() >= Constants.MICRO_MIN_BYTECODE_REMAINING; i += 5) {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
             // We remove so that if there is one at that location it will be added
-<<<<<<< HEAD
-            if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, 18) && BabyVision.getBFSValue(unitLoc) < {{ infty }}) {
-                rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
-=======
             if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, rc.getType().visionConeRadiusSquared) && BabyVision.getBFSValue(unitLoc) < {{ infty }}) {
                 //rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
->>>>>>> 0b0ada1 (Better micro and some optimizations)
                 //System.out.println("Ghost!");
                 {% for d in range(9) -%}
                 microInfos[{{ d }}].updateGhostEnemyBaby();
@@ -166,27 +158,20 @@ public class BabyMicro extends BaseRobot {
         {% endfor %}
 
         if(bestMicro.canGetRatNapped > 0) {
-<<<<<<< HEAD
-=======
-            tryDropTrap();
-             {% if not prod %}
->>>>>>> 0b0ada1 (Better micro and some optimizations)
+            //tryDropTrap();
+            {% if not prod %}
             Debug.addIndicatorString("GettingNapped");
             {% endif %}
         }
 
         if (bestMicro.needDig) {
             if(rc.canRemoveDirt(bestMicro.loc)) {
-<<<<<<< HEAD
-                System.out.println("Digging!");
-=======
                 // Cheese strats: if opponents king is stuck we don't dig it out.
                 if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(bestMicro.loc, 8)) {
                     System.out.println("Enemy king stuck, don't dig out!!");
                     return false;
                 }
                 //if(EnemyTracker.nearestEnemyKing != null) System.out.println("Digging!," + EnemyTracker.nearestEnemyKing.distanceSquaredTo(bestMicro.loc) + "," + EnemyTracker.roundLastSeenEnemyBaby);
->>>>>>> 0b0ada1 (Better micro and some optimizations)
                 rc.removeDirt(bestMicro.loc);
                 bestMicro = microInfos[8];
                 {% for d in range(8) -%}
@@ -216,11 +201,7 @@ public class BabyMicro extends BaseRobot {
                 && rc.canTurn()) {
                 rc.turn(bestMicro.dir);
             } else {
-<<<<<<< HEAD
-                //System.out.println("Strafing!");
-=======
                 //if(!bestMicro.alreadyFacingDir && rc.canTurn()) System.out.println("Strafing!" + bestMicro.needStrafe);
->>>>>>> 0b0ada1 (Better micro and some optimizations)
                 //if(bestMicro.needStrafe) System.out.println("Strafedefense!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
             }
 
