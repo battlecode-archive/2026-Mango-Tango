@@ -531,7 +531,7 @@ def main():
     ]
 
     env.globals['shortDirections'] = shortDirections
-
+    env.globals['microDirections'] = [ 'N','NE','E','SE','S','SW','W','NW', 'C' ]
 
     catCones = [None] * 8
     catBitmapCone = [None] * 8

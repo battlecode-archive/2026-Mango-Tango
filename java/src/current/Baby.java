@@ -98,7 +98,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
             
             tryTransferCheese();
 
-            BabyVision.printBFS();
+            //BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
             tryBlockCatFromKing();

@@ -89,7 +89,7 @@ public class Baby extends BaseRobot {
             
             tryTransferCheese();
 
-            BabyVision.printBFS();
+            //BabyVision.printBFS();
             //BabyVision.printWalls();
             //BabyVision.printPassibility();
             tryBlockCatFromKing();
@@ -201,7 +201,7 @@ public class Baby extends BaseRobot {
                         score = {{ depth }};
                     }
                 }
-            } else if(!rc.senseMapInfo({{ loc }}).isPassable()) {
+            } else if(!rc.sensePassability({{ loc }})) {
                 score = {{ depth + 200 }};
             } else {
                 // Nothing at this location so we move along in the same direction
@@ -221,7 +221,7 @@ public class Baby extends BaseRobot {
         {% macro tryThrow(dir, loc, turn) %}
         MapLocation {{ loc }} = rc.getLocation().add({{ dir }});
         //if(rc.onTheMap({{ loc}})) rc.setIndicatorLine(rc.getLocation(), {{ loc }}, 0, score, 0);
-        if(rc.canSenseLocation({{ loc }}) && rc.senseMapInfo({{ loc }}).isPassable() && !rc.canSenseRobotAtLocation({{ loc }})) {
+        if(rc.canSenseLocation({{ loc }}) && rc.sensePassability({{ loc }}) && !rc.canSenseRobotAtLocation({{ loc }})) {
             {{ recurseEval(dir, loc, 0) }}
 
             if (distToKing < 100 && {{ loc }}.distanceSquaredTo(nearestRatKing) < distToKing) { // Punish throws towards king
@@ -437,7 +437,7 @@ public class Baby extends BaseRobot {
             Debug.addIndicatorString("Returing ");
             
             if (rushDefenseTarget != null) return rushDefenseTarget;
-            else if ((roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this
+            else if (Globals.allowedToUpgrade && (roundNum > Constants.BUILD_KING_ROUND)) { // Really terrible way of doing this
                 Direction toCenter = nearestRatKing.directionTo(centerLoc);
                 return nearestRatKing.add(toCenter).add(toCenter).add(toCenter).add(toCenter);
             } else {
