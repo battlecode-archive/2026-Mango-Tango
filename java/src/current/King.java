@@ -8,6 +8,9 @@ public class King extends BaseRobot {
     
     public static int ratkingID = -1;
     public static MapLocation corner;
+
+    private static int[] babyDirCount = new int[8];
+    private static double[] dists = new double[8];
     
     static public void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
@@ -15,6 +18,8 @@ public class King extends BaseRobot {
 
         corner = Utils.nearestCorner(rc.getLocation());
         if (SymmetryManager.getMaximumSymmetricDistance(rc.getLocation()) < 150) Explore.setExploreDirection(SymmetryManager.getSymmetricLoc(rc.getLocation()).directionTo(rc.getLocation()));
+        Comms.writeRatkingLoc(ratkingID, Utils.locToInt(rc.getLocation()));
+        Comms.writeRatkingHeartbeat(ratkingID, 1 + (roundNum % 3));
     }
 
     static public void loop() throws GameActionException {
@@ -22,12 +27,14 @@ public class King extends BaseRobot {
             
             Debug.start();
             
-            
+
             Debug.debugStr.append("m=" + rc.getAllCheese());
             
             
+            preInitTurn();
             initTurn();
             startTurn();
+            
 
 
             // Emergency dig
@@ -92,11 +99,14 @@ Debug.addBytecodeMeasure("BFS");
         }
     }
 
-    static public void startTurn() throws GameActionException {
+    public static void preInitTurn() throws GameActionException {
+        roundNum = rc.getRoundNum();
         Comms.pull();
         Comms.readSqueaks();
         computeAllyKingInfo();
+    }
 
+    public static void startTurn() throws GameActionException {
         CatManager.update();
         
 
@@ -111,18 +121,17 @@ Debug.addBytecodeMeasure("EnemyTracker");
         Globals.calculate();
 
         corner = Utils.nearestCorner(rc.getLocation());
+
+        computeDirDists();
     }
 
-    static public void endTurn() throws GameActionException {
+    public static void endTurn() throws GameActionException {
         if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
 
         Comms.writeRatkingLoc(ratkingID, Utils.locToInt(rc.getLocation()));
         Comms.writeRatkingHeartbeat(ratkingID, 1 + (roundNum % 3));
         if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
             Comms.writeRatkingLowhp(ratkingID, 1);
-            if(numAliveKings > 1) {
-                // Upgrade loc maybe?
-            }
         } else {
             Comms.writeRatkingLowhp(ratkingID, 0);
         }
@@ -135,12 +144,18 @@ Debug.addBytecodeMeasure("EnemyTracker");
         shouldBuildKing();
 
         // Nuking king if it seems to be useless
-        if((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) && numAliveKings > 2 && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND && roundNum < Constants.BUILD_KING_ROUND) rc.disintegrate();
+        if(((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) 
+            && numAliveKings > 2 
+            && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND 
+            && roundNum < Constants.BUILD_KING_ROUND)
+            || (numAliveKings == 2 && rc.getHealth() < Constants.NEW_RAT_KING_HEALTH 
+            && Globals.spendableCheese < 500
+            && Globals.maxNumBabyRats < Constants.NUM_BABY_RAT_TARGET && (roundNum % GameConstants.MAX_NUMBER_OF_RAT_KINGS) == ratkingID)) rc.disintegrate();
         Comms.push();
 
     }
 
-    static public void getNewID() throws GameActionException {
+    public static void getNewID() throws GameActionException {
         if(ratkingID != -1) return;
         int heart;
         
@@ -176,55 +191,127 @@ Debug.addBytecodeMeasure("EnemyTracker");
         
     }
 
-    static public void trySpawn() throws GameActionException {
+    // Blantantly copied from https://github.com/IvanGeffner/BC25/blob/master/basic45/Tower.java#L84 
+    public static void computeDirDists(){
+        int dx, dy;
+        MapLocation myLoc = rc.getLocation();
+        dists[Direction.EAST.ordinal()] = mapW - myLoc.x - 1;;
+        dx = mapW - myLoc.x - 1;
+        dy = mapH - myLoc.y - 1;
+        dists[Direction.NORTHEAST.ordinal()] = Math.sqrt(2)*Math.min(dx,dy);
+        dists[Direction.NORTH.ordinal()] = mapH - myLoc.y - 1;
+        dx = mapW - myLoc.x - 1;
+        dy = myLoc.y;
+        dists[Direction.SOUTHEAST.ordinal()] = Math.sqrt(2)*Math.min(dx,dy);
+        dists[Direction.WEST.ordinal()] = myLoc.x;
+        dx = myLoc.x;
+        dy = mapH - myLoc.y - 1;
+        dists[Direction.NORTHWEST.ordinal()] = Math.sqrt(2)*Math.min(dx,dy);
+        dx = myLoc.x;
+        dy = myLoc.y;
+        dists[Direction.SOUTHWEST.ordinal()] = Math.sqrt(2)*Math.min(dx,dy);
+        dists[Direction.SOUTH.ordinal()] = myLoc.y;
+    }
+
+    public static Direction getBestDir(){
+        Direction ans = null;
+        double dAns = -1;
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.NORTH).add(Direction.NORTH))) {
+
+            double ndAns = dists[Direction.NORTH.ordinal()]/((babyDirCount[Direction.NORTH.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.NORTH;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.NORTHEAST).add(Direction.NORTHEAST))) {
+
+            double ndAns = dists[Direction.NORTHEAST.ordinal()]/((babyDirCount[Direction.NORTHEAST.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.NORTHEAST;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.EAST).add(Direction.EAST))) {
+
+            double ndAns = dists[Direction.EAST.ordinal()]/((babyDirCount[Direction.EAST.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.EAST;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.SOUTHEAST).add(Direction.SOUTHEAST))) {
+
+            double ndAns = dists[Direction.SOUTHEAST.ordinal()]/((babyDirCount[Direction.SOUTHEAST.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.SOUTHEAST;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.SOUTH).add(Direction.SOUTH))) {
+
+            double ndAns = dists[Direction.SOUTH.ordinal()]/((babyDirCount[Direction.SOUTH.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.SOUTH;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.SOUTHWEST).add(Direction.SOUTHWEST))) {
+
+            double ndAns = dists[Direction.SOUTHWEST.ordinal()]/((babyDirCount[Direction.SOUTHWEST.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.SOUTHWEST;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.WEST).add(Direction.WEST))) {
+
+            double ndAns = dists[Direction.WEST.ordinal()]/((babyDirCount[Direction.WEST.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.WEST;
+            }
+        }
+        
+        if (rc.canBuildRat(rc.getLocation().add(Direction.NORTHWEST).add(Direction.NORTHWEST))) {
+
+            double ndAns = dists[Direction.NORTHWEST.ordinal()]/((babyDirCount[Direction.NORTHWEST.ordinal()])+1);
+            if (ndAns > dAns){
+                dAns = ndAns;
+                ans = Direction.NORTHWEST;
+            }
+        }
+        
+        return ans;
+    }
+
+    public static void trySpawn() throws GameActionException {
         if (!rc.isActionReady()) return;
 
         // If we are king and outnumbered, we use the reserve
         if (Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
-        if (Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > 16) return;
+        if (Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_TARGET) return;
         
 
-        // TODO: Obviously not a good way of spawning, maybe VisionManager can help
-        MapLocation[] locs = new MapLocation[16];
-        MapLocation bestLoc = null;
-        MapLocation backup = null;
-        int bestDist = 100000;
-        int index = 0;
-        for(MapInfo mi : rc.senseNearbyMapInfos(13)) {
-            MapLocation loc = mi.getMapLocation();
-            if (rc.canBuildRat(loc)) {
-                rc.setIndicatorDot(loc, 0, 255, 255);
-
-                if (EnemyTracker.nearestEnemyBaby != null) {
-                    int dist = loc.distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
-                    if (dist < bestDist && dist != 1) {
-                        bestLoc = loc;
-                        bestDist = dist;
-                    }
-                }
-                if (!Utils.isNearMapEdge(loc, 3)) locs[index++] = loc;
-                if (backup == null) backup = loc;
+        Direction dir = getBestDir();
+        if (dir == null) return;
+        MapLocation loc = rc.getLocation().add(dir);
+        if (rc.canBuildRat(loc.add(dir))) {
+            if (rc.canTurn()) {
+                rc.turn(rc.getLocation().directionTo(loc));
             }
+            rc.buildRat(loc.add(dir));
+            babyDirCount[dir.ordinal()]++;
         }
-        if (index != 0) {
-            // Beware of modulo bias here
-            if (bestLoc == null) bestLoc = locs[FastMath.rand256() % index];
-        } else if (backup != null) {
-            bestLoc = backup;
-        } else {
-            return; // No spawn location
-        }
-
-        if (rc.canTurn()) {
-            if (EnemyTracker.nearestEnemyBaby != null && bestLoc.directionTo(EnemyTracker.nearestEnemyBaby) != Direction.CENTER) {
-                rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
-            } else {
-                rc.turn(rc.getLocation().directionTo(bestLoc));
-            }
-        } 
-        rc.buildRat(bestLoc);
     }
 
     public static void tryDigDirt() throws GameActionException {
@@ -298,8 +385,16 @@ Debug.addBytecodeMeasure("EnemyTracker");
     }
 
     public static void shouldBuildKing() throws GameActionException {
-        if(CheeseMineTracker.farthestMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.farthestMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.minNumBabyRats > 20 && numAliveKings <= 1) {
-            Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.farthestMine));
+        if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
+            if(numAliveKings <= 1) {
+                // Upgrade loc maybe?
+                if(CheeseMineTracker.worstServedMine != null) {
+                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.worstServedMine, 0, 255, 0);
+                    Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.worstServedMine));
+                }
+            }
+        } else if(CheeseMineTracker.worstServedMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.worstServedMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.minNumBabyRats > 20 && numAliveKings <= 1) {
+            Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.worstServedMine));
         } else {
             Comms.writeUpgradeLoc(0);
         }
@@ -314,10 +409,15 @@ Debug.addBytecodeMeasure("EnemyTracker");
             return mostCheeseAlly;
         }
 
-        if (CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) >= 25) {
-            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
-            return CheeseMineTracker.nearestMine;
+
+        if (CheeseMineTracker.bestFacilityLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) >= 16) {
+            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 0, 0);
+            return CheeseMineTracker.bestFacilityLocation;
         }
+        /*if (CheeseMineTracker.bestCheeseMineLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestCheeseMineLocation) >= 25) {
+            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestCheeseMineLocation, 255, 0, 0);
+            return CheeseMineTracker.bestCheeseMineLocation;
+        }*/
         
         /*if (CheeseMineTracker.currentMine != null) {
 

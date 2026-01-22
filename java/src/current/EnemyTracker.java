@@ -14,6 +14,9 @@ public class EnemyTracker extends BaseRobot {
     public static int roundLastSeenEnemyBaby = 0;
 
     public static void update() throws GameActionException {
+
+        enemies = rc.senseNearbyRobots(-1, opponent);
+        
         MapLocation myLoc = rc.getLocation();
 
         boolean shouldUpdateKings = false;
@@ -63,7 +66,7 @@ public class EnemyTracker extends BaseRobot {
         int bestID = 0;
         int nearestAttackingAllyDist = 999;
        // for (int i = enemies.length;--i >= 0) {
-            
+        
         for(RobotInfo enemy : enemies) {
 
             if(enemy.getType() == UnitType.RAT_KING) {

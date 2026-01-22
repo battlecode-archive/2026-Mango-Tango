@@ -77,9 +77,9 @@ public class BaseRobot {
     public static int mostCheeseAllyAmount = 0;
 
     public static void initTurn() throws GameActionException {
-        roundNum = rc.getRoundNum();
+        
         allies = rc.senseNearbyRobots(-1, team);
-        enemies = rc.senseNearbyRobots(-1, opponent);
+        EnemyTracker.update(); // Updates enemies
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
         senseableInfos = rc.senseNearbyMapInfos();
 
@@ -234,11 +234,13 @@ public class BaseRobot {
 
     public static void computeAllyKingInfo() throws GameActionException {
         numAliveKings = 0;
+        nearestRatKing = null;
         MapLocation myloc = rc.getLocation();
         int bestDist = 99999;
         MapLocation loc;
         int dist;
         int heart;
+        
         
         heart = Comms.readRatkingHeartbeat(0);
         if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
@@ -254,6 +256,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc0;
                     bestDist = dist;
                 }
+                rc.setIndicatorLine(myloc, kingLoc0, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(0, 0); // Mark as dead
@@ -261,6 +264,7 @@ public class BaseRobot {
         } else {
             isKingAlive0 = false;
         }
+        
         
         heart = Comms.readRatkingHeartbeat(1);
         if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
@@ -276,6 +280,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc1;
                     bestDist = dist;
                 }
+                rc.setIndicatorLine(myloc, kingLoc1, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(1, 0); // Mark as dead
@@ -283,6 +288,7 @@ public class BaseRobot {
         } else {
             isKingAlive1 = false;
         }
+        
         
         heart = Comms.readRatkingHeartbeat(2);
         if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
@@ -298,6 +304,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc2;
                     bestDist = dist;
                 }
+                rc.setIndicatorLine(myloc, kingLoc2, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(2, 0); // Mark as dead
@@ -305,6 +312,7 @@ public class BaseRobot {
         } else {
             isKingAlive2 = false;
         }
+        
         
         heart = Comms.readRatkingHeartbeat(3);
         if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
@@ -320,6 +328,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc3;
                     bestDist = dist;
                 }
+                rc.setIndicatorLine(myloc, kingLoc3, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(3, 0); // Mark as dead
@@ -327,6 +336,7 @@ public class BaseRobot {
         } else {
             isKingAlive3 = false;
         }
+        
         
         heart = Comms.readRatkingHeartbeat(4);
         if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
@@ -342,6 +352,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc4;
                     bestDist = dist;
                 }
+                rc.setIndicatorLine(myloc, kingLoc4, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(4, 0); // Mark as dead

@@ -13,12 +13,12 @@ public class Baby extends BaseRobot {
     
     public static int carryingTime = 0;
 
-    static public void initBot(RobotController rc) throws GameActionException {
+    public static void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
         PredictEnemyKing();
     }
 
-    static public void loop() throws GameActionException {
+    public static void loop() throws GameActionException {
         while (true) {
             
             Debug.start();
@@ -27,7 +27,7 @@ public class Baby extends BaseRobot {
             if (rc.getType() == UnitType.RAT_KING) return; // Band-aid solution
             
             
-
+            preInitTurn(); // We need this because initTurn() uses comms info
             initTurn();
             startTurn();
             //if(roundNum > 100) rc.resign();
@@ -78,7 +78,7 @@ Debug.addBytecodeMeasure(" Micro ");
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
 
-            if(Clock.getBytecodesLeft() > 5000) EnemyTracker.update(); // Scan for any enemies after making a move
+            EnemyTracker.update(); // Scan for any new enemies after making a move
 
             tryRatNap();
             tryThrowRat();
@@ -86,6 +86,7 @@ Debug.addBytecodeMeasure(" Micro ");
             tryAttackEnemy();
             //tryPlaceRatTrap();
             
+            //if(roundNum >= 100) rc.resign();
 
             CatManager.tryAttackKitty();
             pickUpCheese();
@@ -121,9 +122,23 @@ Debug.addBytecodeMeasure(" Attack2 ");
         }
     }
 
-    static public void startTurn() throws GameActionException {
-        pullComms();
+    public static void preInitTurn() throws GameActionException {
+        roundNum = rc.getRoundNum();
+        Comms.pull();
+        //System.out.println("comms");
+        // Count number of alive ally kings and the closest
+        
+        int upgrade = Comms.readUpgradeLoc();
+        if(upgrade != 0) {
+            upgradeLoc = Utils.intToLoc(upgrade);
+            upgradeLocExpiration = roundNum;
+            rc.setIndicatorLine(rc.getLocation(), upgradeLoc, 0, 255, 0);
+        }
+        Comms.readSqueaks();
+        computeAllyKingInfo();
+    }
 
+    public static void startTurn() throws GameActionException {
         CatManager.update(); // Need to have this before Vision because dist BFS is weighted with cat distance
         
 
@@ -152,7 +167,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         else carryingTime++;
     }
 
-    static public void endTurn() throws GameActionException {
+    public static void endTurn() throws GameActionException {
         
         Comms.push();
 
@@ -696,6 +711,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static MapLocation getTarget() throws GameActionException {
+
+        if (Globals.allowedToUpgrade && upgradeLoc != null) {
+            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) 
+                && (!rc.canSenseLocation(upgradeLoc) || rc.canSenseRobotAtLocation(upgradeLoc))) {
+                return null;
+            }
+            Debug.addIndicatorString("Upgrading ");
+            return upgradeLoc;
+        }
+
         MapLocation rushDefenseTarget = null;
         int bestDefenseDist = Constants.DEFEND_RUSH_DISTANCE;
         
@@ -759,14 +784,6 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
          // Part of cheese strat
         if (EnemyTracker.nearestEnemyKing != null && !(roundNum >= 50 && EnemyTracker.roundLastSeenEnemyBaby == 0)) return EnemyTracker.nearestEnemyKing;
         
-        if (Globals.allowedToUpgrade && upgradeLoc != null) {
-            if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) 
-                && (!rc.canSenseLocation(upgradeLoc) || rc.canSenseRobotAtLocation(upgradeLoc))) {
-                return null;
-            }
-            Debug.addIndicatorString("Upgrading ");
-            return upgradeLoc;
-        }
 
         if (nearestCheeseLoc != null) {
             Debug.addIndicatorString("Cheesing ");
@@ -797,6 +814,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             || roundNum >= Constants.BUILD_KING_ROUND)) {
             Comms.squeakBuildking();
             upgradeLoc = rc.getLocation();
+            upgradeLocExpiration = roundNum;
         }
 
         if (upgradeLoc == null) return false;
@@ -806,15 +824,5 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
         
         return false;
-    }
-
-    public static void pullComms() throws GameActionException {
-        Comms.pull();
-
-        // Count number of alive ally kings and the closest
-        computeAllyKingInfo();
-        int upgrade = Comms.readUpgradeLoc();
-        if(upgrade != 0) upgradeLoc = Utils.intToLoc(upgrade);
-        Comms.readSqueaks();
     }
 }

@@ -134,7 +134,7 @@ public class BabyMicro extends BaseRobot {
             if (rc.getCarrying() != null && rc.getCarrying().getID() == unit.getID()) continue;
             unitLoc = unit.getLocation();
             if (BabyVision.getBFSValue(unitLoc) >= 1000000) continue;
-            //rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 255, 0);
+            rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 255, 0);
             if(unit.getType() == UnitType.RAT_KING) {
                 unitLoc = Utils.getNearestKingPart(unitLoc);
                 microInfos[0].updateEnemyKing();
@@ -165,7 +165,7 @@ public class BabyMicro extends BaseRobot {
             unitLoc = new MapLocation((int)EnemyTracker.babyRats.keys.charAt(i+2), (int)EnemyTracker.babyRats.keys.charAt(i+3));
             // We remove so that if there is one at that location it will be added
             if(!rc.canSenseLocation(unitLoc) && rc.getLocation().isWithinDistanceSquared(unitLoc, rc.getType().visionConeRadiusSquared) && BabyVision.getBFSValue(unitLoc) < 1000000) {
-                //rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
+                rc.setIndicatorLine(rc.getLocation(), unitLoc, 255, 0, 0);
                 //System.out.println("Ghost!");
                 microInfos[0].updateGhostEnemyBaby();
                 microInfos[1].updateGhostEnemyBaby();
@@ -197,6 +197,17 @@ public class BabyMicro extends BaseRobot {
                 
             }
         }
+        microInfos[0].finalCheck();
+        microInfos[1].finalCheck();
+        microInfos[2].finalCheck();
+        microInfos[3].finalCheck();
+        microInfos[4].finalCheck();
+        microInfos[5].finalCheck();
+        microInfos[6].finalCheck();
+        microInfos[7].finalCheck();
+        microInfos[8].finalCheck();
+        
+        
 
         // Determines if we will be able to move the turn after strafing
         shouldStrafe = (rc.getMovementCooldownTurns() + GameConstants.MOVE_STRAFE_COOLDOWN + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)) < 20;
@@ -493,7 +504,7 @@ public class BabyMicro extends BaseRobot {
                 // We moved somewhere the enemy can not see us
                 if(canSeeEnemyStrafe) needStrafe = true;
 
-                if (dist == 4 || dist == 8) {
+                if (rc.getCarrying() != null && (dist == 4 || dist == 8)) {
                     throwAt = loc.directionTo(unitLoc);
                 }
 
@@ -650,14 +661,19 @@ public class BabyMicro extends BaseRobot {
                 }
 
                 if (unit.getCarryingRobot() == null && dist == 1) {
-                    dirMask = 0; 
+                    dirMask = 0;
                 }
+                
+                
 
                 // We moved somewhere the enemy can not see us
                 if(canSeeEnemyStrafe) needStrafe = true;
 
-                if (dist == 4 || dist == 8) {
+                if (rc.getCarrying() != null && dist == 4 || dist == 8) {
                     throwAt = loc.directionTo(unitLoc);
+                    gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                    actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                    System.out.println("Can throw!");
                 }
 
                 if (dist <= 2) {
@@ -700,6 +716,12 @@ public class BabyMicro extends BaseRobot {
             
             if (dist < closestBabyDist) {
                 closestBabyDist = dist;
+            }
+        }
+
+        void finalCheck() throws GameActionException {
+            if((escapeMask & (1 << (dir.ordinal()))) == 0) {
+                needStrafe = true;
             }
         }
 

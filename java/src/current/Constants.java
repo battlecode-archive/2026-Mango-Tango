@@ -10,7 +10,7 @@ public class Constants {
     public static final int NUKE_KING_ALIVE_ROUND = 100; // Number of rounds of being alive before allowing suicide
     public static final int UPGRADE_ROUND_EXPIRATION = 9;
 
-    public static final boolean USE_TRAPS = true;
+    public static final boolean USE_TRAPS = false;
     public static final int PLACE_TRAP_DISTANCE_SQ = 8;
     public static final int BABY_BUILD_TRAP_DIST = 2;
 
@@ -25,10 +25,12 @@ public class Constants {
     public static final int SPONSOR_ATTACK_DURING_STABILITY = 5; // ceil(sqrt(5))=3
     public static final int MICRO_MIN_BYTECODE_REMAINING = 4000;
     
-    public static final int NEW_RAT_KING_HEALTH = 300;
+    public static final int NEW_RAT_KING_HEALTH = 200;
     public static final int NEW_RAT_KING_DISTANCE = 30;
     public static final int RAT_KING_PICKUP_CHEESE_THRESHOLD = 1000;
     public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields
+    public static final int SERVICE_RADIUS_SQ = 100;
+    public static final int NUM_BABY_RAT_TARGET = 16;
 
     public static final int CAT_BFS_PENALTY = 1;
     public static final boolean BAIT_CAT = false;

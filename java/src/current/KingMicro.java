@@ -106,6 +106,9 @@ public class KingMicro extends BaseRobot {
     static class MicroInfo {
         int cats = 0;
         int closestCatDist = 999;
+        int inCatVision = 0;
+        int inCatAttack = 0;
+        
 
         int inBabiesVision = 0;
         int babiesInAttackRange = 0;
@@ -129,8 +132,11 @@ public class KingMicro extends BaseRobot {
 
         void updateCat() {
             cats++;
-            int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
-            if(d < closestCatDist) closestCatDist = d;
+            MapLocation catLoc = CatManager.getNearestCatPart(unitLoc, loc);
+            int d = catLoc.distanceSquaredTo(Utils.getNearestKingPart(loc, catLoc));
+            if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared)) inCatVision++;
+            if (d <= 4) inCatAttack++;
+            if (d < closestCatDist && d <= 25) closestCatDist = d;
         }
 
         void updateEnemyBaby() {
@@ -145,7 +151,9 @@ public class KingMicro extends BaseRobot {
             if (canReach != M.canReach) return canReach ? true : false;
             
             if (cats != M.cats) return cats < M.cats;
-
+            if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+            if (inCatAttack != M.inCatAttack) return inCatAttack < M.inCatAttack;
+            
             if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
 
             if (cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
