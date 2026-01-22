@@ -286,14 +286,15 @@ public class BabyMicro extends BaseRobot {
         
         if (bestMicro.canReach) {
 
-            if (!bestMicro.canRatNap && !(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady())) {
+            if (!bestMicro.canRatNap && (!(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady()) || bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20)) {
                 Baby.attackEnemyKing();
                 tryAttackEnemy();
                 tryPlaceCatTrap();
                 CatManager.tryAttackKitty();
-                tryDropTrap();
+                if (bestMicro.closestBabyHealth >= rc.getHealth()) tryDropTrap();
                 if(!rc.isActionReady()) {
                     if (state == STATE_DEFENSIVE) state = STATE_OFFENSIVE;
+                    microInfos[8].resetAfterAction();
                     bestMicro = microInfos[8];
                     microInfos[0].resetAfterAction();
                     if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
@@ -313,11 +314,10 @@ public class BabyMicro extends BaseRobot {
                     if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
                     
                 }
+                Debug.addIndicatorString("Pre attack/trap" + bestMicro.canAttack);
             }
 
-            if(state == STATE_CARRYING && bestMicro.throwAt != null && bestMicro.closestBabyDist <= 2) {
-                //System.out.println("Throwing!!!!!!!!!!!!!!!!!!!!!!!");
-            }
+            
 
             // We strafe if we have risk of getting ratnapped or we can ratnap, and if we are retreating
             int dirDelta = Math.abs(rc.getDirection().ordinal() - bestMicro.dir.ordinal());
@@ -337,11 +337,12 @@ public class BabyMicro extends BaseRobot {
                     rc.move(bestMicro.dir);
                 }
             }
-            Baby.tryRatNap(); // Possible that we can ratnap before we turn
 
-            if (bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20) {
-                tryDropTrap();
+            if(state == STATE_CARRYING && bestMicro.throwAt != null && bestMicro.closestBabyDist <= 2) {
+                Baby.tryThrowRat();
             }
+
+            Baby.tryRatNap(); // Possible that we can ratnap before we turn
 
             if(!rc.canTurn()) return true; // Nothing left to micro so exit out
             Direction bestTurn = null;
@@ -372,7 +373,7 @@ public class BabyMicro extends BaseRobot {
                 rc.turn(bestTurn);
             }
 
-            if(bestMicro.babiesInAttackRange >= 2 || EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.isWithinDistanceSquared(rc.getLocation(), 8)) {
+            if(EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.isWithinDistanceSquared(rc.getLocation(), 8)) {
                 tryDropTrap();
             }
 
@@ -391,19 +392,28 @@ public class BabyMicro extends BaseRobot {
         MapLocation target = EnemyTracker.nearestEnemyBaby;
         if (EnemyTracker.nearestEnemyKingPart != null) target = EnemyTracker.nearestEnemyKingPart;
         if(!target.isWithinDistanceSquared(rc.getLocation(), 8)) return;
-
+        
+        int trapCount = 0;
         Direction dir = rc.getLocation().directionTo(target);
         MapLocation loc = rc.getLocation().add(dir);
-        if (loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
-            rc.placeRatTrap(loc);
+        MapLocation trapPlacement = null;
+        if (rc.canSenseLocation(loc) && rc.senseMapInfo(loc).getTrap() == TrapType.RAT_TRAP) trapCount++;
+        if (trapPlacement == null && loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
+            trapPlacement = loc;
         }
-        loc = rc.getLocation().add(dir.rotateLeft());
-        if (loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
-            rc.placeRatTrap(loc);
+        /*loc = rc.getLocation().add(dir.rotateLeft());
+        if (rc.canSenseLocation(loc) && rc.senseMapInfo(loc).getTrap() == TrapType.RAT_TRAP) trapCount++;
+        if (trapPlacement == null && loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
+            trapPlacement = loc;
         }
         loc = rc.getLocation().add(dir.rotateRight());
-        if (loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
-            rc.placeRatTrap(loc);
+        if (rc.canSenseLocation(loc) && rc.senseMapInfo(loc).getTrap() == TrapType.RAT_TRAP) trapCount++;
+        if (trapPlacement == null && loc.isWithinDistanceSquared(target, Constants.BABY_BUILD_TRAP_DIST) && rc.canPlaceRatTrap(loc)) {
+            trapPlacement = loc;
+        }*/
+
+        if(trapPlacement != null && EnemyTracker.babyRats.size >= trapCount) {
+            rc.placeRatTrap(trapPlacement);
         }
     }
 
@@ -802,12 +812,15 @@ public class BabyMicro extends BaseRobot {
 
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
 
-                    if (closestBabyDist != M.closestBabyDist) {
-                        if (closestBabyDist == 4) return true; // Vertical or horizontal
-                        if (M.closestBabyDist == 4) return false;
+                    if(rc.isActionReady()) {
 
-                        if(closestBabyDist == 8) return true;
-                        if(M.closestBabyDist == 8) return false;
+                        if (closestBabyDist != M.closestBabyDist) {
+                            if (closestBabyDist == 4) return true; // Vertical or horizontal
+                            if (M.closestBabyDist == 4) return false;
+
+                            if(closestBabyDist == 8) return true;
+                            if(M.closestBabyDist == 8) return false;
+                        }
                     }
 
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;

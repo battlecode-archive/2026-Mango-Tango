@@ -211,23 +211,28 @@ public class Baby extends BaseRobot {
                         {% else %}
                         score = {{ depth + 400 }}; // If enemy rat is far away it is very likely that we miss.
                         {% endif %}
+                        depth = {{ depth }};
                     } else {
                         
                         score = {{ depth }};
+                        depth = {{ depth }};
                     }
                 }
             } else if(!rc.sensePassability({{ loc }})) {
                 score = {{ depth + 200 }};
+                depth = {{ depth }};
             } else {
                 // Nothing at this location so we move along in the same direction
                 {{ recurseEval(dir, loc, depth+1) }}
             }
         } else if(!rc.onTheMap({{ loc }})) {
             score = {{ depth + 300 }};
+            depth = {{ depth }};
         }
         {% else %}
         // Nothing in the line of sight
         score = {{ depth + 400 }}; 
+        depth = {{ depth }};
         
         {% endif%}
         {% endmacro%}
@@ -253,6 +258,7 @@ public class Baby extends BaseRobot {
                 bestScore = score;
                 bestDir = {{ dir }};
                 throwLoc = {{ loc }};
+                bestDepth = depth;
             }
         }
         {% endmacro %}
@@ -261,6 +267,8 @@ public class Baby extends BaseRobot {
         
         int bestScore = 9999;
         int score = bestScore;
+        int depth = 0;
+        int bestDepth = 0;
         int distToKing = rc.getLocation().distanceSquaredTo(nearestRatKing);
         MapLocation throwLoc = null;
 
@@ -279,10 +287,12 @@ public class Baby extends BaseRobot {
             if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 200 || (enemies.length == 0 && bestScore < 400)) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
                 
-                if(rc.onTheMap(throwLoc)) {
-                    rc.setIndicatorLine(rc.getLocation(), throwLoc, 0, score, 0);
-                    RobotInfo throwedBot = rc.getCarrying();
-                    EnemyTracker.babyRats.add(throwLoc, throwedBot.getID(), roundNum, throwedBot.getHealth()); // TODO: Compute new health
+                if(rc.onTheMap(throwLoc.add(bestDir.opposite()))) {
+                    MapLocation dest = throwLoc.add(bestDir.opposite());
+                    rc.setIndicatorLine(rc.getLocation(), dest, 0, score, 0);
+                    EnemyTracker.thrownRat = rc.getCarrying();
+                    EnemyTracker.thrownRatRoundVisible = roundNum + bestDepth/2 + 1;
+                    EnemyTracker.thrownRatLoc = dest;
                 }
 
                 rc.throwRat();
@@ -425,11 +435,20 @@ public class Baby extends BaseRobot {
         //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
         Direction dir = rc.getDirection();
         MapLocation loc = rc.getLocation().add(dir);
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
+        }
         loc = rc.getLocation().add(dir.rotateLeft());
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
+        }
         loc = rc.getLocation().add(dir.rotateRight());
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
+        }
     }
 
     public static MapLocation getTarget() throws GameActionException {

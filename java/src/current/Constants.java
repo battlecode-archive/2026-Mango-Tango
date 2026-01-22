@@ -21,9 +21,9 @@ public class Constants {
     public static final int RAT_BUILD_BUFFER = 5;
 
     public static final int DEFEND_RUSH_DISTANCE = 100;
-    public static final int ONE_SHOT_THRESHOLD_SQRT = 3; // 3->9
+    public static final int ONE_SHOT_THRESHOLD = TrapType.RAT_TRAP.buildCost; // 3->9
     public static final int SPONSOR_ATTACK_DURING_STABILITY = 5; // ceil(sqrt(5))=3
-    public static final int MICRO_MIN_BYTECODE_REMAINING = 4000;
+    public static final int MICRO_MIN_BYTECODE_REMAINING = 4500;
     
     public static final int NEW_RAT_KING_HEALTH = 200;
     public static final int NEW_RAT_KING_DISTANCE = 30;

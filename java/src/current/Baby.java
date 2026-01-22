@@ -228,6 +228,8 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
         int bestScore = 9999;
         int score = bestScore;
+        int depth = 0;
+        int bestDepth = 0;
         int distToKing = rc.getLocation().distanceSquaredTo(nearestRatKing);
         MapLocation throwLoc = null;
 
@@ -247,13 +249,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 100;
                         
+                        depth = 0;
                     } else {
                         
                         score = 0;
+                        depth = 0;
                     }
                 }
             } else if(!rc.sensePassability(throwForward)) {
                 score = 200;
+                depth = 0;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
@@ -267,13 +272,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 101;
                         
+                        depth = 1;
                     } else {
                         
                         score = 1;
+                        depth = 1;
                     }
                 }
             } else if(!rc.sensePassability(throwForward)) {
                 score = 201;
+                depth = 1;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
@@ -287,37 +295,44 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 402; // If enemy rat is far away it is very likely that we miss.
                         
+                        depth = 2;
                     } else {
                         
                         score = 2;
+                        depth = 2;
                     }
                 }
             } else if(!rc.sensePassability(throwForward)) {
                 score = 202;
+                depth = 2;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
         
         // Nothing in the line of sight
         score = 403; 
+        depth = 3;
         
         
         
             }
         } else if(!rc.onTheMap(throwForward)) {
             score = 302;
+            depth = 2;
         }
         
         
             }
         } else if(!rc.onTheMap(throwForward)) {
             score = 301;
+            depth = 1;
         }
         
         
             }
         } else if(!rc.onTheMap(throwForward)) {
             score = 300;
+            depth = 0;
         }
         
         
@@ -334,6 +349,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 bestScore = score;
                 bestDir = forward;
                 throwLoc = throwForward;
+                bestDepth = depth;
             }
         }
         
@@ -355,13 +371,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 100;
                         
+                        depth = 0;
                     } else {
                         
                         score = 0;
+                        depth = 0;
                     }
                 }
             } else if(!rc.sensePassability(throwLeft)) {
                 score = 200;
+                depth = 0;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
@@ -375,13 +394,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 101;
                         
+                        depth = 1;
                     } else {
                         
                         score = 1;
+                        depth = 1;
                     }
                 }
             } else if(!rc.sensePassability(throwLeft)) {
                 score = 201;
+                depth = 1;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
@@ -395,37 +417,44 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 402; // If enemy rat is far away it is very likely that we miss.
                         
+                        depth = 2;
                     } else {
                         
                         score = 2;
+                        depth = 2;
                     }
                 }
             } else if(!rc.sensePassability(throwLeft)) {
                 score = 202;
+                depth = 2;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
         
         // Nothing in the line of sight
         score = 403; 
+        depth = 3;
         
         
         
             }
         } else if(!rc.onTheMap(throwLeft)) {
             score = 302;
+            depth = 2;
         }
         
         
             }
         } else if(!rc.onTheMap(throwLeft)) {
             score = 301;
+            depth = 1;
         }
         
         
             }
         } else if(!rc.onTheMap(throwLeft)) {
             score = 300;
+            depth = 0;
         }
         
         
@@ -442,6 +471,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 bestScore = score;
                 bestDir = left;
                 throwLoc = throwLeft;
+                bestDepth = depth;
             }
         }
         
@@ -462,13 +492,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 100;
                         
+                        depth = 0;
                     } else {
                         
                         score = 0;
+                        depth = 0;
                     }
                 }
             } else if(!rc.sensePassability(throwRight)) {
                 score = 200;
+                depth = 0;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
@@ -482,13 +515,16 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 101;
                         
+                        depth = 1;
                     } else {
                         
                         score = 1;
+                        depth = 1;
                     }
                 }
             } else if(!rc.sensePassability(throwRight)) {
                 score = 201;
+                depth = 1;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
@@ -502,37 +538,44 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                         
                         score = 402; // If enemy rat is far away it is very likely that we miss.
                         
+                        depth = 2;
                     } else {
                         
                         score = 2;
+                        depth = 2;
                     }
                 }
             } else if(!rc.sensePassability(throwRight)) {
                 score = 202;
+                depth = 2;
             } else {
                 // Nothing at this location so we move along in the same direction
                 
         
         // Nothing in the line of sight
         score = 403; 
+        depth = 3;
         
         
         
             }
         } else if(!rc.onTheMap(throwRight)) {
             score = 302;
+            depth = 2;
         }
         
         
             }
         } else if(!rc.onTheMap(throwRight)) {
             score = 301;
+            depth = 1;
         }
         
         
             }
         } else if(!rc.onTheMap(throwRight)) {
             score = 300;
+            depth = 0;
         }
         
         
@@ -549,6 +592,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 bestScore = score;
                 bestDir = right;
                 throwLoc = throwRight;
+                bestDepth = depth;
             }
         }
         
@@ -558,10 +602,12 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             if(carryingTime >= GameConstants.MAX_CARRY_DURATION-1 || bestScore < 200 || (enemies.length == 0 && bestScore < 400)) { // -1 for good measure
                 if(bestDir != forward) rc.turn(bestDir);
                 
-                if(rc.onTheMap(throwLoc)) {
-                    rc.setIndicatorLine(rc.getLocation(), throwLoc, 0, score, 0);
-                    RobotInfo throwedBot = rc.getCarrying();
-                    EnemyTracker.babyRats.add(throwLoc, throwedBot.getID(), roundNum, throwedBot.getHealth()); // TODO: Compute new health
+                if(rc.onTheMap(throwLoc.add(bestDir.opposite()))) {
+                    MapLocation dest = throwLoc.add(bestDir.opposite());
+                    rc.setIndicatorLine(rc.getLocation(), dest, 0, score, 0);
+                    EnemyTracker.thrownRat = rc.getCarrying();
+                    EnemyTracker.thrownRatRoundVisible = roundNum + bestDepth/2 + 1;
+                    EnemyTracker.thrownRatLoc = dest;
                 }
 
                 rc.throwRat();
@@ -704,11 +750,20 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
         Direction dir = rc.getDirection();
         MapLocation loc = rc.getLocation().add(dir);
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
+        }
         loc = rc.getLocation().add(dir.rotateLeft());
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
+        }
         loc = rc.getLocation().add(dir.rotateRight());
-        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) rc.carryRat(loc);
+        if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
+            rc.carryRat(loc);
+            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
+        }
     }
 
     public static MapLocation getTarget() throws GameActionException {

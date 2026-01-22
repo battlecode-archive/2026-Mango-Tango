@@ -99,8 +99,9 @@ public class KingMicro extends BaseRobot {
         void updateCat() {
             cats++;
             MapLocation catLoc = CatManager.getNearestCatPart(unitLoc, loc);
-            int d = catLoc.distanceSquaredTo(Utils.getNearestKingPart(loc, catLoc));
-            if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared)) inCatVision++;
+            MapLocation kingPart = Utils.getNearestKingPart(loc, catLoc);
+            int d = catLoc.distanceSquaredTo(Utils.getNearestKingPart(loc, kingPart));
+            if (unitLoc.isWithinDistanceSquared(kingPart, UnitType.CAT.visionConeRadiusSquared)) inCatVision++;
             if (d <= 4) inCatAttack++;
             if (d < closestCatDist && d <= 25) closestCatDist = d;
         }
@@ -116,7 +117,7 @@ public class KingMicro extends BaseRobot {
         boolean isBetterThan(MicroInfo M) {
             if (canReach != M.canReach) return canReach ? true : false;
             
-            if (cats != M.cats) return cats < M.cats;
+            
             if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
             if (inCatAttack != M.inCatAttack) return inCatAttack < M.inCatAttack;
             
