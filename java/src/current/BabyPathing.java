@@ -1390,7 +1390,7 @@ public class BabyPathing extends BaseRobot {
 
         
         
-        if(rc.canTurn() && loc.distanceSquaredTo(currentTarget) >= 8) {
+        if(rc.canTurn() && loc.distanceSquaredTo(currentTarget) >= 8 && allies.length > 0) {
             if(lastLookLeft) rc.turn(dir.rotateRight().rotateRight());
             else rc.turn(dir.rotateLeft().rotateLeft());
             lastLookLeft = !lastLookLeft;

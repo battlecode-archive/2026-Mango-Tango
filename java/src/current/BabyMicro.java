@@ -76,8 +76,8 @@ public class BabyMicro extends BaseRobot {
         if(!shouldMicro()) return false;
 
         // If we lost know about enemy that we can not see, turn towards it
-        if (rc.canTurn()) {
-            if(enemies.length == 0 && EnemyTracker.nearestEnemyBaby != null) {
+        if (rc.canTurn() && EnemyTracker.nearestEnemyKing == null && enemies.length == 0) {
+            if(EnemyTracker.nearestEnemyBaby != null) {
 
                 Direction nearDir = rc.getLocation().directionTo(EnemyTracker.nearestEnemyBaby);
                 if (!rc.getDirection().equals(nearDir) && nearDir != Direction.CENTER) {
@@ -648,7 +648,7 @@ public class BabyMicro extends BaseRobot {
                 // oxo
 
                 boolean gettingNappedByHealth = false;
-                
+
                 
                 int healthDiff = unit.getHealth() - rc.getHealth();
                 // This guarantees that we can get ratnapped
@@ -828,7 +828,7 @@ public class BabyMicro extends BaseRobot {
                 // oxo
 
                 boolean gettingNappedByHealth = false;
-                
+
                 
                 int healthDiff = unitHealth - rc.getHealth();
                 if(healthDiff > 0) {

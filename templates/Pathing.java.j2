@@ -387,7 +387,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
 
         {% if baby %}
         
-        if(rc.canTurn() && loc.distanceSquaredTo(currentTarget) >= 8) {
+        if(rc.canTurn() && loc.distanceSquaredTo(currentTarget) >= 8 && allies.length > 0) {
             if(lastLookLeft) rc.turn(dir.rotateRight().rotateRight());
             else rc.turn(dir.rotateLeft().rotateLeft());
             lastLookLeft = !lastLookLeft;
@@ -504,9 +504,6 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 {%- endif %}
                 {
                     bugPath{{length}} = currentBugPosition;
-                    {%- if not prod %}
-                    //rc.setIndicatorDot(currentBugPosition, 255,255, 0);
-                    {%- endif %}
                     pathLength++;
                 }
             }
