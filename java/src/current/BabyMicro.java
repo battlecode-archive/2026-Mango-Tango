@@ -221,8 +221,8 @@ public class BabyMicro extends BaseRobot {
             
 
             state = STATE_CARRYING;
-        } else if(rc.isActionReady() && (rc.getHealth() > 20 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) && (rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20)) {
-            Debug.addIndicatorString("cool=" + (int)(rc.getMovementCooldownTurns() + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)));
+        } else if(rc.isActionReady() && (rc.getHealth() > 20 || Baby.nearestRatKing.isWithinDistanceSquared(rc.getLocation(), 20)) && (rc.getMovementCooldownTurns() + 1.0 + 10*((double) rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY) < 20)) {
+            Debug.addIndicatorString("cool=" + (int)(rc.getMovementCooldownTurns() + 10.0*((double)1.0 + rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)));
             state = STATE_OFFENSIVE;
             
             Debug.addIndicatorString("OffenseMicro ");
@@ -282,6 +282,8 @@ public class BabyMicro extends BaseRobot {
             }
         }
 
+        int nextCooldownTrap = (int)(TrapType.RAT_TRAP.actionCooldown + rc.getActionCooldownTurns() + 10.0*((double)rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY));
+        
         if (bestMicro.canReach) {
 
             if (!bestMicro.canRatNap && !(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady())) {
@@ -336,6 +338,11 @@ public class BabyMicro extends BaseRobot {
                 }
             }
             Baby.tryRatNap(); // Possible that we can ratnap before we turn
+
+            if (bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20) {
+                tryDropTrap();
+            }
+
             if(!rc.canTurn()) return true; // Nothing left to micro so exit out
             Direction bestTurn = null;
 
@@ -376,9 +383,8 @@ public class BabyMicro extends BaseRobot {
 
     // Uses micro stuff to place trap
     public static void tryDropTrap() throws GameActionException {
-        if (!rc.isActionReady() || (EnemyTracker.nearestEnemyBaby == null || EnemyTracker.nearestEnemyKingPart == null) || !Constants.USE_TRAPS) return;
-        if (BabyVision.getBFSValue(unitLoc) >= 1000000) return;
-
+        if (!rc.isActionReady() || (EnemyTracker.nearestEnemyBaby == null && EnemyTracker.nearestEnemyKingPart == null) || !Constants.USE_TRAPS) return;
+        Debug.addIndicatorString("Trapping");
         MapLocation target = EnemyTracker.nearestEnemyBaby;
         if (EnemyTracker.nearestEnemyKingPart != null) target = EnemyTracker.nearestEnemyKingPart;
 

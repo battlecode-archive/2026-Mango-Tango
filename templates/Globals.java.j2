@@ -42,6 +42,6 @@ public class Globals extends BaseRobot {
         maxNumBabyRats = minNumBabyRats + GameConstants.NUM_ROBOTS_FOR_COST_INCREASE-1;
         //Debug.debugStr.append("stability " + avgCheeseFlow);
 
-        allowedToUpgrade = (roundNum <= GameConstants.RAT_KING_CUTOFF_ROUND) || (numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS_AFTER_CUTOFF);
+        allowedToUpgrade = minNumBabyRats >= 7 && ((roundNum <= GameConstants.RAT_KING_CUTOFF_ROUND) || (numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS_AFTER_CUTOFF));
     }
 }
