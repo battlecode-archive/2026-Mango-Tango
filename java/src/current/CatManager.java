@@ -27,6 +27,7 @@ public class CatManager extends BaseRobot {
 
 
     public static void update() throws GameActionException {
+        cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
         int nearestDist = 99999;
         for(RobotInfo r : cats) {
             if(r.getType() == UnitType.CAT) {

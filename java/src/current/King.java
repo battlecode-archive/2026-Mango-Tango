@@ -107,7 +107,6 @@ Debug.addBytecodeMeasure("BFS");
     }
 
     public static void startTurn() throws GameActionException {
-        CatManager.update();
         
 
 Debug.addBytecodeMeasure("Sense");
@@ -312,6 +311,45 @@ Debug.addBytecodeMeasure("EnemyTracker");
             rc.buildRat(loc.add(dir));
             babyDirCount[dir.ordinal()]++;
         }
+    }
+
+    static public void emergencySpawn() throws GameActionException {
+        if (!rc.isActionReady() || EnemyTracker.nearestEnemyBaby == null) return;
+
+        // If we are king and outnumbered, we use the reserve
+        if (Globals.spendableCheese < Globals.ratBuildCostBuffer
+            && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
+        
+        if (Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > 16) return;
+        
+        MapLocation[] locs = new MapLocation[16];
+        MapLocation bestLoc = null;
+        MapLocation backup = null;
+        int bestDist = 100000;
+        int index = 0;
+        for(MapInfo mi : rc.senseNearbyMapInfos(13)) {
+            MapLocation loc = mi.getMapLocation();
+            if (rc.canBuildRat(loc)) {
+                rc.setIndicatorDot(loc, 0, 255, 255);
+
+                int dist = loc.distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
+                if (dist < bestDist && dist != 1) { // Distance one prevents us from getting rat napped immediately
+                    bestLoc = loc;
+                    bestDist = dist;
+                }
+            }
+        }
+
+        if (bestLoc == null) return;
+
+        if (rc.canTurn()) {
+            if (bestLoc.directionTo(EnemyTracker.nearestEnemyBaby) != Direction.CENTER) {
+                rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
+            } else {
+                rc.turn(rc.getLocation().directionTo(bestLoc));
+            }
+        } 
+        rc.buildRat(bestLoc);
     }
 
     public static void tryDigDirt() throws GameActionException {

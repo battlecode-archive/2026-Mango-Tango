@@ -4,6 +4,15 @@ import battlecode.common.*;
 public class PapaVision extends BaseRobot {
 
     
+    public static final char SEEN_BIT = 1;
+    public static final char WALL_BIT = 1 << 1;
+
+    //  0 = unseen
+    //  1 = no wall
+    //  2 = wall
+    public static char[] map = Constants.STRING_LEN_4200.toCharArray();
+
+    
     
 
     // Local vision, dirtCount counts the number of dirt in a 3x3 grid, and 9999 if there is a wall
@@ -1370,8 +1379,6 @@ public class PapaVision extends BaseRobot {
         
 
         
-
-        
             
         //value60 = 0;
         //dir60 = null;
@@ -1391,7 +1398,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map60 = null;
+            //map60 = null;
             passability60 = 1000000;
         }
         
@@ -1415,7 +1422,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map49 = null;
+            //map49 = null;
             passability49 = 1000000;
         }
         
@@ -1439,7 +1446,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map59 = null;
+            //map59 = null;
             passability59 = 1000000;
         }
         
@@ -1463,7 +1470,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map61 = null;
+            //map61 = null;
             passability61 = 1000000;
         }
         
@@ -1487,7 +1494,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map71 = null;
+            //map71 = null;
             passability71 = 1000000;
         }
         
@@ -1511,7 +1518,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map48 = null;
+            //map48 = null;
             passability48 = 1000000;
         }
         
@@ -1535,7 +1542,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map50 = null;
+            //map50 = null;
             passability50 = 1000000;
         }
         
@@ -1559,7 +1566,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map70 = null;
+            //map70 = null;
             passability70 = 1000000;
         }
         
@@ -1583,7 +1590,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map72 = null;
+            //map72 = null;
             passability72 = 1000000;
         }
         
@@ -1607,7 +1614,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map38 = null;
+            //map38 = null;
             passability38 = 1000000;
         }
         
@@ -1631,7 +1638,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map58 = null;
+            //map58 = null;
             passability58 = 1000000;
         }
         
@@ -1655,7 +1662,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map62 = null;
+            //map62 = null;
             passability62 = 1000000;
         }
         
@@ -1679,7 +1686,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map82 = null;
+            //map82 = null;
             passability82 = 1000000;
         }
         
@@ -1703,7 +1710,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map37 = null;
+            //map37 = null;
             passability37 = 1000000;
         }
         
@@ -1727,7 +1734,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map39 = null;
+            //map39 = null;
             passability39 = 1000000;
         }
         
@@ -1751,7 +1758,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map47 = null;
+            //map47 = null;
             passability47 = 1000000;
         }
         
@@ -1775,7 +1782,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map51 = null;
+            //map51 = null;
             passability51 = 1000000;
         }
         
@@ -1799,7 +1806,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map69 = null;
+            //map69 = null;
             passability69 = 1000000;
         }
         
@@ -1823,7 +1830,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map73 = null;
+            //map73 = null;
             passability73 = 1000000;
         }
         
@@ -1847,7 +1854,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map81 = null;
+            //map81 = null;
             passability81 = 1000000;
         }
         
@@ -1871,7 +1878,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map83 = null;
+            //map83 = null;
             passability83 = 1000000;
         }
         
@@ -1895,7 +1902,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map36 = null;
+            //map36 = null;
             passability36 = 1000000;
         }
         
@@ -1919,7 +1926,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map40 = null;
+            //map40 = null;
             passability40 = 1000000;
         }
         
@@ -1943,7 +1950,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map80 = null;
+            //map80 = null;
             passability80 = 1000000;
         }
         
@@ -1967,7 +1974,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map84 = null;
+            //map84 = null;
             passability84 = 1000000;
         }
         
@@ -1991,7 +1998,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map27 = null;
+            //map27 = null;
             passability27 = 1000000;
         }
         
@@ -2015,7 +2022,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map57 = null;
+            //map57 = null;
             passability57 = 1000000;
         }
         
@@ -2039,7 +2046,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map63 = null;
+            //map63 = null;
             passability63 = 1000000;
         }
         
@@ -2063,7 +2070,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map93 = null;
+            //map93 = null;
             passability93 = 1000000;
         }
         
@@ -2087,7 +2094,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map26 = null;
+            //map26 = null;
             passability26 = 1000000;
         }
         
@@ -2111,7 +2118,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map28 = null;
+            //map28 = null;
             passability28 = 1000000;
         }
         
@@ -2135,7 +2142,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map46 = null;
+            //map46 = null;
             passability46 = 1000000;
         }
         
@@ -2159,7 +2166,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map52 = null;
+            //map52 = null;
             passability52 = 1000000;
         }
         
@@ -2183,7 +2190,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map68 = null;
+            //map68 = null;
             passability68 = 1000000;
         }
         
@@ -2207,7 +2214,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map74 = null;
+            //map74 = null;
             passability74 = 1000000;
         }
         
@@ -2231,7 +2238,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map92 = null;
+            //map92 = null;
             passability92 = 1000000;
         }
         
@@ -2255,7 +2262,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map94 = null;
+            //map94 = null;
             passability94 = 1000000;
         }
         
@@ -2279,7 +2286,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map25 = null;
+            //map25 = null;
             passability25 = 1000000;
         }
         
@@ -2303,7 +2310,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map29 = null;
+            //map29 = null;
             passability29 = 1000000;
         }
         
@@ -2327,7 +2334,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map35 = null;
+            //map35 = null;
             passability35 = 1000000;
         }
         
@@ -2351,7 +2358,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map41 = null;
+            //map41 = null;
             passability41 = 1000000;
         }
         
@@ -2375,7 +2382,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map79 = null;
+            //map79 = null;
             passability79 = 1000000;
         }
         
@@ -2399,7 +2406,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map85 = null;
+            //map85 = null;
             passability85 = 1000000;
         }
         
@@ -2423,7 +2430,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map91 = null;
+            //map91 = null;
             passability91 = 1000000;
         }
         
@@ -2447,7 +2454,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map95 = null;
+            //map95 = null;
             passability95 = 1000000;
         }
         
@@ -2471,7 +2478,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map16 = null;
+            //map16 = null;
             passability16 = 1000000;
         }
         
@@ -2495,7 +2502,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map56 = null;
+            //map56 = null;
             passability56 = 1000000;
         }
         
@@ -2519,7 +2526,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map64 = null;
+            //map64 = null;
             passability64 = 1000000;
         }
         
@@ -2543,7 +2550,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map104 = null;
+            //map104 = null;
             passability104 = 1000000;
         }
         
@@ -2567,7 +2574,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map15 = null;
+            //map15 = null;
             passability15 = 1000000;
         }
         
@@ -2591,7 +2598,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map17 = null;
+            //map17 = null;
             passability17 = 1000000;
         }
         
@@ -2615,7 +2622,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map45 = null;
+            //map45 = null;
             passability45 = 1000000;
         }
         
@@ -2639,7 +2646,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map53 = null;
+            //map53 = null;
             passability53 = 1000000;
         }
         
@@ -2663,7 +2670,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map67 = null;
+            //map67 = null;
             passability67 = 1000000;
         }
         
@@ -2687,7 +2694,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map75 = null;
+            //map75 = null;
             passability75 = 1000000;
         }
         
@@ -2711,7 +2718,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map103 = null;
+            //map103 = null;
             passability103 = 1000000;
         }
         
@@ -2735,7 +2742,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map105 = null;
+            //map105 = null;
             passability105 = 1000000;
         }
         
@@ -2759,7 +2766,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map24 = null;
+            //map24 = null;
             passability24 = 1000000;
         }
         
@@ -2783,7 +2790,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map30 = null;
+            //map30 = null;
             passability30 = 1000000;
         }
         
@@ -2807,7 +2814,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map90 = null;
+            //map90 = null;
             passability90 = 1000000;
         }
         
@@ -2831,7 +2838,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map96 = null;
+            //map96 = null;
             passability96 = 1000000;
         }
         
@@ -2855,7 +2862,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map14 = null;
+            //map14 = null;
             passability14 = 1000000;
         }
         
@@ -2879,7 +2886,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map18 = null;
+            //map18 = null;
             passability18 = 1000000;
         }
         
@@ -2903,7 +2910,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map34 = null;
+            //map34 = null;
             passability34 = 1000000;
         }
         
@@ -2927,7 +2934,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map42 = null;
+            //map42 = null;
             passability42 = 1000000;
         }
         
@@ -2951,7 +2958,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map78 = null;
+            //map78 = null;
             passability78 = 1000000;
         }
         
@@ -2975,7 +2982,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map86 = null;
+            //map86 = null;
             passability86 = 1000000;
         }
         
@@ -2999,7 +3006,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map102 = null;
+            //map102 = null;
             passability102 = 1000000;
         }
         
@@ -3023,7 +3030,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map106 = null;
+            //map106 = null;
             passability106 = 1000000;
         }
         
@@ -3047,7 +3054,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map5 = null;
+            //map5 = null;
             passability5 = 1000000;
         }
         
@@ -3071,7 +3078,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map13 = null;
+            //map13 = null;
             passability13 = 1000000;
         }
         
@@ -3095,7 +3102,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map19 = null;
+            //map19 = null;
             passability19 = 1000000;
         }
         
@@ -3119,7 +3126,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map23 = null;
+            //map23 = null;
             passability23 = 1000000;
         }
         
@@ -3143,7 +3150,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map31 = null;
+            //map31 = null;
             passability31 = 1000000;
         }
         
@@ -3167,7 +3174,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map55 = null;
+            //map55 = null;
             passability55 = 1000000;
         }
         
@@ -3191,7 +3198,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map65 = null;
+            //map65 = null;
             passability65 = 1000000;
         }
         
@@ -3215,7 +3222,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map89 = null;
+            //map89 = null;
             passability89 = 1000000;
         }
         
@@ -3239,7 +3246,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map97 = null;
+            //map97 = null;
             passability97 = 1000000;
         }
         
@@ -3263,7 +3270,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map101 = null;
+            //map101 = null;
             passability101 = 1000000;
         }
         
@@ -3287,7 +3294,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map107 = null;
+            //map107 = null;
             passability107 = 1000000;
         }
         
@@ -3311,7 +3318,7 @@ public class PapaVision extends BaseRobot {
                 
             }
         } else {
-            map115 = null;
+            //map115 = null;
             passability115 = 1000000;
         }
         
@@ -6359,498 +6366,1105 @@ public class PapaVision extends BaseRobot {
         }
     }
 
+
+    public static int getPassability(MapLocation loc) {
+        switch(59 - loc.y) {
+            
+            case 0:
+                //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
+                if (((wall0 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen0 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 1:
+                //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
+                if (((wall1 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen1 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 2:
+                //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
+                if (((wall2 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen2 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 3:
+                //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
+                if (((wall3 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen3 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 4:
+                //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
+                if (((wall4 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen4 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 5:
+                //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
+                if (((wall5 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen5 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 6:
+                //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
+                if (((wall6 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen6 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 7:
+                //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
+                if (((wall7 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen7 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 8:
+                //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
+                if (((wall8 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen8 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 9:
+                //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
+                if (((wall9 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen9 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 10:
+                //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
+                if (((wall10 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen10 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 11:
+                //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
+                if (((wall11 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen11 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 12:
+                //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
+                if (((wall12 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen12 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 13:
+                //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
+                if (((wall13 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen13 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 14:
+                //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
+                if (((wall14 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen14 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 15:
+                //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
+                if (((wall15 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen15 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 16:
+                //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
+                if (((wall16 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen16 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 17:
+                //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
+                if (((wall17 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen17 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 18:
+                //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
+                if (((wall18 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen18 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 19:
+                //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
+                if (((wall19 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen19 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 20:
+                //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
+                if (((wall20 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen20 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 21:
+                //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
+                if (((wall21 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen21 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 22:
+                //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
+                if (((wall22 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen22 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 23:
+                //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
+                if (((wall23 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen23 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 24:
+                //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
+                if (((wall24 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen24 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 25:
+                //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
+                if (((wall25 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen25 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 26:
+                //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
+                if (((wall26 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen26 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 27:
+                //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
+                if (((wall27 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen27 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 28:
+                //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
+                if (((wall28 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen28 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 29:
+                //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
+                if (((wall29 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen29 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 30:
+                //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
+                if (((wall30 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen30 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 31:
+                //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
+                if (((wall31 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen31 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 32:
+                //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
+                if (((wall32 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen32 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 33:
+                //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
+                if (((wall33 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen33 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 34:
+                //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
+                if (((wall34 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen34 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 35:
+                //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
+                if (((wall35 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen35 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 36:
+                //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
+                if (((wall36 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen36 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 37:
+                //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
+                if (((wall37 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen37 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 38:
+                //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
+                if (((wall38 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen38 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 39:
+                //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
+                if (((wall39 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen39 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 40:
+                //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
+                if (((wall40 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen40 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 41:
+                //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
+                if (((wall41 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen41 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 42:
+                //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
+                if (((wall42 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen42 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 43:
+                //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
+                if (((wall43 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen43 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 44:
+                //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
+                if (((wall44 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen44 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 45:
+                //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
+                if (((wall45 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen45 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 46:
+                //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
+                if (((wall46 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen46 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 47:
+                //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
+                if (((wall47 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen47 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 48:
+                //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
+                if (((wall48 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen48 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 49:
+                //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
+                if (((wall49 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen49 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 50:
+                //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
+                if (((wall50 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen50 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 51:
+                //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
+                if (((wall51 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen51 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 52:
+                //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
+                if (((wall52 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen52 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 53:
+                //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
+                if (((wall53 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen53 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 54:
+                //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
+                if (((wall54 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen54 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 55:
+                //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
+                if (((wall55 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen55 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 56:
+                //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
+                if (((wall56 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen56 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 57:
+                //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
+                if (((wall57 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen57 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 58:
+                //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
+                if (((wall58 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen58 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+            case 59:
+                //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
+                if (((wall59 >>> (58-loc.x)) & 1) > 0) {
+                    return 1000000;
+                } else if (((seen59 >>> (58-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            
+        }
+        return 1000000;
+    }
+
     public static boolean isWall(MapLocation loc) {
-        int shift = 58-loc.x;
+
         //System.out.println(shift + ", " + (60 - loc.y - 1));
         switch(59 - loc.y) {
             
             case 0:
             //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
-            return (((wall0 >>> shift) & 1) > 0);
+            return (((wall0 >>> (58-loc.x)) & 1) > 0);
             
             case 1:
             //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
-            return (((wall1 >>> shift) & 1) > 0);
+            return (((wall1 >>> (58-loc.x)) & 1) > 0);
             
             case 2:
             //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
-            return (((wall2 >>> shift) & 1) > 0);
+            return (((wall2 >>> (58-loc.x)) & 1) > 0);
             
             case 3:
             //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
-            return (((wall3 >>> shift) & 1) > 0);
+            return (((wall3 >>> (58-loc.x)) & 1) > 0);
             
             case 4:
             //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
-            return (((wall4 >>> shift) & 1) > 0);
+            return (((wall4 >>> (58-loc.x)) & 1) > 0);
             
             case 5:
             //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
-            return (((wall5 >>> shift) & 1) > 0);
+            return (((wall5 >>> (58-loc.x)) & 1) > 0);
             
             case 6:
             //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
-            return (((wall6 >>> shift) & 1) > 0);
+            return (((wall6 >>> (58-loc.x)) & 1) > 0);
             
             case 7:
             //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
-            return (((wall7 >>> shift) & 1) > 0);
+            return (((wall7 >>> (58-loc.x)) & 1) > 0);
             
             case 8:
             //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
-            return (((wall8 >>> shift) & 1) > 0);
+            return (((wall8 >>> (58-loc.x)) & 1) > 0);
             
             case 9:
             //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
-            return (((wall9 >>> shift) & 1) > 0);
+            return (((wall9 >>> (58-loc.x)) & 1) > 0);
             
             case 10:
             //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
-            return (((wall10 >>> shift) & 1) > 0);
+            return (((wall10 >>> (58-loc.x)) & 1) > 0);
             
             case 11:
             //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
-            return (((wall11 >>> shift) & 1) > 0);
+            return (((wall11 >>> (58-loc.x)) & 1) > 0);
             
             case 12:
             //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
-            return (((wall12 >>> shift) & 1) > 0);
+            return (((wall12 >>> (58-loc.x)) & 1) > 0);
             
             case 13:
             //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
-            return (((wall13 >>> shift) & 1) > 0);
+            return (((wall13 >>> (58-loc.x)) & 1) > 0);
             
             case 14:
             //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
-            return (((wall14 >>> shift) & 1) > 0);
+            return (((wall14 >>> (58-loc.x)) & 1) > 0);
             
             case 15:
             //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
-            return (((wall15 >>> shift) & 1) > 0);
+            return (((wall15 >>> (58-loc.x)) & 1) > 0);
             
             case 16:
             //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
-            return (((wall16 >>> shift) & 1) > 0);
+            return (((wall16 >>> (58-loc.x)) & 1) > 0);
             
             case 17:
             //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
-            return (((wall17 >>> shift) & 1) > 0);
+            return (((wall17 >>> (58-loc.x)) & 1) > 0);
             
             case 18:
             //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
-            return (((wall18 >>> shift) & 1) > 0);
+            return (((wall18 >>> (58-loc.x)) & 1) > 0);
             
             case 19:
             //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
-            return (((wall19 >>> shift) & 1) > 0);
+            return (((wall19 >>> (58-loc.x)) & 1) > 0);
             
             case 20:
             //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
-            return (((wall20 >>> shift) & 1) > 0);
+            return (((wall20 >>> (58-loc.x)) & 1) > 0);
             
             case 21:
             //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
-            return (((wall21 >>> shift) & 1) > 0);
+            return (((wall21 >>> (58-loc.x)) & 1) > 0);
             
             case 22:
             //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
-            return (((wall22 >>> shift) & 1) > 0);
+            return (((wall22 >>> (58-loc.x)) & 1) > 0);
             
             case 23:
             //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
-            return (((wall23 >>> shift) & 1) > 0);
+            return (((wall23 >>> (58-loc.x)) & 1) > 0);
             
             case 24:
             //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
-            return (((wall24 >>> shift) & 1) > 0);
+            return (((wall24 >>> (58-loc.x)) & 1) > 0);
             
             case 25:
             //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
-            return (((wall25 >>> shift) & 1) > 0);
+            return (((wall25 >>> (58-loc.x)) & 1) > 0);
             
             case 26:
             //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
-            return (((wall26 >>> shift) & 1) > 0);
+            return (((wall26 >>> (58-loc.x)) & 1) > 0);
             
             case 27:
             //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
-            return (((wall27 >>> shift) & 1) > 0);
+            return (((wall27 >>> (58-loc.x)) & 1) > 0);
             
             case 28:
             //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
-            return (((wall28 >>> shift) & 1) > 0);
+            return (((wall28 >>> (58-loc.x)) & 1) > 0);
             
             case 29:
             //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
-            return (((wall29 >>> shift) & 1) > 0);
+            return (((wall29 >>> (58-loc.x)) & 1) > 0);
             
             case 30:
             //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
-            return (((wall30 >>> shift) & 1) > 0);
+            return (((wall30 >>> (58-loc.x)) & 1) > 0);
             
             case 31:
             //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
-            return (((wall31 >>> shift) & 1) > 0);
+            return (((wall31 >>> (58-loc.x)) & 1) > 0);
             
             case 32:
             //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
-            return (((wall32 >>> shift) & 1) > 0);
+            return (((wall32 >>> (58-loc.x)) & 1) > 0);
             
             case 33:
             //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
-            return (((wall33 >>> shift) & 1) > 0);
+            return (((wall33 >>> (58-loc.x)) & 1) > 0);
             
             case 34:
             //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
-            return (((wall34 >>> shift) & 1) > 0);
+            return (((wall34 >>> (58-loc.x)) & 1) > 0);
             
             case 35:
             //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
-            return (((wall35 >>> shift) & 1) > 0);
+            return (((wall35 >>> (58-loc.x)) & 1) > 0);
             
             case 36:
             //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
-            return (((wall36 >>> shift) & 1) > 0);
+            return (((wall36 >>> (58-loc.x)) & 1) > 0);
             
             case 37:
             //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
-            return (((wall37 >>> shift) & 1) > 0);
+            return (((wall37 >>> (58-loc.x)) & 1) > 0);
             
             case 38:
             //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
-            return (((wall38 >>> shift) & 1) > 0);
+            return (((wall38 >>> (58-loc.x)) & 1) > 0);
             
             case 39:
             //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
-            return (((wall39 >>> shift) & 1) > 0);
+            return (((wall39 >>> (58-loc.x)) & 1) > 0);
             
             case 40:
             //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
-            return (((wall40 >>> shift) & 1) > 0);
+            return (((wall40 >>> (58-loc.x)) & 1) > 0);
             
             case 41:
             //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
-            return (((wall41 >>> shift) & 1) > 0);
+            return (((wall41 >>> (58-loc.x)) & 1) > 0);
             
             case 42:
             //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
-            return (((wall42 >>> shift) & 1) > 0);
+            return (((wall42 >>> (58-loc.x)) & 1) > 0);
             
             case 43:
             //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
-            return (((wall43 >>> shift) & 1) > 0);
+            return (((wall43 >>> (58-loc.x)) & 1) > 0);
             
             case 44:
             //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
-            return (((wall44 >>> shift) & 1) > 0);
+            return (((wall44 >>> (58-loc.x)) & 1) > 0);
             
             case 45:
             //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
-            return (((wall45 >>> shift) & 1) > 0);
+            return (((wall45 >>> (58-loc.x)) & 1) > 0);
             
             case 46:
             //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
-            return (((wall46 >>> shift) & 1) > 0);
+            return (((wall46 >>> (58-loc.x)) & 1) > 0);
             
             case 47:
             //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
-            return (((wall47 >>> shift) & 1) > 0);
+            return (((wall47 >>> (58-loc.x)) & 1) > 0);
             
             case 48:
             //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
-            return (((wall48 >>> shift) & 1) > 0);
+            return (((wall48 >>> (58-loc.x)) & 1) > 0);
             
             case 49:
             //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
-            return (((wall49 >>> shift) & 1) > 0);
+            return (((wall49 >>> (58-loc.x)) & 1) > 0);
             
             case 50:
             //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
-            return (((wall50 >>> shift) & 1) > 0);
+            return (((wall50 >>> (58-loc.x)) & 1) > 0);
             
             case 51:
             //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
-            return (((wall51 >>> shift) & 1) > 0);
+            return (((wall51 >>> (58-loc.x)) & 1) > 0);
             
             case 52:
             //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
-            return (((wall52 >>> shift) & 1) > 0);
+            return (((wall52 >>> (58-loc.x)) & 1) > 0);
             
             case 53:
             //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
-            return (((wall53 >>> shift) & 1) > 0);
+            return (((wall53 >>> (58-loc.x)) & 1) > 0);
             
             case 54:
             //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
-            return (((wall54 >>> shift) & 1) > 0);
+            return (((wall54 >>> (58-loc.x)) & 1) > 0);
             
             case 55:
             //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
-            return (((wall55 >>> shift) & 1) > 0);
+            return (((wall55 >>> (58-loc.x)) & 1) > 0);
             
             case 56:
             //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
-            return (((wall56 >>> shift) & 1) > 0);
+            return (((wall56 >>> (58-loc.x)) & 1) > 0);
             
             case 57:
             //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
-            return (((wall57 >>> shift) & 1) > 0);
+            return (((wall57 >>> (58-loc.x)) & 1) > 0);
             
             case 58:
             //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
-            return (((wall58 >>> shift) & 1) > 0);
+            return (((wall58 >>> (58-loc.x)) & 1) > 0);
             
             case 59:
             //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
-            return (((wall59 >>> shift) & 1) > 0);
+            return (((wall59 >>> (58-loc.x)) & 1) > 0);
             
         }
         return false;
     }
 
     public static boolean isSeen(MapLocation loc) {
-        int shift = 58-loc.x;
         //System.out.println(shift + ", " + (60 - loc.y - 1));
         switch(59 - loc.y) {
             
             case 0:
-            return (((seen0 >>> shift) & 1) > 0);
+            return (((seen0 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
             
             case 1:
-            return (((seen1 >>> shift) & 1) > 0);
+            return (((seen1 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
             
             case 2:
-            return (((seen2 >>> shift) & 1) > 0);
+            return (((seen2 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
             
             case 3:
-            return (((seen3 >>> shift) & 1) > 0);
+            return (((seen3 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
             
             case 4:
-            return (((seen4 >>> shift) & 1) > 0);
+            return (((seen4 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
             
             case 5:
-            return (((seen5 >>> shift) & 1) > 0);
+            return (((seen5 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
             
             case 6:
-            return (((seen6 >>> shift) & 1) > 0);
+            return (((seen6 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
             
             case 7:
-            return (((seen7 >>> shift) & 1) > 0);
+            return (((seen7 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
             
             case 8:
-            return (((seen8 >>> shift) & 1) > 0);
+            return (((seen8 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
             
             case 9:
-            return (((seen9 >>> shift) & 1) > 0);
+            return (((seen9 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
             
             case 10:
-            return (((seen10 >>> shift) & 1) > 0);
+            return (((seen10 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
             
             case 11:
-            return (((seen11 >>> shift) & 1) > 0);
+            return (((seen11 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
             
             case 12:
-            return (((seen12 >>> shift) & 1) > 0);
+            return (((seen12 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
             
             case 13:
-            return (((seen13 >>> shift) & 1) > 0);
+            return (((seen13 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
             
             case 14:
-            return (((seen14 >>> shift) & 1) > 0);
+            return (((seen14 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
             
             case 15:
-            return (((seen15 >>> shift) & 1) > 0);
+            return (((seen15 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
             
             case 16:
-            return (((seen16 >>> shift) & 1) > 0);
+            return (((seen16 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
             
             case 17:
-            return (((seen17 >>> shift) & 1) > 0);
+            return (((seen17 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
             
             case 18:
-            return (((seen18 >>> shift) & 1) > 0);
+            return (((seen18 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
             
             case 19:
-            return (((seen19 >>> shift) & 1) > 0);
+            return (((seen19 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
             
             case 20:
-            return (((seen20 >>> shift) & 1) > 0);
+            return (((seen20 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
             
             case 21:
-            return (((seen21 >>> shift) & 1) > 0);
+            return (((seen21 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
             
             case 22:
-            return (((seen22 >>> shift) & 1) > 0);
+            return (((seen22 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
             
             case 23:
-            return (((seen23 >>> shift) & 1) > 0);
+            return (((seen23 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
             
             case 24:
-            return (((seen24 >>> shift) & 1) > 0);
+            return (((seen24 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
             
             case 25:
-            return (((seen25 >>> shift) & 1) > 0);
+            return (((seen25 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
             
             case 26:
-            return (((seen26 >>> shift) & 1) > 0);
+            return (((seen26 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
             
             case 27:
-            return (((seen27 >>> shift) & 1) > 0);
+            return (((seen27 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
             
             case 28:
-            return (((seen28 >>> shift) & 1) > 0);
+            return (((seen28 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
             
             case 29:
-            return (((seen29 >>> shift) & 1) > 0);
+            return (((seen29 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
             
             case 30:
-            return (((seen30 >>> shift) & 1) > 0);
+            return (((seen30 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
             
             case 31:
-            return (((seen31 >>> shift) & 1) > 0);
+            return (((seen31 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
             
             case 32:
-            return (((seen32 >>> shift) & 1) > 0);
+            return (((seen32 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
             
             case 33:
-            return (((seen33 >>> shift) & 1) > 0);
+            return (((seen33 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
             
             case 34:
-            return (((seen34 >>> shift) & 1) > 0);
+            return (((seen34 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
             
             case 35:
-            return (((seen35 >>> shift) & 1) > 0);
+            return (((seen35 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
             
             case 36:
-            return (((seen36 >>> shift) & 1) > 0);
+            return (((seen36 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
             
             case 37:
-            return (((seen37 >>> shift) & 1) > 0);
+            return (((seen37 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
             
             case 38:
-            return (((seen38 >>> shift) & 1) > 0);
+            return (((seen38 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
             
             case 39:
-            return (((seen39 >>> shift) & 1) > 0);
+            return (((seen39 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
             
             case 40:
-            return (((seen40 >>> shift) & 1) > 0);
+            return (((seen40 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
             
             case 41:
-            return (((seen41 >>> shift) & 1) > 0);
+            return (((seen41 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
             
             case 42:
-            return (((seen42 >>> shift) & 1) > 0);
+            return (((seen42 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
             
             case 43:
-            return (((seen43 >>> shift) & 1) > 0);
+            return (((seen43 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
             
             case 44:
-            return (((seen44 >>> shift) & 1) > 0);
+            return (((seen44 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
             
             case 45:
-            return (((seen45 >>> shift) & 1) > 0);
+            return (((seen45 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
             
             case 46:
-            return (((seen46 >>> shift) & 1) > 0);
+            return (((seen46 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
             
             case 47:
-            return (((seen47 >>> shift) & 1) > 0);
+            return (((seen47 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
             
             case 48:
-            return (((seen48 >>> shift) & 1) > 0);
+            return (((seen48 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
             
             case 49:
-            return (((seen49 >>> shift) & 1) > 0);
+            return (((seen49 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
             
             case 50:
-            return (((seen50 >>> shift) & 1) > 0);
+            return (((seen50 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
             
             case 51:
-            return (((seen51 >>> shift) & 1) > 0);
+            return (((seen51 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
             
             case 52:
-            return (((seen52 >>> shift) & 1) > 0);
+            return (((seen52 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
             
             case 53:
-            return (((seen53 >>> shift) & 1) > 0);
+            return (((seen53 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
             
             case 54:
-            return (((seen54 >>> shift) & 1) > 0);
+            return (((seen54 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
             
             case 55:
-            return (((seen55 >>> shift) & 1) > 0);
+            return (((seen55 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
             
             case 56:
-            return (((seen56 >>> shift) & 1) > 0);
+            return (((seen56 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
             
             case 57:
-            return (((seen57 >>> shift) & 1) > 0);
+            return (((seen57 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
             
             case 58:
-            return (((seen58 >>> shift) & 1) > 0);
+            return (((seen58 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
             
             case 59:
-            return (((seen59 >>> shift) & 1) > 0);
+            return (((seen59 >>> (58-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
             
         }

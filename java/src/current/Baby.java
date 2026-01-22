@@ -140,7 +140,6 @@ Debug.addBytecodeMeasure(" Attack2 ");
     }
 
     public static void startTurn() throws GameActionException {
-        CatManager.update(); // Need to have this before Vision because dist BFS is weighted with cat distance
         
 
 Debug.addBytecodeMeasure(" Cat ");

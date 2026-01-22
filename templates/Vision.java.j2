@@ -3,6 +3,15 @@ import battlecode.common.*;
 
 public class {{ robotName }}Vision extends BaseRobot {
 
+    
+    public static final char SEEN_BIT = 1;
+    public static final char WALL_BIT = 1 << 1;
+
+    //  0 = unseen
+    //  1 = no wall
+    //  2 = wall
+    public static char[] map = Constants.STRING_LEN_4200.toCharArray();
+
     {% set MIDDLE_OFFSET = intDiv(VISION_WIDTH, 2) %}
     {% if baby %}
     {%- set visible = visible20 -%}
@@ -95,34 +104,28 @@ public class {{ robotName }}Vision extends BaseRobot {
                 {% endif %}
             }
             {%- else %}
-            if (isWall({{ value.loc_var }})) passability{{ value.id }} = {{ infty }};
-            else if(isSeen({{ value.loc_var }})) {
-                {% if nearCat %}
-                int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
-                if (d2 <= 20) {
-                    passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
+            if(isSeen({{ value.loc_var }})) {
+                if (isWall({{ value.loc_var }})) {
+                    passability{{ value.id }} = {{ infty }};
                 } else {
+                    {% if nearCat %}
+                    int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
+                    if (d2 <= 20) {
+                        passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
+                    } else {
+                        passability{{ value.id }} = 0;
+                    }
+                    
+                    {% else %}
                     passability{{ value.id }} = 0;
+                    {% endif %}
                 }
-                
-                {% else %}
-                passability{{ value.id }} = 0;
-                {% endif %}
-            } else passability{{ value.id }} = {{ infty }};
+            } else {
+                passability{{ value.id }} = {{ infty }};
+            }
             {% endif %}
         } else {
-            {{ value.map_var }} = null;
-            passability{{ value.id }} = {{ infty }};
-        }
-        {% endmacro %}
-
-        {% macro checkAdjacent(dir, key, value)%}
-        {{ value.loc_var }} = rc.getLocation().translate({{ key[0] }}, {{ key[1] }});
-        if (rc.onTheMap({{ value.loc_var }})) {
-           // if (rc.canMove({{ dir }})) passability{{ value.id }} = 0;
-            //else passability{{ value.id }} = {{ infty }};
-        } else {
-            {{ value.map_var }} = null;
+            //{{ value.map_var }} = null;
             passability{{ value.id }} = {{ infty }};
         }
         {% endmacro %}
@@ -254,26 +257,43 @@ public class {{ robotName }}Vision extends BaseRobot {
         }
     }
 
+
+    public static int getPassability(MapLocation loc) {
+        switch({{ 60-1 }} - loc.y) {
+            {% for ny in range(60) %}
+            case {{ ny }}:
+                //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
+                if (((wall{{ ny }} >>> ({{ 60-2 }}-loc.x)) & 1) > 0) {
+                    return {{ infty }};
+                } else if (((seen{{ ny }} >>> ({{ 60-2 }}-loc.x)) & 1) > 0) {
+                    return 0;
+                } else {
+
+                }
+            {% endfor %}
+        }
+        return {{ infty }};
+    }
+
     public static boolean isWall(MapLocation loc) {
-        int shift = {{ 60-2 }}-loc.x;
+
         //System.out.println(shift + ", " + (60 - loc.y - 1));
         switch({{ 60-1 }} - loc.y) {
             {% for ny in range(60) %}
             case {{ ny }}:
             //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
-            return (((wall{{ ny }} >>> shift) & 1) > 0);
+            return (((wall{{ ny }} >>> ({{ 60-2 }}-loc.x)) & 1) > 0);
             {% endfor %}
         }
         return false;
     }
 
     public static boolean isSeen(MapLocation loc) {
-        int shift = {{ 60-2 }}-loc.x;
         //System.out.println(shift + ", " + (60 - loc.y - 1));
         switch({{ 60-1 }} - loc.y) {
             {% for ny in range(60) %}
             case {{ ny }}:
-            return (((seen{{ ny }} >>> shift) & 1) > 0);
+            return (((seen{{ ny }} >>> ({{ 60-2 }}-loc.x)) & 1) > 0);
             //System.out.println(shift + ", " + {{ 60-ny-1 }} + ".. " + String.format("%60s", Long.toBinaryString(wall{{ 60-ny-1 }})).replace(' ', '0'));
             {% endfor %}
         }

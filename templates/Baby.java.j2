@@ -131,7 +131,6 @@ public class Baby extends BaseRobot {
     }
 
     public static void startTurn() throws GameActionException {
-        CatManager.update(); // Need to have this before Vision because dist BFS is weighted with cat distance
         {{ debug.addBytecodeMeasure('" Cat "') }}
         BabyVision.updateVision();
         {{ debug.addBytecodeMeasure('"Update Vision "') }}

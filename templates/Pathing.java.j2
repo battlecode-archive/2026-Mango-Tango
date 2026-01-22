@@ -387,7 +387,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
 
         {% if baby %}
         
-        if(rc.canTurn()) {
+        if(rc.canTurn() && loc.distanceSquaredTo(currentTarget) >= 8) {
             if(lastLookLeft) rc.turn(dir.rotateRight().rotateRight());
             else rc.turn(dir.rotateLeft().rotateLeft());
             lastLookLeft = !lastLookLeft;

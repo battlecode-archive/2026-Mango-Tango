@@ -60,7 +60,7 @@ public class BaseRobot {
         
         allies = rc.senseNearbyRobots(-1, team);
         EnemyTracker.update(); // Updates enemies
-        cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
+        CatManager.update();
         senseableInfos = rc.senseNearbyMapInfos();
 
 
