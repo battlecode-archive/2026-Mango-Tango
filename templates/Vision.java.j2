@@ -102,6 +102,9 @@ public class {{ robotName }}Vision extends BaseRobot {
                 {% else %}
                 passability{{ value.id }} = 0;
                 {% endif %}
+                if(nearestRatKing != null && {{ value.loc_var }}.isAdjacentTo(nearestRatKing)) {
+                    passability{{ value.id }} += 100;
+                }
             }
             {%- else %}
             if(isSeen({{ value.loc_var }})) {

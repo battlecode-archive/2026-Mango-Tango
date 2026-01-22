@@ -49,7 +49,7 @@ public class BabyMicro extends BaseRobot {
         }
 
 
-        // Micro won't enable on cats because we BFS around it
+        // Micro shouldn't enable on cats because we BFS around it
         
         if (CatManager.nearestCat != null 
         && (CatManager.nearestCatPart.distanceSquaredTo(rc.getLocation()) <= 8 || CatManager.nearestCat.getLocation().isWithinDistanceSquared(rc.getLocation(), UnitType.CAT.visionConeRadiusSquared, CatManager.nearestCat.getDirection(), 180, true)) && BabyVision.getBFSValue(CatManager.nearestCatPart) < 1000000) {
@@ -466,7 +466,7 @@ public class BabyMicro extends BaseRobot {
     static class MicroInfo {
         int inCatVision = 0;
         int closestCatDist = 999;
-        boolean canAttackCat = false;
+        int catAttackRange = 0;
         int cats = 0;
 
         int inBabiesVision = 0;
@@ -513,7 +513,7 @@ public class BabyMicro extends BaseRobot {
             canReach = dir == Direction.CENTER || rc.canMove(dir);
             needDig = false;
             canAttack = 0;
-            canAttackCat = false;
+            catAttackRange = 0;
             canAttackRatKing = false;
             canRatNap = false;
         }
@@ -523,7 +523,7 @@ public class BabyMicro extends BaseRobot {
             if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared, unit.getDirection(), 180, true)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if (d < closestCatDist && d <= 20) closestCatDist = d;
-            if (d <= 2) canAttackCat = true;
+            if (d <= 2) catAttackRange++;
         }
 
         
@@ -920,14 +920,18 @@ public class BabyMicro extends BaseRobot {
                     if ((canAttack == 1) != (M.canAttack == 1)) return canAttack == 1;
                     if ((canAttack == 1 || canRatNap) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
-                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-                    if (inCatVision == 0 && canAttackCat != M.canAttackCat) return canAttackCat ? true : false;
-                    if (inCatVision == 0 && cats > 0 && canAttackCat && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
-                    if (inCatVision == 0 && cats > 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
-                    if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
-
-                    if (closestBabyDist <= 8 && inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
+                    if(rc.isCooperation()) {
+                        if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                        if (catAttackRange != M.catAttackRange) return catAttackRange < M.catAttackRange;
+                        if (inCatVision == 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+                        if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                    } else {
+                        if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                        if (catAttackRange != M.catAttackRange) return catAttackRange < M.catAttackRange;
+                        if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                    }
                     
+                    if (closestBabyDist <= 8 && inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
                     //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
 
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;

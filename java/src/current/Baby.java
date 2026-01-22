@@ -73,6 +73,7 @@ Debug.addBytecodeMeasure(" Micro ");
                 tryAttackEnemy();
                 //tryPlaceRatTrap();
                 pickUpCheese();
+                tryBoostAlly();
 
                 MapLocation newTarget = getTarget();
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
@@ -108,7 +109,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
             tryBaitCat();
             tryPlaceCatTrap();
 
-            tryBoostAlly();
+            
 
             //tryScan();
 
@@ -720,25 +721,27 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     }
 
     public static void tryBoostAlly() throws GameActionException {
-        if (!rc.isActionReady() && enemies.length > 0) return;
+        if (!rc.isActionReady()) return;
 
-        for (RobotInfo ally : rc.senseNearbyRobots(2, team)) {
-            if(ally.getType() == UnitType.RAT_KING) continue;
-            if (!rc.canCarryRat(ally.getLocation()) || ally.getCarryingRobot() != null) continue;
-
-            Direction allyDir = ally.getDirection();
-            MapLocation dropLoc = rc.getLocation().add(allyDir);
-
-            if (BabyVision.isWall(dropLoc)) continue; // can't drop in that direction
-            if(rc.getLocation().distanceSquaredTo(dropLoc) < 3) continue;
-            // Pick up the ally
-            rc.carryRat(ally.getLocation());
-
-            break;
-        }
         RobotInfo carry = rc.getCarrying();
-        if(carry == null || carry.getTeam() == opponent) return; 
-        if(rc.canDropRat(carry.getDirection())) rc.dropRat(carry.getDirection());
+        if(carry != null && carry.getTeam() == team) {
+            if(rc.canDropRat(carry.getDirection())) rc.dropRat(carry.getDirection());
+        } else if(enemies.length == 0) {
+            for (RobotInfo ally : rc.senseNearbyRobots(2, team)) {
+                if(ally.getType() == UnitType.RAT_KING) continue;
+                if (!rc.canCarryRat(ally.getLocation()) || (ally.getCarryingRobot() != null && ally.getCarryingRobot().getTeam() == opponent)) continue;
+
+                Direction allyDir = ally.getDirection();
+                MapLocation dropLoc = rc.getLocation().add(allyDir);
+
+                if (BabyVision.isWall(dropLoc)) continue; // can't drop in that direction
+                if(rc.getLocation().distanceSquaredTo(dropLoc) < 3) continue;
+                // Pick up the ally
+                rc.carryRat(ally.getLocation());
+
+                break;
+            }
+        }
 
     }
 
@@ -820,7 +823,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         }
         
         
-        if (((rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD  || rc.getAllCheese() - rc.getRawCheese() < 0) && (cheeseCount < 20 || rc.getRawCheese() >= 200))
+        if (((rc.getRawCheese() >= Constants.CHEESE_RETURN_THRESHOLD  || rc.getAllCheese() - rc.getRawCheese() < 0) && (cheeseCount < 20 || rc.getRawCheese() >= 80))
             || (rushDefenseTarget != null)
             || (Globals.allowedToUpgrade && roundNum > Constants.BUILD_KING_ROUND)) {
                 

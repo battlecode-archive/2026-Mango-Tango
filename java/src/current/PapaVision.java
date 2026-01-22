@@ -1396,6 +1396,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability60 = 0;
                 
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
+                }
             }
         } else {
             //map60 = null;
@@ -1420,6 +1423,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability49 = 0;
                 
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
+                }
             }
         } else {
             //map49 = null;
@@ -1444,6 +1450,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability59 = 0;
                 
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
+                }
             }
         } else {
             //map59 = null;
@@ -1468,6 +1477,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability61 = 0;
                 
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
+                }
             }
         } else {
             //map61 = null;
@@ -1492,6 +1504,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability71 = 0;
                 
+                if(nearestRatKing != null && loc71.isAdjacentTo(nearestRatKing)) {
+                    passability71 += 100;
+                }
             }
         } else {
             //map71 = null;
@@ -1516,6 +1531,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability48 = 0;
                 
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
+                }
             }
         } else {
             //map48 = null;
@@ -1540,6 +1558,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability50 = 0;
                 
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
+                }
             }
         } else {
             //map50 = null;
@@ -1564,6 +1585,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability70 = 0;
                 
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
+                }
             }
         } else {
             //map70 = null;
@@ -1588,6 +1612,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability72 = 0;
                 
+                if(nearestRatKing != null && loc72.isAdjacentTo(nearestRatKing)) {
+                    passability72 += 100;
+                }
             }
         } else {
             //map72 = null;
@@ -1612,6 +1639,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability38 = 0;
                 
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
+                }
             }
         } else {
             //map38 = null;
@@ -1636,6 +1666,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability58 = 0;
                 
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
+                }
             }
         } else {
             //map58 = null;
@@ -1660,6 +1693,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability62 = 0;
                 
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
+                }
             }
         } else {
             //map62 = null;
@@ -1684,6 +1720,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability82 = 0;
                 
+                if(nearestRatKing != null && loc82.isAdjacentTo(nearestRatKing)) {
+                    passability82 += 100;
+                }
             }
         } else {
             //map82 = null;
@@ -1708,6 +1747,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability37 = 0;
                 
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
+                }
             }
         } else {
             //map37 = null;
@@ -1732,6 +1774,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability39 = 0;
                 
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
+                }
             }
         } else {
             //map39 = null;
@@ -1756,6 +1801,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability47 = 0;
                 
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
+                }
             }
         } else {
             //map47 = null;
@@ -1780,6 +1828,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability51 = 0;
                 
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
+                }
             }
         } else {
             //map51 = null;
@@ -1804,6 +1855,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability69 = 0;
                 
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
+                }
             }
         } else {
             //map69 = null;
@@ -1828,6 +1882,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability73 = 0;
                 
+                if(nearestRatKing != null && loc73.isAdjacentTo(nearestRatKing)) {
+                    passability73 += 100;
+                }
             }
         } else {
             //map73 = null;
@@ -1852,6 +1909,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability81 = 0;
                 
+                if(nearestRatKing != null && loc81.isAdjacentTo(nearestRatKing)) {
+                    passability81 += 100;
+                }
             }
         } else {
             //map81 = null;
@@ -1876,6 +1936,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability83 = 0;
                 
+                if(nearestRatKing != null && loc83.isAdjacentTo(nearestRatKing)) {
+                    passability83 += 100;
+                }
             }
         } else {
             //map83 = null;
@@ -1900,6 +1963,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability36 = 0;
                 
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
+                }
             }
         } else {
             //map36 = null;
@@ -1924,6 +1990,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
+                    passability40 += 100;
+                }
             }
         } else {
             //map40 = null;
@@ -1948,6 +2017,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability80 = 0;
                 
+                if(nearestRatKing != null && loc80.isAdjacentTo(nearestRatKing)) {
+                    passability80 += 100;
+                }
             }
         } else {
             //map80 = null;
@@ -1972,6 +2044,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability84 = 0;
                 
+                if(nearestRatKing != null && loc84.isAdjacentTo(nearestRatKing)) {
+                    passability84 += 100;
+                }
             }
         } else {
             //map84 = null;
@@ -1996,6 +2071,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability27 = 0;
                 
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
+                }
             }
         } else {
             //map27 = null;
@@ -2020,6 +2098,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability57 = 0;
                 
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             }
         } else {
             //map57 = null;
@@ -2044,6 +2125,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability63 = 0;
                 
+                if(nearestRatKing != null && loc63.isAdjacentTo(nearestRatKing)) {
+                    passability63 += 100;
+                }
             }
         } else {
             //map63 = null;
@@ -2068,6 +2152,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability93 = 0;
                 
+                if(nearestRatKing != null && loc93.isAdjacentTo(nearestRatKing)) {
+                    passability93 += 100;
+                }
             }
         } else {
             //map93 = null;
@@ -2092,6 +2179,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability26 = 0;
                 
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             }
         } else {
             //map26 = null;
@@ -2116,6 +2206,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability28 = 0;
                 
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
+                }
             }
         } else {
             //map28 = null;
@@ -2140,6 +2233,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability46 = 0;
                 
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
+                }
             }
         } else {
             //map46 = null;
@@ -2164,6 +2260,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability52 = 0;
                 
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
+                }
             }
         } else {
             //map52 = null;
@@ -2188,6 +2287,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability68 = 0;
                 
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
+                }
             }
         } else {
             //map68 = null;
@@ -2212,6 +2314,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability74 = 0;
                 
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             }
         } else {
             //map74 = null;
@@ -2236,6 +2341,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability92 = 0;
                 
+                if(nearestRatKing != null && loc92.isAdjacentTo(nearestRatKing)) {
+                    passability92 += 100;
+                }
             }
         } else {
             //map92 = null;
@@ -2260,6 +2368,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability94 = 0;
                 
+                if(nearestRatKing != null && loc94.isAdjacentTo(nearestRatKing)) {
+                    passability94 += 100;
+                }
             }
         } else {
             //map94 = null;
@@ -2284,6 +2395,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability25 = 0;
                 
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             }
         } else {
             //map25 = null;
@@ -2308,6 +2422,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability29 = 0;
                 
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
+                }
             }
         } else {
             //map29 = null;
@@ -2332,6 +2449,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability35 = 0;
                 
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             }
         } else {
             //map35 = null;
@@ -2356,6 +2476,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability41 = 0;
                 
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
+                }
             }
         } else {
             //map41 = null;
@@ -2380,6 +2503,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability79 = 0;
                 
+                if(nearestRatKing != null && loc79.isAdjacentTo(nearestRatKing)) {
+                    passability79 += 100;
+                }
             }
         } else {
             //map79 = null;
@@ -2404,6 +2530,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability85 = 0;
                 
+                if(nearestRatKing != null && loc85.isAdjacentTo(nearestRatKing)) {
+                    passability85 += 100;
+                }
             }
         } else {
             //map85 = null;
@@ -2428,6 +2557,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability91 = 0;
                 
+                if(nearestRatKing != null && loc91.isAdjacentTo(nearestRatKing)) {
+                    passability91 += 100;
+                }
             }
         } else {
             //map91 = null;
@@ -2452,6 +2584,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability95 = 0;
                 
+                if(nearestRatKing != null && loc95.isAdjacentTo(nearestRatKing)) {
+                    passability95 += 100;
+                }
             }
         } else {
             //map95 = null;
@@ -2476,6 +2611,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability16 = 0;
                 
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
+                }
             }
         } else {
             //map16 = null;
@@ -2500,6 +2638,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability56 = 0;
                 
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
+                }
             }
         } else {
             //map56 = null;
@@ -2524,6 +2665,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability64 = 0;
                 
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
+                }
             }
         } else {
             //map64 = null;
@@ -2548,6 +2692,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability104 = 0;
                 
+                if(nearestRatKing != null && loc104.isAdjacentTo(nearestRatKing)) {
+                    passability104 += 100;
+                }
             }
         } else {
             //map104 = null;
@@ -2572,6 +2719,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability15 = 0;
                 
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             }
         } else {
             //map15 = null;
@@ -2596,6 +2746,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability17 = 0;
                 
+                if(nearestRatKing != null && loc17.isAdjacentTo(nearestRatKing)) {
+                    passability17 += 100;
+                }
             }
         } else {
             //map17 = null;
@@ -2620,6 +2773,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability45 = 0;
                 
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
+                }
             }
         } else {
             //map45 = null;
@@ -2644,6 +2800,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability53 = 0;
                 
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
+                }
             }
         } else {
             //map53 = null;
@@ -2668,6 +2827,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability67 = 0;
                 
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
+                }
             }
         } else {
             //map67 = null;
@@ -2692,6 +2854,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability75 = 0;
                 
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             }
         } else {
             //map75 = null;
@@ -2716,6 +2881,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability103 = 0;
                 
+                if(nearestRatKing != null && loc103.isAdjacentTo(nearestRatKing)) {
+                    passability103 += 100;
+                }
             }
         } else {
             //map103 = null;
@@ -2740,6 +2908,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability105 = 0;
                 
+                if(nearestRatKing != null && loc105.isAdjacentTo(nearestRatKing)) {
+                    passability105 += 100;
+                }
             }
         } else {
             //map105 = null;
@@ -2764,6 +2935,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability24 = 0;
                 
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
+                }
             }
         } else {
             //map24 = null;
@@ -2788,6 +2962,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability30 = 0;
                 
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
+                }
             }
         } else {
             //map30 = null;
@@ -2812,6 +2989,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability90 = 0;
                 
+                if(nearestRatKing != null && loc90.isAdjacentTo(nearestRatKing)) {
+                    passability90 += 100;
+                }
             }
         } else {
             //map90 = null;
@@ -2836,6 +3016,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability96 = 0;
                 
+                if(nearestRatKing != null && loc96.isAdjacentTo(nearestRatKing)) {
+                    passability96 += 100;
+                }
             }
         } else {
             //map96 = null;
@@ -2860,6 +3043,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability14 = 0;
                 
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             }
         } else {
             //map14 = null;
@@ -2884,6 +3070,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability18 = 0;
                 
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
+                }
             }
         } else {
             //map18 = null;
@@ -2908,6 +3097,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability34 = 0;
                 
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             }
         } else {
             //map34 = null;
@@ -2932,6 +3124,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability42 = 0;
                 
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
+                }
             }
         } else {
             //map42 = null;
@@ -2956,6 +3151,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability78 = 0;
                 
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
+                }
             }
         } else {
             //map78 = null;
@@ -2980,6 +3178,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability86 = 0;
                 
+                if(nearestRatKing != null && loc86.isAdjacentTo(nearestRatKing)) {
+                    passability86 += 100;
+                }
             }
         } else {
             //map86 = null;
@@ -3004,6 +3205,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability102 = 0;
                 
+                if(nearestRatKing != null && loc102.isAdjacentTo(nearestRatKing)) {
+                    passability102 += 100;
+                }
             }
         } else {
             //map102 = null;
@@ -3028,6 +3232,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability106 = 0;
                 
+                if(nearestRatKing != null && loc106.isAdjacentTo(nearestRatKing)) {
+                    passability106 += 100;
+                }
             }
         } else {
             //map106 = null;
@@ -3052,6 +3259,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability5 = 0;
                 
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             }
         } else {
             //map5 = null;
@@ -3076,6 +3286,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability13 = 0;
                 
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
+                }
             }
         } else {
             //map13 = null;
@@ -3100,6 +3313,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability19 = 0;
                 
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
+                }
             }
         } else {
             //map19 = null;
@@ -3124,6 +3340,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability23 = 0;
                 
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             }
         } else {
             //map23 = null;
@@ -3148,6 +3367,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability31 = 0;
                 
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
+                }
             }
         } else {
             //map31 = null;
@@ -3172,6 +3394,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability55 = 0;
                 
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
+                }
             }
         } else {
             //map55 = null;
@@ -3196,6 +3421,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability65 = 0;
                 
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             }
         } else {
             //map65 = null;
@@ -3220,6 +3448,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability89 = 0;
                 
+                if(nearestRatKing != null && loc89.isAdjacentTo(nearestRatKing)) {
+                    passability89 += 100;
+                }
             }
         } else {
             //map89 = null;
@@ -3244,6 +3475,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability97 = 0;
                 
+                if(nearestRatKing != null && loc97.isAdjacentTo(nearestRatKing)) {
+                    passability97 += 100;
+                }
             }
         } else {
             //map97 = null;
@@ -3268,6 +3502,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability101 = 0;
                 
+                if(nearestRatKing != null && loc101.isAdjacentTo(nearestRatKing)) {
+                    passability101 += 100;
+                }
             }
         } else {
             //map101 = null;
@@ -3292,6 +3529,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability107 = 0;
                 
+                if(nearestRatKing != null && loc107.isAdjacentTo(nearestRatKing)) {
+                    passability107 += 100;
+                }
             }
         } else {
             //map107 = null;
@@ -3316,6 +3556,9 @@ public class PapaVision extends BaseRobot {
                 
                 passability115 = 0;
                 
+                if(nearestRatKing != null && loc115.isAdjacentTo(nearestRatKing)) {
+                    passability115 += 100;
+                }
             }
         } else {
             //map115 = null;

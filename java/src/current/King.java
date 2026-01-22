@@ -423,6 +423,9 @@ Debug.addBytecodeMeasure("EnemyTracker");
     }
 
     public static void shouldBuildKing() throws GameActionException {
+        if(CheeseMineTracker.bigCheeseMine != null) {
+            System.out.println(rc.getLocation().distanceSquaredTo(CheeseMineTracker.bigCheeseMine));
+        }
         if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
             if(numAliveKings <= 1) {
                 // Upgrade loc maybe?
@@ -431,8 +434,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
                     Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.worstServedMine));
                 }
             }
-        } else if(CheeseMineTracker.worstServedMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.worstServedMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.minNumBabyRats > 20 && numAliveKings <= 1) {
-            Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.worstServedMine));
+        } else if(CheeseMineTracker.bigCheeseMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.bigCheeseMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.maxNumBabyRats >= 16 && numAliveKings <= 1) {
+            Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.bigCheeseMine));
         } else {
             Comms.writeUpgradeLoc(0);
         }

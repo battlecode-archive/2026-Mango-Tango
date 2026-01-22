@@ -16,7 +16,7 @@ public class Constants {
 
     public static final double EMA_ALPHA = 0.05;
     public static final double CHEESE_PENALTY_MULTIPLIER = 10.0;
-    public static final int CHEESE_BUFFER = 200;
+    public static final int CHEESE_BUFFER = 500;
     public static final int MIN_CHEESE_BUFFER = 50;
     public static final int RAT_BUILD_BUFFER = 5;
 
@@ -26,13 +26,14 @@ public class Constants {
     public static final int MICRO_MIN_BYTECODE_REMAINING = 4500;
     
     public static final int NEW_RAT_KING_HEALTH = 200;
-    public static final int NEW_RAT_KING_DISTANCE = 30;
+    public static final int NEW_RAT_KING_DISTANCE = 20;
     public static final int RAT_KING_PICKUP_CHEESE_THRESHOLD = 1000;
     public static final boolean RAT_KING_ESCORT = false; // Only allows move if we have allies in front. Idea is that they clear mine fields
     public static final int SERVICE_RADIUS_SQ = 100;
     public static final int NUM_BABY_RAT_TARGET = 16;
+    public static final int UPGRADE_AT_CHEESE_COUNT = 100;
 
-    public static final int CAT_BFS_PENALTY = 1;
+    public static final int CAT_BFS_PENALTY = 2;
     public static final boolean BAIT_CAT = false;
 
     public static final String ONE_HUNDRED_LEN_STRING = "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0";

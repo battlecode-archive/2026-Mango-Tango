@@ -116,7 +116,7 @@ public class KingMicro extends BaseRobot {
 
         Direction dir;
         MapLocation loc;
-        boolean canReach = true;
+        boolean canReach = false;
         int dirtCount = 0;
 
 
@@ -125,8 +125,8 @@ public class KingMicro extends BaseRobot {
 
             loc = rc.getLocation().add(dir);
             dirtCount = PapaVision.getDirtCount(loc);
-            if (!rc.canMove(dir) && dir != Direction.CENTER) {
-                canReach = false;
+            if (rc.canMove(dir) || dir == Direction.CENTER || dirtCount < 1000000) {
+                canReach = true;
             }
         }
 

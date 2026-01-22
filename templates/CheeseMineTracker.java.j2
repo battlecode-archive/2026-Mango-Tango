@@ -9,27 +9,39 @@ public class CheeseMineTracker extends BaseRobot {
     public static boolean visitedMine = false;
     public static MapLocation worstServedMine = null;
 
+    public static MapLocation bigCheeseMine = null;
+
     public static int numCheeseMines = 0;
     public static int cheeseMineIndex = 0;
     public static MapLocation currentMine = null;
 
     public static boolean needReportMine = false;
     public static MapLocation reportMine = null;
+    public static boolean goodMine = false;
 
     public static MapLocation bestFacilityLocation = null;
     public static double bestFacilityScore = 99999.0;
+    private static int bestCheeseCount = 0;
 
     public static void update() throws GameActionException {
+        int cheeseCount = 0;
+        boolean hasNewMine = false;
         for(MapInfo info : senseableInfos) {
             if(info.hasCheeseMine()) {
                 if(cheeseMines.add(info.getMapLocation())) {
                     needReportMine = true;
                     reportMine = info.getMapLocation();
+                    hasNewMine = true;
                 }
                 visitedMine = true;
-                
             }
+            cheeseCount += info.getCheeseAmount();
         }
+
+        if (cheeseCount > bestCheeseCount && hasNewMine) {
+            bestCheeseCount = cheeseCount;
+        }
+
         numCheeseMines = cheeseMines.keys.length() / 3;
 
         worstServedMine = null;
@@ -94,8 +106,11 @@ public class CheeseMineTracker extends BaseRobot {
 
         // Send new cheese mine to king
         if(needReportMine && rc.getLocation().isWithinDistanceSquared(nearestRatKing, GameConstants.SQUEAK_RADIUS_SQUARED)) {
-            Comms.squeakCheesemine(Utils.locToInt(reportMine));
+            int good = bestCheeseCount >= Constants.UPGRADE_AT_CHEESE_COUNT ? (1 << {{ squeakComms[0].prefix_bits + 12 }}) : 0;
+            if(good > 0) System.out.println(good);
+            Comms.squeakCheesemine(Utils.locToInt(reportMine) | good);
             needReportMine = false;
+            bestCheeseCount = 0;
         }
     }
 

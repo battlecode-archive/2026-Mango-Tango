@@ -433,8 +433,12 @@ public class Comms extends BaseRobot {
                 
                 case 3: // Cheesemine
                     
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 3);
+                    MapLocation cheeseMineLoc = Utils.intToLoc((message >>> 3) & 4095);
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    if ((message >>> 15) > 0) {
+                        CheeseMineTracker.bigCheeseMine = cheeseMineLoc;
+                        System.out.println("GOOD MINE!!!!!!!!!!");
+                    }
                     
                     break;
                 
@@ -476,8 +480,12 @@ public class Comms extends BaseRobot {
                 
                 case 3: // Cheesemine
                     
-                    MapLocation cheeseMineLoc = Utils.intToLoc(message >>> 3);
+                    MapLocation cheeseMineLoc = Utils.intToLoc((message >>> 3) & 4095);
                     CheeseMineTracker.cheeseMines.add(cheeseMineLoc);
+                    if ((message >>> 15) > 0) {
+                        CheeseMineTracker.bigCheeseMine = cheeseMineLoc;
+                        System.out.println("GOOD MINE!!!!!!!!!!");
+                    }
                     
                     break;
                 
