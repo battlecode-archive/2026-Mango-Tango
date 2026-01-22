@@ -383,10 +383,14 @@ public class BabyMicro extends BaseRobot {
 
     // Uses micro stuff to place trap
     public static void tryDropTrap() throws GameActionException {
-        if (!rc.isActionReady() || (EnemyTracker.nearestEnemyBaby == null && EnemyTracker.nearestEnemyKingPart == null) || !Constants.USE_TRAPS) return;
+        if (!rc.isActionReady() 
+            || (EnemyTracker.nearestEnemyBaby == null && EnemyTracker.nearestEnemyKingPart == null) 
+            || !Constants.USE_TRAPS 
+            || Globals.spendableCheese < TrapType.RAT_TRAP.buildCost) return;
         Debug.addIndicatorString("Trapping");
         MapLocation target = EnemyTracker.nearestEnemyBaby;
         if (EnemyTracker.nearestEnemyKingPart != null) target = EnemyTracker.nearestEnemyKingPart;
+        if(!target.isWithinDistanceSquared(rc.getLocation(), 8)) return;
 
         Direction dir = rc.getLocation().directionTo(target);
         MapLocation loc = rc.getLocation().add(dir);

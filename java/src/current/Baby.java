@@ -79,6 +79,7 @@ Debug.addBytecodeMeasure(" Micro ");
             }
 
             EnemyTracker.update(); // Scan for any new enemies after making a move
+            BabyMicro.tryDropTrap();
 
             tryRatNap();
             tryThrowRat();
