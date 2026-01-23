@@ -95,6 +95,9 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(target, rc.getType().visionConeRadiusSquared)  && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
                 {% endif %}
             }
+
+            if(currentBugPosition == null) resetPathing(target, true);
+            
         } else 
         {% endif %}
         {

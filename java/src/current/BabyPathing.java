@@ -583,6 +583,9 @@ public class BabyPathing extends BaseRobot {
                 if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(target, rc.getType().visionConeRadiusSquared)  && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
                 
             }
+
+            if(currentBugPosition == null) resetPathing(target, true);
+            
         } else 
         
         {

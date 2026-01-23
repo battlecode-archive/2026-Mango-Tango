@@ -8,13 +8,14 @@ public class FastEnemySet2 {
 
     /* Note: Java chars are 2-bytes
 
-            5 characters 
+            6 characters 
             ^(ID)(loc.x)(loc.y)(round)(health)
             
             ^ = 94
             ~ = 126
             256 <= ID <= 65535
             0 <= loc.x,loc.y <= 60
+            health
      */
 
     public FastEnemySet2() {

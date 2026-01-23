@@ -146,10 +146,10 @@ Debug.addBytecodeMeasure("EnemyTracker");
         if(((CheeseMineTracker.nearestMine == null || !CheeseMineTracker.visitedMine) 
             && numAliveKings > 2 
             && roundNum - bornRound > Constants.NUKE_KING_ALIVE_ROUND 
-            && roundNum < Constants.BUILD_KING_ROUND)
-            || (numAliveKings == 2 && rc.getHealth() < Constants.NEW_RAT_KING_HEALTH 
-            && Globals.spendableCheese < 500
-            && Globals.maxNumBabyRats < Constants.NUM_BABY_RAT_TARGET && (roundNum % GameConstants.MAX_NUMBER_OF_RAT_KINGS) == ratkingID)) rc.disintegrate();
+            && roundNum < Constants.BUILD_KING_ROUND)) rc.disintegrate();
+            /*|| (numAliveKings == 2 && rc.getHealth() < 50
+            && Globals.spendableCheese < 200
+            && Globals.maxNumBabyRats < Constants.NUM_BABY_RAT_TARGET && (roundNum % GameConstants.MAX_NUMBER_OF_RAT_KINGS) == ratkingID)) rc.disintegrate();*/
         Comms.push();
 
     }
@@ -429,9 +429,12 @@ Debug.addBytecodeMeasure("EnemyTracker");
         if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
             if(numAliveKings <= 1) {
                 // Upgrade loc maybe?
-                if(CheeseMineTracker.worstServedMine != null) {
-                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.worstServedMine, 0, 255, 0);
-                    Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.worstServedMine));
+                if(CheeseMineTracker.bigCheeseMine != null) {
+                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bigCheeseMine, 0, 255, 0);
+                    Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.bigCheeseMine));
+                } else if (CheeseMineTracker.nearestMine != null) {
+                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 0, 255, 0);
+                    Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.nearestMine));
                 }
             }
         } else if(CheeseMineTracker.bigCheeseMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.bigCheeseMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.maxNumBabyRats >= 16 && numAliveKings <= 1) {

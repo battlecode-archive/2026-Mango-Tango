@@ -10,7 +10,7 @@ public class EnemyTracker extends BaseRobot {
 
     public static FastEnemySet2 babyRats = new FastEnemySet2();
     public static MapLocation nearestEnemyBaby = null;
-    public static RobotInfo nearestVisibleBaby = null;
+    public static int nearestEnemyBabyHealth = 0;
 
     public static RobotInfo thrownRat = null;
     public static MapLocation thrownRatLoc = null;
@@ -63,6 +63,7 @@ public class EnemyTracker extends BaseRobot {
             }
             if(d < bestDist) {
                 nearestEnemyBaby = loc;
+                nearestEnemyBabyHealth = (int)(babyRats.keys.charAt(i+5)-0x100);
                 bestDist = d;
             }
             //rc.setIndicatorLine(rc.getLocation(), loc, 0, 0, 0);
@@ -78,9 +79,6 @@ public class EnemyTracker extends BaseRobot {
         MapLocation bestSqueakLoc = null;
         int bestID = 0;
         int nearestAttackingAllyDist = 999;
-       // for (int i = enemies.length;--i >= 0) {
-        nearestVisibleBaby = null;
-        int bestVisDist = 9999;
         for(RobotInfo enemy : enemies) {
 
             if(enemy.getType() == UnitType.RAT_KING) {
@@ -95,11 +93,8 @@ public class EnemyTracker extends BaseRobot {
                 shouldUpdateBaby = true;
                 if(myLoc.isWithinDistanceSquared(enemy.getLocation(), bestDist)) {
                     nearestEnemyBaby = enemy.getLocation();
+                    nearestEnemyBabyHealth = enemy.getHealth();
                     bestDist = myLoc.distanceSquaredTo(enemy.getLocation());
-                }
-                if(myLoc.isWithinDistanceSquared(enemy.getLocation(), bestVisDist)) {
-                    bestVisDist = myLoc.distanceSquaredTo(enemy.getLocation());
-                    nearestVisibleBaby = enemy;
                 }
 
                 // Find the enemy closest to our ally

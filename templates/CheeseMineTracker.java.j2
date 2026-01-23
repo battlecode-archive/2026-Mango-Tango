@@ -68,7 +68,7 @@ public class CheeseMineTracker extends BaseRobot {
 
             // This solves the facility location problem
             if (rc.getType() == UnitType.RAT_KING) {
-                // How well this mine already served
+                // How well this mine is already served
                 int servedDist = 9999;
                 {% for id in range(MAX_RAT_KING) %}
                 if(isKingAlive{{ id }} && King.ratkingID != {{ id }}) {
@@ -107,7 +107,6 @@ public class CheeseMineTracker extends BaseRobot {
         // Send new cheese mine to king
         if(needReportMine && rc.getLocation().isWithinDistanceSquared(nearestRatKing, GameConstants.SQUEAK_RADIUS_SQUARED)) {
             int good = bestCheeseCount >= Constants.UPGRADE_AT_CHEESE_COUNT ? (1 << {{ squeakComms[0].prefix_bits + 12 }}) : 0;
-            if(good > 0) System.out.println(good);
             Comms.squeakCheesemine(Utils.locToInt(reportMine) | good);
             needReportMine = false;
             bestCheeseCount = 0;
