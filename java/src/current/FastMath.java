@@ -11,7 +11,7 @@ public class FastMath extends BaseRobot {
     private static int randIndex = 0;
 
     public static void init() {
-        randIndex = Math.abs((rc.getRoundNum()*86771 + rc.getID()*13291) ^ (5 * 104729)) & 0x7fff;
+        randIndex = Math.abs((rc.getRoundNum()*86771 + rc.getID()*13291) ^ (7 * 104729)) & 0x7fff;
     }
 
 

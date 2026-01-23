@@ -92,7 +92,7 @@ public class KingMicro extends BaseRobot {
         if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
-
+        Debug.addIndicatorString("best " + bestMicro.dir.toString() + " " + bestMicro.dirtCount);
         if(bestMicro.dir != Direction.CENTER && bestMicro.canReach) {
             King.tryDigInDirection(bestMicro.dir);
             if(rc.canTurn()) rc.turn(bestMicro.dir);
@@ -125,7 +125,7 @@ public class KingMicro extends BaseRobot {
 
             loc = rc.getLocation().add(dir);
             dirtCount = PapaVision.getDirtCount(loc);
-            if (rc.canMove(dir) || dir == Direction.CENTER || dirtCount < 1000000) {
+            if (rc.canMove(dir) || dir == Direction.CENTER || (dirtCount < 1000000 && dirtCount > 0)) {
                 canReach = true;
             }
         }
@@ -141,7 +141,7 @@ public class KingMicro extends BaseRobot {
         }
 
         void updateEnemyBaby() {
-            if(Utils.canBabySee(unitLoc, unit.getDirection(), loc)) inBabiesVision++;
+            if (unitLoc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, unit.getDirection(), UnitType.BABY_RAT.visionConeAngle)) inBabiesVision++;
             int dist = unitLoc.distanceSquaredTo(Utils.getNearestKingPart(loc, unitLoc));
             if (dist <= 8) babiesInAttackRange++;
             if (dist < closestBabyDist) closestBabyDist = dist;
@@ -151,7 +151,7 @@ public class KingMicro extends BaseRobot {
         boolean isBetterThan(MicroInfo M) {
             if (canReach != M.canReach) return canReach ? true : false;
             
-            
+            if (dirtCount != M.dirtCount) return dirtCount < M.dirtCount;
             if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
             if (inCatAttack != M.inCatAttack) return inCatAttack < M.inCatAttack;
             

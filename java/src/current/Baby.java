@@ -874,8 +874,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  
             && CheeseMineTracker.nearestMine.isWithinDistanceSquared(rc.getLocation(), 2)
             && Globals.minNumBabyRats > 19
-            && allies.length >= 3)
-            || roundNum >= Constants.BUILD_KING_ROUND)) {
+            && allies.length >= 3))) {
             Comms.squeakBuildking();
             upgradeLoc = rc.getLocation();
             upgradeLocExpiration = roundNum;

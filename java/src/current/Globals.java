@@ -31,6 +31,8 @@ public class Globals extends BaseRobot {
         if (avgCheeseFlow < 0) spendableCheese = totalCheese + avgCheeseFlow * Constants.CHEESE_PENALTY_MULTIPLIER;
         else spendableCheese = totalCheese;
 
+        //spendableCheese = totalCheese;
+
         spendableCheese -= Constants.CHEESE_BUFFER;
 
         if (totalCheese <= Constants.MIN_CHEESE_BUFFER) spendableCheese = 0;

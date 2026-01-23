@@ -62,12 +62,6 @@ Debug.addBytecodeMeasure("Micro");
 
             // If best micro move was no move, then don't move
             if(!micro)  {
-                PapaVision.updateVision();
-                
-
-Debug.addBytecodeMeasure("Update Vision");
-
-                PapaVision.countAdjacentDirt();
                 PapaVision.computeDists();
                 //
 
@@ -107,6 +101,12 @@ Debug.addBytecodeMeasure("BFS");
     }
 
     public static void startTurn() throws GameActionException {
+        PapaVision.updateVision();
+        
+
+Debug.addBytecodeMeasure("Update Vision");
+
+        PapaVision.countAdjacentDirt();
         
 
 Debug.addBytecodeMeasure("Sense");
@@ -298,7 +298,9 @@ Debug.addBytecodeMeasure("EnemyTracker");
         if (Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
-        if (Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_TARGET) return;
+        
+        //if ((Globals.spendableCheese < 1000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_LOW_TARGET)) return;
+        if ((Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_TARGET)) return;
         
 
         Direction dir = getBestDir();
@@ -433,7 +435,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
                     rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bigCheeseMine, 0, 255, 0);
                     Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.bigCheeseMine));
                 } else if (CheeseMineTracker.nearestMine != null) {
-                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 0, 255, 0);
+                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 255, 0);
                     Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.nearestMine));
                 }
             }
