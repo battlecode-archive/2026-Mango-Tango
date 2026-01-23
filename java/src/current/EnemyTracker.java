@@ -12,9 +12,6 @@ public class EnemyTracker extends BaseRobot {
     public static MapLocation nearestEnemyBaby = null;
     public static int nearestEnemyBabyHealth = 0;
 
-    public static RobotInfo thrownRat = null;
-    public static MapLocation thrownRatLoc = null;
-    public static int thrownRatRoundVisible = 0;
 
     public static int roundLastSeenEnemyBaby = 0;
 
@@ -67,12 +64,6 @@ public class EnemyTracker extends BaseRobot {
                 bestDist = d;
             }
             //rc.setIndicatorLine(rc.getLocation(), loc, 0, 0, 0);
-        }
-
-        if (roundNum == thrownRatRoundVisible) {
-            babyRats.add(thrownRatLoc, thrownRat.getID(), roundNum, thrownRat.getHealth()); // TODO: Compute new health
-            rc.setIndicatorLine(rc.getLocation(), thrownRatLoc, 255, 150, 0);
-            shouldUpdateBaby = true;
         }
 
         boolean squeaked = false;

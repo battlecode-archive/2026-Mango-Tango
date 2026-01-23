@@ -216,9 +216,6 @@ public class BabyMicro extends BaseRobot {
         if(microInfos[{{ d }}].isBetterThan(bestMicro)) bestMicro = microInfos[{{ d }}];
         {% endfor %}
 
-        if(bestMicro.cats > 0) {
-            System.out.println(CatManager.nearestCat.getDirection());
-        }
         if(bestMicro.canGetRatNapped > 0) {
             tryDropTrap();
              {% if not prod %}
@@ -249,7 +246,7 @@ public class BabyMicro extends BaseRobot {
         int nextCooldownTrap = (int)(TrapType.RAT_TRAP.actionCooldown + rc.getActionCooldownTurns() + 10.0*((double)rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY));
         
         if (bestMicro.canReach) {
-            
+
             if (!bestMicro.canRatNap && (!(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady()) || bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20)) {
                 Baby.attackEnemyKing();
                 tryAttackEnemy();

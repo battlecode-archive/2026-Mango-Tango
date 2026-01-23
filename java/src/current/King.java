@@ -299,8 +299,8 @@ Debug.addBytecodeMeasure("EnemyTracker");
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
         
-        //if ((Globals.spendableCheese < 1000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_LOW_TARGET)) return;
-        if ((Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_TARGET)) return;
+        if (roundNum <=  90 && Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_LOW_TARGET) return;
+        else if (roundNum > 90 && Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_TARGET) return;
         
 
         Direction dir = getBestDir();
@@ -456,15 +456,25 @@ Debug.addBytecodeMeasure("EnemyTracker");
         }
 
 
-        if (CheeseMineTracker.bestFacilityLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) >= 16) {
-            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 0, 0);
 
-            // If we are not blocking any holes and best facility location is a wall we stand still.
-            if (rc.canSenseLocation(CheeseMineTracker.bestFacilityLocation) && rc.senseMapInfo(CheeseMineTracker.bestFacilityLocation).isWall() && !PapaVision.blockingHole()) {
-                return null;
+        if(numAliveKings <= 1) {
+            if (CheeseMineTracker.nearestMine != null) {
+                rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
+                return CheeseMineTracker.nearestMine;
             }
-            return CheeseMineTracker.bestFacilityLocation;
+        } else {
+            if (CheeseMineTracker.bestFacilityLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) >= 16) {
+                rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 0, 0);
+
+                // If we are not blocking any holes and best facility location is a wall we stand still.
+                if (rc.canSenseLocation(CheeseMineTracker.bestFacilityLocation) && rc.senseMapInfo(CheeseMineTracker.bestFacilityLocation).isWall() && !PapaVision.blockingHole()) {
+                    return null;
+                }
+                return CheeseMineTracker.bestFacilityLocation;
+            }
         }
+
+
         /*if (CheeseMineTracker.bestCheeseMineLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestCheeseMineLocation) >= 25) {
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestCheeseMineLocation, 255, 0, 0);
             return CheeseMineTracker.bestCheeseMineLocation;
@@ -476,7 +486,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
             return CheeseMineTracker.currentMine;
         }*/
         // No target, return explore target
-        return null;
-        //return Explore.getExploreTarget();
+        //return null;
+        return Explore.getExploreTarget();
     }
 }

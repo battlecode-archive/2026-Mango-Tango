@@ -285,9 +285,6 @@ public class BabyMicro extends BaseRobot {
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
 
-        if(bestMicro.cats > 0) {
-            System.out.println(CatManager.nearestCat.getDirection());
-        }
         if(bestMicro.canGetRatNapped > 0) {
             tryDropTrap();
              

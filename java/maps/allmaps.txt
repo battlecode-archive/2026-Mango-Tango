@@ -9,7 +9,6 @@ cheesebottles.map26
 cheesefarm.map26
 cheeseguardians.map26
 closeup.map26
-coop.map26
 corridorofdoomanddespair.map26
 DefaultLarge.map26
 DefaultMedium.map26

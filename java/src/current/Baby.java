@@ -605,9 +605,6 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 if(rc.onTheMap(throwLoc.add(bestDir.opposite()))) {
                     MapLocation dest = throwLoc.add(bestDir.opposite());
                     rc.setIndicatorLine(rc.getLocation(), dest, 0, score, 0);
-                    EnemyTracker.thrownRat = rc.getCarrying();
-                    EnemyTracker.thrownRatRoundVisible = roundNum + bestDepth/2 + 1;
-                    EnemyTracker.thrownRatLoc = dest;
                 }
 
                 rc.throwRat();
