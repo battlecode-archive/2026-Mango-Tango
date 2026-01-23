@@ -10,6 +10,8 @@ public class CatManager extends BaseRobot {
     public static int roundSeen = 0;
     public static RobotInfo nearestCat;
     public static MapLocation nearestCatPart;
+    public static FastLocIDSet nearCats = new FastLocIDSet();
+    public static RobotInfo[] catLocations = new RobotInfo[0];
 
 /*
     static final String[] catTable = {
@@ -25,6 +27,65 @@ public class CatManager extends BaseRobot {
     };
 */
 
+
+    /*public static void update() throws GameActionException {
+        cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
+
+        MapLocation myLoc = rc.getLocation();
+
+        boolean shouldUpdateCats = false;
+        int bestDist = 9999;
+        for(RobotInfo cat : catLocations) {
+            if(rc.canSenseLocation(cat.getLocation())) { // We might lose track of enemyking here if it walked one step
+                nearCats.remove(cat.getLocation());
+                shouldUpdateCats = true;
+            }
+            int d = myLoc.distanceSquaredTo(cat.getLocation());
+            if(d > 0 && d < bestDist) {
+                nearestCat = cat;
+                bestDist = d;
+                roundSeen = roundNum;
+            }
+        }
+
+        for(int i = 0; i < nearCats.keys.length(); i += 5) {
+            MapLocation loc = new MapLocation((int)nearCats.keys.charAt(i+2), (int)nearCats.keys.charAt(i+3));
+            int round = (int)(nearCats.keys.charAt(i+4)-0x100);
+            // We remove so that if there is one at that location it will be added
+            int d = myLoc.distanceSquaredTo(loc);
+            if(rc.canSenseLocation(loc)) {
+                nearCats.remove(loc);
+                shouldUpdateCats = true;
+            }
+            int d = myLoc.distanceSquaredTo(loc);
+            if(d > 0 && d < bestDist) {
+                nearestCat = r;
+                
+                nearestDist = d;
+            }
+        }
+
+        
+
+        if(nearestCat != null) {
+        
+            
+            rc.setIndicatorDot(nearestCat.getLocation(), 255, 255, 0);
+            
+
+            nearestCatPart = getNearestCatPart(nearestCat.getLocation(), rc.getLocation());
+        }
+
+        
+        if((nearestCatPart != null || nearestCat != null) && roundNum - roundSeen > Constants.FORGET_CAT_AFTER_ROUND) {
+            nearestCat = null;
+            nearestCatPart = null;
+        } 
+
+        if (shouldUpdateCats) {
+            catLocations = nearCats.getLocations();
+        }
+    }*/
 
     public static void update() throws GameActionException {
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
