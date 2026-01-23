@@ -190,14 +190,17 @@ public class BaseRobot {
     public static void pickUpCheese() throws GameActionException {
         int bestDist = 9999;
         cheeseCount = 0;
-        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc) && rc.senseMapInfo(nearestCheeseLoc).getCheeseAmount() == 0) {
-            nearestCheeseLoc = null;
+        if(nearestCheeseLoc != null) {
+            boolean canBFS = rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(nearestCheeseLoc) < {{ infty }}) : (BabyVision.getBFSValue(nearestCheeseLoc) < {{ infty }});
+            if(((rc.canSenseLocation(nearestCheeseLoc) && rc.senseMapInfo(nearestCheeseLoc).getCheeseAmount() == 0) || !canBFS)) {
+                nearestCheeseLoc = null;
+            }
         }
 
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
             MapLocation loc = info.getMapLocation();
-            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= {{ infty }} && !loc.isAdjacentTo(rc.getLocation())) : (BabyVision.getBFSValue(loc) >= {{ infty }}))) continue;
+            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= {{ infty }} && !loc.isAdjacentTo(rc.getLocation())) : (BabyVision.getBFSValue(loc) >= {{ 100 }}))) continue;
             int dist = rc.getLocation().distanceSquaredTo(loc);
             cheeseCount += info.getCheeseAmount();
 
@@ -223,7 +226,7 @@ public class BaseRobot {
         {% for id in range(MAX_RAT_KING) %}
         
         heart = Comms.readRatkingHeartbeat({{ id }});
-        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+        if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive{{ id }} = true;
             isKingGettingRushed{{ id }} = Comms.readRatkingRush({{ id }}) > 0 ? true : false;
@@ -251,7 +254,7 @@ public class BaseRobot {
     public static void tryPlaceCatTrap() throws GameActionException {
         if (!rc.isCooperation() || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
         if (!rc.getLocation().isWithinDistanceSquared(CatManager.nearestCat.getLocation(), rc.getType().visionConeRadiusSquared)) return;
-        if (Globals.spendableCheese < 1000 || roundNum <= 200) return;
+        if (!(Globals.spendableCheese > 1000 && rc.isCooperation() && roundNum >= 100)) return;
 
         MapLocation catPart = CatManager.nearestCatPart;
 

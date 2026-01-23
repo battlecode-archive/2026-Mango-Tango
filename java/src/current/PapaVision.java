@@ -1396,9 +1396,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability60 = 0;
                 
-                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
-                    passability60 += 100;
-                }
+                
             }
         } else {
             //map60 = null;
@@ -1423,9 +1421,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability49 = 0;
                 
-                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
-                    passability49 += 100;
-                }
+                
             }
         } else {
             //map49 = null;
@@ -1450,9 +1446,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability59 = 0;
                 
-                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
-                    passability59 += 100;
-                }
+                
             }
         } else {
             //map59 = null;
@@ -1477,9 +1471,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability61 = 0;
                 
-                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
-                    passability61 += 100;
-                }
+                
             }
         } else {
             //map61 = null;
@@ -1504,9 +1496,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability71 = 0;
                 
-                if(nearestRatKing != null && loc71.isAdjacentTo(nearestRatKing)) {
-                    passability71 += 100;
-                }
+                
             }
         } else {
             //map71 = null;
@@ -1531,9 +1521,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability48 = 0;
                 
-                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
-                    passability48 += 100;
-                }
+                
             }
         } else {
             //map48 = null;
@@ -1558,9 +1546,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability50 = 0;
                 
-                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
-                    passability50 += 100;
-                }
+                
             }
         } else {
             //map50 = null;
@@ -1585,9 +1571,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability70 = 0;
                 
-                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
-                    passability70 += 100;
-                }
+                
             }
         } else {
             //map70 = null;
@@ -1612,9 +1596,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability72 = 0;
                 
-                if(nearestRatKing != null && loc72.isAdjacentTo(nearestRatKing)) {
-                    passability72 += 100;
-                }
+                
             }
         } else {
             //map72 = null;
@@ -1639,9 +1621,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability38 = 0;
                 
-                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
-                    passability38 += 100;
-                }
+                
             }
         } else {
             //map38 = null;
@@ -1666,9 +1646,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability58 = 0;
                 
-                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
-                    passability58 += 100;
-                }
+                
             }
         } else {
             //map58 = null;
@@ -1693,9 +1671,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability62 = 0;
                 
-                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
-                    passability62 += 100;
-                }
+                
             }
         } else {
             //map62 = null;
@@ -1720,9 +1696,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability82 = 0;
                 
-                if(nearestRatKing != null && loc82.isAdjacentTo(nearestRatKing)) {
-                    passability82 += 100;
-                }
+                
             }
         } else {
             //map82 = null;
@@ -1747,9 +1721,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability37 = 0;
                 
-                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
-                    passability37 += 100;
-                }
+                
             }
         } else {
             //map37 = null;
@@ -1774,9 +1746,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability39 = 0;
                 
-                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
-                    passability39 += 100;
-                }
+                
             }
         } else {
             //map39 = null;
@@ -1801,9 +1771,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability47 = 0;
                 
-                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
-                    passability47 += 100;
-                }
+                
             }
         } else {
             //map47 = null;
@@ -1828,9 +1796,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability51 = 0;
                 
-                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
-                    passability51 += 100;
-                }
+                
             }
         } else {
             //map51 = null;
@@ -1855,9 +1821,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability69 = 0;
                 
-                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
-                    passability69 += 100;
-                }
+                
             }
         } else {
             //map69 = null;
@@ -1882,9 +1846,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability73 = 0;
                 
-                if(nearestRatKing != null && loc73.isAdjacentTo(nearestRatKing)) {
-                    passability73 += 100;
-                }
+                
             }
         } else {
             //map73 = null;
@@ -1909,9 +1871,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability81 = 0;
                 
-                if(nearestRatKing != null && loc81.isAdjacentTo(nearestRatKing)) {
-                    passability81 += 100;
-                }
+                
             }
         } else {
             //map81 = null;
@@ -1936,9 +1896,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability83 = 0;
                 
-                if(nearestRatKing != null && loc83.isAdjacentTo(nearestRatKing)) {
-                    passability83 += 100;
-                }
+                
             }
         } else {
             //map83 = null;
@@ -1963,9 +1921,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability36 = 0;
                 
-                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
-                    passability36 += 100;
-                }
+                
             }
         } else {
             //map36 = null;
@@ -1990,9 +1946,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability40 = 0;
                 
-                if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
-                    passability40 += 100;
-                }
+                
             }
         } else {
             //map40 = null;
@@ -2017,9 +1971,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability80 = 0;
                 
-                if(nearestRatKing != null && loc80.isAdjacentTo(nearestRatKing)) {
-                    passability80 += 100;
-                }
+                
             }
         } else {
             //map80 = null;
@@ -2044,9 +1996,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability84 = 0;
                 
-                if(nearestRatKing != null && loc84.isAdjacentTo(nearestRatKing)) {
-                    passability84 += 100;
-                }
+                
             }
         } else {
             //map84 = null;
@@ -2071,9 +2021,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability27 = 0;
                 
-                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
-                    passability27 += 100;
-                }
+                
             }
         } else {
             //map27 = null;
@@ -2098,9 +2046,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability57 = 0;
                 
-                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
-                    passability57 += 100;
-                }
+                
             }
         } else {
             //map57 = null;
@@ -2125,9 +2071,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability63 = 0;
                 
-                if(nearestRatKing != null && loc63.isAdjacentTo(nearestRatKing)) {
-                    passability63 += 100;
-                }
+                
             }
         } else {
             //map63 = null;
@@ -2152,9 +2096,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability93 = 0;
                 
-                if(nearestRatKing != null && loc93.isAdjacentTo(nearestRatKing)) {
-                    passability93 += 100;
-                }
+                
             }
         } else {
             //map93 = null;
@@ -2179,9 +2121,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability26 = 0;
                 
-                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
-                    passability26 += 100;
-                }
+                
             }
         } else {
             //map26 = null;
@@ -2206,9 +2146,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability28 = 0;
                 
-                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
-                    passability28 += 100;
-                }
+                
             }
         } else {
             //map28 = null;
@@ -2233,9 +2171,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability46 = 0;
                 
-                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
-                    passability46 += 100;
-                }
+                
             }
         } else {
             //map46 = null;
@@ -2260,9 +2196,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability52 = 0;
                 
-                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
-                    passability52 += 100;
-                }
+                
             }
         } else {
             //map52 = null;
@@ -2287,9 +2221,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability68 = 0;
                 
-                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
-                    passability68 += 100;
-                }
+                
             }
         } else {
             //map68 = null;
@@ -2314,9 +2246,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability74 = 0;
                 
-                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
-                    passability74 += 100;
-                }
+                
             }
         } else {
             //map74 = null;
@@ -2341,9 +2271,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability92 = 0;
                 
-                if(nearestRatKing != null && loc92.isAdjacentTo(nearestRatKing)) {
-                    passability92 += 100;
-                }
+                
             }
         } else {
             //map92 = null;
@@ -2368,9 +2296,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability94 = 0;
                 
-                if(nearestRatKing != null && loc94.isAdjacentTo(nearestRatKing)) {
-                    passability94 += 100;
-                }
+                
             }
         } else {
             //map94 = null;
@@ -2395,9 +2321,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability25 = 0;
                 
-                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
-                    passability25 += 100;
-                }
+                
             }
         } else {
             //map25 = null;
@@ -2422,9 +2346,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability29 = 0;
                 
-                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
-                    passability29 += 100;
-                }
+                
             }
         } else {
             //map29 = null;
@@ -2449,9 +2371,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability35 = 0;
                 
-                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
-                    passability35 += 100;
-                }
+                
             }
         } else {
             //map35 = null;
@@ -2476,9 +2396,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability41 = 0;
                 
-                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
-                    passability41 += 100;
-                }
+                
             }
         } else {
             //map41 = null;
@@ -2503,9 +2421,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability79 = 0;
                 
-                if(nearestRatKing != null && loc79.isAdjacentTo(nearestRatKing)) {
-                    passability79 += 100;
-                }
+                
             }
         } else {
             //map79 = null;
@@ -2530,9 +2446,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability85 = 0;
                 
-                if(nearestRatKing != null && loc85.isAdjacentTo(nearestRatKing)) {
-                    passability85 += 100;
-                }
+                
             }
         } else {
             //map85 = null;
@@ -2557,9 +2471,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability91 = 0;
                 
-                if(nearestRatKing != null && loc91.isAdjacentTo(nearestRatKing)) {
-                    passability91 += 100;
-                }
+                
             }
         } else {
             //map91 = null;
@@ -2584,9 +2496,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability95 = 0;
                 
-                if(nearestRatKing != null && loc95.isAdjacentTo(nearestRatKing)) {
-                    passability95 += 100;
-                }
+                
             }
         } else {
             //map95 = null;
@@ -2611,9 +2521,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability16 = 0;
                 
-                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
-                    passability16 += 100;
-                }
+                
             }
         } else {
             //map16 = null;
@@ -2638,9 +2546,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability56 = 0;
                 
-                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
-                    passability56 += 100;
-                }
+                
             }
         } else {
             //map56 = null;
@@ -2665,9 +2571,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability64 = 0;
                 
-                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
-                    passability64 += 100;
-                }
+                
             }
         } else {
             //map64 = null;
@@ -2692,9 +2596,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability104 = 0;
                 
-                if(nearestRatKing != null && loc104.isAdjacentTo(nearestRatKing)) {
-                    passability104 += 100;
-                }
+                
             }
         } else {
             //map104 = null;
@@ -2719,9 +2621,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability15 = 0;
                 
-                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
-                    passability15 += 100;
-                }
+                
             }
         } else {
             //map15 = null;
@@ -2746,9 +2646,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability17 = 0;
                 
-                if(nearestRatKing != null && loc17.isAdjacentTo(nearestRatKing)) {
-                    passability17 += 100;
-                }
+                
             }
         } else {
             //map17 = null;
@@ -2773,9 +2671,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability45 = 0;
                 
-                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
-                    passability45 += 100;
-                }
+                
             }
         } else {
             //map45 = null;
@@ -2800,9 +2696,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability53 = 0;
                 
-                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
-                    passability53 += 100;
-                }
+                
             }
         } else {
             //map53 = null;
@@ -2827,9 +2721,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability67 = 0;
                 
-                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
-                    passability67 += 100;
-                }
+                
             }
         } else {
             //map67 = null;
@@ -2854,9 +2746,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability75 = 0;
                 
-                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
-                    passability75 += 100;
-                }
+                
             }
         } else {
             //map75 = null;
@@ -2881,9 +2771,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability103 = 0;
                 
-                if(nearestRatKing != null && loc103.isAdjacentTo(nearestRatKing)) {
-                    passability103 += 100;
-                }
+                
             }
         } else {
             //map103 = null;
@@ -2908,9 +2796,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability105 = 0;
                 
-                if(nearestRatKing != null && loc105.isAdjacentTo(nearestRatKing)) {
-                    passability105 += 100;
-                }
+                
             }
         } else {
             //map105 = null;
@@ -2935,9 +2821,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability24 = 0;
                 
-                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
-                    passability24 += 100;
-                }
+                
             }
         } else {
             //map24 = null;
@@ -2962,9 +2846,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability30 = 0;
                 
-                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
-                    passability30 += 100;
-                }
+                
             }
         } else {
             //map30 = null;
@@ -2989,9 +2871,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability90 = 0;
                 
-                if(nearestRatKing != null && loc90.isAdjacentTo(nearestRatKing)) {
-                    passability90 += 100;
-                }
+                
             }
         } else {
             //map90 = null;
@@ -3016,9 +2896,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability96 = 0;
                 
-                if(nearestRatKing != null && loc96.isAdjacentTo(nearestRatKing)) {
-                    passability96 += 100;
-                }
+                
             }
         } else {
             //map96 = null;
@@ -3043,9 +2921,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability14 = 0;
                 
-                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
-                    passability14 += 100;
-                }
+                
             }
         } else {
             //map14 = null;
@@ -3070,9 +2946,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability18 = 0;
                 
-                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
-                    passability18 += 100;
-                }
+                
             }
         } else {
             //map18 = null;
@@ -3097,9 +2971,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability34 = 0;
                 
-                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
-                    passability34 += 100;
-                }
+                
             }
         } else {
             //map34 = null;
@@ -3124,9 +2996,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability42 = 0;
                 
-                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
-                    passability42 += 100;
-                }
+                
             }
         } else {
             //map42 = null;
@@ -3151,9 +3021,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability78 = 0;
                 
-                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
-                    passability78 += 100;
-                }
+                
             }
         } else {
             //map78 = null;
@@ -3178,9 +3046,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability86 = 0;
                 
-                if(nearestRatKing != null && loc86.isAdjacentTo(nearestRatKing)) {
-                    passability86 += 100;
-                }
+                
             }
         } else {
             //map86 = null;
@@ -3205,9 +3071,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability102 = 0;
                 
-                if(nearestRatKing != null && loc102.isAdjacentTo(nearestRatKing)) {
-                    passability102 += 100;
-                }
+                
             }
         } else {
             //map102 = null;
@@ -3232,9 +3096,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability106 = 0;
                 
-                if(nearestRatKing != null && loc106.isAdjacentTo(nearestRatKing)) {
-                    passability106 += 100;
-                }
+                
             }
         } else {
             //map106 = null;
@@ -3259,9 +3121,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability5 = 0;
                 
-                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
-                    passability5 += 100;
-                }
+                
             }
         } else {
             //map5 = null;
@@ -3286,9 +3146,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability13 = 0;
                 
-                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
-                    passability13 += 100;
-                }
+                
             }
         } else {
             //map13 = null;
@@ -3313,9 +3171,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability19 = 0;
                 
-                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
-                    passability19 += 100;
-                }
+                
             }
         } else {
             //map19 = null;
@@ -3340,9 +3196,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability23 = 0;
                 
-                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
-                    passability23 += 100;
-                }
+                
             }
         } else {
             //map23 = null;
@@ -3367,9 +3221,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability31 = 0;
                 
-                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
-                    passability31 += 100;
-                }
+                
             }
         } else {
             //map31 = null;
@@ -3394,9 +3246,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability55 = 0;
                 
-                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
-                    passability55 += 100;
-                }
+                
             }
         } else {
             //map55 = null;
@@ -3421,9 +3271,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability65 = 0;
                 
-                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
-                    passability65 += 100;
-                }
+                
             }
         } else {
             //map65 = null;
@@ -3448,9 +3296,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability89 = 0;
                 
-                if(nearestRatKing != null && loc89.isAdjacentTo(nearestRatKing)) {
-                    passability89 += 100;
-                }
+                
             }
         } else {
             //map89 = null;
@@ -3475,9 +3321,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability97 = 0;
                 
-                if(nearestRatKing != null && loc97.isAdjacentTo(nearestRatKing)) {
-                    passability97 += 100;
-                }
+                
             }
         } else {
             //map97 = null;
@@ -3502,9 +3346,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability101 = 0;
                 
-                if(nearestRatKing != null && loc101.isAdjacentTo(nearestRatKing)) {
-                    passability101 += 100;
-                }
+                
             }
         } else {
             //map101 = null;
@@ -3529,9 +3371,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability107 = 0;
                 
-                if(nearestRatKing != null && loc107.isAdjacentTo(nearestRatKing)) {
-                    passability107 += 100;
-                }
+                
             }
         } else {
             //map107 = null;
@@ -3556,9 +3396,7 @@ public class PapaVision extends BaseRobot {
                 
                 passability115 = 0;
                 
-                if(nearestRatKing != null && loc115.isAdjacentTo(nearestRatKing)) {
-                    passability115 += 100;
-                }
+                
             }
         } else {
             //map115 = null;
@@ -9645,6 +9483,20 @@ public class PapaVision extends BaseRobot {
         return 0;
     }
 
+
+    public static boolean blockingHole() {
+                if(dirtCount70 >= 1000000) return true;
+                if(dirtCount59 >= 1000000) return true;
+                if(dirtCount48 >= 1000000) return true;
+                if(dirtCount71 >= 1000000) return true;
+                if(dirtCount60 >= 1000000) return true;
+                if(dirtCount49 >= 1000000) return true;
+                if(dirtCount72 >= 1000000) return true;
+                if(dirtCount61 >= 1000000) return true;
+                if(dirtCount50 >= 1000000) return true;;
+        return false;
+    }
+
     
 
 
@@ -13592,9 +13444,744 @@ public class PapaVision extends BaseRobot {
         }
         if(val < 1000000 && bestDir != null) return bestDir;
 
-        //return null;
         
         // BFS did not reach destination, so try to estimate it
+        //double bestScore = 1000000;
+        /*double bestScore = 0;
+        double score = 0;
+        double initialDist = Math.sqrt(rc.getLocation().distanceSquaredTo(target));
+        MapLocation bestEstLoc = null;
+        if (value60 < 1000000) { // BFS has found path here
+            double dist60 = (initialDist - Math.sqrt(loc60.distanceSquaredTo(target))) / value60;
+            if (dist60 > bestScore) {
+                bestScore = dist60;
+                bestDir = dir60;
+                bestEstLoc = loc60;;
+            }
+        }
+        
+        if (value49 < 1000000) { // BFS has found path here
+            double dist49 = (initialDist - Math.sqrt(loc49.distanceSquaredTo(target))) / value49;
+            if (dist49 > bestScore) {
+                bestScore = dist49;
+                bestDir = dir49;
+                bestEstLoc = loc49;;
+            }
+        }
+        
+        if (value59 < 1000000) { // BFS has found path here
+            double dist59 = (initialDist - Math.sqrt(loc59.distanceSquaredTo(target))) / value59;
+            if (dist59 > bestScore) {
+                bestScore = dist59;
+                bestDir = dir59;
+                bestEstLoc = loc59;;
+            }
+        }
+        
+        if (value61 < 1000000) { // BFS has found path here
+            double dist61 = (initialDist - Math.sqrt(loc61.distanceSquaredTo(target))) / value61;
+            if (dist61 > bestScore) {
+                bestScore = dist61;
+                bestDir = dir61;
+                bestEstLoc = loc61;;
+            }
+        }
+        
+        if (value71 < 1000000) { // BFS has found path here
+            double dist71 = (initialDist - Math.sqrt(loc71.distanceSquaredTo(target))) / value71;
+            if (dist71 > bestScore) {
+                bestScore = dist71;
+                bestDir = dir71;
+                bestEstLoc = loc71;;
+            }
+        }
+        
+        if (value48 < 1000000) { // BFS has found path here
+            double dist48 = (initialDist - Math.sqrt(loc48.distanceSquaredTo(target))) / value48;
+            if (dist48 > bestScore) {
+                bestScore = dist48;
+                bestDir = dir48;
+                bestEstLoc = loc48;;
+            }
+        }
+        
+        if (value50 < 1000000) { // BFS has found path here
+            double dist50 = (initialDist - Math.sqrt(loc50.distanceSquaredTo(target))) / value50;
+            if (dist50 > bestScore) {
+                bestScore = dist50;
+                bestDir = dir50;
+                bestEstLoc = loc50;;
+            }
+        }
+        
+        if (value70 < 1000000) { // BFS has found path here
+            double dist70 = (initialDist - Math.sqrt(loc70.distanceSquaredTo(target))) / value70;
+            if (dist70 > bestScore) {
+                bestScore = dist70;
+                bestDir = dir70;
+                bestEstLoc = loc70;;
+            }
+        }
+        
+        if (value72 < 1000000) { // BFS has found path here
+            double dist72 = (initialDist - Math.sqrt(loc72.distanceSquaredTo(target))) / value72;
+            if (dist72 > bestScore) {
+                bestScore = dist72;
+                bestDir = dir72;
+                bestEstLoc = loc72;;
+            }
+        }
+        
+        if (value38 < 1000000) { // BFS has found path here
+            double dist38 = (initialDist - Math.sqrt(loc38.distanceSquaredTo(target))) / value38;
+            if (dist38 > bestScore) {
+                bestScore = dist38;
+                bestDir = dir38;
+                bestEstLoc = loc38;;
+            }
+        }
+        
+        if (value58 < 1000000) { // BFS has found path here
+            double dist58 = (initialDist - Math.sqrt(loc58.distanceSquaredTo(target))) / value58;
+            if (dist58 > bestScore) {
+                bestScore = dist58;
+                bestDir = dir58;
+                bestEstLoc = loc58;;
+            }
+        }
+        
+        if (value62 < 1000000) { // BFS has found path here
+            double dist62 = (initialDist - Math.sqrt(loc62.distanceSquaredTo(target))) / value62;
+            if (dist62 > bestScore) {
+                bestScore = dist62;
+                bestDir = dir62;
+                bestEstLoc = loc62;;
+            }
+        }
+        
+        if (value82 < 1000000) { // BFS has found path here
+            double dist82 = (initialDist - Math.sqrt(loc82.distanceSquaredTo(target))) / value82;
+            if (dist82 > bestScore) {
+                bestScore = dist82;
+                bestDir = dir82;
+                bestEstLoc = loc82;;
+            }
+        }
+        
+        if (value37 < 1000000) { // BFS has found path here
+            double dist37 = (initialDist - Math.sqrt(loc37.distanceSquaredTo(target))) / value37;
+            if (dist37 > bestScore) {
+                bestScore = dist37;
+                bestDir = dir37;
+                bestEstLoc = loc37;;
+            }
+        }
+        
+        if (value39 < 1000000) { // BFS has found path here
+            double dist39 = (initialDist - Math.sqrt(loc39.distanceSquaredTo(target))) / value39;
+            if (dist39 > bestScore) {
+                bestScore = dist39;
+                bestDir = dir39;
+                bestEstLoc = loc39;;
+            }
+        }
+        
+        if (value47 < 1000000) { // BFS has found path here
+            double dist47 = (initialDist - Math.sqrt(loc47.distanceSquaredTo(target))) / value47;
+            if (dist47 > bestScore) {
+                bestScore = dist47;
+                bestDir = dir47;
+                bestEstLoc = loc47;;
+            }
+        }
+        
+        if (value51 < 1000000) { // BFS has found path here
+            double dist51 = (initialDist - Math.sqrt(loc51.distanceSquaredTo(target))) / value51;
+            if (dist51 > bestScore) {
+                bestScore = dist51;
+                bestDir = dir51;
+                bestEstLoc = loc51;;
+            }
+        }
+        
+        if (value69 < 1000000) { // BFS has found path here
+            double dist69 = (initialDist - Math.sqrt(loc69.distanceSquaredTo(target))) / value69;
+            if (dist69 > bestScore) {
+                bestScore = dist69;
+                bestDir = dir69;
+                bestEstLoc = loc69;;
+            }
+        }
+        
+        if (value73 < 1000000) { // BFS has found path here
+            double dist73 = (initialDist - Math.sqrt(loc73.distanceSquaredTo(target))) / value73;
+            if (dist73 > bestScore) {
+                bestScore = dist73;
+                bestDir = dir73;
+                bestEstLoc = loc73;;
+            }
+        }
+        
+        if (value81 < 1000000) { // BFS has found path here
+            double dist81 = (initialDist - Math.sqrt(loc81.distanceSquaredTo(target))) / value81;
+            if (dist81 > bestScore) {
+                bestScore = dist81;
+                bestDir = dir81;
+                bestEstLoc = loc81;;
+            }
+        }
+        
+        if (value83 < 1000000) { // BFS has found path here
+            double dist83 = (initialDist - Math.sqrt(loc83.distanceSquaredTo(target))) / value83;
+            if (dist83 > bestScore) {
+                bestScore = dist83;
+                bestDir = dir83;
+                bestEstLoc = loc83;;
+            }
+        }
+        
+        if (value36 < 1000000) { // BFS has found path here
+            double dist36 = (initialDist - Math.sqrt(loc36.distanceSquaredTo(target))) / value36;
+            if (dist36 > bestScore) {
+                bestScore = dist36;
+                bestDir = dir36;
+                bestEstLoc = loc36;;
+            }
+        }
+        
+        if (value40 < 1000000) { // BFS has found path here
+            double dist40 = (initialDist - Math.sqrt(loc40.distanceSquaredTo(target))) / value40;
+            if (dist40 > bestScore) {
+                bestScore = dist40;
+                bestDir = dir40;
+                bestEstLoc = loc40;;
+            }
+        }
+        
+        if (value80 < 1000000) { // BFS has found path here
+            double dist80 = (initialDist - Math.sqrt(loc80.distanceSquaredTo(target))) / value80;
+            if (dist80 > bestScore) {
+                bestScore = dist80;
+                bestDir = dir80;
+                bestEstLoc = loc80;;
+            }
+        }
+        
+        if (value84 < 1000000) { // BFS has found path here
+            double dist84 = (initialDist - Math.sqrt(loc84.distanceSquaredTo(target))) / value84;
+            if (dist84 > bestScore) {
+                bestScore = dist84;
+                bestDir = dir84;
+                bestEstLoc = loc84;;
+            }
+        }
+        
+        if (value27 < 1000000) { // BFS has found path here
+            double dist27 = (initialDist - Math.sqrt(loc27.distanceSquaredTo(target))) / value27;
+            if (dist27 > bestScore) {
+                bestScore = dist27;
+                bestDir = dir27;
+                bestEstLoc = loc27;;
+            }
+        }
+        
+        if (value57 < 1000000) { // BFS has found path here
+            double dist57 = (initialDist - Math.sqrt(loc57.distanceSquaredTo(target))) / value57;
+            if (dist57 > bestScore) {
+                bestScore = dist57;
+                bestDir = dir57;
+                bestEstLoc = loc57;;
+            }
+        }
+        
+        if (value63 < 1000000) { // BFS has found path here
+            double dist63 = (initialDist - Math.sqrt(loc63.distanceSquaredTo(target))) / value63;
+            if (dist63 > bestScore) {
+                bestScore = dist63;
+                bestDir = dir63;
+                bestEstLoc = loc63;;
+            }
+        }
+        
+        if (value93 < 1000000) { // BFS has found path here
+            double dist93 = (initialDist - Math.sqrt(loc93.distanceSquaredTo(target))) / value93;
+            if (dist93 > bestScore) {
+                bestScore = dist93;
+                bestDir = dir93;
+                bestEstLoc = loc93;;
+            }
+        }
+        
+        if (value26 < 1000000) { // BFS has found path here
+            double dist26 = (initialDist - Math.sqrt(loc26.distanceSquaredTo(target))) / value26;
+            if (dist26 > bestScore) {
+                bestScore = dist26;
+                bestDir = dir26;
+                bestEstLoc = loc26;;
+            }
+        }
+        
+        if (value28 < 1000000) { // BFS has found path here
+            double dist28 = (initialDist - Math.sqrt(loc28.distanceSquaredTo(target))) / value28;
+            if (dist28 > bestScore) {
+                bestScore = dist28;
+                bestDir = dir28;
+                bestEstLoc = loc28;;
+            }
+        }
+        
+        if (value46 < 1000000) { // BFS has found path here
+            double dist46 = (initialDist - Math.sqrt(loc46.distanceSquaredTo(target))) / value46;
+            if (dist46 > bestScore) {
+                bestScore = dist46;
+                bestDir = dir46;
+                bestEstLoc = loc46;;
+            }
+        }
+        
+        if (value52 < 1000000) { // BFS has found path here
+            double dist52 = (initialDist - Math.sqrt(loc52.distanceSquaredTo(target))) / value52;
+            if (dist52 > bestScore) {
+                bestScore = dist52;
+                bestDir = dir52;
+                bestEstLoc = loc52;;
+            }
+        }
+        
+        if (value68 < 1000000) { // BFS has found path here
+            double dist68 = (initialDist - Math.sqrt(loc68.distanceSquaredTo(target))) / value68;
+            if (dist68 > bestScore) {
+                bestScore = dist68;
+                bestDir = dir68;
+                bestEstLoc = loc68;;
+            }
+        }
+        
+        if (value74 < 1000000) { // BFS has found path here
+            double dist74 = (initialDist - Math.sqrt(loc74.distanceSquaredTo(target))) / value74;
+            if (dist74 > bestScore) {
+                bestScore = dist74;
+                bestDir = dir74;
+                bestEstLoc = loc74;;
+            }
+        }
+        
+        if (value92 < 1000000) { // BFS has found path here
+            double dist92 = (initialDist - Math.sqrt(loc92.distanceSquaredTo(target))) / value92;
+            if (dist92 > bestScore) {
+                bestScore = dist92;
+                bestDir = dir92;
+                bestEstLoc = loc92;;
+            }
+        }
+        
+        if (value94 < 1000000) { // BFS has found path here
+            double dist94 = (initialDist - Math.sqrt(loc94.distanceSquaredTo(target))) / value94;
+            if (dist94 > bestScore) {
+                bestScore = dist94;
+                bestDir = dir94;
+                bestEstLoc = loc94;;
+            }
+        }
+        
+        if (value25 < 1000000) { // BFS has found path here
+            double dist25 = (initialDist - Math.sqrt(loc25.distanceSquaredTo(target))) / value25;
+            if (dist25 > bestScore) {
+                bestScore = dist25;
+                bestDir = dir25;
+                bestEstLoc = loc25;;
+            }
+        }
+        
+        if (value29 < 1000000) { // BFS has found path here
+            double dist29 = (initialDist - Math.sqrt(loc29.distanceSquaredTo(target))) / value29;
+            if (dist29 > bestScore) {
+                bestScore = dist29;
+                bestDir = dir29;
+                bestEstLoc = loc29;;
+            }
+        }
+        
+        if (value35 < 1000000) { // BFS has found path here
+            double dist35 = (initialDist - Math.sqrt(loc35.distanceSquaredTo(target))) / value35;
+            if (dist35 > bestScore) {
+                bestScore = dist35;
+                bestDir = dir35;
+                bestEstLoc = loc35;;
+            }
+        }
+        
+        if (value41 < 1000000) { // BFS has found path here
+            double dist41 = (initialDist - Math.sqrt(loc41.distanceSquaredTo(target))) / value41;
+            if (dist41 > bestScore) {
+                bestScore = dist41;
+                bestDir = dir41;
+                bestEstLoc = loc41;;
+            }
+        }
+        
+        if (value79 < 1000000) { // BFS has found path here
+            double dist79 = (initialDist - Math.sqrt(loc79.distanceSquaredTo(target))) / value79;
+            if (dist79 > bestScore) {
+                bestScore = dist79;
+                bestDir = dir79;
+                bestEstLoc = loc79;;
+            }
+        }
+        
+        if (value85 < 1000000) { // BFS has found path here
+            double dist85 = (initialDist - Math.sqrt(loc85.distanceSquaredTo(target))) / value85;
+            if (dist85 > bestScore) {
+                bestScore = dist85;
+                bestDir = dir85;
+                bestEstLoc = loc85;;
+            }
+        }
+        
+        if (value91 < 1000000) { // BFS has found path here
+            double dist91 = (initialDist - Math.sqrt(loc91.distanceSquaredTo(target))) / value91;
+            if (dist91 > bestScore) {
+                bestScore = dist91;
+                bestDir = dir91;
+                bestEstLoc = loc91;;
+            }
+        }
+        
+        if (value95 < 1000000) { // BFS has found path here
+            double dist95 = (initialDist - Math.sqrt(loc95.distanceSquaredTo(target))) / value95;
+            if (dist95 > bestScore) {
+                bestScore = dist95;
+                bestDir = dir95;
+                bestEstLoc = loc95;;
+            }
+        }
+        
+        if (value16 < 1000000) { // BFS has found path here
+            double dist16 = (initialDist - Math.sqrt(loc16.distanceSquaredTo(target))) / value16;
+            if (dist16 > bestScore) {
+                bestScore = dist16;
+                bestDir = dir16;
+                bestEstLoc = loc16;;
+            }
+        }
+        
+        if (value56 < 1000000) { // BFS has found path here
+            double dist56 = (initialDist - Math.sqrt(loc56.distanceSquaredTo(target))) / value56;
+            if (dist56 > bestScore) {
+                bestScore = dist56;
+                bestDir = dir56;
+                bestEstLoc = loc56;;
+            }
+        }
+        
+        if (value64 < 1000000) { // BFS has found path here
+            double dist64 = (initialDist - Math.sqrt(loc64.distanceSquaredTo(target))) / value64;
+            if (dist64 > bestScore) {
+                bestScore = dist64;
+                bestDir = dir64;
+                bestEstLoc = loc64;;
+            }
+        }
+        
+        if (value104 < 1000000) { // BFS has found path here
+            double dist104 = (initialDist - Math.sqrt(loc104.distanceSquaredTo(target))) / value104;
+            if (dist104 > bestScore) {
+                bestScore = dist104;
+                bestDir = dir104;
+                bestEstLoc = loc104;;
+            }
+        }
+        
+        if (value15 < 1000000) { // BFS has found path here
+            double dist15 = (initialDist - Math.sqrt(loc15.distanceSquaredTo(target))) / value15;
+            if (dist15 > bestScore) {
+                bestScore = dist15;
+                bestDir = dir15;
+                bestEstLoc = loc15;;
+            }
+        }
+        
+        if (value17 < 1000000) { // BFS has found path here
+            double dist17 = (initialDist - Math.sqrt(loc17.distanceSquaredTo(target))) / value17;
+            if (dist17 > bestScore) {
+                bestScore = dist17;
+                bestDir = dir17;
+                bestEstLoc = loc17;;
+            }
+        }
+        
+        if (value45 < 1000000) { // BFS has found path here
+            double dist45 = (initialDist - Math.sqrt(loc45.distanceSquaredTo(target))) / value45;
+            if (dist45 > bestScore) {
+                bestScore = dist45;
+                bestDir = dir45;
+                bestEstLoc = loc45;;
+            }
+        }
+        
+        if (value53 < 1000000) { // BFS has found path here
+            double dist53 = (initialDist - Math.sqrt(loc53.distanceSquaredTo(target))) / value53;
+            if (dist53 > bestScore) {
+                bestScore = dist53;
+                bestDir = dir53;
+                bestEstLoc = loc53;;
+            }
+        }
+        
+        if (value67 < 1000000) { // BFS has found path here
+            double dist67 = (initialDist - Math.sqrt(loc67.distanceSquaredTo(target))) / value67;
+            if (dist67 > bestScore) {
+                bestScore = dist67;
+                bestDir = dir67;
+                bestEstLoc = loc67;;
+            }
+        }
+        
+        if (value75 < 1000000) { // BFS has found path here
+            double dist75 = (initialDist - Math.sqrt(loc75.distanceSquaredTo(target))) / value75;
+            if (dist75 > bestScore) {
+                bestScore = dist75;
+                bestDir = dir75;
+                bestEstLoc = loc75;;
+            }
+        }
+        
+        if (value103 < 1000000) { // BFS has found path here
+            double dist103 = (initialDist - Math.sqrt(loc103.distanceSquaredTo(target))) / value103;
+            if (dist103 > bestScore) {
+                bestScore = dist103;
+                bestDir = dir103;
+                bestEstLoc = loc103;;
+            }
+        }
+        
+        if (value105 < 1000000) { // BFS has found path here
+            double dist105 = (initialDist - Math.sqrt(loc105.distanceSquaredTo(target))) / value105;
+            if (dist105 > bestScore) {
+                bestScore = dist105;
+                bestDir = dir105;
+                bestEstLoc = loc105;;
+            }
+        }
+        
+        if (value24 < 1000000) { // BFS has found path here
+            double dist24 = (initialDist - Math.sqrt(loc24.distanceSquaredTo(target))) / value24;
+            if (dist24 > bestScore) {
+                bestScore = dist24;
+                bestDir = dir24;
+                bestEstLoc = loc24;;
+            }
+        }
+        
+        if (value30 < 1000000) { // BFS has found path here
+            double dist30 = (initialDist - Math.sqrt(loc30.distanceSquaredTo(target))) / value30;
+            if (dist30 > bestScore) {
+                bestScore = dist30;
+                bestDir = dir30;
+                bestEstLoc = loc30;;
+            }
+        }
+        
+        if (value90 < 1000000) { // BFS has found path here
+            double dist90 = (initialDist - Math.sqrt(loc90.distanceSquaredTo(target))) / value90;
+            if (dist90 > bestScore) {
+                bestScore = dist90;
+                bestDir = dir90;
+                bestEstLoc = loc90;;
+            }
+        }
+        
+        if (value96 < 1000000) { // BFS has found path here
+            double dist96 = (initialDist - Math.sqrt(loc96.distanceSquaredTo(target))) / value96;
+            if (dist96 > bestScore) {
+                bestScore = dist96;
+                bestDir = dir96;
+                bestEstLoc = loc96;;
+            }
+        }
+        
+        if (value14 < 1000000) { // BFS has found path here
+            double dist14 = (initialDist - Math.sqrt(loc14.distanceSquaredTo(target))) / value14;
+            if (dist14 > bestScore) {
+                bestScore = dist14;
+                bestDir = dir14;
+                bestEstLoc = loc14;;
+            }
+        }
+        
+        if (value18 < 1000000) { // BFS has found path here
+            double dist18 = (initialDist - Math.sqrt(loc18.distanceSquaredTo(target))) / value18;
+            if (dist18 > bestScore) {
+                bestScore = dist18;
+                bestDir = dir18;
+                bestEstLoc = loc18;;
+            }
+        }
+        
+        if (value34 < 1000000) { // BFS has found path here
+            double dist34 = (initialDist - Math.sqrt(loc34.distanceSquaredTo(target))) / value34;
+            if (dist34 > bestScore) {
+                bestScore = dist34;
+                bestDir = dir34;
+                bestEstLoc = loc34;;
+            }
+        }
+        
+        if (value42 < 1000000) { // BFS has found path here
+            double dist42 = (initialDist - Math.sqrt(loc42.distanceSquaredTo(target))) / value42;
+            if (dist42 > bestScore) {
+                bestScore = dist42;
+                bestDir = dir42;
+                bestEstLoc = loc42;;
+            }
+        }
+        
+        if (value78 < 1000000) { // BFS has found path here
+            double dist78 = (initialDist - Math.sqrt(loc78.distanceSquaredTo(target))) / value78;
+            if (dist78 > bestScore) {
+                bestScore = dist78;
+                bestDir = dir78;
+                bestEstLoc = loc78;;
+            }
+        }
+        
+        if (value86 < 1000000) { // BFS has found path here
+            double dist86 = (initialDist - Math.sqrt(loc86.distanceSquaredTo(target))) / value86;
+            if (dist86 > bestScore) {
+                bestScore = dist86;
+                bestDir = dir86;
+                bestEstLoc = loc86;;
+            }
+        }
+        
+        if (value102 < 1000000) { // BFS has found path here
+            double dist102 = (initialDist - Math.sqrt(loc102.distanceSquaredTo(target))) / value102;
+            if (dist102 > bestScore) {
+                bestScore = dist102;
+                bestDir = dir102;
+                bestEstLoc = loc102;;
+            }
+        }
+        
+        if (value106 < 1000000) { // BFS has found path here
+            double dist106 = (initialDist - Math.sqrt(loc106.distanceSquaredTo(target))) / value106;
+            if (dist106 > bestScore) {
+                bestScore = dist106;
+                bestDir = dir106;
+                bestEstLoc = loc106;;
+            }
+        }
+        
+        if (value5 < 1000000) { // BFS has found path here
+            double dist5 = (initialDist - Math.sqrt(loc5.distanceSquaredTo(target))) / value5;
+            if (dist5 > bestScore) {
+                bestScore = dist5;
+                bestDir = dir5;
+                bestEstLoc = loc5;;
+            }
+        }
+        
+        if (value13 < 1000000) { // BFS has found path here
+            double dist13 = (initialDist - Math.sqrt(loc13.distanceSquaredTo(target))) / value13;
+            if (dist13 > bestScore) {
+                bestScore = dist13;
+                bestDir = dir13;
+                bestEstLoc = loc13;;
+            }
+        }
+        
+        if (value19 < 1000000) { // BFS has found path here
+            double dist19 = (initialDist - Math.sqrt(loc19.distanceSquaredTo(target))) / value19;
+            if (dist19 > bestScore) {
+                bestScore = dist19;
+                bestDir = dir19;
+                bestEstLoc = loc19;;
+            }
+        }
+        
+        if (value23 < 1000000) { // BFS has found path here
+            double dist23 = (initialDist - Math.sqrt(loc23.distanceSquaredTo(target))) / value23;
+            if (dist23 > bestScore) {
+                bestScore = dist23;
+                bestDir = dir23;
+                bestEstLoc = loc23;;
+            }
+        }
+        
+        if (value31 < 1000000) { // BFS has found path here
+            double dist31 = (initialDist - Math.sqrt(loc31.distanceSquaredTo(target))) / value31;
+            if (dist31 > bestScore) {
+                bestScore = dist31;
+                bestDir = dir31;
+                bestEstLoc = loc31;;
+            }
+        }
+        
+        if (value55 < 1000000) { // BFS has found path here
+            double dist55 = (initialDist - Math.sqrt(loc55.distanceSquaredTo(target))) / value55;
+            if (dist55 > bestScore) {
+                bestScore = dist55;
+                bestDir = dir55;
+                bestEstLoc = loc55;;
+            }
+        }
+        
+        if (value65 < 1000000) { // BFS has found path here
+            double dist65 = (initialDist - Math.sqrt(loc65.distanceSquaredTo(target))) / value65;
+            if (dist65 > bestScore) {
+                bestScore = dist65;
+                bestDir = dir65;
+                bestEstLoc = loc65;;
+            }
+        }
+        
+        if (value89 < 1000000) { // BFS has found path here
+            double dist89 = (initialDist - Math.sqrt(loc89.distanceSquaredTo(target))) / value89;
+            if (dist89 > bestScore) {
+                bestScore = dist89;
+                bestDir = dir89;
+                bestEstLoc = loc89;;
+            }
+        }
+        
+        if (value97 < 1000000) { // BFS has found path here
+            double dist97 = (initialDist - Math.sqrt(loc97.distanceSquaredTo(target))) / value97;
+            if (dist97 > bestScore) {
+                bestScore = dist97;
+                bestDir = dir97;
+                bestEstLoc = loc97;;
+            }
+        }
+        
+        if (value101 < 1000000) { // BFS has found path here
+            double dist101 = (initialDist - Math.sqrt(loc101.distanceSquaredTo(target))) / value101;
+            if (dist101 > bestScore) {
+                bestScore = dist101;
+                bestDir = dir101;
+                bestEstLoc = loc101;;
+            }
+        }
+        
+        if (value107 < 1000000) { // BFS has found path here
+            double dist107 = (initialDist - Math.sqrt(loc107.distanceSquaredTo(target))) / value107;
+            if (dist107 > bestScore) {
+                bestScore = dist107;
+                bestDir = dir107;
+                bestEstLoc = loc107;;
+            }
+        }
+        
+        if (value115 < 1000000) { // BFS has found path here
+            double dist115 = (initialDist - Math.sqrt(loc115.distanceSquaredTo(target))) / value115;
+            if (dist115 > bestScore) {
+                bestScore = dist115;
+                bestDir = dir115;
+                bestEstLoc = loc115;;
+            }
+        }
+        
+        */
+
         int bestScore = 1000000;
         int score = 0;
         MapLocation bestEstLoc = null;
@@ -14327,7 +14914,8 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if(bestDir != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
+
+        if(bestEstLoc != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
         return bestDir;
     }
 

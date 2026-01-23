@@ -49,7 +49,6 @@ public class {{ robotName }}Pathing extends BaseRobot {
         {% endif %}
         if (!rc.isMovementReady()) return;
 
-        rc.setIndicatorDot(target, 200,0,0);
 
         // Exit early in simple cases
         myloc = rc.getLocation();
@@ -73,7 +72,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
         }
 
         if(stuckCnt > 6) {
-            resetPathing(target);
+            resetPathing(target, false);
             randomMove();
             stuckCnt = 0;
             //visistedLocs.clear();
@@ -82,57 +81,74 @@ public class {{ robotName }}Pathing extends BaseRobot {
             return;
         }
 
-        // Reset target only when it changed too much
-        if((currentTarget == null) || (!target.isWithinDistanceSquared(currentTarget,2))) {
-            resetPathing(target);
-        } else {
-            setCurrentPosition();
-        }
-        
-        doneSimulating = currentBugPosition.equals(target);
-
-        // We run greedy select first until we need bug
-        bugLoop: {
-            {% for i in range(5) %}
-            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target) || ({{ robotName }}Vision.getBFSValue(currentBugPosition) >= {{ infty }})) break bugLoop;
-            if (shouldBug) {
-                bug();
-                Debug.addIndicatorString("Bug");
-            } else {
-                greedy();
-                Debug.addIndicatorString("Greedy");
+        Direction bestDir = null;
+        // This skips greedy/bugnav if bfs already has a solution. Good for when target is changing a lot
+        {% if baby %}
+        int bfsVal = {{ robotName }}Vision.getBFSValue(target);
+        if (bfsVal < {{ infty }}) {
+            Debug.addIndicatorString("BFSPath");
+            bestDir = {{ robotName }}Vision.getBFSDir(target);
+            if(bestDir == null) {
+                // If we know very little about bestLoc we should look at it
+                bestDir = rc.getLocation().directionTo(target);
+                {% if baby %}
+                if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(target, rc.getType().visionConeRadiusSquared)  && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+                {% endif %}
             }
-            appendCurrentPosition();
-            {% endfor %}
+        } else 
+        {% endif %}
+        {
+            // Reset target only when it changed too much
+            if((currentTarget == null) 
+                || !(target.isWithinDistanceSquared(currentTarget,10)) 
+                || (!target.equals(currentTarget) && rc.getLocation().isWithinDistanceSquared(currentTarget, 20))) {
+                resetPathing(target, true);
+            } else {
+                setCurrentPosition();
+            }
+            
+            rc.setIndicatorDot(currentTarget, 200,0,0);
+            doneSimulating = currentBugPosition.equals(target);
+
+            // We run greedy select first until we need bug
+            bugLoop: {
+                {% for i in range(5) %}
+                //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+                if (doneSimulating || currentBugPosition.equals(target) || ({{ robotName }}Vision.getBFSValue(currentBugPosition) >= {{ infty }})) break bugLoop;
+                if (shouldBug) {
+                    bug();
+                    Debug.addIndicatorString("Bug");
+                } else {
+                    greedy();
+                    Debug.addIndicatorString("Greedy");
+                }
+                appendCurrentPosition();
+                {% endfor %}
+            }
+
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+
+            // Finally get the best direction from BFS, if we can not move there then greedy select nearest bfs
+            bestDir = {{ robotName }}Vision.getBFSDir(currentBugPosition);
+
+            if(bestDir == null) {
+                //resetPathing(target);
+                // If we know very little about bestLoc we should look at it
+                bestDir = rc.getLocation().directionTo(currentBugPosition);
+                {% if baby %}
+                if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)  && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+                {% endif %}
+            }
         }
-
-        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-
         
         
 
         // Not really the best way to solve this
-        //if(currentBugPosition.equals(rc.getLocation())) return;
-        /*if(currentBugPosition.equals(rc.getLocation())) {
-            resetPathing(currentTarget);
-            return;
-        }*/
 
-        // Finally get the best direction from BFS, if not found then greedy select nearest bfs
-        Direction bestDir = {{ robotName }}Vision.getBFSDir(currentBugPosition);
+        
 
-        if(bestDir == null) {
-            //resetPathing(target);
-            // If we know very little about bestLoc we should look at it
-            bestDir = rc.getLocation().directionTo(currentBugPosition);
-            {% if baby %}
-            if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)  && !{{ robotName }}Vision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
-            {% endif %}
-        }
 
-        // Better to move random direction than to stand still as we could be blocking tight corridor
-        //if(bestDir == Direction.CENTER) return;
+        // Move  move random direction because we could be blocking a tight corridor
         if(bestDir == Direction.CENTER) {
             randomMove();
             return;
@@ -210,7 +226,8 @@ public class {{ robotName }}Pathing extends BaseRobot {
         {% for dir in directions %}
         {
             MapLocation newLoc = currentBugPosition.add({{dir}});
-            if (newLoc.isWithinDistanceSquared(myloc, {{ VISION_RADIUS_GUARANTEE }})) {
+            if (newLoc.isWithinDistanceSquared(myloc, {{ VISION_RADIUS_GUARANTEE }}) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -274,6 +291,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 clockwise = true;
             }
         }
+        Debug.addIndicatorString("clockwise=" + clockwise);
 
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
@@ -491,7 +509,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
             }
         }
         if (currentBugPosition == null) {
-            resetPathing(currentTarget);
+            resetPathing(currentTarget, false);
         }
     }
 
@@ -512,14 +530,15 @@ public class {{ robotName }}Pathing extends BaseRobot {
         }
     }
 
-    public static void resetPathing(MapLocation target) {
+    public static void resetPathing(MapLocation target, boolean newDir) {
+        Debug.addIndicatorString("Resetting" + newDir);
         bestBugDist = 100000000;
         shouldBug = false;
         currentTarget = target;
         currentBugDirection = null;
         currentBugPosition = rc.getLocation();
-        useHeuristicTurnDirection = true;
-        clockwise = false;
+        useHeuristicTurnDirection = newDir;
+        clockwise = !clockwise;
         pathLength = 0;
         stuckCnt = 0;
         visistedLocs.clear();

@@ -773,6 +773,12 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         if (Globals.allowedToUpgrade && upgradeLoc != null) {
             if(rc.getLocation().isWithinDistanceSquared(upgradeLoc, 2) 
                 && (!rc.canSenseLocation(upgradeLoc) || rc.canSenseRobotAtLocation(upgradeLoc))) {
+                if(rc.canTurn()) {
+                    Direction dir = upgradeLoc.directionTo(rc.getLocation());
+                    if(dir != rc.getDirection() && dir != Direction.CENTER) {
+                        rc.turn(dir);
+                    }
+                }
                 return null;
             }
             Debug.addIndicatorString("Upgrading ");

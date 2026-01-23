@@ -348,6 +348,11 @@ public class King extends BaseRobot {
 
         if (CheeseMineTracker.bestFacilityLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) >= 16) {
             rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 0, 0);
+
+            // If we are not blocking any holes and best facility location is a wall we stand still.
+            if (rc.canSenseLocation(CheeseMineTracker.bestFacilityLocation) && rc.senseMapInfo(CheeseMineTracker.bestFacilityLocation).isWall() && !PapaVision.blockingHole()) {
+                return null;
+            }
             return CheeseMineTracker.bestFacilityLocation;
         }
         /*if (CheeseMineTracker.bestCheeseMineLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestCheeseMineLocation) >= 25) {

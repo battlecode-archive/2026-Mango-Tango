@@ -1246,9 +1246,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -1284,9 +1286,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
                     passability31 += 100;
                 }
+                
             }
         } else {
             //map31 = null;
@@ -1311,6 +1315,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -1340,6 +1347,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
+                }
             } else {
                 passability41 = 1000000;
             }
@@ -1367,6 +1377,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -1406,9 +1419,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
                     passability30 += 100;
                 }
+                
             }
         } else {
             //map30 = null;
@@ -1444,9 +1459,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
                     passability32 += 100;
                 }
+                
             }
         } else {
             //map32 = null;
@@ -1471,6 +1488,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -1499,6 +1519,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -1538,9 +1561,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
                     passability22 += 100;
                 }
+                
             }
         } else {
             //map22 = null;
@@ -1565,6 +1590,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -1594,6 +1622,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
+                }
             } else {
                 passability42 = 1000000;
             }
@@ -1621,6 +1652,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -1660,9 +1694,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
                     passability21 += 100;
                 }
+                
             }
         } else {
             //map21 = null;
@@ -1698,9 +1734,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
                     passability23 += 100;
                 }
+                
             }
         } else {
             //map23 = null;
@@ -1725,6 +1763,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -1754,6 +1795,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
+                }
             } else {
                 passability33 = 1000000;
             }
@@ -1781,6 +1825,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -1810,6 +1857,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
+                }
             } else {
                 passability51 = 1000000;
             }
@@ -1838,6 +1888,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             } else {
                 passability57 = 1000000;
             }
@@ -1865,6 +1918,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -1904,9 +1960,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
                     passability20 += 100;
                 }
+                
             }
         } else {
             //map20 = null;
@@ -1942,9 +2000,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
                     passability24 += 100;
                 }
+                
             }
         } else {
             //map24 = null;
@@ -1969,6 +2029,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -1997,6 +2060,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -2036,9 +2102,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
                     passability13 += 100;
                 }
+                
             }
         } else {
             //map13 = null;
@@ -2063,6 +2131,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -2092,6 +2163,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
+                }
             } else {
                 passability43 = 1000000;
             }
@@ -2119,6 +2193,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -2158,9 +2235,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
                     passability12 += 100;
                 }
+                
             }
         } else {
             //map12 = null;
@@ -2196,9 +2275,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
                     passability14 += 100;
                 }
+                
             }
         } else {
             //map14 = null;
@@ -2223,6 +2304,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -2252,6 +2336,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             } else {
                 passability34 = 1000000;
             }
@@ -2279,6 +2366,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -2308,6 +2398,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
+                }
             } else {
                 passability52 = 1000000;
             }
@@ -2336,6 +2429,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
+                }
             } else {
                 passability66 = 1000000;
             }
@@ -2363,6 +2459,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -2402,9 +2501,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
                     passability11 += 100;
                 }
+                
             }
         } else {
             //map11 = null;
@@ -2440,9 +2541,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
                     passability15 += 100;
                 }
+                
             }
         } else {
             //map15 = null;
@@ -2467,6 +2570,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -2496,6 +2602,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             } else {
                 passability25 = 1000000;
             }
@@ -2523,6 +2632,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -2552,6 +2664,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
+                }
             } else {
                 passability61 = 1000000;
             }
@@ -2580,6 +2695,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -2607,6 +2725,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -2646,9 +2767,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
                     passability4 += 100;
                 }
+                
             }
         } else {
             //map4 = null;
@@ -2673,6 +2796,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -2702,6 +2828,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
+                }
             } else {
                 passability44 = 1000000;
             }
@@ -2729,6 +2858,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -2768,9 +2900,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
                     passability3 += 100;
                 }
+                
             }
         } else {
             //map3 = null;
@@ -2806,9 +2940,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
                     passability5 += 100;
                 }
+                
             }
         } else {
             //map5 = null;
@@ -2833,6 +2969,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -2862,6 +3001,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             } else {
                 passability35 = 1000000;
             }
@@ -2889,6 +3031,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -2918,6 +3063,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
+                }
             } else {
                 passability53 = 1000000;
             }
@@ -2946,6 +3094,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             } else {
                 passability75 = 1000000;
             }
@@ -2973,6 +3124,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -3012,9 +3166,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
                     passability10 += 100;
                 }
+                
             }
         } else {
             //map10 = null;
@@ -3050,9 +3206,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
                     passability16 += 100;
                 }
+                
             }
         } else {
             //map16 = null;
@@ -3077,6 +3235,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -3105,6 +3266,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -3144,9 +3308,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
                     passability2 += 100;
                 }
+                
             }
         } else {
             //map2 = null;
@@ -3182,9 +3348,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
                     passability6 += 100;
                 }
+                
             }
         } else {
             //map6 = null;
@@ -3209,6 +3377,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -3238,6 +3409,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             } else {
                 passability26 = 1000000;
             }
@@ -3265,6 +3439,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -3294,6 +3471,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
+                }
             } else {
                 passability62 = 1000000;
             }
@@ -3321,6 +3501,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
                 }
             } else {
                 passability74 = 1000000;
@@ -3350,6 +3533,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
+                }
             } else {
                 passability78 = 1000000;
             }
@@ -3377,9 +3563,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -3403,9 +3591,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability31 = 0;
                 
+                
                 if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
                     passability31 += 100;
                 }
+                
             }
         } else {
             //map31 = null;
@@ -3424,6 +3614,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability39 = 0;
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -3447,6 +3640,9 @@ public class BabyVision extends BaseRobot {
                     passability41 = 0;
                     
                 }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
+                }
             } else {
                 passability41 = 1000000;
             }
@@ -3468,6 +3664,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability49 = 0;
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -3495,9 +3694,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability30 = 0;
                 
+                
                 if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
                     passability30 += 100;
                 }
+                
             }
         } else {
             //map30 = null;
@@ -3521,9 +3722,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability32 = 0;
                 
+                
                 if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
                     passability32 += 100;
                 }
+                
             }
         } else {
             //map32 = null;
@@ -3542,6 +3745,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability48 = 0;
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -3564,6 +3770,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability50 = 0;
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -3591,9 +3800,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability22 = 0;
                 
+                
                 if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
                     passability22 += 100;
                 }
+                
             }
         } else {
             //map22 = null;
@@ -3612,6 +3823,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability38 = 0;
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -3635,6 +3849,9 @@ public class BabyVision extends BaseRobot {
                     passability42 = 0;
                     
                 }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
+                }
             } else {
                 passability42 = 1000000;
             }
@@ -3656,6 +3873,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability58 = 0;
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -3683,9 +3903,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability21 = 0;
                 
+                
                 if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
                     passability21 += 100;
                 }
+                
             }
         } else {
             //map21 = null;
@@ -3709,9 +3931,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability23 = 0;
                 
+                
                 if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
                     passability23 += 100;
                 }
+                
             }
         } else {
             //map23 = null;
@@ -3730,6 +3954,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability29 = 0;
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -3753,6 +3980,9 @@ public class BabyVision extends BaseRobot {
                     passability33 = 0;
                     
                 }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
+                }
             } else {
                 passability33 = 1000000;
             }
@@ -3774,6 +4004,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability47 = 0;
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -3797,6 +4030,9 @@ public class BabyVision extends BaseRobot {
                     passability51 = 0;
                     
                 }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
+                }
             } else {
                 passability51 = 1000000;
             }
@@ -3819,6 +4055,9 @@ public class BabyVision extends BaseRobot {
                     passability57 = 0;
                     
                 }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             } else {
                 passability57 = 1000000;
             }
@@ -3840,6 +4079,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability59 = 0;
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -3867,9 +4109,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability20 = 0;
                 
+                
                 if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
                     passability20 += 100;
                 }
+                
             }
         } else {
             //map20 = null;
@@ -3893,9 +4137,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability24 = 0;
                 
+                
                 if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
                     passability24 += 100;
                 }
+                
             }
         } else {
             //map24 = null;
@@ -3914,6 +4160,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability56 = 0;
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -3936,6 +4185,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability60 = 0;
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -3963,9 +4215,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability13 = 0;
                 
+                
                 if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
                     passability13 += 100;
                 }
+                
             }
         } else {
             //map13 = null;
@@ -3984,6 +4238,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability37 = 0;
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -4007,6 +4264,9 @@ public class BabyVision extends BaseRobot {
                     passability43 = 0;
                     
                 }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
+                }
             } else {
                 passability43 = 1000000;
             }
@@ -4028,6 +4288,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability67 = 0;
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -4055,9 +4318,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability12 = 0;
                 
+                
                 if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
                     passability12 += 100;
                 }
+                
             }
         } else {
             //map12 = null;
@@ -4081,9 +4346,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability14 = 0;
                 
+                
                 if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
                     passability14 += 100;
                 }
+                
             }
         } else {
             //map14 = null;
@@ -4102,6 +4369,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability28 = 0;
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -4125,6 +4395,9 @@ public class BabyVision extends BaseRobot {
                     passability34 = 0;
                     
                 }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             } else {
                 passability34 = 1000000;
             }
@@ -4146,6 +4419,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability46 = 0;
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -4169,6 +4445,9 @@ public class BabyVision extends BaseRobot {
                     passability52 = 0;
                     
                 }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
+                }
             } else {
                 passability52 = 1000000;
             }
@@ -4191,6 +4470,9 @@ public class BabyVision extends BaseRobot {
                     passability66 = 0;
                     
                 }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
+                }
             } else {
                 passability66 = 1000000;
             }
@@ -4212,6 +4494,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability68 = 0;
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -4239,9 +4524,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability11 = 0;
                 
+                
                 if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
                     passability11 += 100;
                 }
+                
             }
         } else {
             //map11 = null;
@@ -4265,9 +4552,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability15 = 0;
                 
+                
                 if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
                     passability15 += 100;
                 }
+                
             }
         } else {
             //map15 = null;
@@ -4286,6 +4575,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability19 = 0;
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -4309,6 +4601,9 @@ public class BabyVision extends BaseRobot {
                     passability25 = 0;
                     
                 }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             } else {
                 passability25 = 1000000;
             }
@@ -4330,6 +4625,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability55 = 0;
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -4353,6 +4651,9 @@ public class BabyVision extends BaseRobot {
                     passability61 = 0;
                     
                 }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
+                }
             } else {
                 passability61 = 1000000;
             }
@@ -4375,6 +4676,9 @@ public class BabyVision extends BaseRobot {
                     passability65 = 0;
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -4396,6 +4700,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability69 = 0;
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -4423,9 +4730,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability4 = 0;
                 
+                
                 if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
                     passability4 += 100;
                 }
+                
             }
         } else {
             //map4 = null;
@@ -4444,6 +4753,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability36 = 0;
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -4467,6 +4779,9 @@ public class BabyVision extends BaseRobot {
                     passability44 = 0;
                     
                 }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
+                }
             } else {
                 passability44 = 1000000;
             }
@@ -4488,6 +4803,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability76 = 0;
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -4515,9 +4833,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability3 = 0;
                 
+                
                 if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
                     passability3 += 100;
                 }
+                
             }
         } else {
             //map3 = null;
@@ -4541,9 +4861,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability5 = 0;
                 
+                
                 if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
                     passability5 += 100;
                 }
+                
             }
         } else {
             //map5 = null;
@@ -4562,6 +4884,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability27 = 0;
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -4585,6 +4910,9 @@ public class BabyVision extends BaseRobot {
                     passability35 = 0;
                     
                 }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             } else {
                 passability35 = 1000000;
             }
@@ -4606,6 +4934,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability45 = 0;
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -4629,6 +4960,9 @@ public class BabyVision extends BaseRobot {
                     passability53 = 0;
                     
                 }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
+                }
             } else {
                 passability53 = 1000000;
             }
@@ -4651,6 +4985,9 @@ public class BabyVision extends BaseRobot {
                     passability75 = 0;
                     
                 }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             } else {
                 passability75 = 1000000;
             }
@@ -4672,6 +5009,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability77 = 0;
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -4699,9 +5039,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability10 = 0;
                 
+                
                 if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
                     passability10 += 100;
                 }
+                
             }
         } else {
             //map10 = null;
@@ -4725,9 +5067,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability16 = 0;
                 
+                
                 if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
                     passability16 += 100;
                 }
+                
             }
         } else {
             //map16 = null;
@@ -4746,6 +5090,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability64 = 0;
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -4768,6 +5115,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability70 = 0;
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -4795,9 +5145,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability2 = 0;
                 
+                
                 if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
                     passability2 += 100;
                 }
+                
             }
         } else {
             //map2 = null;
@@ -4821,9 +5173,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability6 = 0;
                 
+                
                 if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
                     passability6 += 100;
                 }
+                
             }
         } else {
             //map6 = null;
@@ -4842,6 +5196,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability18 = 0;
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -4865,6 +5222,9 @@ public class BabyVision extends BaseRobot {
                     passability26 = 0;
                     
                 }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             } else {
                 passability26 = 1000000;
             }
@@ -4886,6 +5246,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability54 = 0;
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -4909,6 +5272,9 @@ public class BabyVision extends BaseRobot {
                     passability62 = 0;
                     
                 }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
+                }
             } else {
                 passability62 = 1000000;
             }
@@ -4931,6 +5297,9 @@ public class BabyVision extends BaseRobot {
                     passability74 = 0;
                     
                 }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             } else {
                 passability74 = 1000000;
             }
@@ -4952,6 +5321,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability78 = 0;
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -4996,9 +5368,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -5034,9 +5408,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
                     passability31 += 100;
                 }
+                
             }
         } else {
             //map31 = null;
@@ -5061,6 +5437,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -5100,9 +5479,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
                     passability41 += 100;
                 }
+                
             }
         } else {
             //map41 = null;
@@ -5127,6 +5508,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -5155,6 +5539,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -5194,9 +5581,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
                     passability32 += 100;
                 }
+                
             }
         } else {
             //map32 = null;
@@ -5221,6 +5610,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -5249,6 +5641,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -5288,9 +5683,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
                     passability22 += 100;
                 }
+                
             }
         } else {
             //map22 = null;
@@ -5315,6 +5712,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -5354,9 +5754,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
                     passability42 += 100;
                 }
+                
             }
         } else {
             //map42 = null;
@@ -5381,6 +5783,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -5409,6 +5814,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -5448,9 +5856,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
                     passability23 += 100;
                 }
+                
             }
         } else {
             //map23 = null;
@@ -5475,6 +5885,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -5514,9 +5927,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
                     passability33 += 100;
                 }
+                
             }
         } else {
             //map33 = null;
@@ -5541,6 +5956,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -5570,6 +5988,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
+                }
             } else {
                 passability51 = 1000000;
             }
@@ -5597,6 +6018,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
                 }
             } else {
                 passability57 = 1000000;
@@ -5626,6 +6050,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
+                }
             } else {
                 passability59 = 1000000;
             }
@@ -5653,6 +6080,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -5692,9 +6122,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
                     passability24 += 100;
                 }
+                
             }
         } else {
             //map24 = null;
@@ -5719,6 +6151,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -5747,6 +6182,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -5786,9 +6224,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
                     passability13 += 100;
                 }
+                
             }
         } else {
             //map13 = null;
@@ -5813,6 +6253,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -5852,9 +6295,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
                     passability43 += 100;
                 }
+                
             }
         } else {
             //map43 = null;
@@ -5879,6 +6324,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -5907,6 +6355,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -5946,9 +6397,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
                     passability14 += 100;
                 }
+                
             }
         } else {
             //map14 = null;
@@ -5973,6 +6426,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -6012,9 +6468,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
                     passability34 += 100;
                 }
+                
             }
         } else {
             //map34 = null;
@@ -6039,6 +6497,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -6068,6 +6529,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
+                }
             } else {
                 passability52 = 1000000;
             }
@@ -6095,6 +6559,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
                 }
             } else {
                 passability66 = 1000000;
@@ -6124,6 +6591,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
+                }
             } else {
                 passability68 = 1000000;
             }
@@ -6151,6 +6621,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -6190,9 +6663,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
                     passability15 += 100;
                 }
+                
             }
         } else {
             //map15 = null;
@@ -6217,6 +6692,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -6256,9 +6734,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
                     passability25 += 100;
                 }
+                
             }
         } else {
             //map25 = null;
@@ -6283,6 +6763,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -6312,6 +6795,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
+                }
             } else {
                 passability61 = 1000000;
             }
@@ -6340,6 +6826,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -6367,6 +6856,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -6406,9 +6898,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
                     passability4 += 100;
                 }
+                
             }
         } else {
             //map4 = null;
@@ -6433,6 +6927,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -6472,9 +6969,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
                     passability44 += 100;
                 }
+                
             }
         } else {
             //map44 = null;
@@ -6499,6 +6998,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -6527,6 +7029,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -6566,9 +7071,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
                     passability5 += 100;
                 }
+                
             }
         } else {
             //map5 = null;
@@ -6593,6 +7100,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -6632,9 +7142,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
                     passability35 += 100;
                 }
+                
             }
         } else {
             //map35 = null;
@@ -6659,6 +7171,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -6688,6 +7203,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
+                }
             } else {
                 passability53 = 1000000;
             }
@@ -6715,6 +7233,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
                 }
             } else {
                 passability75 = 1000000;
@@ -6744,6 +7265,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
+                }
             } else {
                 passability77 = 1000000;
             }
@@ -6771,6 +7295,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -6810,9 +7337,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
                     passability16 += 100;
                 }
+                
             }
         } else {
             //map16 = null;
@@ -6837,6 +7366,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -6866,6 +7398,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
+                }
             } else {
                 passability70 = 1000000;
             }
@@ -6893,6 +7428,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -6932,9 +7470,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
                     passability6 += 100;
                 }
+                
             }
         } else {
             //map6 = null;
@@ -6959,6 +7499,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -6998,9 +7541,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
                     passability26 += 100;
                 }
+                
             }
         } else {
             //map26 = null;
@@ -7025,6 +7570,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -7054,6 +7602,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
+                }
             } else {
                 passability62 = 1000000;
             }
@@ -7081,6 +7632,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
                 }
             } else {
                 passability74 = 1000000;
@@ -7110,6 +7664,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
+                }
             } else {
                 passability78 = 1000000;
             }
@@ -7137,9 +7694,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -7163,9 +7722,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability31 = 0;
                 
+                
                 if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
                     passability31 += 100;
                 }
+                
             }
         } else {
             //map31 = null;
@@ -7184,6 +7745,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability39 = 0;
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -7211,9 +7775,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability41 = 0;
                 
+                
                 if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
                     passability41 += 100;
                 }
+                
             }
         } else {
             //map41 = null;
@@ -7232,6 +7798,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability49 = 0;
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -7254,6 +7823,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability30 = 0;
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -7281,9 +7853,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability32 = 0;
                 
+                
                 if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
                     passability32 += 100;
                 }
+                
             }
         } else {
             //map32 = null;
@@ -7302,6 +7876,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability48 = 0;
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -7324,6 +7901,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability50 = 0;
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -7351,9 +7931,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability22 = 0;
                 
+                
                 if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
                     passability22 += 100;
                 }
+                
             }
         } else {
             //map22 = null;
@@ -7372,6 +7954,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability38 = 0;
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -7399,9 +7984,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability42 = 0;
                 
+                
                 if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
                     passability42 += 100;
                 }
+                
             }
         } else {
             //map42 = null;
@@ -7420,6 +8007,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability58 = 0;
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -7442,6 +8032,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability21 = 0;
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -7469,9 +8062,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability23 = 0;
                 
+                
                 if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
                     passability23 += 100;
                 }
+                
             }
         } else {
             //map23 = null;
@@ -7490,6 +8085,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability29 = 0;
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -7517,9 +8115,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability33 = 0;
                 
+                
                 if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
                     passability33 += 100;
                 }
+                
             }
         } else {
             //map33 = null;
@@ -7538,6 +8138,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability47 = 0;
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -7561,6 +8164,9 @@ public class BabyVision extends BaseRobot {
                     passability51 = 0;
                     
                 }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
+                }
             } else {
                 passability51 = 1000000;
             }
@@ -7582,6 +8188,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability57 = 0;
                     
+                }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
                 }
             } else {
                 passability57 = 1000000;
@@ -7605,6 +8214,9 @@ public class BabyVision extends BaseRobot {
                     passability59 = 0;
                     
                 }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
+                }
             } else {
                 passability59 = 1000000;
             }
@@ -7626,6 +8238,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability20 = 0;
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -7653,9 +8268,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability24 = 0;
                 
+                
                 if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
                     passability24 += 100;
                 }
+                
             }
         } else {
             //map24 = null;
@@ -7674,6 +8291,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability56 = 0;
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -7696,6 +8316,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability60 = 0;
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -7723,9 +8346,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability13 = 0;
                 
+                
                 if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
                     passability13 += 100;
                 }
+                
             }
         } else {
             //map13 = null;
@@ -7744,6 +8369,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability37 = 0;
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -7771,9 +8399,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability43 = 0;
                 
+                
                 if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
                     passability43 += 100;
                 }
+                
             }
         } else {
             //map43 = null;
@@ -7792,6 +8422,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability67 = 0;
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -7814,6 +8447,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability12 = 0;
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -7841,9 +8477,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability14 = 0;
                 
+                
                 if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
                     passability14 += 100;
                 }
+                
             }
         } else {
             //map14 = null;
@@ -7862,6 +8500,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability28 = 0;
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -7889,9 +8530,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability34 = 0;
                 
+                
                 if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
                     passability34 += 100;
                 }
+                
             }
         } else {
             //map34 = null;
@@ -7910,6 +8553,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability46 = 0;
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -7933,6 +8579,9 @@ public class BabyVision extends BaseRobot {
                     passability52 = 0;
                     
                 }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
+                }
             } else {
                 passability52 = 1000000;
             }
@@ -7954,6 +8603,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability66 = 0;
                     
+                }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
                 }
             } else {
                 passability66 = 1000000;
@@ -7977,6 +8629,9 @@ public class BabyVision extends BaseRobot {
                     passability68 = 0;
                     
                 }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
+                }
             } else {
                 passability68 = 1000000;
             }
@@ -7998,6 +8653,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability11 = 0;
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -8025,9 +8683,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability15 = 0;
                 
+                
                 if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
                     passability15 += 100;
                 }
+                
             }
         } else {
             //map15 = null;
@@ -8046,6 +8706,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability19 = 0;
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -8073,9 +8736,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability25 = 0;
                 
+                
                 if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
                     passability25 += 100;
                 }
+                
             }
         } else {
             //map25 = null;
@@ -8094,6 +8759,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability55 = 0;
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -8117,6 +8785,9 @@ public class BabyVision extends BaseRobot {
                     passability61 = 0;
                     
                 }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
+                }
             } else {
                 passability61 = 1000000;
             }
@@ -8139,6 +8810,9 @@ public class BabyVision extends BaseRobot {
                     passability65 = 0;
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -8160,6 +8834,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability69 = 0;
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -8187,9 +8864,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability4 = 0;
                 
+                
                 if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
                     passability4 += 100;
                 }
+                
             }
         } else {
             //map4 = null;
@@ -8208,6 +8887,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability36 = 0;
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -8235,9 +8917,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability44 = 0;
                 
+                
                 if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
                     passability44 += 100;
                 }
+                
             }
         } else {
             //map44 = null;
@@ -8256,6 +8940,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability76 = 0;
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -8278,6 +8965,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability3 = 0;
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -8305,9 +8995,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability5 = 0;
                 
+                
                 if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
                     passability5 += 100;
                 }
+                
             }
         } else {
             //map5 = null;
@@ -8326,6 +9018,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability27 = 0;
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -8353,9 +9048,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability35 = 0;
                 
+                
                 if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
                     passability35 += 100;
                 }
+                
             }
         } else {
             //map35 = null;
@@ -8374,6 +9071,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability45 = 0;
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -8397,6 +9097,9 @@ public class BabyVision extends BaseRobot {
                     passability53 = 0;
                     
                 }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
+                }
             } else {
                 passability53 = 1000000;
             }
@@ -8418,6 +9121,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability75 = 0;
                     
+                }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
                 }
             } else {
                 passability75 = 1000000;
@@ -8441,6 +9147,9 @@ public class BabyVision extends BaseRobot {
                     passability77 = 0;
                     
                 }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
+                }
             } else {
                 passability77 = 1000000;
             }
@@ -8462,6 +9171,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability10 = 0;
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -8489,9 +9201,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability16 = 0;
                 
+                
                 if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
                     passability16 += 100;
                 }
+                
             }
         } else {
             //map16 = null;
@@ -8510,6 +9224,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability64 = 0;
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -8533,6 +9250,9 @@ public class BabyVision extends BaseRobot {
                     passability70 = 0;
                     
                 }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
+                }
             } else {
                 passability70 = 1000000;
             }
@@ -8554,6 +9274,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability2 = 0;
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -8581,9 +9304,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability6 = 0;
                 
+                
                 if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
                     passability6 += 100;
                 }
+                
             }
         } else {
             //map6 = null;
@@ -8602,6 +9327,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability18 = 0;
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -8629,9 +9357,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability26 = 0;
                 
+                
                 if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
                     passability26 += 100;
                 }
+                
             }
         } else {
             //map26 = null;
@@ -8650,6 +9380,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability54 = 0;
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -8673,6 +9406,9 @@ public class BabyVision extends BaseRobot {
                     passability62 = 0;
                     
                 }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
+                }
             } else {
                 passability62 = 1000000;
             }
@@ -8695,6 +9431,9 @@ public class BabyVision extends BaseRobot {
                     passability74 = 0;
                     
                 }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             } else {
                 passability74 = 1000000;
             }
@@ -8716,6 +9455,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability78 = 0;
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -8760,9 +9502,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -8787,6 +9531,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -8815,6 +9562,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -8854,9 +9604,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
                     passability41 += 100;
                 }
+                
             }
         } else {
             //map41 = null;
@@ -8881,6 +9633,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -8909,6 +9664,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -8948,9 +9706,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
                     passability32 += 100;
                 }
+                
             }
         } else {
             //map32 = null;
@@ -8975,6 +9735,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -9014,9 +9777,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
                     passability50 += 100;
                 }
+                
             }
         } else {
             //map50 = null;
@@ -9041,6 +9806,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -9069,6 +9837,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -9108,9 +9879,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
                     passability42 += 100;
                 }
+                
             }
         } else {
             //map42 = null;
@@ -9135,6 +9908,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -9164,6 +9940,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
+                }
             } else {
                 passability21 = 1000000;
             }
@@ -9192,6 +9971,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -9219,6 +10001,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -9258,9 +10043,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
                     passability33 += 100;
                 }
+                
             }
         } else {
             //map33 = null;
@@ -9285,6 +10072,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -9324,9 +10114,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
                     passability51 += 100;
                 }
+                
             }
         } else {
             //map51 = null;
@@ -9351,6 +10143,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
                 }
             } else {
                 passability57 = 1000000;
@@ -9380,6 +10175,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
+                }
             } else {
                 passability59 = 1000000;
             }
@@ -9407,6 +10205,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -9446,9 +10247,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
                     passability24 += 100;
                 }
+                
             }
         } else {
             //map24 = null;
@@ -9473,6 +10276,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -9512,9 +10318,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
                     passability60 += 100;
                 }
+                
             }
         } else {
             //map60 = null;
@@ -9539,6 +10347,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -9567,6 +10378,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -9606,9 +10420,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
                     passability43 += 100;
                 }
+                
             }
         } else {
             //map43 = null;
@@ -9633,6 +10449,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -9662,6 +10481,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
+                }
             } else {
                 passability12 = 1000000;
             }
@@ -9690,6 +10512,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -9717,6 +10542,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -9756,9 +10584,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
                     passability34 += 100;
                 }
+                
             }
         } else {
             //map34 = null;
@@ -9783,6 +10613,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -9822,9 +10655,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
                     passability52 += 100;
                 }
+                
             }
         } else {
             //map52 = null;
@@ -9849,6 +10684,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
                 }
             } else {
                 passability66 = 1000000;
@@ -9878,6 +10716,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
+                }
             } else {
                 passability68 = 1000000;
             }
@@ -9905,6 +10746,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -9934,6 +10778,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             } else {
                 passability15 = 1000000;
             }
@@ -9961,6 +10808,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -10000,9 +10850,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
                     passability25 += 100;
                 }
+                
             }
         } else {
             //map25 = null;
@@ -10027,6 +10879,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -10066,9 +10921,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
                     passability61 += 100;
                 }
+                
             }
         } else {
             //map61 = null;
@@ -10093,6 +10950,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
                 }
             } else {
                 passability65 = 1000000;
@@ -10122,6 +10982,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
+                }
             } else {
                 passability69 = 1000000;
             }
@@ -10150,6 +11013,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
+                }
             } else {
                 passability4 = 1000000;
             }
@@ -10177,6 +11043,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -10216,9 +11085,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
                     passability44 += 100;
                 }
+                
             }
         } else {
             //map44 = null;
@@ -10243,6 +11114,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -10272,6 +11146,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
+                }
             } else {
                 passability3 = 1000000;
             }
@@ -10300,6 +11177,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -10327,6 +11207,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -10366,9 +11249,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
                     passability35 += 100;
                 }
+                
             }
         } else {
             //map35 = null;
@@ -10393,6 +11278,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -10432,9 +11320,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
                     passability53 += 100;
                 }
+                
             }
         } else {
             //map53 = null;
@@ -10459,6 +11349,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
                 }
             } else {
                 passability75 = 1000000;
@@ -10488,6 +11381,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
+                }
             } else {
                 passability77 = 1000000;
             }
@@ -10515,6 +11411,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -10554,9 +11453,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
                     passability16 += 100;
                 }
+                
             }
         } else {
             //map16 = null;
@@ -10581,6 +11482,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -10620,9 +11524,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
                     passability70 += 100;
                 }
+                
             }
         } else {
             //map70 = null;
@@ -10647,6 +11553,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -10676,6 +11585,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
+                }
             } else {
                 passability6 = 1000000;
             }
@@ -10703,6 +11615,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -10742,9 +11657,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
                     passability26 += 100;
                 }
+                
             }
         } else {
             //map26 = null;
@@ -10769,6 +11686,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -10808,9 +11728,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
                     passability62 += 100;
                 }
+                
             }
         } else {
             //map62 = null;
@@ -10835,6 +11757,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
                 }
             } else {
                 passability74 = 1000000;
@@ -10864,6 +11789,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
+                }
             } else {
                 passability78 = 1000000;
             }
@@ -10891,9 +11819,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -10912,6 +11842,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability31 = 0;
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -10934,6 +11867,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability39 = 0;
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -10961,9 +11897,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability41 = 0;
                 
+                
                 if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
                     passability41 += 100;
                 }
+                
             }
         } else {
             //map41 = null;
@@ -10982,6 +11920,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability49 = 0;
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -11004,6 +11945,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability30 = 0;
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -11031,9 +11975,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability32 = 0;
                 
+                
                 if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
                     passability32 += 100;
                 }
+                
             }
         } else {
             //map32 = null;
@@ -11052,6 +11998,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability48 = 0;
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -11079,9 +12028,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability50 = 0;
                 
+                
                 if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
                     passability50 += 100;
                 }
+                
             }
         } else {
             //map50 = null;
@@ -11100,6 +12051,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability22 = 0;
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -11122,6 +12076,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability38 = 0;
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -11149,9 +12106,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability42 = 0;
                 
+                
                 if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
                     passability42 += 100;
                 }
+                
             }
         } else {
             //map42 = null;
@@ -11170,6 +12129,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability58 = 0;
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -11193,6 +12155,9 @@ public class BabyVision extends BaseRobot {
                     passability21 = 0;
                     
                 }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
+                }
             } else {
                 passability21 = 1000000;
             }
@@ -11215,6 +12180,9 @@ public class BabyVision extends BaseRobot {
                     passability23 = 0;
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -11236,6 +12204,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability29 = 0;
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -11263,9 +12234,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability33 = 0;
                 
+                
                 if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
                     passability33 += 100;
                 }
+                
             }
         } else {
             //map33 = null;
@@ -11284,6 +12257,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability47 = 0;
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -11311,9 +12287,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability51 = 0;
                 
+                
                 if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
                     passability51 += 100;
                 }
+                
             }
         } else {
             //map51 = null;
@@ -11332,6 +12310,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability57 = 0;
                     
+                }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
                 }
             } else {
                 passability57 = 1000000;
@@ -11355,6 +12336,9 @@ public class BabyVision extends BaseRobot {
                     passability59 = 0;
                     
                 }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
+                }
             } else {
                 passability59 = 1000000;
             }
@@ -11376,6 +12360,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability20 = 0;
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -11403,9 +12390,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability24 = 0;
                 
+                
                 if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
                     passability24 += 100;
                 }
+                
             }
         } else {
             //map24 = null;
@@ -11424,6 +12413,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability56 = 0;
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -11451,9 +12443,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability60 = 0;
                 
+                
                 if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
                     passability60 += 100;
                 }
+                
             }
         } else {
             //map60 = null;
@@ -11472,6 +12466,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability13 = 0;
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -11494,6 +12491,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability37 = 0;
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -11521,9 +12521,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability43 = 0;
                 
+                
                 if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
                     passability43 += 100;
                 }
+                
             }
         } else {
             //map43 = null;
@@ -11542,6 +12544,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability67 = 0;
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -11565,6 +12570,9 @@ public class BabyVision extends BaseRobot {
                     passability12 = 0;
                     
                 }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
+                }
             } else {
                 passability12 = 1000000;
             }
@@ -11587,6 +12595,9 @@ public class BabyVision extends BaseRobot {
                     passability14 = 0;
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -11608,6 +12619,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability28 = 0;
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -11635,9 +12649,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability34 = 0;
                 
+                
                 if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
                     passability34 += 100;
                 }
+                
             }
         } else {
             //map34 = null;
@@ -11656,6 +12672,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability46 = 0;
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -11683,9 +12702,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability52 = 0;
                 
+                
                 if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
                     passability52 += 100;
                 }
+                
             }
         } else {
             //map52 = null;
@@ -11704,6 +12725,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability66 = 0;
                     
+                }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
                 }
             } else {
                 passability66 = 1000000;
@@ -11727,6 +12751,9 @@ public class BabyVision extends BaseRobot {
                     passability68 = 0;
                     
                 }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
+                }
             } else {
                 passability68 = 1000000;
             }
@@ -11748,6 +12775,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability11 = 0;
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -11771,6 +12801,9 @@ public class BabyVision extends BaseRobot {
                     passability15 = 0;
                     
                 }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             } else {
                 passability15 = 1000000;
             }
@@ -11792,6 +12825,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability19 = 0;
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -11819,9 +12855,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability25 = 0;
                 
+                
                 if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
                     passability25 += 100;
                 }
+                
             }
         } else {
             //map25 = null;
@@ -11840,6 +12878,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability55 = 0;
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -11867,9 +12908,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability61 = 0;
                 
+                
                 if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
                     passability61 += 100;
                 }
+                
             }
         } else {
             //map61 = null;
@@ -11888,6 +12931,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability65 = 0;
                     
+                }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
                 }
             } else {
                 passability65 = 1000000;
@@ -11911,6 +12957,9 @@ public class BabyVision extends BaseRobot {
                     passability69 = 0;
                     
                 }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
+                }
             } else {
                 passability69 = 1000000;
             }
@@ -11933,6 +12982,9 @@ public class BabyVision extends BaseRobot {
                     passability4 = 0;
                     
                 }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
+                }
             } else {
                 passability4 = 1000000;
             }
@@ -11954,6 +13006,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability36 = 0;
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -11981,9 +13036,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability44 = 0;
                 
+                
                 if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
                     passability44 += 100;
                 }
+                
             }
         } else {
             //map44 = null;
@@ -12002,6 +13059,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability76 = 0;
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -12025,6 +13085,9 @@ public class BabyVision extends BaseRobot {
                     passability3 = 0;
                     
                 }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
+                }
             } else {
                 passability3 = 1000000;
             }
@@ -12047,6 +13110,9 @@ public class BabyVision extends BaseRobot {
                     passability5 = 0;
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -12068,6 +13134,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability27 = 0;
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -12095,9 +13164,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability35 = 0;
                 
+                
                 if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
                     passability35 += 100;
                 }
+                
             }
         } else {
             //map35 = null;
@@ -12116,6 +13187,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability45 = 0;
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -12143,9 +13217,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability53 = 0;
                 
+                
                 if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
                     passability53 += 100;
                 }
+                
             }
         } else {
             //map53 = null;
@@ -12164,6 +13240,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability75 = 0;
                     
+                }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
                 }
             } else {
                 passability75 = 1000000;
@@ -12187,6 +13266,9 @@ public class BabyVision extends BaseRobot {
                     passability77 = 0;
                     
                 }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
+                }
             } else {
                 passability77 = 1000000;
             }
@@ -12208,6 +13290,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability10 = 0;
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -12235,9 +13320,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability16 = 0;
                 
+                
                 if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
                     passability16 += 100;
                 }
+                
             }
         } else {
             //map16 = null;
@@ -12256,6 +13343,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability64 = 0;
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -12283,9 +13373,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability70 = 0;
                 
+                
                 if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
                     passability70 += 100;
                 }
+                
             }
         } else {
             //map70 = null;
@@ -12304,6 +13396,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability2 = 0;
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -12327,6 +13422,9 @@ public class BabyVision extends BaseRobot {
                     passability6 = 0;
                     
                 }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
+                }
             } else {
                 passability6 = 1000000;
             }
@@ -12348,6 +13446,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability18 = 0;
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -12375,9 +13476,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability26 = 0;
                 
+                
                 if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
                     passability26 += 100;
                 }
+                
             }
         } else {
             //map26 = null;
@@ -12396,6 +13499,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability54 = 0;
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -12423,9 +13529,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability62 = 0;
                 
+                
                 if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
                     passability62 += 100;
                 }
+                
             }
         } else {
             //map62 = null;
@@ -12444,6 +13552,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability74 = 0;
                     
+                }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
                 }
             } else {
                 passability74 = 1000000;
@@ -12466,6 +13577,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability78 = 0;
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -12510,9 +13624,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -12537,6 +13653,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -12565,6 +13684,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -12604,9 +13726,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
                     passability41 += 100;
                 }
+                
             }
         } else {
             //map41 = null;
@@ -12642,9 +13766,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
                     passability49 += 100;
                 }
+                
             }
         } else {
             //map49 = null;
@@ -12669,6 +13795,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -12698,6 +13827,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
+                }
             } else {
                 passability32 = 1000000;
             }
@@ -12725,6 +13857,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -12764,9 +13899,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
                     passability50 += 100;
                 }
+                
             }
         } else {
             //map50 = null;
@@ -12791,6 +13928,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -12819,6 +13959,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -12858,9 +14001,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
                     passability42 += 100;
                 }
+                
             }
         } else {
             //map42 = null;
@@ -12896,9 +14041,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
                     passability58 += 100;
                 }
+                
             }
         } else {
             //map58 = null;
@@ -12923,6 +14070,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -12952,6 +14102,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -12979,6 +14132,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -13008,6 +14164,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
+                }
             } else {
                 passability33 = 1000000;
             }
@@ -13035,6 +14194,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -13074,9 +14236,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
                     passability51 += 100;
                 }
+                
             }
         } else {
             //map51 = null;
@@ -13101,6 +14265,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
                 }
             } else {
                 passability57 = 1000000;
@@ -13140,9 +14307,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
                     passability59 += 100;
                 }
+                
             }
         } else {
             //map59 = null;
@@ -13167,6 +14336,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -13196,6 +14368,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
+                }
             } else {
                 passability24 = 1000000;
             }
@@ -13223,6 +14398,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -13262,9 +14440,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
                     passability60 += 100;
                 }
+                
             }
         } else {
             //map60 = null;
@@ -13289,6 +14469,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -13317,6 +14500,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -13356,9 +14542,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
                     passability43 += 100;
                 }
+                
             }
         } else {
             //map43 = null;
@@ -13394,9 +14582,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
                     passability67 += 100;
                 }
+                
             }
         } else {
             //map67 = null;
@@ -13421,6 +14611,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -13450,6 +14643,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -13477,6 +14673,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -13506,6 +14705,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             } else {
                 passability34 = 1000000;
             }
@@ -13533,6 +14735,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -13572,9 +14777,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
                     passability52 += 100;
                 }
+                
             }
         } else {
             //map52 = null;
@@ -13599,6 +14806,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
                 }
             } else {
                 passability66 = 1000000;
@@ -13638,9 +14848,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
                     passability68 += 100;
                 }
+                
             }
         } else {
             //map68 = null;
@@ -13665,6 +14877,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -13694,6 +14909,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             } else {
                 passability15 = 1000000;
             }
@@ -13721,6 +14939,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -13750,6 +14971,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             } else {
                 passability25 = 1000000;
             }
@@ -13777,6 +15001,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -13816,9 +15043,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
                     passability61 += 100;
                 }
+                
             }
         } else {
             //map61 = null;
@@ -13843,6 +15072,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
                 }
             } else {
                 passability65 = 1000000;
@@ -13882,9 +15114,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
                     passability69 += 100;
                 }
+                
             }
         } else {
             //map69 = null;
@@ -13909,6 +15143,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -13937,6 +15174,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -13976,9 +15216,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
                     passability44 += 100;
                 }
+                
             }
         } else {
             //map44 = null;
@@ -14014,9 +15256,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
                     passability76 += 100;
                 }
+                
             }
         } else {
             //map76 = null;
@@ -14041,6 +15285,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -14070,6 +15317,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -14097,6 +15347,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -14126,6 +15379,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             } else {
                 passability35 = 1000000;
             }
@@ -14153,6 +15409,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -14192,9 +15451,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
                     passability53 += 100;
                 }
+                
             }
         } else {
             //map53 = null;
@@ -14219,6 +15480,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
                 }
             } else {
                 passability75 = 1000000;
@@ -14258,9 +15522,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
                     passability77 += 100;
                 }
+                
             }
         } else {
             //map77 = null;
@@ -14285,6 +15551,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -14314,6 +15583,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
+                }
             } else {
                 passability16 = 1000000;
             }
@@ -14341,6 +15613,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -14380,9 +15655,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
                     passability70 += 100;
                 }
+                
             }
         } else {
             //map70 = null;
@@ -14407,6 +15684,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -14436,6 +15716,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
+                }
             } else {
                 passability6 = 1000000;
             }
@@ -14463,6 +15746,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -14492,6 +15778,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             } else {
                 passability26 = 1000000;
             }
@@ -14519,6 +15808,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -14558,9 +15850,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
                     passability62 += 100;
                 }
+                
             }
         } else {
             //map62 = null;
@@ -14585,6 +15879,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
                 }
             } else {
                 passability74 = 1000000;
@@ -14624,9 +15921,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
                     passability78 += 100;
                 }
+                
             }
         } else {
             //map78 = null;
@@ -14651,9 +15950,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -14672,6 +15973,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability31 = 0;
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -14694,6 +15998,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability39 = 0;
                     
+                }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
                 }
             } else {
                 passability39 = 1000000;
@@ -14721,9 +16028,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability41 = 0;
                 
+                
                 if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
                     passability41 += 100;
                 }
+                
             }
         } else {
             //map41 = null;
@@ -14747,9 +16056,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability49 = 0;
                 
+                
                 if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
                     passability49 += 100;
                 }
+                
             }
         } else {
             //map49 = null;
@@ -14768,6 +16079,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability30 = 0;
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -14791,6 +16105,9 @@ public class BabyVision extends BaseRobot {
                     passability32 = 0;
                     
                 }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
+                }
             } else {
                 passability32 = 1000000;
             }
@@ -14812,6 +16129,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability48 = 0;
                     
+                }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
                 }
             } else {
                 passability48 = 1000000;
@@ -14839,9 +16159,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability50 = 0;
                 
+                
                 if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
                     passability50 += 100;
                 }
+                
             }
         } else {
             //map50 = null;
@@ -14860,6 +16182,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability22 = 0;
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -14882,6 +16207,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability38 = 0;
                     
+                }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
                 }
             } else {
                 passability38 = 1000000;
@@ -14909,9 +16237,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability42 = 0;
                 
+                
                 if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
                     passability42 += 100;
                 }
+                
             }
         } else {
             //map42 = null;
@@ -14935,9 +16265,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability58 = 0;
                 
+                
                 if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
                     passability58 += 100;
                 }
+                
             }
         } else {
             //map58 = null;
@@ -14956,6 +16288,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability21 = 0;
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -14979,6 +16314,9 @@ public class BabyVision extends BaseRobot {
                     passability23 = 0;
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -15000,6 +16338,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability29 = 0;
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -15023,6 +16364,9 @@ public class BabyVision extends BaseRobot {
                     passability33 = 0;
                     
                 }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
+                }
             } else {
                 passability33 = 1000000;
             }
@@ -15044,6 +16388,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability47 = 0;
                     
+                }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
                 }
             } else {
                 passability47 = 1000000;
@@ -15071,9 +16418,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability51 = 0;
                 
+                
                 if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
                     passability51 += 100;
                 }
+                
             }
         } else {
             //map51 = null;
@@ -15092,6 +16441,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability57 = 0;
                     
+                }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
                 }
             } else {
                 passability57 = 1000000;
@@ -15119,9 +16471,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability59 = 0;
                 
+                
                 if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
                     passability59 += 100;
                 }
+                
             }
         } else {
             //map59 = null;
@@ -15140,6 +16494,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability20 = 0;
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -15163,6 +16520,9 @@ public class BabyVision extends BaseRobot {
                     passability24 = 0;
                     
                 }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
+                }
             } else {
                 passability24 = 1000000;
             }
@@ -15184,6 +16544,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability56 = 0;
                     
+                }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
                 }
             } else {
                 passability56 = 1000000;
@@ -15211,9 +16574,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability60 = 0;
                 
+                
                 if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
                     passability60 += 100;
                 }
+                
             }
         } else {
             //map60 = null;
@@ -15232,6 +16597,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability13 = 0;
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -15254,6 +16622,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability37 = 0;
                     
+                }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
                 }
             } else {
                 passability37 = 1000000;
@@ -15281,9 +16652,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability43 = 0;
                 
+                
                 if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
                     passability43 += 100;
                 }
+                
             }
         } else {
             //map43 = null;
@@ -15307,9 +16680,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability67 = 0;
                 
+                
                 if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
                     passability67 += 100;
                 }
+                
             }
         } else {
             //map67 = null;
@@ -15328,6 +16703,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability12 = 0;
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -15351,6 +16729,9 @@ public class BabyVision extends BaseRobot {
                     passability14 = 0;
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -15372,6 +16753,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability28 = 0;
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -15395,6 +16779,9 @@ public class BabyVision extends BaseRobot {
                     passability34 = 0;
                     
                 }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             } else {
                 passability34 = 1000000;
             }
@@ -15416,6 +16803,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability46 = 0;
                     
+                }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
                 }
             } else {
                 passability46 = 1000000;
@@ -15443,9 +16833,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability52 = 0;
                 
+                
                 if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
                     passability52 += 100;
                 }
+                
             }
         } else {
             //map52 = null;
@@ -15464,6 +16856,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability66 = 0;
                     
+                }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
                 }
             } else {
                 passability66 = 1000000;
@@ -15491,9 +16886,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability68 = 0;
                 
+                
                 if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
                     passability68 += 100;
                 }
+                
             }
         } else {
             //map68 = null;
@@ -15512,6 +16909,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability11 = 0;
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -15535,6 +16935,9 @@ public class BabyVision extends BaseRobot {
                     passability15 = 0;
                     
                 }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             } else {
                 passability15 = 1000000;
             }
@@ -15556,6 +16959,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability19 = 0;
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -15579,6 +16985,9 @@ public class BabyVision extends BaseRobot {
                     passability25 = 0;
                     
                 }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             } else {
                 passability25 = 1000000;
             }
@@ -15600,6 +17009,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability55 = 0;
                     
+                }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
                 }
             } else {
                 passability55 = 1000000;
@@ -15627,9 +17039,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability61 = 0;
                 
+                
                 if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
                     passability61 += 100;
                 }
+                
             }
         } else {
             //map61 = null;
@@ -15648,6 +17062,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability65 = 0;
                     
+                }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
                 }
             } else {
                 passability65 = 1000000;
@@ -15675,9 +17092,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability69 = 0;
                 
+                
                 if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
                     passability69 += 100;
                 }
+                
             }
         } else {
             //map69 = null;
@@ -15696,6 +17115,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability4 = 0;
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -15718,6 +17140,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability36 = 0;
                     
+                }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
                 }
             } else {
                 passability36 = 1000000;
@@ -15745,9 +17170,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability44 = 0;
                 
+                
                 if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
                     passability44 += 100;
                 }
+                
             }
         } else {
             //map44 = null;
@@ -15771,9 +17198,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability76 = 0;
                 
+                
                 if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
                     passability76 += 100;
                 }
+                
             }
         } else {
             //map76 = null;
@@ -15792,6 +17221,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability3 = 0;
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -15815,6 +17247,9 @@ public class BabyVision extends BaseRobot {
                     passability5 = 0;
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -15836,6 +17271,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability27 = 0;
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -15859,6 +17297,9 @@ public class BabyVision extends BaseRobot {
                     passability35 = 0;
                     
                 }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             } else {
                 passability35 = 1000000;
             }
@@ -15880,6 +17321,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability45 = 0;
                     
+                }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
                 }
             } else {
                 passability45 = 1000000;
@@ -15907,9 +17351,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability53 = 0;
                 
+                
                 if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
                     passability53 += 100;
                 }
+                
             }
         } else {
             //map53 = null;
@@ -15928,6 +17374,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability75 = 0;
                     
+                }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
                 }
             } else {
                 passability75 = 1000000;
@@ -15955,9 +17404,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability77 = 0;
                 
+                
                 if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
                     passability77 += 100;
                 }
+                
             }
         } else {
             //map77 = null;
@@ -15976,6 +17427,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability10 = 0;
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -15999,6 +17453,9 @@ public class BabyVision extends BaseRobot {
                     passability16 = 0;
                     
                 }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
+                }
             } else {
                 passability16 = 1000000;
             }
@@ -16020,6 +17477,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability64 = 0;
                     
+                }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
                 }
             } else {
                 passability64 = 1000000;
@@ -16047,9 +17507,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability70 = 0;
                 
+                
                 if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
                     passability70 += 100;
                 }
+                
             }
         } else {
             //map70 = null;
@@ -16068,6 +17530,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability2 = 0;
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -16091,6 +17556,9 @@ public class BabyVision extends BaseRobot {
                     passability6 = 0;
                     
                 }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
+                }
             } else {
                 passability6 = 1000000;
             }
@@ -16112,6 +17580,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability18 = 0;
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -16135,6 +17606,9 @@ public class BabyVision extends BaseRobot {
                     passability26 = 0;
                     
                 }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             } else {
                 passability26 = 1000000;
             }
@@ -16156,6 +17630,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability54 = 0;
                     
+                }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
                 }
             } else {
                 passability54 = 1000000;
@@ -16183,9 +17660,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability62 = 0;
                 
+                
                 if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
                     passability62 += 100;
                 }
+                
             }
         } else {
             //map62 = null;
@@ -16204,6 +17683,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability74 = 0;
                     
+                }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
                 }
             } else {
                 passability74 = 1000000;
@@ -16231,9 +17713,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability78 = 0;
                 
+                
                 if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
                     passability78 += 100;
                 }
+                
             }
         } else {
             //map78 = null;
@@ -16274,9 +17758,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -16301,6 +17787,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -16330,6 +17819,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
+                }
             } else {
                 passability39 = 1000000;
             }
@@ -16357,6 +17849,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -16396,9 +17891,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
                     passability49 += 100;
                 }
+                
             }
         } else {
             //map49 = null;
@@ -16423,6 +17920,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -16451,6 +17951,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -16490,9 +17993,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
                     passability48 += 100;
                 }
+                
             }
         } else {
             //map48 = null;
@@ -16528,9 +18033,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
                     passability50 += 100;
                 }
+                
             }
         } else {
             //map50 = null;
@@ -16555,6 +18062,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -16584,6 +18094,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
+                }
             } else {
                 passability38 = 1000000;
             }
@@ -16611,6 +18124,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -16650,9 +18166,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
                     passability58 += 100;
                 }
+                
             }
         } else {
             //map58 = null;
@@ -16677,6 +18195,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -16706,6 +18227,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -16733,6 +18257,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -16762,6 +18289,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
+                }
             } else {
                 passability33 = 1000000;
             }
@@ -16790,6 +18320,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
+                }
             } else {
                 passability47 = 1000000;
             }
@@ -16817,6 +18350,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -16856,9 +18392,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
                     passability57 += 100;
                 }
+                
             }
         } else {
             //map57 = null;
@@ -16894,9 +18432,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
                     passability59 += 100;
                 }
+                
             }
         } else {
             //map59 = null;
@@ -16921,6 +18461,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -16949,6 +18492,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -16988,9 +18534,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
                     passability56 += 100;
                 }
+                
             }
         } else {
             //map56 = null;
@@ -17026,9 +18574,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
                     passability60 += 100;
                 }
+                
             }
         } else {
             //map60 = null;
@@ -17053,6 +18603,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -17082,6 +18635,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
+                }
             } else {
                 passability37 = 1000000;
             }
@@ -17109,6 +18665,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -17148,9 +18707,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
                     passability67 += 100;
                 }
+                
             }
         } else {
             //map67 = null;
@@ -17175,6 +18736,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -17204,6 +18768,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -17231,6 +18798,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -17260,6 +18830,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             } else {
                 passability34 = 1000000;
             }
@@ -17288,6 +18861,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
+                }
             } else {
                 passability46 = 1000000;
             }
@@ -17315,6 +18891,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -17354,9 +18933,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
                     passability66 += 100;
                 }
+                
             }
         } else {
             //map66 = null;
@@ -17392,9 +18973,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
                     passability68 += 100;
                 }
+                
             }
         } else {
             //map68 = null;
@@ -17419,6 +19002,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -17448,6 +19034,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             } else {
                 passability15 = 1000000;
             }
@@ -17475,6 +19064,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -17504,6 +19096,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             } else {
                 passability25 = 1000000;
             }
@@ -17532,6 +19127,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
+                }
             } else {
                 passability55 = 1000000;
             }
@@ -17559,6 +19157,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -17598,9 +19199,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
                     passability65 += 100;
                 }
+                
             }
         } else {
             //map65 = null;
@@ -17636,9 +19239,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
                     passability69 += 100;
                 }
+                
             }
         } else {
             //map69 = null;
@@ -17663,6 +19268,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -17692,6 +19300,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
+                }
             } else {
                 passability36 = 1000000;
             }
@@ -17719,6 +19330,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -17758,9 +19372,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
                     passability76 += 100;
                 }
+                
             }
         } else {
             //map76 = null;
@@ -17785,6 +19401,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -17814,6 +19433,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -17841,6 +19463,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -17870,6 +19495,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             } else {
                 passability35 = 1000000;
             }
@@ -17898,6 +19526,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
+                }
             } else {
                 passability45 = 1000000;
             }
@@ -17925,6 +19556,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -17964,9 +19598,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
                     passability75 += 100;
                 }
+                
             }
         } else {
             //map75 = null;
@@ -18002,9 +19638,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
                     passability77 += 100;
                 }
+                
             }
         } else {
             //map77 = null;
@@ -18029,6 +19667,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -18057,6 +19698,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -18096,9 +19740,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
                     passability64 += 100;
                 }
+                
             }
         } else {
             //map64 = null;
@@ -18134,9 +19780,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
                     passability70 += 100;
                 }
+                
             }
         } else {
             //map70 = null;
@@ -18161,6 +19809,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -18190,6 +19841,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
+                }
             } else {
                 passability6 = 1000000;
             }
@@ -18217,6 +19871,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -18246,6 +19903,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             } else {
                 passability26 = 1000000;
             }
@@ -18274,6 +19934,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
+                }
             } else {
                 passability54 = 1000000;
             }
@@ -18301,6 +19964,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -18340,9 +20006,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
                     passability74 += 100;
                 }
+                
             }
         } else {
             //map74 = null;
@@ -18378,9 +20046,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
                     passability78 += 100;
                 }
+                
             }
         } else {
             //map78 = null;
@@ -18405,9 +20075,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -18426,6 +20098,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability31 = 0;
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -18449,6 +20124,9 @@ public class BabyVision extends BaseRobot {
                     passability39 = 0;
                     
                 }
+                if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
+                    passability39 += 100;
+                }
             } else {
                 passability39 = 1000000;
             }
@@ -18470,6 +20148,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability41 = 0;
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -18497,9 +20178,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability49 = 0;
                 
+                
                 if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
                     passability49 += 100;
                 }
+                
             }
         } else {
             //map49 = null;
@@ -18518,6 +20201,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability30 = 0;
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -18540,6 +20226,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability32 = 0;
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -18567,9 +20256,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability48 = 0;
                 
+                
                 if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
                     passability48 += 100;
                 }
+                
             }
         } else {
             //map48 = null;
@@ -18593,9 +20284,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability50 = 0;
                 
+                
                 if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
                     passability50 += 100;
                 }
+                
             }
         } else {
             //map50 = null;
@@ -18614,6 +20307,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability22 = 0;
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -18637,6 +20333,9 @@ public class BabyVision extends BaseRobot {
                     passability38 = 0;
                     
                 }
+                if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
+                    passability38 += 100;
+                }
             } else {
                 passability38 = 1000000;
             }
@@ -18658,6 +20357,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability42 = 0;
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -18685,9 +20387,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability58 = 0;
                 
+                
                 if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
                     passability58 += 100;
                 }
+                
             }
         } else {
             //map58 = null;
@@ -18706,6 +20410,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability21 = 0;
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -18729,6 +20436,9 @@ public class BabyVision extends BaseRobot {
                     passability23 = 0;
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -18750,6 +20460,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability29 = 0;
                     
+                }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
                 }
             } else {
                 passability29 = 1000000;
@@ -18773,6 +20486,9 @@ public class BabyVision extends BaseRobot {
                     passability33 = 0;
                     
                 }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
+                }
             } else {
                 passability33 = 1000000;
             }
@@ -18795,6 +20511,9 @@ public class BabyVision extends BaseRobot {
                     passability47 = 0;
                     
                 }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
+                }
             } else {
                 passability47 = 1000000;
             }
@@ -18816,6 +20535,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability51 = 0;
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -18843,9 +20565,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability57 = 0;
                 
+                
                 if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
                     passability57 += 100;
                 }
+                
             }
         } else {
             //map57 = null;
@@ -18869,9 +20593,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability59 = 0;
                 
+                
                 if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
                     passability59 += 100;
                 }
+                
             }
         } else {
             //map59 = null;
@@ -18890,6 +20616,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability20 = 0;
                     
+                }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
                 }
             } else {
                 passability20 = 1000000;
@@ -18912,6 +20641,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability24 = 0;
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -18939,9 +20671,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability56 = 0;
                 
+                
                 if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
                     passability56 += 100;
                 }
+                
             }
         } else {
             //map56 = null;
@@ -18965,9 +20699,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability60 = 0;
                 
+                
                 if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
                     passability60 += 100;
                 }
+                
             }
         } else {
             //map60 = null;
@@ -18986,6 +20722,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability13 = 0;
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -19009,6 +20748,9 @@ public class BabyVision extends BaseRobot {
                     passability37 = 0;
                     
                 }
+                if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
+                    passability37 += 100;
+                }
             } else {
                 passability37 = 1000000;
             }
@@ -19030,6 +20772,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability43 = 0;
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -19057,9 +20802,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability67 = 0;
                 
+                
                 if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
                     passability67 += 100;
                 }
+                
             }
         } else {
             //map67 = null;
@@ -19078,6 +20825,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability12 = 0;
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -19101,6 +20851,9 @@ public class BabyVision extends BaseRobot {
                     passability14 = 0;
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -19122,6 +20875,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability28 = 0;
                     
+                }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
                 }
             } else {
                 passability28 = 1000000;
@@ -19145,6 +20901,9 @@ public class BabyVision extends BaseRobot {
                     passability34 = 0;
                     
                 }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
+                }
             } else {
                 passability34 = 1000000;
             }
@@ -19167,6 +20926,9 @@ public class BabyVision extends BaseRobot {
                     passability46 = 0;
                     
                 }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
+                }
             } else {
                 passability46 = 1000000;
             }
@@ -19188,6 +20950,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability52 = 0;
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -19215,9 +20980,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability66 = 0;
                 
+                
                 if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
                     passability66 += 100;
                 }
+                
             }
         } else {
             //map66 = null;
@@ -19241,9 +21008,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability68 = 0;
                 
+                
                 if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
                     passability68 += 100;
                 }
+                
             }
         } else {
             //map68 = null;
@@ -19262,6 +21031,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability11 = 0;
                     
+                }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
                 }
             } else {
                 passability11 = 1000000;
@@ -19285,6 +21057,9 @@ public class BabyVision extends BaseRobot {
                     passability15 = 0;
                     
                 }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
+                }
             } else {
                 passability15 = 1000000;
             }
@@ -19306,6 +21081,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability19 = 0;
                     
+                }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
                 }
             } else {
                 passability19 = 1000000;
@@ -19329,6 +21107,9 @@ public class BabyVision extends BaseRobot {
                     passability25 = 0;
                     
                 }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
+                }
             } else {
                 passability25 = 1000000;
             }
@@ -19351,6 +21132,9 @@ public class BabyVision extends BaseRobot {
                     passability55 = 0;
                     
                 }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
+                }
             } else {
                 passability55 = 1000000;
             }
@@ -19372,6 +21156,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability61 = 0;
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -19399,9 +21186,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability65 = 0;
                 
+                
                 if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
                     passability65 += 100;
                 }
+                
             }
         } else {
             //map65 = null;
@@ -19425,9 +21214,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability69 = 0;
                 
+                
                 if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
                     passability69 += 100;
                 }
+                
             }
         } else {
             //map69 = null;
@@ -19446,6 +21237,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability4 = 0;
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -19469,6 +21263,9 @@ public class BabyVision extends BaseRobot {
                     passability36 = 0;
                     
                 }
+                if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
+                    passability36 += 100;
+                }
             } else {
                 passability36 = 1000000;
             }
@@ -19490,6 +21287,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability44 = 0;
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -19517,9 +21317,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability76 = 0;
                 
+                
                 if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
                     passability76 += 100;
                 }
+                
             }
         } else {
             //map76 = null;
@@ -19538,6 +21340,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability3 = 0;
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -19561,6 +21366,9 @@ public class BabyVision extends BaseRobot {
                     passability5 = 0;
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -19582,6 +21390,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability27 = 0;
                     
+                }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
                 }
             } else {
                 passability27 = 1000000;
@@ -19605,6 +21416,9 @@ public class BabyVision extends BaseRobot {
                     passability35 = 0;
                     
                 }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
+                }
             } else {
                 passability35 = 1000000;
             }
@@ -19627,6 +21441,9 @@ public class BabyVision extends BaseRobot {
                     passability45 = 0;
                     
                 }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
+                }
             } else {
                 passability45 = 1000000;
             }
@@ -19648,6 +21465,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability53 = 0;
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -19675,9 +21495,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability75 = 0;
                 
+                
                 if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
                     passability75 += 100;
                 }
+                
             }
         } else {
             //map75 = null;
@@ -19701,9 +21523,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability77 = 0;
                 
+                
                 if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
                     passability77 += 100;
                 }
+                
             }
         } else {
             //map77 = null;
@@ -19722,6 +21546,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability10 = 0;
                     
+                }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
                 }
             } else {
                 passability10 = 1000000;
@@ -19744,6 +21571,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability16 = 0;
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -19771,9 +21601,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability64 = 0;
                 
+                
                 if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
                     passability64 += 100;
                 }
+                
             }
         } else {
             //map64 = null;
@@ -19797,9 +21629,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability70 = 0;
                 
+                
                 if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
                     passability70 += 100;
                 }
+                
             }
         } else {
             //map70 = null;
@@ -19818,6 +21652,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability2 = 0;
                     
+                }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
                 }
             } else {
                 passability2 = 1000000;
@@ -19841,6 +21678,9 @@ public class BabyVision extends BaseRobot {
                     passability6 = 0;
                     
                 }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
+                }
             } else {
                 passability6 = 1000000;
             }
@@ -19862,6 +21702,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability18 = 0;
                     
+                }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
                 }
             } else {
                 passability18 = 1000000;
@@ -19885,6 +21728,9 @@ public class BabyVision extends BaseRobot {
                     passability26 = 0;
                     
                 }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
+                }
             } else {
                 passability26 = 1000000;
             }
@@ -19907,6 +21753,9 @@ public class BabyVision extends BaseRobot {
                     passability54 = 0;
                     
                 }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
+                }
             } else {
                 passability54 = 1000000;
             }
@@ -19928,6 +21777,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability62 = 0;
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -19955,9 +21807,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability74 = 0;
                 
+                
                 if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
                     passability74 += 100;
                 }
+                
             }
         } else {
             //map74 = null;
@@ -19981,9 +21835,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability78 = 0;
                 
+                
                 if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
                     passability78 += 100;
                 }
+                
             }
         } else {
             //map78 = null;
@@ -20024,9 +21880,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -20051,6 +21909,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -20090,9 +21951,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
                     passability39 += 100;
                 }
+                
             }
         } else {
             //map39 = null;
@@ -20117,6 +21980,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -20156,9 +22022,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
                     passability49 += 100;
                 }
+                
             }
         } else {
             //map49 = null;
@@ -20183,6 +22051,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -20211,6 +22082,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -20250,9 +22124,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
                     passability48 += 100;
                 }
+                
             }
         } else {
             //map48 = null;
@@ -20277,6 +22153,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -20305,6 +22184,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -20344,9 +22226,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
                     passability38 += 100;
                 }
+                
             }
         } else {
             //map38 = null;
@@ -20371,6 +22255,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -20410,9 +22297,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
                     passability58 += 100;
                 }
+                
             }
         } else {
             //map58 = null;
@@ -20437,6 +22326,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -20466,6 +22358,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -20494,6 +22389,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
+                }
             } else {
                 passability29 = 1000000;
             }
@@ -20521,6 +22419,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
                 }
             } else {
                 passability33 = 1000000;
@@ -20560,9 +22461,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
                     passability47 += 100;
                 }
+                
             }
         } else {
             //map47 = null;
@@ -20587,6 +22490,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -20626,9 +22532,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
                     passability57 += 100;
                 }
+                
             }
         } else {
             //map57 = null;
@@ -20653,6 +22561,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -20682,6 +22593,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
+                }
             } else {
                 passability20 = 1000000;
             }
@@ -20709,6 +22623,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -20748,9 +22665,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
                     passability56 += 100;
                 }
+                
             }
         } else {
             //map56 = null;
@@ -20775,6 +22694,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -20803,6 +22725,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -20842,9 +22767,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
                     passability37 += 100;
                 }
+                
             }
         } else {
             //map37 = null;
@@ -20869,6 +22796,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -20908,9 +22838,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
                     passability67 += 100;
                 }
+                
             }
         } else {
             //map67 = null;
@@ -20935,6 +22867,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -20964,6 +22899,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -20992,6 +22930,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
+                }
             } else {
                 passability28 = 1000000;
             }
@@ -21019,6 +22960,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
                 }
             } else {
                 passability34 = 1000000;
@@ -21058,9 +23002,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
                     passability46 += 100;
                 }
+                
             }
         } else {
             //map46 = null;
@@ -21085,6 +23031,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -21124,9 +23073,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
                     passability66 += 100;
                 }
+                
             }
         } else {
             //map66 = null;
@@ -21151,6 +23102,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -21180,6 +23134,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
+                }
             } else {
                 passability11 = 1000000;
             }
@@ -21207,6 +23164,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
                 }
             } else {
                 passability15 = 1000000;
@@ -21236,6 +23196,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
+                }
             } else {
                 passability19 = 1000000;
             }
@@ -21263,6 +23226,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
                 }
             } else {
                 passability25 = 1000000;
@@ -21302,9 +23268,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
                     passability55 += 100;
                 }
+                
             }
         } else {
             //map55 = null;
@@ -21329,6 +23297,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -21368,9 +23339,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
                     passability65 += 100;
                 }
+                
             }
         } else {
             //map65 = null;
@@ -21395,6 +23368,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -21423,6 +23399,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -21462,9 +23441,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
                     passability36 += 100;
                 }
+                
             }
         } else {
             //map36 = null;
@@ -21489,6 +23470,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -21528,9 +23512,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
                     passability76 += 100;
                 }
+                
             }
         } else {
             //map76 = null;
@@ -21555,6 +23541,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -21584,6 +23573,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -21612,6 +23604,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
+                }
             } else {
                 passability27 = 1000000;
             }
@@ -21639,6 +23634,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
                 }
             } else {
                 passability35 = 1000000;
@@ -21678,9 +23676,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
                     passability45 += 100;
                 }
+                
             }
         } else {
             //map45 = null;
@@ -21705,6 +23705,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -21744,9 +23747,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
                     passability75 += 100;
                 }
+                
             }
         } else {
             //map75 = null;
@@ -21771,6 +23776,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -21800,6 +23808,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
+                }
             } else {
                 passability10 = 1000000;
             }
@@ -21827,6 +23838,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -21866,9 +23880,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
                     passability64 += 100;
                 }
+                
             }
         } else {
             //map64 = null;
@@ -21893,6 +23909,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -21922,6 +23941,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
+                }
             } else {
                 passability2 = 1000000;
             }
@@ -21949,6 +23971,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
                 }
             } else {
                 passability6 = 1000000;
@@ -21978,6 +24003,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
+                }
             } else {
                 passability18 = 1000000;
             }
@@ -22005,6 +24033,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
                 }
             } else {
                 passability26 = 1000000;
@@ -22044,9 +24075,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
                     passability54 += 100;
                 }
+                
             }
         } else {
             //map54 = null;
@@ -22071,6 +24104,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -22110,9 +24146,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
                     passability74 += 100;
                 }
+                
             }
         } else {
             //map74 = null;
@@ -22137,6 +24175,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -22165,9 +24206,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -22186,6 +24229,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability31 = 0;
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -22213,9 +24259,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability39 = 0;
                 
+                
                 if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
                     passability39 += 100;
                 }
+                
             }
         } else {
             //map39 = null;
@@ -22234,6 +24282,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability41 = 0;
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -22261,9 +24312,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability49 = 0;
                 
+                
                 if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
                     passability49 += 100;
                 }
+                
             }
         } else {
             //map49 = null;
@@ -22282,6 +24335,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability30 = 0;
                     
+                }
+                if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
+                    passability30 += 100;
                 }
             } else {
                 passability30 = 1000000;
@@ -22304,6 +24360,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability32 = 0;
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -22331,9 +24390,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability48 = 0;
                 
+                
                 if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
                     passability48 += 100;
                 }
+                
             }
         } else {
             //map48 = null;
@@ -22352,6 +24413,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability50 = 0;
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -22374,6 +24438,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability22 = 0;
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -22401,9 +24468,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability38 = 0;
                 
+                
                 if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
                     passability38 += 100;
                 }
+                
             }
         } else {
             //map38 = null;
@@ -22422,6 +24491,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability42 = 0;
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -22449,9 +24521,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability58 = 0;
                 
+                
                 if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
                     passability58 += 100;
                 }
+                
             }
         } else {
             //map58 = null;
@@ -22470,6 +24544,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability21 = 0;
                     
+                }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
                 }
             } else {
                 passability21 = 1000000;
@@ -22493,6 +24570,9 @@ public class BabyVision extends BaseRobot {
                     passability23 = 0;
                     
                 }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
+                }
             } else {
                 passability23 = 1000000;
             }
@@ -22515,6 +24595,9 @@ public class BabyVision extends BaseRobot {
                     passability29 = 0;
                     
                 }
+                if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
+                    passability29 += 100;
+                }
             } else {
                 passability29 = 1000000;
             }
@@ -22536,6 +24619,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability33 = 0;
                     
+                }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
                 }
             } else {
                 passability33 = 1000000;
@@ -22563,9 +24649,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability47 = 0;
                 
+                
                 if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
                     passability47 += 100;
                 }
+                
             }
         } else {
             //map47 = null;
@@ -22584,6 +24672,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability51 = 0;
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -22611,9 +24702,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability57 = 0;
                 
+                
                 if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
                     passability57 += 100;
                 }
+                
             }
         } else {
             //map57 = null;
@@ -22632,6 +24725,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability59 = 0;
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -22655,6 +24751,9 @@ public class BabyVision extends BaseRobot {
                     passability20 = 0;
                     
                 }
+                if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
+                    passability20 += 100;
+                }
             } else {
                 passability20 = 1000000;
             }
@@ -22676,6 +24775,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability24 = 0;
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -22703,9 +24805,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability56 = 0;
                 
+                
                 if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
                     passability56 += 100;
                 }
+                
             }
         } else {
             //map56 = null;
@@ -22724,6 +24828,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability60 = 0;
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -22746,6 +24853,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability13 = 0;
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -22773,9 +24883,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability37 = 0;
                 
+                
                 if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
                     passability37 += 100;
                 }
+                
             }
         } else {
             //map37 = null;
@@ -22794,6 +24906,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability43 = 0;
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -22821,9 +24936,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability67 = 0;
                 
+                
                 if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
                     passability67 += 100;
                 }
+                
             }
         } else {
             //map67 = null;
@@ -22842,6 +24959,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability12 = 0;
                     
+                }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
                 }
             } else {
                 passability12 = 1000000;
@@ -22865,6 +24985,9 @@ public class BabyVision extends BaseRobot {
                     passability14 = 0;
                     
                 }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
+                }
             } else {
                 passability14 = 1000000;
             }
@@ -22887,6 +25010,9 @@ public class BabyVision extends BaseRobot {
                     passability28 = 0;
                     
                 }
+                if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
+                    passability28 += 100;
+                }
             } else {
                 passability28 = 1000000;
             }
@@ -22908,6 +25034,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability34 = 0;
                     
+                }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
                 }
             } else {
                 passability34 = 1000000;
@@ -22935,9 +25064,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability46 = 0;
                 
+                
                 if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
                     passability46 += 100;
                 }
+                
             }
         } else {
             //map46 = null;
@@ -22956,6 +25087,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability52 = 0;
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -22983,9 +25117,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability66 = 0;
                 
+                
                 if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
                     passability66 += 100;
                 }
+                
             }
         } else {
             //map66 = null;
@@ -23004,6 +25140,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability68 = 0;
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -23027,6 +25166,9 @@ public class BabyVision extends BaseRobot {
                     passability11 = 0;
                     
                 }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
+                }
             } else {
                 passability11 = 1000000;
             }
@@ -23048,6 +25190,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability15 = 0;
                     
+                }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
                 }
             } else {
                 passability15 = 1000000;
@@ -23071,6 +25216,9 @@ public class BabyVision extends BaseRobot {
                     passability19 = 0;
                     
                 }
+                if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
+                    passability19 += 100;
+                }
             } else {
                 passability19 = 1000000;
             }
@@ -23092,6 +25240,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability25 = 0;
                     
+                }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
                 }
             } else {
                 passability25 = 1000000;
@@ -23119,9 +25270,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability55 = 0;
                 
+                
                 if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
                     passability55 += 100;
                 }
+                
             }
         } else {
             //map55 = null;
@@ -23140,6 +25293,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability61 = 0;
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -23167,9 +25323,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability65 = 0;
                 
+                
                 if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
                     passability65 += 100;
                 }
+                
             }
         } else {
             //map65 = null;
@@ -23188,6 +25346,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability69 = 0;
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -23210,6 +25371,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability4 = 0;
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -23237,9 +25401,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability36 = 0;
                 
+                
                 if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
                     passability36 += 100;
                 }
+                
             }
         } else {
             //map36 = null;
@@ -23258,6 +25424,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability44 = 0;
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -23285,9 +25454,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability76 = 0;
                 
+                
                 if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
                     passability76 += 100;
                 }
+                
             }
         } else {
             //map76 = null;
@@ -23306,6 +25477,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability3 = 0;
                     
+                }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
                 }
             } else {
                 passability3 = 1000000;
@@ -23329,6 +25503,9 @@ public class BabyVision extends BaseRobot {
                     passability5 = 0;
                     
                 }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
+                }
             } else {
                 passability5 = 1000000;
             }
@@ -23351,6 +25528,9 @@ public class BabyVision extends BaseRobot {
                     passability27 = 0;
                     
                 }
+                if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
+                    passability27 += 100;
+                }
             } else {
                 passability27 = 1000000;
             }
@@ -23372,6 +25552,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability35 = 0;
                     
+                }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
                 }
             } else {
                 passability35 = 1000000;
@@ -23399,9 +25582,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability45 = 0;
                 
+                
                 if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
                     passability45 += 100;
                 }
+                
             }
         } else {
             //map45 = null;
@@ -23420,6 +25605,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability53 = 0;
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -23447,9 +25635,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability75 = 0;
                 
+                
                 if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
                     passability75 += 100;
                 }
+                
             }
         } else {
             //map75 = null;
@@ -23468,6 +25658,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability77 = 0;
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -23491,6 +25684,9 @@ public class BabyVision extends BaseRobot {
                     passability10 = 0;
                     
                 }
+                if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
+                    passability10 += 100;
+                }
             } else {
                 passability10 = 1000000;
             }
@@ -23512,6 +25708,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability16 = 0;
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -23539,9 +25738,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability64 = 0;
                 
+                
                 if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
                     passability64 += 100;
                 }
+                
             }
         } else {
             //map64 = null;
@@ -23560,6 +25761,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability70 = 0;
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -23583,6 +25787,9 @@ public class BabyVision extends BaseRobot {
                     passability2 = 0;
                     
                 }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
+                }
             } else {
                 passability2 = 1000000;
             }
@@ -23604,6 +25811,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability6 = 0;
                     
+                }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
                 }
             } else {
                 passability6 = 1000000;
@@ -23627,6 +25837,9 @@ public class BabyVision extends BaseRobot {
                     passability18 = 0;
                     
                 }
+                if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
+                    passability18 += 100;
+                }
             } else {
                 passability18 = 1000000;
             }
@@ -23648,6 +25861,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability26 = 0;
                     
+                }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
                 }
             } else {
                 passability26 = 1000000;
@@ -23675,9 +25891,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability54 = 0;
                 
+                
                 if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
                     passability54 += 100;
                 }
+                
             }
         } else {
             //map54 = null;
@@ -23696,6 +25914,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability62 = 0;
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -23723,9 +25944,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability74 = 0;
                 
+                
                 if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
                     passability74 += 100;
                 }
+                
             }
         } else {
             //map74 = null;
@@ -23744,6 +25967,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability78 = 0;
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -23788,9 +26014,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -23815,6 +26043,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -23854,9 +26085,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
                     passability39 += 100;
                 }
+                
             }
         } else {
             //map39 = null;
@@ -23881,6 +26114,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -23909,6 +26145,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -23948,9 +26187,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
                     passability30 += 100;
                 }
+                
             }
         } else {
             //map30 = null;
@@ -23975,6 +26216,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -24014,9 +26258,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
                     passability48 += 100;
                 }
+                
             }
         } else {
             //map48 = null;
@@ -24041,6 +26287,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -24069,6 +26318,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -24108,9 +26360,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
                     passability38 += 100;
                 }
+                
             }
         } else {
             //map38 = null;
@@ -24135,6 +26389,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -24164,6 +26421,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
+                }
             } else {
                 passability58 = 1000000;
             }
@@ -24192,6 +26452,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
+                }
             } else {
                 passability21 = 1000000;
             }
@@ -24219,6 +26482,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
                 }
             } else {
                 passability23 = 1000000;
@@ -24258,9 +26524,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
                     passability29 += 100;
                 }
+                
             }
         } else {
             //map29 = null;
@@ -24285,6 +26553,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
                 }
             } else {
                 passability33 = 1000000;
@@ -24324,9 +26595,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
                     passability47 += 100;
                 }
+                
             }
         } else {
             //map47 = null;
@@ -24351,6 +26624,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -24380,6 +26656,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             } else {
                 passability57 = 1000000;
             }
@@ -24407,6 +26686,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -24446,9 +26728,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
                     passability20 += 100;
                 }
+                
             }
         } else {
             //map20 = null;
@@ -24473,6 +26757,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -24512,9 +26799,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
                     passability56 += 100;
                 }
+                
             }
         } else {
             //map56 = null;
@@ -24539,6 +26828,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -24567,6 +26859,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -24606,9 +26901,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
                     passability37 += 100;
                 }
+                
             }
         } else {
             //map37 = null;
@@ -24633,6 +26930,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -24662,6 +26962,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
+                }
             } else {
                 passability67 = 1000000;
             }
@@ -24690,6 +26993,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
+                }
             } else {
                 passability12 = 1000000;
             }
@@ -24717,6 +27023,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
                 }
             } else {
                 passability14 = 1000000;
@@ -24756,9 +27065,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
                     passability28 += 100;
                 }
+                
             }
         } else {
             //map28 = null;
@@ -24783,6 +27094,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
                 }
             } else {
                 passability34 = 1000000;
@@ -24822,9 +27136,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
                     passability46 += 100;
                 }
+                
             }
         } else {
             //map46 = null;
@@ -24849,6 +27165,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -24878,6 +27197,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
+                }
             } else {
                 passability66 = 1000000;
             }
@@ -24905,6 +27227,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -24934,6 +27259,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
+                }
             } else {
                 passability11 = 1000000;
             }
@@ -24961,6 +27289,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
                 }
             } else {
                 passability15 = 1000000;
@@ -25000,9 +27331,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
                     passability19 += 100;
                 }
+                
             }
         } else {
             //map19 = null;
@@ -25027,6 +27360,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
                 }
             } else {
                 passability25 = 1000000;
@@ -25066,9 +27402,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
                     passability55 += 100;
                 }
+                
             }
         } else {
             //map55 = null;
@@ -25093,6 +27431,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -25122,6 +27463,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -25150,6 +27494,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
+                }
             } else {
                 passability69 = 1000000;
             }
@@ -25177,6 +27524,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -25216,9 +27566,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
                     passability36 += 100;
                 }
+                
             }
         } else {
             //map36 = null;
@@ -25243,6 +27595,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -25272,6 +27627,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
+                }
             } else {
                 passability76 = 1000000;
             }
@@ -25300,6 +27658,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
+                }
             } else {
                 passability3 = 1000000;
             }
@@ -25327,6 +27688,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
                 }
             } else {
                 passability5 = 1000000;
@@ -25366,9 +27730,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
                     passability27 += 100;
                 }
+                
             }
         } else {
             //map27 = null;
@@ -25393,6 +27759,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
                 }
             } else {
                 passability35 = 1000000;
@@ -25432,9 +27801,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
                     passability45 += 100;
                 }
+                
             }
         } else {
             //map45 = null;
@@ -25459,6 +27830,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -25488,6 +27862,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             } else {
                 passability75 = 1000000;
             }
@@ -25515,6 +27892,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -25554,9 +27934,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
                     passability10 += 100;
                 }
+                
             }
         } else {
             //map10 = null;
@@ -25581,6 +27963,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -25620,9 +28005,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
                     passability64 += 100;
                 }
+                
             }
         } else {
             //map64 = null;
@@ -25647,6 +28034,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -25676,6 +28066,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
+                }
             } else {
                 passability2 = 1000000;
             }
@@ -25703,6 +28096,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
                 }
             } else {
                 passability6 = 1000000;
@@ -25742,9 +28138,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
                     passability18 += 100;
                 }
+                
             }
         } else {
             //map18 = null;
@@ -25769,6 +28167,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
                 }
             } else {
                 passability26 = 1000000;
@@ -25808,9 +28209,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
                     passability54 += 100;
                 }
+                
             }
         } else {
             //map54 = null;
@@ -25835,6 +28238,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -25864,6 +28270,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             } else {
                 passability74 = 1000000;
             }
@@ -25892,6 +28301,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
+                }
             } else {
                 passability78 = 1000000;
             }
@@ -25919,9 +28331,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -25940,6 +28354,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability31 = 0;
                     
+                }
+                if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
+                    passability31 += 100;
                 }
             } else {
                 passability31 = 1000000;
@@ -25967,9 +28384,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability39 = 0;
                 
+                
                 if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
                     passability39 += 100;
                 }
+                
             }
         } else {
             //map39 = null;
@@ -25988,6 +28407,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability41 = 0;
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -26010,6 +28432,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability49 = 0;
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -26037,9 +28462,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability30 = 0;
                 
+                
                 if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
                     passability30 += 100;
                 }
+                
             }
         } else {
             //map30 = null;
@@ -26058,6 +28485,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability32 = 0;
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -26085,9 +28515,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability48 = 0;
                 
+                
                 if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
                     passability48 += 100;
                 }
+                
             }
         } else {
             //map48 = null;
@@ -26106,6 +28538,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability50 = 0;
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -26128,6 +28563,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability22 = 0;
                     
+                }
+                if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
+                    passability22 += 100;
                 }
             } else {
                 passability22 = 1000000;
@@ -26155,9 +28593,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability38 = 0;
                 
+                
                 if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
                     passability38 += 100;
                 }
+                
             }
         } else {
             //map38 = null;
@@ -26176,6 +28616,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability42 = 0;
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -26199,6 +28642,9 @@ public class BabyVision extends BaseRobot {
                     passability58 = 0;
                     
                 }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
+                }
             } else {
                 passability58 = 1000000;
             }
@@ -26221,6 +28667,9 @@ public class BabyVision extends BaseRobot {
                     passability21 = 0;
                     
                 }
+                if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
+                    passability21 += 100;
+                }
             } else {
                 passability21 = 1000000;
             }
@@ -26242,6 +28691,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability23 = 0;
                     
+                }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
                 }
             } else {
                 passability23 = 1000000;
@@ -26269,9 +28721,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability29 = 0;
                 
+                
                 if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
                     passability29 += 100;
                 }
+                
             }
         } else {
             //map29 = null;
@@ -26290,6 +28744,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability33 = 0;
                     
+                }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
                 }
             } else {
                 passability33 = 1000000;
@@ -26317,9 +28774,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability47 = 0;
                 
+                
                 if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
                     passability47 += 100;
                 }
+                
             }
         } else {
             //map47 = null;
@@ -26338,6 +28797,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability51 = 0;
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -26361,6 +28823,9 @@ public class BabyVision extends BaseRobot {
                     passability57 = 0;
                     
                 }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             } else {
                 passability57 = 1000000;
             }
@@ -26382,6 +28847,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability59 = 0;
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -26409,9 +28877,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability20 = 0;
                 
+                
                 if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
                     passability20 += 100;
                 }
+                
             }
         } else {
             //map20 = null;
@@ -26430,6 +28900,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability24 = 0;
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -26457,9 +28930,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability56 = 0;
                 
+                
                 if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
                     passability56 += 100;
                 }
+                
             }
         } else {
             //map56 = null;
@@ -26478,6 +28953,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability60 = 0;
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -26500,6 +28978,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability13 = 0;
                     
+                }
+                if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
+                    passability13 += 100;
                 }
             } else {
                 passability13 = 1000000;
@@ -26527,9 +29008,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability37 = 0;
                 
+                
                 if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
                     passability37 += 100;
                 }
+                
             }
         } else {
             //map37 = null;
@@ -26548,6 +29031,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability43 = 0;
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -26571,6 +29057,9 @@ public class BabyVision extends BaseRobot {
                     passability67 = 0;
                     
                 }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
+                }
             } else {
                 passability67 = 1000000;
             }
@@ -26593,6 +29082,9 @@ public class BabyVision extends BaseRobot {
                     passability12 = 0;
                     
                 }
+                if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
+                    passability12 += 100;
+                }
             } else {
                 passability12 = 1000000;
             }
@@ -26614,6 +29106,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability14 = 0;
                     
+                }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
                 }
             } else {
                 passability14 = 1000000;
@@ -26641,9 +29136,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability28 = 0;
                 
+                
                 if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
                     passability28 += 100;
                 }
+                
             }
         } else {
             //map28 = null;
@@ -26662,6 +29159,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability34 = 0;
                     
+                }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
                 }
             } else {
                 passability34 = 1000000;
@@ -26689,9 +29189,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability46 = 0;
                 
+                
                 if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
                     passability46 += 100;
                 }
+                
             }
         } else {
             //map46 = null;
@@ -26710,6 +29212,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability52 = 0;
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -26733,6 +29238,9 @@ public class BabyVision extends BaseRobot {
                     passability66 = 0;
                     
                 }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
+                }
             } else {
                 passability66 = 1000000;
             }
@@ -26754,6 +29262,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability68 = 0;
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -26777,6 +29288,9 @@ public class BabyVision extends BaseRobot {
                     passability11 = 0;
                     
                 }
+                if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
+                    passability11 += 100;
+                }
             } else {
                 passability11 = 1000000;
             }
@@ -26798,6 +29312,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability15 = 0;
                     
+                }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
                 }
             } else {
                 passability15 = 1000000;
@@ -26825,9 +29342,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability19 = 0;
                 
+                
                 if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
                     passability19 += 100;
                 }
+                
             }
         } else {
             //map19 = null;
@@ -26846,6 +29365,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability25 = 0;
                     
+                }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
                 }
             } else {
                 passability25 = 1000000;
@@ -26873,9 +29395,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability55 = 0;
                 
+                
                 if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
                     passability55 += 100;
                 }
+                
             }
         } else {
             //map55 = null;
@@ -26894,6 +29418,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability61 = 0;
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -26917,6 +29444,9 @@ public class BabyVision extends BaseRobot {
                     passability65 = 0;
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -26939,6 +29469,9 @@ public class BabyVision extends BaseRobot {
                     passability69 = 0;
                     
                 }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
+                }
             } else {
                 passability69 = 1000000;
             }
@@ -26960,6 +29493,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability4 = 0;
                     
+                }
+                if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
+                    passability4 += 100;
                 }
             } else {
                 passability4 = 1000000;
@@ -26987,9 +29523,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability36 = 0;
                 
+                
                 if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
                     passability36 += 100;
                 }
+                
             }
         } else {
             //map36 = null;
@@ -27008,6 +29546,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability44 = 0;
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -27031,6 +29572,9 @@ public class BabyVision extends BaseRobot {
                     passability76 = 0;
                     
                 }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
+                }
             } else {
                 passability76 = 1000000;
             }
@@ -27053,6 +29597,9 @@ public class BabyVision extends BaseRobot {
                     passability3 = 0;
                     
                 }
+                if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
+                    passability3 += 100;
+                }
             } else {
                 passability3 = 1000000;
             }
@@ -27074,6 +29621,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability5 = 0;
                     
+                }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
                 }
             } else {
                 passability5 = 1000000;
@@ -27101,9 +29651,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability27 = 0;
                 
+                
                 if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
                     passability27 += 100;
                 }
+                
             }
         } else {
             //map27 = null;
@@ -27122,6 +29674,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability35 = 0;
                     
+                }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
                 }
             } else {
                 passability35 = 1000000;
@@ -27149,9 +29704,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability45 = 0;
                 
+                
                 if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
                     passability45 += 100;
                 }
+                
             }
         } else {
             //map45 = null;
@@ -27170,6 +29727,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability53 = 0;
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -27193,6 +29753,9 @@ public class BabyVision extends BaseRobot {
                     passability75 = 0;
                     
                 }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             } else {
                 passability75 = 1000000;
             }
@@ -27214,6 +29777,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability77 = 0;
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -27241,9 +29807,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability10 = 0;
                 
+                
                 if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
                     passability10 += 100;
                 }
+                
             }
         } else {
             //map10 = null;
@@ -27262,6 +29830,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability16 = 0;
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -27289,9 +29860,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability64 = 0;
                 
+                
                 if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
                     passability64 += 100;
                 }
+                
             }
         } else {
             //map64 = null;
@@ -27310,6 +29883,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability70 = 0;
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -27333,6 +29909,9 @@ public class BabyVision extends BaseRobot {
                     passability2 = 0;
                     
                 }
+                if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
+                    passability2 += 100;
+                }
             } else {
                 passability2 = 1000000;
             }
@@ -27354,6 +29933,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability6 = 0;
                     
+                }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
                 }
             } else {
                 passability6 = 1000000;
@@ -27381,9 +29963,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability18 = 0;
                 
+                
                 if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
                     passability18 += 100;
                 }
+                
             }
         } else {
             //map18 = null;
@@ -27402,6 +29986,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability26 = 0;
                     
+                }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
                 }
             } else {
                 passability26 = 1000000;
@@ -27429,9 +30016,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability54 = 0;
                 
+                
                 if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
                     passability54 += 100;
                 }
+                
             }
         } else {
             //map54 = null;
@@ -27450,6 +30039,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability62 = 0;
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -27473,6 +30065,9 @@ public class BabyVision extends BaseRobot {
                     passability74 = 0;
                     
                 }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             } else {
                 passability74 = 1000000;
             }
@@ -27494,6 +30089,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability78 = 0;
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -27538,9 +30136,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -27576,9 +30176,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
                     passability31 += 100;
                 }
+                
             }
         } else {
             //map31 = null;
@@ -27614,9 +30216,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
                     passability39 += 100;
                 }
+                
             }
         } else {
             //map39 = null;
@@ -27641,6 +30245,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -27669,6 +30276,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -27708,9 +30318,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
                     passability30 += 100;
                 }
+                
             }
         } else {
             //map30 = null;
@@ -27735,6 +30347,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -27764,6 +30379,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
+                }
             } else {
                 passability48 = 1000000;
             }
@@ -27791,6 +30409,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -27830,9 +30451,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
                     passability22 += 100;
                 }
+                
             }
         } else {
             //map22 = null;
@@ -27868,9 +30491,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
                     passability38 += 100;
                 }
+                
             }
         } else {
             //map38 = null;
@@ -27895,6 +30520,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -27923,6 +30551,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -27962,9 +30593,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
                     passability21 += 100;
                 }
+                
             }
         } else {
             //map21 = null;
@@ -27989,6 +30622,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
                 }
             } else {
                 passability23 = 1000000;
@@ -28028,9 +30664,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
                     passability29 += 100;
                 }
+                
             }
         } else {
             //map29 = null;
@@ -28055,6 +30693,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
                 }
             } else {
                 passability33 = 1000000;
@@ -28084,6 +30725,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
+                }
             } else {
                 passability47 = 1000000;
             }
@@ -28111,6 +30755,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -28140,6 +30787,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             } else {
                 passability57 = 1000000;
             }
@@ -28167,6 +30817,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -28206,9 +30859,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
                     passability20 += 100;
                 }
+                
             }
         } else {
             //map20 = null;
@@ -28233,6 +30888,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -28262,6 +30920,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
+                }
             } else {
                 passability56 = 1000000;
             }
@@ -28289,6 +30950,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -28328,9 +30992,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
                     passability13 += 100;
                 }
+                
             }
         } else {
             //map13 = null;
@@ -28366,9 +31032,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
                     passability37 += 100;
                 }
+                
             }
         } else {
             //map37 = null;
@@ -28393,6 +31061,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -28421,6 +31092,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -28460,9 +31134,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
                     passability12 += 100;
                 }
+                
             }
         } else {
             //map12 = null;
@@ -28487,6 +31163,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
                 }
             } else {
                 passability14 = 1000000;
@@ -28526,9 +31205,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
                     passability28 += 100;
                 }
+                
             }
         } else {
             //map28 = null;
@@ -28553,6 +31234,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
                 }
             } else {
                 passability34 = 1000000;
@@ -28582,6 +31266,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
+                }
             } else {
                 passability46 = 1000000;
             }
@@ -28609,6 +31296,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -28638,6 +31328,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
+                }
             } else {
                 passability66 = 1000000;
             }
@@ -28665,6 +31358,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -28704,9 +31400,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
                     passability11 += 100;
                 }
+                
             }
         } else {
             //map11 = null;
@@ -28731,6 +31429,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
                 }
             } else {
                 passability15 = 1000000;
@@ -28770,9 +31471,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
                     passability19 += 100;
                 }
+                
             }
         } else {
             //map19 = null;
@@ -28797,6 +31500,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
                 }
             } else {
                 passability25 = 1000000;
@@ -28826,6 +31532,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
+                }
             } else {
                 passability55 = 1000000;
             }
@@ -28853,6 +31562,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -28882,6 +31594,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -28909,6 +31624,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -28948,9 +31666,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
                     passability4 += 100;
                 }
+                
             }
         } else {
             //map4 = null;
@@ -28986,9 +31706,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
                     passability36 += 100;
                 }
+                
             }
         } else {
             //map36 = null;
@@ -29013,6 +31735,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -29041,6 +31766,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -29080,9 +31808,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
                     passability3 += 100;
                 }
+                
             }
         } else {
             //map3 = null;
@@ -29107,6 +31837,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
                 }
             } else {
                 passability5 = 1000000;
@@ -29146,9 +31879,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
                     passability27 += 100;
                 }
+                
             }
         } else {
             //map27 = null;
@@ -29173,6 +31908,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
                 }
             } else {
                 passability35 = 1000000;
@@ -29202,6 +31940,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
+                }
             } else {
                 passability45 = 1000000;
             }
@@ -29229,6 +31970,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -29258,6 +32002,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             } else {
                 passability75 = 1000000;
             }
@@ -29285,6 +32032,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -29324,9 +32074,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
                     passability10 += 100;
                 }
+                
             }
         } else {
             //map10 = null;
@@ -29351,6 +32103,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -29380,6 +32135,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
+                }
             } else {
                 passability64 = 1000000;
             }
@@ -29407,6 +32165,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -29446,9 +32207,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
                     passability2 += 100;
                 }
+                
             }
         } else {
             //map2 = null;
@@ -29473,6 +32236,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
                 }
             } else {
                 passability6 = 1000000;
@@ -29512,9 +32278,11 @@ public class BabyVision extends BaseRobot {
                 }
                 
                 
+                
                 if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
                     passability18 += 100;
                 }
+                
             }
         } else {
             //map18 = null;
@@ -29539,6 +32307,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
                 }
             } else {
                 passability26 = 1000000;
@@ -29568,6 +32339,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
+                }
             } else {
                 passability54 = 1000000;
             }
@@ -29595,6 +32369,9 @@ public class BabyVision extends BaseRobot {
                     }
                     
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -29624,6 +32401,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             } else {
                 passability74 = 1000000;
             }
@@ -29652,6 +32432,9 @@ public class BabyVision extends BaseRobot {
                     
                     
                 }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
+                }
             } else {
                 passability78 = 1000000;
             }
@@ -29679,9 +32462,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability40 = 0;
                 
+                
                 if(nearestRatKing != null && loc40.isAdjacentTo(nearestRatKing)) {
                     passability40 += 100;
                 }
+                
             }
         } else {
             //map40 = null;
@@ -29705,9 +32490,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability31 = 0;
                 
+                
                 if(nearestRatKing != null && loc31.isAdjacentTo(nearestRatKing)) {
                     passability31 += 100;
                 }
+                
             }
         } else {
             //map31 = null;
@@ -29731,9 +32518,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability39 = 0;
                 
+                
                 if(nearestRatKing != null && loc39.isAdjacentTo(nearestRatKing)) {
                     passability39 += 100;
                 }
+                
             }
         } else {
             //map39 = null;
@@ -29752,6 +32541,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability41 = 0;
                     
+                }
+                if(nearestRatKing != null && loc41.isAdjacentTo(nearestRatKing)) {
+                    passability41 += 100;
                 }
             } else {
                 passability41 = 1000000;
@@ -29774,6 +32566,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability49 = 0;
                     
+                }
+                if(nearestRatKing != null && loc49.isAdjacentTo(nearestRatKing)) {
+                    passability49 += 100;
                 }
             } else {
                 passability49 = 1000000;
@@ -29801,9 +32596,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability30 = 0;
                 
+                
                 if(nearestRatKing != null && loc30.isAdjacentTo(nearestRatKing)) {
                     passability30 += 100;
                 }
+                
             }
         } else {
             //map30 = null;
@@ -29822,6 +32619,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability32 = 0;
                     
+                }
+                if(nearestRatKing != null && loc32.isAdjacentTo(nearestRatKing)) {
+                    passability32 += 100;
                 }
             } else {
                 passability32 = 1000000;
@@ -29845,6 +32645,9 @@ public class BabyVision extends BaseRobot {
                     passability48 = 0;
                     
                 }
+                if(nearestRatKing != null && loc48.isAdjacentTo(nearestRatKing)) {
+                    passability48 += 100;
+                }
             } else {
                 passability48 = 1000000;
             }
@@ -29866,6 +32669,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability50 = 0;
                     
+                }
+                if(nearestRatKing != null && loc50.isAdjacentTo(nearestRatKing)) {
+                    passability50 += 100;
                 }
             } else {
                 passability50 = 1000000;
@@ -29893,9 +32699,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability22 = 0;
                 
+                
                 if(nearestRatKing != null && loc22.isAdjacentTo(nearestRatKing)) {
                     passability22 += 100;
                 }
+                
             }
         } else {
             //map22 = null;
@@ -29919,9 +32727,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability38 = 0;
                 
+                
                 if(nearestRatKing != null && loc38.isAdjacentTo(nearestRatKing)) {
                     passability38 += 100;
                 }
+                
             }
         } else {
             //map38 = null;
@@ -29940,6 +32750,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability42 = 0;
                     
+                }
+                if(nearestRatKing != null && loc42.isAdjacentTo(nearestRatKing)) {
+                    passability42 += 100;
                 }
             } else {
                 passability42 = 1000000;
@@ -29962,6 +32775,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability58 = 0;
                     
+                }
+                if(nearestRatKing != null && loc58.isAdjacentTo(nearestRatKing)) {
+                    passability58 += 100;
                 }
             } else {
                 passability58 = 1000000;
@@ -29989,9 +32805,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability21 = 0;
                 
+                
                 if(nearestRatKing != null && loc21.isAdjacentTo(nearestRatKing)) {
                     passability21 += 100;
                 }
+                
             }
         } else {
             //map21 = null;
@@ -30010,6 +32828,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability23 = 0;
                     
+                }
+                if(nearestRatKing != null && loc23.isAdjacentTo(nearestRatKing)) {
+                    passability23 += 100;
                 }
             } else {
                 passability23 = 1000000;
@@ -30037,9 +32858,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability29 = 0;
                 
+                
                 if(nearestRatKing != null && loc29.isAdjacentTo(nearestRatKing)) {
                     passability29 += 100;
                 }
+                
             }
         } else {
             //map29 = null;
@@ -30058,6 +32881,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability33 = 0;
                     
+                }
+                if(nearestRatKing != null && loc33.isAdjacentTo(nearestRatKing)) {
+                    passability33 += 100;
                 }
             } else {
                 passability33 = 1000000;
@@ -30081,6 +32907,9 @@ public class BabyVision extends BaseRobot {
                     passability47 = 0;
                     
                 }
+                if(nearestRatKing != null && loc47.isAdjacentTo(nearestRatKing)) {
+                    passability47 += 100;
+                }
             } else {
                 passability47 = 1000000;
             }
@@ -30102,6 +32931,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability51 = 0;
                     
+                }
+                if(nearestRatKing != null && loc51.isAdjacentTo(nearestRatKing)) {
+                    passability51 += 100;
                 }
             } else {
                 passability51 = 1000000;
@@ -30125,6 +32957,9 @@ public class BabyVision extends BaseRobot {
                     passability57 = 0;
                     
                 }
+                if(nearestRatKing != null && loc57.isAdjacentTo(nearestRatKing)) {
+                    passability57 += 100;
+                }
             } else {
                 passability57 = 1000000;
             }
@@ -30146,6 +32981,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability59 = 0;
                     
+                }
+                if(nearestRatKing != null && loc59.isAdjacentTo(nearestRatKing)) {
+                    passability59 += 100;
                 }
             } else {
                 passability59 = 1000000;
@@ -30173,9 +33011,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability20 = 0;
                 
+                
                 if(nearestRatKing != null && loc20.isAdjacentTo(nearestRatKing)) {
                     passability20 += 100;
                 }
+                
             }
         } else {
             //map20 = null;
@@ -30194,6 +33034,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability24 = 0;
                     
+                }
+                if(nearestRatKing != null && loc24.isAdjacentTo(nearestRatKing)) {
+                    passability24 += 100;
                 }
             } else {
                 passability24 = 1000000;
@@ -30217,6 +33060,9 @@ public class BabyVision extends BaseRobot {
                     passability56 = 0;
                     
                 }
+                if(nearestRatKing != null && loc56.isAdjacentTo(nearestRatKing)) {
+                    passability56 += 100;
+                }
             } else {
                 passability56 = 1000000;
             }
@@ -30238,6 +33084,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability60 = 0;
                     
+                }
+                if(nearestRatKing != null && loc60.isAdjacentTo(nearestRatKing)) {
+                    passability60 += 100;
                 }
             } else {
                 passability60 = 1000000;
@@ -30265,9 +33114,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability13 = 0;
                 
+                
                 if(nearestRatKing != null && loc13.isAdjacentTo(nearestRatKing)) {
                     passability13 += 100;
                 }
+                
             }
         } else {
             //map13 = null;
@@ -30291,9 +33142,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability37 = 0;
                 
+                
                 if(nearestRatKing != null && loc37.isAdjacentTo(nearestRatKing)) {
                     passability37 += 100;
                 }
+                
             }
         } else {
             //map37 = null;
@@ -30312,6 +33165,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability43 = 0;
                     
+                }
+                if(nearestRatKing != null && loc43.isAdjacentTo(nearestRatKing)) {
+                    passability43 += 100;
                 }
             } else {
                 passability43 = 1000000;
@@ -30334,6 +33190,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability67 = 0;
                     
+                }
+                if(nearestRatKing != null && loc67.isAdjacentTo(nearestRatKing)) {
+                    passability67 += 100;
                 }
             } else {
                 passability67 = 1000000;
@@ -30361,9 +33220,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability12 = 0;
                 
+                
                 if(nearestRatKing != null && loc12.isAdjacentTo(nearestRatKing)) {
                     passability12 += 100;
                 }
+                
             }
         } else {
             //map12 = null;
@@ -30382,6 +33243,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability14 = 0;
                     
+                }
+                if(nearestRatKing != null && loc14.isAdjacentTo(nearestRatKing)) {
+                    passability14 += 100;
                 }
             } else {
                 passability14 = 1000000;
@@ -30409,9 +33273,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability28 = 0;
                 
+                
                 if(nearestRatKing != null && loc28.isAdjacentTo(nearestRatKing)) {
                     passability28 += 100;
                 }
+                
             }
         } else {
             //map28 = null;
@@ -30430,6 +33296,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability34 = 0;
                     
+                }
+                if(nearestRatKing != null && loc34.isAdjacentTo(nearestRatKing)) {
+                    passability34 += 100;
                 }
             } else {
                 passability34 = 1000000;
@@ -30453,6 +33322,9 @@ public class BabyVision extends BaseRobot {
                     passability46 = 0;
                     
                 }
+                if(nearestRatKing != null && loc46.isAdjacentTo(nearestRatKing)) {
+                    passability46 += 100;
+                }
             } else {
                 passability46 = 1000000;
             }
@@ -30474,6 +33346,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability52 = 0;
                     
+                }
+                if(nearestRatKing != null && loc52.isAdjacentTo(nearestRatKing)) {
+                    passability52 += 100;
                 }
             } else {
                 passability52 = 1000000;
@@ -30497,6 +33372,9 @@ public class BabyVision extends BaseRobot {
                     passability66 = 0;
                     
                 }
+                if(nearestRatKing != null && loc66.isAdjacentTo(nearestRatKing)) {
+                    passability66 += 100;
+                }
             } else {
                 passability66 = 1000000;
             }
@@ -30518,6 +33396,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability68 = 0;
                     
+                }
+                if(nearestRatKing != null && loc68.isAdjacentTo(nearestRatKing)) {
+                    passability68 += 100;
                 }
             } else {
                 passability68 = 1000000;
@@ -30545,9 +33426,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability11 = 0;
                 
+                
                 if(nearestRatKing != null && loc11.isAdjacentTo(nearestRatKing)) {
                     passability11 += 100;
                 }
+                
             }
         } else {
             //map11 = null;
@@ -30566,6 +33449,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability15 = 0;
                     
+                }
+                if(nearestRatKing != null && loc15.isAdjacentTo(nearestRatKing)) {
+                    passability15 += 100;
                 }
             } else {
                 passability15 = 1000000;
@@ -30593,9 +33479,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability19 = 0;
                 
+                
                 if(nearestRatKing != null && loc19.isAdjacentTo(nearestRatKing)) {
                     passability19 += 100;
                 }
+                
             }
         } else {
             //map19 = null;
@@ -30614,6 +33502,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability25 = 0;
                     
+                }
+                if(nearestRatKing != null && loc25.isAdjacentTo(nearestRatKing)) {
+                    passability25 += 100;
                 }
             } else {
                 passability25 = 1000000;
@@ -30637,6 +33528,9 @@ public class BabyVision extends BaseRobot {
                     passability55 = 0;
                     
                 }
+                if(nearestRatKing != null && loc55.isAdjacentTo(nearestRatKing)) {
+                    passability55 += 100;
+                }
             } else {
                 passability55 = 1000000;
             }
@@ -30658,6 +33552,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability61 = 0;
                     
+                }
+                if(nearestRatKing != null && loc61.isAdjacentTo(nearestRatKing)) {
+                    passability61 += 100;
                 }
             } else {
                 passability61 = 1000000;
@@ -30681,6 +33578,9 @@ public class BabyVision extends BaseRobot {
                     passability65 = 0;
                     
                 }
+                if(nearestRatKing != null && loc65.isAdjacentTo(nearestRatKing)) {
+                    passability65 += 100;
+                }
             } else {
                 passability65 = 1000000;
             }
@@ -30702,6 +33602,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability69 = 0;
                     
+                }
+                if(nearestRatKing != null && loc69.isAdjacentTo(nearestRatKing)) {
+                    passability69 += 100;
                 }
             } else {
                 passability69 = 1000000;
@@ -30729,9 +33632,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability4 = 0;
                 
+                
                 if(nearestRatKing != null && loc4.isAdjacentTo(nearestRatKing)) {
                     passability4 += 100;
                 }
+                
             }
         } else {
             //map4 = null;
@@ -30755,9 +33660,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability36 = 0;
                 
+                
                 if(nearestRatKing != null && loc36.isAdjacentTo(nearestRatKing)) {
                     passability36 += 100;
                 }
+                
             }
         } else {
             //map36 = null;
@@ -30776,6 +33683,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability44 = 0;
                     
+                }
+                if(nearestRatKing != null && loc44.isAdjacentTo(nearestRatKing)) {
+                    passability44 += 100;
                 }
             } else {
                 passability44 = 1000000;
@@ -30798,6 +33708,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability76 = 0;
                     
+                }
+                if(nearestRatKing != null && loc76.isAdjacentTo(nearestRatKing)) {
+                    passability76 += 100;
                 }
             } else {
                 passability76 = 1000000;
@@ -30825,9 +33738,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability3 = 0;
                 
+                
                 if(nearestRatKing != null && loc3.isAdjacentTo(nearestRatKing)) {
                     passability3 += 100;
                 }
+                
             }
         } else {
             //map3 = null;
@@ -30846,6 +33761,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability5 = 0;
                     
+                }
+                if(nearestRatKing != null && loc5.isAdjacentTo(nearestRatKing)) {
+                    passability5 += 100;
                 }
             } else {
                 passability5 = 1000000;
@@ -30873,9 +33791,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability27 = 0;
                 
+                
                 if(nearestRatKing != null && loc27.isAdjacentTo(nearestRatKing)) {
                     passability27 += 100;
                 }
+                
             }
         } else {
             //map27 = null;
@@ -30894,6 +33814,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability35 = 0;
                     
+                }
+                if(nearestRatKing != null && loc35.isAdjacentTo(nearestRatKing)) {
+                    passability35 += 100;
                 }
             } else {
                 passability35 = 1000000;
@@ -30917,6 +33840,9 @@ public class BabyVision extends BaseRobot {
                     passability45 = 0;
                     
                 }
+                if(nearestRatKing != null && loc45.isAdjacentTo(nearestRatKing)) {
+                    passability45 += 100;
+                }
             } else {
                 passability45 = 1000000;
             }
@@ -30938,6 +33864,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability53 = 0;
                     
+                }
+                if(nearestRatKing != null && loc53.isAdjacentTo(nearestRatKing)) {
+                    passability53 += 100;
                 }
             } else {
                 passability53 = 1000000;
@@ -30961,6 +33890,9 @@ public class BabyVision extends BaseRobot {
                     passability75 = 0;
                     
                 }
+                if(nearestRatKing != null && loc75.isAdjacentTo(nearestRatKing)) {
+                    passability75 += 100;
+                }
             } else {
                 passability75 = 1000000;
             }
@@ -30982,6 +33914,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability77 = 0;
                     
+                }
+                if(nearestRatKing != null && loc77.isAdjacentTo(nearestRatKing)) {
+                    passability77 += 100;
                 }
             } else {
                 passability77 = 1000000;
@@ -31009,9 +33944,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability10 = 0;
                 
+                
                 if(nearestRatKing != null && loc10.isAdjacentTo(nearestRatKing)) {
                     passability10 += 100;
                 }
+                
             }
         } else {
             //map10 = null;
@@ -31030,6 +33967,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability16 = 0;
                     
+                }
+                if(nearestRatKing != null && loc16.isAdjacentTo(nearestRatKing)) {
+                    passability16 += 100;
                 }
             } else {
                 passability16 = 1000000;
@@ -31053,6 +33993,9 @@ public class BabyVision extends BaseRobot {
                     passability64 = 0;
                     
                 }
+                if(nearestRatKing != null && loc64.isAdjacentTo(nearestRatKing)) {
+                    passability64 += 100;
+                }
             } else {
                 passability64 = 1000000;
             }
@@ -31074,6 +34017,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability70 = 0;
                     
+                }
+                if(nearestRatKing != null && loc70.isAdjacentTo(nearestRatKing)) {
+                    passability70 += 100;
                 }
             } else {
                 passability70 = 1000000;
@@ -31101,9 +34047,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability2 = 0;
                 
+                
                 if(nearestRatKing != null && loc2.isAdjacentTo(nearestRatKing)) {
                     passability2 += 100;
                 }
+                
             }
         } else {
             //map2 = null;
@@ -31122,6 +34070,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability6 = 0;
                     
+                }
+                if(nearestRatKing != null && loc6.isAdjacentTo(nearestRatKing)) {
+                    passability6 += 100;
                 }
             } else {
                 passability6 = 1000000;
@@ -31149,9 +34100,11 @@ public class BabyVision extends BaseRobot {
                 
                 passability18 = 0;
                 
+                
                 if(nearestRatKing != null && loc18.isAdjacentTo(nearestRatKing)) {
                     passability18 += 100;
                 }
+                
             }
         } else {
             //map18 = null;
@@ -31170,6 +34123,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability26 = 0;
                     
+                }
+                if(nearestRatKing != null && loc26.isAdjacentTo(nearestRatKing)) {
+                    passability26 += 100;
                 }
             } else {
                 passability26 = 1000000;
@@ -31193,6 +34149,9 @@ public class BabyVision extends BaseRobot {
                     passability54 = 0;
                     
                 }
+                if(nearestRatKing != null && loc54.isAdjacentTo(nearestRatKing)) {
+                    passability54 += 100;
+                }
             } else {
                 passability54 = 1000000;
             }
@@ -31214,6 +34173,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability62 = 0;
                     
+                }
+                if(nearestRatKing != null && loc62.isAdjacentTo(nearestRatKing)) {
+                    passability62 += 100;
                 }
             } else {
                 passability62 = 1000000;
@@ -31237,6 +34199,9 @@ public class BabyVision extends BaseRobot {
                     passability74 = 0;
                     
                 }
+                if(nearestRatKing != null && loc74.isAdjacentTo(nearestRatKing)) {
+                    passability74 += 100;
+                }
             } else {
                 passability74 = 1000000;
             }
@@ -31258,6 +34223,9 @@ public class BabyVision extends BaseRobot {
                     
                     passability78 = 0;
                     
+                }
+                if(nearestRatKing != null && loc78.isAdjacentTo(nearestRatKing)) {
+                    passability78 += 100;
                 }
             } else {
                 passability78 = 1000000;
@@ -38796,9 +41764,636 @@ public class BabyVision extends BaseRobot {
         }
         if(val < 1000000 && bestDir != null) return bestDir;
 
-        //return null;
         
         // BFS did not reach destination, so try to estimate it
+        //double bestScore = 1000000;
+        /*double bestScore = 0;
+        double score = 0;
+        double initialDist = Math.sqrt(rc.getLocation().distanceSquaredTo(target));
+        MapLocation bestEstLoc = null;
+        if (value40 < 1000000) { // BFS has found path here
+            double dist40 = (initialDist - Math.sqrt(loc40.distanceSquaredTo(target))) / value40;
+            if (dist40 > bestScore) {
+                bestScore = dist40;
+                bestDir = dir40;
+                bestEstLoc = loc40;;
+            }
+        }
+        
+        if (value31 < 1000000) { // BFS has found path here
+            double dist31 = (initialDist - Math.sqrt(loc31.distanceSquaredTo(target))) / value31;
+            if (dist31 > bestScore) {
+                bestScore = dist31;
+                bestDir = dir31;
+                bestEstLoc = loc31;;
+            }
+        }
+        
+        if (value39 < 1000000) { // BFS has found path here
+            double dist39 = (initialDist - Math.sqrt(loc39.distanceSquaredTo(target))) / value39;
+            if (dist39 > bestScore) {
+                bestScore = dist39;
+                bestDir = dir39;
+                bestEstLoc = loc39;;
+            }
+        }
+        
+        if (value41 < 1000000) { // BFS has found path here
+            double dist41 = (initialDist - Math.sqrt(loc41.distanceSquaredTo(target))) / value41;
+            if (dist41 > bestScore) {
+                bestScore = dist41;
+                bestDir = dir41;
+                bestEstLoc = loc41;;
+            }
+        }
+        
+        if (value49 < 1000000) { // BFS has found path here
+            double dist49 = (initialDist - Math.sqrt(loc49.distanceSquaredTo(target))) / value49;
+            if (dist49 > bestScore) {
+                bestScore = dist49;
+                bestDir = dir49;
+                bestEstLoc = loc49;;
+            }
+        }
+        
+        if (value30 < 1000000) { // BFS has found path here
+            double dist30 = (initialDist - Math.sqrt(loc30.distanceSquaredTo(target))) / value30;
+            if (dist30 > bestScore) {
+                bestScore = dist30;
+                bestDir = dir30;
+                bestEstLoc = loc30;;
+            }
+        }
+        
+        if (value32 < 1000000) { // BFS has found path here
+            double dist32 = (initialDist - Math.sqrt(loc32.distanceSquaredTo(target))) / value32;
+            if (dist32 > bestScore) {
+                bestScore = dist32;
+                bestDir = dir32;
+                bestEstLoc = loc32;;
+            }
+        }
+        
+        if (value48 < 1000000) { // BFS has found path here
+            double dist48 = (initialDist - Math.sqrt(loc48.distanceSquaredTo(target))) / value48;
+            if (dist48 > bestScore) {
+                bestScore = dist48;
+                bestDir = dir48;
+                bestEstLoc = loc48;;
+            }
+        }
+        
+        if (value50 < 1000000) { // BFS has found path here
+            double dist50 = (initialDist - Math.sqrt(loc50.distanceSquaredTo(target))) / value50;
+            if (dist50 > bestScore) {
+                bestScore = dist50;
+                bestDir = dir50;
+                bestEstLoc = loc50;;
+            }
+        }
+        
+        if (value22 < 1000000) { // BFS has found path here
+            double dist22 = (initialDist - Math.sqrt(loc22.distanceSquaredTo(target))) / value22;
+            if (dist22 > bestScore) {
+                bestScore = dist22;
+                bestDir = dir22;
+                bestEstLoc = loc22;;
+            }
+        }
+        
+        if (value38 < 1000000) { // BFS has found path here
+            double dist38 = (initialDist - Math.sqrt(loc38.distanceSquaredTo(target))) / value38;
+            if (dist38 > bestScore) {
+                bestScore = dist38;
+                bestDir = dir38;
+                bestEstLoc = loc38;;
+            }
+        }
+        
+        if (value42 < 1000000) { // BFS has found path here
+            double dist42 = (initialDist - Math.sqrt(loc42.distanceSquaredTo(target))) / value42;
+            if (dist42 > bestScore) {
+                bestScore = dist42;
+                bestDir = dir42;
+                bestEstLoc = loc42;;
+            }
+        }
+        
+        if (value58 < 1000000) { // BFS has found path here
+            double dist58 = (initialDist - Math.sqrt(loc58.distanceSquaredTo(target))) / value58;
+            if (dist58 > bestScore) {
+                bestScore = dist58;
+                bestDir = dir58;
+                bestEstLoc = loc58;;
+            }
+        }
+        
+        if (value21 < 1000000) { // BFS has found path here
+            double dist21 = (initialDist - Math.sqrt(loc21.distanceSquaredTo(target))) / value21;
+            if (dist21 > bestScore) {
+                bestScore = dist21;
+                bestDir = dir21;
+                bestEstLoc = loc21;;
+            }
+        }
+        
+        if (value23 < 1000000) { // BFS has found path here
+            double dist23 = (initialDist - Math.sqrt(loc23.distanceSquaredTo(target))) / value23;
+            if (dist23 > bestScore) {
+                bestScore = dist23;
+                bestDir = dir23;
+                bestEstLoc = loc23;;
+            }
+        }
+        
+        if (value29 < 1000000) { // BFS has found path here
+            double dist29 = (initialDist - Math.sqrt(loc29.distanceSquaredTo(target))) / value29;
+            if (dist29 > bestScore) {
+                bestScore = dist29;
+                bestDir = dir29;
+                bestEstLoc = loc29;;
+            }
+        }
+        
+        if (value33 < 1000000) { // BFS has found path here
+            double dist33 = (initialDist - Math.sqrt(loc33.distanceSquaredTo(target))) / value33;
+            if (dist33 > bestScore) {
+                bestScore = dist33;
+                bestDir = dir33;
+                bestEstLoc = loc33;;
+            }
+        }
+        
+        if (value47 < 1000000) { // BFS has found path here
+            double dist47 = (initialDist - Math.sqrt(loc47.distanceSquaredTo(target))) / value47;
+            if (dist47 > bestScore) {
+                bestScore = dist47;
+                bestDir = dir47;
+                bestEstLoc = loc47;;
+            }
+        }
+        
+        if (value51 < 1000000) { // BFS has found path here
+            double dist51 = (initialDist - Math.sqrt(loc51.distanceSquaredTo(target))) / value51;
+            if (dist51 > bestScore) {
+                bestScore = dist51;
+                bestDir = dir51;
+                bestEstLoc = loc51;;
+            }
+        }
+        
+        if (value57 < 1000000) { // BFS has found path here
+            double dist57 = (initialDist - Math.sqrt(loc57.distanceSquaredTo(target))) / value57;
+            if (dist57 > bestScore) {
+                bestScore = dist57;
+                bestDir = dir57;
+                bestEstLoc = loc57;;
+            }
+        }
+        
+        if (value59 < 1000000) { // BFS has found path here
+            double dist59 = (initialDist - Math.sqrt(loc59.distanceSquaredTo(target))) / value59;
+            if (dist59 > bestScore) {
+                bestScore = dist59;
+                bestDir = dir59;
+                bestEstLoc = loc59;;
+            }
+        }
+        
+        if (value20 < 1000000) { // BFS has found path here
+            double dist20 = (initialDist - Math.sqrt(loc20.distanceSquaredTo(target))) / value20;
+            if (dist20 > bestScore) {
+                bestScore = dist20;
+                bestDir = dir20;
+                bestEstLoc = loc20;;
+            }
+        }
+        
+        if (value24 < 1000000) { // BFS has found path here
+            double dist24 = (initialDist - Math.sqrt(loc24.distanceSquaredTo(target))) / value24;
+            if (dist24 > bestScore) {
+                bestScore = dist24;
+                bestDir = dir24;
+                bestEstLoc = loc24;;
+            }
+        }
+        
+        if (value56 < 1000000) { // BFS has found path here
+            double dist56 = (initialDist - Math.sqrt(loc56.distanceSquaredTo(target))) / value56;
+            if (dist56 > bestScore) {
+                bestScore = dist56;
+                bestDir = dir56;
+                bestEstLoc = loc56;;
+            }
+        }
+        
+        if (value60 < 1000000) { // BFS has found path here
+            double dist60 = (initialDist - Math.sqrt(loc60.distanceSquaredTo(target))) / value60;
+            if (dist60 > bestScore) {
+                bestScore = dist60;
+                bestDir = dir60;
+                bestEstLoc = loc60;;
+            }
+        }
+        
+        if (value13 < 1000000) { // BFS has found path here
+            double dist13 = (initialDist - Math.sqrt(loc13.distanceSquaredTo(target))) / value13;
+            if (dist13 > bestScore) {
+                bestScore = dist13;
+                bestDir = dir13;
+                bestEstLoc = loc13;;
+            }
+        }
+        
+        if (value37 < 1000000) { // BFS has found path here
+            double dist37 = (initialDist - Math.sqrt(loc37.distanceSquaredTo(target))) / value37;
+            if (dist37 > bestScore) {
+                bestScore = dist37;
+                bestDir = dir37;
+                bestEstLoc = loc37;;
+            }
+        }
+        
+        if (value43 < 1000000) { // BFS has found path here
+            double dist43 = (initialDist - Math.sqrt(loc43.distanceSquaredTo(target))) / value43;
+            if (dist43 > bestScore) {
+                bestScore = dist43;
+                bestDir = dir43;
+                bestEstLoc = loc43;;
+            }
+        }
+        
+        if (value67 < 1000000) { // BFS has found path here
+            double dist67 = (initialDist - Math.sqrt(loc67.distanceSquaredTo(target))) / value67;
+            if (dist67 > bestScore) {
+                bestScore = dist67;
+                bestDir = dir67;
+                bestEstLoc = loc67;;
+            }
+        }
+        
+        if (value12 < 1000000) { // BFS has found path here
+            double dist12 = (initialDist - Math.sqrt(loc12.distanceSquaredTo(target))) / value12;
+            if (dist12 > bestScore) {
+                bestScore = dist12;
+                bestDir = dir12;
+                bestEstLoc = loc12;;
+            }
+        }
+        
+        if (value14 < 1000000) { // BFS has found path here
+            double dist14 = (initialDist - Math.sqrt(loc14.distanceSquaredTo(target))) / value14;
+            if (dist14 > bestScore) {
+                bestScore = dist14;
+                bestDir = dir14;
+                bestEstLoc = loc14;;
+            }
+        }
+        
+        if (value28 < 1000000) { // BFS has found path here
+            double dist28 = (initialDist - Math.sqrt(loc28.distanceSquaredTo(target))) / value28;
+            if (dist28 > bestScore) {
+                bestScore = dist28;
+                bestDir = dir28;
+                bestEstLoc = loc28;;
+            }
+        }
+        
+        if (value34 < 1000000) { // BFS has found path here
+            double dist34 = (initialDist - Math.sqrt(loc34.distanceSquaredTo(target))) / value34;
+            if (dist34 > bestScore) {
+                bestScore = dist34;
+                bestDir = dir34;
+                bestEstLoc = loc34;;
+            }
+        }
+        
+        if (value46 < 1000000) { // BFS has found path here
+            double dist46 = (initialDist - Math.sqrt(loc46.distanceSquaredTo(target))) / value46;
+            if (dist46 > bestScore) {
+                bestScore = dist46;
+                bestDir = dir46;
+                bestEstLoc = loc46;;
+            }
+        }
+        
+        if (value52 < 1000000) { // BFS has found path here
+            double dist52 = (initialDist - Math.sqrt(loc52.distanceSquaredTo(target))) / value52;
+            if (dist52 > bestScore) {
+                bestScore = dist52;
+                bestDir = dir52;
+                bestEstLoc = loc52;;
+            }
+        }
+        
+        if (value66 < 1000000) { // BFS has found path here
+            double dist66 = (initialDist - Math.sqrt(loc66.distanceSquaredTo(target))) / value66;
+            if (dist66 > bestScore) {
+                bestScore = dist66;
+                bestDir = dir66;
+                bestEstLoc = loc66;;
+            }
+        }
+        
+        if (value68 < 1000000) { // BFS has found path here
+            double dist68 = (initialDist - Math.sqrt(loc68.distanceSquaredTo(target))) / value68;
+            if (dist68 > bestScore) {
+                bestScore = dist68;
+                bestDir = dir68;
+                bestEstLoc = loc68;;
+            }
+        }
+        
+        if (value11 < 1000000) { // BFS has found path here
+            double dist11 = (initialDist - Math.sqrt(loc11.distanceSquaredTo(target))) / value11;
+            if (dist11 > bestScore) {
+                bestScore = dist11;
+                bestDir = dir11;
+                bestEstLoc = loc11;;
+            }
+        }
+        
+        if (value15 < 1000000) { // BFS has found path here
+            double dist15 = (initialDist - Math.sqrt(loc15.distanceSquaredTo(target))) / value15;
+            if (dist15 > bestScore) {
+                bestScore = dist15;
+                bestDir = dir15;
+                bestEstLoc = loc15;;
+            }
+        }
+        
+        if (value19 < 1000000) { // BFS has found path here
+            double dist19 = (initialDist - Math.sqrt(loc19.distanceSquaredTo(target))) / value19;
+            if (dist19 > bestScore) {
+                bestScore = dist19;
+                bestDir = dir19;
+                bestEstLoc = loc19;;
+            }
+        }
+        
+        if (value25 < 1000000) { // BFS has found path here
+            double dist25 = (initialDist - Math.sqrt(loc25.distanceSquaredTo(target))) / value25;
+            if (dist25 > bestScore) {
+                bestScore = dist25;
+                bestDir = dir25;
+                bestEstLoc = loc25;;
+            }
+        }
+        
+        if (value55 < 1000000) { // BFS has found path here
+            double dist55 = (initialDist - Math.sqrt(loc55.distanceSquaredTo(target))) / value55;
+            if (dist55 > bestScore) {
+                bestScore = dist55;
+                bestDir = dir55;
+                bestEstLoc = loc55;;
+            }
+        }
+        
+        if (value61 < 1000000) { // BFS has found path here
+            double dist61 = (initialDist - Math.sqrt(loc61.distanceSquaredTo(target))) / value61;
+            if (dist61 > bestScore) {
+                bestScore = dist61;
+                bestDir = dir61;
+                bestEstLoc = loc61;;
+            }
+        }
+        
+        if (value65 < 1000000) { // BFS has found path here
+            double dist65 = (initialDist - Math.sqrt(loc65.distanceSquaredTo(target))) / value65;
+            if (dist65 > bestScore) {
+                bestScore = dist65;
+                bestDir = dir65;
+                bestEstLoc = loc65;;
+            }
+        }
+        
+        if (value69 < 1000000) { // BFS has found path here
+            double dist69 = (initialDist - Math.sqrt(loc69.distanceSquaredTo(target))) / value69;
+            if (dist69 > bestScore) {
+                bestScore = dist69;
+                bestDir = dir69;
+                bestEstLoc = loc69;;
+            }
+        }
+        
+        if (value4 < 1000000) { // BFS has found path here
+            double dist4 = (initialDist - Math.sqrt(loc4.distanceSquaredTo(target))) / value4;
+            if (dist4 > bestScore) {
+                bestScore = dist4;
+                bestDir = dir4;
+                bestEstLoc = loc4;;
+            }
+        }
+        
+        if (value36 < 1000000) { // BFS has found path here
+            double dist36 = (initialDist - Math.sqrt(loc36.distanceSquaredTo(target))) / value36;
+            if (dist36 > bestScore) {
+                bestScore = dist36;
+                bestDir = dir36;
+                bestEstLoc = loc36;;
+            }
+        }
+        
+        if (value44 < 1000000) { // BFS has found path here
+            double dist44 = (initialDist - Math.sqrt(loc44.distanceSquaredTo(target))) / value44;
+            if (dist44 > bestScore) {
+                bestScore = dist44;
+                bestDir = dir44;
+                bestEstLoc = loc44;;
+            }
+        }
+        
+        if (value76 < 1000000) { // BFS has found path here
+            double dist76 = (initialDist - Math.sqrt(loc76.distanceSquaredTo(target))) / value76;
+            if (dist76 > bestScore) {
+                bestScore = dist76;
+                bestDir = dir76;
+                bestEstLoc = loc76;;
+            }
+        }
+        
+        if (value3 < 1000000) { // BFS has found path here
+            double dist3 = (initialDist - Math.sqrt(loc3.distanceSquaredTo(target))) / value3;
+            if (dist3 > bestScore) {
+                bestScore = dist3;
+                bestDir = dir3;
+                bestEstLoc = loc3;;
+            }
+        }
+        
+        if (value5 < 1000000) { // BFS has found path here
+            double dist5 = (initialDist - Math.sqrt(loc5.distanceSquaredTo(target))) / value5;
+            if (dist5 > bestScore) {
+                bestScore = dist5;
+                bestDir = dir5;
+                bestEstLoc = loc5;;
+            }
+        }
+        
+        if (value27 < 1000000) { // BFS has found path here
+            double dist27 = (initialDist - Math.sqrt(loc27.distanceSquaredTo(target))) / value27;
+            if (dist27 > bestScore) {
+                bestScore = dist27;
+                bestDir = dir27;
+                bestEstLoc = loc27;;
+            }
+        }
+        
+        if (value35 < 1000000) { // BFS has found path here
+            double dist35 = (initialDist - Math.sqrt(loc35.distanceSquaredTo(target))) / value35;
+            if (dist35 > bestScore) {
+                bestScore = dist35;
+                bestDir = dir35;
+                bestEstLoc = loc35;;
+            }
+        }
+        
+        if (value45 < 1000000) { // BFS has found path here
+            double dist45 = (initialDist - Math.sqrt(loc45.distanceSquaredTo(target))) / value45;
+            if (dist45 > bestScore) {
+                bestScore = dist45;
+                bestDir = dir45;
+                bestEstLoc = loc45;;
+            }
+        }
+        
+        if (value53 < 1000000) { // BFS has found path here
+            double dist53 = (initialDist - Math.sqrt(loc53.distanceSquaredTo(target))) / value53;
+            if (dist53 > bestScore) {
+                bestScore = dist53;
+                bestDir = dir53;
+                bestEstLoc = loc53;;
+            }
+        }
+        
+        if (value75 < 1000000) { // BFS has found path here
+            double dist75 = (initialDist - Math.sqrt(loc75.distanceSquaredTo(target))) / value75;
+            if (dist75 > bestScore) {
+                bestScore = dist75;
+                bestDir = dir75;
+                bestEstLoc = loc75;;
+            }
+        }
+        
+        if (value77 < 1000000) { // BFS has found path here
+            double dist77 = (initialDist - Math.sqrt(loc77.distanceSquaredTo(target))) / value77;
+            if (dist77 > bestScore) {
+                bestScore = dist77;
+                bestDir = dir77;
+                bestEstLoc = loc77;;
+            }
+        }
+        
+        if (value10 < 1000000) { // BFS has found path here
+            double dist10 = (initialDist - Math.sqrt(loc10.distanceSquaredTo(target))) / value10;
+            if (dist10 > bestScore) {
+                bestScore = dist10;
+                bestDir = dir10;
+                bestEstLoc = loc10;;
+            }
+        }
+        
+        if (value16 < 1000000) { // BFS has found path here
+            double dist16 = (initialDist - Math.sqrt(loc16.distanceSquaredTo(target))) / value16;
+            if (dist16 > bestScore) {
+                bestScore = dist16;
+                bestDir = dir16;
+                bestEstLoc = loc16;;
+            }
+        }
+        
+        if (value64 < 1000000) { // BFS has found path here
+            double dist64 = (initialDist - Math.sqrt(loc64.distanceSquaredTo(target))) / value64;
+            if (dist64 > bestScore) {
+                bestScore = dist64;
+                bestDir = dir64;
+                bestEstLoc = loc64;;
+            }
+        }
+        
+        if (value70 < 1000000) { // BFS has found path here
+            double dist70 = (initialDist - Math.sqrt(loc70.distanceSquaredTo(target))) / value70;
+            if (dist70 > bestScore) {
+                bestScore = dist70;
+                bestDir = dir70;
+                bestEstLoc = loc70;;
+            }
+        }
+        
+        if (value2 < 1000000) { // BFS has found path here
+            double dist2 = (initialDist - Math.sqrt(loc2.distanceSquaredTo(target))) / value2;
+            if (dist2 > bestScore) {
+                bestScore = dist2;
+                bestDir = dir2;
+                bestEstLoc = loc2;;
+            }
+        }
+        
+        if (value6 < 1000000) { // BFS has found path here
+            double dist6 = (initialDist - Math.sqrt(loc6.distanceSquaredTo(target))) / value6;
+            if (dist6 > bestScore) {
+                bestScore = dist6;
+                bestDir = dir6;
+                bestEstLoc = loc6;;
+            }
+        }
+        
+        if (value18 < 1000000) { // BFS has found path here
+            double dist18 = (initialDist - Math.sqrt(loc18.distanceSquaredTo(target))) / value18;
+            if (dist18 > bestScore) {
+                bestScore = dist18;
+                bestDir = dir18;
+                bestEstLoc = loc18;;
+            }
+        }
+        
+        if (value26 < 1000000) { // BFS has found path here
+            double dist26 = (initialDist - Math.sqrt(loc26.distanceSquaredTo(target))) / value26;
+            if (dist26 > bestScore) {
+                bestScore = dist26;
+                bestDir = dir26;
+                bestEstLoc = loc26;;
+            }
+        }
+        
+        if (value54 < 1000000) { // BFS has found path here
+            double dist54 = (initialDist - Math.sqrt(loc54.distanceSquaredTo(target))) / value54;
+            if (dist54 > bestScore) {
+                bestScore = dist54;
+                bestDir = dir54;
+                bestEstLoc = loc54;;
+            }
+        }
+        
+        if (value62 < 1000000) { // BFS has found path here
+            double dist62 = (initialDist - Math.sqrt(loc62.distanceSquaredTo(target))) / value62;
+            if (dist62 > bestScore) {
+                bestScore = dist62;
+                bestDir = dir62;
+                bestEstLoc = loc62;;
+            }
+        }
+        
+        if (value74 < 1000000) { // BFS has found path here
+            double dist74 = (initialDist - Math.sqrt(loc74.distanceSquaredTo(target))) / value74;
+            if (dist74 > bestScore) {
+                bestScore = dist74;
+                bestDir = dir74;
+                bestEstLoc = loc74;;
+            }
+        }
+        
+        if (value78 < 1000000) { // BFS has found path here
+            double dist78 = (initialDist - Math.sqrt(loc78.distanceSquaredTo(target))) / value78;
+            if (dist78 > bestScore) {
+                bestScore = dist78;
+                bestDir = dir78;
+                bestEstLoc = loc78;;
+            }
+        }
+        
+        */
+
         int bestScore = 1000000;
         int score = 0;
         MapLocation bestEstLoc = null;
@@ -39423,7 +43018,8 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if(bestDir != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
+
+        if(bestEstLoc != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
         return bestDir;
     }
 

@@ -102,9 +102,11 @@ public class {{ robotName }}Vision extends BaseRobot {
                 {% else %}
                 passability{{ value.id }} = 0;
                 {% endif %}
+                {% if baby %}
                 if(nearestRatKing != null && {{ value.loc_var }}.isAdjacentTo(nearestRatKing)) {
                     passability{{ value.id }} += 100;
                 }
+                {% endif %}
             }
             {%- else %}
             if(isSeen({{ value.loc_var }})) {
@@ -122,6 +124,9 @@ public class {{ robotName }}Vision extends BaseRobot {
                     {% else %}
                     passability{{ value.id }} = 0;
                     {% endif %}
+                }
+                if(nearestRatKing != null && {{ value.loc_var }}.isAdjacentTo(nearestRatKing)) {
+                    passability{{ value.id }} += 100;
                 }
             } else {
                 passability{{ value.id }} = {{ infty }};
@@ -382,6 +387,19 @@ public class {{ robotName }}Vision extends BaseRobot {
         return 0;
     }
 
+
+    public static boolean blockingHole() {
+        {%- for dx in range(-1, 2) %}
+            {%- for dy in range(-1, 2) %}
+                {%- set nx = dx %}
+                {%- set ny = dy %}
+                {%- set adjacent = visible25[(nx, ny)] %}
+                if(dirtCount{{ adjacent.id }} >= {{ infty }}) return true;
+            {%- endfor %}
+        {%- endfor %};
+        return false;
+    }
+
     {% endif %}
 
 
@@ -475,9 +493,25 @@ public class {{ robotName }}Vision extends BaseRobot {
         }
         if(val < {{ infty }} && bestDir != null) return bestDir;
 
-        //return null;
         
         // BFS did not reach destination, so try to estimate it
+        //double bestScore = {{ infty }};
+        /*double bestScore = 0;
+        double score = 0;
+        double initialDist = Math.sqrt(rc.getLocation().distanceSquaredTo(target));
+        MapLocation bestEstLoc = null;
+        {%- for key, value in visible.items() %}
+        if ({{ value.value_var }} < {{ infty }}) { // BFS has found path here
+            double dist{{ value.id }} = (initialDist - Math.sqrt({{ value.loc_var }}.distanceSquaredTo(target))) / {{ value.value_var }};
+            if (dist{{ value.id }} > bestScore) {
+                bestScore = dist{{ value.id }};
+                bestDir = {{ value.dir_var }};
+                bestEstLoc = {{ value.loc_var }};;
+            }
+        }
+        {% endfor %}
+        */
+
         int bestScore = {{ infty }};
         int score = 0;
         MapLocation bestEstLoc = null;
@@ -491,7 +525,8 @@ public class {{ robotName }}Vision extends BaseRobot {
             }
         }
         {% endfor %}
-        if(bestDir != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
+
+        if(bestEstLoc != null) rc.setIndicatorDot(bestEstLoc, 255,255,0);
         return bestDir;
     }
 

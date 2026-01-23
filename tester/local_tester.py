@@ -106,7 +106,7 @@ def run_games(player1: str, player2: str, maps: list[str], timestamp: str) -> di
                 counter.value += 1
                 current_match = counter.value
 
-            total_matches = len(maps) * 2
+            total_matches = len(maps) * NUM_CORES_PER_SIDE
             prefix = f"[{str(current_match).rjust(len(str(total_matches)))}/{total_matches}]"
 
             winner_color = "red" if current_result[1] == player1 else "blue"

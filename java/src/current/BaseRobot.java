@@ -210,14 +210,17 @@ public class BaseRobot {
     public static void pickUpCheese() throws GameActionException {
         int bestDist = 9999;
         cheeseCount = 0;
-        if(nearestCheeseLoc != null && rc.canSenseLocation(nearestCheeseLoc) && rc.senseMapInfo(nearestCheeseLoc).getCheeseAmount() == 0) {
-            nearestCheeseLoc = null;
+        if(nearestCheeseLoc != null) {
+            boolean canBFS = rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(nearestCheeseLoc) < 1000000) : (BabyVision.getBFSValue(nearestCheeseLoc) < 1000000);
+            if(((rc.canSenseLocation(nearestCheeseLoc) && rc.senseMapInfo(nearestCheeseLoc).getCheeseAmount() == 0) || !canBFS)) {
+                nearestCheeseLoc = null;
+            }
         }
 
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
             MapLocation loc = info.getMapLocation();
-            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= 1000000 && !loc.isAdjacentTo(rc.getLocation())) : (BabyVision.getBFSValue(loc) >= 1000000))) continue;
+            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= 1000000 && !loc.isAdjacentTo(rc.getLocation())) : (BabyVision.getBFSValue(loc) >= 100))) continue;
             int dist = rc.getLocation().distanceSquaredTo(loc);
             cheeseCount += info.getCheeseAmount();
 
@@ -243,7 +246,7 @@ public class BaseRobot {
         
         
         heart = Comms.readRatkingHeartbeat(0);
-        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+        if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive0 = true;
             isKingGettingRushed0 = Comms.readRatkingRush(0) > 0 ? true : false;
@@ -267,7 +270,7 @@ public class BaseRobot {
         
         
         heart = Comms.readRatkingHeartbeat(1);
-        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+        if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive1 = true;
             isKingGettingRushed1 = Comms.readRatkingRush(1) > 0 ? true : false;
@@ -291,7 +294,7 @@ public class BaseRobot {
         
         
         heart = Comms.readRatkingHeartbeat(2);
-        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+        if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive2 = true;
             isKingGettingRushed2 = Comms.readRatkingRush(2) > 0 ? true : false;
@@ -315,7 +318,7 @@ public class BaseRobot {
         
         
         heart = Comms.readRatkingHeartbeat(3);
-        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+        if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive3 = true;
             isKingGettingRushed3 = Comms.readRatkingRush(3) > 0 ? true : false;
@@ -339,7 +342,7 @@ public class BaseRobot {
         
         
         heart = Comms.readRatkingHeartbeat(4);
-        if((heart == 1+(roundNum % 3) || heart == 1+((roundNum-1) % 3))) {
+        if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive4 = true;
             isKingGettingRushed4 = Comms.readRatkingRush(4) > 0 ? true : false;
@@ -367,7 +370,7 @@ public class BaseRobot {
     public static void tryPlaceCatTrap() throws GameActionException {
         if (!rc.isCooperation() || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
         if (!rc.getLocation().isWithinDistanceSquared(CatManager.nearestCat.getLocation(), rc.getType().visionConeRadiusSquared)) return;
-        if (Globals.spendableCheese < 1000 || roundNum <= 200) return;
+        if (!(Globals.spendableCheese > 1000 && rc.isCooperation() && roundNum >= 100)) return;
 
         MapLocation catPart = CatManager.nearestCatPart;
 

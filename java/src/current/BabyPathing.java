@@ -537,7 +537,6 @@ public class BabyPathing extends BaseRobot {
         
         if (!rc.isMovementReady()) return;
 
-        rc.setIndicatorDot(target, 200,0,0);
 
         // Exit early in simple cases
         myloc = rc.getLocation();
@@ -561,7 +560,7 @@ public class BabyPathing extends BaseRobot {
         }
 
         if(stuckCnt > 6) {
-            resetPathing(target);
+            resetPathing(target, false);
             randomMove();
             stuckCnt = 0;
             //visistedLocs.clear();
@@ -570,101 +569,118 @@ public class BabyPathing extends BaseRobot {
             return;
         }
 
-        // Reset target only when it changed too much
-        if((currentTarget == null) || (!target.isWithinDistanceSquared(currentTarget,2))) {
-            resetPathing(target);
-        } else {
-            setCurrentPosition();
-        }
+        Direction bestDir = null;
+        // This skips greedy/bugnav if bfs already has a solution. Good for when target is changing a lot
         
-        doneSimulating = currentBugPosition.equals(target);
+        int bfsVal = BabyVision.getBFSValue(target);
+        if (bfsVal < 1000000) {
+            Debug.addIndicatorString("BFSPath");
+            bestDir = BabyVision.getBFSDir(target);
+            if(bestDir == null) {
+                // If we know very little about bestLoc we should look at it
+                bestDir = rc.getLocation().directionTo(target);
+                
+                if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(target, rc.getType().visionConeRadiusSquared)  && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+                
+            }
+        } else 
+        
+        {
+            // Reset target only when it changed too much
+            if((currentTarget == null) 
+                || !(target.isWithinDistanceSquared(currentTarget,10)) 
+                || (!target.equals(currentTarget) && rc.getLocation().isWithinDistanceSquared(currentTarget, 20))) {
+                resetPathing(target, true);
+            } else {
+                setCurrentPosition();
+            }
+            
+            rc.setIndicatorDot(currentTarget, 200,0,0);
+            doneSimulating = currentBugPosition.equals(target);
 
-        // We run greedy select first until we need bug
-        bugLoop: {
-            
-            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
-            if (shouldBug) {
-                bug();
-                Debug.addIndicatorString("Bug");
-            } else {
-                greedy();
-                Debug.addIndicatorString("Greedy");
+            // We run greedy select first until we need bug
+            bugLoop: {
+                
+                //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+                if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
+                if (shouldBug) {
+                    bug();
+                    Debug.addIndicatorString("Bug");
+                } else {
+                    greedy();
+                    Debug.addIndicatorString("Greedy");
+                }
+                appendCurrentPosition();
+                
+                //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+                if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
+                if (shouldBug) {
+                    bug();
+                    Debug.addIndicatorString("Bug");
+                } else {
+                    greedy();
+                    Debug.addIndicatorString("Greedy");
+                }
+                appendCurrentPosition();
+                
+                //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+                if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
+                if (shouldBug) {
+                    bug();
+                    Debug.addIndicatorString("Bug");
+                } else {
+                    greedy();
+                    Debug.addIndicatorString("Greedy");
+                }
+                appendCurrentPosition();
+                
+                //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+                if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
+                if (shouldBug) {
+                    bug();
+                    Debug.addIndicatorString("Bug");
+                } else {
+                    greedy();
+                    Debug.addIndicatorString("Greedy");
+                }
+                appendCurrentPosition();
+                
+                //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+                if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
+                if (shouldBug) {
+                    bug();
+                    Debug.addIndicatorString("Bug");
+                } else {
+                    greedy();
+                    Debug.addIndicatorString("Greedy");
+                }
+                appendCurrentPosition();
+                
             }
-            appendCurrentPosition();
-            
-            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
-            if (shouldBug) {
-                bug();
-                Debug.addIndicatorString("Bug");
-            } else {
-                greedy();
-                Debug.addIndicatorString("Greedy");
+
+            rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
+
+            // Finally get the best direction from BFS, if we can not move there then greedy select nearest bfs
+            bestDir = BabyVision.getBFSDir(currentBugPosition);
+
+            if(bestDir == null) {
+                //resetPathing(target);
+                // If we know very little about bestLoc we should look at it
+                bestDir = rc.getLocation().directionTo(currentBugPosition);
+                
+                if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)  && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
+                
             }
-            appendCurrentPosition();
-            
-            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
-            if (shouldBug) {
-                bug();
-                Debug.addIndicatorString("Bug");
-            } else {
-                greedy();
-                Debug.addIndicatorString("Greedy");
-            }
-            appendCurrentPosition();
-            
-            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
-            if (shouldBug) {
-                bug();
-                Debug.addIndicatorString("Bug");
-            } else {
-                greedy();
-                Debug.addIndicatorString("Greedy");
-            }
-            appendCurrentPosition();
-            
-            //rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-            if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
-            if (shouldBug) {
-                bug();
-                Debug.addIndicatorString("Bug");
-            } else {
-                greedy();
-                Debug.addIndicatorString("Greedy");
-            }
-            appendCurrentPosition();
-            
         }
-
-        rc.setIndicatorDot(currentBugPosition, 0, 255, 0);
-
         
         
 
         // Not really the best way to solve this
-        //if(currentBugPosition.equals(rc.getLocation())) return;
-        /*if(currentBugPosition.equals(rc.getLocation())) {
-            resetPathing(currentTarget);
-            return;
-        }*/
 
-        // Finally get the best direction from BFS, if not found then greedy select nearest bfs
-        Direction bestDir = BabyVision.getBFSDir(currentBugPosition);
+        
 
-        if(bestDir == null) {
-            //resetPathing(target);
-            // If we know very little about bestLoc we should look at it
-            bestDir = rc.getLocation().directionTo(currentBugPosition);
-            
-            if(bestDir != Direction.CENTER && rc.getLocation().isWithinDistanceSquared(currentBugPosition, rc.getType().visionConeRadiusSquared)  && !BabyVision.isSeen(rc.getLocation().add(bestDir)) && rc.canTurn()) rc.turn(bestDir);
-            
-        }
 
-        // Better to move random direction than to stand still as we could be blocking tight corridor
-        //if(bestDir == Direction.CENTER) return;
+        // Move  move random direction because we could be blocking a tight corridor
         if(bestDir == Direction.CENTER) {
             randomMove();
             return;
@@ -779,7 +795,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTH);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -795,7 +812,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHEAST);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -811,7 +829,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.EAST);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -827,7 +846,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHEAST);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -843,7 +863,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTH);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -859,7 +880,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.SOUTHWEST);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -875,7 +897,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.WEST);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -891,7 +914,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.NORTHWEST);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -907,7 +931,8 @@ public class BabyPathing extends BaseRobot {
         
         {
             MapLocation newLoc = currentBugPosition.add(Direction.CENTER);
-            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared)) {
+            if (newLoc.isWithinDistanceSquared(myloc, rc.getType().visionConeRadiusSquared) && rc.canSenseLocation(newLoc)) {
+                currentMi = rc.senseMapInfo(newLoc);
                 if (canMove(newLoc) || newLoc.equals(currentTarget)) {
                     int d = newLoc.distanceSquaredTo(currentTarget);
                     boolean shouldUpdate = d < closestDist 
@@ -1013,6 +1038,7 @@ public class BabyPathing extends BaseRobot {
                 clockwise = true;
             }
         }
+        Debug.addIndicatorString("clockwise=" + clockwise);
 
         // Try the first direction
         MapLocation currentLoc = null, newLoc = currentBugPosition.add(currentBugDirection);
@@ -5034,7 +5060,7 @@ public class BabyPathing extends BaseRobot {
             }
         }
         if (currentBugPosition == null) {
-            resetPathing(currentTarget);
+            resetPathing(currentTarget, false);
         }
     }
 
@@ -8543,14 +8569,15 @@ public class BabyPathing extends BaseRobot {
         }
     }
 
-    public static void resetPathing(MapLocation target) {
+    public static void resetPathing(MapLocation target, boolean newDir) {
+        Debug.addIndicatorString("Resetting" + newDir);
         bestBugDist = 100000000;
         shouldBug = false;
         currentTarget = target;
         currentBugDirection = null;
         currentBugPosition = rc.getLocation();
-        useHeuristicTurnDirection = true;
-        clockwise = false;
+        useHeuristicTurnDirection = newDir;
+        clockwise = !clockwise;
         pathLength = 0;
         stuckCnt = 0;
         visistedLocs.clear();
