@@ -100,6 +100,17 @@ public class EnemyTracker extends BaseRobot {
             }
         }
 
+        senseableInfos = rc.senseNearbyMapInfos();
+
+        for (MapInfo tile : senseableInfos) {
+            if(tile.flyingRobot() != null) {
+                RobotInfo r = tile.flyingRobot();
+                roundLastSeenEnemyBaby = roundNum;
+                babyRats.add(r.getLocation(), r.getID(), roundNum, r.getHealth());
+                shouldUpdateBaby = true;
+            }
+        }
+
         if (bestSqueakLoc == null && shouldUpdateBaby && nearestAttackingAllyDist <= 8) bestSqueakLoc = nearestEnemyBaby;
     
         if (!squeaked && bestSqueakLoc != null) {

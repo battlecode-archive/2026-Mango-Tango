@@ -11,13 +11,17 @@ public class King extends BaseRobot {
 
     private static int[] babyDirCount = new int[8];
     private static double[] dists = new double[8];
-    
+    private static boolean nearSpawn = false;
+
     static public void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
         getNewID();
 
         corner = Utils.nearestCorner(rc.getLocation());
-        if (SymmetryManager.getMaximumSymmetricDistance(rc.getLocation()) < 150) Explore.setExploreDirection(SymmetryManager.getSymmetricLoc(rc.getLocation()).directionTo(rc.getLocation()));
+        if (SymmetryManager.getMaximumSymmetricDistance(rc.getLocation()) < 150) {
+            nearSpawn = true;
+            Explore.setExploreDirection(SymmetryManager.getSymmetricLoc(rc.getLocation()).directionTo(rc.getLocation()));
+        }
         Comms.writeRatkingLoc(ratkingID, Utils.locToInt(rc.getLocation()));
         Comms.writeRatkingHeartbeat(ratkingID, 1 + (roundNum % 3));
     }
@@ -27,8 +31,6 @@ public class King extends BaseRobot {
             
             Debug.start();
             
-
-            Debug.debugStr.append("m=" + rc.getAllCheese());
             
             
             preInitTurn();
@@ -298,10 +300,14 @@ Debug.addBytecodeMeasure("EnemyTracker");
         if (Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
+        if(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) {
+            emergencySpawn();
+            return;
+        }
         
         if (roundNum <=  90 && Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_LOW_TARGET) return;
         else if (roundNum > 90 && Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > Constants.NUM_BABY_RAT_TARGET) return;
-        
+        if (numAliveKings > 0 && (roundNum % numAliveKings) != ratkingID && cheeseCount == 0) return; // Spawn at a more important king
 
         Direction dir = getBestDir();
         if (dir == null) return;
@@ -456,7 +462,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
         }
 
 
-
+        Debug.debugStr.append("kings=" + numAliveKings);
         if(numAliveKings <= 1) {
             if (CheeseMineTracker.nearestMine != null) {
                 rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
@@ -464,13 +470,15 @@ Debug.addBytecodeMeasure("EnemyTracker");
             }
         } else {
             if (CheeseMineTracker.bestFacilityLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) >= 16) {
-                rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 0, 0);
+                rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 255, 0);
 
                 // If we are not blocking any holes and best facility location is a wall we stand still.
                 if (rc.canSenseLocation(CheeseMineTracker.bestFacilityLocation) && rc.senseMapInfo(CheeseMineTracker.bestFacilityLocation).isWall() && !PapaVision.blockingHole()) {
                     return null;
                 }
                 return CheeseMineTracker.bestFacilityLocation;
+            } else {
+                return null;
             }
         }
 
@@ -486,7 +494,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
             return CheeseMineTracker.currentMine;
         }*/
         // No target, return explore target
-        //return null;
-        return Explore.getExploreTarget();
+        return null;
+        //return Explore.getExploreTarget();
     }
 }

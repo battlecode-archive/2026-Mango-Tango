@@ -32,6 +32,7 @@ public class CheeseMineTracker extends BaseRobot {
                     needReportMine = true;
                     reportMine = info.getMapLocation();
                     hasNewMine = true;
+                    bestFacilityScore = 99999.0;
                 }
                 visitedMine = true;
             }
@@ -45,13 +46,13 @@ public class CheeseMineTracker extends BaseRobot {
         numCheeseMines = cheeseMines.keys.length() / 3;
 
         worstServedMine = null;
-        int worstServedDist = -1;
-        int facilityScore = 0;
-        int numCountedMines = 0;
+        double worstServedDist = -1;
+        double facilityScore = 0;
+        double denominator = 0;
         int bestDist = 9999;
         int farthestDist = 0;
-        int sumX = 0;
-        int sumY = 0;
+        double sumX = 0;
+        double sumY = 0;
         for (int i = 1; i < cheeseMines.keys.length(); i += 3) {
             MapLocation loc = new MapLocation((int) cheeseMines.keys.charAt(i), (int) cheeseMines.keys.charAt(i + 1));
             int dist = rc.getLocation().distanceSquaredTo(loc);
@@ -69,30 +70,30 @@ public class CheeseMineTracker extends BaseRobot {
             // This solves the facility location problem
             if (rc.getType() == UnitType.RAT_KING) {
                 // How well this mine is already served
-                int servedDist = 9999;
+                double servedDist = 999;
                 
                 if(isKingAlive0 && King.ratkingID != 0) {
-                    int d = kingLoc0.distanceSquaredTo(loc);
+                    double d = Math.sqrt(kingLoc0.distanceSquaredTo(loc));
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive1 && King.ratkingID != 1) {
-                    int d = kingLoc1.distanceSquaredTo(loc);
+                    double d = Math.sqrt(kingLoc1.distanceSquaredTo(loc));
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive2 && King.ratkingID != 2) {
-                    int d = kingLoc2.distanceSquaredTo(loc);
+                    double d = Math.sqrt(kingLoc2.distanceSquaredTo(loc));
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive3 && King.ratkingID != 3) {
-                    int d = kingLoc3.distanceSquaredTo(loc);
+                    double d = Math.sqrt(kingLoc3.distanceSquaredTo(loc));
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive4 && King.ratkingID != 4) {
-                    int d = kingLoc4.distanceSquaredTo(loc);
+                    double d = Math.sqrt(kingLoc4.distanceSquaredTo(loc));
                     if (d < servedDist) servedDist = d;
                 }
                 
@@ -103,11 +104,13 @@ public class CheeseMineTracker extends BaseRobot {
                     worstServedMine = loc;
                 }
 
-                // Weighted centroid of mines
-                if(numAliveKings <= 1 || (numAliveKings > 1 && servedDist > Constants.SERVICE_RADIUS_SQ)) {
-                    int weight = Math.max(1, servedDist);  
+                // Weighted centroid of mines which are not served
+                if(servedDist > Constants.SERVICE_RADIUS_SQ) {
+                    if (rc.getType() == UnitType.RAT_KING) rc.setIndicatorDot(loc, 0, 150, 255);
+                    double weight = Math.max(1, servedDist);  
+                    //int weight = 1;
                     facilityScore += Math.min(dist, servedDist);      // sum of distances
-                    numCountedMines += weight;
+                    denominator += weight;
                     sumX += loc.x * weight;
                     sumY += loc.y * weight;
                 }
@@ -117,9 +120,9 @@ public class CheeseMineTracker extends BaseRobot {
         // Decay score so if for example a cheese mine is served by other kings we may change place
         bestFacilityScore = (int)(bestFacilityScore * 1.05);
 
-        if (numCountedMines > 0 && bestFacilityScore > facilityScore) {
+        if (denominator > 0 && bestFacilityScore > facilityScore) {
             bestFacilityScore = facilityScore;
-            bestFacilityLocation = new MapLocation(sumX / numCountedMines, sumY / numCountedMines);
+            bestFacilityLocation = new MapLocation((int) (sumX / denominator), (int) (sumY / denominator));
         }
 
         

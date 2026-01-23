@@ -51,7 +51,6 @@ public class Baby extends BaseRobot {
             //if(roundNum == 20) rc.resign();
             boolean micro = BabyMicro.tryMicro();
             {{ debug.addBytecodeMeasure('" Micro "') }}
-
             /*for(Direction dir : Direction.allDirections()) {
                 System.out.println(dir.ordinal + dir.toString());
             }
@@ -293,7 +292,8 @@ public class Baby extends BaseRobot {
                 }
 
                 rc.throwRat();
-                {% if not baby %}
+                if(rc.canTurn()) rc.turn(bestDir);
+                {% if not prod %}
                 Debug.addIndicatorString("throw=" + bestScore);
                 {% endif %}
             }

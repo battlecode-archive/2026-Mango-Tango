@@ -17,7 +17,7 @@ public class BabyMicro extends BaseRobot {
     static MicroInfo[] microInfos;
 
     private static boolean shouldMicro() throws GameActionException {
-        if (!(rc.isActionReady() || rc.isMovementReady() || rc.canTurn())) return false;
+        if (!(rc.isActionReady() || rc.isMovementReady() || rc.canTurn()) || rc.isBeingCarried()) return false;
 
         // Cheese strats: if opponents king is stuck we don't dig it out.
         if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(rc.getLocation(), 18)) {
@@ -330,6 +330,7 @@ public class BabyMicro extends BaseRobot {
         if (bestMicro.canReach) {
 
             if (!bestMicro.canRatNap && (!(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady()) || bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20)) {
+                Baby.tryRatNap();
                 Baby.attackEnemyKing();
                 tryAttackEnemy();
                 tryPlaceCatTrap();
@@ -368,6 +369,7 @@ public class BabyMicro extends BaseRobot {
             if(!bestMicro.alreadyFacingDir 
                 && !(bestMicro.needStrafe || (state == STATE_CARRYING && bestMicro.throwAt != null && bestMicro.throwAt != bestMicro.dir) || (dirDelta >= 3 && bestMicro.enemyInOurVision == 0 && enemies.length > 0)) 
                 && rc.canTurn()) {
+                Debug.addIndicatorString("Lookdelta=" + dirDelta);
                 rc.turn(bestMicro.dir);
             } else {
                 //if(!bestMicro.alreadyFacingDir && rc.canTurn()) System.out.println("Strafing!" + bestMicro.needStrafe);

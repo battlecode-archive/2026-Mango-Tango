@@ -81,7 +81,7 @@ public class BaseRobot {
         allies = rc.senseNearbyRobots(-1, team);
         EnemyTracker.update(); // Updates enemies
         CatManager.update();
-        senseableInfos = rc.senseNearbyMapInfos();
+        
 
 
         mostCheeseAlly = null;

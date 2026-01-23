@@ -57,7 +57,6 @@ Debug.addBytecodeMeasure(" Attack ");
 
 Debug.addBytecodeMeasure(" Micro ");
 
-
             /*for(Direction dir : Direction.allDirections()) {
                 System.out.println(dir.ordinal + dir.toString());
             }
@@ -608,6 +607,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 }
 
                 rc.throwRat();
+                if(rc.canTurn()) rc.turn(bestDir);
                 
                 Debug.addIndicatorString("throw=" + bestScore);
                 
