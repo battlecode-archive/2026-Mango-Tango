@@ -97,7 +97,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
             }
 
             if(currentBugPosition == null) resetPathing(target, true);
-            
+
         } else 
         {% endif %}
         {
@@ -120,7 +120,7 @@ public class {{ robotName }}Pathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || ({{ robotName }}Vision.getBFSValue(currentBugPosition) >= {{ infty }})) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + {{ robotName }}Vision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");

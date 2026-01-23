@@ -481,11 +481,13 @@ public class {{ robotName }}Vision extends BaseRobot {
         case {{ x }}:
             switch(dy) {
             {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
-            {% set loc = getLocation(x,y) -%}
+                {% set loc = getLocation(x,y) -%}
+                {%- if (x, y) in visible %}
                 case {{ y }}: 
                     bestDir = {{ loc.dir_var }};
                     val = {{ loc.value_var }};
                     break;
+                {%- endif -%}
             {% endfor %}
             }
             break;
@@ -540,8 +542,10 @@ public class {{ robotName }}Vision extends BaseRobot {
             switch(dy) {
             {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
             {% set loc = getLocation(x,y) -%}
+            {%- if (x, y) in visible %}
                 case {{ y }}: 
                     return {{ loc.value_var }};
+            {%- endif -%}
             {% endfor %}
             }
             break;

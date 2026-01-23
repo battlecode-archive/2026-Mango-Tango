@@ -585,7 +585,7 @@ public class BabyPathing extends BaseRobot {
             }
 
             if(currentBugPosition == null) resetPathing(target, true);
-            
+
         } else 
         
         {
@@ -608,7 +608,7 @@ public class BabyPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + BabyVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -619,7 +619,7 @@ public class BabyPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + BabyVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -630,7 +630,7 @@ public class BabyPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + BabyVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -641,7 +641,7 @@ public class BabyPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + BabyVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -652,7 +652,7 @@ public class BabyPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (BabyVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + BabyVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");

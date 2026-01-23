@@ -41393,371 +41393,323 @@ public class BabyVision extends BaseRobot {
         switch(dx) {
         case -4:
             switch(dy) {
-            case -4: 
-                    bestDir = dir72;
-                    val = value72;
-                    break;
-            case -3: 
-                    bestDir = dir63;
-                    val = value63;
-                    break;
-            case -2: 
+            
+                case -2: 
                     bestDir = dir54;
                     val = value54;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir45;
                     val = value45;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir36;
                     val = value36;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir27;
                     val = value27;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir18;
                     val = value18;
                     break;
-            case 3: 
-                    bestDir = dir9;
-                    val = value9;
-                    break;
-            case 4: 
-                    bestDir = dir0;
-                    val = value0;
-                    break;
-            
             }
             break;
         case -3:
             switch(dy) {
-            case -4: 
-                    bestDir = dir73;
-                    val = value73;
-                    break;
-            case -3: 
+            
+                case -3: 
                     bestDir = dir64;
                     val = value64;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir55;
                     val = value55;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir46;
                     val = value46;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir37;
                     val = value37;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir28;
                     val = value28;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir19;
                     val = value19;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir10;
                     val = value10;
                     break;
-            case 4: 
-                    bestDir = dir1;
-                    val = value1;
-                    break;
-            
             }
             break;
         case -2:
             switch(dy) {
-            case -4: 
+            
+                case -4: 
                     bestDir = dir74;
                     val = value74;
                     break;
-            case -3: 
+                case -3: 
                     bestDir = dir65;
                     val = value65;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir56;
                     val = value56;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir47;
                     val = value47;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir38;
                     val = value38;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir29;
                     val = value29;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir20;
                     val = value20;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir11;
                     val = value11;
                     break;
-            case 4: 
+                case 4: 
                     bestDir = dir2;
                     val = value2;
                     break;
-            
             }
             break;
         case -1:
             switch(dy) {
-            case -4: 
+            
+                case -4: 
                     bestDir = dir75;
                     val = value75;
                     break;
-            case -3: 
+                case -3: 
                     bestDir = dir66;
                     val = value66;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir57;
                     val = value57;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir48;
                     val = value48;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir39;
                     val = value39;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir30;
                     val = value30;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir21;
                     val = value21;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir12;
                     val = value12;
                     break;
-            case 4: 
+                case 4: 
                     bestDir = dir3;
                     val = value3;
                     break;
-            
             }
             break;
         case 0:
             switch(dy) {
-            case -4: 
+            
+                case -4: 
                     bestDir = dir76;
                     val = value76;
                     break;
-            case -3: 
+                case -3: 
                     bestDir = dir67;
                     val = value67;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir58;
                     val = value58;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir49;
                     val = value49;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir40;
                     val = value40;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir31;
                     val = value31;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir22;
                     val = value22;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir13;
                     val = value13;
                     break;
-            case 4: 
+                case 4: 
                     bestDir = dir4;
                     val = value4;
                     break;
-            
             }
             break;
         case 1:
             switch(dy) {
-            case -4: 
+            
+                case -4: 
                     bestDir = dir77;
                     val = value77;
                     break;
-            case -3: 
+                case -3: 
                     bestDir = dir68;
                     val = value68;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir59;
                     val = value59;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir50;
                     val = value50;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir41;
                     val = value41;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir32;
                     val = value32;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir23;
                     val = value23;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir14;
                     val = value14;
                     break;
-            case 4: 
+                case 4: 
                     bestDir = dir5;
                     val = value5;
                     break;
-            
             }
             break;
         case 2:
             switch(dy) {
-            case -4: 
+            
+                case -4: 
                     bestDir = dir78;
                     val = value78;
                     break;
-            case -3: 
+                case -3: 
                     bestDir = dir69;
                     val = value69;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir60;
                     val = value60;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir51;
                     val = value51;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir42;
                     val = value42;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir33;
                     val = value33;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir24;
                     val = value24;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir15;
                     val = value15;
                     break;
-            case 4: 
+                case 4: 
                     bestDir = dir6;
                     val = value6;
                     break;
-            
             }
             break;
         case 3:
             switch(dy) {
-            case -4: 
-                    bestDir = dir79;
-                    val = value79;
-                    break;
-            case -3: 
+            
+                case -3: 
                     bestDir = dir70;
                     val = value70;
                     break;
-            case -2: 
+                case -2: 
                     bestDir = dir61;
                     val = value61;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir52;
                     val = value52;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir43;
                     val = value43;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir34;
                     val = value34;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir25;
                     val = value25;
                     break;
-            case 3: 
+                case 3: 
                     bestDir = dir16;
                     val = value16;
                     break;
-            case 4: 
-                    bestDir = dir7;
-                    val = value7;
-                    break;
-            
             }
             break;
         case 4:
             switch(dy) {
-            case -4: 
-                    bestDir = dir80;
-                    val = value80;
-                    break;
-            case -3: 
-                    bestDir = dir71;
-                    val = value71;
-                    break;
-            case -2: 
+            
+                case -2: 
                     bestDir = dir62;
                     val = value62;
                     break;
-            case -1: 
+                case -1: 
                     bestDir = dir53;
                     val = value53;
                     break;
-            case 0: 
+                case 0: 
                     bestDir = dir44;
                     val = value44;
                     break;
-            case 1: 
+                case 1: 
                     bestDir = dir35;
                     val = value35;
                     break;
-            case 2: 
+                case 2: 
                     bestDir = dir26;
                     val = value26;
                     break;
-            case 3: 
-                    bestDir = dir17;
-                    val = value17;
-                    break;
-            case 4: 
-                    bestDir = dir8;
-                    val = value8;
-                    break;
-            
             }
             break;
         
@@ -43030,209 +42982,185 @@ public class BabyVision extends BaseRobot {
         switch(dx) {
         case -4:
             switch(dy) {
-            case -4: 
-                    return value72;
-            case -3: 
-                    return value63;
-            case -2: 
-                    return value54;
-            case -1: 
-                    return value45;
-            case 0: 
-                    return value36;
-            case 1: 
-                    return value27;
-            case 2: 
-                    return value18;
-            case 3: 
-                    return value9;
-            case 4: 
-                    return value0;
             
+                case -2: 
+                    return value54;
+                case -1: 
+                    return value45;
+                case 0: 
+                    return value36;
+                case 1: 
+                    return value27;
+                case 2: 
+                    return value18;
             }
             break;
         case -3:
             switch(dy) {
-            case -4: 
-                    return value73;
-            case -3: 
-                    return value64;
-            case -2: 
-                    return value55;
-            case -1: 
-                    return value46;
-            case 0: 
-                    return value37;
-            case 1: 
-                    return value28;
-            case 2: 
-                    return value19;
-            case 3: 
-                    return value10;
-            case 4: 
-                    return value1;
             
+                case -3: 
+                    return value64;
+                case -2: 
+                    return value55;
+                case -1: 
+                    return value46;
+                case 0: 
+                    return value37;
+                case 1: 
+                    return value28;
+                case 2: 
+                    return value19;
+                case 3: 
+                    return value10;
             }
             break;
         case -2:
             switch(dy) {
-            case -4: 
-                    return value74;
-            case -3: 
-                    return value65;
-            case -2: 
-                    return value56;
-            case -1: 
-                    return value47;
-            case 0: 
-                    return value38;
-            case 1: 
-                    return value29;
-            case 2: 
-                    return value20;
-            case 3: 
-                    return value11;
-            case 4: 
-                    return value2;
             
+                case -4: 
+                    return value74;
+                case -3: 
+                    return value65;
+                case -2: 
+                    return value56;
+                case -1: 
+                    return value47;
+                case 0: 
+                    return value38;
+                case 1: 
+                    return value29;
+                case 2: 
+                    return value20;
+                case 3: 
+                    return value11;
+                case 4: 
+                    return value2;
             }
             break;
         case -1:
             switch(dy) {
-            case -4: 
-                    return value75;
-            case -3: 
-                    return value66;
-            case -2: 
-                    return value57;
-            case -1: 
-                    return value48;
-            case 0: 
-                    return value39;
-            case 1: 
-                    return value30;
-            case 2: 
-                    return value21;
-            case 3: 
-                    return value12;
-            case 4: 
-                    return value3;
             
+                case -4: 
+                    return value75;
+                case -3: 
+                    return value66;
+                case -2: 
+                    return value57;
+                case -1: 
+                    return value48;
+                case 0: 
+                    return value39;
+                case 1: 
+                    return value30;
+                case 2: 
+                    return value21;
+                case 3: 
+                    return value12;
+                case 4: 
+                    return value3;
             }
             break;
         case 0:
             switch(dy) {
-            case -4: 
-                    return value76;
-            case -3: 
-                    return value67;
-            case -2: 
-                    return value58;
-            case -1: 
-                    return value49;
-            case 0: 
-                    return value40;
-            case 1: 
-                    return value31;
-            case 2: 
-                    return value22;
-            case 3: 
-                    return value13;
-            case 4: 
-                    return value4;
             
+                case -4: 
+                    return value76;
+                case -3: 
+                    return value67;
+                case -2: 
+                    return value58;
+                case -1: 
+                    return value49;
+                case 0: 
+                    return value40;
+                case 1: 
+                    return value31;
+                case 2: 
+                    return value22;
+                case 3: 
+                    return value13;
+                case 4: 
+                    return value4;
             }
             break;
         case 1:
             switch(dy) {
-            case -4: 
-                    return value77;
-            case -3: 
-                    return value68;
-            case -2: 
-                    return value59;
-            case -1: 
-                    return value50;
-            case 0: 
-                    return value41;
-            case 1: 
-                    return value32;
-            case 2: 
-                    return value23;
-            case 3: 
-                    return value14;
-            case 4: 
-                    return value5;
             
+                case -4: 
+                    return value77;
+                case -3: 
+                    return value68;
+                case -2: 
+                    return value59;
+                case -1: 
+                    return value50;
+                case 0: 
+                    return value41;
+                case 1: 
+                    return value32;
+                case 2: 
+                    return value23;
+                case 3: 
+                    return value14;
+                case 4: 
+                    return value5;
             }
             break;
         case 2:
             switch(dy) {
-            case -4: 
-                    return value78;
-            case -3: 
-                    return value69;
-            case -2: 
-                    return value60;
-            case -1: 
-                    return value51;
-            case 0: 
-                    return value42;
-            case 1: 
-                    return value33;
-            case 2: 
-                    return value24;
-            case 3: 
-                    return value15;
-            case 4: 
-                    return value6;
             
+                case -4: 
+                    return value78;
+                case -3: 
+                    return value69;
+                case -2: 
+                    return value60;
+                case -1: 
+                    return value51;
+                case 0: 
+                    return value42;
+                case 1: 
+                    return value33;
+                case 2: 
+                    return value24;
+                case 3: 
+                    return value15;
+                case 4: 
+                    return value6;
             }
             break;
         case 3:
             switch(dy) {
-            case -4: 
-                    return value79;
-            case -3: 
-                    return value70;
-            case -2: 
-                    return value61;
-            case -1: 
-                    return value52;
-            case 0: 
-                    return value43;
-            case 1: 
-                    return value34;
-            case 2: 
-                    return value25;
-            case 3: 
-                    return value16;
-            case 4: 
-                    return value7;
             
+                case -3: 
+                    return value70;
+                case -2: 
+                    return value61;
+                case -1: 
+                    return value52;
+                case 0: 
+                    return value43;
+                case 1: 
+                    return value34;
+                case 2: 
+                    return value25;
+                case 3: 
+                    return value16;
             }
             break;
         case 4:
             switch(dy) {
-            case -4: 
-                    return value80;
-            case -3: 
-                    return value71;
-            case -2: 
-                    return value62;
-            case -1: 
-                    return value53;
-            case 0: 
-                    return value44;
-            case 1: 
-                    return value35;
-            case 2: 
-                    return value26;
-            case 3: 
-                    return value17;
-            case 4: 
-                    return value8;
             
+                case -2: 
+                    return value62;
+                case -1: 
+                    return value53;
+                case 0: 
+                    return value44;
+                case 1: 
+                    return value35;
+                case 2: 
+                    return value26;
             }
             break;
         

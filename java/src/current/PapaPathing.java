@@ -598,7 +598,7 @@ public class PapaPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + PapaVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -609,7 +609,7 @@ public class PapaPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + PapaVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -620,7 +620,7 @@ public class PapaPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + PapaVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -631,7 +631,7 @@ public class PapaPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + PapaVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
@@ -642,7 +642,7 @@ public class PapaPathing extends BaseRobot {
                 if (doneSimulating || currentBugPosition.equals(target) || (PapaVision.getBFSValue(currentBugPosition) >= 1000000)) break bugLoop;
                 if (shouldBug) {
                     bug();
-                    Debug.addIndicatorString("Bug");
+                    Debug.addIndicatorString("Bug" + PapaVision.getBFSValue(currentBugPosition));
                 } else {
                     greedy();
                     Debug.addIndicatorString("Greedy");
