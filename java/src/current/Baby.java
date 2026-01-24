@@ -66,10 +66,9 @@ Debug.addBytecodeMeasure(" Micro ");
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
             if(!micro) {
-                
-                
-                attackEnemyKing();
-                tryAttackEnemy();
+                tryRatNap();
+                tryThrowRat();
+                tryAttack();
                 //tryPlaceRatTrap();
                 pickUpCheese();
                 tryBoostAlly();
@@ -83,13 +82,12 @@ Debug.addBytecodeMeasure(" Micro ");
 
             tryRatNap();
             tryThrowRat();
-            attackEnemyKing();
-            tryAttackEnemy();
+            tryAttack();
             //tryPlaceRatTrap();
             
             //if(roundNum >= 100) rc.resign();
 
-            CatManager.tryAttackKitty();
+
             pickUpCheese();
 
             
@@ -137,6 +135,54 @@ Debug.addBytecodeMeasure(" Attack2 ");
         }
         Comms.readSqueaks();
         computeAllyKingInfo();
+    }
+
+    public static void tryAttack() throws GameActionException {
+        if(!rc.isActionReady()) return;
+
+        Direction dir = rc.getDirection();
+        MapLocation myLoc = rc.getLocation();
+        MapLocation attackLoc = null;
+        int health = 100;
+        if(rc.canAttack(myLoc.add(dir))) {
+            attackLoc = myLoc.add(dir);
+            if(rc.canSenseRobotAtLocation(attackLoc)) {
+                health = rc.senseRobotAtLocation(attackLoc).getHealth();
+            }
+        } else if(rc.canAttack(myLoc.add(dir.rotateLeft()))) {
+            attackLoc = myLoc.add(dir.rotateLeft());
+            if(rc.canSenseRobotAtLocation(attackLoc)) {
+                health = rc.senseRobotAtLocation(attackLoc).getHealth();
+            }
+        } else if(rc.canAttack(myLoc.add(dir.rotateRight()))) {
+            attackLoc = myLoc.add(dir.rotateRight());
+            if(rc.canSenseRobotAtLocation(attackLoc)) {
+                health = rc.senseRobotAtLocation(attackLoc).getHealth();
+            }
+        }
+
+        if(attackLoc == null) return;
+
+        int cheeseSqrt = health - GameConstants.RAT_BITE_DAMAGE;
+        if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt * cheeseSqrt+1 <= Constants.ONE_SHOT_THRESHOLD) {
+            rc.attack(attackLoc, cheeseSqrt * cheeseSqrt+1);
+        } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
+            int healthDiff = health - rc.getHealth();
+            if (healthDiff >= 10) { // Defensive
+                System.out.println("defensive attack");
+                int extraDmg = healthDiff - 10;
+                if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
+                    rc.attack(attackLoc, (extraDmg-1)*(extraDmg-1)+1);
+                } else { // Too expensive to match health
+                    rc.attack(attackLoc); // TODO: perhaps place traps
+                }
+            } else { // Offensive attack
+                System.out.println("offense attack");
+                rc.attack(attackLoc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+            }
+        } else {
+            rc.attack(attackLoc);
+        }
     }
 
     public static void startTurn() throws GameActionException {
@@ -613,50 +659,6 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 
             }
         }
-    }
-
-    public static void attackEnemyKing() throws GameActionException {
-        if(!rc.isActionReady()) return;
-
-        RobotInfo bestEnemy = null;
-        for(RobotInfo enemy : enemies) {
-            if(enemy.getType() != UnitType.RAT_KING) continue;
-            if(rc.getLocation().distanceSquaredTo(Utils.getNearestKingPart(enemy.getLocation())) > 2) continue;
-            if (bestEnemy == null) bestEnemy = enemy;
-            else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
-        }
-
-        if(bestEnemy == null) return;
-        MapLocation loc = bestEnemy.getLocation();
-        if(bestEnemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
-        
-        rc.setIndicatorDot(loc, 255, 255, 0);
-        // TODO: determine how many cheese we should spend on an attack
-        if(rc.canAttack(loc)) rc.attack(loc);
-    }
-
-    public static void tryAttackBabyEnemy() throws GameActionException {
-        if(!rc.isActionReady()) return;
-
-        // Determine best enemy to attack
-        RobotInfo bestEnemy = null;
-        for(RobotInfo enemy : enemies) {
-            if(enemy.getType() == UnitType.BABY_RAT) {
-                if(rc.getLocation().distanceSquaredTo(enemy.getLocation()) > 2) continue;
-                if(bestEnemy == null) bestEnemy = enemy;
-                if(bestEnemy.getType() == UnitType.RAT_KING) continue;
-                else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
-            }
-        }
-
-        if(bestEnemy == null) return;
-        
-        MapLocation loc = bestEnemy.getLocation();
-        if(bestEnemy.getType() == UnitType.RAT_KING) loc = Utils.getNearestKingPart(loc);
-        
-        rc.setIndicatorDot(loc, 255, 255, 0);
-        // TODO: determine how many cheese we should spend on an attack
-        if(rc.canAttack(loc)) rc.attack(loc);
     }
 
     public static void tryBlockCatFromKing() throws GameActionException {

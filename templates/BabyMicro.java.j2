@@ -249,10 +249,8 @@ public class BabyMicro extends BaseRobot {
 
             if (!bestMicro.canRatNap && (!(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady()) || bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20)) {
                 Baby.tryRatNap();
-                Baby.attackEnemyKing();
-                tryAttackEnemy();
+                Baby.tryAttack();
                 tryPlaceCatTrap();
-                CatManager.tryAttackKitty();
                 if (bestMicro.closestBabyHealth >= rc.getHealth()) tryDropTrap();
                 if(!rc.isActionReady()) {
                     if (state == STATE_DEFENSIVE) state = STATE_OFFENSIVE;
@@ -433,6 +431,7 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateCat() {
+            if (!canReach) return;
             cats++;
             if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared, unit.getDirection(), 180, true)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
@@ -442,6 +441,7 @@ public class BabyMicro extends BaseRobot {
 
         {% for type in ['Baby', 'Ghost'] %}
         void updateEnemy{{ type }}() throws GameActionException {
+            if (!canReach) return;
 
             int dist = unitLoc.distanceSquaredTo(loc);
             if (dist >= 18) {
@@ -593,6 +593,7 @@ public class BabyMicro extends BaseRobot {
         }
 
         void updateEnemyKing() throws GameActionException {
+            if (!canReach) return;
             int dist = unitLoc.distanceSquaredTo(loc);
             if (dist <= 8) { // 8 gives adjacent squares
                 canAttackRatKing = true;
@@ -614,9 +615,9 @@ public class BabyMicro extends BaseRobot {
                 case STATE_OFFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
+                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     
-                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
                     if ((canAttack == 1) != (M.canAttack == 1)) return canAttack == 1;
                     if ((canAttack == 1 || canRatNap) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 

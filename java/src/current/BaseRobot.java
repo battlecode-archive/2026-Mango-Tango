@@ -113,54 +113,57 @@ public class BaseRobot {
     public static void tryAttackEnemy() throws GameActionException {
         if(!rc.isActionReady()) return;
 
-        int atkDist = rc.getType().isRatKingType() ? GameConstants.RAT_KING_ATTACK_DISTANCE_SQUARED : GameConstants.ATTACK_DISTANCE_SQUARED;
-        // Determine best enemy to attack
-        RobotInfo bestEnemy = null;
-        for(RobotInfo enemy : rc.senseNearbyRobots(atkDist, opponent)) {
-            //rc.setIndicatorDot(enemy.getLocation(), 255, 0, 255);
-            if(enemy.getType().isRatKingType()) {
-                bestEnemy = enemy;
-            } else if(rc.canAttack(enemy.getLocation())) {
-                if(bestEnemy == null) bestEnemy = enemy;
-                if(bestEnemy.getType() == UnitType.RAT_KING) continue;
-                else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
-            }
-        }
-
-        if(bestEnemy == null) return;
-        
-        if(bestEnemy.getType().isRatKingType()) {
-            MapLocation atkLoc = Utils.getAttackableKingPart(bestEnemy.getLocation());
-            if(atkLoc != null) {
-                rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
-            } else {
-                System.out.println("Could not attack");
-            }
-            return;
-        }
-        MapLocation loc = bestEnemy.getLocation();
-        
-        if(rc.canAttack(loc)) {
-            int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
-            if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt * cheeseSqrt+1 <= Constants.ONE_SHOT_THRESHOLD) {
-                rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
-            } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
-                int healthDiff = bestEnemy.getHealth() - rc.getHealth();
-                if (healthDiff >= 10) { // Defensive
-                    System.out.println("defensive attack");
-                    int extraDmg = healthDiff - 10;
-                    if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
-                        rc.attack(loc, (extraDmg-1)*(extraDmg-1)+1);
-                    } else { // Too expensive to match health
-                        rc.attack(loc); // TODO: perhaps place traps
-                    }
-                } else { // Offensive attack
-                    System.out.println("offense attack");
-                    rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+        if(rc.getType().isRatKingType()) {
+            // Determine best enemy to attack
+            RobotInfo bestEnemy = null;
+            for(RobotInfo enemy : rc.senseNearbyRobots(GameConstants.RAT_KING_ATTACK_DISTANCE_SQUARED, opponent)) {
+                //rc.setIndicatorDot(enemy.getLocation(), 255, 0, 255);
+                if(enemy.getType().isRatKingType()) {
+                    bestEnemy = enemy;
+                } else if(rc.canAttack(enemy.getLocation())) {
+                    if(bestEnemy == null) bestEnemy = enemy;
+                    if(bestEnemy.getType() == UnitType.RAT_KING) continue;
+                    else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
                 }
-            } else {
-                rc.attack(loc);
             }
+
+            if(bestEnemy == null) return;
+            
+            if(bestEnemy.getType().isRatKingType()) {
+                MapLocation atkLoc = Utils.getAttackableKingPart(bestEnemy.getLocation());
+                if(atkLoc != null) {
+                    rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
+                } else {
+                    System.out.println("Could not attack");
+                }
+                return;
+            }
+            MapLocation loc = bestEnemy.getLocation();
+            
+            if(rc.canAttack(loc)) {
+                int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
+                if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt * cheeseSqrt+1 <= Constants.ONE_SHOT_THRESHOLD) {
+                    rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
+                } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
+                    int healthDiff = bestEnemy.getHealth() - rc.getHealth();
+                    if (healthDiff >= 10) { // Defensive
+                        System.out.println("defensive attack");
+                        int extraDmg = healthDiff - 10;
+                        if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
+                            rc.attack(loc, (extraDmg-1)*(extraDmg-1)+1);
+                        } else { // Too expensive to match health
+                            rc.attack(loc); // TODO: perhaps place traps
+                        }
+                    } else { // Offensive attack
+                        System.out.println("offense attack");
+                        rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+                    }
+                } else {
+                    rc.attack(loc);
+                }
+            }
+        } else {
+            
         }
     }
 

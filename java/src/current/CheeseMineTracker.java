@@ -22,10 +22,11 @@ public class CheeseMineTracker extends BaseRobot {
     public static MapLocation bestFacilityLocation = null;
     public static double bestFacilityScore = 99999.0;
     private static int bestCheeseCount = 0;
+    public static int cheeseCount = 0;
 
     public static void update() throws GameActionException {
-        int cheeseCount = 0;
         boolean hasNewMine = false;
+        cheeseCount = 0;
         for(MapInfo info : senseableInfos) {
             if(info.hasCheeseMine()) {
                 if(cheeseMines.add(info.getMapLocation())) {
@@ -73,27 +74,27 @@ public class CheeseMineTracker extends BaseRobot {
                 double servedDist = 999;
                 
                 if(isKingAlive0 && King.ratkingID != 0) {
-                    double d = Math.sqrt(kingLoc0.distanceSquaredTo(loc));
+                    double d = kingLoc0.distanceSquaredTo(loc);
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive1 && King.ratkingID != 1) {
-                    double d = Math.sqrt(kingLoc1.distanceSquaredTo(loc));
+                    double d = kingLoc1.distanceSquaredTo(loc);
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive2 && King.ratkingID != 2) {
-                    double d = Math.sqrt(kingLoc2.distanceSquaredTo(loc));
+                    double d = kingLoc2.distanceSquaredTo(loc);
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive3 && King.ratkingID != 3) {
-                    double d = Math.sqrt(kingLoc3.distanceSquaredTo(loc));
+                    double d = kingLoc3.distanceSquaredTo(loc);
                     if (d < servedDist) servedDist = d;
                 }
                 
                 if(isKingAlive4 && King.ratkingID != 4) {
-                    double d = Math.sqrt(kingLoc4.distanceSquaredTo(loc));
+                    double d = kingLoc4.distanceSquaredTo(loc);
                     if (d < servedDist) servedDist = d;
                 }
                 
@@ -105,7 +106,7 @@ public class CheeseMineTracker extends BaseRobot {
                 }
 
                 // Weighted centroid of mines which are not served
-                if(servedDist > Constants.SERVICE_RADIUS_SQ) {
+                if(servedDist > Constants.SERVICE_RADIUS_SQ && !(bestFacilityLocation != null && servedDist == 999 && dist >= 200)) { // Not served
                     if (rc.getType() == UnitType.RAT_KING) rc.setIndicatorDot(loc, 0, 150, 255);
                     double weight = Math.max(1, servedDist);  
                     //int weight = 1;
