@@ -306,9 +306,9 @@ Debug.addBytecodeMeasure("EnemyTracker");
         }
         
         if ((Globals.spendableCheese >= 4*Globals.ratBuildCost && Globals.maxNumBabyRats <= 4) 
-        || (Globals.spendableCheese >= 500 && Globals.maxNumBabyRats <= 8) 
-        || (Globals.spendableCheese >= 1000 && Globals.maxNumBabyRats <= 12)
-        || (Globals.spendableCheese >= 1500 && Globals.maxNumBabyRats <= 16)
+        || (Globals.spendableCheese >= 200 && Globals.maxNumBabyRats <= 8) 
+        || (Globals.spendableCheese >= 500 && Globals.maxNumBabyRats <= 12)
+        || (Globals.spendableCheese >= 1000 && Globals.maxNumBabyRats <= 16)
         || (Globals.spendableCheese >= 2000)
         || CheeseMineTracker.cheeseCount >= Globals.ratBuildCost) {
             spawn();
