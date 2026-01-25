@@ -1355,7 +1355,7 @@ public class PapaVision extends BaseRobot {
     
 
     /*
-        
+        public static char[] vals = Constants.STRING_LEN_4200.toCharArray();
     */
     public static void updateVision() throws GameActionException {
         // Update robot location

@@ -617,10 +617,7 @@ public class BabyMicro extends BaseRobot {
                     
                     if (canRatNap != M.canRatNap) return canRatNap ? true : false;
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
-                    
-                    if (closestBabyDist == 2 && closestBabyDist != 2) return true;
-                    if (closestBabyDist != 2 && closestBabyDist == 2) return false;
-                    
+
                     if ((canAttack == 1) != (M.canAttack == 1)) return canAttack == 1;
                     if ((canAttack == 1 || canRatNap) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
