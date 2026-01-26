@@ -112,58 +112,52 @@ public class BaseRobot {
 
     public static void tryAttackEnemy() throws GameActionException {
         if(!rc.isActionReady()) return;
+        // Determine best enemy to attack
+        RobotInfo bestEnemy = null;
+        for(RobotInfo enemy : rc.senseNearbyRobots(GameConstants.RAT_KING_ATTACK_DISTANCE_SQUARED, opponent)) {
+            //rc.setIndicatorDot(enemy.getLocation(), 255, 0, 255);
+            if(enemy.getType().isRatKingType()) {
+                bestEnemy = enemy;
+            } else if(rc.canAttack(enemy.getLocation())) {
+                if(bestEnemy == null) bestEnemy = enemy;
+                if(bestEnemy.getType() == UnitType.RAT_KING) continue;
+                else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
+            }
+        }
 
-        if(rc.getType().isRatKingType()) {
-            // Determine best enemy to attack
-            RobotInfo bestEnemy = null;
-            for(RobotInfo enemy : rc.senseNearbyRobots(GameConstants.RAT_KING_ATTACK_DISTANCE_SQUARED, opponent)) {
-                //rc.setIndicatorDot(enemy.getLocation(), 255, 0, 255);
-                if(enemy.getType().isRatKingType()) {
-                    bestEnemy = enemy;
-                } else if(rc.canAttack(enemy.getLocation())) {
-                    if(bestEnemy == null) bestEnemy = enemy;
-                    if(bestEnemy.getType() == UnitType.RAT_KING) continue;
-                    else if(enemy.getHealth() < bestEnemy.getHealth()) bestEnemy = enemy;
-                }
+        if(bestEnemy == null) return;
+        
+        if(bestEnemy.getType().isRatKingType()) {
+            MapLocation atkLoc = Utils.getAttackableKingPart(bestEnemy.getLocation());
+            if(atkLoc != null) {
+                rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
+            } else {
+                System.out.println("Could not attack");
             }
+            return;
+        }
 
-            if(bestEnemy == null) return;
-            
-            if(bestEnemy.getType().isRatKingType()) {
-                MapLocation atkLoc = Utils.getAttackableKingPart(bestEnemy.getLocation());
-                if(atkLoc != null) {
-                    rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
-                } else {
-                    System.out.println("Could not attack");
+        MapLocation loc = bestEnemy.getLocation();
+        
+        if(rc.canAttack(loc)) {
+            int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
+            if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt * cheeseSqrt+1 <= Constants.ONE_SHOT_THRESHOLD) {
+                rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
+                System.out.println("One shot!!!!!!!");
+            } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
+                int healthDiff = bestEnemy.getHealth() - rc.getHealth();
+                if (healthDiff >= 10) { // Defensive
+                    System.out.println("defensive attack");
+                    int extraDmg = healthDiff - 10;
+                    rc.attack(loc, (extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY ? (extraDmg-1)*(extraDmg-1)+1 : 0);
+                } else { // Offensive attack
+                    System.out.println("offense attack");
+                    rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
                 }
-                return;
+            } else {
+                System.out.println("Cheap attack");
+                rc.attack(loc);
             }
-            MapLocation loc = bestEnemy.getLocation();
-            
-            if(rc.canAttack(loc)) {
-                int cheeseSqrt = bestEnemy.getHealth() - GameConstants.RAT_BITE_DAMAGE;
-                if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt * cheeseSqrt+1 <= Constants.ONE_SHOT_THRESHOLD) {
-                    rc.attack(loc, cheeseSqrt * cheeseSqrt+1);
-                } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
-                    int healthDiff = bestEnemy.getHealth() - rc.getHealth();
-                    if (healthDiff >= 10) { // Defensive
-                        System.out.println("defensive attack");
-                        int extraDmg = healthDiff - 10;
-                        if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
-                            rc.attack(loc, (extraDmg-1)*(extraDmg-1)+1);
-                        } else { // Too expensive to match health
-                            rc.attack(loc); // TODO: perhaps place traps
-                        }
-                    } else { // Offensive attack
-                        System.out.println("offense attack");
-                        rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
-                    }
-                } else {
-                    rc.attack(loc);
-                }
-            }
-        } else {
-            
         }
     }
 
@@ -262,7 +256,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc0;
                     bestDist = dist;
                 }
-                rc.setIndicatorLine(myloc, kingLoc0, 0, 0, 0);
+                //rc.setIndicatorLine(myloc, kingLoc0, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(0, 0); // Mark as dead
@@ -286,7 +280,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc1;
                     bestDist = dist;
                 }
-                rc.setIndicatorLine(myloc, kingLoc1, 0, 0, 0);
+                //rc.setIndicatorLine(myloc, kingLoc1, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(1, 0); // Mark as dead
@@ -310,7 +304,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc2;
                     bestDist = dist;
                 }
-                rc.setIndicatorLine(myloc, kingLoc2, 0, 0, 0);
+                //rc.setIndicatorLine(myloc, kingLoc2, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(2, 0); // Mark as dead
@@ -334,7 +328,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc3;
                     bestDist = dist;
                 }
-                rc.setIndicatorLine(myloc, kingLoc3, 0, 0, 0);
+                //rc.setIndicatorLine(myloc, kingLoc3, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(3, 0); // Mark as dead
@@ -358,7 +352,7 @@ public class BaseRobot {
                     nearestRatKing = kingLoc4;
                     bestDist = dist;
                 }
-                rc.setIndicatorLine(myloc, kingLoc4, 0, 0, 0);
+                //rc.setIndicatorLine(myloc, kingLoc4, 0, 0, 0);
             }
         } else if(heart != 0) {
             if(rc.getType() == UnitType.RAT_KING) Comms.writeRatkingHeartbeat(4, 0); // Mark as dead

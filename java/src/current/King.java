@@ -70,7 +70,7 @@ Debug.addBytecodeMeasure("Micro");
 Debug.addBytecodeMeasure("BFS");
 
                 
-                PapaVision.printDirt();  
+                //PapaVision.printDirt();  
                 MapLocation target = getTarget();
                 if(target != null) PapaPathing.pathTo(target);
             }

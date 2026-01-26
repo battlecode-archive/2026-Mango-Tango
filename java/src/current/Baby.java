@@ -77,13 +77,14 @@ Debug.addBytecodeMeasure(" Micro ");
                 if(newTarget != null) BabyPathing.pathTo(newTarget);
             }
 
+            tryRatNap();
+            tryThrowRat();
+
             EnemyTracker.update(); // Scan for any new enemies after making a move
             BabyMicro.tryDropTrap();
 
-            tryRatNap();
-            tryThrowRat();
             tryAttack();
-            //tryPlaceRatTrap();
+            tryPlaceRatTrap();
             
             //if(roundNum >= 100) rc.resign();
 

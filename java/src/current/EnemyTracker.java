@@ -22,16 +22,16 @@ public class EnemyTracker extends BaseRobot {
         MapLocation myLoc = rc.getLocation();
 
         boolean shouldUpdateKings = false;
-        //nearestEnemyKing = null;
+        nearestEnemyKing = null;
         // Remove any visible and find the nearest
         
         int bestDist = 9999;
         for(MapLocation loc : enemyKingLocations) {
-            if(rc.canSenseLocation(loc)) { // We might lose track of enemyking here if it walked one step
+            int d = myLoc.distanceSquaredTo(loc);
+            if(rc.canSenseLocation(loc) && d <= 2) { // Forget if we are adjacent to the senseable loc
                 enemyKings.remove(loc);
                 shouldUpdateKings = true;
             }
-            int d = myLoc.distanceSquaredTo(loc);
             if(d > 0 && d < bestDist) {
                 nearestEnemyKing = loc;
                 nearestEnemyKingPart = Utils.getNearestKingPart(nearestEnemyKing);

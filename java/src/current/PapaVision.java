@@ -4,15 +4,6 @@ import battlecode.common.*;
 public class PapaVision extends BaseRobot {
 
     
-    public static final char SEEN_BIT = 1;
-    public static final char WALL_BIT = 1 << 1;
-
-    //  0 = unseen
-    //  1 = no wall
-    //  2 = wall
-    public static char[] map = Constants.STRING_LEN_4200.toCharArray();
-
-    
     
 
     // Local vision, dirtCount counts the number of dirt in a 3x3 grid, and 9999 if there is a wall
@@ -1201,179 +1192,20 @@ public class PapaVision extends BaseRobot {
     static int dirtCount168;
     
 
-    // Local bitmaps, each bitmap stores a horizontal segment
 
-    
-    public static final long localSeen0 = 0b00000100000;
-    public static final long localSeen1 = 0b00111111100;
-    public static final long localSeen2 = 0b01111111110;
-    public static final long localSeen3 = 0b01111111110;
-    public static final long localSeen4 = 0b01111111110;
-    public static final long localSeen5 = 0b11111111111;
-    public static final long localSeen6 = 0b01111111110;
-    public static final long localSeen7 = 0b01111111110;
-    public static final long localSeen8 = 0b01111111110;
-    public static final long localSeen9 = 0b00111111100;
-    public static final long localSeen10 = 0b00000100000;
-    
+    public static final char SEEN_BIT = 1;
+    public static final char WALL_BIT = 1 << 1;
 
-    public static long localWall0 = 0;
-    public static long localWall1 = 0;
-    public static long localWall2 = 0;
-    public static long localWall3 = 0;
-    public static long localWall4 = 0;
-    public static long localWall5 = 0;
-    public static long localWall6 = 0;
-    public static long localWall7 = 0;
-    public static long localWall8 = 0;
-    public static long localWall9 = 0;
-    public static long localWall10 = 0;
+    // String allocation is 1 byte
+    // 0 if unseen
+    // 1 no wall
+    // 2 wall
+    public static char[] vals = Constants.STRING_LEN_4200.toCharArray();
     
-
-    // Global vision
-    // Each long represents a horizontal segment
-    public static long seen0 = 0;
-    public static long wall0 = 0;
-    public static long seen1 = 0;
-    public static long wall1 = 0;
-    public static long seen2 = 0;
-    public static long wall2 = 0;
-    public static long seen3 = 0;
-    public static long wall3 = 0;
-    public static long seen4 = 0;
-    public static long wall4 = 0;
-    public static long seen5 = 0;
-    public static long wall5 = 0;
-    public static long seen6 = 0;
-    public static long wall6 = 0;
-    public static long seen7 = 0;
-    public static long wall7 = 0;
-    public static long seen8 = 0;
-    public static long wall8 = 0;
-    public static long seen9 = 0;
-    public static long wall9 = 0;
-    public static long seen10 = 0;
-    public static long wall10 = 0;
-    public static long seen11 = 0;
-    public static long wall11 = 0;
-    public static long seen12 = 0;
-    public static long wall12 = 0;
-    public static long seen13 = 0;
-    public static long wall13 = 0;
-    public static long seen14 = 0;
-    public static long wall14 = 0;
-    public static long seen15 = 0;
-    public static long wall15 = 0;
-    public static long seen16 = 0;
-    public static long wall16 = 0;
-    public static long seen17 = 0;
-    public static long wall17 = 0;
-    public static long seen18 = 0;
-    public static long wall18 = 0;
-    public static long seen19 = 0;
-    public static long wall19 = 0;
-    public static long seen20 = 0;
-    public static long wall20 = 0;
-    public static long seen21 = 0;
-    public static long wall21 = 0;
-    public static long seen22 = 0;
-    public static long wall22 = 0;
-    public static long seen23 = 0;
-    public static long wall23 = 0;
-    public static long seen24 = 0;
-    public static long wall24 = 0;
-    public static long seen25 = 0;
-    public static long wall25 = 0;
-    public static long seen26 = 0;
-    public static long wall26 = 0;
-    public static long seen27 = 0;
-    public static long wall27 = 0;
-    public static long seen28 = 0;
-    public static long wall28 = 0;
-    public static long seen29 = 0;
-    public static long wall29 = 0;
-    public static long seen30 = 0;
-    public static long wall30 = 0;
-    public static long seen31 = 0;
-    public static long wall31 = 0;
-    public static long seen32 = 0;
-    public static long wall32 = 0;
-    public static long seen33 = 0;
-    public static long wall33 = 0;
-    public static long seen34 = 0;
-    public static long wall34 = 0;
-    public static long seen35 = 0;
-    public static long wall35 = 0;
-    public static long seen36 = 0;
-    public static long wall36 = 0;
-    public static long seen37 = 0;
-    public static long wall37 = 0;
-    public static long seen38 = 0;
-    public static long wall38 = 0;
-    public static long seen39 = 0;
-    public static long wall39 = 0;
-    public static long seen40 = 0;
-    public static long wall40 = 0;
-    public static long seen41 = 0;
-    public static long wall41 = 0;
-    public static long seen42 = 0;
-    public static long wall42 = 0;
-    public static long seen43 = 0;
-    public static long wall43 = 0;
-    public static long seen44 = 0;
-    public static long wall44 = 0;
-    public static long seen45 = 0;
-    public static long wall45 = 0;
-    public static long seen46 = 0;
-    public static long wall46 = 0;
-    public static long seen47 = 0;
-    public static long wall47 = 0;
-    public static long seen48 = 0;
-    public static long wall48 = 0;
-    public static long seen49 = 0;
-    public static long wall49 = 0;
-    public static long seen50 = 0;
-    public static long wall50 = 0;
-    public static long seen51 = 0;
-    public static long wall51 = 0;
-    public static long seen52 = 0;
-    public static long wall52 = 0;
-    public static long seen53 = 0;
-    public static long wall53 = 0;
-    public static long seen54 = 0;
-    public static long wall54 = 0;
-    public static long seen55 = 0;
-    public static long wall55 = 0;
-    public static long seen56 = 0;
-    public static long wall56 = 0;
-    public static long seen57 = 0;
-    public static long wall57 = 0;
-    public static long seen58 = 0;
-    public static long wall58 = 0;
-    public static long seen59 = 0;
-    public static long wall59 = 0;
-    
-
-    /*
-        public static char[] vals = Constants.STRING_LEN_4200.toCharArray();
-    */
     public static void updateVision() throws GameActionException {
         // Update robot location
         loc60 = rc.getLocation();
         map60 = rc.senseMapInfo(loc60);
-        
-        // Reset local vision
-        localWall0 = 0;
-        localWall1 = 0;
-        localWall2 = 0;
-        localWall3 = 0;
-        localWall4 = 0;
-        localWall5 = 0;
-        localWall6 = 0;
-        localWall7 = 0;
-        localWall8 = 0;
-        localWall9 = 0;
-        localWall10 = 0;
 
         // Read local vision
         
@@ -1383,20 +1215,27 @@ public class PapaVision extends BaseRobot {
         //value60 = 0;
         //dir60 = null;
         loc60 = loc60.translate(0, 0);
+
+
+        int locID60 = loc60.x * 64 + loc60.y + 1;
+
         if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
-                localWall5 |= (1 << 5);
+                
                 //isDirt60 = 0;
-            } else if (map60.isDirt()) {
-                
-                passability60 = 1;
-                
             } else {
                 
-                passability60 = 0;
-                
-                
+                if (map60.isDirt()) {
+                    
+                    passability60 = 1;
+                    
+                } else {
+                    
+                    passability60 = 0;
+                    
+                    
+                }
             }
         } else {
             //map60 = null;
@@ -1408,20 +1247,27 @@ public class PapaVision extends BaseRobot {
         //value49 = 0;
         //dir49 = null;
         loc49 = loc60.translate(0, 1);
+
+
+        int locID49 = loc49.x * 64 + loc49.y + 1;
+
         if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
-                localWall4 |= (1 << 5);
+                
                 //isDirt49 = 0;
-            } else if (map49.isDirt()) {
-                
-                passability49 = 1;
-                
             } else {
                 
-                passability49 = 0;
-                
-                
+                if (map49.isDirt()) {
+                    
+                    passability49 = 1;
+                    
+                } else {
+                    
+                    passability49 = 0;
+                    
+                    
+                }
             }
         } else {
             //map49 = null;
@@ -1433,20 +1279,27 @@ public class PapaVision extends BaseRobot {
         //value59 = 0;
         //dir59 = null;
         loc59 = loc60.translate(-1, 0);
+
+
+        int locID59 = loc59.x * 64 + loc59.y + 1;
+
         if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
             if (map59.isWall()) {
                 passability59 = 1000000;
-                localWall5 |= (1 << 6);
+                
                 //isDirt59 = 0;
-            } else if (map59.isDirt()) {
-                
-                passability59 = 1;
-                
             } else {
                 
-                passability59 = 0;
-                
-                
+                if (map59.isDirt()) {
+                    
+                    passability59 = 1;
+                    
+                } else {
+                    
+                    passability59 = 0;
+                    
+                    
+                }
             }
         } else {
             //map59 = null;
@@ -1458,20 +1311,27 @@ public class PapaVision extends BaseRobot {
         //value61 = 0;
         //dir61 = null;
         loc61 = loc60.translate(1, 0);
+
+
+        int locID61 = loc61.x * 64 + loc61.y + 1;
+
         if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
             if (map61.isWall()) {
                 passability61 = 1000000;
-                localWall5 |= (1 << 4);
+                
                 //isDirt61 = 0;
-            } else if (map61.isDirt()) {
-                
-                passability61 = 1;
-                
             } else {
                 
-                passability61 = 0;
-                
-                
+                if (map61.isDirt()) {
+                    
+                    passability61 = 1;
+                    
+                } else {
+                    
+                    passability61 = 0;
+                    
+                    
+                }
             }
         } else {
             //map61 = null;
@@ -1483,20 +1343,27 @@ public class PapaVision extends BaseRobot {
         //value71 = 0;
         //dir71 = null;
         loc71 = loc60.translate(0, -1);
+
+
+        int locID71 = loc71.x * 64 + loc71.y + 1;
+
         if (rc.onTheMap(loc71)) {map71 = rc.senseMapInfo(loc71);
             if (map71.isWall()) {
                 passability71 = 1000000;
-                localWall6 |= (1 << 5);
+                
                 //isDirt71 = 0;
-            } else if (map71.isDirt()) {
-                
-                passability71 = 1;
-                
             } else {
                 
-                passability71 = 0;
-                
-                
+                if (map71.isDirt()) {
+                    
+                    passability71 = 1;
+                    
+                } else {
+                    
+                    passability71 = 0;
+                    
+                    
+                }
             }
         } else {
             //map71 = null;
@@ -1508,20 +1375,27 @@ public class PapaVision extends BaseRobot {
         //value48 = 0;
         //dir48 = null;
         loc48 = loc60.translate(-1, 1);
+
+
+        int locID48 = loc48.x * 64 + loc48.y + 1;
+
         if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
-                localWall4 |= (1 << 6);
+                
                 //isDirt48 = 0;
-            } else if (map48.isDirt()) {
-                
-                passability48 = 1;
-                
             } else {
                 
-                passability48 = 0;
-                
-                
+                if (map48.isDirt()) {
+                    
+                    passability48 = 1;
+                    
+                } else {
+                    
+                    passability48 = 0;
+                    
+                    
+                }
             }
         } else {
             //map48 = null;
@@ -1533,20 +1407,27 @@ public class PapaVision extends BaseRobot {
         //value50 = 0;
         //dir50 = null;
         loc50 = loc60.translate(1, 1);
+
+
+        int locID50 = loc50.x * 64 + loc50.y + 1;
+
         if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
-                localWall4 |= (1 << 4);
+                
                 //isDirt50 = 0;
-            } else if (map50.isDirt()) {
-                
-                passability50 = 1;
-                
             } else {
                 
-                passability50 = 0;
-                
-                
+                if (map50.isDirt()) {
+                    
+                    passability50 = 1;
+                    
+                } else {
+                    
+                    passability50 = 0;
+                    
+                    
+                }
             }
         } else {
             //map50 = null;
@@ -1558,20 +1439,27 @@ public class PapaVision extends BaseRobot {
         //value70 = 0;
         //dir70 = null;
         loc70 = loc60.translate(-1, -1);
+
+
+        int locID70 = loc70.x * 64 + loc70.y + 1;
+
         if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
-                localWall6 |= (1 << 6);
+                
                 //isDirt70 = 0;
-            } else if (map70.isDirt()) {
-                
-                passability70 = 1;
-                
             } else {
                 
-                passability70 = 0;
-                
-                
+                if (map70.isDirt()) {
+                    
+                    passability70 = 1;
+                    
+                } else {
+                    
+                    passability70 = 0;
+                    
+                    
+                }
             }
         } else {
             //map70 = null;
@@ -1583,20 +1471,27 @@ public class PapaVision extends BaseRobot {
         //value72 = 0;
         //dir72 = null;
         loc72 = loc60.translate(1, -1);
+
+
+        int locID72 = loc72.x * 64 + loc72.y + 1;
+
         if (rc.onTheMap(loc72)) {map72 = rc.senseMapInfo(loc72);
             if (map72.isWall()) {
                 passability72 = 1000000;
-                localWall6 |= (1 << 4);
+                
                 //isDirt72 = 0;
-            } else if (map72.isDirt()) {
-                
-                passability72 = 1;
-                
             } else {
                 
-                passability72 = 0;
-                
-                
+                if (map72.isDirt()) {
+                    
+                    passability72 = 1;
+                    
+                } else {
+                    
+                    passability72 = 0;
+                    
+                    
+                }
             }
         } else {
             //map72 = null;
@@ -1608,20 +1503,27 @@ public class PapaVision extends BaseRobot {
         //value38 = 0;
         //dir38 = null;
         loc38 = loc60.translate(0, 2);
+
+
+        int locID38 = loc38.x * 64 + loc38.y + 1;
+
         if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
-                localWall3 |= (1 << 5);
+                
                 //isDirt38 = 0;
-            } else if (map38.isDirt()) {
-                
-                passability38 = 1;
-                
             } else {
                 
-                passability38 = 0;
-                
-                
+                if (map38.isDirt()) {
+                    
+                    passability38 = 1;
+                    
+                } else {
+                    
+                    passability38 = 0;
+                    
+                    
+                }
             }
         } else {
             //map38 = null;
@@ -1633,20 +1535,27 @@ public class PapaVision extends BaseRobot {
         //value58 = 0;
         //dir58 = null;
         loc58 = loc60.translate(-2, 0);
+
+
+        int locID58 = loc58.x * 64 + loc58.y + 1;
+
         if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
-                localWall5 |= (1 << 7);
+                
                 //isDirt58 = 0;
-            } else if (map58.isDirt()) {
-                
-                passability58 = 1;
-                
             } else {
                 
-                passability58 = 0;
-                
-                
+                if (map58.isDirt()) {
+                    
+                    passability58 = 1;
+                    
+                } else {
+                    
+                    passability58 = 0;
+                    
+                    
+                }
             }
         } else {
             //map58 = null;
@@ -1658,20 +1567,27 @@ public class PapaVision extends BaseRobot {
         //value62 = 0;
         //dir62 = null;
         loc62 = loc60.translate(2, 0);
+
+
+        int locID62 = loc62.x * 64 + loc62.y + 1;
+
         if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
             if (map62.isWall()) {
                 passability62 = 1000000;
-                localWall5 |= (1 << 3);
+                
                 //isDirt62 = 0;
-            } else if (map62.isDirt()) {
-                
-                passability62 = 1;
-                
             } else {
                 
-                passability62 = 0;
-                
-                
+                if (map62.isDirt()) {
+                    
+                    passability62 = 1;
+                    
+                } else {
+                    
+                    passability62 = 0;
+                    
+                    
+                }
             }
         } else {
             //map62 = null;
@@ -1683,20 +1599,27 @@ public class PapaVision extends BaseRobot {
         //value82 = 0;
         //dir82 = null;
         loc82 = loc60.translate(0, -2);
+
+
+        int locID82 = loc82.x * 64 + loc82.y + 1;
+
         if (rc.onTheMap(loc82)) {map82 = rc.senseMapInfo(loc82);
             if (map82.isWall()) {
                 passability82 = 1000000;
-                localWall7 |= (1 << 5);
+                
                 //isDirt82 = 0;
-            } else if (map82.isDirt()) {
-                
-                passability82 = 1;
-                
             } else {
                 
-                passability82 = 0;
-                
-                
+                if (map82.isDirt()) {
+                    
+                    passability82 = 1;
+                    
+                } else {
+                    
+                    passability82 = 0;
+                    
+                    
+                }
             }
         } else {
             //map82 = null;
@@ -1708,20 +1631,27 @@ public class PapaVision extends BaseRobot {
         //value37 = 0;
         //dir37 = null;
         loc37 = loc60.translate(-1, 2);
+
+
+        int locID37 = loc37.x * 64 + loc37.y + 1;
+
         if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
-                localWall3 |= (1 << 6);
+                
                 //isDirt37 = 0;
-            } else if (map37.isDirt()) {
-                
-                passability37 = 1;
-                
             } else {
                 
-                passability37 = 0;
-                
-                
+                if (map37.isDirt()) {
+                    
+                    passability37 = 1;
+                    
+                } else {
+                    
+                    passability37 = 0;
+                    
+                    
+                }
             }
         } else {
             //map37 = null;
@@ -1733,20 +1663,27 @@ public class PapaVision extends BaseRobot {
         //value39 = 0;
         //dir39 = null;
         loc39 = loc60.translate(1, 2);
+
+
+        int locID39 = loc39.x * 64 + loc39.y + 1;
+
         if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
-                localWall3 |= (1 << 4);
+                
                 //isDirt39 = 0;
-            } else if (map39.isDirt()) {
-                
-                passability39 = 1;
-                
             } else {
                 
-                passability39 = 0;
-                
-                
+                if (map39.isDirt()) {
+                    
+                    passability39 = 1;
+                    
+                } else {
+                    
+                    passability39 = 0;
+                    
+                    
+                }
             }
         } else {
             //map39 = null;
@@ -1758,20 +1695,27 @@ public class PapaVision extends BaseRobot {
         //value47 = 0;
         //dir47 = null;
         loc47 = loc60.translate(-2, 1);
+
+
+        int locID47 = loc47.x * 64 + loc47.y + 1;
+
         if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
             if (map47.isWall()) {
                 passability47 = 1000000;
-                localWall4 |= (1 << 7);
+                
                 //isDirt47 = 0;
-            } else if (map47.isDirt()) {
-                
-                passability47 = 1;
-                
             } else {
                 
-                passability47 = 0;
-                
-                
+                if (map47.isDirt()) {
+                    
+                    passability47 = 1;
+                    
+                } else {
+                    
+                    passability47 = 0;
+                    
+                    
+                }
             }
         } else {
             //map47 = null;
@@ -1783,20 +1727,27 @@ public class PapaVision extends BaseRobot {
         //value51 = 0;
         //dir51 = null;
         loc51 = loc60.translate(2, 1);
+
+
+        int locID51 = loc51.x * 64 + loc51.y + 1;
+
         if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
             if (map51.isWall()) {
                 passability51 = 1000000;
-                localWall4 |= (1 << 3);
+                
                 //isDirt51 = 0;
-            } else if (map51.isDirt()) {
-                
-                passability51 = 1;
-                
             } else {
                 
-                passability51 = 0;
-                
-                
+                if (map51.isDirt()) {
+                    
+                    passability51 = 1;
+                    
+                } else {
+                    
+                    passability51 = 0;
+                    
+                    
+                }
             }
         } else {
             //map51 = null;
@@ -1808,20 +1759,27 @@ public class PapaVision extends BaseRobot {
         //value69 = 0;
         //dir69 = null;
         loc69 = loc60.translate(-2, -1);
+
+
+        int locID69 = loc69.x * 64 + loc69.y + 1;
+
         if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
             if (map69.isWall()) {
                 passability69 = 1000000;
-                localWall6 |= (1 << 7);
+                
                 //isDirt69 = 0;
-            } else if (map69.isDirt()) {
-                
-                passability69 = 1;
-                
             } else {
                 
-                passability69 = 0;
-                
-                
+                if (map69.isDirt()) {
+                    
+                    passability69 = 1;
+                    
+                } else {
+                    
+                    passability69 = 0;
+                    
+                    
+                }
             }
         } else {
             //map69 = null;
@@ -1833,20 +1791,27 @@ public class PapaVision extends BaseRobot {
         //value73 = 0;
         //dir73 = null;
         loc73 = loc60.translate(2, -1);
+
+
+        int locID73 = loc73.x * 64 + loc73.y + 1;
+
         if (rc.onTheMap(loc73)) {map73 = rc.senseMapInfo(loc73);
             if (map73.isWall()) {
                 passability73 = 1000000;
-                localWall6 |= (1 << 3);
+                
                 //isDirt73 = 0;
-            } else if (map73.isDirt()) {
-                
-                passability73 = 1;
-                
             } else {
                 
-                passability73 = 0;
-                
-                
+                if (map73.isDirt()) {
+                    
+                    passability73 = 1;
+                    
+                } else {
+                    
+                    passability73 = 0;
+                    
+                    
+                }
             }
         } else {
             //map73 = null;
@@ -1858,20 +1823,27 @@ public class PapaVision extends BaseRobot {
         //value81 = 0;
         //dir81 = null;
         loc81 = loc60.translate(-1, -2);
+
+
+        int locID81 = loc81.x * 64 + loc81.y + 1;
+
         if (rc.onTheMap(loc81)) {map81 = rc.senseMapInfo(loc81);
             if (map81.isWall()) {
                 passability81 = 1000000;
-                localWall7 |= (1 << 6);
+                
                 //isDirt81 = 0;
-            } else if (map81.isDirt()) {
-                
-                passability81 = 1;
-                
             } else {
                 
-                passability81 = 0;
-                
-                
+                if (map81.isDirt()) {
+                    
+                    passability81 = 1;
+                    
+                } else {
+                    
+                    passability81 = 0;
+                    
+                    
+                }
             }
         } else {
             //map81 = null;
@@ -1883,20 +1855,27 @@ public class PapaVision extends BaseRobot {
         //value83 = 0;
         //dir83 = null;
         loc83 = loc60.translate(1, -2);
+
+
+        int locID83 = loc83.x * 64 + loc83.y + 1;
+
         if (rc.onTheMap(loc83)) {map83 = rc.senseMapInfo(loc83);
             if (map83.isWall()) {
                 passability83 = 1000000;
-                localWall7 |= (1 << 4);
+                
                 //isDirt83 = 0;
-            } else if (map83.isDirt()) {
-                
-                passability83 = 1;
-                
             } else {
                 
-                passability83 = 0;
-                
-                
+                if (map83.isDirt()) {
+                    
+                    passability83 = 1;
+                    
+                } else {
+                    
+                    passability83 = 0;
+                    
+                    
+                }
             }
         } else {
             //map83 = null;
@@ -1908,20 +1887,27 @@ public class PapaVision extends BaseRobot {
         //value36 = 0;
         //dir36 = null;
         loc36 = loc60.translate(-2, 2);
+
+
+        int locID36 = loc36.x * 64 + loc36.y + 1;
+
         if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
-                localWall3 |= (1 << 7);
+                
                 //isDirt36 = 0;
-            } else if (map36.isDirt()) {
-                
-                passability36 = 1;
-                
             } else {
                 
-                passability36 = 0;
-                
-                
+                if (map36.isDirt()) {
+                    
+                    passability36 = 1;
+                    
+                } else {
+                    
+                    passability36 = 0;
+                    
+                    
+                }
             }
         } else {
             //map36 = null;
@@ -1933,20 +1919,27 @@ public class PapaVision extends BaseRobot {
         //value40 = 0;
         //dir40 = null;
         loc40 = loc60.translate(2, 2);
+
+
+        int locID40 = loc40.x * 64 + loc40.y + 1;
+
         if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
-                localWall3 |= (1 << 3);
+                
                 //isDirt40 = 0;
-            } else if (map40.isDirt()) {
-                
-                passability40 = 1;
-                
             } else {
                 
-                passability40 = 0;
-                
-                
+                if (map40.isDirt()) {
+                    
+                    passability40 = 1;
+                    
+                } else {
+                    
+                    passability40 = 0;
+                    
+                    
+                }
             }
         } else {
             //map40 = null;
@@ -1958,20 +1951,27 @@ public class PapaVision extends BaseRobot {
         //value80 = 0;
         //dir80 = null;
         loc80 = loc60.translate(-2, -2);
+
+
+        int locID80 = loc80.x * 64 + loc80.y + 1;
+
         if (rc.onTheMap(loc80)) {map80 = rc.senseMapInfo(loc80);
             if (map80.isWall()) {
                 passability80 = 1000000;
-                localWall7 |= (1 << 7);
+                
                 //isDirt80 = 0;
-            } else if (map80.isDirt()) {
-                
-                passability80 = 1;
-                
             } else {
                 
-                passability80 = 0;
-                
-                
+                if (map80.isDirt()) {
+                    
+                    passability80 = 1;
+                    
+                } else {
+                    
+                    passability80 = 0;
+                    
+                    
+                }
             }
         } else {
             //map80 = null;
@@ -1983,20 +1983,27 @@ public class PapaVision extends BaseRobot {
         //value84 = 0;
         //dir84 = null;
         loc84 = loc60.translate(2, -2);
+
+
+        int locID84 = loc84.x * 64 + loc84.y + 1;
+
         if (rc.onTheMap(loc84)) {map84 = rc.senseMapInfo(loc84);
             if (map84.isWall()) {
                 passability84 = 1000000;
-                localWall7 |= (1 << 3);
+                
                 //isDirt84 = 0;
-            } else if (map84.isDirt()) {
-                
-                passability84 = 1;
-                
             } else {
                 
-                passability84 = 0;
-                
-                
+                if (map84.isDirt()) {
+                    
+                    passability84 = 1;
+                    
+                } else {
+                    
+                    passability84 = 0;
+                    
+                    
+                }
             }
         } else {
             //map84 = null;
@@ -2008,20 +2015,27 @@ public class PapaVision extends BaseRobot {
         //value27 = 0;
         //dir27 = null;
         loc27 = loc60.translate(0, 3);
+
+
+        int locID27 = loc27.x * 64 + loc27.y + 1;
+
         if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
             if (map27.isWall()) {
                 passability27 = 1000000;
-                localWall2 |= (1 << 5);
+                
                 //isDirt27 = 0;
-            } else if (map27.isDirt()) {
-                
-                passability27 = 1;
-                
             } else {
                 
-                passability27 = 0;
-                
-                
+                if (map27.isDirt()) {
+                    
+                    passability27 = 1;
+                    
+                } else {
+                    
+                    passability27 = 0;
+                    
+                    
+                }
             }
         } else {
             //map27 = null;
@@ -2033,20 +2047,27 @@ public class PapaVision extends BaseRobot {
         //value57 = 0;
         //dir57 = null;
         loc57 = loc60.translate(-3, 0);
+
+
+        int locID57 = loc57.x * 64 + loc57.y + 1;
+
         if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
             if (map57.isWall()) {
                 passability57 = 1000000;
-                localWall5 |= (1 << 8);
+                
                 //isDirt57 = 0;
-            } else if (map57.isDirt()) {
-                
-                passability57 = 1;
-                
             } else {
                 
-                passability57 = 0;
-                
-                
+                if (map57.isDirt()) {
+                    
+                    passability57 = 1;
+                    
+                } else {
+                    
+                    passability57 = 0;
+                    
+                    
+                }
             }
         } else {
             //map57 = null;
@@ -2058,20 +2079,27 @@ public class PapaVision extends BaseRobot {
         //value63 = 0;
         //dir63 = null;
         loc63 = loc60.translate(3, 0);
+
+
+        int locID63 = loc63.x * 64 + loc63.y + 1;
+
         if (rc.onTheMap(loc63)) {map63 = rc.senseMapInfo(loc63);
             if (map63.isWall()) {
                 passability63 = 1000000;
-                localWall5 |= (1 << 2);
+                
                 //isDirt63 = 0;
-            } else if (map63.isDirt()) {
-                
-                passability63 = 1;
-                
             } else {
                 
-                passability63 = 0;
-                
-                
+                if (map63.isDirt()) {
+                    
+                    passability63 = 1;
+                    
+                } else {
+                    
+                    passability63 = 0;
+                    
+                    
+                }
             }
         } else {
             //map63 = null;
@@ -2083,20 +2111,27 @@ public class PapaVision extends BaseRobot {
         //value93 = 0;
         //dir93 = null;
         loc93 = loc60.translate(0, -3);
+
+
+        int locID93 = loc93.x * 64 + loc93.y + 1;
+
         if (rc.onTheMap(loc93)) {map93 = rc.senseMapInfo(loc93);
             if (map93.isWall()) {
                 passability93 = 1000000;
-                localWall8 |= (1 << 5);
+                
                 //isDirt93 = 0;
-            } else if (map93.isDirt()) {
-                
-                passability93 = 1;
-                
             } else {
                 
-                passability93 = 0;
-                
-                
+                if (map93.isDirt()) {
+                    
+                    passability93 = 1;
+                    
+                } else {
+                    
+                    passability93 = 0;
+                    
+                    
+                }
             }
         } else {
             //map93 = null;
@@ -2108,20 +2143,27 @@ public class PapaVision extends BaseRobot {
         //value26 = 0;
         //dir26 = null;
         loc26 = loc60.translate(-1, 3);
+
+
+        int locID26 = loc26.x * 64 + loc26.y + 1;
+
         if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
             if (map26.isWall()) {
                 passability26 = 1000000;
-                localWall2 |= (1 << 6);
+                
                 //isDirt26 = 0;
-            } else if (map26.isDirt()) {
-                
-                passability26 = 1;
-                
             } else {
                 
-                passability26 = 0;
-                
-                
+                if (map26.isDirt()) {
+                    
+                    passability26 = 1;
+                    
+                } else {
+                    
+                    passability26 = 0;
+                    
+                    
+                }
             }
         } else {
             //map26 = null;
@@ -2133,20 +2175,27 @@ public class PapaVision extends BaseRobot {
         //value28 = 0;
         //dir28 = null;
         loc28 = loc60.translate(1, 3);
+
+
+        int locID28 = loc28.x * 64 + loc28.y + 1;
+
         if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
             if (map28.isWall()) {
                 passability28 = 1000000;
-                localWall2 |= (1 << 4);
+                
                 //isDirt28 = 0;
-            } else if (map28.isDirt()) {
-                
-                passability28 = 1;
-                
             } else {
                 
-                passability28 = 0;
-                
-                
+                if (map28.isDirt()) {
+                    
+                    passability28 = 1;
+                    
+                } else {
+                    
+                    passability28 = 0;
+                    
+                    
+                }
             }
         } else {
             //map28 = null;
@@ -2158,20 +2207,27 @@ public class PapaVision extends BaseRobot {
         //value46 = 0;
         //dir46 = null;
         loc46 = loc60.translate(-3, 1);
+
+
+        int locID46 = loc46.x * 64 + loc46.y + 1;
+
         if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
             if (map46.isWall()) {
                 passability46 = 1000000;
-                localWall4 |= (1 << 8);
+                
                 //isDirt46 = 0;
-            } else if (map46.isDirt()) {
-                
-                passability46 = 1;
-                
             } else {
                 
-                passability46 = 0;
-                
-                
+                if (map46.isDirt()) {
+                    
+                    passability46 = 1;
+                    
+                } else {
+                    
+                    passability46 = 0;
+                    
+                    
+                }
             }
         } else {
             //map46 = null;
@@ -2183,20 +2239,27 @@ public class PapaVision extends BaseRobot {
         //value52 = 0;
         //dir52 = null;
         loc52 = loc60.translate(3, 1);
+
+
+        int locID52 = loc52.x * 64 + loc52.y + 1;
+
         if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
             if (map52.isWall()) {
                 passability52 = 1000000;
-                localWall4 |= (1 << 2);
+                
                 //isDirt52 = 0;
-            } else if (map52.isDirt()) {
-                
-                passability52 = 1;
-                
             } else {
                 
-                passability52 = 0;
-                
-                
+                if (map52.isDirt()) {
+                    
+                    passability52 = 1;
+                    
+                } else {
+                    
+                    passability52 = 0;
+                    
+                    
+                }
             }
         } else {
             //map52 = null;
@@ -2208,20 +2271,27 @@ public class PapaVision extends BaseRobot {
         //value68 = 0;
         //dir68 = null;
         loc68 = loc60.translate(-3, -1);
+
+
+        int locID68 = loc68.x * 64 + loc68.y + 1;
+
         if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
             if (map68.isWall()) {
                 passability68 = 1000000;
-                localWall6 |= (1 << 8);
+                
                 //isDirt68 = 0;
-            } else if (map68.isDirt()) {
-                
-                passability68 = 1;
-                
             } else {
                 
-                passability68 = 0;
-                
-                
+                if (map68.isDirt()) {
+                    
+                    passability68 = 1;
+                    
+                } else {
+                    
+                    passability68 = 0;
+                    
+                    
+                }
             }
         } else {
             //map68 = null;
@@ -2233,20 +2303,27 @@ public class PapaVision extends BaseRobot {
         //value74 = 0;
         //dir74 = null;
         loc74 = loc60.translate(3, -1);
+
+
+        int locID74 = loc74.x * 64 + loc74.y + 1;
+
         if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
             if (map74.isWall()) {
                 passability74 = 1000000;
-                localWall6 |= (1 << 2);
+                
                 //isDirt74 = 0;
-            } else if (map74.isDirt()) {
-                
-                passability74 = 1;
-                
             } else {
                 
-                passability74 = 0;
-                
-                
+                if (map74.isDirt()) {
+                    
+                    passability74 = 1;
+                    
+                } else {
+                    
+                    passability74 = 0;
+                    
+                    
+                }
             }
         } else {
             //map74 = null;
@@ -2258,20 +2335,27 @@ public class PapaVision extends BaseRobot {
         //value92 = 0;
         //dir92 = null;
         loc92 = loc60.translate(-1, -3);
+
+
+        int locID92 = loc92.x * 64 + loc92.y + 1;
+
         if (rc.onTheMap(loc92)) {map92 = rc.senseMapInfo(loc92);
             if (map92.isWall()) {
                 passability92 = 1000000;
-                localWall8 |= (1 << 6);
+                
                 //isDirt92 = 0;
-            } else if (map92.isDirt()) {
-                
-                passability92 = 1;
-                
             } else {
                 
-                passability92 = 0;
-                
-                
+                if (map92.isDirt()) {
+                    
+                    passability92 = 1;
+                    
+                } else {
+                    
+                    passability92 = 0;
+                    
+                    
+                }
             }
         } else {
             //map92 = null;
@@ -2283,20 +2367,27 @@ public class PapaVision extends BaseRobot {
         //value94 = 0;
         //dir94 = null;
         loc94 = loc60.translate(1, -3);
+
+
+        int locID94 = loc94.x * 64 + loc94.y + 1;
+
         if (rc.onTheMap(loc94)) {map94 = rc.senseMapInfo(loc94);
             if (map94.isWall()) {
                 passability94 = 1000000;
-                localWall8 |= (1 << 4);
+                
                 //isDirt94 = 0;
-            } else if (map94.isDirt()) {
-                
-                passability94 = 1;
-                
             } else {
                 
-                passability94 = 0;
-                
-                
+                if (map94.isDirt()) {
+                    
+                    passability94 = 1;
+                    
+                } else {
+                    
+                    passability94 = 0;
+                    
+                    
+                }
             }
         } else {
             //map94 = null;
@@ -2308,20 +2399,27 @@ public class PapaVision extends BaseRobot {
         //value25 = 0;
         //dir25 = null;
         loc25 = loc60.translate(-2, 3);
+
+
+        int locID25 = loc25.x * 64 + loc25.y + 1;
+
         if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
             if (map25.isWall()) {
                 passability25 = 1000000;
-                localWall2 |= (1 << 7);
+                
                 //isDirt25 = 0;
-            } else if (map25.isDirt()) {
-                
-                passability25 = 1;
-                
             } else {
                 
-                passability25 = 0;
-                
-                
+                if (map25.isDirt()) {
+                    
+                    passability25 = 1;
+                    
+                } else {
+                    
+                    passability25 = 0;
+                    
+                    
+                }
             }
         } else {
             //map25 = null;
@@ -2333,20 +2431,27 @@ public class PapaVision extends BaseRobot {
         //value29 = 0;
         //dir29 = null;
         loc29 = loc60.translate(2, 3);
+
+
+        int locID29 = loc29.x * 64 + loc29.y + 1;
+
         if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
             if (map29.isWall()) {
                 passability29 = 1000000;
-                localWall2 |= (1 << 3);
+                
                 //isDirt29 = 0;
-            } else if (map29.isDirt()) {
-                
-                passability29 = 1;
-                
             } else {
                 
-                passability29 = 0;
-                
-                
+                if (map29.isDirt()) {
+                    
+                    passability29 = 1;
+                    
+                } else {
+                    
+                    passability29 = 0;
+                    
+                    
+                }
             }
         } else {
             //map29 = null;
@@ -2358,20 +2463,27 @@ public class PapaVision extends BaseRobot {
         //value35 = 0;
         //dir35 = null;
         loc35 = loc60.translate(-3, 2);
+
+
+        int locID35 = loc35.x * 64 + loc35.y + 1;
+
         if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
             if (map35.isWall()) {
                 passability35 = 1000000;
-                localWall3 |= (1 << 8);
+                
                 //isDirt35 = 0;
-            } else if (map35.isDirt()) {
-                
-                passability35 = 1;
-                
             } else {
                 
-                passability35 = 0;
-                
-                
+                if (map35.isDirt()) {
+                    
+                    passability35 = 1;
+                    
+                } else {
+                    
+                    passability35 = 0;
+                    
+                    
+                }
             }
         } else {
             //map35 = null;
@@ -2383,20 +2495,27 @@ public class PapaVision extends BaseRobot {
         //value41 = 0;
         //dir41 = null;
         loc41 = loc60.translate(3, 2);
+
+
+        int locID41 = loc41.x * 64 + loc41.y + 1;
+
         if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
-                localWall3 |= (1 << 2);
+                
                 //isDirt41 = 0;
-            } else if (map41.isDirt()) {
-                
-                passability41 = 1;
-                
             } else {
                 
-                passability41 = 0;
-                
-                
+                if (map41.isDirt()) {
+                    
+                    passability41 = 1;
+                    
+                } else {
+                    
+                    passability41 = 0;
+                    
+                    
+                }
             }
         } else {
             //map41 = null;
@@ -2408,20 +2527,27 @@ public class PapaVision extends BaseRobot {
         //value79 = 0;
         //dir79 = null;
         loc79 = loc60.translate(-3, -2);
+
+
+        int locID79 = loc79.x * 64 + loc79.y + 1;
+
         if (rc.onTheMap(loc79)) {map79 = rc.senseMapInfo(loc79);
             if (map79.isWall()) {
                 passability79 = 1000000;
-                localWall7 |= (1 << 8);
+                
                 //isDirt79 = 0;
-            } else if (map79.isDirt()) {
-                
-                passability79 = 1;
-                
             } else {
                 
-                passability79 = 0;
-                
-                
+                if (map79.isDirt()) {
+                    
+                    passability79 = 1;
+                    
+                } else {
+                    
+                    passability79 = 0;
+                    
+                    
+                }
             }
         } else {
             //map79 = null;
@@ -2433,20 +2559,27 @@ public class PapaVision extends BaseRobot {
         //value85 = 0;
         //dir85 = null;
         loc85 = loc60.translate(3, -2);
+
+
+        int locID85 = loc85.x * 64 + loc85.y + 1;
+
         if (rc.onTheMap(loc85)) {map85 = rc.senseMapInfo(loc85);
             if (map85.isWall()) {
                 passability85 = 1000000;
-                localWall7 |= (1 << 2);
+                
                 //isDirt85 = 0;
-            } else if (map85.isDirt()) {
-                
-                passability85 = 1;
-                
             } else {
                 
-                passability85 = 0;
-                
-                
+                if (map85.isDirt()) {
+                    
+                    passability85 = 1;
+                    
+                } else {
+                    
+                    passability85 = 0;
+                    
+                    
+                }
             }
         } else {
             //map85 = null;
@@ -2458,20 +2591,27 @@ public class PapaVision extends BaseRobot {
         //value91 = 0;
         //dir91 = null;
         loc91 = loc60.translate(-2, -3);
+
+
+        int locID91 = loc91.x * 64 + loc91.y + 1;
+
         if (rc.onTheMap(loc91)) {map91 = rc.senseMapInfo(loc91);
             if (map91.isWall()) {
                 passability91 = 1000000;
-                localWall8 |= (1 << 7);
+                
                 //isDirt91 = 0;
-            } else if (map91.isDirt()) {
-                
-                passability91 = 1;
-                
             } else {
                 
-                passability91 = 0;
-                
-                
+                if (map91.isDirt()) {
+                    
+                    passability91 = 1;
+                    
+                } else {
+                    
+                    passability91 = 0;
+                    
+                    
+                }
             }
         } else {
             //map91 = null;
@@ -2483,20 +2623,27 @@ public class PapaVision extends BaseRobot {
         //value95 = 0;
         //dir95 = null;
         loc95 = loc60.translate(2, -3);
+
+
+        int locID95 = loc95.x * 64 + loc95.y + 1;
+
         if (rc.onTheMap(loc95)) {map95 = rc.senseMapInfo(loc95);
             if (map95.isWall()) {
                 passability95 = 1000000;
-                localWall8 |= (1 << 3);
+                
                 //isDirt95 = 0;
-            } else if (map95.isDirt()) {
-                
-                passability95 = 1;
-                
             } else {
                 
-                passability95 = 0;
-                
-                
+                if (map95.isDirt()) {
+                    
+                    passability95 = 1;
+                    
+                } else {
+                    
+                    passability95 = 0;
+                    
+                    
+                }
             }
         } else {
             //map95 = null;
@@ -2508,20 +2655,27 @@ public class PapaVision extends BaseRobot {
         //value16 = 0;
         //dir16 = null;
         loc16 = loc60.translate(0, 4);
+
+
+        int locID16 = loc16.x * 64 + loc16.y + 1;
+
         if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
-                localWall1 |= (1 << 5);
+                
                 //isDirt16 = 0;
-            } else if (map16.isDirt()) {
-                
-                passability16 = 1;
-                
             } else {
                 
-                passability16 = 0;
-                
-                
+                if (map16.isDirt()) {
+                    
+                    passability16 = 1;
+                    
+                } else {
+                    
+                    passability16 = 0;
+                    
+                    
+                }
             }
         } else {
             //map16 = null;
@@ -2533,20 +2687,27 @@ public class PapaVision extends BaseRobot {
         //value56 = 0;
         //dir56 = null;
         loc56 = loc60.translate(-4, 0);
+
+
+        int locID56 = loc56.x * 64 + loc56.y + 1;
+
         if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
-                localWall5 |= (1 << 9);
+                
                 //isDirt56 = 0;
-            } else if (map56.isDirt()) {
-                
-                passability56 = 1;
-                
             } else {
                 
-                passability56 = 0;
-                
-                
+                if (map56.isDirt()) {
+                    
+                    passability56 = 1;
+                    
+                } else {
+                    
+                    passability56 = 0;
+                    
+                    
+                }
             }
         } else {
             //map56 = null;
@@ -2558,20 +2719,27 @@ public class PapaVision extends BaseRobot {
         //value64 = 0;
         //dir64 = null;
         loc64 = loc60.translate(4, 0);
+
+
+        int locID64 = loc64.x * 64 + loc64.y + 1;
+
         if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
-                localWall5 |= (1 << 1);
+                
                 //isDirt64 = 0;
-            } else if (map64.isDirt()) {
-                
-                passability64 = 1;
-                
             } else {
                 
-                passability64 = 0;
-                
-                
+                if (map64.isDirt()) {
+                    
+                    passability64 = 1;
+                    
+                } else {
+                    
+                    passability64 = 0;
+                    
+                    
+                }
             }
         } else {
             //map64 = null;
@@ -2583,20 +2751,27 @@ public class PapaVision extends BaseRobot {
         //value104 = 0;
         //dir104 = null;
         loc104 = loc60.translate(0, -4);
+
+
+        int locID104 = loc104.x * 64 + loc104.y + 1;
+
         if (rc.onTheMap(loc104)) {map104 = rc.senseMapInfo(loc104);
             if (map104.isWall()) {
                 passability104 = 1000000;
-                localWall9 |= (1 << 5);
+                
                 //isDirt104 = 0;
-            } else if (map104.isDirt()) {
-                
-                passability104 = 1;
-                
             } else {
                 
-                passability104 = 0;
-                
-                
+                if (map104.isDirt()) {
+                    
+                    passability104 = 1;
+                    
+                } else {
+                    
+                    passability104 = 0;
+                    
+                    
+                }
             }
         } else {
             //map104 = null;
@@ -2608,20 +2783,27 @@ public class PapaVision extends BaseRobot {
         //value15 = 0;
         //dir15 = null;
         loc15 = loc60.translate(-1, 4);
+
+
+        int locID15 = loc15.x * 64 + loc15.y + 1;
+
         if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
             if (map15.isWall()) {
                 passability15 = 1000000;
-                localWall1 |= (1 << 6);
+                
                 //isDirt15 = 0;
-            } else if (map15.isDirt()) {
-                
-                passability15 = 1;
-                
             } else {
                 
-                passability15 = 0;
-                
-                
+                if (map15.isDirt()) {
+                    
+                    passability15 = 1;
+                    
+                } else {
+                    
+                    passability15 = 0;
+                    
+                    
+                }
             }
         } else {
             //map15 = null;
@@ -2633,20 +2815,27 @@ public class PapaVision extends BaseRobot {
         //value17 = 0;
         //dir17 = null;
         loc17 = loc60.translate(1, 4);
+
+
+        int locID17 = loc17.x * 64 + loc17.y + 1;
+
         if (rc.onTheMap(loc17)) {map17 = rc.senseMapInfo(loc17);
             if (map17.isWall()) {
                 passability17 = 1000000;
-                localWall1 |= (1 << 4);
+                
                 //isDirt17 = 0;
-            } else if (map17.isDirt()) {
-                
-                passability17 = 1;
-                
             } else {
                 
-                passability17 = 0;
-                
-                
+                if (map17.isDirt()) {
+                    
+                    passability17 = 1;
+                    
+                } else {
+                    
+                    passability17 = 0;
+                    
+                    
+                }
             }
         } else {
             //map17 = null;
@@ -2658,20 +2847,27 @@ public class PapaVision extends BaseRobot {
         //value45 = 0;
         //dir45 = null;
         loc45 = loc60.translate(-4, 1);
+
+
+        int locID45 = loc45.x * 64 + loc45.y + 1;
+
         if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
             if (map45.isWall()) {
                 passability45 = 1000000;
-                localWall4 |= (1 << 9);
+                
                 //isDirt45 = 0;
-            } else if (map45.isDirt()) {
-                
-                passability45 = 1;
-                
             } else {
                 
-                passability45 = 0;
-                
-                
+                if (map45.isDirt()) {
+                    
+                    passability45 = 1;
+                    
+                } else {
+                    
+                    passability45 = 0;
+                    
+                    
+                }
             }
         } else {
             //map45 = null;
@@ -2683,20 +2879,27 @@ public class PapaVision extends BaseRobot {
         //value53 = 0;
         //dir53 = null;
         loc53 = loc60.translate(4, 1);
+
+
+        int locID53 = loc53.x * 64 + loc53.y + 1;
+
         if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
             if (map53.isWall()) {
                 passability53 = 1000000;
-                localWall4 |= (1 << 1);
+                
                 //isDirt53 = 0;
-            } else if (map53.isDirt()) {
-                
-                passability53 = 1;
-                
             } else {
                 
-                passability53 = 0;
-                
-                
+                if (map53.isDirt()) {
+                    
+                    passability53 = 1;
+                    
+                } else {
+                    
+                    passability53 = 0;
+                    
+                    
+                }
             }
         } else {
             //map53 = null;
@@ -2708,20 +2911,27 @@ public class PapaVision extends BaseRobot {
         //value67 = 0;
         //dir67 = null;
         loc67 = loc60.translate(-4, -1);
+
+
+        int locID67 = loc67.x * 64 + loc67.y + 1;
+
         if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
-                localWall6 |= (1 << 9);
+                
                 //isDirt67 = 0;
-            } else if (map67.isDirt()) {
-                
-                passability67 = 1;
-                
             } else {
                 
-                passability67 = 0;
-                
-                
+                if (map67.isDirt()) {
+                    
+                    passability67 = 1;
+                    
+                } else {
+                    
+                    passability67 = 0;
+                    
+                    
+                }
             }
         } else {
             //map67 = null;
@@ -2733,20 +2943,27 @@ public class PapaVision extends BaseRobot {
         //value75 = 0;
         //dir75 = null;
         loc75 = loc60.translate(4, -1);
+
+
+        int locID75 = loc75.x * 64 + loc75.y + 1;
+
         if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
             if (map75.isWall()) {
                 passability75 = 1000000;
-                localWall6 |= (1 << 1);
+                
                 //isDirt75 = 0;
-            } else if (map75.isDirt()) {
-                
-                passability75 = 1;
-                
             } else {
                 
-                passability75 = 0;
-                
-                
+                if (map75.isDirt()) {
+                    
+                    passability75 = 1;
+                    
+                } else {
+                    
+                    passability75 = 0;
+                    
+                    
+                }
             }
         } else {
             //map75 = null;
@@ -2758,20 +2975,27 @@ public class PapaVision extends BaseRobot {
         //value103 = 0;
         //dir103 = null;
         loc103 = loc60.translate(-1, -4);
+
+
+        int locID103 = loc103.x * 64 + loc103.y + 1;
+
         if (rc.onTheMap(loc103)) {map103 = rc.senseMapInfo(loc103);
             if (map103.isWall()) {
                 passability103 = 1000000;
-                localWall9 |= (1 << 6);
+                
                 //isDirt103 = 0;
-            } else if (map103.isDirt()) {
-                
-                passability103 = 1;
-                
             } else {
                 
-                passability103 = 0;
-                
-                
+                if (map103.isDirt()) {
+                    
+                    passability103 = 1;
+                    
+                } else {
+                    
+                    passability103 = 0;
+                    
+                    
+                }
             }
         } else {
             //map103 = null;
@@ -2783,20 +3007,27 @@ public class PapaVision extends BaseRobot {
         //value105 = 0;
         //dir105 = null;
         loc105 = loc60.translate(1, -4);
+
+
+        int locID105 = loc105.x * 64 + loc105.y + 1;
+
         if (rc.onTheMap(loc105)) {map105 = rc.senseMapInfo(loc105);
             if (map105.isWall()) {
                 passability105 = 1000000;
-                localWall9 |= (1 << 4);
+                
                 //isDirt105 = 0;
-            } else if (map105.isDirt()) {
-                
-                passability105 = 1;
-                
             } else {
                 
-                passability105 = 0;
-                
-                
+                if (map105.isDirt()) {
+                    
+                    passability105 = 1;
+                    
+                } else {
+                    
+                    passability105 = 0;
+                    
+                    
+                }
             }
         } else {
             //map105 = null;
@@ -2808,20 +3039,27 @@ public class PapaVision extends BaseRobot {
         //value24 = 0;
         //dir24 = null;
         loc24 = loc60.translate(-3, 3);
+
+
+        int locID24 = loc24.x * 64 + loc24.y + 1;
+
         if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
-                localWall2 |= (1 << 8);
+                
                 //isDirt24 = 0;
-            } else if (map24.isDirt()) {
-                
-                passability24 = 1;
-                
             } else {
                 
-                passability24 = 0;
-                
-                
+                if (map24.isDirt()) {
+                    
+                    passability24 = 1;
+                    
+                } else {
+                    
+                    passability24 = 0;
+                    
+                    
+                }
             }
         } else {
             //map24 = null;
@@ -2833,20 +3071,27 @@ public class PapaVision extends BaseRobot {
         //value30 = 0;
         //dir30 = null;
         loc30 = loc60.translate(3, 3);
+
+
+        int locID30 = loc30.x * 64 + loc30.y + 1;
+
         if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
-                localWall2 |= (1 << 2);
+                
                 //isDirt30 = 0;
-            } else if (map30.isDirt()) {
-                
-                passability30 = 1;
-                
             } else {
                 
-                passability30 = 0;
-                
-                
+                if (map30.isDirt()) {
+                    
+                    passability30 = 1;
+                    
+                } else {
+                    
+                    passability30 = 0;
+                    
+                    
+                }
             }
         } else {
             //map30 = null;
@@ -2858,20 +3103,27 @@ public class PapaVision extends BaseRobot {
         //value90 = 0;
         //dir90 = null;
         loc90 = loc60.translate(-3, -3);
+
+
+        int locID90 = loc90.x * 64 + loc90.y + 1;
+
         if (rc.onTheMap(loc90)) {map90 = rc.senseMapInfo(loc90);
             if (map90.isWall()) {
                 passability90 = 1000000;
-                localWall8 |= (1 << 8);
+                
                 //isDirt90 = 0;
-            } else if (map90.isDirt()) {
-                
-                passability90 = 1;
-                
             } else {
                 
-                passability90 = 0;
-                
-                
+                if (map90.isDirt()) {
+                    
+                    passability90 = 1;
+                    
+                } else {
+                    
+                    passability90 = 0;
+                    
+                    
+                }
             }
         } else {
             //map90 = null;
@@ -2883,20 +3135,27 @@ public class PapaVision extends BaseRobot {
         //value96 = 0;
         //dir96 = null;
         loc96 = loc60.translate(3, -3);
+
+
+        int locID96 = loc96.x * 64 + loc96.y + 1;
+
         if (rc.onTheMap(loc96)) {map96 = rc.senseMapInfo(loc96);
             if (map96.isWall()) {
                 passability96 = 1000000;
-                localWall8 |= (1 << 2);
+                
                 //isDirt96 = 0;
-            } else if (map96.isDirt()) {
-                
-                passability96 = 1;
-                
             } else {
                 
-                passability96 = 0;
-                
-                
+                if (map96.isDirt()) {
+                    
+                    passability96 = 1;
+                    
+                } else {
+                    
+                    passability96 = 0;
+                    
+                    
+                }
             }
         } else {
             //map96 = null;
@@ -2908,20 +3167,27 @@ public class PapaVision extends BaseRobot {
         //value14 = 0;
         //dir14 = null;
         loc14 = loc60.translate(-2, 4);
+
+
+        int locID14 = loc14.x * 64 + loc14.y + 1;
+
         if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
             if (map14.isWall()) {
                 passability14 = 1000000;
-                localWall1 |= (1 << 7);
+                
                 //isDirt14 = 0;
-            } else if (map14.isDirt()) {
-                
-                passability14 = 1;
-                
             } else {
                 
-                passability14 = 0;
-                
-                
+                if (map14.isDirt()) {
+                    
+                    passability14 = 1;
+                    
+                } else {
+                    
+                    passability14 = 0;
+                    
+                    
+                }
             }
         } else {
             //map14 = null;
@@ -2933,20 +3199,27 @@ public class PapaVision extends BaseRobot {
         //value18 = 0;
         //dir18 = null;
         loc18 = loc60.translate(2, 4);
+
+
+        int locID18 = loc18.x * 64 + loc18.y + 1;
+
         if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
             if (map18.isWall()) {
                 passability18 = 1000000;
-                localWall1 |= (1 << 3);
+                
                 //isDirt18 = 0;
-            } else if (map18.isDirt()) {
-                
-                passability18 = 1;
-                
             } else {
                 
-                passability18 = 0;
-                
-                
+                if (map18.isDirt()) {
+                    
+                    passability18 = 1;
+                    
+                } else {
+                    
+                    passability18 = 0;
+                    
+                    
+                }
             }
         } else {
             //map18 = null;
@@ -2958,20 +3231,27 @@ public class PapaVision extends BaseRobot {
         //value34 = 0;
         //dir34 = null;
         loc34 = loc60.translate(-4, 2);
+
+
+        int locID34 = loc34.x * 64 + loc34.y + 1;
+
         if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
             if (map34.isWall()) {
                 passability34 = 1000000;
-                localWall3 |= (1 << 9);
+                
                 //isDirt34 = 0;
-            } else if (map34.isDirt()) {
-                
-                passability34 = 1;
-                
             } else {
                 
-                passability34 = 0;
-                
-                
+                if (map34.isDirt()) {
+                    
+                    passability34 = 1;
+                    
+                } else {
+                    
+                    passability34 = 0;
+                    
+                    
+                }
             }
         } else {
             //map34 = null;
@@ -2983,20 +3263,27 @@ public class PapaVision extends BaseRobot {
         //value42 = 0;
         //dir42 = null;
         loc42 = loc60.translate(4, 2);
+
+
+        int locID42 = loc42.x * 64 + loc42.y + 1;
+
         if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
-                localWall3 |= (1 << 1);
+                
                 //isDirt42 = 0;
-            } else if (map42.isDirt()) {
-                
-                passability42 = 1;
-                
             } else {
                 
-                passability42 = 0;
-                
-                
+                if (map42.isDirt()) {
+                    
+                    passability42 = 1;
+                    
+                } else {
+                    
+                    passability42 = 0;
+                    
+                    
+                }
             }
         } else {
             //map42 = null;
@@ -3008,20 +3295,27 @@ public class PapaVision extends BaseRobot {
         //value78 = 0;
         //dir78 = null;
         loc78 = loc60.translate(-4, -2);
+
+
+        int locID78 = loc78.x * 64 + loc78.y + 1;
+
         if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
             if (map78.isWall()) {
                 passability78 = 1000000;
-                localWall7 |= (1 << 9);
+                
                 //isDirt78 = 0;
-            } else if (map78.isDirt()) {
-                
-                passability78 = 1;
-                
             } else {
                 
-                passability78 = 0;
-                
-                
+                if (map78.isDirt()) {
+                    
+                    passability78 = 1;
+                    
+                } else {
+                    
+                    passability78 = 0;
+                    
+                    
+                }
             }
         } else {
             //map78 = null;
@@ -3033,20 +3327,27 @@ public class PapaVision extends BaseRobot {
         //value86 = 0;
         //dir86 = null;
         loc86 = loc60.translate(4, -2);
+
+
+        int locID86 = loc86.x * 64 + loc86.y + 1;
+
         if (rc.onTheMap(loc86)) {map86 = rc.senseMapInfo(loc86);
             if (map86.isWall()) {
                 passability86 = 1000000;
-                localWall7 |= (1 << 1);
+                
                 //isDirt86 = 0;
-            } else if (map86.isDirt()) {
-                
-                passability86 = 1;
-                
             } else {
                 
-                passability86 = 0;
-                
-                
+                if (map86.isDirt()) {
+                    
+                    passability86 = 1;
+                    
+                } else {
+                    
+                    passability86 = 0;
+                    
+                    
+                }
             }
         } else {
             //map86 = null;
@@ -3058,20 +3359,27 @@ public class PapaVision extends BaseRobot {
         //value102 = 0;
         //dir102 = null;
         loc102 = loc60.translate(-2, -4);
+
+
+        int locID102 = loc102.x * 64 + loc102.y + 1;
+
         if (rc.onTheMap(loc102)) {map102 = rc.senseMapInfo(loc102);
             if (map102.isWall()) {
                 passability102 = 1000000;
-                localWall9 |= (1 << 7);
+                
                 //isDirt102 = 0;
-            } else if (map102.isDirt()) {
-                
-                passability102 = 1;
-                
             } else {
                 
-                passability102 = 0;
-                
-                
+                if (map102.isDirt()) {
+                    
+                    passability102 = 1;
+                    
+                } else {
+                    
+                    passability102 = 0;
+                    
+                    
+                }
             }
         } else {
             //map102 = null;
@@ -3083,20 +3391,27 @@ public class PapaVision extends BaseRobot {
         //value106 = 0;
         //dir106 = null;
         loc106 = loc60.translate(2, -4);
+
+
+        int locID106 = loc106.x * 64 + loc106.y + 1;
+
         if (rc.onTheMap(loc106)) {map106 = rc.senseMapInfo(loc106);
             if (map106.isWall()) {
                 passability106 = 1000000;
-                localWall9 |= (1 << 3);
+                
                 //isDirt106 = 0;
-            } else if (map106.isDirt()) {
-                
-                passability106 = 1;
-                
             } else {
                 
-                passability106 = 0;
-                
-                
+                if (map106.isDirt()) {
+                    
+                    passability106 = 1;
+                    
+                } else {
+                    
+                    passability106 = 0;
+                    
+                    
+                }
             }
         } else {
             //map106 = null;
@@ -3108,20 +3423,27 @@ public class PapaVision extends BaseRobot {
         //value5 = 0;
         //dir5 = null;
         loc5 = loc60.translate(0, 5);
+
+
+        int locID5 = loc5.x * 64 + loc5.y + 1;
+
         if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
             if (map5.isWall()) {
                 passability5 = 1000000;
-                localWall0 |= (1 << 5);
+                
                 //isDirt5 = 0;
-            } else if (map5.isDirt()) {
-                
-                passability5 = 1;
-                
             } else {
                 
-                passability5 = 0;
-                
-                
+                if (map5.isDirt()) {
+                    
+                    passability5 = 1;
+                    
+                } else {
+                    
+                    passability5 = 0;
+                    
+                    
+                }
             }
         } else {
             //map5 = null;
@@ -3133,20 +3455,27 @@ public class PapaVision extends BaseRobot {
         //value13 = 0;
         //dir13 = null;
         loc13 = loc60.translate(-3, 4);
+
+
+        int locID13 = loc13.x * 64 + loc13.y + 1;
+
         if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
-                localWall1 |= (1 << 8);
+                
                 //isDirt13 = 0;
-            } else if (map13.isDirt()) {
-                
-                passability13 = 1;
-                
             } else {
                 
-                passability13 = 0;
-                
-                
+                if (map13.isDirt()) {
+                    
+                    passability13 = 1;
+                    
+                } else {
+                    
+                    passability13 = 0;
+                    
+                    
+                }
             }
         } else {
             //map13 = null;
@@ -3158,20 +3487,27 @@ public class PapaVision extends BaseRobot {
         //value19 = 0;
         //dir19 = null;
         loc19 = loc60.translate(3, 4);
+
+
+        int locID19 = loc19.x * 64 + loc19.y + 1;
+
         if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
             if (map19.isWall()) {
                 passability19 = 1000000;
-                localWall1 |= (1 << 2);
+                
                 //isDirt19 = 0;
-            } else if (map19.isDirt()) {
-                
-                passability19 = 1;
-                
             } else {
                 
-                passability19 = 0;
-                
-                
+                if (map19.isDirt()) {
+                    
+                    passability19 = 1;
+                    
+                } else {
+                    
+                    passability19 = 0;
+                    
+                    
+                }
             }
         } else {
             //map19 = null;
@@ -3183,20 +3519,27 @@ public class PapaVision extends BaseRobot {
         //value23 = 0;
         //dir23 = null;
         loc23 = loc60.translate(-4, 3);
+
+
+        int locID23 = loc23.x * 64 + loc23.y + 1;
+
         if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
             if (map23.isWall()) {
                 passability23 = 1000000;
-                localWall2 |= (1 << 9);
+                
                 //isDirt23 = 0;
-            } else if (map23.isDirt()) {
-                
-                passability23 = 1;
-                
             } else {
                 
-                passability23 = 0;
-                
-                
+                if (map23.isDirt()) {
+                    
+                    passability23 = 1;
+                    
+                } else {
+                    
+                    passability23 = 0;
+                    
+                    
+                }
             }
         } else {
             //map23 = null;
@@ -3208,20 +3551,27 @@ public class PapaVision extends BaseRobot {
         //value31 = 0;
         //dir31 = null;
         loc31 = loc60.translate(4, 3);
+
+
+        int locID31 = loc31.x * 64 + loc31.y + 1;
+
         if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
-                localWall2 |= (1 << 1);
+                
                 //isDirt31 = 0;
-            } else if (map31.isDirt()) {
-                
-                passability31 = 1;
-                
             } else {
                 
-                passability31 = 0;
-                
-                
+                if (map31.isDirt()) {
+                    
+                    passability31 = 1;
+                    
+                } else {
+                    
+                    passability31 = 0;
+                    
+                    
+                }
             }
         } else {
             //map31 = null;
@@ -3233,20 +3583,27 @@ public class PapaVision extends BaseRobot {
         //value55 = 0;
         //dir55 = null;
         loc55 = loc60.translate(-5, 0);
+
+
+        int locID55 = loc55.x * 64 + loc55.y + 1;
+
         if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
             if (map55.isWall()) {
                 passability55 = 1000000;
-                localWall5 |= (1 << 10);
+                
                 //isDirt55 = 0;
-            } else if (map55.isDirt()) {
-                
-                passability55 = 1;
-                
             } else {
                 
-                passability55 = 0;
-                
-                
+                if (map55.isDirt()) {
+                    
+                    passability55 = 1;
+                    
+                } else {
+                    
+                    passability55 = 0;
+                    
+                    
+                }
             }
         } else {
             //map55 = null;
@@ -3258,20 +3615,27 @@ public class PapaVision extends BaseRobot {
         //value65 = 0;
         //dir65 = null;
         loc65 = loc60.translate(5, 0);
+
+
+        int locID65 = loc65.x * 64 + loc65.y + 1;
+
         if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
             if (map65.isWall()) {
                 passability65 = 1000000;
-                localWall5 |= (1 << 0);
+                
                 //isDirt65 = 0;
-            } else if (map65.isDirt()) {
-                
-                passability65 = 1;
-                
             } else {
                 
-                passability65 = 0;
-                
-                
+                if (map65.isDirt()) {
+                    
+                    passability65 = 1;
+                    
+                } else {
+                    
+                    passability65 = 0;
+                    
+                    
+                }
             }
         } else {
             //map65 = null;
@@ -3283,20 +3647,27 @@ public class PapaVision extends BaseRobot {
         //value89 = 0;
         //dir89 = null;
         loc89 = loc60.translate(-4, -3);
+
+
+        int locID89 = loc89.x * 64 + loc89.y + 1;
+
         if (rc.onTheMap(loc89)) {map89 = rc.senseMapInfo(loc89);
             if (map89.isWall()) {
                 passability89 = 1000000;
-                localWall8 |= (1 << 9);
+                
                 //isDirt89 = 0;
-            } else if (map89.isDirt()) {
-                
-                passability89 = 1;
-                
             } else {
                 
-                passability89 = 0;
-                
-                
+                if (map89.isDirt()) {
+                    
+                    passability89 = 1;
+                    
+                } else {
+                    
+                    passability89 = 0;
+                    
+                    
+                }
             }
         } else {
             //map89 = null;
@@ -3308,20 +3679,27 @@ public class PapaVision extends BaseRobot {
         //value97 = 0;
         //dir97 = null;
         loc97 = loc60.translate(4, -3);
+
+
+        int locID97 = loc97.x * 64 + loc97.y + 1;
+
         if (rc.onTheMap(loc97)) {map97 = rc.senseMapInfo(loc97);
             if (map97.isWall()) {
                 passability97 = 1000000;
-                localWall8 |= (1 << 1);
+                
                 //isDirt97 = 0;
-            } else if (map97.isDirt()) {
-                
-                passability97 = 1;
-                
             } else {
                 
-                passability97 = 0;
-                
-                
+                if (map97.isDirt()) {
+                    
+                    passability97 = 1;
+                    
+                } else {
+                    
+                    passability97 = 0;
+                    
+                    
+                }
             }
         } else {
             //map97 = null;
@@ -3333,20 +3711,27 @@ public class PapaVision extends BaseRobot {
         //value101 = 0;
         //dir101 = null;
         loc101 = loc60.translate(-3, -4);
+
+
+        int locID101 = loc101.x * 64 + loc101.y + 1;
+
         if (rc.onTheMap(loc101)) {map101 = rc.senseMapInfo(loc101);
             if (map101.isWall()) {
                 passability101 = 1000000;
-                localWall9 |= (1 << 8);
+                
                 //isDirt101 = 0;
-            } else if (map101.isDirt()) {
-                
-                passability101 = 1;
-                
             } else {
                 
-                passability101 = 0;
-                
-                
+                if (map101.isDirt()) {
+                    
+                    passability101 = 1;
+                    
+                } else {
+                    
+                    passability101 = 0;
+                    
+                    
+                }
             }
         } else {
             //map101 = null;
@@ -3358,20 +3743,27 @@ public class PapaVision extends BaseRobot {
         //value107 = 0;
         //dir107 = null;
         loc107 = loc60.translate(3, -4);
+
+
+        int locID107 = loc107.x * 64 + loc107.y + 1;
+
         if (rc.onTheMap(loc107)) {map107 = rc.senseMapInfo(loc107);
             if (map107.isWall()) {
                 passability107 = 1000000;
-                localWall9 |= (1 << 2);
+                
                 //isDirt107 = 0;
-            } else if (map107.isDirt()) {
-                
-                passability107 = 1;
-                
             } else {
                 
-                passability107 = 0;
-                
-                
+                if (map107.isDirt()) {
+                    
+                    passability107 = 1;
+                    
+                } else {
+                    
+                    passability107 = 0;
+                    
+                    
+                }
             }
         } else {
             //map107 = null;
@@ -3383,20 +3775,27 @@ public class PapaVision extends BaseRobot {
         //value115 = 0;
         //dir115 = null;
         loc115 = loc60.translate(0, -5);
+
+
+        int locID115 = loc115.x * 64 + loc115.y + 1;
+
         if (rc.onTheMap(loc115)) {map115 = rc.senseMapInfo(loc115);
             if (map115.isWall()) {
                 passability115 = 1000000;
-                localWall10 |= (1 << 5);
+                
                 //isDirt115 = 0;
-            } else if (map115.isDirt()) {
-                
-                passability115 = 1;
-                
             } else {
                 
-                passability115 = 0;
-                
-                
+                if (map115.isDirt()) {
+                    
+                    passability115 = 1;
+                    
+                } else {
+                    
+                    passability115 = 0;
+                    
+                    
+                }
             }
         } else {
             //map115 = null;
@@ -3405,4151 +3804,17 @@ public class PapaVision extends BaseRobot {
         
             
         
-
-
-        // Update seen, walls
-        int topY = rc.getLocation().y + 5;
-    
-        // Method too large unless we split the switch statement in two
-        if (topY <= 30) {
-            updateGlobalVisionLo(topY);
-        } else {
-            updateGlobalVisionHi(topY);
-        }
     }
 
 
     
-
-    
-    // TODO: Can be optimized for when we are looking NORTH or SOUTH
-    private static void updateGlobalVisionLo(int topY) {
-        int shift = 53 - rc.getLocation().x;
-        if(shift >= 0) { // Splitting outside the loop saves about ~40 bytecode but doubles the length
-            switch(topY) {
-                
-                case 0: 
-                    seen59 |= localSeen0 << shift;
-                    wall59 |= localWall0 << shift;
-                break;
-                
-                case 1: 
-                    seen58 |= localSeen0 << shift;
-                    wall58 |= localWall0 << shift; 
-                    seen59 |= localSeen1 << shift;
-                    wall59 |= localWall1 << shift;
-                break;
-                
-                case 2: 
-                    seen57 |= localSeen0 << shift;
-                    wall57 |= localWall0 << shift; 
-                    seen58 |= localSeen1 << shift;
-                    wall58 |= localWall1 << shift; 
-                    seen59 |= localSeen2 << shift;
-                    wall59 |= localWall2 << shift;
-                break;
-                
-                case 3: 
-                    seen56 |= localSeen0 << shift;
-                    wall56 |= localWall0 << shift; 
-                    seen57 |= localSeen1 << shift;
-                    wall57 |= localWall1 << shift; 
-                    seen58 |= localSeen2 << shift;
-                    wall58 |= localWall2 << shift; 
-                    seen59 |= localSeen3 << shift;
-                    wall59 |= localWall3 << shift;
-                break;
-                
-                case 4: 
-                    seen55 |= localSeen0 << shift;
-                    wall55 |= localWall0 << shift; 
-                    seen56 |= localSeen1 << shift;
-                    wall56 |= localWall1 << shift; 
-                    seen57 |= localSeen2 << shift;
-                    wall57 |= localWall2 << shift; 
-                    seen58 |= localSeen3 << shift;
-                    wall58 |= localWall3 << shift; 
-                    seen59 |= localSeen4 << shift;
-                    wall59 |= localWall4 << shift;
-                break;
-                
-                case 5: 
-                    seen54 |= localSeen0 << shift;
-                    wall54 |= localWall0 << shift; 
-                    seen55 |= localSeen1 << shift;
-                    wall55 |= localWall1 << shift; 
-                    seen56 |= localSeen2 << shift;
-                    wall56 |= localWall2 << shift; 
-                    seen57 |= localSeen3 << shift;
-                    wall57 |= localWall3 << shift; 
-                    seen58 |= localSeen4 << shift;
-                    wall58 |= localWall4 << shift; 
-                    seen59 |= localSeen5 << shift;
-                    wall59 |= localWall5 << shift;
-                break;
-                
-                case 6: 
-                    seen53 |= localSeen0 << shift;
-                    wall53 |= localWall0 << shift; 
-                    seen54 |= localSeen1 << shift;
-                    wall54 |= localWall1 << shift; 
-                    seen55 |= localSeen2 << shift;
-                    wall55 |= localWall2 << shift; 
-                    seen56 |= localSeen3 << shift;
-                    wall56 |= localWall3 << shift; 
-                    seen57 |= localSeen4 << shift;
-                    wall57 |= localWall4 << shift; 
-                    seen58 |= localSeen5 << shift;
-                    wall58 |= localWall5 << shift; 
-                    seen59 |= localSeen6 << shift;
-                    wall59 |= localWall6 << shift;
-                break;
-                
-                case 7: 
-                    seen52 |= localSeen0 << shift;
-                    wall52 |= localWall0 << shift; 
-                    seen53 |= localSeen1 << shift;
-                    wall53 |= localWall1 << shift; 
-                    seen54 |= localSeen2 << shift;
-                    wall54 |= localWall2 << shift; 
-                    seen55 |= localSeen3 << shift;
-                    wall55 |= localWall3 << shift; 
-                    seen56 |= localSeen4 << shift;
-                    wall56 |= localWall4 << shift; 
-                    seen57 |= localSeen5 << shift;
-                    wall57 |= localWall5 << shift; 
-                    seen58 |= localSeen6 << shift;
-                    wall58 |= localWall6 << shift; 
-                    seen59 |= localSeen7 << shift;
-                    wall59 |= localWall7 << shift;
-                break;
-                
-                case 8: 
-                    seen51 |= localSeen0 << shift;
-                    wall51 |= localWall0 << shift; 
-                    seen52 |= localSeen1 << shift;
-                    wall52 |= localWall1 << shift; 
-                    seen53 |= localSeen2 << shift;
-                    wall53 |= localWall2 << shift; 
-                    seen54 |= localSeen3 << shift;
-                    wall54 |= localWall3 << shift; 
-                    seen55 |= localSeen4 << shift;
-                    wall55 |= localWall4 << shift; 
-                    seen56 |= localSeen5 << shift;
-                    wall56 |= localWall5 << shift; 
-                    seen57 |= localSeen6 << shift;
-                    wall57 |= localWall6 << shift; 
-                    seen58 |= localSeen7 << shift;
-                    wall58 |= localWall7 << shift; 
-                    seen59 |= localSeen8 << shift;
-                    wall59 |= localWall8 << shift;
-                break;
-                
-                case 9: 
-                    seen50 |= localSeen0 << shift;
-                    wall50 |= localWall0 << shift; 
-                    seen51 |= localSeen1 << shift;
-                    wall51 |= localWall1 << shift; 
-                    seen52 |= localSeen2 << shift;
-                    wall52 |= localWall2 << shift; 
-                    seen53 |= localSeen3 << shift;
-                    wall53 |= localWall3 << shift; 
-                    seen54 |= localSeen4 << shift;
-                    wall54 |= localWall4 << shift; 
-                    seen55 |= localSeen5 << shift;
-                    wall55 |= localWall5 << shift; 
-                    seen56 |= localSeen6 << shift;
-                    wall56 |= localWall6 << shift; 
-                    seen57 |= localSeen7 << shift;
-                    wall57 |= localWall7 << shift; 
-                    seen58 |= localSeen8 << shift;
-                    wall58 |= localWall8 << shift; 
-                    seen59 |= localSeen9 << shift;
-                    wall59 |= localWall9 << shift;
-                break;
-                
-                case 10: 
-                    seen49 |= localSeen0 << shift;
-                    wall49 |= localWall0 << shift; 
-                    seen50 |= localSeen1 << shift;
-                    wall50 |= localWall1 << shift; 
-                    seen51 |= localSeen2 << shift;
-                    wall51 |= localWall2 << shift; 
-                    seen52 |= localSeen3 << shift;
-                    wall52 |= localWall3 << shift; 
-                    seen53 |= localSeen4 << shift;
-                    wall53 |= localWall4 << shift; 
-                    seen54 |= localSeen5 << shift;
-                    wall54 |= localWall5 << shift; 
-                    seen55 |= localSeen6 << shift;
-                    wall55 |= localWall6 << shift; 
-                    seen56 |= localSeen7 << shift;
-                    wall56 |= localWall7 << shift; 
-                    seen57 |= localSeen8 << shift;
-                    wall57 |= localWall8 << shift; 
-                    seen58 |= localSeen9 << shift;
-                    wall58 |= localWall9 << shift; 
-                    seen59 |= localSeen10 << shift;
-                    wall59 |= localWall10 << shift;
-                break;
-                
-                case 11: 
-                    seen48 |= localSeen0 << shift;
-                    wall48 |= localWall0 << shift; 
-                    seen49 |= localSeen1 << shift;
-                    wall49 |= localWall1 << shift; 
-                    seen50 |= localSeen2 << shift;
-                    wall50 |= localWall2 << shift; 
-                    seen51 |= localSeen3 << shift;
-                    wall51 |= localWall3 << shift; 
-                    seen52 |= localSeen4 << shift;
-                    wall52 |= localWall4 << shift; 
-                    seen53 |= localSeen5 << shift;
-                    wall53 |= localWall5 << shift; 
-                    seen54 |= localSeen6 << shift;
-                    wall54 |= localWall6 << shift; 
-                    seen55 |= localSeen7 << shift;
-                    wall55 |= localWall7 << shift; 
-                    seen56 |= localSeen8 << shift;
-                    wall56 |= localWall8 << shift; 
-                    seen57 |= localSeen9 << shift;
-                    wall57 |= localWall9 << shift; 
-                    seen58 |= localSeen10 << shift;
-                    wall58 |= localWall10 << shift;
-                break;
-                
-                case 12: 
-                    seen47 |= localSeen0 << shift;
-                    wall47 |= localWall0 << shift; 
-                    seen48 |= localSeen1 << shift;
-                    wall48 |= localWall1 << shift; 
-                    seen49 |= localSeen2 << shift;
-                    wall49 |= localWall2 << shift; 
-                    seen50 |= localSeen3 << shift;
-                    wall50 |= localWall3 << shift; 
-                    seen51 |= localSeen4 << shift;
-                    wall51 |= localWall4 << shift; 
-                    seen52 |= localSeen5 << shift;
-                    wall52 |= localWall5 << shift; 
-                    seen53 |= localSeen6 << shift;
-                    wall53 |= localWall6 << shift; 
-                    seen54 |= localSeen7 << shift;
-                    wall54 |= localWall7 << shift; 
-                    seen55 |= localSeen8 << shift;
-                    wall55 |= localWall8 << shift; 
-                    seen56 |= localSeen9 << shift;
-                    wall56 |= localWall9 << shift; 
-                    seen57 |= localSeen10 << shift;
-                    wall57 |= localWall10 << shift;
-                break;
-                
-                case 13: 
-                    seen46 |= localSeen0 << shift;
-                    wall46 |= localWall0 << shift; 
-                    seen47 |= localSeen1 << shift;
-                    wall47 |= localWall1 << shift; 
-                    seen48 |= localSeen2 << shift;
-                    wall48 |= localWall2 << shift; 
-                    seen49 |= localSeen3 << shift;
-                    wall49 |= localWall3 << shift; 
-                    seen50 |= localSeen4 << shift;
-                    wall50 |= localWall4 << shift; 
-                    seen51 |= localSeen5 << shift;
-                    wall51 |= localWall5 << shift; 
-                    seen52 |= localSeen6 << shift;
-                    wall52 |= localWall6 << shift; 
-                    seen53 |= localSeen7 << shift;
-                    wall53 |= localWall7 << shift; 
-                    seen54 |= localSeen8 << shift;
-                    wall54 |= localWall8 << shift; 
-                    seen55 |= localSeen9 << shift;
-                    wall55 |= localWall9 << shift; 
-                    seen56 |= localSeen10 << shift;
-                    wall56 |= localWall10 << shift;
-                break;
-                
-                case 14: 
-                    seen45 |= localSeen0 << shift;
-                    wall45 |= localWall0 << shift; 
-                    seen46 |= localSeen1 << shift;
-                    wall46 |= localWall1 << shift; 
-                    seen47 |= localSeen2 << shift;
-                    wall47 |= localWall2 << shift; 
-                    seen48 |= localSeen3 << shift;
-                    wall48 |= localWall3 << shift; 
-                    seen49 |= localSeen4 << shift;
-                    wall49 |= localWall4 << shift; 
-                    seen50 |= localSeen5 << shift;
-                    wall50 |= localWall5 << shift; 
-                    seen51 |= localSeen6 << shift;
-                    wall51 |= localWall6 << shift; 
-                    seen52 |= localSeen7 << shift;
-                    wall52 |= localWall7 << shift; 
-                    seen53 |= localSeen8 << shift;
-                    wall53 |= localWall8 << shift; 
-                    seen54 |= localSeen9 << shift;
-                    wall54 |= localWall9 << shift; 
-                    seen55 |= localSeen10 << shift;
-                    wall55 |= localWall10 << shift;
-                break;
-                
-                case 15: 
-                    seen44 |= localSeen0 << shift;
-                    wall44 |= localWall0 << shift; 
-                    seen45 |= localSeen1 << shift;
-                    wall45 |= localWall1 << shift; 
-                    seen46 |= localSeen2 << shift;
-                    wall46 |= localWall2 << shift; 
-                    seen47 |= localSeen3 << shift;
-                    wall47 |= localWall3 << shift; 
-                    seen48 |= localSeen4 << shift;
-                    wall48 |= localWall4 << shift; 
-                    seen49 |= localSeen5 << shift;
-                    wall49 |= localWall5 << shift; 
-                    seen50 |= localSeen6 << shift;
-                    wall50 |= localWall6 << shift; 
-                    seen51 |= localSeen7 << shift;
-                    wall51 |= localWall7 << shift; 
-                    seen52 |= localSeen8 << shift;
-                    wall52 |= localWall8 << shift; 
-                    seen53 |= localSeen9 << shift;
-                    wall53 |= localWall9 << shift; 
-                    seen54 |= localSeen10 << shift;
-                    wall54 |= localWall10 << shift;
-                break;
-                
-                case 16: 
-                    seen43 |= localSeen0 << shift;
-                    wall43 |= localWall0 << shift; 
-                    seen44 |= localSeen1 << shift;
-                    wall44 |= localWall1 << shift; 
-                    seen45 |= localSeen2 << shift;
-                    wall45 |= localWall2 << shift; 
-                    seen46 |= localSeen3 << shift;
-                    wall46 |= localWall3 << shift; 
-                    seen47 |= localSeen4 << shift;
-                    wall47 |= localWall4 << shift; 
-                    seen48 |= localSeen5 << shift;
-                    wall48 |= localWall5 << shift; 
-                    seen49 |= localSeen6 << shift;
-                    wall49 |= localWall6 << shift; 
-                    seen50 |= localSeen7 << shift;
-                    wall50 |= localWall7 << shift; 
-                    seen51 |= localSeen8 << shift;
-                    wall51 |= localWall8 << shift; 
-                    seen52 |= localSeen9 << shift;
-                    wall52 |= localWall9 << shift; 
-                    seen53 |= localSeen10 << shift;
-                    wall53 |= localWall10 << shift;
-                break;
-                
-                case 17: 
-                    seen42 |= localSeen0 << shift;
-                    wall42 |= localWall0 << shift; 
-                    seen43 |= localSeen1 << shift;
-                    wall43 |= localWall1 << shift; 
-                    seen44 |= localSeen2 << shift;
-                    wall44 |= localWall2 << shift; 
-                    seen45 |= localSeen3 << shift;
-                    wall45 |= localWall3 << shift; 
-                    seen46 |= localSeen4 << shift;
-                    wall46 |= localWall4 << shift; 
-                    seen47 |= localSeen5 << shift;
-                    wall47 |= localWall5 << shift; 
-                    seen48 |= localSeen6 << shift;
-                    wall48 |= localWall6 << shift; 
-                    seen49 |= localSeen7 << shift;
-                    wall49 |= localWall7 << shift; 
-                    seen50 |= localSeen8 << shift;
-                    wall50 |= localWall8 << shift; 
-                    seen51 |= localSeen9 << shift;
-                    wall51 |= localWall9 << shift; 
-                    seen52 |= localSeen10 << shift;
-                    wall52 |= localWall10 << shift;
-                break;
-                
-                case 18: 
-                    seen41 |= localSeen0 << shift;
-                    wall41 |= localWall0 << shift; 
-                    seen42 |= localSeen1 << shift;
-                    wall42 |= localWall1 << shift; 
-                    seen43 |= localSeen2 << shift;
-                    wall43 |= localWall2 << shift; 
-                    seen44 |= localSeen3 << shift;
-                    wall44 |= localWall3 << shift; 
-                    seen45 |= localSeen4 << shift;
-                    wall45 |= localWall4 << shift; 
-                    seen46 |= localSeen5 << shift;
-                    wall46 |= localWall5 << shift; 
-                    seen47 |= localSeen6 << shift;
-                    wall47 |= localWall6 << shift; 
-                    seen48 |= localSeen7 << shift;
-                    wall48 |= localWall7 << shift; 
-                    seen49 |= localSeen8 << shift;
-                    wall49 |= localWall8 << shift; 
-                    seen50 |= localSeen9 << shift;
-                    wall50 |= localWall9 << shift; 
-                    seen51 |= localSeen10 << shift;
-                    wall51 |= localWall10 << shift;
-                break;
-                
-                case 19: 
-                    seen40 |= localSeen0 << shift;
-                    wall40 |= localWall0 << shift; 
-                    seen41 |= localSeen1 << shift;
-                    wall41 |= localWall1 << shift; 
-                    seen42 |= localSeen2 << shift;
-                    wall42 |= localWall2 << shift; 
-                    seen43 |= localSeen3 << shift;
-                    wall43 |= localWall3 << shift; 
-                    seen44 |= localSeen4 << shift;
-                    wall44 |= localWall4 << shift; 
-                    seen45 |= localSeen5 << shift;
-                    wall45 |= localWall5 << shift; 
-                    seen46 |= localSeen6 << shift;
-                    wall46 |= localWall6 << shift; 
-                    seen47 |= localSeen7 << shift;
-                    wall47 |= localWall7 << shift; 
-                    seen48 |= localSeen8 << shift;
-                    wall48 |= localWall8 << shift; 
-                    seen49 |= localSeen9 << shift;
-                    wall49 |= localWall9 << shift; 
-                    seen50 |= localSeen10 << shift;
-                    wall50 |= localWall10 << shift;
-                break;
-                
-                case 20: 
-                    seen39 |= localSeen0 << shift;
-                    wall39 |= localWall0 << shift; 
-                    seen40 |= localSeen1 << shift;
-                    wall40 |= localWall1 << shift; 
-                    seen41 |= localSeen2 << shift;
-                    wall41 |= localWall2 << shift; 
-                    seen42 |= localSeen3 << shift;
-                    wall42 |= localWall3 << shift; 
-                    seen43 |= localSeen4 << shift;
-                    wall43 |= localWall4 << shift; 
-                    seen44 |= localSeen5 << shift;
-                    wall44 |= localWall5 << shift; 
-                    seen45 |= localSeen6 << shift;
-                    wall45 |= localWall6 << shift; 
-                    seen46 |= localSeen7 << shift;
-                    wall46 |= localWall7 << shift; 
-                    seen47 |= localSeen8 << shift;
-                    wall47 |= localWall8 << shift; 
-                    seen48 |= localSeen9 << shift;
-                    wall48 |= localWall9 << shift; 
-                    seen49 |= localSeen10 << shift;
-                    wall49 |= localWall10 << shift;
-                break;
-                
-                case 21: 
-                    seen38 |= localSeen0 << shift;
-                    wall38 |= localWall0 << shift; 
-                    seen39 |= localSeen1 << shift;
-                    wall39 |= localWall1 << shift; 
-                    seen40 |= localSeen2 << shift;
-                    wall40 |= localWall2 << shift; 
-                    seen41 |= localSeen3 << shift;
-                    wall41 |= localWall3 << shift; 
-                    seen42 |= localSeen4 << shift;
-                    wall42 |= localWall4 << shift; 
-                    seen43 |= localSeen5 << shift;
-                    wall43 |= localWall5 << shift; 
-                    seen44 |= localSeen6 << shift;
-                    wall44 |= localWall6 << shift; 
-                    seen45 |= localSeen7 << shift;
-                    wall45 |= localWall7 << shift; 
-                    seen46 |= localSeen8 << shift;
-                    wall46 |= localWall8 << shift; 
-                    seen47 |= localSeen9 << shift;
-                    wall47 |= localWall9 << shift; 
-                    seen48 |= localSeen10 << shift;
-                    wall48 |= localWall10 << shift;
-                break;
-                
-                case 22: 
-                    seen37 |= localSeen0 << shift;
-                    wall37 |= localWall0 << shift; 
-                    seen38 |= localSeen1 << shift;
-                    wall38 |= localWall1 << shift; 
-                    seen39 |= localSeen2 << shift;
-                    wall39 |= localWall2 << shift; 
-                    seen40 |= localSeen3 << shift;
-                    wall40 |= localWall3 << shift; 
-                    seen41 |= localSeen4 << shift;
-                    wall41 |= localWall4 << shift; 
-                    seen42 |= localSeen5 << shift;
-                    wall42 |= localWall5 << shift; 
-                    seen43 |= localSeen6 << shift;
-                    wall43 |= localWall6 << shift; 
-                    seen44 |= localSeen7 << shift;
-                    wall44 |= localWall7 << shift; 
-                    seen45 |= localSeen8 << shift;
-                    wall45 |= localWall8 << shift; 
-                    seen46 |= localSeen9 << shift;
-                    wall46 |= localWall9 << shift; 
-                    seen47 |= localSeen10 << shift;
-                    wall47 |= localWall10 << shift;
-                break;
-                
-                case 23: 
-                    seen36 |= localSeen0 << shift;
-                    wall36 |= localWall0 << shift; 
-                    seen37 |= localSeen1 << shift;
-                    wall37 |= localWall1 << shift; 
-                    seen38 |= localSeen2 << shift;
-                    wall38 |= localWall2 << shift; 
-                    seen39 |= localSeen3 << shift;
-                    wall39 |= localWall3 << shift; 
-                    seen40 |= localSeen4 << shift;
-                    wall40 |= localWall4 << shift; 
-                    seen41 |= localSeen5 << shift;
-                    wall41 |= localWall5 << shift; 
-                    seen42 |= localSeen6 << shift;
-                    wall42 |= localWall6 << shift; 
-                    seen43 |= localSeen7 << shift;
-                    wall43 |= localWall7 << shift; 
-                    seen44 |= localSeen8 << shift;
-                    wall44 |= localWall8 << shift; 
-                    seen45 |= localSeen9 << shift;
-                    wall45 |= localWall9 << shift; 
-                    seen46 |= localSeen10 << shift;
-                    wall46 |= localWall10 << shift;
-                break;
-                
-                case 24: 
-                    seen35 |= localSeen0 << shift;
-                    wall35 |= localWall0 << shift; 
-                    seen36 |= localSeen1 << shift;
-                    wall36 |= localWall1 << shift; 
-                    seen37 |= localSeen2 << shift;
-                    wall37 |= localWall2 << shift; 
-                    seen38 |= localSeen3 << shift;
-                    wall38 |= localWall3 << shift; 
-                    seen39 |= localSeen4 << shift;
-                    wall39 |= localWall4 << shift; 
-                    seen40 |= localSeen5 << shift;
-                    wall40 |= localWall5 << shift; 
-                    seen41 |= localSeen6 << shift;
-                    wall41 |= localWall6 << shift; 
-                    seen42 |= localSeen7 << shift;
-                    wall42 |= localWall7 << shift; 
-                    seen43 |= localSeen8 << shift;
-                    wall43 |= localWall8 << shift; 
-                    seen44 |= localSeen9 << shift;
-                    wall44 |= localWall9 << shift; 
-                    seen45 |= localSeen10 << shift;
-                    wall45 |= localWall10 << shift;
-                break;
-                
-                case 25: 
-                    seen34 |= localSeen0 << shift;
-                    wall34 |= localWall0 << shift; 
-                    seen35 |= localSeen1 << shift;
-                    wall35 |= localWall1 << shift; 
-                    seen36 |= localSeen2 << shift;
-                    wall36 |= localWall2 << shift; 
-                    seen37 |= localSeen3 << shift;
-                    wall37 |= localWall3 << shift; 
-                    seen38 |= localSeen4 << shift;
-                    wall38 |= localWall4 << shift; 
-                    seen39 |= localSeen5 << shift;
-                    wall39 |= localWall5 << shift; 
-                    seen40 |= localSeen6 << shift;
-                    wall40 |= localWall6 << shift; 
-                    seen41 |= localSeen7 << shift;
-                    wall41 |= localWall7 << shift; 
-                    seen42 |= localSeen8 << shift;
-                    wall42 |= localWall8 << shift; 
-                    seen43 |= localSeen9 << shift;
-                    wall43 |= localWall9 << shift; 
-                    seen44 |= localSeen10 << shift;
-                    wall44 |= localWall10 << shift;
-                break;
-                
-                case 26: 
-                    seen33 |= localSeen0 << shift;
-                    wall33 |= localWall0 << shift; 
-                    seen34 |= localSeen1 << shift;
-                    wall34 |= localWall1 << shift; 
-                    seen35 |= localSeen2 << shift;
-                    wall35 |= localWall2 << shift; 
-                    seen36 |= localSeen3 << shift;
-                    wall36 |= localWall3 << shift; 
-                    seen37 |= localSeen4 << shift;
-                    wall37 |= localWall4 << shift; 
-                    seen38 |= localSeen5 << shift;
-                    wall38 |= localWall5 << shift; 
-                    seen39 |= localSeen6 << shift;
-                    wall39 |= localWall6 << shift; 
-                    seen40 |= localSeen7 << shift;
-                    wall40 |= localWall7 << shift; 
-                    seen41 |= localSeen8 << shift;
-                    wall41 |= localWall8 << shift; 
-                    seen42 |= localSeen9 << shift;
-                    wall42 |= localWall9 << shift; 
-                    seen43 |= localSeen10 << shift;
-                    wall43 |= localWall10 << shift;
-                break;
-                
-                case 27: 
-                    seen32 |= localSeen0 << shift;
-                    wall32 |= localWall0 << shift; 
-                    seen33 |= localSeen1 << shift;
-                    wall33 |= localWall1 << shift; 
-                    seen34 |= localSeen2 << shift;
-                    wall34 |= localWall2 << shift; 
-                    seen35 |= localSeen3 << shift;
-                    wall35 |= localWall3 << shift; 
-                    seen36 |= localSeen4 << shift;
-                    wall36 |= localWall4 << shift; 
-                    seen37 |= localSeen5 << shift;
-                    wall37 |= localWall5 << shift; 
-                    seen38 |= localSeen6 << shift;
-                    wall38 |= localWall6 << shift; 
-                    seen39 |= localSeen7 << shift;
-                    wall39 |= localWall7 << shift; 
-                    seen40 |= localSeen8 << shift;
-                    wall40 |= localWall8 << shift; 
-                    seen41 |= localSeen9 << shift;
-                    wall41 |= localWall9 << shift; 
-                    seen42 |= localSeen10 << shift;
-                    wall42 |= localWall10 << shift;
-                break;
-                
-                case 28: 
-                    seen31 |= localSeen0 << shift;
-                    wall31 |= localWall0 << shift; 
-                    seen32 |= localSeen1 << shift;
-                    wall32 |= localWall1 << shift; 
-                    seen33 |= localSeen2 << shift;
-                    wall33 |= localWall2 << shift; 
-                    seen34 |= localSeen3 << shift;
-                    wall34 |= localWall3 << shift; 
-                    seen35 |= localSeen4 << shift;
-                    wall35 |= localWall4 << shift; 
-                    seen36 |= localSeen5 << shift;
-                    wall36 |= localWall5 << shift; 
-                    seen37 |= localSeen6 << shift;
-                    wall37 |= localWall6 << shift; 
-                    seen38 |= localSeen7 << shift;
-                    wall38 |= localWall7 << shift; 
-                    seen39 |= localSeen8 << shift;
-                    wall39 |= localWall8 << shift; 
-                    seen40 |= localSeen9 << shift;
-                    wall40 |= localWall9 << shift; 
-                    seen41 |= localSeen10 << shift;
-                    wall41 |= localWall10 << shift;
-                break;
-                
-                case 29: 
-                    seen30 |= localSeen0 << shift;
-                    wall30 |= localWall0 << shift; 
-                    seen31 |= localSeen1 << shift;
-                    wall31 |= localWall1 << shift; 
-                    seen32 |= localSeen2 << shift;
-                    wall32 |= localWall2 << shift; 
-                    seen33 |= localSeen3 << shift;
-                    wall33 |= localWall3 << shift; 
-                    seen34 |= localSeen4 << shift;
-                    wall34 |= localWall4 << shift; 
-                    seen35 |= localSeen5 << shift;
-                    wall35 |= localWall5 << shift; 
-                    seen36 |= localSeen6 << shift;
-                    wall36 |= localWall6 << shift; 
-                    seen37 |= localSeen7 << shift;
-                    wall37 |= localWall7 << shift; 
-                    seen38 |= localSeen8 << shift;
-                    wall38 |= localWall8 << shift; 
-                    seen39 |= localSeen9 << shift;
-                    wall39 |= localWall9 << shift; 
-                    seen40 |= localSeen10 << shift;
-                    wall40 |= localWall10 << shift;
-                break;
-                
-                case 30: 
-                    seen29 |= localSeen0 << shift;
-                    wall29 |= localWall0 << shift; 
-                    seen30 |= localSeen1 << shift;
-                    wall30 |= localWall1 << shift; 
-                    seen31 |= localSeen2 << shift;
-                    wall31 |= localWall2 << shift; 
-                    seen32 |= localSeen3 << shift;
-                    wall32 |= localWall3 << shift; 
-                    seen33 |= localSeen4 << shift;
-                    wall33 |= localWall4 << shift; 
-                    seen34 |= localSeen5 << shift;
-                    wall34 |= localWall5 << shift; 
-                    seen35 |= localSeen6 << shift;
-                    wall35 |= localWall6 << shift; 
-                    seen36 |= localSeen7 << shift;
-                    wall36 |= localWall7 << shift; 
-                    seen37 |= localSeen8 << shift;
-                    wall37 |= localWall8 << shift; 
-                    seen38 |= localSeen9 << shift;
-                    wall38 |= localWall9 << shift; 
-                    seen39 |= localSeen10 << shift;
-                    wall39 |= localWall10 << shift;
-                break;
-                
-            }
-        } else {
-            shift = -shift;
-            switch(topY) {
-                
-                case 0: 
-                    seen59 |= localSeen0 >>> shift;
-                    wall59 |= localWall0 >>> shift;
-                break;
-                
-                case 1: 
-                    seen58 |= localSeen0 >>> shift;
-                    wall58 |= localWall0 >>> shift; 
-                    seen59 |= localSeen1 >>> shift;
-                    wall59 |= localWall1 >>> shift;
-                break;
-                
-                case 2: 
-                    seen57 |= localSeen0 >>> shift;
-                    wall57 |= localWall0 >>> shift; 
-                    seen58 |= localSeen1 >>> shift;
-                    wall58 |= localWall1 >>> shift; 
-                    seen59 |= localSeen2 >>> shift;
-                    wall59 |= localWall2 >>> shift;
-                break;
-                
-                case 3: 
-                    seen56 |= localSeen0 >>> shift;
-                    wall56 |= localWall0 >>> shift; 
-                    seen57 |= localSeen1 >>> shift;
-                    wall57 |= localWall1 >>> shift; 
-                    seen58 |= localSeen2 >>> shift;
-                    wall58 |= localWall2 >>> shift; 
-                    seen59 |= localSeen3 >>> shift;
-                    wall59 |= localWall3 >>> shift;
-                break;
-                
-                case 4: 
-                    seen55 |= localSeen0 >>> shift;
-                    wall55 |= localWall0 >>> shift; 
-                    seen56 |= localSeen1 >>> shift;
-                    wall56 |= localWall1 >>> shift; 
-                    seen57 |= localSeen2 >>> shift;
-                    wall57 |= localWall2 >>> shift; 
-                    seen58 |= localSeen3 >>> shift;
-                    wall58 |= localWall3 >>> shift; 
-                    seen59 |= localSeen4 >>> shift;
-                    wall59 |= localWall4 >>> shift;
-                break;
-                
-                case 5: 
-                    seen54 |= localSeen0 >>> shift;
-                    wall54 |= localWall0 >>> shift; 
-                    seen55 |= localSeen1 >>> shift;
-                    wall55 |= localWall1 >>> shift; 
-                    seen56 |= localSeen2 >>> shift;
-                    wall56 |= localWall2 >>> shift; 
-                    seen57 |= localSeen3 >>> shift;
-                    wall57 |= localWall3 >>> shift; 
-                    seen58 |= localSeen4 >>> shift;
-                    wall58 |= localWall4 >>> shift; 
-                    seen59 |= localSeen5 >>> shift;
-                    wall59 |= localWall5 >>> shift;
-                break;
-                
-                case 6: 
-                    seen53 |= localSeen0 >>> shift;
-                    wall53 |= localWall0 >>> shift; 
-                    seen54 |= localSeen1 >>> shift;
-                    wall54 |= localWall1 >>> shift; 
-                    seen55 |= localSeen2 >>> shift;
-                    wall55 |= localWall2 >>> shift; 
-                    seen56 |= localSeen3 >>> shift;
-                    wall56 |= localWall3 >>> shift; 
-                    seen57 |= localSeen4 >>> shift;
-                    wall57 |= localWall4 >>> shift; 
-                    seen58 |= localSeen5 >>> shift;
-                    wall58 |= localWall5 >>> shift; 
-                    seen59 |= localSeen6 >>> shift;
-                    wall59 |= localWall6 >>> shift;
-                break;
-                
-                case 7: 
-                    seen52 |= localSeen0 >>> shift;
-                    wall52 |= localWall0 >>> shift; 
-                    seen53 |= localSeen1 >>> shift;
-                    wall53 |= localWall1 >>> shift; 
-                    seen54 |= localSeen2 >>> shift;
-                    wall54 |= localWall2 >>> shift; 
-                    seen55 |= localSeen3 >>> shift;
-                    wall55 |= localWall3 >>> shift; 
-                    seen56 |= localSeen4 >>> shift;
-                    wall56 |= localWall4 >>> shift; 
-                    seen57 |= localSeen5 >>> shift;
-                    wall57 |= localWall5 >>> shift; 
-                    seen58 |= localSeen6 >>> shift;
-                    wall58 |= localWall6 >>> shift; 
-                    seen59 |= localSeen7 >>> shift;
-                    wall59 |= localWall7 >>> shift;
-                break;
-                
-                case 8: 
-                    seen51 |= localSeen0 >>> shift;
-                    wall51 |= localWall0 >>> shift; 
-                    seen52 |= localSeen1 >>> shift;
-                    wall52 |= localWall1 >>> shift; 
-                    seen53 |= localSeen2 >>> shift;
-                    wall53 |= localWall2 >>> shift; 
-                    seen54 |= localSeen3 >>> shift;
-                    wall54 |= localWall3 >>> shift; 
-                    seen55 |= localSeen4 >>> shift;
-                    wall55 |= localWall4 >>> shift; 
-                    seen56 |= localSeen5 >>> shift;
-                    wall56 |= localWall5 >>> shift; 
-                    seen57 |= localSeen6 >>> shift;
-                    wall57 |= localWall6 >>> shift; 
-                    seen58 |= localSeen7 >>> shift;
-                    wall58 |= localWall7 >>> shift; 
-                    seen59 |= localSeen8 >>> shift;
-                    wall59 |= localWall8 >>> shift;
-                break;
-                
-                case 9: 
-                    seen50 |= localSeen0 >>> shift;
-                    wall50 |= localWall0 >>> shift; 
-                    seen51 |= localSeen1 >>> shift;
-                    wall51 |= localWall1 >>> shift; 
-                    seen52 |= localSeen2 >>> shift;
-                    wall52 |= localWall2 >>> shift; 
-                    seen53 |= localSeen3 >>> shift;
-                    wall53 |= localWall3 >>> shift; 
-                    seen54 |= localSeen4 >>> shift;
-                    wall54 |= localWall4 >>> shift; 
-                    seen55 |= localSeen5 >>> shift;
-                    wall55 |= localWall5 >>> shift; 
-                    seen56 |= localSeen6 >>> shift;
-                    wall56 |= localWall6 >>> shift; 
-                    seen57 |= localSeen7 >>> shift;
-                    wall57 |= localWall7 >>> shift; 
-                    seen58 |= localSeen8 >>> shift;
-                    wall58 |= localWall8 >>> shift; 
-                    seen59 |= localSeen9 >>> shift;
-                    wall59 |= localWall9 >>> shift;
-                break;
-                
-                case 10: 
-                    seen49 |= localSeen0 >>> shift;
-                    wall49 |= localWall0 >>> shift; 
-                    seen50 |= localSeen1 >>> shift;
-                    wall50 |= localWall1 >>> shift; 
-                    seen51 |= localSeen2 >>> shift;
-                    wall51 |= localWall2 >>> shift; 
-                    seen52 |= localSeen3 >>> shift;
-                    wall52 |= localWall3 >>> shift; 
-                    seen53 |= localSeen4 >>> shift;
-                    wall53 |= localWall4 >>> shift; 
-                    seen54 |= localSeen5 >>> shift;
-                    wall54 |= localWall5 >>> shift; 
-                    seen55 |= localSeen6 >>> shift;
-                    wall55 |= localWall6 >>> shift; 
-                    seen56 |= localSeen7 >>> shift;
-                    wall56 |= localWall7 >>> shift; 
-                    seen57 |= localSeen8 >>> shift;
-                    wall57 |= localWall8 >>> shift; 
-                    seen58 |= localSeen9 >>> shift;
-                    wall58 |= localWall9 >>> shift; 
-                    seen59 |= localSeen10 >>> shift;
-                    wall59 |= localWall10 >>> shift;
-                break;
-                
-                case 11: 
-                    seen48 |= localSeen0 >>> shift;
-                    wall48 |= localWall0 >>> shift; 
-                    seen49 |= localSeen1 >>> shift;
-                    wall49 |= localWall1 >>> shift; 
-                    seen50 |= localSeen2 >>> shift;
-                    wall50 |= localWall2 >>> shift; 
-                    seen51 |= localSeen3 >>> shift;
-                    wall51 |= localWall3 >>> shift; 
-                    seen52 |= localSeen4 >>> shift;
-                    wall52 |= localWall4 >>> shift; 
-                    seen53 |= localSeen5 >>> shift;
-                    wall53 |= localWall5 >>> shift; 
-                    seen54 |= localSeen6 >>> shift;
-                    wall54 |= localWall6 >>> shift; 
-                    seen55 |= localSeen7 >>> shift;
-                    wall55 |= localWall7 >>> shift; 
-                    seen56 |= localSeen8 >>> shift;
-                    wall56 |= localWall8 >>> shift; 
-                    seen57 |= localSeen9 >>> shift;
-                    wall57 |= localWall9 >>> shift; 
-                    seen58 |= localSeen10 >>> shift;
-                    wall58 |= localWall10 >>> shift;
-                break;
-                
-                case 12: 
-                    seen47 |= localSeen0 >>> shift;
-                    wall47 |= localWall0 >>> shift; 
-                    seen48 |= localSeen1 >>> shift;
-                    wall48 |= localWall1 >>> shift; 
-                    seen49 |= localSeen2 >>> shift;
-                    wall49 |= localWall2 >>> shift; 
-                    seen50 |= localSeen3 >>> shift;
-                    wall50 |= localWall3 >>> shift; 
-                    seen51 |= localSeen4 >>> shift;
-                    wall51 |= localWall4 >>> shift; 
-                    seen52 |= localSeen5 >>> shift;
-                    wall52 |= localWall5 >>> shift; 
-                    seen53 |= localSeen6 >>> shift;
-                    wall53 |= localWall6 >>> shift; 
-                    seen54 |= localSeen7 >>> shift;
-                    wall54 |= localWall7 >>> shift; 
-                    seen55 |= localSeen8 >>> shift;
-                    wall55 |= localWall8 >>> shift; 
-                    seen56 |= localSeen9 >>> shift;
-                    wall56 |= localWall9 >>> shift; 
-                    seen57 |= localSeen10 >>> shift;
-                    wall57 |= localWall10 >>> shift;
-                break;
-                
-                case 13: 
-                    seen46 |= localSeen0 >>> shift;
-                    wall46 |= localWall0 >>> shift; 
-                    seen47 |= localSeen1 >>> shift;
-                    wall47 |= localWall1 >>> shift; 
-                    seen48 |= localSeen2 >>> shift;
-                    wall48 |= localWall2 >>> shift; 
-                    seen49 |= localSeen3 >>> shift;
-                    wall49 |= localWall3 >>> shift; 
-                    seen50 |= localSeen4 >>> shift;
-                    wall50 |= localWall4 >>> shift; 
-                    seen51 |= localSeen5 >>> shift;
-                    wall51 |= localWall5 >>> shift; 
-                    seen52 |= localSeen6 >>> shift;
-                    wall52 |= localWall6 >>> shift; 
-                    seen53 |= localSeen7 >>> shift;
-                    wall53 |= localWall7 >>> shift; 
-                    seen54 |= localSeen8 >>> shift;
-                    wall54 |= localWall8 >>> shift; 
-                    seen55 |= localSeen9 >>> shift;
-                    wall55 |= localWall9 >>> shift; 
-                    seen56 |= localSeen10 >>> shift;
-                    wall56 |= localWall10 >>> shift;
-                break;
-                
-                case 14: 
-                    seen45 |= localSeen0 >>> shift;
-                    wall45 |= localWall0 >>> shift; 
-                    seen46 |= localSeen1 >>> shift;
-                    wall46 |= localWall1 >>> shift; 
-                    seen47 |= localSeen2 >>> shift;
-                    wall47 |= localWall2 >>> shift; 
-                    seen48 |= localSeen3 >>> shift;
-                    wall48 |= localWall3 >>> shift; 
-                    seen49 |= localSeen4 >>> shift;
-                    wall49 |= localWall4 >>> shift; 
-                    seen50 |= localSeen5 >>> shift;
-                    wall50 |= localWall5 >>> shift; 
-                    seen51 |= localSeen6 >>> shift;
-                    wall51 |= localWall6 >>> shift; 
-                    seen52 |= localSeen7 >>> shift;
-                    wall52 |= localWall7 >>> shift; 
-                    seen53 |= localSeen8 >>> shift;
-                    wall53 |= localWall8 >>> shift; 
-                    seen54 |= localSeen9 >>> shift;
-                    wall54 |= localWall9 >>> shift; 
-                    seen55 |= localSeen10 >>> shift;
-                    wall55 |= localWall10 >>> shift;
-                break;
-                
-                case 15: 
-                    seen44 |= localSeen0 >>> shift;
-                    wall44 |= localWall0 >>> shift; 
-                    seen45 |= localSeen1 >>> shift;
-                    wall45 |= localWall1 >>> shift; 
-                    seen46 |= localSeen2 >>> shift;
-                    wall46 |= localWall2 >>> shift; 
-                    seen47 |= localSeen3 >>> shift;
-                    wall47 |= localWall3 >>> shift; 
-                    seen48 |= localSeen4 >>> shift;
-                    wall48 |= localWall4 >>> shift; 
-                    seen49 |= localSeen5 >>> shift;
-                    wall49 |= localWall5 >>> shift; 
-                    seen50 |= localSeen6 >>> shift;
-                    wall50 |= localWall6 >>> shift; 
-                    seen51 |= localSeen7 >>> shift;
-                    wall51 |= localWall7 >>> shift; 
-                    seen52 |= localSeen8 >>> shift;
-                    wall52 |= localWall8 >>> shift; 
-                    seen53 |= localSeen9 >>> shift;
-                    wall53 |= localWall9 >>> shift; 
-                    seen54 |= localSeen10 >>> shift;
-                    wall54 |= localWall10 >>> shift;
-                break;
-                
-                case 16: 
-                    seen43 |= localSeen0 >>> shift;
-                    wall43 |= localWall0 >>> shift; 
-                    seen44 |= localSeen1 >>> shift;
-                    wall44 |= localWall1 >>> shift; 
-                    seen45 |= localSeen2 >>> shift;
-                    wall45 |= localWall2 >>> shift; 
-                    seen46 |= localSeen3 >>> shift;
-                    wall46 |= localWall3 >>> shift; 
-                    seen47 |= localSeen4 >>> shift;
-                    wall47 |= localWall4 >>> shift; 
-                    seen48 |= localSeen5 >>> shift;
-                    wall48 |= localWall5 >>> shift; 
-                    seen49 |= localSeen6 >>> shift;
-                    wall49 |= localWall6 >>> shift; 
-                    seen50 |= localSeen7 >>> shift;
-                    wall50 |= localWall7 >>> shift; 
-                    seen51 |= localSeen8 >>> shift;
-                    wall51 |= localWall8 >>> shift; 
-                    seen52 |= localSeen9 >>> shift;
-                    wall52 |= localWall9 >>> shift; 
-                    seen53 |= localSeen10 >>> shift;
-                    wall53 |= localWall10 >>> shift;
-                break;
-                
-                case 17: 
-                    seen42 |= localSeen0 >>> shift;
-                    wall42 |= localWall0 >>> shift; 
-                    seen43 |= localSeen1 >>> shift;
-                    wall43 |= localWall1 >>> shift; 
-                    seen44 |= localSeen2 >>> shift;
-                    wall44 |= localWall2 >>> shift; 
-                    seen45 |= localSeen3 >>> shift;
-                    wall45 |= localWall3 >>> shift; 
-                    seen46 |= localSeen4 >>> shift;
-                    wall46 |= localWall4 >>> shift; 
-                    seen47 |= localSeen5 >>> shift;
-                    wall47 |= localWall5 >>> shift; 
-                    seen48 |= localSeen6 >>> shift;
-                    wall48 |= localWall6 >>> shift; 
-                    seen49 |= localSeen7 >>> shift;
-                    wall49 |= localWall7 >>> shift; 
-                    seen50 |= localSeen8 >>> shift;
-                    wall50 |= localWall8 >>> shift; 
-                    seen51 |= localSeen9 >>> shift;
-                    wall51 |= localWall9 >>> shift; 
-                    seen52 |= localSeen10 >>> shift;
-                    wall52 |= localWall10 >>> shift;
-                break;
-                
-                case 18: 
-                    seen41 |= localSeen0 >>> shift;
-                    wall41 |= localWall0 >>> shift; 
-                    seen42 |= localSeen1 >>> shift;
-                    wall42 |= localWall1 >>> shift; 
-                    seen43 |= localSeen2 >>> shift;
-                    wall43 |= localWall2 >>> shift; 
-                    seen44 |= localSeen3 >>> shift;
-                    wall44 |= localWall3 >>> shift; 
-                    seen45 |= localSeen4 >>> shift;
-                    wall45 |= localWall4 >>> shift; 
-                    seen46 |= localSeen5 >>> shift;
-                    wall46 |= localWall5 >>> shift; 
-                    seen47 |= localSeen6 >>> shift;
-                    wall47 |= localWall6 >>> shift; 
-                    seen48 |= localSeen7 >>> shift;
-                    wall48 |= localWall7 >>> shift; 
-                    seen49 |= localSeen8 >>> shift;
-                    wall49 |= localWall8 >>> shift; 
-                    seen50 |= localSeen9 >>> shift;
-                    wall50 |= localWall9 >>> shift; 
-                    seen51 |= localSeen10 >>> shift;
-                    wall51 |= localWall10 >>> shift;
-                break;
-                
-                case 19: 
-                    seen40 |= localSeen0 >>> shift;
-                    wall40 |= localWall0 >>> shift; 
-                    seen41 |= localSeen1 >>> shift;
-                    wall41 |= localWall1 >>> shift; 
-                    seen42 |= localSeen2 >>> shift;
-                    wall42 |= localWall2 >>> shift; 
-                    seen43 |= localSeen3 >>> shift;
-                    wall43 |= localWall3 >>> shift; 
-                    seen44 |= localSeen4 >>> shift;
-                    wall44 |= localWall4 >>> shift; 
-                    seen45 |= localSeen5 >>> shift;
-                    wall45 |= localWall5 >>> shift; 
-                    seen46 |= localSeen6 >>> shift;
-                    wall46 |= localWall6 >>> shift; 
-                    seen47 |= localSeen7 >>> shift;
-                    wall47 |= localWall7 >>> shift; 
-                    seen48 |= localSeen8 >>> shift;
-                    wall48 |= localWall8 >>> shift; 
-                    seen49 |= localSeen9 >>> shift;
-                    wall49 |= localWall9 >>> shift; 
-                    seen50 |= localSeen10 >>> shift;
-                    wall50 |= localWall10 >>> shift;
-                break;
-                
-                case 20: 
-                    seen39 |= localSeen0 >>> shift;
-                    wall39 |= localWall0 >>> shift; 
-                    seen40 |= localSeen1 >>> shift;
-                    wall40 |= localWall1 >>> shift; 
-                    seen41 |= localSeen2 >>> shift;
-                    wall41 |= localWall2 >>> shift; 
-                    seen42 |= localSeen3 >>> shift;
-                    wall42 |= localWall3 >>> shift; 
-                    seen43 |= localSeen4 >>> shift;
-                    wall43 |= localWall4 >>> shift; 
-                    seen44 |= localSeen5 >>> shift;
-                    wall44 |= localWall5 >>> shift; 
-                    seen45 |= localSeen6 >>> shift;
-                    wall45 |= localWall6 >>> shift; 
-                    seen46 |= localSeen7 >>> shift;
-                    wall46 |= localWall7 >>> shift; 
-                    seen47 |= localSeen8 >>> shift;
-                    wall47 |= localWall8 >>> shift; 
-                    seen48 |= localSeen9 >>> shift;
-                    wall48 |= localWall9 >>> shift; 
-                    seen49 |= localSeen10 >>> shift;
-                    wall49 |= localWall10 >>> shift;
-                break;
-                
-                case 21: 
-                    seen38 |= localSeen0 >>> shift;
-                    wall38 |= localWall0 >>> shift; 
-                    seen39 |= localSeen1 >>> shift;
-                    wall39 |= localWall1 >>> shift; 
-                    seen40 |= localSeen2 >>> shift;
-                    wall40 |= localWall2 >>> shift; 
-                    seen41 |= localSeen3 >>> shift;
-                    wall41 |= localWall3 >>> shift; 
-                    seen42 |= localSeen4 >>> shift;
-                    wall42 |= localWall4 >>> shift; 
-                    seen43 |= localSeen5 >>> shift;
-                    wall43 |= localWall5 >>> shift; 
-                    seen44 |= localSeen6 >>> shift;
-                    wall44 |= localWall6 >>> shift; 
-                    seen45 |= localSeen7 >>> shift;
-                    wall45 |= localWall7 >>> shift; 
-                    seen46 |= localSeen8 >>> shift;
-                    wall46 |= localWall8 >>> shift; 
-                    seen47 |= localSeen9 >>> shift;
-                    wall47 |= localWall9 >>> shift; 
-                    seen48 |= localSeen10 >>> shift;
-                    wall48 |= localWall10 >>> shift;
-                break;
-                
-                case 22: 
-                    seen37 |= localSeen0 >>> shift;
-                    wall37 |= localWall0 >>> shift; 
-                    seen38 |= localSeen1 >>> shift;
-                    wall38 |= localWall1 >>> shift; 
-                    seen39 |= localSeen2 >>> shift;
-                    wall39 |= localWall2 >>> shift; 
-                    seen40 |= localSeen3 >>> shift;
-                    wall40 |= localWall3 >>> shift; 
-                    seen41 |= localSeen4 >>> shift;
-                    wall41 |= localWall4 >>> shift; 
-                    seen42 |= localSeen5 >>> shift;
-                    wall42 |= localWall5 >>> shift; 
-                    seen43 |= localSeen6 >>> shift;
-                    wall43 |= localWall6 >>> shift; 
-                    seen44 |= localSeen7 >>> shift;
-                    wall44 |= localWall7 >>> shift; 
-                    seen45 |= localSeen8 >>> shift;
-                    wall45 |= localWall8 >>> shift; 
-                    seen46 |= localSeen9 >>> shift;
-                    wall46 |= localWall9 >>> shift; 
-                    seen47 |= localSeen10 >>> shift;
-                    wall47 |= localWall10 >>> shift;
-                break;
-                
-                case 23: 
-                    seen36 |= localSeen0 >>> shift;
-                    wall36 |= localWall0 >>> shift; 
-                    seen37 |= localSeen1 >>> shift;
-                    wall37 |= localWall1 >>> shift; 
-                    seen38 |= localSeen2 >>> shift;
-                    wall38 |= localWall2 >>> shift; 
-                    seen39 |= localSeen3 >>> shift;
-                    wall39 |= localWall3 >>> shift; 
-                    seen40 |= localSeen4 >>> shift;
-                    wall40 |= localWall4 >>> shift; 
-                    seen41 |= localSeen5 >>> shift;
-                    wall41 |= localWall5 >>> shift; 
-                    seen42 |= localSeen6 >>> shift;
-                    wall42 |= localWall6 >>> shift; 
-                    seen43 |= localSeen7 >>> shift;
-                    wall43 |= localWall7 >>> shift; 
-                    seen44 |= localSeen8 >>> shift;
-                    wall44 |= localWall8 >>> shift; 
-                    seen45 |= localSeen9 >>> shift;
-                    wall45 |= localWall9 >>> shift; 
-                    seen46 |= localSeen10 >>> shift;
-                    wall46 |= localWall10 >>> shift;
-                break;
-                
-                case 24: 
-                    seen35 |= localSeen0 >>> shift;
-                    wall35 |= localWall0 >>> shift; 
-                    seen36 |= localSeen1 >>> shift;
-                    wall36 |= localWall1 >>> shift; 
-                    seen37 |= localSeen2 >>> shift;
-                    wall37 |= localWall2 >>> shift; 
-                    seen38 |= localSeen3 >>> shift;
-                    wall38 |= localWall3 >>> shift; 
-                    seen39 |= localSeen4 >>> shift;
-                    wall39 |= localWall4 >>> shift; 
-                    seen40 |= localSeen5 >>> shift;
-                    wall40 |= localWall5 >>> shift; 
-                    seen41 |= localSeen6 >>> shift;
-                    wall41 |= localWall6 >>> shift; 
-                    seen42 |= localSeen7 >>> shift;
-                    wall42 |= localWall7 >>> shift; 
-                    seen43 |= localSeen8 >>> shift;
-                    wall43 |= localWall8 >>> shift; 
-                    seen44 |= localSeen9 >>> shift;
-                    wall44 |= localWall9 >>> shift; 
-                    seen45 |= localSeen10 >>> shift;
-                    wall45 |= localWall10 >>> shift;
-                break;
-                
-                case 25: 
-                    seen34 |= localSeen0 >>> shift;
-                    wall34 |= localWall0 >>> shift; 
-                    seen35 |= localSeen1 >>> shift;
-                    wall35 |= localWall1 >>> shift; 
-                    seen36 |= localSeen2 >>> shift;
-                    wall36 |= localWall2 >>> shift; 
-                    seen37 |= localSeen3 >>> shift;
-                    wall37 |= localWall3 >>> shift; 
-                    seen38 |= localSeen4 >>> shift;
-                    wall38 |= localWall4 >>> shift; 
-                    seen39 |= localSeen5 >>> shift;
-                    wall39 |= localWall5 >>> shift; 
-                    seen40 |= localSeen6 >>> shift;
-                    wall40 |= localWall6 >>> shift; 
-                    seen41 |= localSeen7 >>> shift;
-                    wall41 |= localWall7 >>> shift; 
-                    seen42 |= localSeen8 >>> shift;
-                    wall42 |= localWall8 >>> shift; 
-                    seen43 |= localSeen9 >>> shift;
-                    wall43 |= localWall9 >>> shift; 
-                    seen44 |= localSeen10 >>> shift;
-                    wall44 |= localWall10 >>> shift;
-                break;
-                
-                case 26: 
-                    seen33 |= localSeen0 >>> shift;
-                    wall33 |= localWall0 >>> shift; 
-                    seen34 |= localSeen1 >>> shift;
-                    wall34 |= localWall1 >>> shift; 
-                    seen35 |= localSeen2 >>> shift;
-                    wall35 |= localWall2 >>> shift; 
-                    seen36 |= localSeen3 >>> shift;
-                    wall36 |= localWall3 >>> shift; 
-                    seen37 |= localSeen4 >>> shift;
-                    wall37 |= localWall4 >>> shift; 
-                    seen38 |= localSeen5 >>> shift;
-                    wall38 |= localWall5 >>> shift; 
-                    seen39 |= localSeen6 >>> shift;
-                    wall39 |= localWall6 >>> shift; 
-                    seen40 |= localSeen7 >>> shift;
-                    wall40 |= localWall7 >>> shift; 
-                    seen41 |= localSeen8 >>> shift;
-                    wall41 |= localWall8 >>> shift; 
-                    seen42 |= localSeen9 >>> shift;
-                    wall42 |= localWall9 >>> shift; 
-                    seen43 |= localSeen10 >>> shift;
-                    wall43 |= localWall10 >>> shift;
-                break;
-                
-                case 27: 
-                    seen32 |= localSeen0 >>> shift;
-                    wall32 |= localWall0 >>> shift; 
-                    seen33 |= localSeen1 >>> shift;
-                    wall33 |= localWall1 >>> shift; 
-                    seen34 |= localSeen2 >>> shift;
-                    wall34 |= localWall2 >>> shift; 
-                    seen35 |= localSeen3 >>> shift;
-                    wall35 |= localWall3 >>> shift; 
-                    seen36 |= localSeen4 >>> shift;
-                    wall36 |= localWall4 >>> shift; 
-                    seen37 |= localSeen5 >>> shift;
-                    wall37 |= localWall5 >>> shift; 
-                    seen38 |= localSeen6 >>> shift;
-                    wall38 |= localWall6 >>> shift; 
-                    seen39 |= localSeen7 >>> shift;
-                    wall39 |= localWall7 >>> shift; 
-                    seen40 |= localSeen8 >>> shift;
-                    wall40 |= localWall8 >>> shift; 
-                    seen41 |= localSeen9 >>> shift;
-                    wall41 |= localWall9 >>> shift; 
-                    seen42 |= localSeen10 >>> shift;
-                    wall42 |= localWall10 >>> shift;
-                break;
-                
-                case 28: 
-                    seen31 |= localSeen0 >>> shift;
-                    wall31 |= localWall0 >>> shift; 
-                    seen32 |= localSeen1 >>> shift;
-                    wall32 |= localWall1 >>> shift; 
-                    seen33 |= localSeen2 >>> shift;
-                    wall33 |= localWall2 >>> shift; 
-                    seen34 |= localSeen3 >>> shift;
-                    wall34 |= localWall3 >>> shift; 
-                    seen35 |= localSeen4 >>> shift;
-                    wall35 |= localWall4 >>> shift; 
-                    seen36 |= localSeen5 >>> shift;
-                    wall36 |= localWall5 >>> shift; 
-                    seen37 |= localSeen6 >>> shift;
-                    wall37 |= localWall6 >>> shift; 
-                    seen38 |= localSeen7 >>> shift;
-                    wall38 |= localWall7 >>> shift; 
-                    seen39 |= localSeen8 >>> shift;
-                    wall39 |= localWall8 >>> shift; 
-                    seen40 |= localSeen9 >>> shift;
-                    wall40 |= localWall9 >>> shift; 
-                    seen41 |= localSeen10 >>> shift;
-                    wall41 |= localWall10 >>> shift;
-                break;
-                
-                case 29: 
-                    seen30 |= localSeen0 >>> shift;
-                    wall30 |= localWall0 >>> shift; 
-                    seen31 |= localSeen1 >>> shift;
-                    wall31 |= localWall1 >>> shift; 
-                    seen32 |= localSeen2 >>> shift;
-                    wall32 |= localWall2 >>> shift; 
-                    seen33 |= localSeen3 >>> shift;
-                    wall33 |= localWall3 >>> shift; 
-                    seen34 |= localSeen4 >>> shift;
-                    wall34 |= localWall4 >>> shift; 
-                    seen35 |= localSeen5 >>> shift;
-                    wall35 |= localWall5 >>> shift; 
-                    seen36 |= localSeen6 >>> shift;
-                    wall36 |= localWall6 >>> shift; 
-                    seen37 |= localSeen7 >>> shift;
-                    wall37 |= localWall7 >>> shift; 
-                    seen38 |= localSeen8 >>> shift;
-                    wall38 |= localWall8 >>> shift; 
-                    seen39 |= localSeen9 >>> shift;
-                    wall39 |= localWall9 >>> shift; 
-                    seen40 |= localSeen10 >>> shift;
-                    wall40 |= localWall10 >>> shift;
-                break;
-                
-                case 30: 
-                    seen29 |= localSeen0 >>> shift;
-                    wall29 |= localWall0 >>> shift; 
-                    seen30 |= localSeen1 >>> shift;
-                    wall30 |= localWall1 >>> shift; 
-                    seen31 |= localSeen2 >>> shift;
-                    wall31 |= localWall2 >>> shift; 
-                    seen32 |= localSeen3 >>> shift;
-                    wall32 |= localWall3 >>> shift; 
-                    seen33 |= localSeen4 >>> shift;
-                    wall33 |= localWall4 >>> shift; 
-                    seen34 |= localSeen5 >>> shift;
-                    wall34 |= localWall5 >>> shift; 
-                    seen35 |= localSeen6 >>> shift;
-                    wall35 |= localWall6 >>> shift; 
-                    seen36 |= localSeen7 >>> shift;
-                    wall36 |= localWall7 >>> shift; 
-                    seen37 |= localSeen8 >>> shift;
-                    wall37 |= localWall8 >>> shift; 
-                    seen38 |= localSeen9 >>> shift;
-                    wall38 |= localWall9 >>> shift; 
-                    seen39 |= localSeen10 >>> shift;
-                    wall39 |= localWall10 >>> shift;
-                break;
-                
-            }
-        }
-    }
-
-    private static void updateGlobalVisionHi(int topY) {
-        int shift = 53 - rc.getLocation().x;
-        if(shift >= 0) { // Splitting outside the loop saves about ~40 bytecode but doubles the length
-            switch(topY) {
-                
-                case 31: 
-                    seen28 |= localSeen0 << shift;
-                    wall28 |= localWall0 << shift; 
-                    seen29 |= localSeen1 << shift;
-                    wall29 |= localWall1 << shift; 
-                    seen30 |= localSeen2 << shift;
-                    wall30 |= localWall2 << shift; 
-                    seen31 |= localSeen3 << shift;
-                    wall31 |= localWall3 << shift; 
-                    seen32 |= localSeen4 << shift;
-                    wall32 |= localWall4 << shift; 
-                    seen33 |= localSeen5 << shift;
-                    wall33 |= localWall5 << shift; 
-                    seen34 |= localSeen6 << shift;
-                    wall34 |= localWall6 << shift; 
-                    seen35 |= localSeen7 << shift;
-                    wall35 |= localWall7 << shift; 
-                    seen36 |= localSeen8 << shift;
-                    wall36 |= localWall8 << shift; 
-                    seen37 |= localSeen9 << shift;
-                    wall37 |= localWall9 << shift; 
-                    seen38 |= localSeen10 << shift;
-                    wall38 |= localWall10 << shift;
-                break;
-                
-                case 32: 
-                    seen27 |= localSeen0 << shift;
-                    wall27 |= localWall0 << shift; 
-                    seen28 |= localSeen1 << shift;
-                    wall28 |= localWall1 << shift; 
-                    seen29 |= localSeen2 << shift;
-                    wall29 |= localWall2 << shift; 
-                    seen30 |= localSeen3 << shift;
-                    wall30 |= localWall3 << shift; 
-                    seen31 |= localSeen4 << shift;
-                    wall31 |= localWall4 << shift; 
-                    seen32 |= localSeen5 << shift;
-                    wall32 |= localWall5 << shift; 
-                    seen33 |= localSeen6 << shift;
-                    wall33 |= localWall6 << shift; 
-                    seen34 |= localSeen7 << shift;
-                    wall34 |= localWall7 << shift; 
-                    seen35 |= localSeen8 << shift;
-                    wall35 |= localWall8 << shift; 
-                    seen36 |= localSeen9 << shift;
-                    wall36 |= localWall9 << shift; 
-                    seen37 |= localSeen10 << shift;
-                    wall37 |= localWall10 << shift;
-                break;
-                
-                case 33: 
-                    seen26 |= localSeen0 << shift;
-                    wall26 |= localWall0 << shift; 
-                    seen27 |= localSeen1 << shift;
-                    wall27 |= localWall1 << shift; 
-                    seen28 |= localSeen2 << shift;
-                    wall28 |= localWall2 << shift; 
-                    seen29 |= localSeen3 << shift;
-                    wall29 |= localWall3 << shift; 
-                    seen30 |= localSeen4 << shift;
-                    wall30 |= localWall4 << shift; 
-                    seen31 |= localSeen5 << shift;
-                    wall31 |= localWall5 << shift; 
-                    seen32 |= localSeen6 << shift;
-                    wall32 |= localWall6 << shift; 
-                    seen33 |= localSeen7 << shift;
-                    wall33 |= localWall7 << shift; 
-                    seen34 |= localSeen8 << shift;
-                    wall34 |= localWall8 << shift; 
-                    seen35 |= localSeen9 << shift;
-                    wall35 |= localWall9 << shift; 
-                    seen36 |= localSeen10 << shift;
-                    wall36 |= localWall10 << shift;
-                break;
-                
-                case 34: 
-                    seen25 |= localSeen0 << shift;
-                    wall25 |= localWall0 << shift; 
-                    seen26 |= localSeen1 << shift;
-                    wall26 |= localWall1 << shift; 
-                    seen27 |= localSeen2 << shift;
-                    wall27 |= localWall2 << shift; 
-                    seen28 |= localSeen3 << shift;
-                    wall28 |= localWall3 << shift; 
-                    seen29 |= localSeen4 << shift;
-                    wall29 |= localWall4 << shift; 
-                    seen30 |= localSeen5 << shift;
-                    wall30 |= localWall5 << shift; 
-                    seen31 |= localSeen6 << shift;
-                    wall31 |= localWall6 << shift; 
-                    seen32 |= localSeen7 << shift;
-                    wall32 |= localWall7 << shift; 
-                    seen33 |= localSeen8 << shift;
-                    wall33 |= localWall8 << shift; 
-                    seen34 |= localSeen9 << shift;
-                    wall34 |= localWall9 << shift; 
-                    seen35 |= localSeen10 << shift;
-                    wall35 |= localWall10 << shift;
-                break;
-                
-                case 35: 
-                    seen24 |= localSeen0 << shift;
-                    wall24 |= localWall0 << shift; 
-                    seen25 |= localSeen1 << shift;
-                    wall25 |= localWall1 << shift; 
-                    seen26 |= localSeen2 << shift;
-                    wall26 |= localWall2 << shift; 
-                    seen27 |= localSeen3 << shift;
-                    wall27 |= localWall3 << shift; 
-                    seen28 |= localSeen4 << shift;
-                    wall28 |= localWall4 << shift; 
-                    seen29 |= localSeen5 << shift;
-                    wall29 |= localWall5 << shift; 
-                    seen30 |= localSeen6 << shift;
-                    wall30 |= localWall6 << shift; 
-                    seen31 |= localSeen7 << shift;
-                    wall31 |= localWall7 << shift; 
-                    seen32 |= localSeen8 << shift;
-                    wall32 |= localWall8 << shift; 
-                    seen33 |= localSeen9 << shift;
-                    wall33 |= localWall9 << shift; 
-                    seen34 |= localSeen10 << shift;
-                    wall34 |= localWall10 << shift;
-                break;
-                
-                case 36: 
-                    seen23 |= localSeen0 << shift;
-                    wall23 |= localWall0 << shift; 
-                    seen24 |= localSeen1 << shift;
-                    wall24 |= localWall1 << shift; 
-                    seen25 |= localSeen2 << shift;
-                    wall25 |= localWall2 << shift; 
-                    seen26 |= localSeen3 << shift;
-                    wall26 |= localWall3 << shift; 
-                    seen27 |= localSeen4 << shift;
-                    wall27 |= localWall4 << shift; 
-                    seen28 |= localSeen5 << shift;
-                    wall28 |= localWall5 << shift; 
-                    seen29 |= localSeen6 << shift;
-                    wall29 |= localWall6 << shift; 
-                    seen30 |= localSeen7 << shift;
-                    wall30 |= localWall7 << shift; 
-                    seen31 |= localSeen8 << shift;
-                    wall31 |= localWall8 << shift; 
-                    seen32 |= localSeen9 << shift;
-                    wall32 |= localWall9 << shift; 
-                    seen33 |= localSeen10 << shift;
-                    wall33 |= localWall10 << shift;
-                break;
-                
-                case 37: 
-                    seen22 |= localSeen0 << shift;
-                    wall22 |= localWall0 << shift; 
-                    seen23 |= localSeen1 << shift;
-                    wall23 |= localWall1 << shift; 
-                    seen24 |= localSeen2 << shift;
-                    wall24 |= localWall2 << shift; 
-                    seen25 |= localSeen3 << shift;
-                    wall25 |= localWall3 << shift; 
-                    seen26 |= localSeen4 << shift;
-                    wall26 |= localWall4 << shift; 
-                    seen27 |= localSeen5 << shift;
-                    wall27 |= localWall5 << shift; 
-                    seen28 |= localSeen6 << shift;
-                    wall28 |= localWall6 << shift; 
-                    seen29 |= localSeen7 << shift;
-                    wall29 |= localWall7 << shift; 
-                    seen30 |= localSeen8 << shift;
-                    wall30 |= localWall8 << shift; 
-                    seen31 |= localSeen9 << shift;
-                    wall31 |= localWall9 << shift; 
-                    seen32 |= localSeen10 << shift;
-                    wall32 |= localWall10 << shift;
-                break;
-                
-                case 38: 
-                    seen21 |= localSeen0 << shift;
-                    wall21 |= localWall0 << shift; 
-                    seen22 |= localSeen1 << shift;
-                    wall22 |= localWall1 << shift; 
-                    seen23 |= localSeen2 << shift;
-                    wall23 |= localWall2 << shift; 
-                    seen24 |= localSeen3 << shift;
-                    wall24 |= localWall3 << shift; 
-                    seen25 |= localSeen4 << shift;
-                    wall25 |= localWall4 << shift; 
-                    seen26 |= localSeen5 << shift;
-                    wall26 |= localWall5 << shift; 
-                    seen27 |= localSeen6 << shift;
-                    wall27 |= localWall6 << shift; 
-                    seen28 |= localSeen7 << shift;
-                    wall28 |= localWall7 << shift; 
-                    seen29 |= localSeen8 << shift;
-                    wall29 |= localWall8 << shift; 
-                    seen30 |= localSeen9 << shift;
-                    wall30 |= localWall9 << shift; 
-                    seen31 |= localSeen10 << shift;
-                    wall31 |= localWall10 << shift;
-                break;
-                
-                case 39: 
-                    seen20 |= localSeen0 << shift;
-                    wall20 |= localWall0 << shift; 
-                    seen21 |= localSeen1 << shift;
-                    wall21 |= localWall1 << shift; 
-                    seen22 |= localSeen2 << shift;
-                    wall22 |= localWall2 << shift; 
-                    seen23 |= localSeen3 << shift;
-                    wall23 |= localWall3 << shift; 
-                    seen24 |= localSeen4 << shift;
-                    wall24 |= localWall4 << shift; 
-                    seen25 |= localSeen5 << shift;
-                    wall25 |= localWall5 << shift; 
-                    seen26 |= localSeen6 << shift;
-                    wall26 |= localWall6 << shift; 
-                    seen27 |= localSeen7 << shift;
-                    wall27 |= localWall7 << shift; 
-                    seen28 |= localSeen8 << shift;
-                    wall28 |= localWall8 << shift; 
-                    seen29 |= localSeen9 << shift;
-                    wall29 |= localWall9 << shift; 
-                    seen30 |= localSeen10 << shift;
-                    wall30 |= localWall10 << shift;
-                break;
-                
-                case 40: 
-                    seen19 |= localSeen0 << shift;
-                    wall19 |= localWall0 << shift; 
-                    seen20 |= localSeen1 << shift;
-                    wall20 |= localWall1 << shift; 
-                    seen21 |= localSeen2 << shift;
-                    wall21 |= localWall2 << shift; 
-                    seen22 |= localSeen3 << shift;
-                    wall22 |= localWall3 << shift; 
-                    seen23 |= localSeen4 << shift;
-                    wall23 |= localWall4 << shift; 
-                    seen24 |= localSeen5 << shift;
-                    wall24 |= localWall5 << shift; 
-                    seen25 |= localSeen6 << shift;
-                    wall25 |= localWall6 << shift; 
-                    seen26 |= localSeen7 << shift;
-                    wall26 |= localWall7 << shift; 
-                    seen27 |= localSeen8 << shift;
-                    wall27 |= localWall8 << shift; 
-                    seen28 |= localSeen9 << shift;
-                    wall28 |= localWall9 << shift; 
-                    seen29 |= localSeen10 << shift;
-                    wall29 |= localWall10 << shift;
-                break;
-                
-                case 41: 
-                    seen18 |= localSeen0 << shift;
-                    wall18 |= localWall0 << shift; 
-                    seen19 |= localSeen1 << shift;
-                    wall19 |= localWall1 << shift; 
-                    seen20 |= localSeen2 << shift;
-                    wall20 |= localWall2 << shift; 
-                    seen21 |= localSeen3 << shift;
-                    wall21 |= localWall3 << shift; 
-                    seen22 |= localSeen4 << shift;
-                    wall22 |= localWall4 << shift; 
-                    seen23 |= localSeen5 << shift;
-                    wall23 |= localWall5 << shift; 
-                    seen24 |= localSeen6 << shift;
-                    wall24 |= localWall6 << shift; 
-                    seen25 |= localSeen7 << shift;
-                    wall25 |= localWall7 << shift; 
-                    seen26 |= localSeen8 << shift;
-                    wall26 |= localWall8 << shift; 
-                    seen27 |= localSeen9 << shift;
-                    wall27 |= localWall9 << shift; 
-                    seen28 |= localSeen10 << shift;
-                    wall28 |= localWall10 << shift;
-                break;
-                
-                case 42: 
-                    seen17 |= localSeen0 << shift;
-                    wall17 |= localWall0 << shift; 
-                    seen18 |= localSeen1 << shift;
-                    wall18 |= localWall1 << shift; 
-                    seen19 |= localSeen2 << shift;
-                    wall19 |= localWall2 << shift; 
-                    seen20 |= localSeen3 << shift;
-                    wall20 |= localWall3 << shift; 
-                    seen21 |= localSeen4 << shift;
-                    wall21 |= localWall4 << shift; 
-                    seen22 |= localSeen5 << shift;
-                    wall22 |= localWall5 << shift; 
-                    seen23 |= localSeen6 << shift;
-                    wall23 |= localWall6 << shift; 
-                    seen24 |= localSeen7 << shift;
-                    wall24 |= localWall7 << shift; 
-                    seen25 |= localSeen8 << shift;
-                    wall25 |= localWall8 << shift; 
-                    seen26 |= localSeen9 << shift;
-                    wall26 |= localWall9 << shift; 
-                    seen27 |= localSeen10 << shift;
-                    wall27 |= localWall10 << shift;
-                break;
-                
-                case 43: 
-                    seen16 |= localSeen0 << shift;
-                    wall16 |= localWall0 << shift; 
-                    seen17 |= localSeen1 << shift;
-                    wall17 |= localWall1 << shift; 
-                    seen18 |= localSeen2 << shift;
-                    wall18 |= localWall2 << shift; 
-                    seen19 |= localSeen3 << shift;
-                    wall19 |= localWall3 << shift; 
-                    seen20 |= localSeen4 << shift;
-                    wall20 |= localWall4 << shift; 
-                    seen21 |= localSeen5 << shift;
-                    wall21 |= localWall5 << shift; 
-                    seen22 |= localSeen6 << shift;
-                    wall22 |= localWall6 << shift; 
-                    seen23 |= localSeen7 << shift;
-                    wall23 |= localWall7 << shift; 
-                    seen24 |= localSeen8 << shift;
-                    wall24 |= localWall8 << shift; 
-                    seen25 |= localSeen9 << shift;
-                    wall25 |= localWall9 << shift; 
-                    seen26 |= localSeen10 << shift;
-                    wall26 |= localWall10 << shift;
-                break;
-                
-                case 44: 
-                    seen15 |= localSeen0 << shift;
-                    wall15 |= localWall0 << shift; 
-                    seen16 |= localSeen1 << shift;
-                    wall16 |= localWall1 << shift; 
-                    seen17 |= localSeen2 << shift;
-                    wall17 |= localWall2 << shift; 
-                    seen18 |= localSeen3 << shift;
-                    wall18 |= localWall3 << shift; 
-                    seen19 |= localSeen4 << shift;
-                    wall19 |= localWall4 << shift; 
-                    seen20 |= localSeen5 << shift;
-                    wall20 |= localWall5 << shift; 
-                    seen21 |= localSeen6 << shift;
-                    wall21 |= localWall6 << shift; 
-                    seen22 |= localSeen7 << shift;
-                    wall22 |= localWall7 << shift; 
-                    seen23 |= localSeen8 << shift;
-                    wall23 |= localWall8 << shift; 
-                    seen24 |= localSeen9 << shift;
-                    wall24 |= localWall9 << shift; 
-                    seen25 |= localSeen10 << shift;
-                    wall25 |= localWall10 << shift;
-                break;
-                
-                case 45: 
-                    seen14 |= localSeen0 << shift;
-                    wall14 |= localWall0 << shift; 
-                    seen15 |= localSeen1 << shift;
-                    wall15 |= localWall1 << shift; 
-                    seen16 |= localSeen2 << shift;
-                    wall16 |= localWall2 << shift; 
-                    seen17 |= localSeen3 << shift;
-                    wall17 |= localWall3 << shift; 
-                    seen18 |= localSeen4 << shift;
-                    wall18 |= localWall4 << shift; 
-                    seen19 |= localSeen5 << shift;
-                    wall19 |= localWall5 << shift; 
-                    seen20 |= localSeen6 << shift;
-                    wall20 |= localWall6 << shift; 
-                    seen21 |= localSeen7 << shift;
-                    wall21 |= localWall7 << shift; 
-                    seen22 |= localSeen8 << shift;
-                    wall22 |= localWall8 << shift; 
-                    seen23 |= localSeen9 << shift;
-                    wall23 |= localWall9 << shift; 
-                    seen24 |= localSeen10 << shift;
-                    wall24 |= localWall10 << shift;
-                break;
-                
-                case 46: 
-                    seen13 |= localSeen0 << shift;
-                    wall13 |= localWall0 << shift; 
-                    seen14 |= localSeen1 << shift;
-                    wall14 |= localWall1 << shift; 
-                    seen15 |= localSeen2 << shift;
-                    wall15 |= localWall2 << shift; 
-                    seen16 |= localSeen3 << shift;
-                    wall16 |= localWall3 << shift; 
-                    seen17 |= localSeen4 << shift;
-                    wall17 |= localWall4 << shift; 
-                    seen18 |= localSeen5 << shift;
-                    wall18 |= localWall5 << shift; 
-                    seen19 |= localSeen6 << shift;
-                    wall19 |= localWall6 << shift; 
-                    seen20 |= localSeen7 << shift;
-                    wall20 |= localWall7 << shift; 
-                    seen21 |= localSeen8 << shift;
-                    wall21 |= localWall8 << shift; 
-                    seen22 |= localSeen9 << shift;
-                    wall22 |= localWall9 << shift; 
-                    seen23 |= localSeen10 << shift;
-                    wall23 |= localWall10 << shift;
-                break;
-                
-                case 47: 
-                    seen12 |= localSeen0 << shift;
-                    wall12 |= localWall0 << shift; 
-                    seen13 |= localSeen1 << shift;
-                    wall13 |= localWall1 << shift; 
-                    seen14 |= localSeen2 << shift;
-                    wall14 |= localWall2 << shift; 
-                    seen15 |= localSeen3 << shift;
-                    wall15 |= localWall3 << shift; 
-                    seen16 |= localSeen4 << shift;
-                    wall16 |= localWall4 << shift; 
-                    seen17 |= localSeen5 << shift;
-                    wall17 |= localWall5 << shift; 
-                    seen18 |= localSeen6 << shift;
-                    wall18 |= localWall6 << shift; 
-                    seen19 |= localSeen7 << shift;
-                    wall19 |= localWall7 << shift; 
-                    seen20 |= localSeen8 << shift;
-                    wall20 |= localWall8 << shift; 
-                    seen21 |= localSeen9 << shift;
-                    wall21 |= localWall9 << shift; 
-                    seen22 |= localSeen10 << shift;
-                    wall22 |= localWall10 << shift;
-                break;
-                
-                case 48: 
-                    seen11 |= localSeen0 << shift;
-                    wall11 |= localWall0 << shift; 
-                    seen12 |= localSeen1 << shift;
-                    wall12 |= localWall1 << shift; 
-                    seen13 |= localSeen2 << shift;
-                    wall13 |= localWall2 << shift; 
-                    seen14 |= localSeen3 << shift;
-                    wall14 |= localWall3 << shift; 
-                    seen15 |= localSeen4 << shift;
-                    wall15 |= localWall4 << shift; 
-                    seen16 |= localSeen5 << shift;
-                    wall16 |= localWall5 << shift; 
-                    seen17 |= localSeen6 << shift;
-                    wall17 |= localWall6 << shift; 
-                    seen18 |= localSeen7 << shift;
-                    wall18 |= localWall7 << shift; 
-                    seen19 |= localSeen8 << shift;
-                    wall19 |= localWall8 << shift; 
-                    seen20 |= localSeen9 << shift;
-                    wall20 |= localWall9 << shift; 
-                    seen21 |= localSeen10 << shift;
-                    wall21 |= localWall10 << shift;
-                break;
-                
-                case 49: 
-                    seen10 |= localSeen0 << shift;
-                    wall10 |= localWall0 << shift; 
-                    seen11 |= localSeen1 << shift;
-                    wall11 |= localWall1 << shift; 
-                    seen12 |= localSeen2 << shift;
-                    wall12 |= localWall2 << shift; 
-                    seen13 |= localSeen3 << shift;
-                    wall13 |= localWall3 << shift; 
-                    seen14 |= localSeen4 << shift;
-                    wall14 |= localWall4 << shift; 
-                    seen15 |= localSeen5 << shift;
-                    wall15 |= localWall5 << shift; 
-                    seen16 |= localSeen6 << shift;
-                    wall16 |= localWall6 << shift; 
-                    seen17 |= localSeen7 << shift;
-                    wall17 |= localWall7 << shift; 
-                    seen18 |= localSeen8 << shift;
-                    wall18 |= localWall8 << shift; 
-                    seen19 |= localSeen9 << shift;
-                    wall19 |= localWall9 << shift; 
-                    seen20 |= localSeen10 << shift;
-                    wall20 |= localWall10 << shift;
-                break;
-                
-                case 50: 
-                    seen9 |= localSeen0 << shift;
-                    wall9 |= localWall0 << shift; 
-                    seen10 |= localSeen1 << shift;
-                    wall10 |= localWall1 << shift; 
-                    seen11 |= localSeen2 << shift;
-                    wall11 |= localWall2 << shift; 
-                    seen12 |= localSeen3 << shift;
-                    wall12 |= localWall3 << shift; 
-                    seen13 |= localSeen4 << shift;
-                    wall13 |= localWall4 << shift; 
-                    seen14 |= localSeen5 << shift;
-                    wall14 |= localWall5 << shift; 
-                    seen15 |= localSeen6 << shift;
-                    wall15 |= localWall6 << shift; 
-                    seen16 |= localSeen7 << shift;
-                    wall16 |= localWall7 << shift; 
-                    seen17 |= localSeen8 << shift;
-                    wall17 |= localWall8 << shift; 
-                    seen18 |= localSeen9 << shift;
-                    wall18 |= localWall9 << shift; 
-                    seen19 |= localSeen10 << shift;
-                    wall19 |= localWall10 << shift;
-                break;
-                
-                case 51: 
-                    seen8 |= localSeen0 << shift;
-                    wall8 |= localWall0 << shift; 
-                    seen9 |= localSeen1 << shift;
-                    wall9 |= localWall1 << shift; 
-                    seen10 |= localSeen2 << shift;
-                    wall10 |= localWall2 << shift; 
-                    seen11 |= localSeen3 << shift;
-                    wall11 |= localWall3 << shift; 
-                    seen12 |= localSeen4 << shift;
-                    wall12 |= localWall4 << shift; 
-                    seen13 |= localSeen5 << shift;
-                    wall13 |= localWall5 << shift; 
-                    seen14 |= localSeen6 << shift;
-                    wall14 |= localWall6 << shift; 
-                    seen15 |= localSeen7 << shift;
-                    wall15 |= localWall7 << shift; 
-                    seen16 |= localSeen8 << shift;
-                    wall16 |= localWall8 << shift; 
-                    seen17 |= localSeen9 << shift;
-                    wall17 |= localWall9 << shift; 
-                    seen18 |= localSeen10 << shift;
-                    wall18 |= localWall10 << shift;
-                break;
-                
-                case 52: 
-                    seen7 |= localSeen0 << shift;
-                    wall7 |= localWall0 << shift; 
-                    seen8 |= localSeen1 << shift;
-                    wall8 |= localWall1 << shift; 
-                    seen9 |= localSeen2 << shift;
-                    wall9 |= localWall2 << shift; 
-                    seen10 |= localSeen3 << shift;
-                    wall10 |= localWall3 << shift; 
-                    seen11 |= localSeen4 << shift;
-                    wall11 |= localWall4 << shift; 
-                    seen12 |= localSeen5 << shift;
-                    wall12 |= localWall5 << shift; 
-                    seen13 |= localSeen6 << shift;
-                    wall13 |= localWall6 << shift; 
-                    seen14 |= localSeen7 << shift;
-                    wall14 |= localWall7 << shift; 
-                    seen15 |= localSeen8 << shift;
-                    wall15 |= localWall8 << shift; 
-                    seen16 |= localSeen9 << shift;
-                    wall16 |= localWall9 << shift; 
-                    seen17 |= localSeen10 << shift;
-                    wall17 |= localWall10 << shift;
-                break;
-                
-                case 53: 
-                    seen6 |= localSeen0 << shift;
-                    wall6 |= localWall0 << shift; 
-                    seen7 |= localSeen1 << shift;
-                    wall7 |= localWall1 << shift; 
-                    seen8 |= localSeen2 << shift;
-                    wall8 |= localWall2 << shift; 
-                    seen9 |= localSeen3 << shift;
-                    wall9 |= localWall3 << shift; 
-                    seen10 |= localSeen4 << shift;
-                    wall10 |= localWall4 << shift; 
-                    seen11 |= localSeen5 << shift;
-                    wall11 |= localWall5 << shift; 
-                    seen12 |= localSeen6 << shift;
-                    wall12 |= localWall6 << shift; 
-                    seen13 |= localSeen7 << shift;
-                    wall13 |= localWall7 << shift; 
-                    seen14 |= localSeen8 << shift;
-                    wall14 |= localWall8 << shift; 
-                    seen15 |= localSeen9 << shift;
-                    wall15 |= localWall9 << shift; 
-                    seen16 |= localSeen10 << shift;
-                    wall16 |= localWall10 << shift;
-                break;
-                
-                case 54: 
-                    seen5 |= localSeen0 << shift;
-                    wall5 |= localWall0 << shift; 
-                    seen6 |= localSeen1 << shift;
-                    wall6 |= localWall1 << shift; 
-                    seen7 |= localSeen2 << shift;
-                    wall7 |= localWall2 << shift; 
-                    seen8 |= localSeen3 << shift;
-                    wall8 |= localWall3 << shift; 
-                    seen9 |= localSeen4 << shift;
-                    wall9 |= localWall4 << shift; 
-                    seen10 |= localSeen5 << shift;
-                    wall10 |= localWall5 << shift; 
-                    seen11 |= localSeen6 << shift;
-                    wall11 |= localWall6 << shift; 
-                    seen12 |= localSeen7 << shift;
-                    wall12 |= localWall7 << shift; 
-                    seen13 |= localSeen8 << shift;
-                    wall13 |= localWall8 << shift; 
-                    seen14 |= localSeen9 << shift;
-                    wall14 |= localWall9 << shift; 
-                    seen15 |= localSeen10 << shift;
-                    wall15 |= localWall10 << shift;
-                break;
-                
-                case 55: 
-                    seen4 |= localSeen0 << shift;
-                    wall4 |= localWall0 << shift; 
-                    seen5 |= localSeen1 << shift;
-                    wall5 |= localWall1 << shift; 
-                    seen6 |= localSeen2 << shift;
-                    wall6 |= localWall2 << shift; 
-                    seen7 |= localSeen3 << shift;
-                    wall7 |= localWall3 << shift; 
-                    seen8 |= localSeen4 << shift;
-                    wall8 |= localWall4 << shift; 
-                    seen9 |= localSeen5 << shift;
-                    wall9 |= localWall5 << shift; 
-                    seen10 |= localSeen6 << shift;
-                    wall10 |= localWall6 << shift; 
-                    seen11 |= localSeen7 << shift;
-                    wall11 |= localWall7 << shift; 
-                    seen12 |= localSeen8 << shift;
-                    wall12 |= localWall8 << shift; 
-                    seen13 |= localSeen9 << shift;
-                    wall13 |= localWall9 << shift; 
-                    seen14 |= localSeen10 << shift;
-                    wall14 |= localWall10 << shift;
-                break;
-                
-                case 56: 
-                    seen3 |= localSeen0 << shift;
-                    wall3 |= localWall0 << shift; 
-                    seen4 |= localSeen1 << shift;
-                    wall4 |= localWall1 << shift; 
-                    seen5 |= localSeen2 << shift;
-                    wall5 |= localWall2 << shift; 
-                    seen6 |= localSeen3 << shift;
-                    wall6 |= localWall3 << shift; 
-                    seen7 |= localSeen4 << shift;
-                    wall7 |= localWall4 << shift; 
-                    seen8 |= localSeen5 << shift;
-                    wall8 |= localWall5 << shift; 
-                    seen9 |= localSeen6 << shift;
-                    wall9 |= localWall6 << shift; 
-                    seen10 |= localSeen7 << shift;
-                    wall10 |= localWall7 << shift; 
-                    seen11 |= localSeen8 << shift;
-                    wall11 |= localWall8 << shift; 
-                    seen12 |= localSeen9 << shift;
-                    wall12 |= localWall9 << shift; 
-                    seen13 |= localSeen10 << shift;
-                    wall13 |= localWall10 << shift;
-                break;
-                
-                case 57: 
-                    seen2 |= localSeen0 << shift;
-                    wall2 |= localWall0 << shift; 
-                    seen3 |= localSeen1 << shift;
-                    wall3 |= localWall1 << shift; 
-                    seen4 |= localSeen2 << shift;
-                    wall4 |= localWall2 << shift; 
-                    seen5 |= localSeen3 << shift;
-                    wall5 |= localWall3 << shift; 
-                    seen6 |= localSeen4 << shift;
-                    wall6 |= localWall4 << shift; 
-                    seen7 |= localSeen5 << shift;
-                    wall7 |= localWall5 << shift; 
-                    seen8 |= localSeen6 << shift;
-                    wall8 |= localWall6 << shift; 
-                    seen9 |= localSeen7 << shift;
-                    wall9 |= localWall7 << shift; 
-                    seen10 |= localSeen8 << shift;
-                    wall10 |= localWall8 << shift; 
-                    seen11 |= localSeen9 << shift;
-                    wall11 |= localWall9 << shift; 
-                    seen12 |= localSeen10 << shift;
-                    wall12 |= localWall10 << shift;
-                break;
-                
-                case 58: 
-                    seen1 |= localSeen0 << shift;
-                    wall1 |= localWall0 << shift; 
-                    seen2 |= localSeen1 << shift;
-                    wall2 |= localWall1 << shift; 
-                    seen3 |= localSeen2 << shift;
-                    wall3 |= localWall2 << shift; 
-                    seen4 |= localSeen3 << shift;
-                    wall4 |= localWall3 << shift; 
-                    seen5 |= localSeen4 << shift;
-                    wall5 |= localWall4 << shift; 
-                    seen6 |= localSeen5 << shift;
-                    wall6 |= localWall5 << shift; 
-                    seen7 |= localSeen6 << shift;
-                    wall7 |= localWall6 << shift; 
-                    seen8 |= localSeen7 << shift;
-                    wall8 |= localWall7 << shift; 
-                    seen9 |= localSeen8 << shift;
-                    wall9 |= localWall8 << shift; 
-                    seen10 |= localSeen9 << shift;
-                    wall10 |= localWall9 << shift; 
-                    seen11 |= localSeen10 << shift;
-                    wall11 |= localWall10 << shift;
-                break;
-                
-                case 59: 
-                    seen0 |= localSeen0 << shift;
-                    wall0 |= localWall0 << shift; 
-                    seen1 |= localSeen1 << shift;
-                    wall1 |= localWall1 << shift; 
-                    seen2 |= localSeen2 << shift;
-                    wall2 |= localWall2 << shift; 
-                    seen3 |= localSeen3 << shift;
-                    wall3 |= localWall3 << shift; 
-                    seen4 |= localSeen4 << shift;
-                    wall4 |= localWall4 << shift; 
-                    seen5 |= localSeen5 << shift;
-                    wall5 |= localWall5 << shift; 
-                    seen6 |= localSeen6 << shift;
-                    wall6 |= localWall6 << shift; 
-                    seen7 |= localSeen7 << shift;
-                    wall7 |= localWall7 << shift; 
-                    seen8 |= localSeen8 << shift;
-                    wall8 |= localWall8 << shift; 
-                    seen9 |= localSeen9 << shift;
-                    wall9 |= localWall9 << shift; 
-                    seen10 |= localSeen10 << shift;
-                    wall10 |= localWall10 << shift;
-                break;
-                
-                case 60: 
-                    seen0 |= localSeen1 << shift;
-                    wall0 |= localWall1 << shift; 
-                    seen1 |= localSeen2 << shift;
-                    wall1 |= localWall2 << shift; 
-                    seen2 |= localSeen3 << shift;
-                    wall2 |= localWall3 << shift; 
-                    seen3 |= localSeen4 << shift;
-                    wall3 |= localWall4 << shift; 
-                    seen4 |= localSeen5 << shift;
-                    wall4 |= localWall5 << shift; 
-                    seen5 |= localSeen6 << shift;
-                    wall5 |= localWall6 << shift; 
-                    seen6 |= localSeen7 << shift;
-                    wall6 |= localWall7 << shift; 
-                    seen7 |= localSeen8 << shift;
-                    wall7 |= localWall8 << shift; 
-                    seen8 |= localSeen9 << shift;
-                    wall8 |= localWall9 << shift; 
-                    seen9 |= localSeen10 << shift;
-                    wall9 |= localWall10 << shift;
-                break;
-                
-                case 61: 
-                    seen0 |= localSeen2 << shift;
-                    wall0 |= localWall2 << shift; 
-                    seen1 |= localSeen3 << shift;
-                    wall1 |= localWall3 << shift; 
-                    seen2 |= localSeen4 << shift;
-                    wall2 |= localWall4 << shift; 
-                    seen3 |= localSeen5 << shift;
-                    wall3 |= localWall5 << shift; 
-                    seen4 |= localSeen6 << shift;
-                    wall4 |= localWall6 << shift; 
-                    seen5 |= localSeen7 << shift;
-                    wall5 |= localWall7 << shift; 
-                    seen6 |= localSeen8 << shift;
-                    wall6 |= localWall8 << shift; 
-                    seen7 |= localSeen9 << shift;
-                    wall7 |= localWall9 << shift; 
-                    seen8 |= localSeen10 << shift;
-                    wall8 |= localWall10 << shift;
-                break;
-                
-                case 62: 
-                    seen0 |= localSeen3 << shift;
-                    wall0 |= localWall3 << shift; 
-                    seen1 |= localSeen4 << shift;
-                    wall1 |= localWall4 << shift; 
-                    seen2 |= localSeen5 << shift;
-                    wall2 |= localWall5 << shift; 
-                    seen3 |= localSeen6 << shift;
-                    wall3 |= localWall6 << shift; 
-                    seen4 |= localSeen7 << shift;
-                    wall4 |= localWall7 << shift; 
-                    seen5 |= localSeen8 << shift;
-                    wall5 |= localWall8 << shift; 
-                    seen6 |= localSeen9 << shift;
-                    wall6 |= localWall9 << shift; 
-                    seen7 |= localSeen10 << shift;
-                    wall7 |= localWall10 << shift;
-                break;
-                
-                case 63: 
-                    seen0 |= localSeen4 << shift;
-                    wall0 |= localWall4 << shift; 
-                    seen1 |= localSeen5 << shift;
-                    wall1 |= localWall5 << shift; 
-                    seen2 |= localSeen6 << shift;
-                    wall2 |= localWall6 << shift; 
-                    seen3 |= localSeen7 << shift;
-                    wall3 |= localWall7 << shift; 
-                    seen4 |= localSeen8 << shift;
-                    wall4 |= localWall8 << shift; 
-                    seen5 |= localSeen9 << shift;
-                    wall5 |= localWall9 << shift; 
-                    seen6 |= localSeen10 << shift;
-                    wall6 |= localWall10 << shift;
-                break;
-                
-                case 64: 
-                    seen0 |= localSeen5 << shift;
-                    wall0 |= localWall5 << shift; 
-                    seen1 |= localSeen6 << shift;
-                    wall1 |= localWall6 << shift; 
-                    seen2 |= localSeen7 << shift;
-                    wall2 |= localWall7 << shift; 
-                    seen3 |= localSeen8 << shift;
-                    wall3 |= localWall8 << shift; 
-                    seen4 |= localSeen9 << shift;
-                    wall4 |= localWall9 << shift; 
-                    seen5 |= localSeen10 << shift;
-                    wall5 |= localWall10 << shift;
-                break;
-                
-                case 65: 
-                    seen0 |= localSeen6 << shift;
-                    wall0 |= localWall6 << shift; 
-                    seen1 |= localSeen7 << shift;
-                    wall1 |= localWall7 << shift; 
-                    seen2 |= localSeen8 << shift;
-                    wall2 |= localWall8 << shift; 
-                    seen3 |= localSeen9 << shift;
-                    wall3 |= localWall9 << shift; 
-                    seen4 |= localSeen10 << shift;
-                    wall4 |= localWall10 << shift;
-                break;
-                
-            }
-        } else {
-            shift = -shift;
-            switch(topY) {
-                
-                case 31: 
-                    seen28 |= localSeen0 >>> shift;
-                    wall28 |= localWall0 >>> shift; 
-                    seen29 |= localSeen1 >>> shift;
-                    wall29 |= localWall1 >>> shift; 
-                    seen30 |= localSeen2 >>> shift;
-                    wall30 |= localWall2 >>> shift; 
-                    seen31 |= localSeen3 >>> shift;
-                    wall31 |= localWall3 >>> shift; 
-                    seen32 |= localSeen4 >>> shift;
-                    wall32 |= localWall4 >>> shift; 
-                    seen33 |= localSeen5 >>> shift;
-                    wall33 |= localWall5 >>> shift; 
-                    seen34 |= localSeen6 >>> shift;
-                    wall34 |= localWall6 >>> shift; 
-                    seen35 |= localSeen7 >>> shift;
-                    wall35 |= localWall7 >>> shift; 
-                    seen36 |= localSeen8 >>> shift;
-                    wall36 |= localWall8 >>> shift; 
-                    seen37 |= localSeen9 >>> shift;
-                    wall37 |= localWall9 >>> shift; 
-                    seen38 |= localSeen10 >>> shift;
-                    wall38 |= localWall10 >>> shift;
-                break;
-                
-                case 32: 
-                    seen27 |= localSeen0 >>> shift;
-                    wall27 |= localWall0 >>> shift; 
-                    seen28 |= localSeen1 >>> shift;
-                    wall28 |= localWall1 >>> shift; 
-                    seen29 |= localSeen2 >>> shift;
-                    wall29 |= localWall2 >>> shift; 
-                    seen30 |= localSeen3 >>> shift;
-                    wall30 |= localWall3 >>> shift; 
-                    seen31 |= localSeen4 >>> shift;
-                    wall31 |= localWall4 >>> shift; 
-                    seen32 |= localSeen5 >>> shift;
-                    wall32 |= localWall5 >>> shift; 
-                    seen33 |= localSeen6 >>> shift;
-                    wall33 |= localWall6 >>> shift; 
-                    seen34 |= localSeen7 >>> shift;
-                    wall34 |= localWall7 >>> shift; 
-                    seen35 |= localSeen8 >>> shift;
-                    wall35 |= localWall8 >>> shift; 
-                    seen36 |= localSeen9 >>> shift;
-                    wall36 |= localWall9 >>> shift; 
-                    seen37 |= localSeen10 >>> shift;
-                    wall37 |= localWall10 >>> shift;
-                break;
-                
-                case 33: 
-                    seen26 |= localSeen0 >>> shift;
-                    wall26 |= localWall0 >>> shift; 
-                    seen27 |= localSeen1 >>> shift;
-                    wall27 |= localWall1 >>> shift; 
-                    seen28 |= localSeen2 >>> shift;
-                    wall28 |= localWall2 >>> shift; 
-                    seen29 |= localSeen3 >>> shift;
-                    wall29 |= localWall3 >>> shift; 
-                    seen30 |= localSeen4 >>> shift;
-                    wall30 |= localWall4 >>> shift; 
-                    seen31 |= localSeen5 >>> shift;
-                    wall31 |= localWall5 >>> shift; 
-                    seen32 |= localSeen6 >>> shift;
-                    wall32 |= localWall6 >>> shift; 
-                    seen33 |= localSeen7 >>> shift;
-                    wall33 |= localWall7 >>> shift; 
-                    seen34 |= localSeen8 >>> shift;
-                    wall34 |= localWall8 >>> shift; 
-                    seen35 |= localSeen9 >>> shift;
-                    wall35 |= localWall9 >>> shift; 
-                    seen36 |= localSeen10 >>> shift;
-                    wall36 |= localWall10 >>> shift;
-                break;
-                
-                case 34: 
-                    seen25 |= localSeen0 >>> shift;
-                    wall25 |= localWall0 >>> shift; 
-                    seen26 |= localSeen1 >>> shift;
-                    wall26 |= localWall1 >>> shift; 
-                    seen27 |= localSeen2 >>> shift;
-                    wall27 |= localWall2 >>> shift; 
-                    seen28 |= localSeen3 >>> shift;
-                    wall28 |= localWall3 >>> shift; 
-                    seen29 |= localSeen4 >>> shift;
-                    wall29 |= localWall4 >>> shift; 
-                    seen30 |= localSeen5 >>> shift;
-                    wall30 |= localWall5 >>> shift; 
-                    seen31 |= localSeen6 >>> shift;
-                    wall31 |= localWall6 >>> shift; 
-                    seen32 |= localSeen7 >>> shift;
-                    wall32 |= localWall7 >>> shift; 
-                    seen33 |= localSeen8 >>> shift;
-                    wall33 |= localWall8 >>> shift; 
-                    seen34 |= localSeen9 >>> shift;
-                    wall34 |= localWall9 >>> shift; 
-                    seen35 |= localSeen10 >>> shift;
-                    wall35 |= localWall10 >>> shift;
-                break;
-                
-                case 35: 
-                    seen24 |= localSeen0 >>> shift;
-                    wall24 |= localWall0 >>> shift; 
-                    seen25 |= localSeen1 >>> shift;
-                    wall25 |= localWall1 >>> shift; 
-                    seen26 |= localSeen2 >>> shift;
-                    wall26 |= localWall2 >>> shift; 
-                    seen27 |= localSeen3 >>> shift;
-                    wall27 |= localWall3 >>> shift; 
-                    seen28 |= localSeen4 >>> shift;
-                    wall28 |= localWall4 >>> shift; 
-                    seen29 |= localSeen5 >>> shift;
-                    wall29 |= localWall5 >>> shift; 
-                    seen30 |= localSeen6 >>> shift;
-                    wall30 |= localWall6 >>> shift; 
-                    seen31 |= localSeen7 >>> shift;
-                    wall31 |= localWall7 >>> shift; 
-                    seen32 |= localSeen8 >>> shift;
-                    wall32 |= localWall8 >>> shift; 
-                    seen33 |= localSeen9 >>> shift;
-                    wall33 |= localWall9 >>> shift; 
-                    seen34 |= localSeen10 >>> shift;
-                    wall34 |= localWall10 >>> shift;
-                break;
-                
-                case 36: 
-                    seen23 |= localSeen0 >>> shift;
-                    wall23 |= localWall0 >>> shift; 
-                    seen24 |= localSeen1 >>> shift;
-                    wall24 |= localWall1 >>> shift; 
-                    seen25 |= localSeen2 >>> shift;
-                    wall25 |= localWall2 >>> shift; 
-                    seen26 |= localSeen3 >>> shift;
-                    wall26 |= localWall3 >>> shift; 
-                    seen27 |= localSeen4 >>> shift;
-                    wall27 |= localWall4 >>> shift; 
-                    seen28 |= localSeen5 >>> shift;
-                    wall28 |= localWall5 >>> shift; 
-                    seen29 |= localSeen6 >>> shift;
-                    wall29 |= localWall6 >>> shift; 
-                    seen30 |= localSeen7 >>> shift;
-                    wall30 |= localWall7 >>> shift; 
-                    seen31 |= localSeen8 >>> shift;
-                    wall31 |= localWall8 >>> shift; 
-                    seen32 |= localSeen9 >>> shift;
-                    wall32 |= localWall9 >>> shift; 
-                    seen33 |= localSeen10 >>> shift;
-                    wall33 |= localWall10 >>> shift;
-                break;
-                
-                case 37: 
-                    seen22 |= localSeen0 >>> shift;
-                    wall22 |= localWall0 >>> shift; 
-                    seen23 |= localSeen1 >>> shift;
-                    wall23 |= localWall1 >>> shift; 
-                    seen24 |= localSeen2 >>> shift;
-                    wall24 |= localWall2 >>> shift; 
-                    seen25 |= localSeen3 >>> shift;
-                    wall25 |= localWall3 >>> shift; 
-                    seen26 |= localSeen4 >>> shift;
-                    wall26 |= localWall4 >>> shift; 
-                    seen27 |= localSeen5 >>> shift;
-                    wall27 |= localWall5 >>> shift; 
-                    seen28 |= localSeen6 >>> shift;
-                    wall28 |= localWall6 >>> shift; 
-                    seen29 |= localSeen7 >>> shift;
-                    wall29 |= localWall7 >>> shift; 
-                    seen30 |= localSeen8 >>> shift;
-                    wall30 |= localWall8 >>> shift; 
-                    seen31 |= localSeen9 >>> shift;
-                    wall31 |= localWall9 >>> shift; 
-                    seen32 |= localSeen10 >>> shift;
-                    wall32 |= localWall10 >>> shift;
-                break;
-                
-                case 38: 
-                    seen21 |= localSeen0 >>> shift;
-                    wall21 |= localWall0 >>> shift; 
-                    seen22 |= localSeen1 >>> shift;
-                    wall22 |= localWall1 >>> shift; 
-                    seen23 |= localSeen2 >>> shift;
-                    wall23 |= localWall2 >>> shift; 
-                    seen24 |= localSeen3 >>> shift;
-                    wall24 |= localWall3 >>> shift; 
-                    seen25 |= localSeen4 >>> shift;
-                    wall25 |= localWall4 >>> shift; 
-                    seen26 |= localSeen5 >>> shift;
-                    wall26 |= localWall5 >>> shift; 
-                    seen27 |= localSeen6 >>> shift;
-                    wall27 |= localWall6 >>> shift; 
-                    seen28 |= localSeen7 >>> shift;
-                    wall28 |= localWall7 >>> shift; 
-                    seen29 |= localSeen8 >>> shift;
-                    wall29 |= localWall8 >>> shift; 
-                    seen30 |= localSeen9 >>> shift;
-                    wall30 |= localWall9 >>> shift; 
-                    seen31 |= localSeen10 >>> shift;
-                    wall31 |= localWall10 >>> shift;
-                break;
-                
-                case 39: 
-                    seen20 |= localSeen0 >>> shift;
-                    wall20 |= localWall0 >>> shift; 
-                    seen21 |= localSeen1 >>> shift;
-                    wall21 |= localWall1 >>> shift; 
-                    seen22 |= localSeen2 >>> shift;
-                    wall22 |= localWall2 >>> shift; 
-                    seen23 |= localSeen3 >>> shift;
-                    wall23 |= localWall3 >>> shift; 
-                    seen24 |= localSeen4 >>> shift;
-                    wall24 |= localWall4 >>> shift; 
-                    seen25 |= localSeen5 >>> shift;
-                    wall25 |= localWall5 >>> shift; 
-                    seen26 |= localSeen6 >>> shift;
-                    wall26 |= localWall6 >>> shift; 
-                    seen27 |= localSeen7 >>> shift;
-                    wall27 |= localWall7 >>> shift; 
-                    seen28 |= localSeen8 >>> shift;
-                    wall28 |= localWall8 >>> shift; 
-                    seen29 |= localSeen9 >>> shift;
-                    wall29 |= localWall9 >>> shift; 
-                    seen30 |= localSeen10 >>> shift;
-                    wall30 |= localWall10 >>> shift;
-                break;
-                
-                case 40: 
-                    seen19 |= localSeen0 >>> shift;
-                    wall19 |= localWall0 >>> shift; 
-                    seen20 |= localSeen1 >>> shift;
-                    wall20 |= localWall1 >>> shift; 
-                    seen21 |= localSeen2 >>> shift;
-                    wall21 |= localWall2 >>> shift; 
-                    seen22 |= localSeen3 >>> shift;
-                    wall22 |= localWall3 >>> shift; 
-                    seen23 |= localSeen4 >>> shift;
-                    wall23 |= localWall4 >>> shift; 
-                    seen24 |= localSeen5 >>> shift;
-                    wall24 |= localWall5 >>> shift; 
-                    seen25 |= localSeen6 >>> shift;
-                    wall25 |= localWall6 >>> shift; 
-                    seen26 |= localSeen7 >>> shift;
-                    wall26 |= localWall7 >>> shift; 
-                    seen27 |= localSeen8 >>> shift;
-                    wall27 |= localWall8 >>> shift; 
-                    seen28 |= localSeen9 >>> shift;
-                    wall28 |= localWall9 >>> shift; 
-                    seen29 |= localSeen10 >>> shift;
-                    wall29 |= localWall10 >>> shift;
-                break;
-                
-                case 41: 
-                    seen18 |= localSeen0 >>> shift;
-                    wall18 |= localWall0 >>> shift; 
-                    seen19 |= localSeen1 >>> shift;
-                    wall19 |= localWall1 >>> shift; 
-                    seen20 |= localSeen2 >>> shift;
-                    wall20 |= localWall2 >>> shift; 
-                    seen21 |= localSeen3 >>> shift;
-                    wall21 |= localWall3 >>> shift; 
-                    seen22 |= localSeen4 >>> shift;
-                    wall22 |= localWall4 >>> shift; 
-                    seen23 |= localSeen5 >>> shift;
-                    wall23 |= localWall5 >>> shift; 
-                    seen24 |= localSeen6 >>> shift;
-                    wall24 |= localWall6 >>> shift; 
-                    seen25 |= localSeen7 >>> shift;
-                    wall25 |= localWall7 >>> shift; 
-                    seen26 |= localSeen8 >>> shift;
-                    wall26 |= localWall8 >>> shift; 
-                    seen27 |= localSeen9 >>> shift;
-                    wall27 |= localWall9 >>> shift; 
-                    seen28 |= localSeen10 >>> shift;
-                    wall28 |= localWall10 >>> shift;
-                break;
-                
-                case 42: 
-                    seen17 |= localSeen0 >>> shift;
-                    wall17 |= localWall0 >>> shift; 
-                    seen18 |= localSeen1 >>> shift;
-                    wall18 |= localWall1 >>> shift; 
-                    seen19 |= localSeen2 >>> shift;
-                    wall19 |= localWall2 >>> shift; 
-                    seen20 |= localSeen3 >>> shift;
-                    wall20 |= localWall3 >>> shift; 
-                    seen21 |= localSeen4 >>> shift;
-                    wall21 |= localWall4 >>> shift; 
-                    seen22 |= localSeen5 >>> shift;
-                    wall22 |= localWall5 >>> shift; 
-                    seen23 |= localSeen6 >>> shift;
-                    wall23 |= localWall6 >>> shift; 
-                    seen24 |= localSeen7 >>> shift;
-                    wall24 |= localWall7 >>> shift; 
-                    seen25 |= localSeen8 >>> shift;
-                    wall25 |= localWall8 >>> shift; 
-                    seen26 |= localSeen9 >>> shift;
-                    wall26 |= localWall9 >>> shift; 
-                    seen27 |= localSeen10 >>> shift;
-                    wall27 |= localWall10 >>> shift;
-                break;
-                
-                case 43: 
-                    seen16 |= localSeen0 >>> shift;
-                    wall16 |= localWall0 >>> shift; 
-                    seen17 |= localSeen1 >>> shift;
-                    wall17 |= localWall1 >>> shift; 
-                    seen18 |= localSeen2 >>> shift;
-                    wall18 |= localWall2 >>> shift; 
-                    seen19 |= localSeen3 >>> shift;
-                    wall19 |= localWall3 >>> shift; 
-                    seen20 |= localSeen4 >>> shift;
-                    wall20 |= localWall4 >>> shift; 
-                    seen21 |= localSeen5 >>> shift;
-                    wall21 |= localWall5 >>> shift; 
-                    seen22 |= localSeen6 >>> shift;
-                    wall22 |= localWall6 >>> shift; 
-                    seen23 |= localSeen7 >>> shift;
-                    wall23 |= localWall7 >>> shift; 
-                    seen24 |= localSeen8 >>> shift;
-                    wall24 |= localWall8 >>> shift; 
-                    seen25 |= localSeen9 >>> shift;
-                    wall25 |= localWall9 >>> shift; 
-                    seen26 |= localSeen10 >>> shift;
-                    wall26 |= localWall10 >>> shift;
-                break;
-                
-                case 44: 
-                    seen15 |= localSeen0 >>> shift;
-                    wall15 |= localWall0 >>> shift; 
-                    seen16 |= localSeen1 >>> shift;
-                    wall16 |= localWall1 >>> shift; 
-                    seen17 |= localSeen2 >>> shift;
-                    wall17 |= localWall2 >>> shift; 
-                    seen18 |= localSeen3 >>> shift;
-                    wall18 |= localWall3 >>> shift; 
-                    seen19 |= localSeen4 >>> shift;
-                    wall19 |= localWall4 >>> shift; 
-                    seen20 |= localSeen5 >>> shift;
-                    wall20 |= localWall5 >>> shift; 
-                    seen21 |= localSeen6 >>> shift;
-                    wall21 |= localWall6 >>> shift; 
-                    seen22 |= localSeen7 >>> shift;
-                    wall22 |= localWall7 >>> shift; 
-                    seen23 |= localSeen8 >>> shift;
-                    wall23 |= localWall8 >>> shift; 
-                    seen24 |= localSeen9 >>> shift;
-                    wall24 |= localWall9 >>> shift; 
-                    seen25 |= localSeen10 >>> shift;
-                    wall25 |= localWall10 >>> shift;
-                break;
-                
-                case 45: 
-                    seen14 |= localSeen0 >>> shift;
-                    wall14 |= localWall0 >>> shift; 
-                    seen15 |= localSeen1 >>> shift;
-                    wall15 |= localWall1 >>> shift; 
-                    seen16 |= localSeen2 >>> shift;
-                    wall16 |= localWall2 >>> shift; 
-                    seen17 |= localSeen3 >>> shift;
-                    wall17 |= localWall3 >>> shift; 
-                    seen18 |= localSeen4 >>> shift;
-                    wall18 |= localWall4 >>> shift; 
-                    seen19 |= localSeen5 >>> shift;
-                    wall19 |= localWall5 >>> shift; 
-                    seen20 |= localSeen6 >>> shift;
-                    wall20 |= localWall6 >>> shift; 
-                    seen21 |= localSeen7 >>> shift;
-                    wall21 |= localWall7 >>> shift; 
-                    seen22 |= localSeen8 >>> shift;
-                    wall22 |= localWall8 >>> shift; 
-                    seen23 |= localSeen9 >>> shift;
-                    wall23 |= localWall9 >>> shift; 
-                    seen24 |= localSeen10 >>> shift;
-                    wall24 |= localWall10 >>> shift;
-                break;
-                
-                case 46: 
-                    seen13 |= localSeen0 >>> shift;
-                    wall13 |= localWall0 >>> shift; 
-                    seen14 |= localSeen1 >>> shift;
-                    wall14 |= localWall1 >>> shift; 
-                    seen15 |= localSeen2 >>> shift;
-                    wall15 |= localWall2 >>> shift; 
-                    seen16 |= localSeen3 >>> shift;
-                    wall16 |= localWall3 >>> shift; 
-                    seen17 |= localSeen4 >>> shift;
-                    wall17 |= localWall4 >>> shift; 
-                    seen18 |= localSeen5 >>> shift;
-                    wall18 |= localWall5 >>> shift; 
-                    seen19 |= localSeen6 >>> shift;
-                    wall19 |= localWall6 >>> shift; 
-                    seen20 |= localSeen7 >>> shift;
-                    wall20 |= localWall7 >>> shift; 
-                    seen21 |= localSeen8 >>> shift;
-                    wall21 |= localWall8 >>> shift; 
-                    seen22 |= localSeen9 >>> shift;
-                    wall22 |= localWall9 >>> shift; 
-                    seen23 |= localSeen10 >>> shift;
-                    wall23 |= localWall10 >>> shift;
-                break;
-                
-                case 47: 
-                    seen12 |= localSeen0 >>> shift;
-                    wall12 |= localWall0 >>> shift; 
-                    seen13 |= localSeen1 >>> shift;
-                    wall13 |= localWall1 >>> shift; 
-                    seen14 |= localSeen2 >>> shift;
-                    wall14 |= localWall2 >>> shift; 
-                    seen15 |= localSeen3 >>> shift;
-                    wall15 |= localWall3 >>> shift; 
-                    seen16 |= localSeen4 >>> shift;
-                    wall16 |= localWall4 >>> shift; 
-                    seen17 |= localSeen5 >>> shift;
-                    wall17 |= localWall5 >>> shift; 
-                    seen18 |= localSeen6 >>> shift;
-                    wall18 |= localWall6 >>> shift; 
-                    seen19 |= localSeen7 >>> shift;
-                    wall19 |= localWall7 >>> shift; 
-                    seen20 |= localSeen8 >>> shift;
-                    wall20 |= localWall8 >>> shift; 
-                    seen21 |= localSeen9 >>> shift;
-                    wall21 |= localWall9 >>> shift; 
-                    seen22 |= localSeen10 >>> shift;
-                    wall22 |= localWall10 >>> shift;
-                break;
-                
-                case 48: 
-                    seen11 |= localSeen0 >>> shift;
-                    wall11 |= localWall0 >>> shift; 
-                    seen12 |= localSeen1 >>> shift;
-                    wall12 |= localWall1 >>> shift; 
-                    seen13 |= localSeen2 >>> shift;
-                    wall13 |= localWall2 >>> shift; 
-                    seen14 |= localSeen3 >>> shift;
-                    wall14 |= localWall3 >>> shift; 
-                    seen15 |= localSeen4 >>> shift;
-                    wall15 |= localWall4 >>> shift; 
-                    seen16 |= localSeen5 >>> shift;
-                    wall16 |= localWall5 >>> shift; 
-                    seen17 |= localSeen6 >>> shift;
-                    wall17 |= localWall6 >>> shift; 
-                    seen18 |= localSeen7 >>> shift;
-                    wall18 |= localWall7 >>> shift; 
-                    seen19 |= localSeen8 >>> shift;
-                    wall19 |= localWall8 >>> shift; 
-                    seen20 |= localSeen9 >>> shift;
-                    wall20 |= localWall9 >>> shift; 
-                    seen21 |= localSeen10 >>> shift;
-                    wall21 |= localWall10 >>> shift;
-                break;
-                
-                case 49: 
-                    seen10 |= localSeen0 >>> shift;
-                    wall10 |= localWall0 >>> shift; 
-                    seen11 |= localSeen1 >>> shift;
-                    wall11 |= localWall1 >>> shift; 
-                    seen12 |= localSeen2 >>> shift;
-                    wall12 |= localWall2 >>> shift; 
-                    seen13 |= localSeen3 >>> shift;
-                    wall13 |= localWall3 >>> shift; 
-                    seen14 |= localSeen4 >>> shift;
-                    wall14 |= localWall4 >>> shift; 
-                    seen15 |= localSeen5 >>> shift;
-                    wall15 |= localWall5 >>> shift; 
-                    seen16 |= localSeen6 >>> shift;
-                    wall16 |= localWall6 >>> shift; 
-                    seen17 |= localSeen7 >>> shift;
-                    wall17 |= localWall7 >>> shift; 
-                    seen18 |= localSeen8 >>> shift;
-                    wall18 |= localWall8 >>> shift; 
-                    seen19 |= localSeen9 >>> shift;
-                    wall19 |= localWall9 >>> shift; 
-                    seen20 |= localSeen10 >>> shift;
-                    wall20 |= localWall10 >>> shift;
-                break;
-                
-                case 50: 
-                    seen9 |= localSeen0 >>> shift;
-                    wall9 |= localWall0 >>> shift; 
-                    seen10 |= localSeen1 >>> shift;
-                    wall10 |= localWall1 >>> shift; 
-                    seen11 |= localSeen2 >>> shift;
-                    wall11 |= localWall2 >>> shift; 
-                    seen12 |= localSeen3 >>> shift;
-                    wall12 |= localWall3 >>> shift; 
-                    seen13 |= localSeen4 >>> shift;
-                    wall13 |= localWall4 >>> shift; 
-                    seen14 |= localSeen5 >>> shift;
-                    wall14 |= localWall5 >>> shift; 
-                    seen15 |= localSeen6 >>> shift;
-                    wall15 |= localWall6 >>> shift; 
-                    seen16 |= localSeen7 >>> shift;
-                    wall16 |= localWall7 >>> shift; 
-                    seen17 |= localSeen8 >>> shift;
-                    wall17 |= localWall8 >>> shift; 
-                    seen18 |= localSeen9 >>> shift;
-                    wall18 |= localWall9 >>> shift; 
-                    seen19 |= localSeen10 >>> shift;
-                    wall19 |= localWall10 >>> shift;
-                break;
-                
-                case 51: 
-                    seen8 |= localSeen0 >>> shift;
-                    wall8 |= localWall0 >>> shift; 
-                    seen9 |= localSeen1 >>> shift;
-                    wall9 |= localWall1 >>> shift; 
-                    seen10 |= localSeen2 >>> shift;
-                    wall10 |= localWall2 >>> shift; 
-                    seen11 |= localSeen3 >>> shift;
-                    wall11 |= localWall3 >>> shift; 
-                    seen12 |= localSeen4 >>> shift;
-                    wall12 |= localWall4 >>> shift; 
-                    seen13 |= localSeen5 >>> shift;
-                    wall13 |= localWall5 >>> shift; 
-                    seen14 |= localSeen6 >>> shift;
-                    wall14 |= localWall6 >>> shift; 
-                    seen15 |= localSeen7 >>> shift;
-                    wall15 |= localWall7 >>> shift; 
-                    seen16 |= localSeen8 >>> shift;
-                    wall16 |= localWall8 >>> shift; 
-                    seen17 |= localSeen9 >>> shift;
-                    wall17 |= localWall9 >>> shift; 
-                    seen18 |= localSeen10 >>> shift;
-                    wall18 |= localWall10 >>> shift;
-                break;
-                
-                case 52: 
-                    seen7 |= localSeen0 >>> shift;
-                    wall7 |= localWall0 >>> shift; 
-                    seen8 |= localSeen1 >>> shift;
-                    wall8 |= localWall1 >>> shift; 
-                    seen9 |= localSeen2 >>> shift;
-                    wall9 |= localWall2 >>> shift; 
-                    seen10 |= localSeen3 >>> shift;
-                    wall10 |= localWall3 >>> shift; 
-                    seen11 |= localSeen4 >>> shift;
-                    wall11 |= localWall4 >>> shift; 
-                    seen12 |= localSeen5 >>> shift;
-                    wall12 |= localWall5 >>> shift; 
-                    seen13 |= localSeen6 >>> shift;
-                    wall13 |= localWall6 >>> shift; 
-                    seen14 |= localSeen7 >>> shift;
-                    wall14 |= localWall7 >>> shift; 
-                    seen15 |= localSeen8 >>> shift;
-                    wall15 |= localWall8 >>> shift; 
-                    seen16 |= localSeen9 >>> shift;
-                    wall16 |= localWall9 >>> shift; 
-                    seen17 |= localSeen10 >>> shift;
-                    wall17 |= localWall10 >>> shift;
-                break;
-                
-                case 53: 
-                    seen6 |= localSeen0 >>> shift;
-                    wall6 |= localWall0 >>> shift; 
-                    seen7 |= localSeen1 >>> shift;
-                    wall7 |= localWall1 >>> shift; 
-                    seen8 |= localSeen2 >>> shift;
-                    wall8 |= localWall2 >>> shift; 
-                    seen9 |= localSeen3 >>> shift;
-                    wall9 |= localWall3 >>> shift; 
-                    seen10 |= localSeen4 >>> shift;
-                    wall10 |= localWall4 >>> shift; 
-                    seen11 |= localSeen5 >>> shift;
-                    wall11 |= localWall5 >>> shift; 
-                    seen12 |= localSeen6 >>> shift;
-                    wall12 |= localWall6 >>> shift; 
-                    seen13 |= localSeen7 >>> shift;
-                    wall13 |= localWall7 >>> shift; 
-                    seen14 |= localSeen8 >>> shift;
-                    wall14 |= localWall8 >>> shift; 
-                    seen15 |= localSeen9 >>> shift;
-                    wall15 |= localWall9 >>> shift; 
-                    seen16 |= localSeen10 >>> shift;
-                    wall16 |= localWall10 >>> shift;
-                break;
-                
-                case 54: 
-                    seen5 |= localSeen0 >>> shift;
-                    wall5 |= localWall0 >>> shift; 
-                    seen6 |= localSeen1 >>> shift;
-                    wall6 |= localWall1 >>> shift; 
-                    seen7 |= localSeen2 >>> shift;
-                    wall7 |= localWall2 >>> shift; 
-                    seen8 |= localSeen3 >>> shift;
-                    wall8 |= localWall3 >>> shift; 
-                    seen9 |= localSeen4 >>> shift;
-                    wall9 |= localWall4 >>> shift; 
-                    seen10 |= localSeen5 >>> shift;
-                    wall10 |= localWall5 >>> shift; 
-                    seen11 |= localSeen6 >>> shift;
-                    wall11 |= localWall6 >>> shift; 
-                    seen12 |= localSeen7 >>> shift;
-                    wall12 |= localWall7 >>> shift; 
-                    seen13 |= localSeen8 >>> shift;
-                    wall13 |= localWall8 >>> shift; 
-                    seen14 |= localSeen9 >>> shift;
-                    wall14 |= localWall9 >>> shift; 
-                    seen15 |= localSeen10 >>> shift;
-                    wall15 |= localWall10 >>> shift;
-                break;
-                
-                case 55: 
-                    seen4 |= localSeen0 >>> shift;
-                    wall4 |= localWall0 >>> shift; 
-                    seen5 |= localSeen1 >>> shift;
-                    wall5 |= localWall1 >>> shift; 
-                    seen6 |= localSeen2 >>> shift;
-                    wall6 |= localWall2 >>> shift; 
-                    seen7 |= localSeen3 >>> shift;
-                    wall7 |= localWall3 >>> shift; 
-                    seen8 |= localSeen4 >>> shift;
-                    wall8 |= localWall4 >>> shift; 
-                    seen9 |= localSeen5 >>> shift;
-                    wall9 |= localWall5 >>> shift; 
-                    seen10 |= localSeen6 >>> shift;
-                    wall10 |= localWall6 >>> shift; 
-                    seen11 |= localSeen7 >>> shift;
-                    wall11 |= localWall7 >>> shift; 
-                    seen12 |= localSeen8 >>> shift;
-                    wall12 |= localWall8 >>> shift; 
-                    seen13 |= localSeen9 >>> shift;
-                    wall13 |= localWall9 >>> shift; 
-                    seen14 |= localSeen10 >>> shift;
-                    wall14 |= localWall10 >>> shift;
-                break;
-                
-                case 56: 
-                    seen3 |= localSeen0 >>> shift;
-                    wall3 |= localWall0 >>> shift; 
-                    seen4 |= localSeen1 >>> shift;
-                    wall4 |= localWall1 >>> shift; 
-                    seen5 |= localSeen2 >>> shift;
-                    wall5 |= localWall2 >>> shift; 
-                    seen6 |= localSeen3 >>> shift;
-                    wall6 |= localWall3 >>> shift; 
-                    seen7 |= localSeen4 >>> shift;
-                    wall7 |= localWall4 >>> shift; 
-                    seen8 |= localSeen5 >>> shift;
-                    wall8 |= localWall5 >>> shift; 
-                    seen9 |= localSeen6 >>> shift;
-                    wall9 |= localWall6 >>> shift; 
-                    seen10 |= localSeen7 >>> shift;
-                    wall10 |= localWall7 >>> shift; 
-                    seen11 |= localSeen8 >>> shift;
-                    wall11 |= localWall8 >>> shift; 
-                    seen12 |= localSeen9 >>> shift;
-                    wall12 |= localWall9 >>> shift; 
-                    seen13 |= localSeen10 >>> shift;
-                    wall13 |= localWall10 >>> shift;
-                break;
-                
-                case 57: 
-                    seen2 |= localSeen0 >>> shift;
-                    wall2 |= localWall0 >>> shift; 
-                    seen3 |= localSeen1 >>> shift;
-                    wall3 |= localWall1 >>> shift; 
-                    seen4 |= localSeen2 >>> shift;
-                    wall4 |= localWall2 >>> shift; 
-                    seen5 |= localSeen3 >>> shift;
-                    wall5 |= localWall3 >>> shift; 
-                    seen6 |= localSeen4 >>> shift;
-                    wall6 |= localWall4 >>> shift; 
-                    seen7 |= localSeen5 >>> shift;
-                    wall7 |= localWall5 >>> shift; 
-                    seen8 |= localSeen6 >>> shift;
-                    wall8 |= localWall6 >>> shift; 
-                    seen9 |= localSeen7 >>> shift;
-                    wall9 |= localWall7 >>> shift; 
-                    seen10 |= localSeen8 >>> shift;
-                    wall10 |= localWall8 >>> shift; 
-                    seen11 |= localSeen9 >>> shift;
-                    wall11 |= localWall9 >>> shift; 
-                    seen12 |= localSeen10 >>> shift;
-                    wall12 |= localWall10 >>> shift;
-                break;
-                
-                case 58: 
-                    seen1 |= localSeen0 >>> shift;
-                    wall1 |= localWall0 >>> shift; 
-                    seen2 |= localSeen1 >>> shift;
-                    wall2 |= localWall1 >>> shift; 
-                    seen3 |= localSeen2 >>> shift;
-                    wall3 |= localWall2 >>> shift; 
-                    seen4 |= localSeen3 >>> shift;
-                    wall4 |= localWall3 >>> shift; 
-                    seen5 |= localSeen4 >>> shift;
-                    wall5 |= localWall4 >>> shift; 
-                    seen6 |= localSeen5 >>> shift;
-                    wall6 |= localWall5 >>> shift; 
-                    seen7 |= localSeen6 >>> shift;
-                    wall7 |= localWall6 >>> shift; 
-                    seen8 |= localSeen7 >>> shift;
-                    wall8 |= localWall7 >>> shift; 
-                    seen9 |= localSeen8 >>> shift;
-                    wall9 |= localWall8 >>> shift; 
-                    seen10 |= localSeen9 >>> shift;
-                    wall10 |= localWall9 >>> shift; 
-                    seen11 |= localSeen10 >>> shift;
-                    wall11 |= localWall10 >>> shift;
-                break;
-                
-                case 59: 
-                    seen0 |= localSeen0 >>> shift;
-                    wall0 |= localWall0 >>> shift; 
-                    seen1 |= localSeen1 >>> shift;
-                    wall1 |= localWall1 >>> shift; 
-                    seen2 |= localSeen2 >>> shift;
-                    wall2 |= localWall2 >>> shift; 
-                    seen3 |= localSeen3 >>> shift;
-                    wall3 |= localWall3 >>> shift; 
-                    seen4 |= localSeen4 >>> shift;
-                    wall4 |= localWall4 >>> shift; 
-                    seen5 |= localSeen5 >>> shift;
-                    wall5 |= localWall5 >>> shift; 
-                    seen6 |= localSeen6 >>> shift;
-                    wall6 |= localWall6 >>> shift; 
-                    seen7 |= localSeen7 >>> shift;
-                    wall7 |= localWall7 >>> shift; 
-                    seen8 |= localSeen8 >>> shift;
-                    wall8 |= localWall8 >>> shift; 
-                    seen9 |= localSeen9 >>> shift;
-                    wall9 |= localWall9 >>> shift; 
-                    seen10 |= localSeen10 >>> shift;
-                    wall10 |= localWall10 >>> shift;
-                break;
-                
-                case 60: 
-                    seen0 |= localSeen1 >>> shift;
-                    wall0 |= localWall1 >>> shift; 
-                    seen1 |= localSeen2 >>> shift;
-                    wall1 |= localWall2 >>> shift; 
-                    seen2 |= localSeen3 >>> shift;
-                    wall2 |= localWall3 >>> shift; 
-                    seen3 |= localSeen4 >>> shift;
-                    wall3 |= localWall4 >>> shift; 
-                    seen4 |= localSeen5 >>> shift;
-                    wall4 |= localWall5 >>> shift; 
-                    seen5 |= localSeen6 >>> shift;
-                    wall5 |= localWall6 >>> shift; 
-                    seen6 |= localSeen7 >>> shift;
-                    wall6 |= localWall7 >>> shift; 
-                    seen7 |= localSeen8 >>> shift;
-                    wall7 |= localWall8 >>> shift; 
-                    seen8 |= localSeen9 >>> shift;
-                    wall8 |= localWall9 >>> shift; 
-                    seen9 |= localSeen10 >>> shift;
-                    wall9 |= localWall10 >>> shift;
-                break;
-                
-                case 61: 
-                    seen0 |= localSeen2 >>> shift;
-                    wall0 |= localWall2 >>> shift; 
-                    seen1 |= localSeen3 >>> shift;
-                    wall1 |= localWall3 >>> shift; 
-                    seen2 |= localSeen4 >>> shift;
-                    wall2 |= localWall4 >>> shift; 
-                    seen3 |= localSeen5 >>> shift;
-                    wall3 |= localWall5 >>> shift; 
-                    seen4 |= localSeen6 >>> shift;
-                    wall4 |= localWall6 >>> shift; 
-                    seen5 |= localSeen7 >>> shift;
-                    wall5 |= localWall7 >>> shift; 
-                    seen6 |= localSeen8 >>> shift;
-                    wall6 |= localWall8 >>> shift; 
-                    seen7 |= localSeen9 >>> shift;
-                    wall7 |= localWall9 >>> shift; 
-                    seen8 |= localSeen10 >>> shift;
-                    wall8 |= localWall10 >>> shift;
-                break;
-                
-                case 62: 
-                    seen0 |= localSeen3 >>> shift;
-                    wall0 |= localWall3 >>> shift; 
-                    seen1 |= localSeen4 >>> shift;
-                    wall1 |= localWall4 >>> shift; 
-                    seen2 |= localSeen5 >>> shift;
-                    wall2 |= localWall5 >>> shift; 
-                    seen3 |= localSeen6 >>> shift;
-                    wall3 |= localWall6 >>> shift; 
-                    seen4 |= localSeen7 >>> shift;
-                    wall4 |= localWall7 >>> shift; 
-                    seen5 |= localSeen8 >>> shift;
-                    wall5 |= localWall8 >>> shift; 
-                    seen6 |= localSeen9 >>> shift;
-                    wall6 |= localWall9 >>> shift; 
-                    seen7 |= localSeen10 >>> shift;
-                    wall7 |= localWall10 >>> shift;
-                break;
-                
-                case 63: 
-                    seen0 |= localSeen4 >>> shift;
-                    wall0 |= localWall4 >>> shift; 
-                    seen1 |= localSeen5 >>> shift;
-                    wall1 |= localWall5 >>> shift; 
-                    seen2 |= localSeen6 >>> shift;
-                    wall2 |= localWall6 >>> shift; 
-                    seen3 |= localSeen7 >>> shift;
-                    wall3 |= localWall7 >>> shift; 
-                    seen4 |= localSeen8 >>> shift;
-                    wall4 |= localWall8 >>> shift; 
-                    seen5 |= localSeen9 >>> shift;
-                    wall5 |= localWall9 >>> shift; 
-                    seen6 |= localSeen10 >>> shift;
-                    wall6 |= localWall10 >>> shift;
-                break;
-                
-                case 64: 
-                    seen0 |= localSeen5 >>> shift;
-                    wall0 |= localWall5 >>> shift; 
-                    seen1 |= localSeen6 >>> shift;
-                    wall1 |= localWall6 >>> shift; 
-                    seen2 |= localSeen7 >>> shift;
-                    wall2 |= localWall7 >>> shift; 
-                    seen3 |= localSeen8 >>> shift;
-                    wall3 |= localWall8 >>> shift; 
-                    seen4 |= localSeen9 >>> shift;
-                    wall4 |= localWall9 >>> shift; 
-                    seen5 |= localSeen10 >>> shift;
-                    wall5 |= localWall10 >>> shift;
-                break;
-                
-                case 65: 
-                    seen0 |= localSeen6 >>> shift;
-                    wall0 |= localWall6 >>> shift; 
-                    seen1 |= localSeen7 >>> shift;
-                    wall1 |= localWall7 >>> shift; 
-                    seen2 |= localSeen8 >>> shift;
-                    wall2 |= localWall8 >>> shift; 
-                    seen3 |= localSeen9 >>> shift;
-                    wall3 |= localWall9 >>> shift; 
-                    seen4 |= localSeen10 >>> shift;
-                    wall4 |= localWall10 >>> shift;
-                break;
-                
-            }
-        }
-    }
-
-
-    public static int getPassability(MapLocation loc) {
-        switch(59 - loc.y) {
-            
-            case 0:
-                //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
-                if (((wall0 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen0 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 1:
-                //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
-                if (((wall1 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen1 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 2:
-                //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
-                if (((wall2 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen2 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 3:
-                //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
-                if (((wall3 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen3 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 4:
-                //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
-                if (((wall4 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen4 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 5:
-                //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
-                if (((wall5 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen5 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 6:
-                //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
-                if (((wall6 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen6 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 7:
-                //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
-                if (((wall7 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen7 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 8:
-                //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
-                if (((wall8 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen8 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 9:
-                //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
-                if (((wall9 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen9 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 10:
-                //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
-                if (((wall10 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen10 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 11:
-                //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
-                if (((wall11 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen11 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 12:
-                //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
-                if (((wall12 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen12 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 13:
-                //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
-                if (((wall13 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen13 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 14:
-                //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
-                if (((wall14 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen14 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 15:
-                //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
-                if (((wall15 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen15 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 16:
-                //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
-                if (((wall16 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen16 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 17:
-                //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
-                if (((wall17 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen17 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 18:
-                //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
-                if (((wall18 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen18 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 19:
-                //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
-                if (((wall19 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen19 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 20:
-                //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
-                if (((wall20 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen20 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 21:
-                //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
-                if (((wall21 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen21 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 22:
-                //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
-                if (((wall22 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen22 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 23:
-                //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
-                if (((wall23 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen23 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 24:
-                //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
-                if (((wall24 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen24 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 25:
-                //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
-                if (((wall25 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen25 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 26:
-                //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
-                if (((wall26 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen26 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 27:
-                //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
-                if (((wall27 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen27 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 28:
-                //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
-                if (((wall28 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen28 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 29:
-                //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
-                if (((wall29 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen29 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 30:
-                //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
-                if (((wall30 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen30 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 31:
-                //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
-                if (((wall31 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen31 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 32:
-                //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
-                if (((wall32 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen32 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 33:
-                //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
-                if (((wall33 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen33 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 34:
-                //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
-                if (((wall34 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen34 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 35:
-                //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
-                if (((wall35 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen35 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 36:
-                //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
-                if (((wall36 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen36 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 37:
-                //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
-                if (((wall37 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen37 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 38:
-                //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
-                if (((wall38 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen38 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 39:
-                //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
-                if (((wall39 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen39 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 40:
-                //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
-                if (((wall40 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen40 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 41:
-                //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
-                if (((wall41 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen41 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 42:
-                //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
-                if (((wall42 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen42 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 43:
-                //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
-                if (((wall43 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen43 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 44:
-                //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
-                if (((wall44 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen44 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 45:
-                //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
-                if (((wall45 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen45 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 46:
-                //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
-                if (((wall46 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen46 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 47:
-                //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
-                if (((wall47 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen47 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 48:
-                //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
-                if (((wall48 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen48 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 49:
-                //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
-                if (((wall49 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen49 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 50:
-                //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
-                if (((wall50 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen50 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 51:
-                //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
-                if (((wall51 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen51 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 52:
-                //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
-                if (((wall52 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen52 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 53:
-                //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
-                if (((wall53 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen53 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 54:
-                //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
-                if (((wall54 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen54 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 55:
-                //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
-                if (((wall55 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen55 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 56:
-                //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
-                if (((wall56 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen56 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 57:
-                //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
-                if (((wall57 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen57 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 58:
-                //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
-                if (((wall58 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen58 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-            case 59:
-                //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
-                if (((wall59 >>> (58-loc.x)) & 1) > 0) {
-                    return 1000000;
-                } else if (((seen59 >>> (58-loc.x)) & 1) > 0) {
-                    return 0;
-                } else {
-
-                }
-            
-        }
-        return 1000000;
-    }
 
     public static boolean isWall(MapLocation loc) {
-
-        //System.out.println(shift + ", " + (60 - loc.y - 1));
-        switch(59 - loc.y) {
-            
-            case 0:
-            //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
-            return (((wall0 >>> (58-loc.x)) & 1) > 0);
-            
-            case 1:
-            //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
-            return (((wall1 >>> (58-loc.x)) & 1) > 0);
-            
-            case 2:
-            //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
-            return (((wall2 >>> (58-loc.x)) & 1) > 0);
-            
-            case 3:
-            //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
-            return (((wall3 >>> (58-loc.x)) & 1) > 0);
-            
-            case 4:
-            //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
-            return (((wall4 >>> (58-loc.x)) & 1) > 0);
-            
-            case 5:
-            //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
-            return (((wall5 >>> (58-loc.x)) & 1) > 0);
-            
-            case 6:
-            //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
-            return (((wall6 >>> (58-loc.x)) & 1) > 0);
-            
-            case 7:
-            //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
-            return (((wall7 >>> (58-loc.x)) & 1) > 0);
-            
-            case 8:
-            //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
-            return (((wall8 >>> (58-loc.x)) & 1) > 0);
-            
-            case 9:
-            //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
-            return (((wall9 >>> (58-loc.x)) & 1) > 0);
-            
-            case 10:
-            //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
-            return (((wall10 >>> (58-loc.x)) & 1) > 0);
-            
-            case 11:
-            //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
-            return (((wall11 >>> (58-loc.x)) & 1) > 0);
-            
-            case 12:
-            //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
-            return (((wall12 >>> (58-loc.x)) & 1) > 0);
-            
-            case 13:
-            //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
-            return (((wall13 >>> (58-loc.x)) & 1) > 0);
-            
-            case 14:
-            //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
-            return (((wall14 >>> (58-loc.x)) & 1) > 0);
-            
-            case 15:
-            //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
-            return (((wall15 >>> (58-loc.x)) & 1) > 0);
-            
-            case 16:
-            //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
-            return (((wall16 >>> (58-loc.x)) & 1) > 0);
-            
-            case 17:
-            //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
-            return (((wall17 >>> (58-loc.x)) & 1) > 0);
-            
-            case 18:
-            //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
-            return (((wall18 >>> (58-loc.x)) & 1) > 0);
-            
-            case 19:
-            //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
-            return (((wall19 >>> (58-loc.x)) & 1) > 0);
-            
-            case 20:
-            //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
-            return (((wall20 >>> (58-loc.x)) & 1) > 0);
-            
-            case 21:
-            //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
-            return (((wall21 >>> (58-loc.x)) & 1) > 0);
-            
-            case 22:
-            //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
-            return (((wall22 >>> (58-loc.x)) & 1) > 0);
-            
-            case 23:
-            //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
-            return (((wall23 >>> (58-loc.x)) & 1) > 0);
-            
-            case 24:
-            //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
-            return (((wall24 >>> (58-loc.x)) & 1) > 0);
-            
-            case 25:
-            //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
-            return (((wall25 >>> (58-loc.x)) & 1) > 0);
-            
-            case 26:
-            //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
-            return (((wall26 >>> (58-loc.x)) & 1) > 0);
-            
-            case 27:
-            //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
-            return (((wall27 >>> (58-loc.x)) & 1) > 0);
-            
-            case 28:
-            //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
-            return (((wall28 >>> (58-loc.x)) & 1) > 0);
-            
-            case 29:
-            //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
-            return (((wall29 >>> (58-loc.x)) & 1) > 0);
-            
-            case 30:
-            //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
-            return (((wall30 >>> (58-loc.x)) & 1) > 0);
-            
-            case 31:
-            //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
-            return (((wall31 >>> (58-loc.x)) & 1) > 0);
-            
-            case 32:
-            //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
-            return (((wall32 >>> (58-loc.x)) & 1) > 0);
-            
-            case 33:
-            //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
-            return (((wall33 >>> (58-loc.x)) & 1) > 0);
-            
-            case 34:
-            //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
-            return (((wall34 >>> (58-loc.x)) & 1) > 0);
-            
-            case 35:
-            //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
-            return (((wall35 >>> (58-loc.x)) & 1) > 0);
-            
-            case 36:
-            //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
-            return (((wall36 >>> (58-loc.x)) & 1) > 0);
-            
-            case 37:
-            //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
-            return (((wall37 >>> (58-loc.x)) & 1) > 0);
-            
-            case 38:
-            //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
-            return (((wall38 >>> (58-loc.x)) & 1) > 0);
-            
-            case 39:
-            //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
-            return (((wall39 >>> (58-loc.x)) & 1) > 0);
-            
-            case 40:
-            //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
-            return (((wall40 >>> (58-loc.x)) & 1) > 0);
-            
-            case 41:
-            //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
-            return (((wall41 >>> (58-loc.x)) & 1) > 0);
-            
-            case 42:
-            //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
-            return (((wall42 >>> (58-loc.x)) & 1) > 0);
-            
-            case 43:
-            //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
-            return (((wall43 >>> (58-loc.x)) & 1) > 0);
-            
-            case 44:
-            //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
-            return (((wall44 >>> (58-loc.x)) & 1) > 0);
-            
-            case 45:
-            //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
-            return (((wall45 >>> (58-loc.x)) & 1) > 0);
-            
-            case 46:
-            //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
-            return (((wall46 >>> (58-loc.x)) & 1) > 0);
-            
-            case 47:
-            //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
-            return (((wall47 >>> (58-loc.x)) & 1) > 0);
-            
-            case 48:
-            //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
-            return (((wall48 >>> (58-loc.x)) & 1) > 0);
-            
-            case 49:
-            //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
-            return (((wall49 >>> (58-loc.x)) & 1) > 0);
-            
-            case 50:
-            //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
-            return (((wall50 >>> (58-loc.x)) & 1) > 0);
-            
-            case 51:
-            //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
-            return (((wall51 >>> (58-loc.x)) & 1) > 0);
-            
-            case 52:
-            //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
-            return (((wall52 >>> (58-loc.x)) & 1) > 0);
-            
-            case 53:
-            //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
-            return (((wall53 >>> (58-loc.x)) & 1) > 0);
-            
-            case 54:
-            //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
-            return (((wall54 >>> (58-loc.x)) & 1) > 0);
-            
-            case 55:
-            //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
-            return (((wall55 >>> (58-loc.x)) & 1) > 0);
-            
-            case 56:
-            //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
-            return (((wall56 >>> (58-loc.x)) & 1) > 0);
-            
-            case 57:
-            //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
-            return (((wall57 >>> (58-loc.x)) & 1) > 0);
-            
-            case 58:
-            //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
-            return (((wall58 >>> (58-loc.x)) & 1) > 0);
-            
-            case 59:
-            //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
-            return (((wall59 >>> (58-loc.x)) & 1) > 0);
-            
-        }
-        return false;
+        return rc.onTheMap(loc) && vals[Utils.locToInt(loc)] == WALL_BIT;
     }
 
     public static boolean isSeen(MapLocation loc) {
-        //System.out.println(shift + ", " + (60 - loc.y - 1));
-        switch(59 - loc.y) {
-            
-            case 0:
-            return (((seen0 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 59 + ".. " + String.format("%60s", Long.toBinaryString(wall59)).replace(' ', '0'));
-            
-            case 1:
-            return (((seen1 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 58 + ".. " + String.format("%60s", Long.toBinaryString(wall58)).replace(' ', '0'));
-            
-            case 2:
-            return (((seen2 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 57 + ".. " + String.format("%60s", Long.toBinaryString(wall57)).replace(' ', '0'));
-            
-            case 3:
-            return (((seen3 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 56 + ".. " + String.format("%60s", Long.toBinaryString(wall56)).replace(' ', '0'));
-            
-            case 4:
-            return (((seen4 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 55 + ".. " + String.format("%60s", Long.toBinaryString(wall55)).replace(' ', '0'));
-            
-            case 5:
-            return (((seen5 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 54 + ".. " + String.format("%60s", Long.toBinaryString(wall54)).replace(' ', '0'));
-            
-            case 6:
-            return (((seen6 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 53 + ".. " + String.format("%60s", Long.toBinaryString(wall53)).replace(' ', '0'));
-            
-            case 7:
-            return (((seen7 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 52 + ".. " + String.format("%60s", Long.toBinaryString(wall52)).replace(' ', '0'));
-            
-            case 8:
-            return (((seen8 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 51 + ".. " + String.format("%60s", Long.toBinaryString(wall51)).replace(' ', '0'));
-            
-            case 9:
-            return (((seen9 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 50 + ".. " + String.format("%60s", Long.toBinaryString(wall50)).replace(' ', '0'));
-            
-            case 10:
-            return (((seen10 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 49 + ".. " + String.format("%60s", Long.toBinaryString(wall49)).replace(' ', '0'));
-            
-            case 11:
-            return (((seen11 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 48 + ".. " + String.format("%60s", Long.toBinaryString(wall48)).replace(' ', '0'));
-            
-            case 12:
-            return (((seen12 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 47 + ".. " + String.format("%60s", Long.toBinaryString(wall47)).replace(' ', '0'));
-            
-            case 13:
-            return (((seen13 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 46 + ".. " + String.format("%60s", Long.toBinaryString(wall46)).replace(' ', '0'));
-            
-            case 14:
-            return (((seen14 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 45 + ".. " + String.format("%60s", Long.toBinaryString(wall45)).replace(' ', '0'));
-            
-            case 15:
-            return (((seen15 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 44 + ".. " + String.format("%60s", Long.toBinaryString(wall44)).replace(' ', '0'));
-            
-            case 16:
-            return (((seen16 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 43 + ".. " + String.format("%60s", Long.toBinaryString(wall43)).replace(' ', '0'));
-            
-            case 17:
-            return (((seen17 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 42 + ".. " + String.format("%60s", Long.toBinaryString(wall42)).replace(' ', '0'));
-            
-            case 18:
-            return (((seen18 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 41 + ".. " + String.format("%60s", Long.toBinaryString(wall41)).replace(' ', '0'));
-            
-            case 19:
-            return (((seen19 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 40 + ".. " + String.format("%60s", Long.toBinaryString(wall40)).replace(' ', '0'));
-            
-            case 20:
-            return (((seen20 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 39 + ".. " + String.format("%60s", Long.toBinaryString(wall39)).replace(' ', '0'));
-            
-            case 21:
-            return (((seen21 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 38 + ".. " + String.format("%60s", Long.toBinaryString(wall38)).replace(' ', '0'));
-            
-            case 22:
-            return (((seen22 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 37 + ".. " + String.format("%60s", Long.toBinaryString(wall37)).replace(' ', '0'));
-            
-            case 23:
-            return (((seen23 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 36 + ".. " + String.format("%60s", Long.toBinaryString(wall36)).replace(' ', '0'));
-            
-            case 24:
-            return (((seen24 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 35 + ".. " + String.format("%60s", Long.toBinaryString(wall35)).replace(' ', '0'));
-            
-            case 25:
-            return (((seen25 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 34 + ".. " + String.format("%60s", Long.toBinaryString(wall34)).replace(' ', '0'));
-            
-            case 26:
-            return (((seen26 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 33 + ".. " + String.format("%60s", Long.toBinaryString(wall33)).replace(' ', '0'));
-            
-            case 27:
-            return (((seen27 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 32 + ".. " + String.format("%60s", Long.toBinaryString(wall32)).replace(' ', '0'));
-            
-            case 28:
-            return (((seen28 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 31 + ".. " + String.format("%60s", Long.toBinaryString(wall31)).replace(' ', '0'));
-            
-            case 29:
-            return (((seen29 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 30 + ".. " + String.format("%60s", Long.toBinaryString(wall30)).replace(' ', '0'));
-            
-            case 30:
-            return (((seen30 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 29 + ".. " + String.format("%60s", Long.toBinaryString(wall29)).replace(' ', '0'));
-            
-            case 31:
-            return (((seen31 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 28 + ".. " + String.format("%60s", Long.toBinaryString(wall28)).replace(' ', '0'));
-            
-            case 32:
-            return (((seen32 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 27 + ".. " + String.format("%60s", Long.toBinaryString(wall27)).replace(' ', '0'));
-            
-            case 33:
-            return (((seen33 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 26 + ".. " + String.format("%60s", Long.toBinaryString(wall26)).replace(' ', '0'));
-            
-            case 34:
-            return (((seen34 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 25 + ".. " + String.format("%60s", Long.toBinaryString(wall25)).replace(' ', '0'));
-            
-            case 35:
-            return (((seen35 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 24 + ".. " + String.format("%60s", Long.toBinaryString(wall24)).replace(' ', '0'));
-            
-            case 36:
-            return (((seen36 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 23 + ".. " + String.format("%60s", Long.toBinaryString(wall23)).replace(' ', '0'));
-            
-            case 37:
-            return (((seen37 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 22 + ".. " + String.format("%60s", Long.toBinaryString(wall22)).replace(' ', '0'));
-            
-            case 38:
-            return (((seen38 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 21 + ".. " + String.format("%60s", Long.toBinaryString(wall21)).replace(' ', '0'));
-            
-            case 39:
-            return (((seen39 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 20 + ".. " + String.format("%60s", Long.toBinaryString(wall20)).replace(' ', '0'));
-            
-            case 40:
-            return (((seen40 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 19 + ".. " + String.format("%60s", Long.toBinaryString(wall19)).replace(' ', '0'));
-            
-            case 41:
-            return (((seen41 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 18 + ".. " + String.format("%60s", Long.toBinaryString(wall18)).replace(' ', '0'));
-            
-            case 42:
-            return (((seen42 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 17 + ".. " + String.format("%60s", Long.toBinaryString(wall17)).replace(' ', '0'));
-            
-            case 43:
-            return (((seen43 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 16 + ".. " + String.format("%60s", Long.toBinaryString(wall16)).replace(' ', '0'));
-            
-            case 44:
-            return (((seen44 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 15 + ".. " + String.format("%60s", Long.toBinaryString(wall15)).replace(' ', '0'));
-            
-            case 45:
-            return (((seen45 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 14 + ".. " + String.format("%60s", Long.toBinaryString(wall14)).replace(' ', '0'));
-            
-            case 46:
-            return (((seen46 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 13 + ".. " + String.format("%60s", Long.toBinaryString(wall13)).replace(' ', '0'));
-            
-            case 47:
-            return (((seen47 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 12 + ".. " + String.format("%60s", Long.toBinaryString(wall12)).replace(' ', '0'));
-            
-            case 48:
-            return (((seen48 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 11 + ".. " + String.format("%60s", Long.toBinaryString(wall11)).replace(' ', '0'));
-            
-            case 49:
-            return (((seen49 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 10 + ".. " + String.format("%60s", Long.toBinaryString(wall10)).replace(' ', '0'));
-            
-            case 50:
-            return (((seen50 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 9 + ".. " + String.format("%60s", Long.toBinaryString(wall9)).replace(' ', '0'));
-            
-            case 51:
-            return (((seen51 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 8 + ".. " + String.format("%60s", Long.toBinaryString(wall8)).replace(' ', '0'));
-            
-            case 52:
-            return (((seen52 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 7 + ".. " + String.format("%60s", Long.toBinaryString(wall7)).replace(' ', '0'));
-            
-            case 53:
-            return (((seen53 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 6 + ".. " + String.format("%60s", Long.toBinaryString(wall6)).replace(' ', '0'));
-            
-            case 54:
-            return (((seen54 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 5 + ".. " + String.format("%60s", Long.toBinaryString(wall5)).replace(' ', '0'));
-            
-            case 55:
-            return (((seen55 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 4 + ".. " + String.format("%60s", Long.toBinaryString(wall4)).replace(' ', '0'));
-            
-            case 56:
-            return (((seen56 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 3 + ".. " + String.format("%60s", Long.toBinaryString(wall3)).replace(' ', '0'));
-            
-            case 57:
-            return (((seen57 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 2 + ".. " + String.format("%60s", Long.toBinaryString(wall2)).replace(' ', '0'));
-            
-            case 58:
-            return (((seen58 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 1 + ".. " + String.format("%60s", Long.toBinaryString(wall1)).replace(' ', '0'));
-            
-            case 59:
-            return (((seen59 >>> (58-loc.x)) & 1) > 0);
-            //System.out.println(shift + ", " + 0 + ".. " + String.format("%60s", Long.toBinaryString(wall0)).replace(' ', '0'));
-            
-        }
-        return false;
+        return rc.onTheMap(loc) && vals[Utils.locToInt(loc)] > 0;
     }
 
 

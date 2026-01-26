@@ -1646,7 +1646,8 @@ public class PapaPathing extends BaseRobot {
         
         if (chosen != null) {
             
-            rc.move(chosen);
+            // Check canMove in case bytecode exceed
+            if(rc.canMove(chosen)) rc.move(chosen);
         }
     }
 

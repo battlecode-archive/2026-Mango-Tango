@@ -490,7 +490,8 @@ public class {{ robotName }}Pathing extends BaseRobot {
             {% if baby %}
             if(rc.canTurn()) rc.turn(chosen);
             {% endif %}
-            rc.move(chosen);
+            // Check canMove in case bytecode exceed
+            if(rc.canMove(chosen)) rc.move(chosen);
         }
     }
 

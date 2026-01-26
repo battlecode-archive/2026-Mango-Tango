@@ -1549,7 +1549,8 @@ public class BabyPathing extends BaseRobot {
             
             if(rc.canTurn()) rc.turn(chosen);
             
-            rc.move(chosen);
+            // Check canMove in case bytecode exceed
+            if(rc.canMove(chosen)) rc.move(chosen);
         }
     }
 

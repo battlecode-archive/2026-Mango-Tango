@@ -10,6 +10,7 @@ public class BabyMicro extends BaseRobot {
     private static final int STATE_OFFENSIVE = 1;
     private static final int STATE_DEFENSIVE = 2;
     private static final int STATE_CARRYING = 3;
+    private static final int STATE_HOLDING = 4;
 
     private static int state;
     private static boolean shouldStrafe = false;
@@ -92,9 +93,11 @@ public class BabyMicro extends BaseRobot {
                 }
             }
         }
-
+        // Try ratnap
+        Baby.tryThrowRat();
         Baby.tryRatNap();
-        
+        Baby.tryAttack();
+
         microInfos = new MicroInfo[9];
         microInfos[0] = new MicroInfo(Direction.CENTER);
         microInfos[1] = new MicroInfo(Direction.NORTH);
@@ -264,6 +267,7 @@ public class BabyMicro extends BaseRobot {
             && rc.canTurn()) {
             Debug.addIndicatorString("cool=" + (int)(rc.getMovementCooldownTurns() + 10.0*((double)1.0 + rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY)));
             state = STATE_OFFENSIVE;
+            //if (enemies.length - allies.length > 2) state = STATE_HOLDING;
             
             Debug.addIndicatorString("OffenseMicro ");
             
@@ -285,10 +289,13 @@ public class BabyMicro extends BaseRobot {
         if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
         
 
+
+        boolean shouldUpdate = rc.isActionReady();
+
         if(bestMicro.canGetRatNapped > 0) {
             tryDropTrap();
              
-            Debug.addIndicatorString("GettingNapped");
+            Debug.addIndicatorString("GettingNapped" + bestMicro.canRatNap);
             
         }
 
@@ -301,63 +308,47 @@ public class BabyMicro extends BaseRobot {
                 //if(EnemyTracker.nearestEnemyKing != null) System.out.println("Digging!," + EnemyTracker.nearestEnemyKing.distanceSquaredTo(bestMicro.loc) + "," + EnemyTracker.roundLastSeenEnemyBaby);
                 rc.removeDirt(bestMicro.loc);
 
-                state = STATE_DEFENSIVE;
-
-                bestMicro = microInfos[8];
-                microInfos[0].resetAfterAction();
-                if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
-                microInfos[1].resetAfterAction();
-                if(microInfos[1].isBetterThan(bestMicro)) bestMicro = microInfos[1];
-                microInfos[2].resetAfterAction();
-                if(microInfos[2].isBetterThan(bestMicro)) bestMicro = microInfos[2];
-                microInfos[3].resetAfterAction();
-                if(microInfos[3].isBetterThan(bestMicro)) bestMicro = microInfos[3];
-                microInfos[4].resetAfterAction();
-                if(microInfos[4].isBetterThan(bestMicro)) bestMicro = microInfos[4];
-                microInfos[5].resetAfterAction();
-                if(microInfos[5].isBetterThan(bestMicro)) bestMicro = microInfos[5];
-                microInfos[6].resetAfterAction();
-                if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
-                microInfos[7].resetAfterAction();
-                if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
-                
                 Debug.addIndicatorString("dig:" + bestMicro.canAttack);
             }
         }
 
         int nextCooldownTrap = (int)(TrapType.RAT_TRAP.actionCooldown + rc.getActionCooldownTurns() + 10.0*((double)rc.getRawCheese()*GameConstants.CHEESE_COOLDOWN_PENALTY));
+        if (bestMicro.canRatNap==0 && (!(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady()) || bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20)) {
+            Baby.tryAttack();
+            tryPlaceCatTrap();
+            if (bestMicro.closestBabyHealth >= rc.getHealth()) tryDropTrap();
+            
+        }
+
+        shouldUpdate = shouldUpdate && !rc.isActionReady();
+        if(shouldUpdate) {
+            //state = STATE_HOLD;
+            bestMicro = microInfos[8];
+            microInfos[0].resetAfterAction();
+            if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
+            microInfos[1].resetAfterAction();
+            if(microInfos[1].isBetterThan(bestMicro)) bestMicro = microInfos[1];
+            microInfos[2].resetAfterAction();
+            if(microInfos[2].isBetterThan(bestMicro)) bestMicro = microInfos[2];
+            microInfos[3].resetAfterAction();
+            if(microInfos[3].isBetterThan(bestMicro)) bestMicro = microInfos[3];
+            microInfos[4].resetAfterAction();
+            if(microInfos[4].isBetterThan(bestMicro)) bestMicro = microInfos[4];
+            microInfos[5].resetAfterAction();
+            if(microInfos[5].isBetterThan(bestMicro)) bestMicro = microInfos[5];
+            microInfos[6].resetAfterAction();
+            if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
+            microInfos[7].resetAfterAction();
+            if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
+            
+            Debug.addIndicatorString("updatingtrap" + bestMicro.canAttack);
+        }
+
+        
         
         if (bestMicro.canReach) {
 
-            if (!bestMicro.canRatNap && (!(state == STATE_CARRYING && bestMicro.throwAt != null && rc.isActionReady()) || bestMicro.canBeAttackedNext > 0 && nextCooldownTrap < 20)) {
-                Baby.tryRatNap();
-                Baby.tryAttack();
-                tryPlaceCatTrap();
-                if (bestMicro.closestBabyHealth >= rc.getHealth()) tryDropTrap();
-                if(!rc.isActionReady()) {
-                    if (state == STATE_DEFENSIVE) state = STATE_OFFENSIVE;
-                    microInfos[8].resetAfterAction();
-                    bestMicro = microInfos[8];
-                    microInfos[0].resetAfterAction();
-                    if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
-                    microInfos[1].resetAfterAction();
-                    if(microInfos[1].isBetterThan(bestMicro)) bestMicro = microInfos[1];
-                    microInfos[2].resetAfterAction();
-                    if(microInfos[2].isBetterThan(bestMicro)) bestMicro = microInfos[2];
-                    microInfos[3].resetAfterAction();
-                    if(microInfos[3].isBetterThan(bestMicro)) bestMicro = microInfos[3];
-                    microInfos[4].resetAfterAction();
-                    if(microInfos[4].isBetterThan(bestMicro)) bestMicro = microInfos[4];
-                    microInfos[5].resetAfterAction();
-                    if(microInfos[5].isBetterThan(bestMicro)) bestMicro = microInfos[5];
-                    microInfos[6].resetAfterAction();
-                    if(microInfos[6].isBetterThan(bestMicro)) bestMicro = microInfos[6];
-                    microInfos[7].resetAfterAction();
-                    if(microInfos[7].isBetterThan(bestMicro)) bestMicro = microInfos[7];
-                    
-                }
-                Debug.addIndicatorString("Pre attack/trap" + bestMicro.canAttack);
-            }
+            
 
             
 
@@ -383,11 +374,8 @@ public class BabyMicro extends BaseRobot {
                 }
             }
 
-            if(state == STATE_CARRYING && bestMicro.throwAt != null && bestMicro.closestBabyDist <= 2) {
-                Baby.tryThrowRat();
-            }
-
-            Baby.tryRatNap(); // Possible that we can ratnap before we turn
+            Baby.tryThrowRat();
+            Baby.tryRatNap();
 
             if(!rc.canTurn()) return true; // Nothing left to micro so exit out
             Direction bestTurn = null;
@@ -416,13 +404,16 @@ public class BabyMicro extends BaseRobot {
 
             if(bestTurn != null && bestTurn != Direction.CENTER) {
                 rc.turn(bestTurn);
+                Baby.tryThrowRat();
+                Baby.tryRatNap();
             }
 
             if(EnemyTracker.nearestEnemyKingPart != null && EnemyTracker.nearestEnemyKingPart.isWithinDistanceSquared(rc.getLocation(), 8)) {
                 tryDropTrap();
             }
-
         }
+
+        
 
         return true;
     }
@@ -487,7 +478,7 @@ public class BabyMicro extends BaseRobot {
         int secondClosestBabyDist = 999;
         Direction closestBabyDir = null; // We need to store second closest so we know which direction to turn after ratnapping/killing
         Direction secondClosestBabyDir = null;
-        boolean canRatNap = false;
+        int canRatNap = 0;
         int enemyInOurVision = 0;
         boolean needStrafe = false; // True if we can not see the enemy unless we strafe
         Direction throwAt = null;
@@ -522,7 +513,7 @@ public class BabyMicro extends BaseRobot {
             canAttack = 0;
             catAttackRange = 0;
             canAttackRatKing = false;
-            canRatNap = false;
+            canRatNap = 0;
         }
 
         void updateCat() {
@@ -697,7 +688,7 @@ public class BabyMicro extends BaseRobot {
 
 
                         if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                            canRatNap = true;
+                            canRatNap++;
                             gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
                             dirMask = 0xFF;
                             actionUsed = true;
@@ -876,7 +867,7 @@ public class BabyMicro extends BaseRobot {
 
 
                         if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                            canRatNap = true;
+                            canRatNap++;
                             gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
                             dirMask = 0xFF;
                             actionUsed = true;
@@ -925,11 +916,14 @@ public class BabyMicro extends BaseRobot {
                 case STATE_OFFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
-                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+                    if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
+                    if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
+                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
 
                     if ((canAttack == 1) != (M.canAttack == 1)) return canAttack == 1;
-                    if ((canAttack == 1 || canRatNap) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
+                    if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
                     if(rc.isCooperation()) {
                         if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
@@ -945,7 +939,6 @@ public class BabyMicro extends BaseRobot {
                     if (closestBabyDist <= 8 && inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
                     //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
 
-                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
                     if (closestBabyDist != M.closestBabyDist) return closestBabyDist <= M.closestBabyDist;
 
@@ -954,15 +947,16 @@ public class BabyMicro extends BaseRobot {
                     return needStrafe ? false : true;
                 case STATE_DEFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
-                    
-                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
-                    if (canRatNap != M.canRatNap) return canRatNap ? true : false;
+
+                    if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
+                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                    if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
+
+
                     if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
                     if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
-                    if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
-                    if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
                     if (needStrafe != M.needStrafe) return needStrafe ? false : true;
 

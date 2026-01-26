@@ -5,9 +5,7 @@ public class CheeseMineTracker extends BaseRobot {
 
     public static FastLocSet cheeseMines = new FastLocSet();
     public static MapLocation nearestMine = null;
-    public static MapLocation farthestMine = null;
     public static boolean visitedMine = false;
-    public static MapLocation worstServedMine = null;
 
     public static MapLocation bigCheeseMine = null;
 
@@ -46,12 +44,9 @@ public class CheeseMineTracker extends BaseRobot {
 
         numCheeseMines = cheeseMines.keys.length() / 3;
 
-        worstServedMine = null;
-        double worstServedDist = -1;
         double facilityScore = 0;
         double denominator = 0;
         int bestDist = 9999;
-        int farthestDist = 0;
         double sumX = 0;
         double sumY = 0;
         for (int i = 1; i < cheeseMines.keys.length(); i += 3) {
@@ -63,13 +58,11 @@ public class CheeseMineTracker extends BaseRobot {
                 nearestMine = loc;
                 if(currentMine == null) currentMine = loc;
             }
-            if(dist > farthestDist) {
-                farthestDist = dist;
-                farthestMine = loc;
-            }
 
             // This solves the facility location problem
             if (rc.getType() == UnitType.RAT_KING) {
+                if(bestFacilityLocation != null && dist >= 500) continue;
+                
                 // How well this mine is already served
                 double servedDist = 999;
                 
@@ -98,12 +91,6 @@ public class CheeseMineTracker extends BaseRobot {
                     if (d < servedDist) servedDist = d;
                 }
                 
-
-                // Find the worst served mine
-                if(servedDist > worstServedDist) {
-                    worstServedDist = servedDist;
-                    worstServedMine = loc;
-                }
 
                 // Weighted centroid of mines which are not served
                 if(servedDist > Constants.SERVICE_RADIUS_SQ && !(bestFacilityLocation != null && servedDist == 999 && dist >= 200)) { // Not served
