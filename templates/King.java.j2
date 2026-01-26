@@ -195,10 +195,11 @@ public class King extends BaseRobot {
 
 
     // Blantantly copied from https://github.com/IvanGeffner/BC25/blob/master/basic45/Tower.java#L84 
+    // We should run this occasionally when we change king position a lot
     public static void computeDirDists(){
         int dx, dy;
         MapLocation myLoc = rc.getLocation();
-        dists[Direction.EAST.ordinal()] = mapW - myLoc.x - 1;;
+        dists[Direction.EAST.ordinal()] = mapW - myLoc.x - 1;
         dx = mapW - myLoc.x - 1;
         dy = mapH - myLoc.y - 1;
         dists[Direction.NORTHEAST.ordinal()] = Math.sqrt(2)*Math.min(dx,dy);

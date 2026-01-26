@@ -1,0 +1,131 @@
+package quals;
+import battlecode.common.*;
+
+public class EnemyTracker extends BaseRobot {
+
+    public static FastLocIDSet enemyKings = new FastLocIDSet();
+    public static MapLocation[] enemyKingLocations = new MapLocation[0]; // Allocate of size zero
+    public static MapLocation nearestEnemyKing = null;
+    public static MapLocation nearestEnemyKingPart = null;
+
+    public static FastEnemySet2 babyRats = new FastEnemySet2();
+    public static MapLocation nearestEnemyBaby = null;
+    public static int nearestEnemyBabyHealth = 0;
+
+
+    public static int roundLastSeenEnemyBaby = 0;
+
+    public static void update() throws GameActionException {
+
+        enemies = rc.senseNearbyRobots(-1, opponent);
+        
+        MapLocation myLoc = rc.getLocation();
+
+        boolean shouldUpdateKings = false;
+        //nearestEnemyKing = null;
+        // Remove any visible and find the nearest
+        
+        int bestDist = 9999;
+        for(MapLocation loc : enemyKingLocations) {
+            if(rc.canSenseLocation(loc)) { // We might lose track of enemyking here if it walked one step
+                enemyKings.remove(loc);
+                shouldUpdateKings = true;
+            }
+            int d = myLoc.distanceSquaredTo(loc);
+            if(d > 0 && d < bestDist) {
+                nearestEnemyKing = loc;
+                nearestEnemyKingPart = Utils.getNearestKingPart(nearestEnemyKing);
+                bestDist = d;
+            }
+        }
+        
+
+
+        boolean shouldUpdateBaby = false;
+
+
+        nearestEnemyBaby = null;
+
+        bestDist = 9999;
+
+        for(int i = 0; i < babyRats.keys.length(); i += 6) {
+            MapLocation loc = new MapLocation((int)babyRats.keys.charAt(i+2), (int)babyRats.keys.charAt(i+3));
+            int round = (int)(babyRats.keys.charAt(i+4)-0x100);
+            // We remove so that if there is one at that location it will be added
+            int d = myLoc.distanceSquaredTo(loc);
+            if(rc.canSenseLocation(loc) || ((roundNum - round) > Constants.FORGET_ENEMY_AFTER_ROUND) || d > UnitType.BABY_RAT.visionConeRadiusSquared) {
+                babyRats.remove(loc);
+                shouldUpdateBaby = true;
+                continue;
+            }
+            if(d < bestDist) {
+                nearestEnemyBaby = loc;
+                nearestEnemyBabyHealth = (int)(babyRats.keys.charAt(i+5)-0x100);
+                bestDist = d;
+            }
+            //rc.setIndicatorLine(rc.getLocation(), loc, 0, 0, 0);
+        }
+
+        boolean squeaked = false;
+        MapLocation bestSqueakLoc = null;
+        int bestID = 0;
+        int nearestAttackingAllyDist = 999;
+        for(RobotInfo enemy : enemies) {
+
+            if(enemy.getType() == UnitType.RAT_KING) {
+                enemyKings.add(enemy.getLocation(), enemy.getID());
+                shouldUpdateKings = true;
+                squeaked = true;
+                Comms.squeakEnemyking(Utils.locToInt(enemy.getLocation()));
+            } else {
+                roundLastSeenEnemyBaby = roundNum;
+                babyRats.add(enemy.getLocation(), enemy.getID(), roundNum, 
+                                enemy.getHealth());
+                shouldUpdateBaby = true;
+                if(myLoc.isWithinDistanceSquared(enemy.getLocation(), bestDist)) {
+                    nearestEnemyBaby = enemy.getLocation();
+                    nearestEnemyBabyHealth = enemy.getHealth();
+                    bestDist = myLoc.distanceSquaredTo(enemy.getLocation());
+                }
+
+                // Find the enemy closest to our ally
+                /*if(nearestAlly != null 
+                    && nearestAllyLoc.isWithinDistanceSquared(enemy.getLocation(), nearestAttackingAllyDist) 
+                    && !nearestAllyLoc.isWithinDistanceSquared(enemy.getLocation(), UnitType.BABY_RAT.visionConeRadiusSquared, nearestAlly.getDirection(), UnitType.BABY_RAT.visionConeAngle)) {*/
+                if(myLoc.isWithinDistanceSquared(enemy.getLocation(), nearestAttackingAllyDist)) {
+                    bestSqueakLoc = enemy.getLocation();
+                    nearestAttackingAllyDist = myLoc.distanceSquaredTo(bestSqueakLoc);
+                    bestID = enemy.getID();
+                }
+            }
+        }
+
+        senseableInfos = rc.senseNearbyMapInfos();
+
+        for (MapInfo tile : senseableInfos) {
+            if(tile.flyingRobot() != null) {
+                RobotInfo r = tile.flyingRobot();
+                roundLastSeenEnemyBaby = roundNum;
+                babyRats.add(r.getLocation(), r.getID(), roundNum, r.getHealth());
+                shouldUpdateBaby = true;
+            }
+        }
+
+        if (bestSqueakLoc == null && shouldUpdateBaby && nearestAttackingAllyDist <= 8) bestSqueakLoc = nearestEnemyBaby;
+    
+        if (!squeaked && bestSqueakLoc != null) {
+            //rc.setIndicatorLine(rc.getLocation(), bestSqueakLoc, 0, 0, 255);
+            Comms.squeakNearenemy(bestID << 12 | Utils.locToInt(bestSqueakLoc));
+        }
+
+        /*
+        for(MapLocation enemy : babyRats.getLocations()) {
+            rc.setIndicatorDot(enemy, 255, 255, 255);
+        }
+        */
+
+        if (shouldUpdateKings) {
+            enemyKingLocations = enemyKings.getLocations();
+        }
+    }
+}

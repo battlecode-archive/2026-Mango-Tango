@@ -93,7 +93,7 @@ public class Baby extends BaseRobot {
             //BabyVision.printPassibility();
             tryBlockCatFromKing();
             tryBaitCat();
-            tryPlaceCatTrap();
+            tryDropCatTrap();
 
             
 
@@ -210,6 +210,22 @@ public class Baby extends BaseRobot {
         
         // Enemy king ID is always one val away.
         //EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
+    }
+
+    public static void tryDropCatTrap() throws GameActionException {
+        if (!rc.isActionReady() 
+            || !allowedCatTrap
+            || (CatManager.nearestCat == null) 
+            || !Constants.USE_CAT_TRAPS 
+            || Globals.spendableCheese < TrapType.CAT_TRAP.buildCost) return;
+        Debug.addIndicatorString("CatTrapping");
+
+        MapLocation loc = rc.getLocation().add(rc.getDirection());
+        if(!CatManager.nearestCat.getLocation().isWithinDistanceSquared(loc, 2, Catmanager.getDirection(), UnitType.CAT.visionConeAngle, true)) return;
+        
+        if(rc.canPlaceCatTrap(loc)) {
+            rc.placeCatTrap(loc);
+        }
     }
 
     public static boolean tryScan() throws GameActionException {

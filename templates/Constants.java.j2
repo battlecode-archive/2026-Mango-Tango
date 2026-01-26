@@ -11,6 +11,7 @@ public class Constants {
     public static final int UPGRADE_ROUND_EXPIRATION = 9;
 
     public static final boolean USE_TRAPS = true;
+    public static final boolean USE_CAT_TRAPS = true;
     public static final int PLACE_TRAP_DISTANCE_SQ = 8;
     public static final int BABY_BUILD_TRAP_DIST = 2;
 

@@ -206,7 +206,7 @@ public class BaseRobot {
     }
 
     public static void tryPlaceCatTrap() throws GameActionException {
-        if (!rc.isCooperation() || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
+        if (!allowedCatTrap || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
         if (!rc.getLocation().isWithinDistanceSquared(CatManager.nearestCat.getLocation(), rc.getType().visionConeRadiusSquared)) return;
         if (!(Globals.spendableCheese > 1000 && rc.isCooperation() && roundNum >= 100)) return;
 

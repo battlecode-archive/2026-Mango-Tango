@@ -337,7 +337,7 @@ public class BabyMicro extends BaseRobot {
         return true;
     }
 
-    // Uses micro stuff to place trap
+    // Use micro stuff to place trap
     public static void tryDropTrap() throws GameActionException {
         if (!rc.isActionReady() 
             || (EnemyTracker.nearestEnemyBaby == null && EnemyTracker.nearestEnemyKingPart == null) 
@@ -673,6 +673,9 @@ public class BabyMicro extends BaseRobot {
                             if(M.closestBabyDist == 8) return false;
                         }
                     }
+
+                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                    if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;

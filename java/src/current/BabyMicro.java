@@ -973,6 +973,9 @@ public class BabyMicro extends BaseRobot {
                             if(M.closestBabyDist == 8) return false;
                         }
                     }
+                    
+                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                    if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
