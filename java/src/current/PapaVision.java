@@ -1192,16 +1192,8 @@ public class PapaVision extends BaseRobot {
     static int dirtCount168;
     
 
-
-    public static final char SEEN_BIT = 1;
-    public static final char WALL_BIT = 1 << 1;
-
-    // String allocation is 1 byte
-    // 0 if unseen
-    // 1 no wall
-    // 2 wall
-    public static char[] vals = Constants.STRING_LEN_4200.toCharArray();
     
+
     public static void updateVision() throws GameActionException {
         // Update robot location
         loc60 = rc.getLocation();
@@ -1217,9 +1209,9 @@ public class PapaVision extends BaseRobot {
         loc60 = loc60.translate(0, 0);
 
 
-        int locID60 = loc60.x * 64 + loc60.y + 1;
 
-        if (rc.onTheMap(loc60)) {map60 = rc.senseMapInfo(loc60);
+        if (rc.onTheMap(loc60)) {
+            int locID60 = loc60.x * 64 + loc60.y + 1;map60 = rc.senseMapInfo(loc60);
             if (map60.isWall()) {
                 passability60 = 1000000;
                 
@@ -1249,9 +1241,9 @@ public class PapaVision extends BaseRobot {
         loc49 = loc60.translate(0, 1);
 
 
-        int locID49 = loc49.x * 64 + loc49.y + 1;
 
-        if (rc.onTheMap(loc49)) {map49 = rc.senseMapInfo(loc49);
+        if (rc.onTheMap(loc49)) {
+            int locID49 = loc49.x * 64 + loc49.y + 1;map49 = rc.senseMapInfo(loc49);
             if (map49.isWall()) {
                 passability49 = 1000000;
                 
@@ -1281,9 +1273,9 @@ public class PapaVision extends BaseRobot {
         loc59 = loc60.translate(-1, 0);
 
 
-        int locID59 = loc59.x * 64 + loc59.y + 1;
 
-        if (rc.onTheMap(loc59)) {map59 = rc.senseMapInfo(loc59);
+        if (rc.onTheMap(loc59)) {
+            int locID59 = loc59.x * 64 + loc59.y + 1;map59 = rc.senseMapInfo(loc59);
             if (map59.isWall()) {
                 passability59 = 1000000;
                 
@@ -1313,9 +1305,9 @@ public class PapaVision extends BaseRobot {
         loc61 = loc60.translate(1, 0);
 
 
-        int locID61 = loc61.x * 64 + loc61.y + 1;
 
-        if (rc.onTheMap(loc61)) {map61 = rc.senseMapInfo(loc61);
+        if (rc.onTheMap(loc61)) {
+            int locID61 = loc61.x * 64 + loc61.y + 1;map61 = rc.senseMapInfo(loc61);
             if (map61.isWall()) {
                 passability61 = 1000000;
                 
@@ -1345,9 +1337,9 @@ public class PapaVision extends BaseRobot {
         loc71 = loc60.translate(0, -1);
 
 
-        int locID71 = loc71.x * 64 + loc71.y + 1;
 
-        if (rc.onTheMap(loc71)) {map71 = rc.senseMapInfo(loc71);
+        if (rc.onTheMap(loc71)) {
+            int locID71 = loc71.x * 64 + loc71.y + 1;map71 = rc.senseMapInfo(loc71);
             if (map71.isWall()) {
                 passability71 = 1000000;
                 
@@ -1377,9 +1369,9 @@ public class PapaVision extends BaseRobot {
         loc48 = loc60.translate(-1, 1);
 
 
-        int locID48 = loc48.x * 64 + loc48.y + 1;
 
-        if (rc.onTheMap(loc48)) {map48 = rc.senseMapInfo(loc48);
+        if (rc.onTheMap(loc48)) {
+            int locID48 = loc48.x * 64 + loc48.y + 1;map48 = rc.senseMapInfo(loc48);
             if (map48.isWall()) {
                 passability48 = 1000000;
                 
@@ -1409,9 +1401,9 @@ public class PapaVision extends BaseRobot {
         loc50 = loc60.translate(1, 1);
 
 
-        int locID50 = loc50.x * 64 + loc50.y + 1;
 
-        if (rc.onTheMap(loc50)) {map50 = rc.senseMapInfo(loc50);
+        if (rc.onTheMap(loc50)) {
+            int locID50 = loc50.x * 64 + loc50.y + 1;map50 = rc.senseMapInfo(loc50);
             if (map50.isWall()) {
                 passability50 = 1000000;
                 
@@ -1441,9 +1433,9 @@ public class PapaVision extends BaseRobot {
         loc70 = loc60.translate(-1, -1);
 
 
-        int locID70 = loc70.x * 64 + loc70.y + 1;
 
-        if (rc.onTheMap(loc70)) {map70 = rc.senseMapInfo(loc70);
+        if (rc.onTheMap(loc70)) {
+            int locID70 = loc70.x * 64 + loc70.y + 1;map70 = rc.senseMapInfo(loc70);
             if (map70.isWall()) {
                 passability70 = 1000000;
                 
@@ -1473,9 +1465,9 @@ public class PapaVision extends BaseRobot {
         loc72 = loc60.translate(1, -1);
 
 
-        int locID72 = loc72.x * 64 + loc72.y + 1;
 
-        if (rc.onTheMap(loc72)) {map72 = rc.senseMapInfo(loc72);
+        if (rc.onTheMap(loc72)) {
+            int locID72 = loc72.x * 64 + loc72.y + 1;map72 = rc.senseMapInfo(loc72);
             if (map72.isWall()) {
                 passability72 = 1000000;
                 
@@ -1505,9 +1497,9 @@ public class PapaVision extends BaseRobot {
         loc38 = loc60.translate(0, 2);
 
 
-        int locID38 = loc38.x * 64 + loc38.y + 1;
 
-        if (rc.onTheMap(loc38)) {map38 = rc.senseMapInfo(loc38);
+        if (rc.onTheMap(loc38)) {
+            int locID38 = loc38.x * 64 + loc38.y + 1;map38 = rc.senseMapInfo(loc38);
             if (map38.isWall()) {
                 passability38 = 1000000;
                 
@@ -1537,9 +1529,9 @@ public class PapaVision extends BaseRobot {
         loc58 = loc60.translate(-2, 0);
 
 
-        int locID58 = loc58.x * 64 + loc58.y + 1;
 
-        if (rc.onTheMap(loc58)) {map58 = rc.senseMapInfo(loc58);
+        if (rc.onTheMap(loc58)) {
+            int locID58 = loc58.x * 64 + loc58.y + 1;map58 = rc.senseMapInfo(loc58);
             if (map58.isWall()) {
                 passability58 = 1000000;
                 
@@ -1569,9 +1561,9 @@ public class PapaVision extends BaseRobot {
         loc62 = loc60.translate(2, 0);
 
 
-        int locID62 = loc62.x * 64 + loc62.y + 1;
 
-        if (rc.onTheMap(loc62)) {map62 = rc.senseMapInfo(loc62);
+        if (rc.onTheMap(loc62)) {
+            int locID62 = loc62.x * 64 + loc62.y + 1;map62 = rc.senseMapInfo(loc62);
             if (map62.isWall()) {
                 passability62 = 1000000;
                 
@@ -1601,9 +1593,9 @@ public class PapaVision extends BaseRobot {
         loc82 = loc60.translate(0, -2);
 
 
-        int locID82 = loc82.x * 64 + loc82.y + 1;
 
-        if (rc.onTheMap(loc82)) {map82 = rc.senseMapInfo(loc82);
+        if (rc.onTheMap(loc82)) {
+            int locID82 = loc82.x * 64 + loc82.y + 1;map82 = rc.senseMapInfo(loc82);
             if (map82.isWall()) {
                 passability82 = 1000000;
                 
@@ -1633,9 +1625,9 @@ public class PapaVision extends BaseRobot {
         loc37 = loc60.translate(-1, 2);
 
 
-        int locID37 = loc37.x * 64 + loc37.y + 1;
 
-        if (rc.onTheMap(loc37)) {map37 = rc.senseMapInfo(loc37);
+        if (rc.onTheMap(loc37)) {
+            int locID37 = loc37.x * 64 + loc37.y + 1;map37 = rc.senseMapInfo(loc37);
             if (map37.isWall()) {
                 passability37 = 1000000;
                 
@@ -1665,9 +1657,9 @@ public class PapaVision extends BaseRobot {
         loc39 = loc60.translate(1, 2);
 
 
-        int locID39 = loc39.x * 64 + loc39.y + 1;
 
-        if (rc.onTheMap(loc39)) {map39 = rc.senseMapInfo(loc39);
+        if (rc.onTheMap(loc39)) {
+            int locID39 = loc39.x * 64 + loc39.y + 1;map39 = rc.senseMapInfo(loc39);
             if (map39.isWall()) {
                 passability39 = 1000000;
                 
@@ -1697,9 +1689,9 @@ public class PapaVision extends BaseRobot {
         loc47 = loc60.translate(-2, 1);
 
 
-        int locID47 = loc47.x * 64 + loc47.y + 1;
 
-        if (rc.onTheMap(loc47)) {map47 = rc.senseMapInfo(loc47);
+        if (rc.onTheMap(loc47)) {
+            int locID47 = loc47.x * 64 + loc47.y + 1;map47 = rc.senseMapInfo(loc47);
             if (map47.isWall()) {
                 passability47 = 1000000;
                 
@@ -1729,9 +1721,9 @@ public class PapaVision extends BaseRobot {
         loc51 = loc60.translate(2, 1);
 
 
-        int locID51 = loc51.x * 64 + loc51.y + 1;
 
-        if (rc.onTheMap(loc51)) {map51 = rc.senseMapInfo(loc51);
+        if (rc.onTheMap(loc51)) {
+            int locID51 = loc51.x * 64 + loc51.y + 1;map51 = rc.senseMapInfo(loc51);
             if (map51.isWall()) {
                 passability51 = 1000000;
                 
@@ -1761,9 +1753,9 @@ public class PapaVision extends BaseRobot {
         loc69 = loc60.translate(-2, -1);
 
 
-        int locID69 = loc69.x * 64 + loc69.y + 1;
 
-        if (rc.onTheMap(loc69)) {map69 = rc.senseMapInfo(loc69);
+        if (rc.onTheMap(loc69)) {
+            int locID69 = loc69.x * 64 + loc69.y + 1;map69 = rc.senseMapInfo(loc69);
             if (map69.isWall()) {
                 passability69 = 1000000;
                 
@@ -1793,9 +1785,9 @@ public class PapaVision extends BaseRobot {
         loc73 = loc60.translate(2, -1);
 
 
-        int locID73 = loc73.x * 64 + loc73.y + 1;
 
-        if (rc.onTheMap(loc73)) {map73 = rc.senseMapInfo(loc73);
+        if (rc.onTheMap(loc73)) {
+            int locID73 = loc73.x * 64 + loc73.y + 1;map73 = rc.senseMapInfo(loc73);
             if (map73.isWall()) {
                 passability73 = 1000000;
                 
@@ -1825,9 +1817,9 @@ public class PapaVision extends BaseRobot {
         loc81 = loc60.translate(-1, -2);
 
 
-        int locID81 = loc81.x * 64 + loc81.y + 1;
 
-        if (rc.onTheMap(loc81)) {map81 = rc.senseMapInfo(loc81);
+        if (rc.onTheMap(loc81)) {
+            int locID81 = loc81.x * 64 + loc81.y + 1;map81 = rc.senseMapInfo(loc81);
             if (map81.isWall()) {
                 passability81 = 1000000;
                 
@@ -1857,9 +1849,9 @@ public class PapaVision extends BaseRobot {
         loc83 = loc60.translate(1, -2);
 
 
-        int locID83 = loc83.x * 64 + loc83.y + 1;
 
-        if (rc.onTheMap(loc83)) {map83 = rc.senseMapInfo(loc83);
+        if (rc.onTheMap(loc83)) {
+            int locID83 = loc83.x * 64 + loc83.y + 1;map83 = rc.senseMapInfo(loc83);
             if (map83.isWall()) {
                 passability83 = 1000000;
                 
@@ -1889,9 +1881,9 @@ public class PapaVision extends BaseRobot {
         loc36 = loc60.translate(-2, 2);
 
 
-        int locID36 = loc36.x * 64 + loc36.y + 1;
 
-        if (rc.onTheMap(loc36)) {map36 = rc.senseMapInfo(loc36);
+        if (rc.onTheMap(loc36)) {
+            int locID36 = loc36.x * 64 + loc36.y + 1;map36 = rc.senseMapInfo(loc36);
             if (map36.isWall()) {
                 passability36 = 1000000;
                 
@@ -1921,9 +1913,9 @@ public class PapaVision extends BaseRobot {
         loc40 = loc60.translate(2, 2);
 
 
-        int locID40 = loc40.x * 64 + loc40.y + 1;
 
-        if (rc.onTheMap(loc40)) {map40 = rc.senseMapInfo(loc40);
+        if (rc.onTheMap(loc40)) {
+            int locID40 = loc40.x * 64 + loc40.y + 1;map40 = rc.senseMapInfo(loc40);
             if (map40.isWall()) {
                 passability40 = 1000000;
                 
@@ -1953,9 +1945,9 @@ public class PapaVision extends BaseRobot {
         loc80 = loc60.translate(-2, -2);
 
 
-        int locID80 = loc80.x * 64 + loc80.y + 1;
 
-        if (rc.onTheMap(loc80)) {map80 = rc.senseMapInfo(loc80);
+        if (rc.onTheMap(loc80)) {
+            int locID80 = loc80.x * 64 + loc80.y + 1;map80 = rc.senseMapInfo(loc80);
             if (map80.isWall()) {
                 passability80 = 1000000;
                 
@@ -1985,9 +1977,9 @@ public class PapaVision extends BaseRobot {
         loc84 = loc60.translate(2, -2);
 
 
-        int locID84 = loc84.x * 64 + loc84.y + 1;
 
-        if (rc.onTheMap(loc84)) {map84 = rc.senseMapInfo(loc84);
+        if (rc.onTheMap(loc84)) {
+            int locID84 = loc84.x * 64 + loc84.y + 1;map84 = rc.senseMapInfo(loc84);
             if (map84.isWall()) {
                 passability84 = 1000000;
                 
@@ -2017,9 +2009,9 @@ public class PapaVision extends BaseRobot {
         loc27 = loc60.translate(0, 3);
 
 
-        int locID27 = loc27.x * 64 + loc27.y + 1;
 
-        if (rc.onTheMap(loc27)) {map27 = rc.senseMapInfo(loc27);
+        if (rc.onTheMap(loc27)) {
+            int locID27 = loc27.x * 64 + loc27.y + 1;map27 = rc.senseMapInfo(loc27);
             if (map27.isWall()) {
                 passability27 = 1000000;
                 
@@ -2049,9 +2041,9 @@ public class PapaVision extends BaseRobot {
         loc57 = loc60.translate(-3, 0);
 
 
-        int locID57 = loc57.x * 64 + loc57.y + 1;
 
-        if (rc.onTheMap(loc57)) {map57 = rc.senseMapInfo(loc57);
+        if (rc.onTheMap(loc57)) {
+            int locID57 = loc57.x * 64 + loc57.y + 1;map57 = rc.senseMapInfo(loc57);
             if (map57.isWall()) {
                 passability57 = 1000000;
                 
@@ -2081,9 +2073,9 @@ public class PapaVision extends BaseRobot {
         loc63 = loc60.translate(3, 0);
 
 
-        int locID63 = loc63.x * 64 + loc63.y + 1;
 
-        if (rc.onTheMap(loc63)) {map63 = rc.senseMapInfo(loc63);
+        if (rc.onTheMap(loc63)) {
+            int locID63 = loc63.x * 64 + loc63.y + 1;map63 = rc.senseMapInfo(loc63);
             if (map63.isWall()) {
                 passability63 = 1000000;
                 
@@ -2113,9 +2105,9 @@ public class PapaVision extends BaseRobot {
         loc93 = loc60.translate(0, -3);
 
 
-        int locID93 = loc93.x * 64 + loc93.y + 1;
 
-        if (rc.onTheMap(loc93)) {map93 = rc.senseMapInfo(loc93);
+        if (rc.onTheMap(loc93)) {
+            int locID93 = loc93.x * 64 + loc93.y + 1;map93 = rc.senseMapInfo(loc93);
             if (map93.isWall()) {
                 passability93 = 1000000;
                 
@@ -2145,9 +2137,9 @@ public class PapaVision extends BaseRobot {
         loc26 = loc60.translate(-1, 3);
 
 
-        int locID26 = loc26.x * 64 + loc26.y + 1;
 
-        if (rc.onTheMap(loc26)) {map26 = rc.senseMapInfo(loc26);
+        if (rc.onTheMap(loc26)) {
+            int locID26 = loc26.x * 64 + loc26.y + 1;map26 = rc.senseMapInfo(loc26);
             if (map26.isWall()) {
                 passability26 = 1000000;
                 
@@ -2177,9 +2169,9 @@ public class PapaVision extends BaseRobot {
         loc28 = loc60.translate(1, 3);
 
 
-        int locID28 = loc28.x * 64 + loc28.y + 1;
 
-        if (rc.onTheMap(loc28)) {map28 = rc.senseMapInfo(loc28);
+        if (rc.onTheMap(loc28)) {
+            int locID28 = loc28.x * 64 + loc28.y + 1;map28 = rc.senseMapInfo(loc28);
             if (map28.isWall()) {
                 passability28 = 1000000;
                 
@@ -2209,9 +2201,9 @@ public class PapaVision extends BaseRobot {
         loc46 = loc60.translate(-3, 1);
 
 
-        int locID46 = loc46.x * 64 + loc46.y + 1;
 
-        if (rc.onTheMap(loc46)) {map46 = rc.senseMapInfo(loc46);
+        if (rc.onTheMap(loc46)) {
+            int locID46 = loc46.x * 64 + loc46.y + 1;map46 = rc.senseMapInfo(loc46);
             if (map46.isWall()) {
                 passability46 = 1000000;
                 
@@ -2241,9 +2233,9 @@ public class PapaVision extends BaseRobot {
         loc52 = loc60.translate(3, 1);
 
 
-        int locID52 = loc52.x * 64 + loc52.y + 1;
 
-        if (rc.onTheMap(loc52)) {map52 = rc.senseMapInfo(loc52);
+        if (rc.onTheMap(loc52)) {
+            int locID52 = loc52.x * 64 + loc52.y + 1;map52 = rc.senseMapInfo(loc52);
             if (map52.isWall()) {
                 passability52 = 1000000;
                 
@@ -2273,9 +2265,9 @@ public class PapaVision extends BaseRobot {
         loc68 = loc60.translate(-3, -1);
 
 
-        int locID68 = loc68.x * 64 + loc68.y + 1;
 
-        if (rc.onTheMap(loc68)) {map68 = rc.senseMapInfo(loc68);
+        if (rc.onTheMap(loc68)) {
+            int locID68 = loc68.x * 64 + loc68.y + 1;map68 = rc.senseMapInfo(loc68);
             if (map68.isWall()) {
                 passability68 = 1000000;
                 
@@ -2305,9 +2297,9 @@ public class PapaVision extends BaseRobot {
         loc74 = loc60.translate(3, -1);
 
 
-        int locID74 = loc74.x * 64 + loc74.y + 1;
 
-        if (rc.onTheMap(loc74)) {map74 = rc.senseMapInfo(loc74);
+        if (rc.onTheMap(loc74)) {
+            int locID74 = loc74.x * 64 + loc74.y + 1;map74 = rc.senseMapInfo(loc74);
             if (map74.isWall()) {
                 passability74 = 1000000;
                 
@@ -2337,9 +2329,9 @@ public class PapaVision extends BaseRobot {
         loc92 = loc60.translate(-1, -3);
 
 
-        int locID92 = loc92.x * 64 + loc92.y + 1;
 
-        if (rc.onTheMap(loc92)) {map92 = rc.senseMapInfo(loc92);
+        if (rc.onTheMap(loc92)) {
+            int locID92 = loc92.x * 64 + loc92.y + 1;map92 = rc.senseMapInfo(loc92);
             if (map92.isWall()) {
                 passability92 = 1000000;
                 
@@ -2369,9 +2361,9 @@ public class PapaVision extends BaseRobot {
         loc94 = loc60.translate(1, -3);
 
 
-        int locID94 = loc94.x * 64 + loc94.y + 1;
 
-        if (rc.onTheMap(loc94)) {map94 = rc.senseMapInfo(loc94);
+        if (rc.onTheMap(loc94)) {
+            int locID94 = loc94.x * 64 + loc94.y + 1;map94 = rc.senseMapInfo(loc94);
             if (map94.isWall()) {
                 passability94 = 1000000;
                 
@@ -2401,9 +2393,9 @@ public class PapaVision extends BaseRobot {
         loc25 = loc60.translate(-2, 3);
 
 
-        int locID25 = loc25.x * 64 + loc25.y + 1;
 
-        if (rc.onTheMap(loc25)) {map25 = rc.senseMapInfo(loc25);
+        if (rc.onTheMap(loc25)) {
+            int locID25 = loc25.x * 64 + loc25.y + 1;map25 = rc.senseMapInfo(loc25);
             if (map25.isWall()) {
                 passability25 = 1000000;
                 
@@ -2433,9 +2425,9 @@ public class PapaVision extends BaseRobot {
         loc29 = loc60.translate(2, 3);
 
 
-        int locID29 = loc29.x * 64 + loc29.y + 1;
 
-        if (rc.onTheMap(loc29)) {map29 = rc.senseMapInfo(loc29);
+        if (rc.onTheMap(loc29)) {
+            int locID29 = loc29.x * 64 + loc29.y + 1;map29 = rc.senseMapInfo(loc29);
             if (map29.isWall()) {
                 passability29 = 1000000;
                 
@@ -2465,9 +2457,9 @@ public class PapaVision extends BaseRobot {
         loc35 = loc60.translate(-3, 2);
 
 
-        int locID35 = loc35.x * 64 + loc35.y + 1;
 
-        if (rc.onTheMap(loc35)) {map35 = rc.senseMapInfo(loc35);
+        if (rc.onTheMap(loc35)) {
+            int locID35 = loc35.x * 64 + loc35.y + 1;map35 = rc.senseMapInfo(loc35);
             if (map35.isWall()) {
                 passability35 = 1000000;
                 
@@ -2497,9 +2489,9 @@ public class PapaVision extends BaseRobot {
         loc41 = loc60.translate(3, 2);
 
 
-        int locID41 = loc41.x * 64 + loc41.y + 1;
 
-        if (rc.onTheMap(loc41)) {map41 = rc.senseMapInfo(loc41);
+        if (rc.onTheMap(loc41)) {
+            int locID41 = loc41.x * 64 + loc41.y + 1;map41 = rc.senseMapInfo(loc41);
             if (map41.isWall()) {
                 passability41 = 1000000;
                 
@@ -2529,9 +2521,9 @@ public class PapaVision extends BaseRobot {
         loc79 = loc60.translate(-3, -2);
 
 
-        int locID79 = loc79.x * 64 + loc79.y + 1;
 
-        if (rc.onTheMap(loc79)) {map79 = rc.senseMapInfo(loc79);
+        if (rc.onTheMap(loc79)) {
+            int locID79 = loc79.x * 64 + loc79.y + 1;map79 = rc.senseMapInfo(loc79);
             if (map79.isWall()) {
                 passability79 = 1000000;
                 
@@ -2561,9 +2553,9 @@ public class PapaVision extends BaseRobot {
         loc85 = loc60.translate(3, -2);
 
 
-        int locID85 = loc85.x * 64 + loc85.y + 1;
 
-        if (rc.onTheMap(loc85)) {map85 = rc.senseMapInfo(loc85);
+        if (rc.onTheMap(loc85)) {
+            int locID85 = loc85.x * 64 + loc85.y + 1;map85 = rc.senseMapInfo(loc85);
             if (map85.isWall()) {
                 passability85 = 1000000;
                 
@@ -2593,9 +2585,9 @@ public class PapaVision extends BaseRobot {
         loc91 = loc60.translate(-2, -3);
 
 
-        int locID91 = loc91.x * 64 + loc91.y + 1;
 
-        if (rc.onTheMap(loc91)) {map91 = rc.senseMapInfo(loc91);
+        if (rc.onTheMap(loc91)) {
+            int locID91 = loc91.x * 64 + loc91.y + 1;map91 = rc.senseMapInfo(loc91);
             if (map91.isWall()) {
                 passability91 = 1000000;
                 
@@ -2625,9 +2617,9 @@ public class PapaVision extends BaseRobot {
         loc95 = loc60.translate(2, -3);
 
 
-        int locID95 = loc95.x * 64 + loc95.y + 1;
 
-        if (rc.onTheMap(loc95)) {map95 = rc.senseMapInfo(loc95);
+        if (rc.onTheMap(loc95)) {
+            int locID95 = loc95.x * 64 + loc95.y + 1;map95 = rc.senseMapInfo(loc95);
             if (map95.isWall()) {
                 passability95 = 1000000;
                 
@@ -2657,9 +2649,9 @@ public class PapaVision extends BaseRobot {
         loc16 = loc60.translate(0, 4);
 
 
-        int locID16 = loc16.x * 64 + loc16.y + 1;
 
-        if (rc.onTheMap(loc16)) {map16 = rc.senseMapInfo(loc16);
+        if (rc.onTheMap(loc16)) {
+            int locID16 = loc16.x * 64 + loc16.y + 1;map16 = rc.senseMapInfo(loc16);
             if (map16.isWall()) {
                 passability16 = 1000000;
                 
@@ -2689,9 +2681,9 @@ public class PapaVision extends BaseRobot {
         loc56 = loc60.translate(-4, 0);
 
 
-        int locID56 = loc56.x * 64 + loc56.y + 1;
 
-        if (rc.onTheMap(loc56)) {map56 = rc.senseMapInfo(loc56);
+        if (rc.onTheMap(loc56)) {
+            int locID56 = loc56.x * 64 + loc56.y + 1;map56 = rc.senseMapInfo(loc56);
             if (map56.isWall()) {
                 passability56 = 1000000;
                 
@@ -2721,9 +2713,9 @@ public class PapaVision extends BaseRobot {
         loc64 = loc60.translate(4, 0);
 
 
-        int locID64 = loc64.x * 64 + loc64.y + 1;
 
-        if (rc.onTheMap(loc64)) {map64 = rc.senseMapInfo(loc64);
+        if (rc.onTheMap(loc64)) {
+            int locID64 = loc64.x * 64 + loc64.y + 1;map64 = rc.senseMapInfo(loc64);
             if (map64.isWall()) {
                 passability64 = 1000000;
                 
@@ -2753,9 +2745,9 @@ public class PapaVision extends BaseRobot {
         loc104 = loc60.translate(0, -4);
 
 
-        int locID104 = loc104.x * 64 + loc104.y + 1;
 
-        if (rc.onTheMap(loc104)) {map104 = rc.senseMapInfo(loc104);
+        if (rc.onTheMap(loc104)) {
+            int locID104 = loc104.x * 64 + loc104.y + 1;map104 = rc.senseMapInfo(loc104);
             if (map104.isWall()) {
                 passability104 = 1000000;
                 
@@ -2785,9 +2777,9 @@ public class PapaVision extends BaseRobot {
         loc15 = loc60.translate(-1, 4);
 
 
-        int locID15 = loc15.x * 64 + loc15.y + 1;
 
-        if (rc.onTheMap(loc15)) {map15 = rc.senseMapInfo(loc15);
+        if (rc.onTheMap(loc15)) {
+            int locID15 = loc15.x * 64 + loc15.y + 1;map15 = rc.senseMapInfo(loc15);
             if (map15.isWall()) {
                 passability15 = 1000000;
                 
@@ -2817,9 +2809,9 @@ public class PapaVision extends BaseRobot {
         loc17 = loc60.translate(1, 4);
 
 
-        int locID17 = loc17.x * 64 + loc17.y + 1;
 
-        if (rc.onTheMap(loc17)) {map17 = rc.senseMapInfo(loc17);
+        if (rc.onTheMap(loc17)) {
+            int locID17 = loc17.x * 64 + loc17.y + 1;map17 = rc.senseMapInfo(loc17);
             if (map17.isWall()) {
                 passability17 = 1000000;
                 
@@ -2849,9 +2841,9 @@ public class PapaVision extends BaseRobot {
         loc45 = loc60.translate(-4, 1);
 
 
-        int locID45 = loc45.x * 64 + loc45.y + 1;
 
-        if (rc.onTheMap(loc45)) {map45 = rc.senseMapInfo(loc45);
+        if (rc.onTheMap(loc45)) {
+            int locID45 = loc45.x * 64 + loc45.y + 1;map45 = rc.senseMapInfo(loc45);
             if (map45.isWall()) {
                 passability45 = 1000000;
                 
@@ -2881,9 +2873,9 @@ public class PapaVision extends BaseRobot {
         loc53 = loc60.translate(4, 1);
 
 
-        int locID53 = loc53.x * 64 + loc53.y + 1;
 
-        if (rc.onTheMap(loc53)) {map53 = rc.senseMapInfo(loc53);
+        if (rc.onTheMap(loc53)) {
+            int locID53 = loc53.x * 64 + loc53.y + 1;map53 = rc.senseMapInfo(loc53);
             if (map53.isWall()) {
                 passability53 = 1000000;
                 
@@ -2913,9 +2905,9 @@ public class PapaVision extends BaseRobot {
         loc67 = loc60.translate(-4, -1);
 
 
-        int locID67 = loc67.x * 64 + loc67.y + 1;
 
-        if (rc.onTheMap(loc67)) {map67 = rc.senseMapInfo(loc67);
+        if (rc.onTheMap(loc67)) {
+            int locID67 = loc67.x * 64 + loc67.y + 1;map67 = rc.senseMapInfo(loc67);
             if (map67.isWall()) {
                 passability67 = 1000000;
                 
@@ -2945,9 +2937,9 @@ public class PapaVision extends BaseRobot {
         loc75 = loc60.translate(4, -1);
 
 
-        int locID75 = loc75.x * 64 + loc75.y + 1;
 
-        if (rc.onTheMap(loc75)) {map75 = rc.senseMapInfo(loc75);
+        if (rc.onTheMap(loc75)) {
+            int locID75 = loc75.x * 64 + loc75.y + 1;map75 = rc.senseMapInfo(loc75);
             if (map75.isWall()) {
                 passability75 = 1000000;
                 
@@ -2977,9 +2969,9 @@ public class PapaVision extends BaseRobot {
         loc103 = loc60.translate(-1, -4);
 
 
-        int locID103 = loc103.x * 64 + loc103.y + 1;
 
-        if (rc.onTheMap(loc103)) {map103 = rc.senseMapInfo(loc103);
+        if (rc.onTheMap(loc103)) {
+            int locID103 = loc103.x * 64 + loc103.y + 1;map103 = rc.senseMapInfo(loc103);
             if (map103.isWall()) {
                 passability103 = 1000000;
                 
@@ -3009,9 +3001,9 @@ public class PapaVision extends BaseRobot {
         loc105 = loc60.translate(1, -4);
 
 
-        int locID105 = loc105.x * 64 + loc105.y + 1;
 
-        if (rc.onTheMap(loc105)) {map105 = rc.senseMapInfo(loc105);
+        if (rc.onTheMap(loc105)) {
+            int locID105 = loc105.x * 64 + loc105.y + 1;map105 = rc.senseMapInfo(loc105);
             if (map105.isWall()) {
                 passability105 = 1000000;
                 
@@ -3041,9 +3033,9 @@ public class PapaVision extends BaseRobot {
         loc24 = loc60.translate(-3, 3);
 
 
-        int locID24 = loc24.x * 64 + loc24.y + 1;
 
-        if (rc.onTheMap(loc24)) {map24 = rc.senseMapInfo(loc24);
+        if (rc.onTheMap(loc24)) {
+            int locID24 = loc24.x * 64 + loc24.y + 1;map24 = rc.senseMapInfo(loc24);
             if (map24.isWall()) {
                 passability24 = 1000000;
                 
@@ -3073,9 +3065,9 @@ public class PapaVision extends BaseRobot {
         loc30 = loc60.translate(3, 3);
 
 
-        int locID30 = loc30.x * 64 + loc30.y + 1;
 
-        if (rc.onTheMap(loc30)) {map30 = rc.senseMapInfo(loc30);
+        if (rc.onTheMap(loc30)) {
+            int locID30 = loc30.x * 64 + loc30.y + 1;map30 = rc.senseMapInfo(loc30);
             if (map30.isWall()) {
                 passability30 = 1000000;
                 
@@ -3105,9 +3097,9 @@ public class PapaVision extends BaseRobot {
         loc90 = loc60.translate(-3, -3);
 
 
-        int locID90 = loc90.x * 64 + loc90.y + 1;
 
-        if (rc.onTheMap(loc90)) {map90 = rc.senseMapInfo(loc90);
+        if (rc.onTheMap(loc90)) {
+            int locID90 = loc90.x * 64 + loc90.y + 1;map90 = rc.senseMapInfo(loc90);
             if (map90.isWall()) {
                 passability90 = 1000000;
                 
@@ -3137,9 +3129,9 @@ public class PapaVision extends BaseRobot {
         loc96 = loc60.translate(3, -3);
 
 
-        int locID96 = loc96.x * 64 + loc96.y + 1;
 
-        if (rc.onTheMap(loc96)) {map96 = rc.senseMapInfo(loc96);
+        if (rc.onTheMap(loc96)) {
+            int locID96 = loc96.x * 64 + loc96.y + 1;map96 = rc.senseMapInfo(loc96);
             if (map96.isWall()) {
                 passability96 = 1000000;
                 
@@ -3169,9 +3161,9 @@ public class PapaVision extends BaseRobot {
         loc14 = loc60.translate(-2, 4);
 
 
-        int locID14 = loc14.x * 64 + loc14.y + 1;
 
-        if (rc.onTheMap(loc14)) {map14 = rc.senseMapInfo(loc14);
+        if (rc.onTheMap(loc14)) {
+            int locID14 = loc14.x * 64 + loc14.y + 1;map14 = rc.senseMapInfo(loc14);
             if (map14.isWall()) {
                 passability14 = 1000000;
                 
@@ -3201,9 +3193,9 @@ public class PapaVision extends BaseRobot {
         loc18 = loc60.translate(2, 4);
 
 
-        int locID18 = loc18.x * 64 + loc18.y + 1;
 
-        if (rc.onTheMap(loc18)) {map18 = rc.senseMapInfo(loc18);
+        if (rc.onTheMap(loc18)) {
+            int locID18 = loc18.x * 64 + loc18.y + 1;map18 = rc.senseMapInfo(loc18);
             if (map18.isWall()) {
                 passability18 = 1000000;
                 
@@ -3233,9 +3225,9 @@ public class PapaVision extends BaseRobot {
         loc34 = loc60.translate(-4, 2);
 
 
-        int locID34 = loc34.x * 64 + loc34.y + 1;
 
-        if (rc.onTheMap(loc34)) {map34 = rc.senseMapInfo(loc34);
+        if (rc.onTheMap(loc34)) {
+            int locID34 = loc34.x * 64 + loc34.y + 1;map34 = rc.senseMapInfo(loc34);
             if (map34.isWall()) {
                 passability34 = 1000000;
                 
@@ -3265,9 +3257,9 @@ public class PapaVision extends BaseRobot {
         loc42 = loc60.translate(4, 2);
 
 
-        int locID42 = loc42.x * 64 + loc42.y + 1;
 
-        if (rc.onTheMap(loc42)) {map42 = rc.senseMapInfo(loc42);
+        if (rc.onTheMap(loc42)) {
+            int locID42 = loc42.x * 64 + loc42.y + 1;map42 = rc.senseMapInfo(loc42);
             if (map42.isWall()) {
                 passability42 = 1000000;
                 
@@ -3297,9 +3289,9 @@ public class PapaVision extends BaseRobot {
         loc78 = loc60.translate(-4, -2);
 
 
-        int locID78 = loc78.x * 64 + loc78.y + 1;
 
-        if (rc.onTheMap(loc78)) {map78 = rc.senseMapInfo(loc78);
+        if (rc.onTheMap(loc78)) {
+            int locID78 = loc78.x * 64 + loc78.y + 1;map78 = rc.senseMapInfo(loc78);
             if (map78.isWall()) {
                 passability78 = 1000000;
                 
@@ -3329,9 +3321,9 @@ public class PapaVision extends BaseRobot {
         loc86 = loc60.translate(4, -2);
 
 
-        int locID86 = loc86.x * 64 + loc86.y + 1;
 
-        if (rc.onTheMap(loc86)) {map86 = rc.senseMapInfo(loc86);
+        if (rc.onTheMap(loc86)) {
+            int locID86 = loc86.x * 64 + loc86.y + 1;map86 = rc.senseMapInfo(loc86);
             if (map86.isWall()) {
                 passability86 = 1000000;
                 
@@ -3361,9 +3353,9 @@ public class PapaVision extends BaseRobot {
         loc102 = loc60.translate(-2, -4);
 
 
-        int locID102 = loc102.x * 64 + loc102.y + 1;
 
-        if (rc.onTheMap(loc102)) {map102 = rc.senseMapInfo(loc102);
+        if (rc.onTheMap(loc102)) {
+            int locID102 = loc102.x * 64 + loc102.y + 1;map102 = rc.senseMapInfo(loc102);
             if (map102.isWall()) {
                 passability102 = 1000000;
                 
@@ -3393,9 +3385,9 @@ public class PapaVision extends BaseRobot {
         loc106 = loc60.translate(2, -4);
 
 
-        int locID106 = loc106.x * 64 + loc106.y + 1;
 
-        if (rc.onTheMap(loc106)) {map106 = rc.senseMapInfo(loc106);
+        if (rc.onTheMap(loc106)) {
+            int locID106 = loc106.x * 64 + loc106.y + 1;map106 = rc.senseMapInfo(loc106);
             if (map106.isWall()) {
                 passability106 = 1000000;
                 
@@ -3425,9 +3417,9 @@ public class PapaVision extends BaseRobot {
         loc5 = loc60.translate(0, 5);
 
 
-        int locID5 = loc5.x * 64 + loc5.y + 1;
 
-        if (rc.onTheMap(loc5)) {map5 = rc.senseMapInfo(loc5);
+        if (rc.onTheMap(loc5)) {
+            int locID5 = loc5.x * 64 + loc5.y + 1;map5 = rc.senseMapInfo(loc5);
             if (map5.isWall()) {
                 passability5 = 1000000;
                 
@@ -3457,9 +3449,9 @@ public class PapaVision extends BaseRobot {
         loc13 = loc60.translate(-3, 4);
 
 
-        int locID13 = loc13.x * 64 + loc13.y + 1;
 
-        if (rc.onTheMap(loc13)) {map13 = rc.senseMapInfo(loc13);
+        if (rc.onTheMap(loc13)) {
+            int locID13 = loc13.x * 64 + loc13.y + 1;map13 = rc.senseMapInfo(loc13);
             if (map13.isWall()) {
                 passability13 = 1000000;
                 
@@ -3489,9 +3481,9 @@ public class PapaVision extends BaseRobot {
         loc19 = loc60.translate(3, 4);
 
 
-        int locID19 = loc19.x * 64 + loc19.y + 1;
 
-        if (rc.onTheMap(loc19)) {map19 = rc.senseMapInfo(loc19);
+        if (rc.onTheMap(loc19)) {
+            int locID19 = loc19.x * 64 + loc19.y + 1;map19 = rc.senseMapInfo(loc19);
             if (map19.isWall()) {
                 passability19 = 1000000;
                 
@@ -3521,9 +3513,9 @@ public class PapaVision extends BaseRobot {
         loc23 = loc60.translate(-4, 3);
 
 
-        int locID23 = loc23.x * 64 + loc23.y + 1;
 
-        if (rc.onTheMap(loc23)) {map23 = rc.senseMapInfo(loc23);
+        if (rc.onTheMap(loc23)) {
+            int locID23 = loc23.x * 64 + loc23.y + 1;map23 = rc.senseMapInfo(loc23);
             if (map23.isWall()) {
                 passability23 = 1000000;
                 
@@ -3553,9 +3545,9 @@ public class PapaVision extends BaseRobot {
         loc31 = loc60.translate(4, 3);
 
 
-        int locID31 = loc31.x * 64 + loc31.y + 1;
 
-        if (rc.onTheMap(loc31)) {map31 = rc.senseMapInfo(loc31);
+        if (rc.onTheMap(loc31)) {
+            int locID31 = loc31.x * 64 + loc31.y + 1;map31 = rc.senseMapInfo(loc31);
             if (map31.isWall()) {
                 passability31 = 1000000;
                 
@@ -3585,9 +3577,9 @@ public class PapaVision extends BaseRobot {
         loc55 = loc60.translate(-5, 0);
 
 
-        int locID55 = loc55.x * 64 + loc55.y + 1;
 
-        if (rc.onTheMap(loc55)) {map55 = rc.senseMapInfo(loc55);
+        if (rc.onTheMap(loc55)) {
+            int locID55 = loc55.x * 64 + loc55.y + 1;map55 = rc.senseMapInfo(loc55);
             if (map55.isWall()) {
                 passability55 = 1000000;
                 
@@ -3617,9 +3609,9 @@ public class PapaVision extends BaseRobot {
         loc65 = loc60.translate(5, 0);
 
 
-        int locID65 = loc65.x * 64 + loc65.y + 1;
 
-        if (rc.onTheMap(loc65)) {map65 = rc.senseMapInfo(loc65);
+        if (rc.onTheMap(loc65)) {
+            int locID65 = loc65.x * 64 + loc65.y + 1;map65 = rc.senseMapInfo(loc65);
             if (map65.isWall()) {
                 passability65 = 1000000;
                 
@@ -3649,9 +3641,9 @@ public class PapaVision extends BaseRobot {
         loc89 = loc60.translate(-4, -3);
 
 
-        int locID89 = loc89.x * 64 + loc89.y + 1;
 
-        if (rc.onTheMap(loc89)) {map89 = rc.senseMapInfo(loc89);
+        if (rc.onTheMap(loc89)) {
+            int locID89 = loc89.x * 64 + loc89.y + 1;map89 = rc.senseMapInfo(loc89);
             if (map89.isWall()) {
                 passability89 = 1000000;
                 
@@ -3681,9 +3673,9 @@ public class PapaVision extends BaseRobot {
         loc97 = loc60.translate(4, -3);
 
 
-        int locID97 = loc97.x * 64 + loc97.y + 1;
 
-        if (rc.onTheMap(loc97)) {map97 = rc.senseMapInfo(loc97);
+        if (rc.onTheMap(loc97)) {
+            int locID97 = loc97.x * 64 + loc97.y + 1;map97 = rc.senseMapInfo(loc97);
             if (map97.isWall()) {
                 passability97 = 1000000;
                 
@@ -3713,9 +3705,9 @@ public class PapaVision extends BaseRobot {
         loc101 = loc60.translate(-3, -4);
 
 
-        int locID101 = loc101.x * 64 + loc101.y + 1;
 
-        if (rc.onTheMap(loc101)) {map101 = rc.senseMapInfo(loc101);
+        if (rc.onTheMap(loc101)) {
+            int locID101 = loc101.x * 64 + loc101.y + 1;map101 = rc.senseMapInfo(loc101);
             if (map101.isWall()) {
                 passability101 = 1000000;
                 
@@ -3745,9 +3737,9 @@ public class PapaVision extends BaseRobot {
         loc107 = loc60.translate(3, -4);
 
 
-        int locID107 = loc107.x * 64 + loc107.y + 1;
 
-        if (rc.onTheMap(loc107)) {map107 = rc.senseMapInfo(loc107);
+        if (rc.onTheMap(loc107)) {
+            int locID107 = loc107.x * 64 + loc107.y + 1;map107 = rc.senseMapInfo(loc107);
             if (map107.isWall()) {
                 passability107 = 1000000;
                 
@@ -3777,9 +3769,9 @@ public class PapaVision extends BaseRobot {
         loc115 = loc60.translate(0, -5);
 
 
-        int locID115 = loc115.x * 64 + loc115.y + 1;
 
-        if (rc.onTheMap(loc115)) {map115 = rc.senseMapInfo(loc115);
+        if (rc.onTheMap(loc115)) {
+            int locID115 = loc115.x * 64 + loc115.y + 1;map115 = rc.senseMapInfo(loc115);
             if (map115.isWall()) {
                 passability115 = 1000000;
                 
@@ -3808,14 +3800,6 @@ public class PapaVision extends BaseRobot {
 
 
     
-
-    public static boolean isWall(MapLocation loc) {
-        return rc.onTheMap(loc) && vals[Utils.locToInt(loc)] == WALL_BIT;
-    }
-
-    public static boolean isSeen(MapLocation loc) {
-        return rc.onTheMap(loc) && vals[Utils.locToInt(loc)] > 0;
-    }
 
 
     public static void printBFS() throws GameActionException {
@@ -3983,335 +3967,6 @@ public class PapaVision extends BaseRobot {
         
     }
 
-    public static void printWalls() throws GameActionException {
-        if(rc.onTheMap(loc60) && isWall(loc60)) rc.setIndicatorDot(loc60, 255, 255, 255);
-        
-        if(rc.onTheMap(loc49) && isWall(loc49)) rc.setIndicatorDot(loc49, 255, 255, 255);
-        
-        if(rc.onTheMap(loc59) && isWall(loc59)) rc.setIndicatorDot(loc59, 255, 255, 255);
-        
-        if(rc.onTheMap(loc61) && isWall(loc61)) rc.setIndicatorDot(loc61, 255, 255, 255);
-        
-        if(rc.onTheMap(loc71) && isWall(loc71)) rc.setIndicatorDot(loc71, 255, 255, 255);
-        
-        if(rc.onTheMap(loc48) && isWall(loc48)) rc.setIndicatorDot(loc48, 255, 255, 255);
-        
-        if(rc.onTheMap(loc50) && isWall(loc50)) rc.setIndicatorDot(loc50, 255, 255, 255);
-        
-        if(rc.onTheMap(loc70) && isWall(loc70)) rc.setIndicatorDot(loc70, 255, 255, 255);
-        
-        if(rc.onTheMap(loc72) && isWall(loc72)) rc.setIndicatorDot(loc72, 255, 255, 255);
-        
-        if(rc.onTheMap(loc38) && isWall(loc38)) rc.setIndicatorDot(loc38, 255, 255, 255);
-        
-        if(rc.onTheMap(loc58) && isWall(loc58)) rc.setIndicatorDot(loc58, 255, 255, 255);
-        
-        if(rc.onTheMap(loc62) && isWall(loc62)) rc.setIndicatorDot(loc62, 255, 255, 255);
-        
-        if(rc.onTheMap(loc82) && isWall(loc82)) rc.setIndicatorDot(loc82, 255, 255, 255);
-        
-        if(rc.onTheMap(loc37) && isWall(loc37)) rc.setIndicatorDot(loc37, 255, 255, 255);
-        
-        if(rc.onTheMap(loc39) && isWall(loc39)) rc.setIndicatorDot(loc39, 255, 255, 255);
-        
-        if(rc.onTheMap(loc47) && isWall(loc47)) rc.setIndicatorDot(loc47, 255, 255, 255);
-        
-        if(rc.onTheMap(loc51) && isWall(loc51)) rc.setIndicatorDot(loc51, 255, 255, 255);
-        
-        if(rc.onTheMap(loc69) && isWall(loc69)) rc.setIndicatorDot(loc69, 255, 255, 255);
-        
-        if(rc.onTheMap(loc73) && isWall(loc73)) rc.setIndicatorDot(loc73, 255, 255, 255);
-        
-        if(rc.onTheMap(loc81) && isWall(loc81)) rc.setIndicatorDot(loc81, 255, 255, 255);
-        
-        if(rc.onTheMap(loc83) && isWall(loc83)) rc.setIndicatorDot(loc83, 255, 255, 255);
-        
-        if(rc.onTheMap(loc36) && isWall(loc36)) rc.setIndicatorDot(loc36, 255, 255, 255);
-        
-        if(rc.onTheMap(loc40) && isWall(loc40)) rc.setIndicatorDot(loc40, 255, 255, 255);
-        
-        if(rc.onTheMap(loc80) && isWall(loc80)) rc.setIndicatorDot(loc80, 255, 255, 255);
-        
-        if(rc.onTheMap(loc84) && isWall(loc84)) rc.setIndicatorDot(loc84, 255, 255, 255);
-        
-        if(rc.onTheMap(loc27) && isWall(loc27)) rc.setIndicatorDot(loc27, 255, 255, 255);
-        
-        if(rc.onTheMap(loc57) && isWall(loc57)) rc.setIndicatorDot(loc57, 255, 255, 255);
-        
-        if(rc.onTheMap(loc63) && isWall(loc63)) rc.setIndicatorDot(loc63, 255, 255, 255);
-        
-        if(rc.onTheMap(loc93) && isWall(loc93)) rc.setIndicatorDot(loc93, 255, 255, 255);
-        
-        if(rc.onTheMap(loc26) && isWall(loc26)) rc.setIndicatorDot(loc26, 255, 255, 255);
-        
-        if(rc.onTheMap(loc28) && isWall(loc28)) rc.setIndicatorDot(loc28, 255, 255, 255);
-        
-        if(rc.onTheMap(loc46) && isWall(loc46)) rc.setIndicatorDot(loc46, 255, 255, 255);
-        
-        if(rc.onTheMap(loc52) && isWall(loc52)) rc.setIndicatorDot(loc52, 255, 255, 255);
-        
-        if(rc.onTheMap(loc68) && isWall(loc68)) rc.setIndicatorDot(loc68, 255, 255, 255);
-        
-        if(rc.onTheMap(loc74) && isWall(loc74)) rc.setIndicatorDot(loc74, 255, 255, 255);
-        
-        if(rc.onTheMap(loc92) && isWall(loc92)) rc.setIndicatorDot(loc92, 255, 255, 255);
-        
-        if(rc.onTheMap(loc94) && isWall(loc94)) rc.setIndicatorDot(loc94, 255, 255, 255);
-        
-        if(rc.onTheMap(loc25) && isWall(loc25)) rc.setIndicatorDot(loc25, 255, 255, 255);
-        
-        if(rc.onTheMap(loc29) && isWall(loc29)) rc.setIndicatorDot(loc29, 255, 255, 255);
-        
-        if(rc.onTheMap(loc35) && isWall(loc35)) rc.setIndicatorDot(loc35, 255, 255, 255);
-        
-        if(rc.onTheMap(loc41) && isWall(loc41)) rc.setIndicatorDot(loc41, 255, 255, 255);
-        
-        if(rc.onTheMap(loc79) && isWall(loc79)) rc.setIndicatorDot(loc79, 255, 255, 255);
-        
-        if(rc.onTheMap(loc85) && isWall(loc85)) rc.setIndicatorDot(loc85, 255, 255, 255);
-        
-        if(rc.onTheMap(loc91) && isWall(loc91)) rc.setIndicatorDot(loc91, 255, 255, 255);
-        
-        if(rc.onTheMap(loc95) && isWall(loc95)) rc.setIndicatorDot(loc95, 255, 255, 255);
-        
-        if(rc.onTheMap(loc16) && isWall(loc16)) rc.setIndicatorDot(loc16, 255, 255, 255);
-        
-        if(rc.onTheMap(loc56) && isWall(loc56)) rc.setIndicatorDot(loc56, 255, 255, 255);
-        
-        if(rc.onTheMap(loc64) && isWall(loc64)) rc.setIndicatorDot(loc64, 255, 255, 255);
-        
-        if(rc.onTheMap(loc104) && isWall(loc104)) rc.setIndicatorDot(loc104, 255, 255, 255);
-        
-        if(rc.onTheMap(loc15) && isWall(loc15)) rc.setIndicatorDot(loc15, 255, 255, 255);
-        
-        if(rc.onTheMap(loc17) && isWall(loc17)) rc.setIndicatorDot(loc17, 255, 255, 255);
-        
-        if(rc.onTheMap(loc45) && isWall(loc45)) rc.setIndicatorDot(loc45, 255, 255, 255);
-        
-        if(rc.onTheMap(loc53) && isWall(loc53)) rc.setIndicatorDot(loc53, 255, 255, 255);
-        
-        if(rc.onTheMap(loc67) && isWall(loc67)) rc.setIndicatorDot(loc67, 255, 255, 255);
-        
-        if(rc.onTheMap(loc75) && isWall(loc75)) rc.setIndicatorDot(loc75, 255, 255, 255);
-        
-        if(rc.onTheMap(loc103) && isWall(loc103)) rc.setIndicatorDot(loc103, 255, 255, 255);
-        
-        if(rc.onTheMap(loc105) && isWall(loc105)) rc.setIndicatorDot(loc105, 255, 255, 255);
-        
-        if(rc.onTheMap(loc24) && isWall(loc24)) rc.setIndicatorDot(loc24, 255, 255, 255);
-        
-        if(rc.onTheMap(loc30) && isWall(loc30)) rc.setIndicatorDot(loc30, 255, 255, 255);
-        
-        if(rc.onTheMap(loc90) && isWall(loc90)) rc.setIndicatorDot(loc90, 255, 255, 255);
-        
-        if(rc.onTheMap(loc96) && isWall(loc96)) rc.setIndicatorDot(loc96, 255, 255, 255);
-        
-        if(rc.onTheMap(loc14) && isWall(loc14)) rc.setIndicatorDot(loc14, 255, 255, 255);
-        
-        if(rc.onTheMap(loc18) && isWall(loc18)) rc.setIndicatorDot(loc18, 255, 255, 255);
-        
-        if(rc.onTheMap(loc34) && isWall(loc34)) rc.setIndicatorDot(loc34, 255, 255, 255);
-        
-        if(rc.onTheMap(loc42) && isWall(loc42)) rc.setIndicatorDot(loc42, 255, 255, 255);
-        
-        if(rc.onTheMap(loc78) && isWall(loc78)) rc.setIndicatorDot(loc78, 255, 255, 255);
-        
-        if(rc.onTheMap(loc86) && isWall(loc86)) rc.setIndicatorDot(loc86, 255, 255, 255);
-        
-        if(rc.onTheMap(loc102) && isWall(loc102)) rc.setIndicatorDot(loc102, 255, 255, 255);
-        
-        if(rc.onTheMap(loc106) && isWall(loc106)) rc.setIndicatorDot(loc106, 255, 255, 255);
-        
-        if(rc.onTheMap(loc5) && isWall(loc5)) rc.setIndicatorDot(loc5, 255, 255, 255);
-        
-        if(rc.onTheMap(loc13) && isWall(loc13)) rc.setIndicatorDot(loc13, 255, 255, 255);
-        
-        if(rc.onTheMap(loc19) && isWall(loc19)) rc.setIndicatorDot(loc19, 255, 255, 255);
-        
-        if(rc.onTheMap(loc23) && isWall(loc23)) rc.setIndicatorDot(loc23, 255, 255, 255);
-        
-        if(rc.onTheMap(loc31) && isWall(loc31)) rc.setIndicatorDot(loc31, 255, 255, 255);
-        
-        if(rc.onTheMap(loc55) && isWall(loc55)) rc.setIndicatorDot(loc55, 255, 255, 255);
-        
-        if(rc.onTheMap(loc65) && isWall(loc65)) rc.setIndicatorDot(loc65, 255, 255, 255);
-        
-        if(rc.onTheMap(loc89) && isWall(loc89)) rc.setIndicatorDot(loc89, 255, 255, 255);
-        
-        if(rc.onTheMap(loc97) && isWall(loc97)) rc.setIndicatorDot(loc97, 255, 255, 255);
-        
-        if(rc.onTheMap(loc101) && isWall(loc101)) rc.setIndicatorDot(loc101, 255, 255, 255);
-        
-        if(rc.onTheMap(loc107) && isWall(loc107)) rc.setIndicatorDot(loc107, 255, 255, 255);
-        
-        if(rc.onTheMap(loc115) && isWall(loc115)) rc.setIndicatorDot(loc115, 255, 255, 255);
-        
-    }
-
-    public static void printSeen() throws GameActionException {
-        if(rc.onTheMap(loc60) && isSeen(loc60)) rc.setIndicatorDot(loc60, 255, 255, 255);
-        
-        if(rc.onTheMap(loc49) && isSeen(loc49)) rc.setIndicatorDot(loc49, 255, 255, 255);
-        
-        if(rc.onTheMap(loc59) && isSeen(loc59)) rc.setIndicatorDot(loc59, 255, 255, 255);
-        
-        if(rc.onTheMap(loc61) && isSeen(loc61)) rc.setIndicatorDot(loc61, 255, 255, 255);
-        
-        if(rc.onTheMap(loc71) && isSeen(loc71)) rc.setIndicatorDot(loc71, 255, 255, 255);
-        
-        if(rc.onTheMap(loc48) && isSeen(loc48)) rc.setIndicatorDot(loc48, 255, 255, 255);
-        
-        if(rc.onTheMap(loc50) && isSeen(loc50)) rc.setIndicatorDot(loc50, 255, 255, 255);
-        
-        if(rc.onTheMap(loc70) && isSeen(loc70)) rc.setIndicatorDot(loc70, 255, 255, 255);
-        
-        if(rc.onTheMap(loc72) && isSeen(loc72)) rc.setIndicatorDot(loc72, 255, 255, 255);
-        
-        if(rc.onTheMap(loc38) && isSeen(loc38)) rc.setIndicatorDot(loc38, 255, 255, 255);
-        
-        if(rc.onTheMap(loc58) && isSeen(loc58)) rc.setIndicatorDot(loc58, 255, 255, 255);
-        
-        if(rc.onTheMap(loc62) && isSeen(loc62)) rc.setIndicatorDot(loc62, 255, 255, 255);
-        
-        if(rc.onTheMap(loc82) && isSeen(loc82)) rc.setIndicatorDot(loc82, 255, 255, 255);
-        
-        if(rc.onTheMap(loc37) && isSeen(loc37)) rc.setIndicatorDot(loc37, 255, 255, 255);
-        
-        if(rc.onTheMap(loc39) && isSeen(loc39)) rc.setIndicatorDot(loc39, 255, 255, 255);
-        
-        if(rc.onTheMap(loc47) && isSeen(loc47)) rc.setIndicatorDot(loc47, 255, 255, 255);
-        
-        if(rc.onTheMap(loc51) && isSeen(loc51)) rc.setIndicatorDot(loc51, 255, 255, 255);
-        
-        if(rc.onTheMap(loc69) && isSeen(loc69)) rc.setIndicatorDot(loc69, 255, 255, 255);
-        
-        if(rc.onTheMap(loc73) && isSeen(loc73)) rc.setIndicatorDot(loc73, 255, 255, 255);
-        
-        if(rc.onTheMap(loc81) && isSeen(loc81)) rc.setIndicatorDot(loc81, 255, 255, 255);
-        
-        if(rc.onTheMap(loc83) && isSeen(loc83)) rc.setIndicatorDot(loc83, 255, 255, 255);
-        
-        if(rc.onTheMap(loc36) && isSeen(loc36)) rc.setIndicatorDot(loc36, 255, 255, 255);
-        
-        if(rc.onTheMap(loc40) && isSeen(loc40)) rc.setIndicatorDot(loc40, 255, 255, 255);
-        
-        if(rc.onTheMap(loc80) && isSeen(loc80)) rc.setIndicatorDot(loc80, 255, 255, 255);
-        
-        if(rc.onTheMap(loc84) && isSeen(loc84)) rc.setIndicatorDot(loc84, 255, 255, 255);
-        
-        if(rc.onTheMap(loc27) && isSeen(loc27)) rc.setIndicatorDot(loc27, 255, 255, 255);
-        
-        if(rc.onTheMap(loc57) && isSeen(loc57)) rc.setIndicatorDot(loc57, 255, 255, 255);
-        
-        if(rc.onTheMap(loc63) && isSeen(loc63)) rc.setIndicatorDot(loc63, 255, 255, 255);
-        
-        if(rc.onTheMap(loc93) && isSeen(loc93)) rc.setIndicatorDot(loc93, 255, 255, 255);
-        
-        if(rc.onTheMap(loc26) && isSeen(loc26)) rc.setIndicatorDot(loc26, 255, 255, 255);
-        
-        if(rc.onTheMap(loc28) && isSeen(loc28)) rc.setIndicatorDot(loc28, 255, 255, 255);
-        
-        if(rc.onTheMap(loc46) && isSeen(loc46)) rc.setIndicatorDot(loc46, 255, 255, 255);
-        
-        if(rc.onTheMap(loc52) && isSeen(loc52)) rc.setIndicatorDot(loc52, 255, 255, 255);
-        
-        if(rc.onTheMap(loc68) && isSeen(loc68)) rc.setIndicatorDot(loc68, 255, 255, 255);
-        
-        if(rc.onTheMap(loc74) && isSeen(loc74)) rc.setIndicatorDot(loc74, 255, 255, 255);
-        
-        if(rc.onTheMap(loc92) && isSeen(loc92)) rc.setIndicatorDot(loc92, 255, 255, 255);
-        
-        if(rc.onTheMap(loc94) && isSeen(loc94)) rc.setIndicatorDot(loc94, 255, 255, 255);
-        
-        if(rc.onTheMap(loc25) && isSeen(loc25)) rc.setIndicatorDot(loc25, 255, 255, 255);
-        
-        if(rc.onTheMap(loc29) && isSeen(loc29)) rc.setIndicatorDot(loc29, 255, 255, 255);
-        
-        if(rc.onTheMap(loc35) && isSeen(loc35)) rc.setIndicatorDot(loc35, 255, 255, 255);
-        
-        if(rc.onTheMap(loc41) && isSeen(loc41)) rc.setIndicatorDot(loc41, 255, 255, 255);
-        
-        if(rc.onTheMap(loc79) && isSeen(loc79)) rc.setIndicatorDot(loc79, 255, 255, 255);
-        
-        if(rc.onTheMap(loc85) && isSeen(loc85)) rc.setIndicatorDot(loc85, 255, 255, 255);
-        
-        if(rc.onTheMap(loc91) && isSeen(loc91)) rc.setIndicatorDot(loc91, 255, 255, 255);
-        
-        if(rc.onTheMap(loc95) && isSeen(loc95)) rc.setIndicatorDot(loc95, 255, 255, 255);
-        
-        if(rc.onTheMap(loc16) && isSeen(loc16)) rc.setIndicatorDot(loc16, 255, 255, 255);
-        
-        if(rc.onTheMap(loc56) && isSeen(loc56)) rc.setIndicatorDot(loc56, 255, 255, 255);
-        
-        if(rc.onTheMap(loc64) && isSeen(loc64)) rc.setIndicatorDot(loc64, 255, 255, 255);
-        
-        if(rc.onTheMap(loc104) && isSeen(loc104)) rc.setIndicatorDot(loc104, 255, 255, 255);
-        
-        if(rc.onTheMap(loc15) && isSeen(loc15)) rc.setIndicatorDot(loc15, 255, 255, 255);
-        
-        if(rc.onTheMap(loc17) && isSeen(loc17)) rc.setIndicatorDot(loc17, 255, 255, 255);
-        
-        if(rc.onTheMap(loc45) && isSeen(loc45)) rc.setIndicatorDot(loc45, 255, 255, 255);
-        
-        if(rc.onTheMap(loc53) && isSeen(loc53)) rc.setIndicatorDot(loc53, 255, 255, 255);
-        
-        if(rc.onTheMap(loc67) && isSeen(loc67)) rc.setIndicatorDot(loc67, 255, 255, 255);
-        
-        if(rc.onTheMap(loc75) && isSeen(loc75)) rc.setIndicatorDot(loc75, 255, 255, 255);
-        
-        if(rc.onTheMap(loc103) && isSeen(loc103)) rc.setIndicatorDot(loc103, 255, 255, 255);
-        
-        if(rc.onTheMap(loc105) && isSeen(loc105)) rc.setIndicatorDot(loc105, 255, 255, 255);
-        
-        if(rc.onTheMap(loc24) && isSeen(loc24)) rc.setIndicatorDot(loc24, 255, 255, 255);
-        
-        if(rc.onTheMap(loc30) && isSeen(loc30)) rc.setIndicatorDot(loc30, 255, 255, 255);
-        
-        if(rc.onTheMap(loc90) && isSeen(loc90)) rc.setIndicatorDot(loc90, 255, 255, 255);
-        
-        if(rc.onTheMap(loc96) && isSeen(loc96)) rc.setIndicatorDot(loc96, 255, 255, 255);
-        
-        if(rc.onTheMap(loc14) && isSeen(loc14)) rc.setIndicatorDot(loc14, 255, 255, 255);
-        
-        if(rc.onTheMap(loc18) && isSeen(loc18)) rc.setIndicatorDot(loc18, 255, 255, 255);
-        
-        if(rc.onTheMap(loc34) && isSeen(loc34)) rc.setIndicatorDot(loc34, 255, 255, 255);
-        
-        if(rc.onTheMap(loc42) && isSeen(loc42)) rc.setIndicatorDot(loc42, 255, 255, 255);
-        
-        if(rc.onTheMap(loc78) && isSeen(loc78)) rc.setIndicatorDot(loc78, 255, 255, 255);
-        
-        if(rc.onTheMap(loc86) && isSeen(loc86)) rc.setIndicatorDot(loc86, 255, 255, 255);
-        
-        if(rc.onTheMap(loc102) && isSeen(loc102)) rc.setIndicatorDot(loc102, 255, 255, 255);
-        
-        if(rc.onTheMap(loc106) && isSeen(loc106)) rc.setIndicatorDot(loc106, 255, 255, 255);
-        
-        if(rc.onTheMap(loc5) && isSeen(loc5)) rc.setIndicatorDot(loc5, 255, 255, 255);
-        
-        if(rc.onTheMap(loc13) && isSeen(loc13)) rc.setIndicatorDot(loc13, 255, 255, 255);
-        
-        if(rc.onTheMap(loc19) && isSeen(loc19)) rc.setIndicatorDot(loc19, 255, 255, 255);
-        
-        if(rc.onTheMap(loc23) && isSeen(loc23)) rc.setIndicatorDot(loc23, 255, 255, 255);
-        
-        if(rc.onTheMap(loc31) && isSeen(loc31)) rc.setIndicatorDot(loc31, 255, 255, 255);
-        
-        if(rc.onTheMap(loc55) && isSeen(loc55)) rc.setIndicatorDot(loc55, 255, 255, 255);
-        
-        if(rc.onTheMap(loc65) && isSeen(loc65)) rc.setIndicatorDot(loc65, 255, 255, 255);
-        
-        if(rc.onTheMap(loc89) && isSeen(loc89)) rc.setIndicatorDot(loc89, 255, 255, 255);
-        
-        if(rc.onTheMap(loc97) && isSeen(loc97)) rc.setIndicatorDot(loc97, 255, 255, 255);
-        
-        if(rc.onTheMap(loc101) && isSeen(loc101)) rc.setIndicatorDot(loc101, 255, 255, 255);
-        
-        if(rc.onTheMap(loc107) && isSeen(loc107)) rc.setIndicatorDot(loc107, 255, 255, 255);
-        
-        if(rc.onTheMap(loc115) && isSeen(loc115)) rc.setIndicatorDot(loc115, 255, 255, 255);
-        
-    }
 
     public static void printPassibility() throws GameActionException {
         if(rc.onTheMap(loc60)) rc.setIndicatorDot(loc60, passability60, 0, 0);
@@ -5439,14 +5094,9 @@ public class PapaVision extends BaseRobot {
     }
 
     public static int getDirtCount(MapLocation loc) {
-        int dx = loc.x - rc.getLocation().x;
-        int dy = loc.y - rc.getLocation().y;
-
-        Direction bestDir = null;
-        int val = 0;
-        switch(dx) {
+        switch(loc.x - rc.getLocation().x) {
         case -5:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount110;
             case -4:
@@ -5473,7 +5123,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case -4:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount111;
             case -4:
@@ -5500,7 +5150,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case -3:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount112;
             case -4:
@@ -5527,7 +5177,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case -2:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount113;
             case -4:
@@ -5554,7 +5204,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case -1:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount114;
             case -4:
@@ -5581,7 +5231,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case 0:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount115;
             case -4:
@@ -5608,7 +5258,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case 1:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount116;
             case -4:
@@ -5635,7 +5285,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case 2:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount117;
             case -4:
@@ -5662,7 +5312,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case 3:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount118;
             case -4:
@@ -5689,7 +5339,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case 4:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount119;
             case -4:
@@ -5716,7 +5366,7 @@ public class PapaVision extends BaseRobot {
             }
             break;
         case 5:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             case -5:
                     return dirtCount120;
             case -4:

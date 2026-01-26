@@ -141,49 +141,6 @@ public class BaseRobot {
         }
     }
 
-    public static void tryPlaceRatTrap() throws GameActionException {
-        if (!rc.isActionReady() || Globals.spendableCheese <= TrapType.RAT_TRAP.buildCost) return;
-
-        if (rc.getType() == UnitType.BABY_RAT 
-            && !(enemies.length >= 3 || rc.getRawCheese() > TrapType.RAT_TRAP.buildCost*2)) return;
-        // If we are king and outnumbered, we use the reserve
-        if(rc.getType() == UnitType.RAT_KING && Globals.spendableCheese <= TrapType.RAT_TRAP.buildCost 
-            && !(allies.length  < enemies.length)) return;
-        
-
-        // TODO: We want to go for the most dense enemy locs
-        MapLocation target = null;
-        if(EnemyTracker.nearestEnemyKing != null 
-            && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyKing) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyKing;
-        else if(EnemyTracker.nearestEnemyBaby != null 
-        && rc.getLocation().distanceSquaredTo(EnemyTracker.nearestEnemyBaby) <= rc.getType().visionConeRadiusSquared) target = EnemyTracker.nearestEnemyBaby;
-
-        if(target == null) return;
-
-        if ((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(target) >= {{ infty }}) : (BabyVision.getBFSValue(target) >= {{ infty }}))) return;
-
-        int closestTrapDist = 999;
-        MapLocation closestTrapLoc = null;
-        int alreadyTraps = 0; // We count the number of traps on great locations
-        // Kind of slow way of doing this, especially for rat king
-        for(MapInfo info : rc.senseNearbyMapInfos(rc.getType() == UnitType.BABY_RAT ? GameConstants.BUILD_DISTANCE_SQUARED : -1)) {
-            MapLocation loc = info.getMapLocation();
-            int d = target.distanceSquaredTo(loc);
-            if (d < closestTrapDist) {
-                if (rc.canPlaceRatTrap(loc)) {
-                    closestTrapLoc = loc;
-                    closestTrapDist = d;
-                } else if(d <= Constants.PLACE_TRAP_DISTANCE_SQ && info.getTrap() == TrapType.RAT_TRAP) {
-                    alreadyTraps++;
-                }
-            }
-        }
-        
-        if (closestTrapLoc != null && closestTrapDist <= Constants.PLACE_TRAP_DISTANCE_SQ && alreadyTraps <= 2) {
-            rc.placeRatTrap(closestTrapLoc);
-        } 
-    }
-
     public static void pickUpCheese() throws GameActionException {
         int bestDist = 9999;
         cheeseCount = 0;

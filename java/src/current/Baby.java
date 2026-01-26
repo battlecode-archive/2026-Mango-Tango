@@ -84,7 +84,6 @@ Debug.addBytecodeMeasure(" Micro ");
             BabyMicro.tryDropTrap();
 
             tryAttack();
-            tryPlaceRatTrap();
             
             //if(roundNum >= 100) rc.resign();
 
@@ -95,8 +94,6 @@ Debug.addBytecodeMeasure(" Micro ");
 
 Debug.addBytecodeMeasure(" Attack2 ");
 
-
-            //if(tryUpgrade()) return; // If we upgrade, get out of this class and go to king
             
             tryTransferCheese();
 

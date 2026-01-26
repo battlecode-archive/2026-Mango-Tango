@@ -324,6 +324,7 @@ public class BabyMicro extends BaseRobot {
         if(shouldUpdate) {
             //state = STATE_HOLD;
             bestMicro = microInfos[8];
+            bestMicro.resetAfterAction();
             microInfos[0].resetAfterAction();
             if(microInfos[0].isBetterThan(bestMicro)) bestMicro = microInfos[0];
             microInfos[1].resetAfterAction();
@@ -522,7 +523,6 @@ public class BabyMicro extends BaseRobot {
             if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared, unit.getDirection(), 180, true)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if (d < closestCatDist && d <= 20) closestCatDist = d;
-            if (d <= 2) catAttackRange++;
         }
 
         
@@ -665,13 +665,18 @@ public class BabyMicro extends BaseRobot {
                 
 
                 // We moved somewhere the enemy can not see us
-                if(canSeeEnemyStrafe) needStrafe = true;
+                //if(canSeeEnemyStrafe) needStrafe = true;
+                if (dist == 4 || dist == 8) {
 
-                if (rc.getCarrying() != null && (dist == 4 || dist == 8)) {
-                    throwAt = loc.directionTo(unitLoc);
-                    gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                    actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                    System.out.println("Can throw!");
+                    if (rc.getCarrying() != null) {
+                        throwAt = loc.directionTo(unitLoc);
+                        gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                        actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                        System.out.println("Can throw!");
+                    } 
+                    
+                    if(unit.getCarryingRobot() != null) babiesInAttackRange++;
+                    
                 }
 
                 if (dist <= 2) {
@@ -679,7 +684,7 @@ public class BabyMicro extends BaseRobot {
                     babiesInAttackRange++;
 
                     if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                        needStrafe = true;
+                        //needStrafe = true;
                     }
 
                     if(rc.isActionReady() && !needDig) {
@@ -844,13 +849,16 @@ public class BabyMicro extends BaseRobot {
                 
 
                 // We moved somewhere the enemy can not see us
-                if(canSeeEnemyStrafe) needStrafe = true;
+                //if(canSeeEnemyStrafe) needStrafe = true;
+                if (dist == 4 || dist == 8) {
 
-                if (rc.getCarrying() != null && (dist == 4 || dist == 8)) {
-                    throwAt = loc.directionTo(unitLoc);
-                    gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                    actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                    System.out.println("Can throw!");
+                    if (rc.getCarrying() != null) {
+                        throwAt = loc.directionTo(unitLoc);
+                        gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                        actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                        System.out.println("Can throw!");
+                    } 
+                    
                 }
 
                 if (dist <= 2) {
@@ -858,7 +866,7 @@ public class BabyMicro extends BaseRobot {
                     babiesInAttackRange++;
 
                     if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                        needStrafe = true;
+                        //needStrafe = true;
                     }
 
                     if(rc.isActionReady() && !needDig) {
@@ -907,13 +915,71 @@ public class BabyMicro extends BaseRobot {
 
             // Only dig while offensive
             if (state != STATE_OFFENSIVE && needDig != M.needDig) return !needDig;
-            if (needStrafe && !shouldStrafe) return false;
 
             if (state == STATE_OFFENSIVE && closestBabyHealth > rc.getHealth()) state = STATE_DEFENSIVE;
             // If our health is better than target then we should be agressive
             switch(state) {
 
                 case STATE_OFFENSIVE:
+                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                    
+                    if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
+                    if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
+                    if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
+                    if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                    //if (canAttack != M.canAttack) return ;
+                    //if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
+
+                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                    if ((rc.isCooperation() || roundNum >= 1200) && inCatVision == 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+                    if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                    
+                    if (closestBabyDist <= 8 && inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
+                    //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
+
+                    if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
+
+
+                    return closestBabyDist <= M.closestBabyDist;
+                case STATE_DEFENSIVE:
+                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                    
+                    if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
+                    if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
+                    if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
+                    if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+
+                    if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
+                    if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
+                    if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
+
+                    if (needStrafe != M.needStrafe) return needStrafe ? false : true;
+
+                    //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
+                    if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
+
+                    return closestBabyDist >= M.closestBabyDist;
+                case STATE_CARRYING:
+
+                    if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
+
+                    if(rc.isActionReady()) {
+
+                        if (closestBabyDist != M.closestBabyDist) {
+                            if (closestBabyDist == 4) return true; // Vertical or horizontal
+                            if (M.closestBabyDist == 4) return false;
+
+                            if(closestBabyDist == 8) return true;
+                            if(M.closestBabyDist == 8) return false;
+                        }
+                    }
+
+                    if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
+                    if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
+
+                    return closestBabyDist > 8 ? closestBabyDist <= M.closestBabyDist : closestBabyDist <= M.closestBabyDist;
+
+                /*case STATE_OFFENSIVE:
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     
                     if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
@@ -982,7 +1048,7 @@ public class BabyMicro extends BaseRobot {
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
-                    return closestBabyDist <= M.closestBabyDist;
+                    return closestBabyDist <= M.closestBabyDist;*/
             }
 
             Debug.fail("Impossible");

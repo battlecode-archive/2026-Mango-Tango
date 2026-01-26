@@ -21,6 +21,8 @@ public class King extends BaseRobot {
         if (SymmetryManager.getMaximumSymmetricDistance(rc.getLocation()) < 150) {
             nearSpawn = true;
             Explore.setExploreDirection(SymmetryManager.getSymmetricLoc(rc.getLocation()).directionTo(rc.getLocation()));
+        } else {
+            Explore.setExploreDirection(rc.getLocation().directionTo(centerLoc));
         }
         Comms.writeRatkingLoc(ratkingID, Utils.locToInt(rc.getLocation()));
         Comms.writeRatkingHeartbeat(ratkingID, 1 + (roundNum % 3));
@@ -40,9 +42,10 @@ public class King extends BaseRobot {
 
 
             // Emergency dig
-            if(CatManager.nearestCatPart != null && CatManager.nearestCatPart.isWithinDistanceSquared(Utils.getNearestKingPart(rc.getLocation()), 2)) {
+            /*if(CatManager.nearestCatPart != null && CatManager.nearestCatPart.isWithinDistanceSquared(Utils.getNearestKingPart(rc.getLocation()), 2)) {
+                System.out.println("Emergency!!")
                 tryDigInDirection(CatManager.nearestCatPart.directionTo(rc.getLocation()));
-            }
+            }*/
 
             trySpawn();
 
@@ -149,6 +152,47 @@ public class King extends BaseRobot {
         }
         {% endfor %}
     }
+
+    public static void tryPlaceRatTrap() throws GameActionException {
+        if (!rc.isActionReady() || Globals.spendableCheese <= TrapType.RAT_TRAP.buildCost) return;
+
+
+        // If we are king and outnumbered, we use the reserve
+        if (Globals.spendableCheese <= TrapType.RAT_TRAP.buildCost && !(allies.length  < enemies.length)) return;
+        
+
+        MapLocation target = null;
+        if (EnemyTracker.nearestEnemyKing != null && rc.getLocation().isWithinDistanceSquared(EnemyTracker.nearestEnemyKing, UnitType.RAT_KING.visionConeRadiusSquared)) target = EnemyTracker.nearestEnemyKing;
+        else if (EnemyTracker.nearestEnemyBaby != null && rc.getLocation().isWithinDistanceSquared(EnemyTracker.nearestEnemyBaby, UnitType.RAT_KING.visionConeRadiusSquared)) target = EnemyTracker.nearestEnemyBaby;
+
+        if (target == null) return;
+
+        if (PapaVision.getBFSValue(target) >= {{ infty }}) return;
+
+        int closestTrapDist = 999;
+        MapLocation closestTrapLoc = null;
+        int alreadyTraps = 0; // We count the number of traps on great locations
+        // Kind of slow way of doing this, especially for rat king
+        
+        for(MapInfo info : rc.senseNearbyMapInfos(GameConstants.BUILD_DISTANCE_SQUARED)) {
+            MapLocation loc = info.getMapLocation();
+            int d = target.distanceSquaredTo(loc);
+            if (d < closestTrapDist) {
+                if (rc.canPlaceRatTrap(loc)) {
+                    closestTrapLoc = loc;
+                    closestTrapDist = d;
+                } else if (d <= Constants.PLACE_TRAP_DISTANCE_SQ && info.getTrap() == TrapType.RAT_TRAP) {
+                    alreadyTraps++;
+                }
+            }
+        }
+        
+        //if (closestTrapLoc != null && closestTrapDist <= Constants.PLACE_TRAP_DISTANCE_SQ && alreadyTraps <= 2) {
+        if (closestTrapLoc != null && closestTrapDist <= Constants.PLACE_TRAP_DISTANCE_SQ && alreadyTraps <= 2) {
+            rc.placeRatTrap(closestTrapLoc);
+        } 
+    }
+
 
     // Blantantly copied from https://github.com/IvanGeffner/BC25/blob/master/basic45/Tower.java#L84 
     public static void computeDirDists(){
@@ -393,7 +437,7 @@ public class King extends BaseRobot {
             return CheeseMineTracker.currentMine;
         }*/
         // No target, return explore target
-        return null;
-        //return Explore.getExploreTarget();
+        //return null;
+        return Explore.getExploreTarget();
     }
 }

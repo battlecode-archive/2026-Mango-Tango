@@ -21,7 +21,7 @@ public class {{ robotName }}Vision extends BaseRobot {
     static int dirtCount{{ c.id }};
     {% endfor %}{% endfor %}
 
-
+    {% if baby %}
     public static final char SEEN_BIT = 1;
     public static final char WALL_BIT = 1 << 1;
 
@@ -31,6 +31,8 @@ public class {{ robotName }}Vision extends BaseRobot {
     // 2 wall
     public static char[] vals = Constants.STRING_LEN_4200.toCharArray();
     
+    {% endif %}
+
     public static void updateVision() throws GameActionException {
         // Update robot location
         {{ getLocation(0,0).loc_var }} = rc.getLocation();
@@ -43,9 +45,10 @@ public class {{ robotName }}Vision extends BaseRobot {
         {{ value.loc_var }} = {{ getLocation(0,0).loc_var }}.translate({{ key[0] }}, {{ key[1] }});
 
 
-        int locID{{ value.id }} = {{ value.loc_var }}.x * 64 + {{ value.loc_var }}.y + 1;
 
         if (rc.onTheMap({{ value.loc_var }})) {
+            int locID{{ value.id }} = {{ value.loc_var }}.x * 64 + {{ value.loc_var }}.y + 1;
+
             {%- if key in visibleCone -%}
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
             if ({{ value.map_var }}.isWall()) {
@@ -164,7 +167,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         }
     }
     {% endfor %}
-    {% endif %}
+
 
     public static boolean isWall(MapLocation loc) {
         return rc.onTheMap(loc) && vals[Utils.locToInt(loc)] == WALL_BIT;
@@ -172,14 +175,6 @@ public class {{ robotName }}Vision extends BaseRobot {
 
     public static boolean isSeen(MapLocation loc) {
         return rc.onTheMap(loc) && vals[Utils.locToInt(loc)] > 0;
-    }
-
-
-    public static void printBFS() throws GameActionException {
-
-        {%- for key, value in visible.items() %}
-        if(rc.onTheMap({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, Math.min({{value.value_var}}, 255), 0, 0);
-        {% endfor %}
     }
 
     public static void printWalls() throws GameActionException {
@@ -194,6 +189,17 @@ public class {{ robotName }}Vision extends BaseRobot {
         if(rc.onTheMap({{ value.loc_var }}) && isSeen({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, 255, 255, 255);
         {% endfor %}
     }
+    
+    {% endif %}
+
+
+    public static void printBFS() throws GameActionException {
+
+        {%- for key, value in visible.items() %}
+        if(rc.onTheMap({{ value.loc_var }})) rc.setIndicatorDot({{ value.loc_var}}, Math.min({{value.value_var}}, 255), 0, 0);
+        {% endfor %}
+    }
+
 
     public static void printPassibility() throws GameActionException {
 
@@ -231,15 +237,10 @@ public class {{ robotName }}Vision extends BaseRobot {
     }
 
     public static int getDirtCount(MapLocation loc) {
-        int dx = loc.x - rc.getLocation().x;
-        int dy = loc.y - rc.getLocation().y;
-
-        Direction bestDir = null;
-        int val = 0;
-        switch(dx) {
+        switch(loc.x - rc.getLocation().x) {
         {% for x in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%} 
         case {{ x }}:
-            switch(dy) {
+            switch(loc.y - rc.getLocation().y) {
             {% for y in range(-MIDDLE_OFFSET, MIDDLE_OFFSET + 1) -%}
             {% set loc = getLocation(x,y) -%}
                 case {{ y }}:
