@@ -560,7 +560,21 @@ public class BabyMicro extends BaseRobot {
             if (!canReach) return;
 
             int dist = unitLoc.distanceSquaredTo(loc);
+            if (dist < closestBabyDist) {
+                secondClosestBabyDist = closestBabyDist;
+                secondClosestBabyDir = closestBabyDir;
 
+                
+                closestBabyHealth = unit.getHealth();
+                
+
+                closestBabyDist = dist;
+                closestBabyDir = loc.directionTo(unitLoc);
+            } else if (dist < secondClosestBabyDist) {
+                secondClosestBabyDist = dist;
+                secondClosestBabyDir = loc.directionTo(unitLoc);
+            }
+            
             boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); // Can see enemy without strafing
             
 
@@ -576,20 +590,7 @@ public class BabyMicro extends BaseRobot {
             
             if (canSeeUs) inBabiesVision++;
 
-            if (dist < closestBabyDist) {
-                secondClosestBabyDist = closestBabyDist;
-                secondClosestBabyDir = closestBabyDir;
-
-                
-                closestBabyHealth = unit.getHealth();
-                
-
-                closestBabyDist = dist;
-                closestBabyDir = loc.directionTo(unitLoc);
-            } else if (dist < secondClosestBabyDist) {
-                secondClosestBabyDist = dist;
-                secondClosestBabyDir = loc.directionTo(unitLoc);
-            }
+            
 
             if (dist <= 8) {
                 canBeAttackedNext++;
@@ -1056,7 +1057,21 @@ public class BabyMicro extends BaseRobot {
             if (!canReach) return;
 
             int dist = unitLoc.distanceSquaredTo(loc);
+            if (dist < closestBabyDist) {
+                secondClosestBabyDist = closestBabyDist;
+                secondClosestBabyDir = closestBabyDir;
 
+                
+                closestBabyHealth = unitHealth;
+                
+
+                closestBabyDist = dist;
+                closestBabyDir = loc.directionTo(unitLoc);
+            } else if (dist < secondClosestBabyDist) {
+                secondClosestBabyDist = dist;
+                secondClosestBabyDir = loc.directionTo(unitLoc);
+            }
+            
             boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); // Can see enemy without strafing
             
 
@@ -1072,20 +1087,7 @@ public class BabyMicro extends BaseRobot {
             
             if (canSeeUs) inBabiesVision++;
 
-            if (dist < closestBabyDist) {
-                secondClosestBabyDist = closestBabyDist;
-                secondClosestBabyDir = closestBabyDir;
-
-                
-                closestBabyHealth = unitHealth;
-                
-
-                closestBabyDist = dist;
-                closestBabyDir = loc.directionTo(unitLoc);
-            } else if (dist < secondClosestBabyDist) {
-                secondClosestBabyDist = dist;
-                secondClosestBabyDir = loc.directionTo(unitLoc);
-            }
+            
 
             if (dist <= 8) {
                 canBeAttackedNext++;

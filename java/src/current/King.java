@@ -345,7 +345,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
         if (Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
-        if(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) {
+        if(enemies.length > 0 && allies.length < 4 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) {
             emergencySpawn();
             return;
         }
