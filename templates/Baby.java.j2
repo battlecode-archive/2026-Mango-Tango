@@ -495,10 +495,10 @@ public class Baby extends BaseRobot {
         MapLocation rushDefenseTarget = null;
         int bestDefenseDist = Constants.DEFEND_RUSH_DISTANCE;
         {% for id in range(MAX_RAT_KING) %}
-        if(isKingAlive{{ id }} && isKingGettingRushed{{ id }}) {
-            int dist = rc.getLocation().distanceSquaredTo(kingLoc{{ id }});
+        if(isKingAlive{{ id }} && kingRushedLoc{{ id }} != null) {
+            int dist = rc.getLocation().distanceSquaredTo(kingRushedLoc{{ id }});
             if(dist <= bestDefenseDist) {
-                rushDefenseTarget = kingLoc{{ id }};
+                rushDefenseTarget = kingRushedLoc{{ id }};
                 bestDefenseDist = dist;
             }
         }

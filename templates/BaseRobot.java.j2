@@ -21,8 +21,8 @@ public class BaseRobot {
     public static int numAliveKings = 0;
     {% for id in range(MAX_RAT_KING) %}
     public static MapLocation kingLoc{{ id }} = null;
+    public static MapLocation kingRushedLoc{{ id }} = null;
     public static boolean isKingAlive{{ id }} = false;
-    public static boolean isKingGettingRushed{{ id }} = false;
     public static boolean isKingLowHP{{ id }} = false;
     {% endfor %}
 
@@ -184,7 +184,7 @@ public class BaseRobot {
         if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive{{ id }} = true;
-            isKingGettingRushed{{ id }} = Comms.readRatkingRush({{ id }}) > 0 ? true : false;
+            kingRushedLoc{{ id }} = Utils.intToLoc(Comms.readRatkingRush({{ id }}));
             isKingLowHP{{ id }} = Comms.readRatkingLowhp({{ id }}) > 0 ? true : false;
 
             kingLoc{{ id }} = Utils.intToLoc(Comms.readRatkingLoc({{ id }}));

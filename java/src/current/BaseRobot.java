@@ -21,28 +21,28 @@ public class BaseRobot {
     public static int numAliveKings = 0;
     
     public static MapLocation kingLoc0 = null;
+    public static MapLocation kingRushedLoc0 = null;
     public static boolean isKingAlive0 = false;
-    public static boolean isKingGettingRushed0 = false;
     public static boolean isKingLowHP0 = false;
     
     public static MapLocation kingLoc1 = null;
+    public static MapLocation kingRushedLoc1 = null;
     public static boolean isKingAlive1 = false;
-    public static boolean isKingGettingRushed1 = false;
     public static boolean isKingLowHP1 = false;
     
     public static MapLocation kingLoc2 = null;
+    public static MapLocation kingRushedLoc2 = null;
     public static boolean isKingAlive2 = false;
-    public static boolean isKingGettingRushed2 = false;
     public static boolean isKingLowHP2 = false;
     
     public static MapLocation kingLoc3 = null;
+    public static MapLocation kingRushedLoc3 = null;
     public static boolean isKingAlive3 = false;
-    public static boolean isKingGettingRushed3 = false;
     public static boolean isKingLowHP3 = false;
     
     public static MapLocation kingLoc4 = null;
+    public static MapLocation kingRushedLoc4 = null;
     public static boolean isKingAlive4 = false;
-    public static boolean isKingGettingRushed4 = false;
     public static boolean isKingLowHP4 = false;
     
 
@@ -204,7 +204,7 @@ public class BaseRobot {
         if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive0 = true;
-            isKingGettingRushed0 = Comms.readRatkingRush(0) > 0 ? true : false;
+            kingRushedLoc0 = Utils.intToLoc(Comms.readRatkingRush(0));
             isKingLowHP0 = Comms.readRatkingLowhp(0) > 0 ? true : false;
 
             kingLoc0 = Utils.intToLoc(Comms.readRatkingLoc(0));
@@ -228,7 +228,7 @@ public class BaseRobot {
         if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive1 = true;
-            isKingGettingRushed1 = Comms.readRatkingRush(1) > 0 ? true : false;
+            kingRushedLoc1 = Utils.intToLoc(Comms.readRatkingRush(1));
             isKingLowHP1 = Comms.readRatkingLowhp(1) > 0 ? true : false;
 
             kingLoc1 = Utils.intToLoc(Comms.readRatkingLoc(1));
@@ -252,7 +252,7 @@ public class BaseRobot {
         if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive2 = true;
-            isKingGettingRushed2 = Comms.readRatkingRush(2) > 0 ? true : false;
+            kingRushedLoc2 = Utils.intToLoc(Comms.readRatkingRush(2));
             isKingLowHP2 = Comms.readRatkingLowhp(2) > 0 ? true : false;
 
             kingLoc2 = Utils.intToLoc(Comms.readRatkingLoc(2));
@@ -276,7 +276,7 @@ public class BaseRobot {
         if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive3 = true;
-            isKingGettingRushed3 = Comms.readRatkingRush(3) > 0 ? true : false;
+            kingRushedLoc3 = Utils.intToLoc(Comms.readRatkingRush(3));
             isKingLowHP3 = Comms.readRatkingLowhp(3) > 0 ? true : false;
 
             kingLoc3 = Utils.intToLoc(Comms.readRatkingLoc(3));
@@ -300,7 +300,7 @@ public class BaseRobot {
         if((heart == 1+(roundNum %  3) || heart == 1+((roundNum-1) % 3))) {
             numAliveKings++;
             isKingAlive4 = true;
-            isKingGettingRushed4 = Comms.readRatkingRush(4) > 0 ? true : false;
+            kingRushedLoc4 = Utils.intToLoc(Comms.readRatkingRush(4));
             isKingLowHP4 = Comms.readRatkingLowhp(4) > 0 ? true : false;
 
             kingLoc4 = Utils.intToLoc(Comms.readRatkingLoc(4));

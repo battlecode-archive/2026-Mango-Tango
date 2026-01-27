@@ -105,7 +105,7 @@ public class EnemyTracker extends BaseRobot {
             // - 10000 lets us store id in 12 bytes
             if (bestID > 10000) bestID -= 10000;
             //System.out.println("health= " + bestHealth + "msg=" + (((bestHealth/4) << 24) | (bestID << 12) | Utils.locToInt(bestSqueakLoc)));
-            Comms.squeakNearenemy((((bestHealth/4) << 24) | (bestID << 12) | Utils.locToInt(bestSqueakLoc)));
+            Comms.squeakNearenemy((((bestHealth/4+3) << 24) | (bestID << 12) | Utils.locToInt(bestSqueakLoc)));
         }
 
         if (shouldUpdateKings) {

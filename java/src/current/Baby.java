@@ -810,42 +810,42 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         MapLocation rushDefenseTarget = null;
         int bestDefenseDist = Constants.DEFEND_RUSH_DISTANCE;
         
-        if(isKingAlive0 && isKingGettingRushed0) {
-            int dist = rc.getLocation().distanceSquaredTo(kingLoc0);
+        if(isKingAlive0 && kingRushedLoc0 != null) {
+            int dist = rc.getLocation().distanceSquaredTo(kingRushedLoc0);
             if(dist <= bestDefenseDist) {
-                rushDefenseTarget = kingLoc0;
+                rushDefenseTarget = kingRushedLoc0;
                 bestDefenseDist = dist;
             }
         }
         
-        if(isKingAlive1 && isKingGettingRushed1) {
-            int dist = rc.getLocation().distanceSquaredTo(kingLoc1);
+        if(isKingAlive1 && kingRushedLoc1 != null) {
+            int dist = rc.getLocation().distanceSquaredTo(kingRushedLoc1);
             if(dist <= bestDefenseDist) {
-                rushDefenseTarget = kingLoc1;
+                rushDefenseTarget = kingRushedLoc1;
                 bestDefenseDist = dist;
             }
         }
         
-        if(isKingAlive2 && isKingGettingRushed2) {
-            int dist = rc.getLocation().distanceSquaredTo(kingLoc2);
+        if(isKingAlive2 && kingRushedLoc2 != null) {
+            int dist = rc.getLocation().distanceSquaredTo(kingRushedLoc2);
             if(dist <= bestDefenseDist) {
-                rushDefenseTarget = kingLoc2;
+                rushDefenseTarget = kingRushedLoc2;
                 bestDefenseDist = dist;
             }
         }
         
-        if(isKingAlive3 && isKingGettingRushed3) {
-            int dist = rc.getLocation().distanceSquaredTo(kingLoc3);
+        if(isKingAlive3 && kingRushedLoc3 != null) {
+            int dist = rc.getLocation().distanceSquaredTo(kingRushedLoc3);
             if(dist <= bestDefenseDist) {
-                rushDefenseTarget = kingLoc3;
+                rushDefenseTarget = kingRushedLoc3;
                 bestDefenseDist = dist;
             }
         }
         
-        if(isKingAlive4 && isKingGettingRushed4) {
-            int dist = rc.getLocation().distanceSquaredTo(kingLoc4);
+        if(isKingAlive4 && kingRushedLoc4 != null) {
+            int dist = rc.getLocation().distanceSquaredTo(kingRushedLoc4);
             if(dist <= bestDefenseDist) {
-                rushDefenseTarget = kingLoc4;
+                rushDefenseTarget = kingRushedLoc4;
                 bestDefenseDist = dist;
             }
         }

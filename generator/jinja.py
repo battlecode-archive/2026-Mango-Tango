@@ -58,7 +58,7 @@ SCHEMA = {
         'bits': {
             'loc': 12,
             'heartbeat': 2,
-            'rush': 1,
+            'rush': 12,
             'lowhp': 1
         }
     },

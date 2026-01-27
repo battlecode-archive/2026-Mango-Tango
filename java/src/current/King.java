@@ -140,7 +140,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
             Comms.writeRatkingLowhp(ratkingID, 0);
         }
         if(enemies.length > 2) {
-            Comms.writeRatkingRush(ratkingID, 1);
+            Comms.writeRatkingRush(ratkingID, Utils.locToInt(EnemyTracker.nearestEnemyBaby));
         } else {
             Comms.writeRatkingRush(ratkingID, 0);
         }
