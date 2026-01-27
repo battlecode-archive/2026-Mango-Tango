@@ -407,6 +407,7 @@ public class Comms extends BaseRobot {
     public static int numGhosts = 0;
     public static void readSqueaks() throws GameActionException {
         numSqueakers = 0;
+        numGhosts = 0;
         
 
         
@@ -450,7 +451,8 @@ public class Comms extends BaseRobot {
                 
                 case 4: // Nearenemy
                     
-                    
+                    MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
+                    if (!rc.canSenseLocation(enemyLoc) && rc.getLocation().isWithinDistanceSquared(enemyLoc, 18) && BabyVision.getBFSValue(enemyLoc) < 1000000) numGhosts++;
                     
                     break;
                 
@@ -460,7 +462,6 @@ public class Comms extends BaseRobot {
         
         for(Message msg : rc.readSqueaks(roundNum)) {
             
-            numSqueakers++;
             //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);
             
             int message = msg.getBytes();
@@ -501,7 +502,8 @@ public class Comms extends BaseRobot {
                 
                 case 4: // Nearenemy
                     
-                    
+                    MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
+                    if (!rc.canSenseLocation(enemyLoc) && rc.getLocation().isWithinDistanceSquared(enemyLoc, 18) && BabyVision.getBFSValue(enemyLoc) < 1000000) numGhosts++;
                     
                     break;
                 

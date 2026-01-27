@@ -48,16 +48,16 @@ public class EnemyTracker extends BaseRobot {
 
         bestDist = 9999;
         int bestID = -1;
-        boolean squeaked = false;
+        int bestHealth = 0;
         MapLocation bestSqueakLoc = null;
         int nearestAttackingAllyDist = 999;
+        int nearestID = 0;
         enemies = rc.senseNearbyRobots(-1, opponent);
         for(RobotInfo enemy : enemies) {
             switch(enemy.getType()) {
                 case UnitType.RAT_KING:
                     enemyKings.add(enemy.getLocation(), enemy.getID());
                     shouldUpdateKings = true;
-                    squeaked = true;
                     Comms.squeakEnemyking(Utils.locToInt(enemy.getLocation()));
                     break;
                 case UnitType.BABY_RAT:
@@ -66,6 +66,7 @@ public class EnemyTracker extends BaseRobot {
                     if(myLoc.isWithinDistanceSquared(enemy.getLocation(), bestDist)) {
                         nearestEnemyBaby = enemy.getLocation();
                         nearestEnemyBabyHealth = enemy.getHealth();
+                        nearestID = enemy.getID();
                         bestDist = myLoc.distanceSquaredTo(enemy.getLocation());
                     }
 
@@ -76,6 +77,7 @@ public class EnemyTracker extends BaseRobot {
                     if(myLoc.isWithinDistanceSquared(enemy.getLocation(), nearestAttackingAllyDist)) {
                         bestSqueakLoc = enemy.getLocation();
                         bestID = enemy.getID();
+                        bestHealth = enemy.getHealth();
                         nearestAttackingAllyDist = myLoc.distanceSquaredTo(bestSqueakLoc);
                     }
                     break;
@@ -92,11 +94,18 @@ public class EnemyTracker extends BaseRobot {
             }
         }*/
 
-        if (bestSqueakLoc == null && shouldUpdateBaby && nearestAttackingAllyDist <= 8) bestSqueakLoc = nearestEnemyBaby;
+        if (bestSqueakLoc == null && nearestEnemyBaby != null) {
+            bestSqueakLoc = nearestEnemyBaby;
+            bestHealth = nearestEnemyBabyHealth;
+            bestID = nearestID;
+        }
     
-        if (!squeaked && bestSqueakLoc != null) {
+        if (bestSqueakLoc != null) {
             //rc.setIndicatorLine(rc.getLocation(), bestSqueakLoc, 0, 0, 255);
-            Comms.squeakNearenemy(bestID << 12 | Utils.locToInt(bestSqueakLoc));
+            // - 10000 lets us store id in 12 bytes
+            if (bestID > 10000) bestID -= 10000;
+            //System.out.println("health= " + bestHealth + "msg=" + (((bestHealth/4) << 24) | (bestID << 12) | Utils.locToInt(bestSqueakLoc)));
+            Comms.squeakNearenemy((((bestHealth/4+3) << 24) | (bestID << 12) | Utils.locToInt(bestSqueakLoc)));
         }
 
         if (shouldUpdateKings) {

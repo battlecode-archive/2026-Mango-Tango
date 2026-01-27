@@ -81,6 +81,7 @@ public class Comms extends BaseRobot {
     public static int numGhosts = 0;
     public static void readSqueaks() throws GameActionException {
         numSqueakers = 0;
+        numGhosts = 0;
         {% macro readRound(round, count) %}
         for(Message msg : rc.readSqueaks({{ round }})) {
             {% if count %}
@@ -109,10 +110,8 @@ public class Comms extends BaseRobot {
                         System.out.println("GOOD MINE!!!!!!!!!!");
                     }
                     {% elif entry.datatype == "nearenemy" %}
-                    {% if baby %}
                     MapLocation enemyLoc = Utils.intToLoc((message >>> {{ entry.prefix_bits}}) & 4095);
-                    if (rc.canSenseLocation(enemyLoc) && rc.getLocation().isWithinDistanceSquared(enemyLoc, 18) && BabyVision.getBFSValue(unitLoc) < {{ infty }}) numGhosts++;
-                    {% endif %}
+                    if (!rc.canSenseLocation(enemyLoc) && rc.getLocation().isWithinDistanceSquared(enemyLoc, 18) && BabyVision.getBFSValue(enemyLoc) < {{ infty }}) numGhosts++;
                     {% endif%}
                     break;
                 {% endfor %}

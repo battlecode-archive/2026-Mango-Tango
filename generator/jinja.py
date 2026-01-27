@@ -96,7 +96,7 @@ SQUEAK_SCHEMA = {
         'bits': 13
     },
     'nearenemy': {
-        'bits': 28
+        'bits': 29
     }
 }
 
