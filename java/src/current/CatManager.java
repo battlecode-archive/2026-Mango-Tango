@@ -88,6 +88,12 @@ public class CatManager extends BaseRobot {
     }*/
 
     public static void update() throws GameActionException {
+        // Reset cat pos if we can see it
+        if (nearestCat != null && rc.canSenseLocation(nearestCat.getLocation())) {
+            nearestCat = null;
+            nearestCatPart = null;
+        }
+
         cats = rc.senseNearbyRobots(-1, Team.NEUTRAL);
         int nearestDist = 99999;
         for(RobotInfo r : cats) {
@@ -101,7 +107,7 @@ public class CatManager extends BaseRobot {
             }
         }
         if(nearestCat != null) {
-        
+            
             
             rc.setIndicatorDot(nearestCat.getLocation(), 255, 255, 0);
             
@@ -110,7 +116,7 @@ public class CatManager extends BaseRobot {
         }
 
         
-        if((nearestCatPart != null || nearestCat != null) && roundNum - roundSeen > Constants.FORGET_CAT_AFTER_ROUND) {
+        if((nearestCatPart != null || nearestCat != null) && (roundNum - roundSeen > Constants.FORGET_CAT_AFTER_ROUND)) {
             nearestCat = null;
             nearestCatPart = null;
         } 

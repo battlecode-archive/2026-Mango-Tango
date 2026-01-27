@@ -102,7 +102,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
             //BabyVision.printPassibility();
             tryBlockCatFromKing();
             tryBaitCat();
-            tryPlaceCatTrap();
+            tryDropCatTrap();
 
             
 
@@ -141,45 +141,57 @@ Debug.addBytecodeMeasure(" Attack2 ");
         Direction dir = rc.getDirection();
         MapLocation myLoc = rc.getLocation();
         MapLocation attackLoc = null;
+        MapLocation bestLoc = null;
         int health = 100;
+        int bestHealth = 999;
         if(rc.canAttack(myLoc.add(dir))) {
             attackLoc = myLoc.add(dir);
             if(rc.canSenseRobotAtLocation(attackLoc)) {
                 health = rc.senseRobotAtLocation(attackLoc).getHealth();
+                bestHealth = health;
+                bestLoc = attackLoc;
             }
         } else if(rc.canAttack(myLoc.add(dir.rotateLeft()))) {
             attackLoc = myLoc.add(dir.rotateLeft());
             if(rc.canSenseRobotAtLocation(attackLoc)) {
                 health = rc.senseRobotAtLocation(attackLoc).getHealth();
             }
+            if(bestHealth > health) {
+                bestHealth = health;
+                bestLoc = attackLoc;
+            }
         } else if(rc.canAttack(myLoc.add(dir.rotateRight()))) {
             attackLoc = myLoc.add(dir.rotateRight());
             if(rc.canSenseRobotAtLocation(attackLoc)) {
                 health = rc.senseRobotAtLocation(attackLoc).getHealth();
             }
+            if(bestHealth > health) {
+                bestHealth = health;
+                bestLoc = attackLoc;
+            }
         }
 
-        if(attackLoc == null) return;
+        if(bestLoc == null) return;
 
         int cheeseSqrt = health - GameConstants.RAT_BITE_DAMAGE;
         if (Globals.spendableCheese > Constants.CHEESE_BUFFER && cheeseSqrt * cheeseSqrt+1 <= Constants.ONE_SHOT_THRESHOLD) {
-            rc.attack(attackLoc, cheeseSqrt * cheeseSqrt+1);
+            rc.attack(bestLoc, cheeseSqrt * cheeseSqrt+1);
         } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
             int healthDiff = health - rc.getHealth();
             if (healthDiff >= 10) { // Defensive
                 System.out.println("defensive attack");
                 int extraDmg = healthDiff - 10;
                 if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
-                    rc.attack(attackLoc, (extraDmg-1)*(extraDmg-1)+1);
+                    rc.attack(bestLoc, (extraDmg-1)*(extraDmg-1)+1);
                 } else { // Too expensive to match health
-                    rc.attack(attackLoc); // TODO: perhaps place traps
+                    rc.attack(bestLoc); // TODO: perhaps place traps
                 }
             } else { // Offensive attack
                 System.out.println("offense attack");
-                rc.attack(attackLoc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
+                rc.attack(bestLoc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
             }
         } else {
-            rc.attack(attackLoc);
+            rc.attack(bestLoc);
         }
     }
 
@@ -231,6 +243,22 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
         // Enemy king ID is always one val away.
         //EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
+    }
+
+    public static void tryDropCatTrap() throws GameActionException {
+        if (!rc.isActionReady() 
+            || !Globals.allowedCatTrap
+            || (CatManager.nearestCat == null) 
+            || !Constants.USE_CAT_TRAPS 
+            || Globals.spendableCheese < TrapType.CAT_TRAP.buildCost) return;
+        Debug.addIndicatorString("CatTrapping");
+
+        MapLocation loc = rc.getLocation().add(rc.getDirection());
+        if(!CatManager.nearestCat.getLocation().isWithinDistanceSquared(loc, 2, CatManager.nearestCat.getDirection(), UnitType.CAT.visionConeAngle, true)) return;
+        
+        if(rc.canPlaceCatTrap(loc)) {
+            rc.placeCatTrap(loc);
+        }
     }
 
     public static boolean tryScan() throws GameActionException {
@@ -751,17 +779,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         MapLocation loc = rc.getLocation().add(dir);
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
             rc.carryRat(loc);
-            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
         }
         loc = rc.getLocation().add(dir.rotateLeft());
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
             rc.carryRat(loc);
-            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
         }
         loc = rc.getLocation().add(dir.rotateRight());
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
             rc.carryRat(loc);
-            EnemyTracker.babyRats.remove(rc.getCarrying().getID());
         }
     }
 

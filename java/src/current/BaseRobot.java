@@ -67,6 +67,7 @@ public class BaseRobot {
         Debug.start(); // This just makes sure that we initialize even in production mode
     }
 
+    
     public static RobotInfo[] allies;
     public static RobotInfo[] enemies;
     public static RobotInfo[] cats;
@@ -130,7 +131,7 @@ public class BaseRobot {
         if(bestEnemy.getType().isRatKingType()) {
             MapLocation atkLoc = Utils.getAttackableKingPart(bestEnemy.getLocation());
             if(atkLoc != null) {
-                rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? (int) Globals.avgCheeseFlow : 0);
+                rc.attack(atkLoc, Globals.avgCheeseFlow > 0 ? 1 : 0);
             } else {
                 System.out.println("Could not attack");
             }
@@ -322,7 +323,7 @@ public class BaseRobot {
     }
 
     public static void tryPlaceCatTrap() throws GameActionException {
-        if (!rc.isCooperation() || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
+        if (!Globals.allowedCatTrap || CatManager.nearestCatPart == null || !rc.isActionReady()) return;
         if (!rc.getLocation().isWithinDistanceSquared(CatManager.nearestCat.getLocation(), rc.getType().visionConeRadiusSquared)) return;
         if (!(Globals.spendableCheese > 1000 && rc.isCooperation() && roundNum >= 100)) return;
 

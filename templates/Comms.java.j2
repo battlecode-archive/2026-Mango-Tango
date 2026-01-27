@@ -76,10 +76,17 @@ public class Comms extends BaseRobot {
     {% endif %}
     {% endfor %}
 
+    // This is a lower bound on the number of allies
+    public static int numSqueakers = 0;
+    public static int numGhosts = 0;
     public static void readSqueaks() throws GameActionException {
-        
-        {% macro readRound(round) %}
+        numSqueakers = 0;
+        {% macro readRound(round, count) %}
         for(Message msg : rc.readSqueaks({{ round }})) {
+            {% if count %}
+            numSqueakers++;
+            //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);
+            {% endif %}
             int message = msg.getBytes();
             switch(message & {{ squeakComms[0].prefix_mask }}) {
                 {% for entry in squeakComms %}
@@ -102,9 +109,10 @@ public class Comms extends BaseRobot {
                         System.out.println("GOOD MINE!!!!!!!!!!");
                     }
                     {% elif entry.datatype == "nearenemy" %}
+                    {% if baby %}
                     MapLocation enemyLoc = Utils.intToLoc((message >>> {{ entry.prefix_bits}}) & 4095);
-                    int id = (message >>> {{ entry.prefix_bits + 12 }}) & 65535;
-                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, {{ round }}, UnitType.BABY_RAT.health);
+                    if (rc.canSenseLocation(enemyLoc) && rc.getLocation().isWithinDistanceSquared(enemyLoc, 18) && BabyVision.getBFSValue(unitLoc) < {{ infty }}) numGhosts++;
+                    {% endif %}
                     {% endif%}
                     break;
                 {% endfor %}
@@ -113,6 +121,6 @@ public class Comms extends BaseRobot {
         {% endmacro %}
 
         {{ readRound('roundNum-1') }}
-        {{ readRound('roundNum') }}
+        {{ readRound('roundNum', true) }}
     }
 }

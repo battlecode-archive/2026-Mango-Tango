@@ -51,6 +51,6 @@ public class Globals extends BaseRobot {
 
         if (backStabRound == 0 && !rc.isCooperation()) backStabRound = roundNum;
 
-        allowedCatTrap = rc.isCooperation() || (backStabRound <= GameConstants.CAT_TRAP_ROUNDS_AFTER_BACKSTAB && getBackstabbingTeam() == opponent);
+        allowedCatTrap = rc.isCooperation() || (backStabRound <= GameConstants.CAT_TRAP_ROUNDS_AFTER_BACKSTAB && rc.getBackstabbingTeam() == opponent);
     }
 }

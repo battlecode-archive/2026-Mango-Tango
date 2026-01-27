@@ -16,6 +16,9 @@ public class Globals extends BaseRobot {
     
     public static boolean allowedToUpgrade = true;
 
+    public static boolean allowedCatTrap = true; 
+    public static int backStabRound = 0;
+
     public static void calculate() throws GameActionException {
         totalCheese = rc.getAllCheese();
         int cheeseChange = totalCheese - lastTotalCheese;
@@ -45,5 +48,9 @@ public class Globals extends BaseRobot {
         //Debug.debugStr.append("stability " + avgCheeseFlow);
 
         allowedToUpgrade = minNumBabyRats >= 7 && ((roundNum <= GameConstants.RAT_KING_CUTOFF_ROUND) || (numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS_AFTER_CUTOFF));
+
+        if (backStabRound == 0 && !rc.isCooperation()) backStabRound = roundNum;
+
+        allowedCatTrap = rc.isCooperation() || (backStabRound <= GameConstants.CAT_TRAP_ROUNDS_AFTER_BACKSTAB && rc.getBackstabbingTeam() == opponent);
     }
 }

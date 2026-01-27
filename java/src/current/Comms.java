@@ -402,12 +402,16 @@ public class Comms extends BaseRobot {
     
     
 
+    // This is a lower bound on the number of allies
+    public static int numSqueakers = 0;
+    public static int numGhosts = 0;
     public static void readSqueaks() throws GameActionException {
-        
+        numSqueakers = 0;
         
 
         
         for(Message msg : rc.readSqueaks(roundNum-1)) {
+            
             int message = msg.getBytes();
             switch(message & 7) {
                 
@@ -446,9 +450,7 @@ public class Comms extends BaseRobot {
                 
                 case 4: // Nearenemy
                     
-                    MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
-                    int id = (message >>> 15) & 65535;
-                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum-1, UnitType.BABY_RAT.health);
+                    
                     
                     break;
                 
@@ -457,6 +459,10 @@ public class Comms extends BaseRobot {
         
         
         for(Message msg : rc.readSqueaks(roundNum)) {
+            
+            numSqueakers++;
+            //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);
+            
             int message = msg.getBytes();
             switch(message & 7) {
                 
@@ -495,9 +501,7 @@ public class Comms extends BaseRobot {
                 
                 case 4: // Nearenemy
                     
-                    MapLocation enemyLoc = Utils.intToLoc((message >>> 3) & 4095);
-                    int id = (message >>> 15) & 65535;
-                    if (rc.getLocation().isWithinDistanceSquared(enemyLoc, 18)) EnemyTracker.babyRats.add(enemyLoc, id, roundNum, UnitType.BABY_RAT.health);
+                    
                     
                     break;
                 
