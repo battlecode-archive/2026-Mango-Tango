@@ -206,6 +206,7 @@ public class Baby extends BaseRobot {
         
         Comms.push();
 
+        BabyVision.gatherVisionInfo(1000);
 
     {% if not prod %}
         int roundEnd = rc.getRoundNum();

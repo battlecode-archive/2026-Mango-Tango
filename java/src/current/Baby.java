@@ -227,6 +227,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
         
         Comms.push();
 
+        BabyVision.gatherVisionInfo(1000);
 
     
         int roundEnd = rc.getRoundNum();

@@ -1731,7 +1731,7 @@ public class BabyMicro extends BaseRobot {
                     //if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
                     if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-                    if ((rc.isCooperation() || roundNum >= 1200) && inCatVision == 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+                    if (Globals.hungryForCats && inCatVision == 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
                     if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
                     
                     if (shouldChill) return dir==Direction.CENTER;

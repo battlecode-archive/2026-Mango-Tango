@@ -45,12 +45,24 @@ public class {{ robotName }}Vision extends BaseRobot {
         {{ value.loc_var }} = {{ getLocation(0,0).loc_var }}.translate({{ key[0] }}, {{ key[1] }});
 
 
+        {% if baby %}
+        {%- if key in visibleCone -%}
+        if (rc.onTheMap({{ value.loc_var }})) {
+            {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
+        } else {
+            {{ value.map_var }} = null;
+        }
+        {%- endif -%}
+        {% else %}
 
+        
         if (rc.onTheMap({{ value.loc_var }})) {
             int locID{{ value.id }} = {{ value.loc_var }}.x * 64 + {{ value.loc_var }}.y + 1;
 
             {%- if key in visibleCone -%}
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
+
+
             if ({{ value.map_var }}.isWall()) {
                 passability{{ value.id }} = {{ infty }};
                 {% if baby %}
@@ -120,6 +132,7 @@ public class {{ robotName }}Vision extends BaseRobot {
             //{{ value.map_var }} = null;
             passability{{ value.id }} = {{ infty }};
         }
+        {% endif %}
         {% endmacro %}
 
         {% if baby %}
@@ -127,19 +140,6 @@ public class {{ robotName }}Vision extends BaseRobot {
             {%- for d in range(8) %}
                 case {{ directions[d] }}:
                 updateGlobalVision{{ shortDirections[d] }}();
-                {# Scan the 5 directions behind (Commented for now) #}
-                {%- for adj in range(8) %}
-                    {%- set diff = (adj - d) % 8 %}
-                    {%- if diff >= 3 %}
-                        {%- set nx = deltaDirection[(adj-1)%8][1] %}
-                        {%- set ny = deltaDirection[(adj-1)%8][2] %}
-                        {%- set nkey = (nx, ny) %}
-                        {%- if nkey in visible20 %}
-                            {%- set adjacent = visible20[nkey] %}
-                {# checkAdjacent(directions[adj], nkey, adjacent) #}
-                        {%- endif %}
-                    {%- endif %}
-                {%- endfor %}
                 
                 break;
             {% endfor %}
@@ -215,7 +215,6 @@ public class {{ robotName }}Vision extends BaseRobot {
         if(rc.onTheMap({{ value.loc_var }}) && dirtCount{{ value.id }} > 0) rc.setIndicatorDot({{ value.loc_var }}, Math.min(dirtCount{{ value.id }}*40, 255), 255, 255);
         {% endfor %}
     }
-
     
     public static void countAdjacentDirt() throws GameActionException {
 
@@ -266,7 +265,25 @@ public class {{ robotName }}Vision extends BaseRobot {
         {%- endfor %};
         return false;
     }
+    {% else %}
 
+    public static void gatherVisionInfo(int leaveBytecodeCnt) {
+        MapInfo[] infos = rc.senseNearbyMapInfos();
+        for (int i = infos.length; --i >= 0; ) {
+            if (Clock.getBytecodesLeft() <= leaveBytecodeCnt) {
+                return;
+            }
+
+            MapInfo mi = infos[i];
+            MapLocation loc = mi.getMapLocation();
+
+            int locID = loc.x * 64 + loc.y + 1;
+            if (vals[locID] != 0)
+                continue;
+
+            vals[locID] = mi.isWall() ? WALL_BIT : SEEN_BIT;
+        }
+    }
     {% endif %}
 
 
@@ -318,7 +335,13 @@ public class {{ robotName }}Vision extends BaseRobot {
         {{ recurse(value, validDirs) }}
         
         {% if baby %}
-        {{ value.value_var }} += 10 + passability{{ value.id }}*20;
+        if (rc.onTheMap({{ value.loc_var }}) && vals[{{ value.loc_var }}.x * 64 + {{ value.loc_var }}.y + 1] != SEEN_BIT) {
+            {{ value.value_var }} += {{ infty }};
+        } else if ({{ value.map_var }} != null && {{ value.map_var }}.isDirt()) {
+            {{ value.value_var }} += 30;
+        } else {
+            {{ value.value_var }} += 10;
+        }
         {% else %}
         {{ value.value_var }} += 10 + dirtCount{{ value.id }}*20;
         {% endif %}
