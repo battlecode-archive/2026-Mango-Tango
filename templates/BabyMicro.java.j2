@@ -705,6 +705,7 @@ public class BabyMicro extends BaseRobot {
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
+                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
                     //if (canAttack != M.canAttack) return ;
                     //if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
@@ -732,6 +733,7 @@ public class BabyMicro extends BaseRobot {
                     if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
+                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
