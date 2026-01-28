@@ -437,6 +437,7 @@ public class BabyMicro extends BaseRobot {
         boolean actionUsed = false; // This is used for rat nap detection
 
         int canGetRatNapped = 0; // This is if we can not prevent a ratnap
+        int safetyIndex = 0;
 
         boolean needDig = false;
         Direction dir;
@@ -513,81 +514,79 @@ public class BabyMicro extends BaseRobot {
 
             
                 
+            if(dist <= 8) {
+                canBeAttackedNext++;
 
-            // This branches into all special cases of distances
-            switch(unitLoc.x - loc.x) {
-                {% for dx in [-2, -1, 0, 1, 2] %}
-                case {{ dx }}:
-                switch(unitLoc.y - loc.y) {
-                {% for dy in [-2, -1, 0, 1, 2] %}
-                    case {{ dy }}:
+                if (!canSeeEnemy) {
+                    needStrafe = true;
+                }
+                
+                // Masks the forced directions to avoid ratnapping
+                int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
+                
 
-                    {% if dx*dx+dy*dy == 5 %} // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.{%- if dx|abs == 2 -%}
-                            {{ "EAST" if dx > 0 else "WEST" }}
-                        {%- else -%}
-                            {{ "NORTH" if dy > 0 else "SOUTH" }}
-                        {%- endif -%}.ordinal();
-                    {% elif dx*dx+dy*dy == 8 %} // If they have this distance, there are two feasible look dirs
-                        dirMask |= 
-                        {%- if dx==2-%}
-                            (1 << Direction.EAST.ordinal())
-                        {%- else -%}
-                            (1 << Direction.WEST.ordinal())
+                boolean gettingNappedByHealth = false;
+
+                int healthDiff = unitHealth - rc.getHealth();
+                {% if type == 'Baby' %}
+
+                // This guarantees that we can get ratnapped
+                if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
+                    gettingNappedByHealth = true;
+                }
+                {% else %}
+                if(healthDiff > 0) {
+                    gettingNappedByHealth = true;
+                }
+                {% endif %}
+                // This branches into all special cases of distances
+                switch(unitLoc.x - loc.x) {
+                    {% for dx in [-2, -1, 0, 1, 2] %}
+                    case {{ dx }}:
+                    switch(unitLoc.y - loc.y) {
+                    {% for dy in [-2, -1, 0, 1, 2] %}
+                        case {{ dy }}:
+
+                        {% if dx*dx+dy*dy == 5 %} // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.{%- if dx|abs == 2 -%}
+                                {{ "EAST" if dx > 0 else "WEST" }}
+                            {%- else -%}
+                                {{ "NORTH" if dy > 0 else "SOUTH" }}
+                            {%- endif -%}.ordinal();
+                        {% elif dx*dx+dy*dy == 8 %} // If they have this distance, there are two feasible look dirs
+                            dirMask |= 
+                            {%- if dx==2-%}
+                                (1 << Direction.EAST.ordinal())
+                            {%- else -%}
+                                (1 << Direction.WEST.ordinal())
+                            {%- endif -%}
+                            {%- if dy==2-%}
+                                | (1 << Direction.NORTH.ordinal());
+                            {%- else -%}
+                                | (1 << Direction.SOUTH.ordinal());
+                            {%- endif -%}
+                        {%- elif dx*dx+dy*dy == 1 -%}
+                            // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            {% if type == 'Baby' %}
+                            if (unit.getCarryingRobot() == null) dirMask = 0;
+                            {% else %}
+                            dirMask = 0;
+                            {%- endif -%}
+                        {%- elif dx*dx+dy*dy == 4 or dx*dx+dy*dy == 8 -%}
+                            if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            {% if type == 'Baby' %}
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            {% endif %}
                         {%- endif -%}
-                        {%- if dy==2-%}
-                            | (1 << Direction.NORTH.ordinal());
-                        {%- else -%}
-                            | (1 << Direction.SOUTH.ordinal());
-                        {%- endif -%}
-                    {%- elif dx*dx+dy*dy == 1 -%}
-                        // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        {% if type == 'Baby' %}
-                        if (unit.getCarryingRobot() == null) dirMask = 0;
-                        {% else %}
-                        dirMask = 0;
-                        {%- endif -%}
-                    {%- elif dx*dx+dy*dy == 4 or dx*dx+dy*dy == 8 -%}
-                        if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        {% if type == 'Baby' %}
-                        if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
-                        {% endif %}
-                    {%- endif -%}
-
-                    {%- if dx*dx+dy*dy <= 8-%}
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        {% if type == 'Baby' %}
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        {% else %}
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        {% endif %}
 
                         {%- if dx*dx+dy*dy <= 2-%}
                             // There is no turning loc that can save us from two near enemies from ratnapping us
@@ -617,14 +616,14 @@ public class BabyMicro extends BaseRobot {
                                 }
                             }
                         {%- endif -%}
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
-                    {%- endif -%}
+                        break;
+                    {% endfor %}
+                    }
                     break;
-                {% endfor %}
+                    {% endfor %}
                 }
-                break;
-                {% endfor %}
+                escapeMask &= dirMask;
+                if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
             }
             
             
@@ -637,7 +636,10 @@ public class BabyMicro extends BaseRobot {
             if ((escapeMask & (1 << (dir.ordinal()))) == 0) {
                 needStrafe = true;
             }
-
+            
+            safetyIndex = 10;
+            if (babiesInAttackRange > nearAllied) safetyIndex = 1;
+            else if(canBeAttackedNext > alliedInMoveRange) safetyIndex = 2;
             // Very bad practice to access microInfo8 here but, we compute it first so we should be okay
             //if (microInfos8.closestBabyDist) {
 
@@ -705,8 +707,9 @@ public class BabyMicro extends BaseRobot {
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
-                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                    if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
+                    //if ((babiesInAttackRange < nearAllied) != (M.babiesInAttackRange < M.nearAllied)) return babiesInAttackRange < nearAllied;
                     //if (canAttack != M.canAttack) return ;
                     //if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
@@ -733,8 +736,9 @@ public class BabyMicro extends BaseRobot {
                     if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
-                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
+                    if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
+                    //if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
                     if (needStrafe != M.needStrafe) return needStrafe ? false : true;

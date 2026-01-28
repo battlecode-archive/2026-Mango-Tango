@@ -555,6 +555,7 @@ public class BabyMicro extends BaseRobot {
         boolean actionUsed = false; // This is used for rat nap detection
 
         int canGetRatNapped = 0; // This is if we can not prevent a ratnap
+        int safetyIndex = 0;
 
         boolean needDig = false;
         Direction dir;
@@ -627,425 +628,82 @@ public class BabyMicro extends BaseRobot {
 
             
                 
+            if(dist <= 8) {
+                canBeAttackedNext++;
 
-            // This branches into all special cases of distances
-            switch(unitLoc.x - loc.x) {
-                
-                case -2:
-                switch(unitLoc.y - loc.y) {
-                
-                    case -2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.SOUTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case -1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.WEST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        
-                        if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.WEST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.NORTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                if (!canSeeEnemy) {
+                    needStrafe = true;
                 }
-                break;
                 
-                case -1:
-                switch(unitLoc.y - loc.y) {
+                // Masks the forced directions to avoid ratnapping
+                int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
                 
-                    case -2:
 
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.SOUTH.ordinal();
-                    canBeAttackedNext++;
+                boolean gettingNappedByHealth = false;
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
+                int healthDiff = unitHealth - rc.getHealth();
                 
-                    case -1:
 
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        if (unit.getCarryingRobot() == null) dirMask = 0;
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.NORTH.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                // This guarantees that we can get ratnapped
+                if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
+                    gettingNappedByHealth = true;
                 }
-                break;
                 
-                case 0:
-                switch(unitLoc.y - loc.y) {
-                
+                // This branches into all special cases of distances
+                switch(unitLoc.x - loc.x) {
+                    
                     case -2:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        
-                        if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
-                        canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.WEST.ordinal();
+                        break;
+                    
+                        case 0:
 
-                        boolean gettingNappedByHealth = false;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
+                    
+                        case 1:
 
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.WEST.ordinal();
+                        break;
+                    
+                        case 2:
 
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                    
+                    }
+                    break;
+                    
                     case -1:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        if (unit.getCarryingRobot() == null) dirMask = 0;
-                        canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.SOUTH.ordinal();
+                        break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
@@ -1071,30 +729,134 @@ public class BabyMicro extends BaseRobot {
                                     //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                            }break;
+                    
+                        case 0:
+
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            if (unit.getCarryingRobot() == null) dirMask = 0;
+                            // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 1:
+
+                        // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 2:
+
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.NORTH.ordinal();
+                        break;
+                    
+                    }
+                    break;
+                    
                     case 0:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    canBeAttackedNext++;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            if (unit.getCarryingRobot() == null) dirMask = 0;
+                            // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
 
-                        boolean gettingNappedByHealth = false;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
 
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
 
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 0:
+
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
@@ -1120,36 +882,70 @@ public class BabyMicro extends BaseRobot {
                                     //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                            }break;
+                    
+                        case 1:
+
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            if (unit.getCarryingRobot() == null) dirMask = 0;
+                            // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 2:
+
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
+                    
+                    }
+                    break;
+                    
                     case 1:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        if (unit.getCarryingRobot() == null) dirMask = 0;
-                        canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.SOUTH.ordinal();
+                        break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
@@ -1175,397 +971,125 @@ public class BabyMicro extends BaseRobot {
                                     //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                            }break;
+                    
+                        case 0:
+
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            if (unit.getCarryingRobot() == null) dirMask = 0;
+                            // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 1:
+
+                        // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 2:
+
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.NORTH.ordinal();
+                        break;
+                    
+                    }
+                    break;
+                    
                     case 2:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        
-                        if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
-                        canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.EAST.ordinal();
+                        break;
+                    
+                        case 0:
 
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                }
-                break;
-                
-                case 1:
-                switch(unitLoc.y - loc.y) {
-                
-                    case -2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.SOUTH.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case -1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
+                    
+                        case 1:
 
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.EAST.ordinal();
+                        break;
+                    
+                        case 2:
 
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        if (unit.getCarryingRobot() == null) dirMask = 0;
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.NORTH.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                    
+                    }
+                    break;
+                    
                 }
-                break;
-                
-                case 2:
-                switch(unitLoc.y - loc.y) {
-                
-                    case -2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.SOUTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case -1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.EAST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        
-                        if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.EAST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.NORTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-
-                        // This guarantees that we can get ratnapped
-                        if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                }
-                break;
-                
+                escapeMask &= dirMask;
+                if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
             }
             
             
@@ -1604,395 +1128,78 @@ public class BabyMicro extends BaseRobot {
 
             
                 
+            if(dist <= 8) {
+                canBeAttackedNext++;
 
-            // This branches into all special cases of distances
-            switch(unitLoc.x - loc.x) {
-                
-                case -2:
-                switch(unitLoc.y - loc.y) {
-                
-                    case -2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.SOUTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case -1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.WEST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.WEST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.NORTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                if (!canSeeEnemy) {
+                    needStrafe = true;
                 }
-                break;
                 
-                case -1:
-                switch(unitLoc.y - loc.y) {
+                // Masks the forced directions to avoid ratnapping
+                int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
                 
-                    case -2:
 
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.SOUTH.ordinal();
-                    canBeAttackedNext++;
+                boolean gettingNappedByHealth = false;
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
+                int healthDiff = unitHealth - rc.getHealth();
                 
-                    case -1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        dirMask = 0;canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.NORTH.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                if(healthDiff > 0) {
+                    gettingNappedByHealth = true;
                 }
-                break;
                 
-                case 0:
-                switch(unitLoc.y - loc.y) {
-                
+                // This branches into all special cases of distances
+                switch(unitLoc.x - loc.x) {
+                    
                     case -2:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.WEST.ordinal();
+                        break;
+                    
+                        case 0:
 
-                        boolean gettingNappedByHealth = false;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
+                    
+                        case 1:
 
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.WEST.ordinal();
+                        break;
+                    
+                        case 2:
+
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                    
+                    }
+                    break;
+                    
                     case -1:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        dirMask = 0;canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.SOUTH.ordinal();
+                        break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
@@ -2018,28 +1225,130 @@ public class BabyMicro extends BaseRobot {
                                     //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                            }break;
+                    
+                        case 0:
+
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 1:
+
+                        // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 2:
+
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.NORTH.ordinal();
+                        break;
+                    
+                    }
+                    break;
+                    
                     case 0:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    canBeAttackedNext++;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
 
-                        boolean gettingNappedByHealth = false;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
 
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 0:
+
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
@@ -2065,33 +1374,67 @@ public class BabyMicro extends BaseRobot {
                                     //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                            }break;
+                    
+                        case 1:
+
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 2:
+
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
+                    
+                    }
+                    break;
+                    
                     case 1:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        dirMask = 0;canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.SOUTH.ordinal();
+                        break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
@@ -2117,370 +1460,122 @@ public class BabyMicro extends BaseRobot {
                                     //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                            }break;
+                    
+                        case 0:
+
+                        // A rat can always flank and ratnap at distance 1
+                            // oxo
+                            // xRx
+                            // oxo
+                            
+                            dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 1:
+
+                        // There is no turning loc that can save us from two near enemies from ratnapping us
+                            babiesInAttackRange++;
+
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
+                            }
+
+                            if(rc.isActionReady() && !needDig) {
+                                canAttack++;
+                                // TODO: can kill
+
+
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
+                                    canRatNap++;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                }
+                            }break;
+                    
+                        case 2:
+
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.NORTH.ordinal();
+                        break;
+                    
+                    }
+                    break;
+                    
                     case 2:
+                    switch(unitLoc.y - loc.y) {
+                    
+                        case -2:
 
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        canBeAttackedNext++;
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                    
+                        case -1:
 
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.EAST.ordinal();
+                        break;
+                    
+                        case 0:
 
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                }
-                break;
-                
-                case 1:
-                switch(unitLoc.y - loc.y) {
-                
-                    case -2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.SOUTH.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case -1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
+                    
+                        case 1:
 
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |= 1 << Direction.EAST.ordinal();
+                        break;
+                    
+                        case 2:
 
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    // A rat can always flank and ratnap at distance 1
-                        // oxo
-                        // xRx
-                        // oxo
-                        
-                        dirMask = 0;canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        // There is no turning loc that can save us from two near enemies from ratnapping us
-                            babiesInAttackRange++;
-
-                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
-                                //needStrafe = true;
-                            }
-
-                            if(rc.isActionReady() && !needDig) {
-                                canAttack++;
-                                // TODO: can kill
-
-
-                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
-                                    canRatNap++;
-                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                } else if (!actionUsed && dist == 2 
-                                            && healthDiff > 0 
-                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
-
-                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
-                                    //dirMask = 0xFF;
-                                    actionUsed = true;
-                                }
-                            }escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.NORTH.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
+                         // If they have this distance, there are two feasible look dirs
+                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                    
+                    }
+                    break;
+                    
                 }
-                break;
-                
-                case 2:
-                switch(unitLoc.y - loc.y) {
-                
-                    case -2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.SOUTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case -1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.EAST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 0:
-
-                    if (rc.getCarrying() != null) {
-                            throwAt = loc.directionTo(unitLoc);
-                            gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
-                            actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
-                            System.out.println("Can throw!");
-                        }
-                        // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
-                        canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 1:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |= 1 << Direction.EAST.ordinal();
-                    canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                    case 2:
-
-                     // If they have this distance, there are two feasible look dirs
-                        dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.NORTH.ordinal());canBeAttackedNext++;
-
-                        if (!canSeeEnemy) {
-                            needStrafe = true;
-                        }
-                        
-                        // Masks the forced directions to avoid ratnapping
-                        int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-                        
-
-                        boolean gettingNappedByHealth = false;
-
-                        int healthDiff = unitHealth - rc.getHealth();
-                        
-                        if(healthDiff > 0) {
-                            gettingNappedByHealth = true;
-                        }
-                        escapeMask &= dirMask;
-                        if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;break;
-                
-                }
-                break;
-                
+                escapeMask &= dirMask;
+                if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
             }
             
             
@@ -2493,7 +1588,10 @@ public class BabyMicro extends BaseRobot {
             if ((escapeMask & (1 << (dir.ordinal()))) == 0) {
                 needStrafe = true;
             }
-
+            
+            safetyIndex = 10;
+            if (babiesInAttackRange > nearAllied) safetyIndex = 1;
+            else if(canBeAttackedNext > alliedInMoveRange) safetyIndex = 2;
             // Very bad practice to access microInfo8 here but, we compute it first so we should be okay
             //if (microInfos8.closestBabyDist) {
 
@@ -2626,8 +1724,9 @@ public class BabyMicro extends BaseRobot {
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
-                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
+                    if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
+                    //if ((babiesInAttackRange < nearAllied) != (M.babiesInAttackRange < M.nearAllied)) return babiesInAttackRange < nearAllied;
                     //if (canAttack != M.canAttack) return ;
                     //if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
@@ -2654,8 +1753,9 @@ public class BabyMicro extends BaseRobot {
                     if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
 
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
-                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
+                    if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
+                    //if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
                     if (needStrafe != M.needStrafe) return needStrafe ? false : true;
