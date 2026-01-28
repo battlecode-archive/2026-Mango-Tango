@@ -189,11 +189,27 @@ public class BabyMicro extends BaseRobot {
 
         
         for(Message msg : rc.readSqueaks(roundNum)) {
+            int message = msg.getBytes();
             if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
                 System.out.println("Using too many byte code!");
                 break;
             }
-            int message = msg.getBytes();
+            
+            if(processed.add(msg.getSenderID())) {
+                unitLoc = msg.getSource();
+                microInfos8.updateAlly();
+                microInfos7.updateAlly();
+                microInfos6.updateAlly();
+                microInfos5.updateAlly();
+                microInfos4.updateAlly();
+                microInfos3.updateAlly();
+                microInfos2.updateAlly();
+                microInfos1.updateAlly();
+                microInfos0.updateAlly();
+                
+            }
+            
+
             switch(message & 7) {
                 case 4:
                     unitLoc = Utils.intToLoc((message >>> 3) & 4095);
@@ -220,11 +236,27 @@ public class BabyMicro extends BaseRobot {
         
         
         for(Message msg : rc.readSqueaks(roundNum-1)) {
+            int message = msg.getBytes();
             if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
                 System.out.println("Using too many byte code!");
                 break;
             }
-            int message = msg.getBytes();
+            
+            if(processed.add(msg.getSenderID())) {
+                unitLoc = msg.getSource();
+                microInfos8.updateAlly();
+                microInfos7.updateAlly();
+                microInfos6.updateAlly();
+                microInfos5.updateAlly();
+                microInfos4.updateAlly();
+                microInfos3.updateAlly();
+                microInfos2.updateAlly();
+                microInfos1.updateAlly();
+                microInfos0.updateAlly();
+                
+            }
+            
+
             switch(message & 7) {
                 case 4:
                     unitLoc = Utils.intToLoc((message >>> 3) & 4095);
@@ -507,6 +539,7 @@ public class BabyMicro extends BaseRobot {
         int mostNapperNextHealth = 0;
         int mostNapperHealth = 0;
         int nearNapper = 0;
+        int nearAllied = 0;
 
         boolean canAttackRatKing = false;
         int closestBabyDist = 999;
@@ -561,14 +594,14 @@ public class BabyMicro extends BaseRobot {
 
         
         void updateEnemyBaby() throws GameActionException {
-            if (!canReach) return;
-
             int dist = unitLoc.distanceSquaredTo(loc);
             if (dist < closestBabyDist) {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
 
+                
                 closestBabyHealth = unitHealth;
+                
 
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
@@ -578,33 +611,40 @@ public class BabyMicro extends BaseRobot {
             }
 
             boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); // Can see enemy without strafing
+            
+
+            if (canSeeEnemy) {
+                enemyInOurVision++;
+            }
 
             
             boolean canSeeUs = unitLoc.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared, unit.getDirection(), 90); // Enemy can see us
             
-
             if (canSeeUs) inBabiesVision++;
 
             
 
             if (dist <= 8) {
                 canBeAttackedNext++;
-                
+
                 if (!canSeeEnemy) {
                     needStrafe = true;
                 }
-
+                
                 // Masks the forced directions to avoid ratnapping
                 int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-
-                if(loc.x == 11 && loc.y == 0) System.out.println(loc.directionTo(unitLoc).ordinal());
-
                 
-                if(mostNapperNextHealth < unitHealth && unit.getCarryingRobot() == null) {
-                    mostNapperNextHealth = unitHealth;
+
+                boolean gettingNappedByHealth = false;
+
+                int healthDiff = unitHealth - rc.getHealth();
+                
+
+                // This guarantees that we can get ratnapped
+                if(unit.getCarryingRobot() == null && (healthDiff > 0)) {
+                    gettingNappedByHealth = true;
                 }
                 
-
 
                 // This branches into all special cases of distances
                 switch(unitLoc.x - loc.x) {
@@ -622,14 +662,11 @@ public class BabyMicro extends BaseRobot {
                         break;
                     
                         case 0:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             
@@ -660,21 +697,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -689,21 +731,26 @@ public class BabyMicro extends BaseRobot {
                             // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -712,21 +759,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -743,14 +795,11 @@ public class BabyMicro extends BaseRobot {
                     switch(unitLoc.y - loc.y) {
                     
                         case -2:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             
@@ -767,21 +816,26 @@ public class BabyMicro extends BaseRobot {
                             // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -790,21 +844,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -819,34 +878,36 @@ public class BabyMicro extends BaseRobot {
                             // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
                     
                         case 2:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             
@@ -868,21 +929,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -897,21 +963,26 @@ public class BabyMicro extends BaseRobot {
                             // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -920,21 +991,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (unitHealth > rc.getHealth() && unit.getCarryingRobot() == null) nearNapper++;
-                            if(mostNapperHealth < unitHealth && unit.getCarryingRobot() == null) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -960,14 +1036,11 @@ public class BabyMicro extends BaseRobot {
                         break;
                     
                         case 0:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             
@@ -989,18 +1062,19 @@ public class BabyMicro extends BaseRobot {
                 }
                 
                 escapeMask &= dirMask;
+                if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
             }
         }
         
         void updateEnemyGhost() throws GameActionException {
-            if (!canReach) return;
-
             int dist = unitLoc.distanceSquaredTo(loc);
             if (dist < closestBabyDist) {
                 secondClosestBabyDist = closestBabyDist;
                 secondClosestBabyDir = closestBabyDir;
 
+                
                 closestBabyHealth = unitHealth;
+                
 
                 closestBabyDist = dist;
                 closestBabyDir = loc.directionTo(unitLoc);
@@ -1010,33 +1084,38 @@ public class BabyMicro extends BaseRobot {
             }
 
             boolean canSeeEnemy = loc.isWithinDistanceSquared(unitLoc, UnitType.BABY_RAT.visionConeRadiusSquared, dir, 90); // Can see enemy without strafing
+            
+
+            if (canSeeEnemy) {
+                enemyInOurVision++;
+            }
 
             
             boolean canSeeUs = unitLoc.isWithinDistanceSquared(loc, UnitType.BABY_RAT.visionConeRadiusSquared); // Enemy can see us
             
-
             if (canSeeUs) inBabiesVision++;
 
             
 
             if (dist <= 8) {
                 canBeAttackedNext++;
-                
+
                 if (!canSeeEnemy) {
                     needStrafe = true;
                 }
-
+                
                 // Masks the forced directions to avoid ratnapping
                 int dirMask = 1 << (loc.directionTo(unitLoc).ordinal());
-
-                if(loc.x == 11 && loc.y == 0) System.out.println(loc.directionTo(unitLoc).ordinal());
-
                 
-                if(mostNapperNextHealth < unitHealth) {
-                    mostNapperNextHealth = unitHealth;
+
+                boolean gettingNappedByHealth = false;
+
+                int healthDiff = unitHealth - rc.getHealth();
+                
+                if(healthDiff > 0) {
+                    gettingNappedByHealth = true;
                 }
                 
-
 
                 // This branches into all special cases of distances
                 switch(unitLoc.x - loc.x) {
@@ -1054,14 +1133,11 @@ public class BabyMicro extends BaseRobot {
                         break;
                     
                         case 0:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             break;
@@ -1090,21 +1166,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1118,21 +1199,26 @@ public class BabyMicro extends BaseRobot {
                             dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1141,21 +1227,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1172,14 +1263,11 @@ public class BabyMicro extends BaseRobot {
                     switch(unitLoc.y - loc.y) {
                     
                         case -2:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             break;
@@ -1193,21 +1281,26 @@ public class BabyMicro extends BaseRobot {
                             dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1216,21 +1309,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1244,34 +1342,36 @@ public class BabyMicro extends BaseRobot {
                             dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
                     
                         case 2:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             break;
@@ -1291,21 +1391,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1319,21 +1424,26 @@ public class BabyMicro extends BaseRobot {
                             dirMask = 0;// There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1342,21 +1452,26 @@ public class BabyMicro extends BaseRobot {
                         // There is no turning loc that can save us from two near enemies from ratnapping us
                             babiesInAttackRange++;
 
-                            
-                            if (mostNapperHealth > rc.getHealth()) nearNapper++;
-                            if(mostNapperHealth < unitHealth) {
-                                mostNapperHealth = unitHealth;
+                            if(!alreadyFacingDir && closestBabyDir.opposite() != dir) {
+                                //needStrafe = true;
                             }
-                            
 
-                            if(rc.isActionReady()) {
+                            if(rc.isActionReady() && !needDig) {
                                 canAttack++;
                                 // TODO: can kill
 
 
-                                if(!actionUsed && rc.getCarrying() == null && (unitHealth < rc.getHealth() || !canSeeUs)) {
+                                if(!actionUsed && (healthDiff < 0 || !canSeeUs)) {
                                     canRatNap++;
-                                    dirMask = 0xFF;
+                                    gettingNappedByHealth = false; // If we can ratnap first then they can not ratnap us
+                                    //dirMask = 0xFF;
+                                    actionUsed = true;
+                                } else if (!actionUsed && dist == 2 
+                                            && healthDiff > 0 
+                                            && (healthDiff-11)*(healthDiff-11)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // If can match
+
+                                    gettingNappedByHealth = false; // If we are diagonal and can match the health then we are not getting napped
+                                    //dirMask = 0xFF;
                                     actionUsed = true;
                                 }
                             }break;
@@ -1382,14 +1497,11 @@ public class BabyMicro extends BaseRobot {
                         break;
                     
                         case 0:
-                        if (rc.getCarrying() != null && rc.isActionReady()) {
+                        if (rc.getCarrying() != null) {
                                 throwAt = loc.directionTo(unitLoc);
-                                if (!actionUsed && unitHealth <= 42) {
-                                    dirMask = 0xFF;
-                                    actionUsed = true;
-                                    System.out.println("Can death throw!!!!!!");
-                                }
-                                
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                                System.out.println("Can throw!");
                             }
                             // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
                             break;
@@ -1409,6 +1521,7 @@ public class BabyMicro extends BaseRobot {
                 }
                 
                 escapeMask &= dirMask;
+                if(gettingNappedByHealth || escapeMask == 0) canGetRatNapped++;
             }
         }
         
@@ -1426,7 +1539,7 @@ public class BabyMicro extends BaseRobot {
             //}
 
             // Ratnaps by no turn dir
-            if (escapeMask == 0) canGetRatNapped++;
+           /* if (escapeMask == 0) canGetRatNapped++;
 
             // Check for ratnaps by health
             if (canBeAttackedNext > 0) {
@@ -1436,7 +1549,7 @@ public class BabyMicro extends BaseRobot {
                 if (mostNapperNextHealth > rc.getHealth()) canGetRatNapped++; 
 
             }
-            if (canGetRatNapped > 0 && escapeMask == 0) rc.setIndicatorDot(loc, 15,124,123);
+            if (canGetRatNapped > 0 && escapeMask == 0) rc.setIndicatorDot(loc, 15,124,123);*/
         }
 
         void updateEnemyKing() throws GameActionException {
@@ -1445,6 +1558,12 @@ public class BabyMicro extends BaseRobot {
             if (dist <= 8) { // 8 gives adjacent squares
                 canAttackRatKing = true;
             }
+        }
+
+        void updateAlly() throws GameActionException {
+            if (!canReach) return;
+            int dist = unitLoc.distanceSquaredTo(loc);
+            if (dist <= 2) nearAllied++;
         }
 
 
@@ -1461,6 +1580,7 @@ public class BabyMicro extends BaseRobot {
                 case STATE_OFFENSIVE:
                     
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
+                    //if ((babiesInAttackRange < nearAllied) != (M.babiesInAttackRange < M.nearAllied)) return babiesInAttackRange < nearAllied;
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
@@ -1484,6 +1604,7 @@ public class BabyMicro extends BaseRobot {
                 case STATE_DEFENSIVE:
                     
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
+                    //if ((babiesInAttackRange < nearAllied) != (M.babiesInAttackRange < M.nearAllied)) return babiesInAttackRange < nearAllied;
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
                     if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
