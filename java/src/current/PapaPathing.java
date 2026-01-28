@@ -1392,11 +1392,19 @@ public class PapaPathing extends BaseRobot {
     
 
     public static void move(Direction dir) throws GameActionException {
+        if(lastLookLeft) {
+            if (move(dir, dir.rotateRight().rotateRight())) lastLookLeft = !lastLookLeft;
+        } else {
+            if (move(dir, dir.rotateLeft().rotateLeft())) lastLookLeft = !lastLookLeft;
+        }
+    }
+
+    public static boolean move(Direction dir, Direction softTurn) throws GameActionException {
         MapLocation loc = rc.getLocation().add(dir);
         
         if(Constants.RAT_KING_ESCORT && !safeForKing(dir)) {
             System.out.println(loc + " not safe for king!");
-            return;
+            return false;
         }
         if(rc.canMove(dir)) rc.move(dir);
 
@@ -1407,6 +1415,7 @@ public class PapaPathing extends BaseRobot {
         }
 
         
+        return false;
     }
 
     public static boolean canMove(MapLocation loc) throws GameActionException {

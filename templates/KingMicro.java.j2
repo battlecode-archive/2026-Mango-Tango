@@ -102,7 +102,7 @@ public class KingMicro extends BaseRobot {
             MapLocation kingPart = Utils.getNearestKingPart(loc, catLoc);
             int d = unitLoc.distanceSquaredTo(loc);
             if (unitLoc.isWithinDistanceSquared(kingPart, UnitType.CAT.visionConeRadiusSquared)) inCatVision++;
-            if (d < closestCatDist && d <= 25) closestCatDist = d;
+            if (d < closestCatDist) closestCatDist = d;
         }
 
         void updateEnemyBaby() {

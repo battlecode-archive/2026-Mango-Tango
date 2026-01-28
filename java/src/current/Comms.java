@@ -58,6 +58,9 @@ public class Comms extends BaseRobot {
     private static int dirty26;
     
 
+    public static Message[] squeaks0;
+    public static Message[] squeaks1;
+
     public static void pull() throws GameActionException {
         buf0 = rc.readSharedArray(0);
         buf1 = rc.readSharedArray(1);
@@ -430,8 +433,10 @@ public class Comms extends BaseRobot {
         numGhosts = 0;
         
 
+        squeaks1 = rc.readSqueaks(roundNum-1);
+        squeaks0 = rc.readSqueaks(roundNum);
         
-        for(Message msg : rc.readSqueaks(roundNum-1)) {
+        for(Message msg : squeaks1) {
             
             int message = msg.getBytes();
             switch(message & 7) {
@@ -480,7 +485,7 @@ public class Comms extends BaseRobot {
         }
         
         
-        for(Message msg : rc.readSqueaks(roundNum)) {
+        for(Message msg : squeaks0) {
             
             numSqueakers++;
             //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);

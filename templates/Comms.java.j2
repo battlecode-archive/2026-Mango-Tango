@@ -7,6 +7,9 @@ public class Comms extends BaseRobot {
     private static int dirty{{ i }};
     {% endfor %}
 
+    public static Message[] squeaks0;
+    public static Message[] squeaks1;
+
     public static void pull() throws GameActionException {
         {% for i in range(NUM_BUFFERS) -%}
         buf{{ i }} = rc.readSharedArray({{ i }});
@@ -82,8 +85,8 @@ public class Comms extends BaseRobot {
     public static void readSqueaks() throws GameActionException {
         numSqueakers = 0;
         numGhosts = 0;
-        {% macro readRound(round, count) %}
-        for(Message msg : rc.readSqueaks({{ round }})) {
+        {% macro readRound(round, varName, count) %}
+        for(Message msg : {{ varName }}) {
             {% if count %}
             numSqueakers++;
             //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);
@@ -119,7 +122,9 @@ public class Comms extends BaseRobot {
         }
         {% endmacro %}
 
-        {{ readRound('roundNum-1') }}
-        {{ readRound('roundNum', true) }}
+        squeaks1 = rc.readSqueaks(roundNum-1);
+        squeaks0 = rc.readSqueaks(roundNum);
+        {{ readRound('roundNum-1', 'squeaks1', false) }}
+        {{ readRound('roundNum', 'squeaks0', true) }}
     }
 }

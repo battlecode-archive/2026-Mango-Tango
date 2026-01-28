@@ -188,7 +188,7 @@ public class BabyMicro extends BaseRobot {
         
 
         
-        for(Message msg : rc.readSqueaks(roundNum)) {
+        for(Message msg : Comms.squeaks0) {
             int message = msg.getBytes();
             if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
                 System.out.println("Using too many byte code!");
@@ -235,7 +235,7 @@ public class BabyMicro extends BaseRobot {
         }
         
         
-        for(Message msg : rc.readSqueaks(roundNum-1)) {
+        for(Message msg : Comms.squeaks1) {
             int message = msg.getBytes();
             if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
                 System.out.println("Using too many byte code!");
@@ -1741,7 +1741,7 @@ public class BabyMicro extends BaseRobot {
 
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
-
+                    
                     return closestBabyDist <= M.closestBabyDist;
                 case STATE_DEFENSIVE:
                     

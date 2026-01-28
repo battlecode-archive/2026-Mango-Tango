@@ -156,8 +156,8 @@ public class BabyMicro extends BaseRobot {
 
         
         processed.clear();
-        {% macro processComms(round, count) %}
-        for(Message msg : rc.readSqueaks({{ round }})) {
+        {% macro processComms(varName, count) %}
+        for(Message msg : Comms.{{ varName }}) {
             int message = msg.getBytes();
             if(Clock.getBytecodesLeft() < Constants.MICRO_MIN_BYTECODE_REMAINING) {
                 System.out.println("Using too many byte code!");
@@ -194,8 +194,8 @@ public class BabyMicro extends BaseRobot {
         }
         {% endmacro %}
 
-        {{ processComms('roundNum', true) }}
-        {{ processComms('roundNum-1') }}
+        {{ processComms('squeaks0', true) }}
+        {{ processComms('squeaks1', false) }}
 
         // Check cached enemies
         if(EnemyTracker.nearestEnemyKing != null && !rc.canSenseLocation(EnemyTracker.nearestEnemyKing)) {
@@ -724,7 +724,7 @@ public class BabyMicro extends BaseRobot {
 
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;
 
-
+                    
                     return closestBabyDist <= M.closestBabyDist;
                 case STATE_DEFENSIVE:
                     

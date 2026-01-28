@@ -47,6 +47,13 @@ public class King extends BaseRobot {
                 tryDigInDirection(CatManager.nearestCatPart.directionTo(rc.getLocation()));
             }*/
 
+
+            boolean micro = KingMicro.tryMicro(); // Moves away from danger
+            if(micro) 
+
+Debug.addBytecodeMeasure("Micro");
+
+
             trySpawn();
 
             tryAttackEnemy();
@@ -54,12 +61,6 @@ public class King extends BaseRobot {
             
 
 Debug.addBytecodeMeasure("BlockAttack");
-
-
-            boolean micro = KingMicro.tryMicro(); // Moves away from danger
-            if(micro) 
-
-Debug.addBytecodeMeasure("Micro");
 
 
             tryBlockCat();
@@ -346,7 +347,7 @@ Debug.addBytecodeMeasure("EnemyTracker");
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
         if(enemies.length > 0 && allies.length < 5 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) {
-            emergencySpawn();
+            emergencySpawn(EnemyTracker.nearestEnemyBaby, false);
             return;
         }
         
@@ -374,38 +375,265 @@ Debug.addBytecodeMeasure("EnemyTracker");
         }
     }
 
-    static public void emergencySpawn() throws GameActionException {
-        if (!rc.isActionReady() || EnemyTracker.nearestEnemyBaby == null) return;
+    static public void emergencySpawn(MapLocation target, boolean spawnClose) throws GameActionException {
+        if (!rc.isActionReady() || target == null && rc.getAllCheese() > Globals.ratBuildCostBuffer) return;
 
         // If we are king and outnumbered, we use the reserve
-        if (Globals.spendableCheese < Globals.ratBuildCostBuffer
-            && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
+        //if (Globals.spendableCheese < Globals.ratBuildCostBuffer
+        //    && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
-        if (Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > 16) return;
+        //if (Globals.spendableCheese < 2000 && Globals.maxNumBabyRats > 16) return;
         
         MapLocation[] locs = new MapLocation[16];
         MapLocation bestLoc = null;
         MapLocation backup = null;
         int bestDist = 100000;
         int index = 0;
-        for(MapInfo mi : rc.senseNearbyMapInfos(13)) {
-            MapLocation loc = mi.getMapLocation();
-            if (rc.canBuildRat(loc)) {
-                rc.setIndicatorDot(loc, 0, 255, 255);
+        MapLocation myLoc = rc.getLocation();
+        MapLocation loc;
+        
+        
+        
+        loc = myLoc.translate(-2, -2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
 
-                int dist = loc.distanceSquaredTo(EnemyTracker.nearestEnemyBaby);
-                if (dist < bestDist && dist != 1) { // Distance one prevents us from getting rat napped immediately
-                    bestLoc = loc;
-                    bestDist = dist;
-                }
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
             }
         }
+        
+        
+        
+        loc = myLoc.translate(-2, -1);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(-2, 0);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(-2, 1);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(-2, 2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        loc = myLoc.translate(-1, -2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        loc = myLoc.translate(-1, 2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        loc = myLoc.translate(0, -2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        loc = myLoc.translate(0, 2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        loc = myLoc.translate(1, -2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        loc = myLoc.translate(1, 2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        
+        
+        loc = myLoc.translate(2, -2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(2, -1);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(2, 0);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(2, 1);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
+        loc = myLoc.translate(2, 2);
+        if (rc.canBuildRat(loc)) {
+            rc.setIndicatorDot(loc, 0, 255, 255);
+
+            int dist = loc.distanceSquaredTo(target);
+            if (dist < bestDist && (spawnClose || dist != 1)) { // Distance one prevents us from getting rat napped immediately
+                bestLoc = loc;
+                bestDist = dist;
+            }
+        }
+        
+        
+        
 
         if (bestLoc == null) return;
 
         if (rc.canTurn()) {
-            if (bestLoc.directionTo(EnemyTracker.nearestEnemyBaby) != Direction.CENTER) {
-                rc.turn(bestLoc.directionTo(EnemyTracker.nearestEnemyBaby));
+            if (bestLoc.directionTo(target) != Direction.CENTER) {
+                rc.turn(bestLoc.directionTo(target));
             } else {
                 rc.turn(rc.getLocation().directionTo(bestLoc));
             }
@@ -444,6 +672,10 @@ Debug.addBytecodeMeasure("EnemyTracker");
     public static void tryBlockCat() throws GameActionException {
         if(CatManager.nearestCatPart == null || !rc.isActionReady()) return;
         MapLocation catPart = CatManager.nearestCatPart;
+        // There is no blocking possible here, save the action for digging and spawning
+        rc.setIndicatorDot(Utils.getNearestKingPart(rc.getLocation(), catPart), 0, 0, 0);
+        if (catPart.isWithinDistanceSquared(Utils.getNearestKingPart(rc.getLocation(), catPart), 2)) return;
+
         int closestTrapDist = 999;
         int closestDirtDist = 999;
         MapLocation closestTrapLoc = null;
@@ -485,15 +717,25 @@ Debug.addBytecodeMeasure("EnemyTracker");
 
     public static void shouldBuildKing() throws GameActionException {
         if (rc.getHealth() < Constants.NEW_RAT_KING_HEALTH) {
-            if(numAliveKings <= 1) {
-                // Upgrade loc maybe?
-                if(CheeseMineTracker.bigCheeseMine != null) {
-                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bigCheeseMine, 0, 255, 0);
-                    Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.bigCheeseMine));
-                } else if (CheeseMineTracker.nearestMine != null) {
-                    rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 255, 0);
-                    Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.nearestMine));
+            if(numAliveKings <= 1 && ((CatManager.nearestCatPart != null && CatManager.nearestCatPart.isWithinDistanceSquared(rc.getLocation(), 8)) || EnemyTracker.nearestEnemyBaby != null)) {
+                MapLocation target = null;
+                if (CheeseMineTracker.nearestMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.nearestMine, 8)) {
+                    target = CheeseMineTracker.nearestMine;
+                } else if(CheeseMineTracker.bigCheeseMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.bigCheeseMine, 8)) {
+                    target = CheeseMineTracker.bigCheeseMine;
+                } else if (target == null) {
+                    target = PapaVision.getFreeUpgradeLoc(); // I've never had this happen so I don't even know if it works
+                    System.out.println("No cheese mine found, using loc backup!!!!!!!!!!!!!!!");
                 }
+                if(target != null) {
+                    // Desperately spawn more towards upgrade target
+                    if(Globals.maxNumBabyRats <= 8 || rc.getAllCheese() > 500 && rc.getLocation().isWithinDistanceSquared(target, 70)) emergencySpawn(target, true);
+
+                    rc.setIndicatorLine(rc.getLocation(), target, 0, 255, 0);
+                    Comms.writeUpgradeLoc(Utils.locToInt(target));
+                }
+            } else {
+                Comms.writeUpgradeLoc(0);
             }
         } else if(CheeseMineTracker.bigCheeseMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.bigCheeseMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.maxNumBabyRats >= 16 && numAliveKings <= 1) {
             Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.bigCheeseMine));

@@ -74,7 +74,8 @@ Debug.addBytecodeMeasure(" Micro ");
                 tryBoostAlly();
 
                 MapLocation newTarget = getTarget();
-                if(newTarget != null) BabyPathing.pathTo(newTarget);
+                if (newTarget != null) BabyPathing.pathTo(newTarget);
+                
             }
 
             tryRatNap();

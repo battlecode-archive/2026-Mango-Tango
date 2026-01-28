@@ -1395,6 +1395,14 @@ public class BabyPathing extends BaseRobot {
     
 
     public static void move(Direction dir) throws GameActionException {
+        if(lastLookLeft) {
+            if (move(dir, dir.rotateRight().rotateRight())) lastLookLeft = !lastLookLeft;
+        } else {
+            if (move(dir, dir.rotateLeft().rotateLeft())) lastLookLeft = !lastLookLeft;
+        }
+    }
+
+    public static boolean move(Direction dir, Direction softTurn) throws GameActionException {
         MapLocation loc = rc.getLocation().add(dir);
         
         if(rc.canTurn()) {
@@ -1403,10 +1411,10 @@ public class BabyPathing extends BaseRobot {
             }
         }
         if(rc.canRemoveDirt(loc)) {
-            // Cheese strats: if opponents king is stuck we don't dig it out.
+            // Cheese strats: if opponents king is stuck we won't dig it out.
             if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(loc, 8)) {
                 System.out.println("Enemy king stuck, don't dig out!!");
-                return;
+                return false;
             }
             rc.removeDirt(loc); // https://github.com/battlecode/battlecode26/blob/9b02d266c35a62af7423262b5b316494676460b9/engine/src/main/battlecode/world/RobotControllerImpl.java#L270
         }
@@ -1419,12 +1427,12 @@ public class BabyPathing extends BaseRobot {
 
         
         
-        if(rc.canTurn() && loc.distanceSquaredTo(currentTarget) >= 8 && allies.length > 0) {
-            if(lastLookLeft) rc.turn(dir.rotateRight().rotateRight());
-            else rc.turn(dir.rotateLeft().rotateLeft());
-            lastLookLeft = !lastLookLeft;
+        if(rc.canTurn() && dir != softTurn && loc.distanceSquaredTo(currentTarget) >= 8 && allies.length > 0) {
+            rc.turn(softTurn);
+            return true;
         }
         
+        return false;
     }
 
     public static boolean canMove(MapLocation loc) throws GameActionException {

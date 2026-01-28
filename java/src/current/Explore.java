@@ -11,7 +11,7 @@ public class Explore extends BaseRobot {
     }
 
     public static MapLocation getExploreTarget() {
-        checkDirection();
+        if (movingOutOfMap(exploreDir)) resetDirection();
         return exploreTarget;
     }
 
@@ -27,9 +27,7 @@ public class Explore extends BaseRobot {
         exploreTarget = rc.getLocation().translate(diff*dir.dx, diff*dir.dy);
     }
 
-    static void checkDirection() {
-        if (!movingOutOfMap(exploreDir)) return;
-
+    static void resetDirection() {
         Direction[] possibleDirs = new Direction[8];
         int cont = 0;
         Direction d = exploreDir.rotateLeft().rotateLeft();
