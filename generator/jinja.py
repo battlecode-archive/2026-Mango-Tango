@@ -283,6 +283,10 @@ def getLocation(i, j, quadSize, visited, loc_index):
 
     return visited[i][j]
 
+def resetVisitedBFS(visible):
+    for loc in visible.values():
+        loc["bfsNext"] = False
+            
 deltaDirection = [
     ("NORTH",  0,  1),
     ("NORTHEAST", 1,  1),
@@ -482,6 +486,8 @@ def main():
 
     squeakComms = build_squeak_comms_model(SQUEAK_SCHEMA)
     
+    env.add_extension("jinja2.ext.do")
+
     # Add global utility functions.
     env.globals['len'] = len
     env.globals['reversed'] = reversed
@@ -496,6 +502,7 @@ def main():
     env.globals['getSortedDirs'] = getSortedDirs
     env.globals['oppositeDirection'] = oppositeDirection
     env.globals['deltaDirection'] = deltaDirection
+    env.globals['resetVisitedBFS'] = resetVisitedBFS
     env.globals['directions'] = [
         'Direction.NORTH',
         'Direction.NORTHEAST',

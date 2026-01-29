@@ -6094,7 +6094,8 @@ public class BabyVision extends BaseRobot {
             if (vals[locID] != 0)
                 continue;
 
-            vals[locID] = mi.isWall() ? WALL_BIT : SEEN_BIT;
+            // Assume friendly rat kings to be walls. This kind of works since they are stationary for many turns.
+            vals[locID] = (mi.isWall() || nearestRatKing.isAdjacentTo(loc)) ? WALL_BIT : SEEN_BIT;
         }
     }
     
@@ -6104,9 +6105,7 @@ public class BabyVision extends BaseRobot {
         Computes the best direction to any location within range
     */
     public static void computeDists() throws GameActionException {
-
         
-
         
             
             
@@ -6122,8 +6121,6 @@ public class BabyVision extends BaseRobot {
             value31 += 1000000;
         } else if (map31 != null && map31.isDirt()) {
             value31 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc31)) { // We actually assume a king is a wall, it works pretty well
-            value31 += 1000000;
         } else {
             value31 += 10;
         }
@@ -6150,8 +6147,6 @@ public class BabyVision extends BaseRobot {
             value39 += 1000000;
         } else if (map39 != null && map39.isDirt()) {
             value39 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc39)) { // We actually assume a king is a wall, it works pretty well
-            value39 += 1000000;
         } else {
             value39 += 10;
         }
@@ -6178,8 +6173,6 @@ public class BabyVision extends BaseRobot {
             value41 += 1000000;
         } else if (map41 != null && map41.isDirt()) {
             value41 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc41)) { // We actually assume a king is a wall, it works pretty well
-            value41 += 1000000;
         } else {
             value41 += 10;
         }
@@ -6218,8 +6211,6 @@ public class BabyVision extends BaseRobot {
             value49 += 1000000;
         } else if (map49 != null && map49.isDirt()) {
             value49 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc49)) { // We actually assume a king is a wall, it works pretty well
-            value49 += 1000000;
         } else {
             value49 += 10;
         }
@@ -6258,8 +6249,6 @@ public class BabyVision extends BaseRobot {
             value30 += 1000000;
         } else if (map30 != null && map30.isDirt()) {
             value30 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc30)) { // We actually assume a king is a wall, it works pretty well
-            value30 += 1000000;
         } else {
             value30 += 10;
         }
@@ -6298,8 +6287,6 @@ public class BabyVision extends BaseRobot {
             value32 += 1000000;
         } else if (map32 != null && map32.isDirt()) {
             value32 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc32)) { // We actually assume a king is a wall, it works pretty well
-            value32 += 1000000;
         } else {
             value32 += 10;
         }
@@ -6338,8 +6325,6 @@ public class BabyVision extends BaseRobot {
             value48 += 1000000;
         } else if (map48 != null && map48.isDirt()) {
             value48 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc48)) { // We actually assume a king is a wall, it works pretty well
-            value48 += 1000000;
         } else {
             value48 += 10;
         }
@@ -6378,8 +6363,6 @@ public class BabyVision extends BaseRobot {
             value50 += 1000000;
         } else if (map50 != null && map50.isDirt()) {
             value50 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc50)) { // We actually assume a king is a wall, it works pretty well
-            value50 += 1000000;
         } else {
             value50 += 10;
         }
@@ -6418,8 +6401,6 @@ public class BabyVision extends BaseRobot {
             value22 += 1000000;
         } else if (map22 != null && map22.isDirt()) {
             value22 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc22)) { // We actually assume a king is a wall, it works pretty well
-            value22 += 1000000;
         } else {
             value22 += 10;
         }
@@ -6458,8 +6439,6 @@ public class BabyVision extends BaseRobot {
             value38 += 1000000;
         } else if (map38 != null && map38.isDirt()) {
             value38 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc38)) { // We actually assume a king is a wall, it works pretty well
-            value38 += 1000000;
         } else {
             value38 += 10;
         }
@@ -6498,8 +6477,6 @@ public class BabyVision extends BaseRobot {
             value42 += 1000000;
         } else if (map42 != null && map42.isDirt()) {
             value42 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc42)) { // We actually assume a king is a wall, it works pretty well
-            value42 += 1000000;
         } else {
             value42 += 10;
         }
@@ -6538,8 +6515,6 @@ public class BabyVision extends BaseRobot {
             value58 += 1000000;
         } else if (map58 != null && map58.isDirt()) {
             value58 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc58)) { // We actually assume a king is a wall, it works pretty well
-            value58 += 1000000;
         } else {
             value58 += 10;
         }
@@ -6578,8 +6553,6 @@ public class BabyVision extends BaseRobot {
             value21 += 1000000;
         } else if (map21 != null && map21.isDirt()) {
             value21 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc21)) { // We actually assume a king is a wall, it works pretty well
-            value21 += 1000000;
         } else {
             value21 += 10;
         }
@@ -6618,8 +6591,6 @@ public class BabyVision extends BaseRobot {
             value23 += 1000000;
         } else if (map23 != null && map23.isDirt()) {
             value23 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc23)) { // We actually assume a king is a wall, it works pretty well
-            value23 += 1000000;
         } else {
             value23 += 10;
         }
@@ -6682,8 +6653,6 @@ public class BabyVision extends BaseRobot {
             value29 += 1000000;
         } else if (map29 != null && map29.isDirt()) {
             value29 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc29)) { // We actually assume a king is a wall, it works pretty well
-            value29 += 1000000;
         } else {
             value29 += 10;
         }
@@ -6746,8 +6715,6 @@ public class BabyVision extends BaseRobot {
             value33 += 1000000;
         } else if (map33 != null && map33.isDirt()) {
             value33 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc33)) { // We actually assume a king is a wall, it works pretty well
-            value33 += 1000000;
         } else {
             value33 += 10;
         }
@@ -6786,8 +6753,6 @@ public class BabyVision extends BaseRobot {
             value47 += 1000000;
         } else if (map47 != null && map47.isDirt()) {
             value47 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc47)) { // We actually assume a king is a wall, it works pretty well
-            value47 += 1000000;
         } else {
             value47 += 10;
         }
@@ -6826,8 +6791,6 @@ public class BabyVision extends BaseRobot {
             value51 += 1000000;
         } else if (map51 != null && map51.isDirt()) {
             value51 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc51)) { // We actually assume a king is a wall, it works pretty well
-            value51 += 1000000;
         } else {
             value51 += 10;
         }
@@ -6890,8 +6853,6 @@ public class BabyVision extends BaseRobot {
             value57 += 1000000;
         } else if (map57 != null && map57.isDirt()) {
             value57 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc57)) { // We actually assume a king is a wall, it works pretty well
-            value57 += 1000000;
         } else {
             value57 += 10;
         }
@@ -6954,8 +6915,6 @@ public class BabyVision extends BaseRobot {
             value59 += 1000000;
         } else if (map59 != null && map59.isDirt()) {
             value59 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc59)) { // We actually assume a king is a wall, it works pretty well
-            value59 += 1000000;
         } else {
             value59 += 10;
         }
@@ -6994,8 +6953,6 @@ public class BabyVision extends BaseRobot {
             value20 += 1000000;
         } else if (map20 != null && map20.isDirt()) {
             value20 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc20)) { // We actually assume a king is a wall, it works pretty well
-            value20 += 1000000;
         } else {
             value20 += 10;
         }
@@ -7034,8 +6991,6 @@ public class BabyVision extends BaseRobot {
             value24 += 1000000;
         } else if (map24 != null && map24.isDirt()) {
             value24 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc24)) { // We actually assume a king is a wall, it works pretty well
-            value24 += 1000000;
         } else {
             value24 += 10;
         }
@@ -7074,8 +7029,6 @@ public class BabyVision extends BaseRobot {
             value56 += 1000000;
         } else if (map56 != null && map56.isDirt()) {
             value56 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc56)) { // We actually assume a king is a wall, it works pretty well
-            value56 += 1000000;
         } else {
             value56 += 10;
         }
@@ -7114,8 +7067,6 @@ public class BabyVision extends BaseRobot {
             value60 += 1000000;
         } else if (map60 != null && map60.isDirt()) {
             value60 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc60)) { // We actually assume a king is a wall, it works pretty well
-            value60 += 1000000;
         } else {
             value60 += 10;
         }
@@ -7154,8 +7105,6 @@ public class BabyVision extends BaseRobot {
             value13 += 1000000;
         } else if (map13 != null && map13.isDirt()) {
             value13 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc13)) { // We actually assume a king is a wall, it works pretty well
-            value13 += 1000000;
         } else {
             value13 += 10;
         }
@@ -7194,8 +7143,6 @@ public class BabyVision extends BaseRobot {
             value37 += 1000000;
         } else if (map37 != null && map37.isDirt()) {
             value37 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc37)) { // We actually assume a king is a wall, it works pretty well
-            value37 += 1000000;
         } else {
             value37 += 10;
         }
@@ -7234,8 +7181,6 @@ public class BabyVision extends BaseRobot {
             value43 += 1000000;
         } else if (map43 != null && map43.isDirt()) {
             value43 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc43)) { // We actually assume a king is a wall, it works pretty well
-            value43 += 1000000;
         } else {
             value43 += 10;
         }
@@ -7274,8 +7219,6 @@ public class BabyVision extends BaseRobot {
             value67 += 1000000;
         } else if (map67 != null && map67.isDirt()) {
             value67 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc67)) { // We actually assume a king is a wall, it works pretty well
-            value67 += 1000000;
         } else {
             value67 += 10;
         }
@@ -7338,8 +7281,6 @@ public class BabyVision extends BaseRobot {
             value12 += 1000000;
         } else if (map12 != null && map12.isDirt()) {
             value12 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc12)) { // We actually assume a king is a wall, it works pretty well
-            value12 += 1000000;
         } else {
             value12 += 10;
         }
@@ -7402,8 +7343,6 @@ public class BabyVision extends BaseRobot {
             value14 += 1000000;
         } else if (map14 != null && map14.isDirt()) {
             value14 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc14)) { // We actually assume a king is a wall, it works pretty well
-            value14 += 1000000;
         } else {
             value14 += 10;
         }
@@ -7466,8 +7405,6 @@ public class BabyVision extends BaseRobot {
             value28 += 1000000;
         } else if (map28 != null && map28.isDirt()) {
             value28 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc28)) { // We actually assume a king is a wall, it works pretty well
-            value28 += 1000000;
         } else {
             value28 += 10;
         }
@@ -7530,8 +7467,6 @@ public class BabyVision extends BaseRobot {
             value34 += 1000000;
         } else if (map34 != null && map34.isDirt()) {
             value34 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc34)) { // We actually assume a king is a wall, it works pretty well
-            value34 += 1000000;
         } else {
             value34 += 10;
         }
@@ -7594,8 +7529,6 @@ public class BabyVision extends BaseRobot {
             value46 += 1000000;
         } else if (map46 != null && map46.isDirt()) {
             value46 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc46)) { // We actually assume a king is a wall, it works pretty well
-            value46 += 1000000;
         } else {
             value46 += 10;
         }
@@ -7658,8 +7591,6 @@ public class BabyVision extends BaseRobot {
             value52 += 1000000;
         } else if (map52 != null && map52.isDirt()) {
             value52 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc52)) { // We actually assume a king is a wall, it works pretty well
-            value52 += 1000000;
         } else {
             value52 += 10;
         }
@@ -7722,8 +7653,6 @@ public class BabyVision extends BaseRobot {
             value66 += 1000000;
         } else if (map66 != null && map66.isDirt()) {
             value66 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc66)) { // We actually assume a king is a wall, it works pretty well
-            value66 += 1000000;
         } else {
             value66 += 10;
         }
@@ -7786,8 +7715,6 @@ public class BabyVision extends BaseRobot {
             value68 += 1000000;
         } else if (map68 != null && map68.isDirt()) {
             value68 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc68)) { // We actually assume a king is a wall, it works pretty well
-            value68 += 1000000;
         } else {
             value68 += 10;
         }
@@ -7826,8 +7753,6 @@ public class BabyVision extends BaseRobot {
             value11 += 1000000;
         } else if (map11 != null && map11.isDirt()) {
             value11 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc11)) { // We actually assume a king is a wall, it works pretty well
-            value11 += 1000000;
         } else {
             value11 += 10;
         }
@@ -7866,8 +7791,6 @@ public class BabyVision extends BaseRobot {
             value15 += 1000000;
         } else if (map15 != null && map15.isDirt()) {
             value15 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc15)) { // We actually assume a king is a wall, it works pretty well
-            value15 += 1000000;
         } else {
             value15 += 10;
         }
@@ -7930,8 +7853,6 @@ public class BabyVision extends BaseRobot {
             value19 += 1000000;
         } else if (map19 != null && map19.isDirt()) {
             value19 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc19)) { // We actually assume a king is a wall, it works pretty well
-            value19 += 1000000;
         } else {
             value19 += 10;
         }
@@ -7994,8 +7915,6 @@ public class BabyVision extends BaseRobot {
             value25 += 1000000;
         } else if (map25 != null && map25.isDirt()) {
             value25 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc25)) { // We actually assume a king is a wall, it works pretty well
-            value25 += 1000000;
         } else {
             value25 += 10;
         }
@@ -8034,8 +7953,6 @@ public class BabyVision extends BaseRobot {
             value55 += 1000000;
         } else if (map55 != null && map55.isDirt()) {
             value55 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc55)) { // We actually assume a king is a wall, it works pretty well
-            value55 += 1000000;
         } else {
             value55 += 10;
         }
@@ -8074,8 +7991,6 @@ public class BabyVision extends BaseRobot {
             value61 += 1000000;
         } else if (map61 != null && map61.isDirt()) {
             value61 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc61)) { // We actually assume a king is a wall, it works pretty well
-            value61 += 1000000;
         } else {
             value61 += 10;
         }
@@ -8138,8 +8053,6 @@ public class BabyVision extends BaseRobot {
             value65 += 1000000;
         } else if (map65 != null && map65.isDirt()) {
             value65 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc65)) { // We actually assume a king is a wall, it works pretty well
-            value65 += 1000000;
         } else {
             value65 += 10;
         }
@@ -8202,8 +8115,6 @@ public class BabyVision extends BaseRobot {
             value69 += 1000000;
         } else if (map69 != null && map69.isDirt()) {
             value69 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc69)) { // We actually assume a king is a wall, it works pretty well
-            value69 += 1000000;
         } else {
             value69 += 10;
         }
@@ -8242,8 +8153,6 @@ public class BabyVision extends BaseRobot {
             value4 += 1000000;
         } else if (map4 != null && map4.isDirt()) {
             value4 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc4)) { // We actually assume a king is a wall, it works pretty well
-            value4 += 1000000;
         } else {
             value4 += 10;
         }
@@ -8282,8 +8191,6 @@ public class BabyVision extends BaseRobot {
             value36 += 1000000;
         } else if (map36 != null && map36.isDirt()) {
             value36 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc36)) { // We actually assume a king is a wall, it works pretty well
-            value36 += 1000000;
         } else {
             value36 += 10;
         }
@@ -8322,8 +8229,6 @@ public class BabyVision extends BaseRobot {
             value44 += 1000000;
         } else if (map44 != null && map44.isDirt()) {
             value44 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc44)) { // We actually assume a king is a wall, it works pretty well
-            value44 += 1000000;
         } else {
             value44 += 10;
         }
@@ -8362,8 +8267,6 @@ public class BabyVision extends BaseRobot {
             value76 += 1000000;
         } else if (map76 != null && map76.isDirt()) {
             value76 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc76)) { // We actually assume a king is a wall, it works pretty well
-            value76 += 1000000;
         } else {
             value76 += 10;
         }
@@ -8426,8 +8329,6 @@ public class BabyVision extends BaseRobot {
             value3 += 1000000;
         } else if (map3 != null && map3.isDirt()) {
             value3 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc3)) { // We actually assume a king is a wall, it works pretty well
-            value3 += 1000000;
         } else {
             value3 += 10;
         }
@@ -8490,8 +8391,6 @@ public class BabyVision extends BaseRobot {
             value5 += 1000000;
         } else if (map5 != null && map5.isDirt()) {
             value5 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc5)) { // We actually assume a king is a wall, it works pretty well
-            value5 += 1000000;
         } else {
             value5 += 10;
         }
@@ -8554,8 +8453,6 @@ public class BabyVision extends BaseRobot {
             value27 += 1000000;
         } else if (map27 != null && map27.isDirt()) {
             value27 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc27)) { // We actually assume a king is a wall, it works pretty well
-            value27 += 1000000;
         } else {
             value27 += 10;
         }
@@ -8618,8 +8515,6 @@ public class BabyVision extends BaseRobot {
             value35 += 1000000;
         } else if (map35 != null && map35.isDirt()) {
             value35 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc35)) { // We actually assume a king is a wall, it works pretty well
-            value35 += 1000000;
         } else {
             value35 += 10;
         }
@@ -8682,8 +8577,6 @@ public class BabyVision extends BaseRobot {
             value45 += 1000000;
         } else if (map45 != null && map45.isDirt()) {
             value45 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc45)) { // We actually assume a king is a wall, it works pretty well
-            value45 += 1000000;
         } else {
             value45 += 10;
         }
@@ -8746,8 +8639,6 @@ public class BabyVision extends BaseRobot {
             value53 += 1000000;
         } else if (map53 != null && map53.isDirt()) {
             value53 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc53)) { // We actually assume a king is a wall, it works pretty well
-            value53 += 1000000;
         } else {
             value53 += 10;
         }
@@ -8810,8 +8701,6 @@ public class BabyVision extends BaseRobot {
             value75 += 1000000;
         } else if (map75 != null && map75.isDirt()) {
             value75 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc75)) { // We actually assume a king is a wall, it works pretty well
-            value75 += 1000000;
         } else {
             value75 += 10;
         }
@@ -8874,8 +8763,6 @@ public class BabyVision extends BaseRobot {
             value77 += 1000000;
         } else if (map77 != null && map77.isDirt()) {
             value77 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc77)) { // We actually assume a king is a wall, it works pretty well
-            value77 += 1000000;
         } else {
             value77 += 10;
         }
@@ -8914,8 +8801,6 @@ public class BabyVision extends BaseRobot {
             value10 += 1000000;
         } else if (map10 != null && map10.isDirt()) {
             value10 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc10)) { // We actually assume a king is a wall, it works pretty well
-            value10 += 1000000;
         } else {
             value10 += 10;
         }
@@ -8954,8 +8839,6 @@ public class BabyVision extends BaseRobot {
             value16 += 1000000;
         } else if (map16 != null && map16.isDirt()) {
             value16 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc16)) { // We actually assume a king is a wall, it works pretty well
-            value16 += 1000000;
         } else {
             value16 += 10;
         }
@@ -8994,8 +8877,6 @@ public class BabyVision extends BaseRobot {
             value64 += 1000000;
         } else if (map64 != null && map64.isDirt()) {
             value64 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc64)) { // We actually assume a king is a wall, it works pretty well
-            value64 += 1000000;
         } else {
             value64 += 10;
         }
@@ -9034,8 +8915,6 @@ public class BabyVision extends BaseRobot {
             value70 += 1000000;
         } else if (map70 != null && map70.isDirt()) {
             value70 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc70)) { // We actually assume a king is a wall, it works pretty well
-            value70 += 1000000;
         } else {
             value70 += 10;
         }
@@ -9098,8 +8977,6 @@ public class BabyVision extends BaseRobot {
             value2 += 1000000;
         } else if (map2 != null && map2.isDirt()) {
             value2 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc2)) { // We actually assume a king is a wall, it works pretty well
-            value2 += 1000000;
         } else {
             value2 += 10;
         }
@@ -9162,8 +9039,6 @@ public class BabyVision extends BaseRobot {
             value6 += 1000000;
         } else if (map6 != null && map6.isDirt()) {
             value6 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc6)) { // We actually assume a king is a wall, it works pretty well
-            value6 += 1000000;
         } else {
             value6 += 10;
         }
@@ -9226,8 +9101,6 @@ public class BabyVision extends BaseRobot {
             value18 += 1000000;
         } else if (map18 != null && map18.isDirt()) {
             value18 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc18)) { // We actually assume a king is a wall, it works pretty well
-            value18 += 1000000;
         } else {
             value18 += 10;
         }
@@ -9290,8 +9163,6 @@ public class BabyVision extends BaseRobot {
             value26 += 1000000;
         } else if (map26 != null && map26.isDirt()) {
             value26 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc26)) { // We actually assume a king is a wall, it works pretty well
-            value26 += 1000000;
         } else {
             value26 += 10;
         }
@@ -9354,8 +9225,6 @@ public class BabyVision extends BaseRobot {
             value54 += 1000000;
         } else if (map54 != null && map54.isDirt()) {
             value54 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc54)) { // We actually assume a king is a wall, it works pretty well
-            value54 += 1000000;
         } else {
             value54 += 10;
         }
@@ -9418,8 +9287,6 @@ public class BabyVision extends BaseRobot {
             value62 += 1000000;
         } else if (map62 != null && map62.isDirt()) {
             value62 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc62)) { // We actually assume a king is a wall, it works pretty well
-            value62 += 1000000;
         } else {
             value62 += 10;
         }
@@ -9482,8 +9349,6 @@ public class BabyVision extends BaseRobot {
             value74 += 1000000;
         } else if (map74 != null && map74.isDirt()) {
             value74 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc74)) { // We actually assume a king is a wall, it works pretty well
-            value74 += 1000000;
         } else {
             value74 += 10;
         }
@@ -9546,8 +9411,6 @@ public class BabyVision extends BaseRobot {
             value78 += 1000000;
         } else if (map78 != null && map78.isDirt()) {
             value78 += 30;
-        } else if (nearestRatKing.isAdjacentTo(loc78)) { // We actually assume a king is a wall, it works pretty well
-            value78 += 1000000;
         } else {
             value78 += 10;
         }
@@ -9555,7 +9418,6 @@ public class BabyVision extends BaseRobot {
         
         
             
-
     }
     
     // Get best direction based on BFS

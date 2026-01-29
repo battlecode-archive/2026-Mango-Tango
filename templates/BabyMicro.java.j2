@@ -169,12 +169,12 @@ public class BabyMicro extends BaseRobot {
             }
             
             // Process allies
-            if(processed.add(msg.getSenderID())) {
+            /*if(processed.add(msg.getSenderID())) {
                 unitLoc = msg.getSource();
                 {% for d in reversed(range(9)) -%}
                 microInfos{{ d }}.updateAlly();
                 {% endfor %}
-            }
+            }*/
             
 
             switch(message & {{ squeakComms[0].prefix_mask }}) {
@@ -428,10 +428,11 @@ public class BabyMicro extends BaseRobot {
         int mostNapperNextHealth = 0;
         int mostNapperHealth = 0;
         int nearNapper = 0;
-        int nearAllied = 0;
-        int alliedInMoveRange = 0;
+        int nearAllied = 1; // We count ourselves as one
+        int alliedInMoveRange = 1;
 
         boolean canAttackRatKing = false;
+        int closestRatKing = 999;
         int closestBabyDist = 999;
         int secondClosestBabyDist = 999;
         Direction closestBabyDir = null; // We need to store second closest so we know which direction to turn after ratnapping/killing
@@ -572,18 +573,6 @@ public class BabyMicro extends BaseRobot {
                             {%- else -%}
                                 {{ "NORTH" if dy > 0 else "SOUTH" }}
                             {%- endif -%}.ordinal();
-                        {% elif dx*dx+dy*dy == 8 %} // If they have this distance, there are two feasible look dirs
-                            dirMask |= 
-                            {%- if dx==2-%}
-                                (1 << Direction.EAST.ordinal())
-                            {%- else -%}
-                                (1 << Direction.WEST.ordinal())
-                            {%- endif -%}
-                            {%- if dy==2-%}
-                                | (1 << Direction.NORTH.ordinal());
-                            {%- else -%}
-                                | (1 << Direction.SOUTH.ordinal());
-                            {%- endif -%}
                         {%- elif dx*dx+dy*dy == 1 -%}
                             // A rat can always flank and ratnap at distance 1
                             // oxo
@@ -669,7 +658,7 @@ public class BabyMicro extends BaseRobot {
             //}
 
             // Ratnaps by no turn dir
-            if (canGetRatNapped > 0) rc.setIndicatorDot(loc, 0, 0, 100);
+            //if (canGetRatNapped > 0) rc.setIndicatorDot(loc, 0, 0, 100);
            /* if (escapeMask == 0) canGetRatNapped++;
 
             // Check for ratnaps by health
@@ -686,6 +675,9 @@ public class BabyMicro extends BaseRobot {
         void updateEnemyKing() throws GameActionException {
             if (!canReach) return;
             int dist = unitLoc.distanceSquaredTo(loc);
+            if (dist < closestRatKing) {
+                closestRatKing = dist;
+            }
             if (dist <= 8) { // 8 gives adjacent squares
                 canAttackRatKing = true;
             }
@@ -728,6 +720,7 @@ public class BabyMicro extends BaseRobot {
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing;
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
+                    if (closestRatKing != M.closestRatKing) return closestRatKing < M.closestRatKing;
                     if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
                     //if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
@@ -764,7 +757,7 @@ public class BabyMicro extends BaseRobot {
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
                     if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
-
+                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     //if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;

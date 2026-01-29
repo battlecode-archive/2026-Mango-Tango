@@ -222,7 +222,8 @@ public class {{ robotName }}Vision extends BaseRobot {
             if (vals[locID] != 0)
                 continue;
 
-            vals[locID] = mi.isWall() ? WALL_BIT : SEEN_BIT;
+            // Assume friendly rat kings to be walls. This kind of works since they are stationary for many turns.
+            vals[locID] = (mi.isWall() || nearestRatKing.isAdjacentTo(loc)) ? WALL_BIT : SEEN_BIT;
         }
     }
     {% endif %}
@@ -256,7 +257,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         {%- endmacro -%}
 
 
-        {% macro computeLoc(key, value, allLocations)%}
+        {% macro computeLoc(key, value, allLocations, nearKing)%}
 
         {# Build validDirs #}
         {%- set validDirs = [] -%}
@@ -280,8 +281,6 @@ public class {{ robotName }}Vision extends BaseRobot {
             {{ value.value_var }} += {{ infty }};
         } else if ({{ value.map_var }} != null && {{ value.map_var }}.isDirt()) {
             {{ value.value_var }} += 30;
-        } else if (nearestRatKing.isAdjacentTo({{value.loc_var}})) { // We actually assume a king is a wall, it works pretty well
-            {{ value.value_var }} += {{ infty }};
         } else {
             {{ value.value_var }} += 10;
         }
@@ -290,17 +289,14 @@ public class {{ robotName }}Vision extends BaseRobot {
         {% endif %}
         {% set _ = value.update({'bfsNext': True}) %}
         {% endmacro %}
-
         
-
         {# Set source at (0, 0) and recursively compute the rest #}
         {%- set _ = visible[(0,0)].update({'bfsNext': True}) -%}
         {%- for key, value in visible.items() %}
             {% if not key == (0, 0)%}
-        {{ computeLoc(key,value, visible) }}
+        {{ computeLoc(key,value, visible, false) }}
             {% endif %}
         {%- endfor %}
-
     }
     
     // Get best direction based on BFS

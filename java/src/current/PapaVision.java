@@ -4774,9 +4774,7 @@ public class PapaVision extends BaseRobot {
         Computes the best direction to any location within range
     */
     public static void computeDists() throws GameActionException {
-
         
-
         
             
             
@@ -8161,7 +8159,6 @@ public class PapaVision extends BaseRobot {
         
         
             
-
     }
     
     // Get best direction based on BFS

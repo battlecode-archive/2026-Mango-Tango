@@ -200,7 +200,7 @@ public class BabyMicro extends BaseRobot {
             }
             
             // Process allies
-            if(processed.add(msg.getSenderID())) {
+            /*if(processed.add(msg.getSenderID())) {
                 unitLoc = msg.getSource();
                 microInfos8.updateAlly();
                 microInfos7.updateAlly();
@@ -212,7 +212,7 @@ public class BabyMicro extends BaseRobot {
                 microInfos1.updateAlly();
                 microInfos0.updateAlly();
                 
-            }
+            }*/
             
 
             switch(message & 7) {
@@ -250,7 +250,7 @@ public class BabyMicro extends BaseRobot {
             }
             
             // Process allies
-            if(processed.add(msg.getSenderID())) {
+            /*if(processed.add(msg.getSenderID())) {
                 unitLoc = msg.getSource();
                 microInfos8.updateAlly();
                 microInfos7.updateAlly();
@@ -262,7 +262,7 @@ public class BabyMicro extends BaseRobot {
                 microInfos1.updateAlly();
                 microInfos0.updateAlly();
                 
-            }
+            }*/
             
 
             switch(message & 7) {
@@ -549,10 +549,11 @@ public class BabyMicro extends BaseRobot {
         int mostNapperNextHealth = 0;
         int mostNapperHealth = 0;
         int nearNapper = 0;
-        int nearAllied = 0;
-        int alliedInMoveRange = 0;
+        int nearAllied = 1; // We count ourselves as one
+        int alliedInMoveRange = 1;
 
         boolean canAttackRatKing = false;
+        int closestRatKing = 999;
         int closestBabyDist = 999;
         int secondClosestBabyDist = 999;
         Direction closestBabyDir = null; // We need to store second closest so we know which direction to turn after ratnapping/killing
@@ -676,14 +677,20 @@ public class BabyMicro extends BaseRobot {
                     
                         case -2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
                     
                         case -1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.WEST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.WEST.ordinal();break;
                     
                         case 0:
 
@@ -700,13 +707,19 @@ public class BabyMicro extends BaseRobot {
                         case 1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.WEST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.WEST.ordinal();break;
                     
                         case 2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
                     
                     }
                     break;
@@ -717,8 +730,7 @@ public class BabyMicro extends BaseRobot {
                         case -2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.SOUTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.SOUTH.ordinal();break;
                     
                         case -1:
 
@@ -816,8 +828,7 @@ public class BabyMicro extends BaseRobot {
                         case 2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.NORTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.NORTH.ordinal();break;
                     
                     }
                     break;
@@ -957,8 +968,7 @@ public class BabyMicro extends BaseRobot {
                         case -2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.SOUTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.SOUTH.ordinal();break;
                     
                         case -1:
 
@@ -1056,8 +1066,7 @@ public class BabyMicro extends BaseRobot {
                         case 2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.NORTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.NORTH.ordinal();break;
                     
                     }
                     break;
@@ -1067,14 +1076,20 @@ public class BabyMicro extends BaseRobot {
                     
                         case -2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
                     
                         case -1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.EAST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.EAST.ordinal();break;
                     
                         case 0:
 
@@ -1091,13 +1106,19 @@ public class BabyMicro extends BaseRobot {
                         case 1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.EAST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.EAST.ordinal();break;
                     
                         case 2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            
+                            if(unit.getCarryingRobot() != null) babiesInAttackRange+=2;
+                            break;
                     
                     }
                     break;
@@ -1180,14 +1201,18 @@ public class BabyMicro extends BaseRobot {
                     
                         case -2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
                     
                         case -1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.WEST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.WEST.ordinal();break;
                     
                         case 0:
 
@@ -1202,13 +1227,17 @@ public class BabyMicro extends BaseRobot {
                         case 1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.WEST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.WEST.ordinal();break;
                     
                         case 2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.WEST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
                     
                     }
                     break;
@@ -1219,8 +1248,7 @@ public class BabyMicro extends BaseRobot {
                         case -2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.SOUTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.SOUTH.ordinal();break;
                     
                         case -1:
 
@@ -1317,8 +1345,7 @@ public class BabyMicro extends BaseRobot {
                         case 2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.NORTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.NORTH.ordinal();break;
                     
                     }
                     break;
@@ -1452,8 +1479,7 @@ public class BabyMicro extends BaseRobot {
                         case -2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.SOUTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.SOUTH.ordinal();break;
                     
                         case -1:
 
@@ -1550,8 +1576,7 @@ public class BabyMicro extends BaseRobot {
                         case 2:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.NORTH.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.NORTH.ordinal();break;
                     
                     }
                     break;
@@ -1561,14 +1586,18 @@ public class BabyMicro extends BaseRobot {
                     
                         case -2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.SOUTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
                     
                         case -1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.EAST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.EAST.ordinal();break;
                     
                         case 0:
 
@@ -1583,13 +1612,17 @@ public class BabyMicro extends BaseRobot {
                         case 1:
 
                          // If they have this distance, there are two feasible look dirs
-                            dirMask |= 1 << Direction.EAST.ordinal();
-                        break;
+                            dirMask |= 1 << Direction.EAST.ordinal();break;
                     
                         case 2:
 
-                         // If they have this distance, there are two feasible look dirs
-                            dirMask |=(1 << Direction.EAST.ordinal())| (1 << Direction.NORTH.ordinal());break;
+                        if (rc.getCarrying() != null) {
+                                throwAt = loc.directionTo(unitLoc);
+                                gettingNappedByHealth = false; // TODO: Need to calculate if collateral damage is enough. Might not be worth it though since we do a lot of damage to both units
+                                actionUsed = true; // TODO: actionUsed does not actually solve the problem for ratnap
+                            }
+                            // If enemy is carrying a robot then they can attack with a throw doing a lot of damage (add two)
+                            break;
                     
                     }
                     break;
@@ -1624,7 +1657,7 @@ public class BabyMicro extends BaseRobot {
             //}
 
             // Ratnaps by no turn dir
-            if (canGetRatNapped > 0) rc.setIndicatorDot(loc, 0, 0, 100);
+            //if (canGetRatNapped > 0) rc.setIndicatorDot(loc, 0, 0, 100);
            /* if (escapeMask == 0) canGetRatNapped++;
 
             // Check for ratnaps by health
@@ -1641,6 +1674,9 @@ public class BabyMicro extends BaseRobot {
         void updateEnemyKing() throws GameActionException {
             if (!canReach) return;
             int dist = unitLoc.distanceSquaredTo(loc);
+            if (dist < closestRatKing) {
+                closestRatKing = dist;
+            }
             if (dist <= 8) { // 8 gives adjacent squares
                 canAttackRatKing = true;
             }
@@ -1748,6 +1784,7 @@ public class BabyMicro extends BaseRobot {
                     if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing;
                     if (canGetRatNapped != M.canGetRatNapped) return canGetRatNapped < M.canGetRatNapped;
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
+                    if (closestRatKing != M.closestRatKing) return closestRatKing < M.closestRatKing;
                     if (!shouldStrafe && (needStrafe != M.needStrafe)) return M.needStrafe;
                     if (babiesInAttackRange - canAttack != M.babiesInAttackRange - M.canAttack) return babiesInAttackRange - canAttack < M.babiesInAttackRange - M.canAttack;
                     //if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
@@ -1784,7 +1821,7 @@ public class BabyMicro extends BaseRobot {
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
                     if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
                     if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
-
+                    if (babiesInAttackRange - nearAllied != M.babiesInAttackRange - M.nearAllied) return babiesInAttackRange - nearAllied < M.babiesInAttackRange - M.nearAllied;
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     //if (safetyIndex != M.safetyIndex) return safetyIndex > M.safetyIndex;
                     if (inBabiesVision != M.inBabiesVision) return inBabiesVision < M.inBabiesVision;
