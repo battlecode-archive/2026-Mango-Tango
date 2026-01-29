@@ -11,7 +11,7 @@ public class Explore extends BaseRobot {
     }
 
     public static MapLocation getExploreTarget() {
-        if(movingOutOfMap(exploreDir)) checkDirection();
+        if(movingOutOfMap(exploreDir)) resetDirection();
 
         return exploreTarget;
     }
