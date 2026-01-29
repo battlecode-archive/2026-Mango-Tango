@@ -47,12 +47,6 @@ class DebugExtension(Extension):
 
 # Comms Schema, for 64 shorts we have 64*16=1024 bits to fill.
 SCHEMA = {
-    'wall': {
-        'slots': 8, # Upload at most 8 walls each turn
-        'bits': {
-            'loc': 12, # 6-bits x, 6-bits y
-        }
-    },
     'ratking': {
         'slots': 5,
         'bits': {
@@ -72,12 +66,7 @@ SCHEMA = {
         'slots': 2,
         'bits': {
             'loc': 12,
-        }
-    },
-    'symmetry': {
-        'slots': 1,
-        'bits': {
-            'sym': 3, # ver, hor, rot
+            'round': 11,
         }
     },
 }

@@ -925,10 +925,8 @@ public class BabyVision extends BaseRobot {
     
     // Function is too large unless we split it up
     private static void updateGlobalVisionN() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -939,8 +937,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
@@ -951,32 +948,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
         
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
         
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
         
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
@@ -987,8 +980,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
@@ -999,24 +991,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
         
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
         
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
@@ -1027,32 +1016,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
         
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
         
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
         
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
@@ -1063,8 +1048,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
@@ -1075,56 +1059,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
         
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
         
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
         
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
         
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
         
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
         
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
@@ -1135,8 +1112,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
@@ -1147,24 +1123,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
         
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
         
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
@@ -1175,32 +1148,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
         
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
         
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
         
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
@@ -1211,8 +1180,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
@@ -1223,56 +1191,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
         
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
         
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
         
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
         
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
         
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
         
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
@@ -1283,8 +1244,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
@@ -1295,56 +1255,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
         
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
         
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
         
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
         
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
         
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
         
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
@@ -1355,32 +1308,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
         
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
         
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
         
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
@@ -1391,8 +1340,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
@@ -1403,56 +1351,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
         
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
         
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
         
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
         
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
         
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
         
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
@@ -1463,8 +1404,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
@@ -1475,24 +1415,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
         
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
         
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
@@ -1503,8 +1440,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
@@ -1515,698 +1451,52 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
         
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
         
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
         
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
         
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
         
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
         
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        if (rc.onTheMap(loc31)) {
-            map31 = rc.senseMapInfo(loc31);
-        } else {
-            map31 = null;
-        }
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        if (rc.onTheMap(loc30)) {
-            map30 = rc.senseMapInfo(loc30);
-        } else {
-            map30 = null;
-        }
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        if (rc.onTheMap(loc32)) {
-            map32 = rc.senseMapInfo(loc32);
-        } else {
-            map32 = null;
-        }
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        if (rc.onTheMap(loc22)) {
-            map22 = rc.senseMapInfo(loc22);
-        } else {
-            map22 = null;
-        }
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        if (rc.onTheMap(loc21)) {
-            map21 = rc.senseMapInfo(loc21);
-        } else {
-            map21 = null;
-        }
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        if (rc.onTheMap(loc23)) {
-            map23 = rc.senseMapInfo(loc23);
-        } else {
-            map23 = null;
-        }
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        if (rc.onTheMap(loc20)) {
-            map20 = rc.senseMapInfo(loc20);
-        } else {
-            map20 = null;
-        }
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        if (rc.onTheMap(loc24)) {
-            map24 = rc.senseMapInfo(loc24);
-        } else {
-            map24 = null;
-        }
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        if (rc.onTheMap(loc13)) {
-            map13 = rc.senseMapInfo(loc13);
-        } else {
-            map13 = null;
-        }
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        if (rc.onTheMap(loc12)) {
-            map12 = rc.senseMapInfo(loc12);
-        } else {
-            map12 = null;
-        }
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        if (rc.onTheMap(loc14)) {
-            map14 = rc.senseMapInfo(loc14);
-        } else {
-            map14 = null;
-        }
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        if (rc.onTheMap(loc11)) {
-            map11 = rc.senseMapInfo(loc11);
-        } else {
-            map11 = null;
-        }
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        if (rc.onTheMap(loc15)) {
-            map15 = rc.senseMapInfo(loc15);
-        } else {
-            map15 = null;
-        }
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        if (rc.onTheMap(loc4)) {
-            map4 = rc.senseMapInfo(loc4);
-        } else {
-            map4 = null;
-        }
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        if (rc.onTheMap(loc3)) {
-            map3 = rc.senseMapInfo(loc3);
-        } else {
-            map3 = null;
-        }
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        if (rc.onTheMap(loc5)) {
-            map5 = rc.senseMapInfo(loc5);
-        } else {
-            map5 = null;
-        }
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        if (rc.onTheMap(loc10)) {
-            map10 = rc.senseMapInfo(loc10);
-        } else {
-            map10 = null;
-        }
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        if (rc.onTheMap(loc16)) {
-            map16 = rc.senseMapInfo(loc16);
-        } else {
-            map16 = null;
-        }
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        if (rc.onTheMap(loc2)) {
-            map2 = rc.senseMapInfo(loc2);
-        } else {
-            map2 = null;
-        }
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        if (rc.onTheMap(loc6)) {
-            map6 = rc.senseMapInfo(loc6);
-        } else {
-            map6 = null;
-        }
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        
-        
-        }
     }
     
     private static void updateGlobalVisionNE() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -2217,8 +1507,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
@@ -2229,16 +1518,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
         
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
@@ -2249,24 +1536,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
         
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
         
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
@@ -2277,24 +1561,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
         
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
         
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
@@ -2305,16 +1586,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
         
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
@@ -2325,24 +1604,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
         
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
         
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
@@ -2353,16 +1629,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
         
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
@@ -2373,48 +1647,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
         
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
         
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
         
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
         
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
         
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
@@ -2425,24 +1693,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
         
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
         
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
@@ -2453,16 +1718,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
         
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
@@ -2473,24 +1736,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
         
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
         
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
@@ -2501,16 +1761,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
         
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
@@ -2521,48 +1779,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
         
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
         
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
         
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
         
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
         
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
@@ -2573,16 +1825,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
         
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
@@ -2593,40 +1843,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
         
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
         
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
         
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
         
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
@@ -2637,16 +1882,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
         
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
@@ -2657,24 +1900,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
         
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
         
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
@@ -2685,16 +1925,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
         
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
@@ -2705,48 +1943,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
         
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
         
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
         
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
         
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
         
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
@@ -2757,32 +1989,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
         
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
         
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
         
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
@@ -2793,16 +2021,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
         
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
@@ -2813,686 +2039,38 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
         
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
         
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
         
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
         
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        if (rc.onTheMap(loc31)) {
-            map31 = rc.senseMapInfo(loc31);
-        } else {
-            map31 = null;
-        }
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        if (rc.onTheMap(loc41)) {
-            map41 = rc.senseMapInfo(loc41);
-        } else {
-            map41 = null;
-        }
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        if (rc.onTheMap(loc32)) {
-            map32 = rc.senseMapInfo(loc32);
-        } else {
-            map32 = null;
-        }
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        if (rc.onTheMap(loc22)) {
-            map22 = rc.senseMapInfo(loc22);
-        } else {
-            map22 = null;
-        }
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        if (rc.onTheMap(loc42)) {
-            map42 = rc.senseMapInfo(loc42);
-        } else {
-            map42 = null;
-        }
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        if (rc.onTheMap(loc23)) {
-            map23 = rc.senseMapInfo(loc23);
-        } else {
-            map23 = null;
-        }
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        if (rc.onTheMap(loc33)) {
-            map33 = rc.senseMapInfo(loc33);
-        } else {
-            map33 = null;
-        }
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        if (rc.onTheMap(loc24)) {
-            map24 = rc.senseMapInfo(loc24);
-        } else {
-            map24 = null;
-        }
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        if (rc.onTheMap(loc13)) {
-            map13 = rc.senseMapInfo(loc13);
-        } else {
-            map13 = null;
-        }
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        if (rc.onTheMap(loc43)) {
-            map43 = rc.senseMapInfo(loc43);
-        } else {
-            map43 = null;
-        }
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        if (rc.onTheMap(loc14)) {
-            map14 = rc.senseMapInfo(loc14);
-        } else {
-            map14 = null;
-        }
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        if (rc.onTheMap(loc34)) {
-            map34 = rc.senseMapInfo(loc34);
-        } else {
-            map34 = null;
-        }
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        if (rc.onTheMap(loc15)) {
-            map15 = rc.senseMapInfo(loc15);
-        } else {
-            map15 = null;
-        }
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        if (rc.onTheMap(loc25)) {
-            map25 = rc.senseMapInfo(loc25);
-        } else {
-            map25 = null;
-        }
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        if (rc.onTheMap(loc4)) {
-            map4 = rc.senseMapInfo(loc4);
-        } else {
-            map4 = null;
-        }
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        if (rc.onTheMap(loc44)) {
-            map44 = rc.senseMapInfo(loc44);
-        } else {
-            map44 = null;
-        }
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        if (rc.onTheMap(loc5)) {
-            map5 = rc.senseMapInfo(loc5);
-        } else {
-            map5 = null;
-        }
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        if (rc.onTheMap(loc35)) {
-            map35 = rc.senseMapInfo(loc35);
-        } else {
-            map35 = null;
-        }
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        if (rc.onTheMap(loc16)) {
-            map16 = rc.senseMapInfo(loc16);
-        } else {
-            map16 = null;
-        }
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        if (rc.onTheMap(loc6)) {
-            map6 = rc.senseMapInfo(loc6);
-        } else {
-            map6 = null;
-        }
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        if (rc.onTheMap(loc26)) {
-            map26 = rc.senseMapInfo(loc26);
-        } else {
-            map26 = null;
-        }
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        
-        
-        }
     }
     
     private static void updateGlobalVisionE() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -3503,24 +2081,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
         
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
         
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
@@ -3531,24 +2106,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
         
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
         
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
@@ -3559,16 +2131,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
         
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
@@ -3579,24 +2149,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
         
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
         
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
@@ -3607,40 +2174,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
         
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
         
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
         
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
         
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
@@ -3651,16 +2213,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
         
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
@@ -3671,32 +2231,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
         
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
         
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
         
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
@@ -3707,16 +2263,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
         
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
@@ -3727,24 +2281,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
         
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
         
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
@@ -3755,40 +2306,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
         
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
         
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
         
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
         
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
@@ -3799,16 +2345,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
         
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
@@ -3819,48 +2363,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
         
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
         
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
         
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
         
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
         
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
@@ -3871,16 +2409,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
         
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
@@ -3891,40 +2427,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
         
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
         
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
         
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
         
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
@@ -3935,40 +2466,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
         
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
         
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
         
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
         
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
@@ -3979,16 +2505,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
         
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
@@ -3999,32 +2523,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
         
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
         
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
         
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
@@ -4035,16 +2555,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
         
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
@@ -4055,32 +2573,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
         
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
         
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
         
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
@@ -4091,16 +2605,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
         
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
@@ -4111,666 +2623,24 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
         
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
         
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        if (rc.onTheMap(loc41)) {
-            map41 = rc.senseMapInfo(loc41);
-        } else {
-            map41 = null;
-        }
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        if (rc.onTheMap(loc32)) {
-            map32 = rc.senseMapInfo(loc32);
-        } else {
-            map32 = null;
-        }
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        if (rc.onTheMap(loc50)) {
-            map50 = rc.senseMapInfo(loc50);
-        } else {
-            map50 = null;
-        }
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        if (rc.onTheMap(loc42)) {
-            map42 = rc.senseMapInfo(loc42);
-        } else {
-            map42 = null;
-        }
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        if (rc.onTheMap(loc33)) {
-            map33 = rc.senseMapInfo(loc33);
-        } else {
-            map33 = null;
-        }
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        if (rc.onTheMap(loc51)) {
-            map51 = rc.senseMapInfo(loc51);
-        } else {
-            map51 = null;
-        }
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        if (rc.onTheMap(loc24)) {
-            map24 = rc.senseMapInfo(loc24);
-        } else {
-            map24 = null;
-        }
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        if (rc.onTheMap(loc60)) {
-            map60 = rc.senseMapInfo(loc60);
-        } else {
-            map60 = null;
-        }
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        if (rc.onTheMap(loc43)) {
-            map43 = rc.senseMapInfo(loc43);
-        } else {
-            map43 = null;
-        }
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        if (rc.onTheMap(loc34)) {
-            map34 = rc.senseMapInfo(loc34);
-        } else {
-            map34 = null;
-        }
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        if (rc.onTheMap(loc52)) {
-            map52 = rc.senseMapInfo(loc52);
-        } else {
-            map52 = null;
-        }
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        if (rc.onTheMap(loc25)) {
-            map25 = rc.senseMapInfo(loc25);
-        } else {
-            map25 = null;
-        }
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        if (rc.onTheMap(loc61)) {
-            map61 = rc.senseMapInfo(loc61);
-        } else {
-            map61 = null;
-        }
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        if (rc.onTheMap(loc44)) {
-            map44 = rc.senseMapInfo(loc44);
-        } else {
-            map44 = null;
-        }
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        if (rc.onTheMap(loc35)) {
-            map35 = rc.senseMapInfo(loc35);
-        } else {
-            map35 = null;
-        }
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        if (rc.onTheMap(loc53)) {
-            map53 = rc.senseMapInfo(loc53);
-        } else {
-            map53 = null;
-        }
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        if (rc.onTheMap(loc16)) {
-            map16 = rc.senseMapInfo(loc16);
-        } else {
-            map16 = null;
-        }
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        if (rc.onTheMap(loc70)) {
-            map70 = rc.senseMapInfo(loc70);
-        } else {
-            map70 = null;
-        }
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        if (rc.onTheMap(loc26)) {
-            map26 = rc.senseMapInfo(loc26);
-        } else {
-            map26 = null;
-        }
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        if (rc.onTheMap(loc62)) {
-            map62 = rc.senseMapInfo(loc62);
-        } else {
-            map62 = null;
-        }
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        
-        
-        }
     }
     
     private static void updateGlobalVisionSE() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -4781,24 +2651,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
         
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
         
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
@@ -4809,8 +2676,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
@@ -4821,32 +2687,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
         
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
         
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
         
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
@@ -4857,24 +2719,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
         
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
         
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
@@ -4885,8 +2744,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
@@ -4897,48 +2755,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
         
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
         
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
         
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
         
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
         
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
@@ -4949,16 +2801,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
         
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
@@ -4969,32 +2819,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
         
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
         
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
         
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
@@ -5005,24 +2851,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
         
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
         
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
@@ -5033,8 +2876,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
@@ -5045,48 +2887,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
         
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
         
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
         
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
         
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
         
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
@@ -5097,16 +2933,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
         
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
@@ -5117,48 +2951,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
         
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
         
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
         
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
         
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
         
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
@@ -5169,16 +2997,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
         
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
@@ -5189,24 +3015,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
         
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
         
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
@@ -5217,8 +3040,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
@@ -5229,48 +3051,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
         
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
         
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
         
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
         
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
         
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
@@ -5281,16 +3097,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
         
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
@@ -5301,32 +3115,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
         
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
         
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
         
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
@@ -5337,48 +3147,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
         
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
         
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
         
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
         
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
         
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
@@ -5389,16 +3193,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
         
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
@@ -5408,655 +3210,11 @@ public class BabyVision extends BaseRobot {
             map78 = null;
         }
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        if (rc.onTheMap(loc41)) {
-            map41 = rc.senseMapInfo(loc41);
-        } else {
-            map41 = null;
-        }
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        if (rc.onTheMap(loc49)) {
-            map49 = rc.senseMapInfo(loc49);
-        } else {
-            map49 = null;
-        }
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        if (rc.onTheMap(loc50)) {
-            map50 = rc.senseMapInfo(loc50);
-        } else {
-            map50 = null;
-        }
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        if (rc.onTheMap(loc42)) {
-            map42 = rc.senseMapInfo(loc42);
-        } else {
-            map42 = null;
-        }
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        if (rc.onTheMap(loc58)) {
-            map58 = rc.senseMapInfo(loc58);
-        } else {
-            map58 = null;
-        }
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        if (rc.onTheMap(loc51)) {
-            map51 = rc.senseMapInfo(loc51);
-        } else {
-            map51 = null;
-        }
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        if (rc.onTheMap(loc59)) {
-            map59 = rc.senseMapInfo(loc59);
-        } else {
-            map59 = null;
-        }
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        if (rc.onTheMap(loc60)) {
-            map60 = rc.senseMapInfo(loc60);
-        } else {
-            map60 = null;
-        }
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        if (rc.onTheMap(loc43)) {
-            map43 = rc.senseMapInfo(loc43);
-        } else {
-            map43 = null;
-        }
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        if (rc.onTheMap(loc67)) {
-            map67 = rc.senseMapInfo(loc67);
-        } else {
-            map67 = null;
-        }
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        if (rc.onTheMap(loc52)) {
-            map52 = rc.senseMapInfo(loc52);
-        } else {
-            map52 = null;
-        }
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        if (rc.onTheMap(loc68)) {
-            map68 = rc.senseMapInfo(loc68);
-        } else {
-            map68 = null;
-        }
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        if (rc.onTheMap(loc61)) {
-            map61 = rc.senseMapInfo(loc61);
-        } else {
-            map61 = null;
-        }
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        if (rc.onTheMap(loc69)) {
-            map69 = rc.senseMapInfo(loc69);
-        } else {
-            map69 = null;
-        }
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        if (rc.onTheMap(loc44)) {
-            map44 = rc.senseMapInfo(loc44);
-        } else {
-            map44 = null;
-        }
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        if (rc.onTheMap(loc76)) {
-            map76 = rc.senseMapInfo(loc76);
-        } else {
-            map76 = null;
-        }
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        if (rc.onTheMap(loc53)) {
-            map53 = rc.senseMapInfo(loc53);
-        } else {
-            map53 = null;
-        }
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        if (rc.onTheMap(loc77)) {
-            map77 = rc.senseMapInfo(loc77);
-        } else {
-            map77 = null;
-        }
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        if (rc.onTheMap(loc70)) {
-            map70 = rc.senseMapInfo(loc70);
-        } else {
-            map70 = null;
-        }
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        if (rc.onTheMap(loc62)) {
-            map62 = rc.senseMapInfo(loc62);
-        } else {
-            map62 = null;
-        }
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        if (rc.onTheMap(loc78)) {
-            map78 = rc.senseMapInfo(loc78);
-        } else {
-            map78 = null;
-        }
-        
-        }
     }
     
     private static void updateGlobalVisionS() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -6067,32 +3225,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
         
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
         
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
         
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
@@ -6103,24 +3257,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
         
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
         
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
@@ -6131,8 +3282,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
@@ -6143,32 +3293,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
         
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
         
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
         
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
@@ -6179,56 +3325,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
         
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
         
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
         
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
         
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
         
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
         
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
@@ -6239,8 +3378,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
@@ -6251,24 +3389,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
         
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
         
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
@@ -6279,8 +3414,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
@@ -6291,32 +3425,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
         
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
         
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
         
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
@@ -6327,56 +3457,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
         
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
         
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
         
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
         
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
         
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
         
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
@@ -6387,8 +3510,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
@@ -6399,56 +3521,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
         
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
         
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
         
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
         
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
         
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
         
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
@@ -6459,8 +3574,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
@@ -6471,32 +3585,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
         
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
         
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
         
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
@@ -6507,56 +3617,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
         
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
         
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
         
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
         
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
         
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
         
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
@@ -6567,8 +3670,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
@@ -6579,24 +3681,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
         
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
         
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
@@ -6607,8 +3706,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
@@ -6619,56 +3717,49 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
         
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
         
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
         
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
         
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
         
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
         
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
@@ -6679,8 +3770,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
@@ -6690,651 +3780,11 @@ public class BabyVision extends BaseRobot {
             map78 = null;
         }
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        if (rc.onTheMap(loc49)) {
-            map49 = rc.senseMapInfo(loc49);
-        } else {
-            map49 = null;
-        }
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        if (rc.onTheMap(loc48)) {
-            map48 = rc.senseMapInfo(loc48);
-        } else {
-            map48 = null;
-        }
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        if (rc.onTheMap(loc50)) {
-            map50 = rc.senseMapInfo(loc50);
-        } else {
-            map50 = null;
-        }
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        if (rc.onTheMap(loc58)) {
-            map58 = rc.senseMapInfo(loc58);
-        } else {
-            map58 = null;
-        }
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        if (rc.onTheMap(loc57)) {
-            map57 = rc.senseMapInfo(loc57);
-        } else {
-            map57 = null;
-        }
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        if (rc.onTheMap(loc59)) {
-            map59 = rc.senseMapInfo(loc59);
-        } else {
-            map59 = null;
-        }
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        if (rc.onTheMap(loc56)) {
-            map56 = rc.senseMapInfo(loc56);
-        } else {
-            map56 = null;
-        }
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        if (rc.onTheMap(loc60)) {
-            map60 = rc.senseMapInfo(loc60);
-        } else {
-            map60 = null;
-        }
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        if (rc.onTheMap(loc67)) {
-            map67 = rc.senseMapInfo(loc67);
-        } else {
-            map67 = null;
-        }
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        if (rc.onTheMap(loc66)) {
-            map66 = rc.senseMapInfo(loc66);
-        } else {
-            map66 = null;
-        }
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        if (rc.onTheMap(loc68)) {
-            map68 = rc.senseMapInfo(loc68);
-        } else {
-            map68 = null;
-        }
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        if (rc.onTheMap(loc65)) {
-            map65 = rc.senseMapInfo(loc65);
-        } else {
-            map65 = null;
-        }
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        if (rc.onTheMap(loc69)) {
-            map69 = rc.senseMapInfo(loc69);
-        } else {
-            map69 = null;
-        }
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        if (rc.onTheMap(loc76)) {
-            map76 = rc.senseMapInfo(loc76);
-        } else {
-            map76 = null;
-        }
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        if (rc.onTheMap(loc75)) {
-            map75 = rc.senseMapInfo(loc75);
-        } else {
-            map75 = null;
-        }
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        if (rc.onTheMap(loc77)) {
-            map77 = rc.senseMapInfo(loc77);
-        } else {
-            map77 = null;
-        }
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        if (rc.onTheMap(loc64)) {
-            map64 = rc.senseMapInfo(loc64);
-        } else {
-            map64 = null;
-        }
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        if (rc.onTheMap(loc70)) {
-            map70 = rc.senseMapInfo(loc70);
-        } else {
-            map70 = null;
-        }
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        if (rc.onTheMap(loc74)) {
-            map74 = rc.senseMapInfo(loc74);
-        } else {
-            map74 = null;
-        }
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        if (rc.onTheMap(loc78)) {
-            map78 = rc.senseMapInfo(loc78);
-        } else {
-            map78 = null;
-        }
-        
-        }
     }
     
     private static void updateGlobalVisionSW() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -7345,16 +3795,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
         
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
@@ -7365,16 +3813,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
         
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
@@ -7385,24 +3831,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
         
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
         
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
@@ -7413,24 +3856,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
         
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
         
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
@@ -7441,16 +3881,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
         
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
@@ -7461,40 +3899,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
         
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
         
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
         
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
         
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
@@ -7505,16 +3938,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
         
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
@@ -7525,32 +3956,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
         
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
         
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
         
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
@@ -7561,24 +3988,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
         
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
         
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
@@ -7589,16 +4013,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
         
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
@@ -7609,40 +4031,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
         
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
         
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
         
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
         
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
@@ -7653,16 +4070,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
         
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
@@ -7673,48 +4088,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
         
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
         
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
         
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
         
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
         
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
@@ -7725,16 +4134,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
         
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
@@ -7745,24 +4152,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
         
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
         
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
@@ -7773,16 +4177,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
         
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
@@ -7793,40 +4195,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
         
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
         
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
         
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
         
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
@@ -7837,16 +4234,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
         
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
@@ -7857,32 +4252,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
         
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
         
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
         
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
@@ -7893,48 +4284,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
         
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
         
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
         
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
         
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
         
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
@@ -7945,16 +4330,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
         
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
@@ -7965,662 +4348,17 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
         
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        if (rc.onTheMap(loc39)) {
-            map39 = rc.senseMapInfo(loc39);
-        } else {
-            map39 = null;
-        }
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        if (rc.onTheMap(loc49)) {
-            map49 = rc.senseMapInfo(loc49);
-        } else {
-            map49 = null;
-        }
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        if (rc.onTheMap(loc48)) {
-            map48 = rc.senseMapInfo(loc48);
-        } else {
-            map48 = null;
-        }
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        if (rc.onTheMap(loc38)) {
-            map38 = rc.senseMapInfo(loc38);
-        } else {
-            map38 = null;
-        }
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        if (rc.onTheMap(loc58)) {
-            map58 = rc.senseMapInfo(loc58);
-        } else {
-            map58 = null;
-        }
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        if (rc.onTheMap(loc47)) {
-            map47 = rc.senseMapInfo(loc47);
-        } else {
-            map47 = null;
-        }
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        if (rc.onTheMap(loc57)) {
-            map57 = rc.senseMapInfo(loc57);
-        } else {
-            map57 = null;
-        }
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        if (rc.onTheMap(loc56)) {
-            map56 = rc.senseMapInfo(loc56);
-        } else {
-            map56 = null;
-        }
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        if (rc.onTheMap(loc37)) {
-            map37 = rc.senseMapInfo(loc37);
-        } else {
-            map37 = null;
-        }
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        if (rc.onTheMap(loc67)) {
-            map67 = rc.senseMapInfo(loc67);
-        } else {
-            map67 = null;
-        }
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        if (rc.onTheMap(loc46)) {
-            map46 = rc.senseMapInfo(loc46);
-        } else {
-            map46 = null;
-        }
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        if (rc.onTheMap(loc66)) {
-            map66 = rc.senseMapInfo(loc66);
-        } else {
-            map66 = null;
-        }
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        if (rc.onTheMap(loc55)) {
-            map55 = rc.senseMapInfo(loc55);
-        } else {
-            map55 = null;
-        }
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        if (rc.onTheMap(loc65)) {
-            map65 = rc.senseMapInfo(loc65);
-        } else {
-            map65 = null;
-        }
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        if (rc.onTheMap(loc36)) {
-            map36 = rc.senseMapInfo(loc36);
-        } else {
-            map36 = null;
-        }
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        if (rc.onTheMap(loc76)) {
-            map76 = rc.senseMapInfo(loc76);
-        } else {
-            map76 = null;
-        }
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        if (rc.onTheMap(loc45)) {
-            map45 = rc.senseMapInfo(loc45);
-        } else {
-            map45 = null;
-        }
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        if (rc.onTheMap(loc75)) {
-            map75 = rc.senseMapInfo(loc75);
-        } else {
-            map75 = null;
-        }
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        if (rc.onTheMap(loc64)) {
-            map64 = rc.senseMapInfo(loc64);
-        } else {
-            map64 = null;
-        }
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        if (rc.onTheMap(loc54)) {
-            map54 = rc.senseMapInfo(loc54);
-        } else {
-            map54 = null;
-        }
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        if (rc.onTheMap(loc74)) {
-            map74 = rc.senseMapInfo(loc74);
-        } else {
-            map74 = null;
-        }
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        
-        
-        }
     }
     
     private static void updateGlobalVisionW() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -8631,16 +4369,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
         
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
@@ -8651,24 +4387,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
         
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
         
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
@@ -8679,16 +4412,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
         
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
@@ -8699,24 +4430,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
         
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
         
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
@@ -8727,40 +4455,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
         
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
         
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
         
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
         
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
@@ -8771,16 +4494,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
         
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
@@ -8791,32 +4512,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
         
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
         
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
         
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
@@ -8827,16 +4544,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
         
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
@@ -8847,24 +4562,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
         
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
         
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
@@ -8875,40 +4587,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
         
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
         
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
         
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
         
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
@@ -8919,16 +4626,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
         
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
@@ -8939,48 +4644,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
         
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
         
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
         
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
         
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
         
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
@@ -8991,16 +4690,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
         
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
@@ -9011,40 +4708,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
         
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
         
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
         
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
         
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
@@ -9055,40 +4747,35 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
         
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
         
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
         
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
         
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
@@ -9099,16 +4786,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
         
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
@@ -9119,32 +4804,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
         
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
         
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
         
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
@@ -9155,16 +4836,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
         
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
@@ -9175,32 +4854,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
         
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
         
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
         
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
@@ -9211,16 +4886,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
         
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
@@ -9231,674 +4904,31 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
         
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
         
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
         
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        if (rc.onTheMap(loc39)) {
-            map39 = rc.senseMapInfo(loc39);
-        } else {
-            map39 = null;
-        }
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        if (rc.onTheMap(loc30)) {
-            map30 = rc.senseMapInfo(loc30);
-        } else {
-            map30 = null;
-        }
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        if (rc.onTheMap(loc48)) {
-            map48 = rc.senseMapInfo(loc48);
-        } else {
-            map48 = null;
-        }
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        if (rc.onTheMap(loc38)) {
-            map38 = rc.senseMapInfo(loc38);
-        } else {
-            map38 = null;
-        }
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        if (rc.onTheMap(loc29)) {
-            map29 = rc.senseMapInfo(loc29);
-        } else {
-            map29 = null;
-        }
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        if (rc.onTheMap(loc47)) {
-            map47 = rc.senseMapInfo(loc47);
-        } else {
-            map47 = null;
-        }
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        if (rc.onTheMap(loc20)) {
-            map20 = rc.senseMapInfo(loc20);
-        } else {
-            map20 = null;
-        }
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        if (rc.onTheMap(loc56)) {
-            map56 = rc.senseMapInfo(loc56);
-        } else {
-            map56 = null;
-        }
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        if (rc.onTheMap(loc37)) {
-            map37 = rc.senseMapInfo(loc37);
-        } else {
-            map37 = null;
-        }
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        if (rc.onTheMap(loc28)) {
-            map28 = rc.senseMapInfo(loc28);
-        } else {
-            map28 = null;
-        }
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        if (rc.onTheMap(loc46)) {
-            map46 = rc.senseMapInfo(loc46);
-        } else {
-            map46 = null;
-        }
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        if (rc.onTheMap(loc19)) {
-            map19 = rc.senseMapInfo(loc19);
-        } else {
-            map19 = null;
-        }
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        if (rc.onTheMap(loc55)) {
-            map55 = rc.senseMapInfo(loc55);
-        } else {
-            map55 = null;
-        }
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        if (rc.onTheMap(loc36)) {
-            map36 = rc.senseMapInfo(loc36);
-        } else {
-            map36 = null;
-        }
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        if (rc.onTheMap(loc27)) {
-            map27 = rc.senseMapInfo(loc27);
-        } else {
-            map27 = null;
-        }
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        if (rc.onTheMap(loc45)) {
-            map45 = rc.senseMapInfo(loc45);
-        } else {
-            map45 = null;
-        }
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        if (rc.onTheMap(loc10)) {
-            map10 = rc.senseMapInfo(loc10);
-        } else {
-            map10 = null;
-        }
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        if (rc.onTheMap(loc64)) {
-            map64 = rc.senseMapInfo(loc64);
-        } else {
-            map64 = null;
-        }
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        if (rc.onTheMap(loc18)) {
-            map18 = rc.senseMapInfo(loc18);
-        } else {
-            map18 = null;
-        }
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        if (rc.onTheMap(loc54)) {
-            map54 = rc.senseMapInfo(loc54);
-        } else {
-            map54 = null;
-        }
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        
-        
-        }
     }
     
     private static void updateGlobalVisionNW() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc40.translate(0, 0);
 
 
@@ -9909,8 +4939,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc40.translate(0, 1);
 
 
@@ -9921,8 +4950,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc40.translate(-1, 0);
 
 
@@ -9933,24 +4961,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc40.translate(1, 0);
 
 
         
         
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc40.translate(0, -1);
 
 
         
         
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc40.translate(-1, 1);
 
 
@@ -9961,32 +4986,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value32 = 0;
-        //dir32 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc32 = loc40.translate(1, 1);
 
 
         
         
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc40.translate(-1, -1);
 
 
         
         
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc40.translate(1, -1);
 
 
         
         
             
-        //value22 = 0;
-        //dir22 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc22 = loc40.translate(0, 2);
 
 
@@ -9997,8 +5018,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc40.translate(-2, 0);
 
 
@@ -10009,24 +5029,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc40.translate(2, 0);
 
 
         
         
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc40.translate(0, -2);
 
 
         
         
             
-        //value21 = 0;
-        //dir21 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc21 = loc40.translate(-1, 2);
 
 
@@ -10037,16 +5054,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc40.translate(1, 2);
 
 
         
         
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc40.translate(-2, 1);
 
 
@@ -10057,48 +5072,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value33 = 0;
-        //dir33 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc33 = loc40.translate(2, 1);
 
 
         
         
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc40.translate(-2, -1);
 
 
         
         
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc40.translate(2, -1);
 
 
         
         
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc40.translate(-1, -2);
 
 
         
         
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc40.translate(1, -2);
 
 
         
         
             
-        //value20 = 0;
-        //dir20 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc20 = loc40.translate(-2, 2);
 
 
@@ -10109,32 +5118,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc40.translate(2, 2);
 
 
         
         
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc40.translate(-2, -2);
 
 
         
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc40.translate(2, -2);
 
 
         
         
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc40.translate(0, 3);
 
 
@@ -10145,8 +5150,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc40.translate(-3, 0);
 
 
@@ -10157,24 +5161,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value43 = 0;
-        //dir43 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc43 = loc40.translate(3, 0);
 
 
         
         
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc40.translate(0, -3);
 
 
         
         
             
-        //value12 = 0;
-        //dir12 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc12 = loc40.translate(-1, 3);
 
 
@@ -10185,16 +5186,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc40.translate(1, 3);
 
 
         
         
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc40.translate(-3, 1);
 
 
@@ -10205,48 +5204,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc40.translate(3, 1);
 
 
         
         
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc40.translate(-3, -1);
 
 
         
         
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc40.translate(3, -1);
 
 
         
         
             
-        //value66 = 0;
-        //dir66 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc66 = loc40.translate(-1, -3);
 
 
         
         
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc40.translate(1, -3);
 
 
         
         
             
-        //value11 = 0;
-        //dir11 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc11 = loc40.translate(-2, 3);
 
 
@@ -10257,16 +5250,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc40.translate(2, 3);
 
 
         
         
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc40.translate(-3, 2);
 
 
@@ -10277,48 +5268,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc40.translate(3, 2);
 
 
         
         
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc40.translate(-3, -2);
 
 
         
         
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc40.translate(3, -2);
 
 
         
         
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc40.translate(-2, -3);
 
 
         
         
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc40.translate(2, -3);
 
 
         
         
             
-        //value4 = 0;
-        //dir4 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc4 = loc40.translate(0, 4);
 
 
@@ -10329,8 +5314,7 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc40.translate(-4, 0);
 
 
@@ -10341,24 +5325,21 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value44 = 0;
-        //dir44 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc44 = loc40.translate(4, 0);
 
 
         
         
             
-        //value76 = 0;
-        //dir76 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc76 = loc40.translate(0, -4);
 
 
         
         
             
-        //value3 = 0;
-        //dir3 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc3 = loc40.translate(-1, 4);
 
 
@@ -10369,16 +5350,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc40.translate(1, 4);
 
 
         
         
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc40.translate(-4, 1);
 
 
@@ -10389,48 +5368,42 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc40.translate(4, 1);
 
 
         
         
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc40.translate(-4, -1);
 
 
         
         
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc40.translate(4, -1);
 
 
         
         
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc40.translate(-1, -4);
 
 
         
         
             
-        //value77 = 0;
-        //dir77 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc77 = loc40.translate(1, -4);
 
 
         
         
             
-        //value10 = 0;
-        //dir10 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc10 = loc40.translate(-3, 3);
 
 
@@ -10441,32 +5414,28 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc40.translate(3, 3);
 
 
         
         
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc40.translate(-3, -3);
 
 
         
         
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc40.translate(3, -3);
 
 
         
         
             
-        //value2 = 0;
-        //dir2 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc2 = loc40.translate(-2, 4);
 
 
@@ -10477,16 +5446,14 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value6 = 0;
-        //dir6 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc6 = loc40.translate(2, 4);
 
 
         
         
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc40.translate(-4, 2);
 
 
@@ -10497,687 +5464,40 @@ public class BabyVision extends BaseRobot {
         }
         
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc40.translate(4, 2);
 
 
         
         
             
-        //value54 = 0;
-        //dir54 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc54 = loc40.translate(-4, -2);
 
 
         
         
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc40.translate(4, -2);
 
 
         
         
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc40.translate(-2, -4);
 
 
         
         
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc40.translate(2, -4);
 
 
         
         
-        } else {
-            
-        //value40 = 0;
-        //dir40 = null;
-        loc40 = loc40.translate(0, 0);
-
-
-        if (rc.onTheMap(loc40)) {
-            map40 = rc.senseMapInfo(loc40);
-        } else {
-            map40 = null;
-        }
-        
-            
-        //value31 = 0;
-        //dir31 = null;
-        loc31 = loc40.translate(0, 1);
-
-
-        if (rc.onTheMap(loc31)) {
-            map31 = rc.senseMapInfo(loc31);
-        } else {
-            map31 = null;
-        }
-        
-            
-        //value39 = 0;
-        //dir39 = null;
-        loc39 = loc40.translate(-1, 0);
-
-
-        if (rc.onTheMap(loc39)) {
-            map39 = rc.senseMapInfo(loc39);
-        } else {
-            map39 = null;
-        }
-        
-            
-        //value41 = 0;
-        //dir41 = null;
-        loc41 = loc40.translate(1, 0);
-
-
-        
-        
-            
-        //value49 = 0;
-        //dir49 = null;
-        loc49 = loc40.translate(0, -1);
-
-
-        
-        
-            
-        //value30 = 0;
-        //dir30 = null;
-        loc30 = loc40.translate(-1, 1);
-
-
-        if (rc.onTheMap(loc30)) {
-            map30 = rc.senseMapInfo(loc30);
-        } else {
-            map30 = null;
-        }
-        
-            
-        //value32 = 0;
-        //dir32 = null;
-        loc32 = loc40.translate(1, 1);
-
-
-        
-        
-            
-        //value48 = 0;
-        //dir48 = null;
-        loc48 = loc40.translate(-1, -1);
-
-
-        
-        
-            
-        //value50 = 0;
-        //dir50 = null;
-        loc50 = loc40.translate(1, -1);
-
-
-        
-        
-            
-        //value22 = 0;
-        //dir22 = null;
-        loc22 = loc40.translate(0, 2);
-
-
-        if (rc.onTheMap(loc22)) {
-            map22 = rc.senseMapInfo(loc22);
-        } else {
-            map22 = null;
-        }
-        
-            
-        //value38 = 0;
-        //dir38 = null;
-        loc38 = loc40.translate(-2, 0);
-
-
-        if (rc.onTheMap(loc38)) {
-            map38 = rc.senseMapInfo(loc38);
-        } else {
-            map38 = null;
-        }
-        
-            
-        //value42 = 0;
-        //dir42 = null;
-        loc42 = loc40.translate(2, 0);
-
-
-        
-        
-            
-        //value58 = 0;
-        //dir58 = null;
-        loc58 = loc40.translate(0, -2);
-
-
-        
-        
-            
-        //value21 = 0;
-        //dir21 = null;
-        loc21 = loc40.translate(-1, 2);
-
-
-        if (rc.onTheMap(loc21)) {
-            map21 = rc.senseMapInfo(loc21);
-        } else {
-            map21 = null;
-        }
-        
-            
-        //value23 = 0;
-        //dir23 = null;
-        loc23 = loc40.translate(1, 2);
-
-
-        
-        
-            
-        //value29 = 0;
-        //dir29 = null;
-        loc29 = loc40.translate(-2, 1);
-
-
-        if (rc.onTheMap(loc29)) {
-            map29 = rc.senseMapInfo(loc29);
-        } else {
-            map29 = null;
-        }
-        
-            
-        //value33 = 0;
-        //dir33 = null;
-        loc33 = loc40.translate(2, 1);
-
-
-        
-        
-            
-        //value47 = 0;
-        //dir47 = null;
-        loc47 = loc40.translate(-2, -1);
-
-
-        
-        
-            
-        //value51 = 0;
-        //dir51 = null;
-        loc51 = loc40.translate(2, -1);
-
-
-        
-        
-            
-        //value57 = 0;
-        //dir57 = null;
-        loc57 = loc40.translate(-1, -2);
-
-
-        
-        
-            
-        //value59 = 0;
-        //dir59 = null;
-        loc59 = loc40.translate(1, -2);
-
-
-        
-        
-            
-        //value20 = 0;
-        //dir20 = null;
-        loc20 = loc40.translate(-2, 2);
-
-
-        if (rc.onTheMap(loc20)) {
-            map20 = rc.senseMapInfo(loc20);
-        } else {
-            map20 = null;
-        }
-        
-            
-        //value24 = 0;
-        //dir24 = null;
-        loc24 = loc40.translate(2, 2);
-
-
-        
-        
-            
-        //value56 = 0;
-        //dir56 = null;
-        loc56 = loc40.translate(-2, -2);
-
-
-        
-        
-            
-        //value60 = 0;
-        //dir60 = null;
-        loc60 = loc40.translate(2, -2);
-
-
-        
-        
-            
-        //value13 = 0;
-        //dir13 = null;
-        loc13 = loc40.translate(0, 3);
-
-
-        if (rc.onTheMap(loc13)) {
-            map13 = rc.senseMapInfo(loc13);
-        } else {
-            map13 = null;
-        }
-        
-            
-        //value37 = 0;
-        //dir37 = null;
-        loc37 = loc40.translate(-3, 0);
-
-
-        if (rc.onTheMap(loc37)) {
-            map37 = rc.senseMapInfo(loc37);
-        } else {
-            map37 = null;
-        }
-        
-            
-        //value43 = 0;
-        //dir43 = null;
-        loc43 = loc40.translate(3, 0);
-
-
-        
-        
-            
-        //value67 = 0;
-        //dir67 = null;
-        loc67 = loc40.translate(0, -3);
-
-
-        
-        
-            
-        //value12 = 0;
-        //dir12 = null;
-        loc12 = loc40.translate(-1, 3);
-
-
-        if (rc.onTheMap(loc12)) {
-            map12 = rc.senseMapInfo(loc12);
-        } else {
-            map12 = null;
-        }
-        
-            
-        //value14 = 0;
-        //dir14 = null;
-        loc14 = loc40.translate(1, 3);
-
-
-        
-        
-            
-        //value28 = 0;
-        //dir28 = null;
-        loc28 = loc40.translate(-3, 1);
-
-
-        if (rc.onTheMap(loc28)) {
-            map28 = rc.senseMapInfo(loc28);
-        } else {
-            map28 = null;
-        }
-        
-            
-        //value34 = 0;
-        //dir34 = null;
-        loc34 = loc40.translate(3, 1);
-
-
-        
-        
-            
-        //value46 = 0;
-        //dir46 = null;
-        loc46 = loc40.translate(-3, -1);
-
-
-        
-        
-            
-        //value52 = 0;
-        //dir52 = null;
-        loc52 = loc40.translate(3, -1);
-
-
-        
-        
-            
-        //value66 = 0;
-        //dir66 = null;
-        loc66 = loc40.translate(-1, -3);
-
-
-        
-        
-            
-        //value68 = 0;
-        //dir68 = null;
-        loc68 = loc40.translate(1, -3);
-
-
-        
-        
-            
-        //value11 = 0;
-        //dir11 = null;
-        loc11 = loc40.translate(-2, 3);
-
-
-        if (rc.onTheMap(loc11)) {
-            map11 = rc.senseMapInfo(loc11);
-        } else {
-            map11 = null;
-        }
-        
-            
-        //value15 = 0;
-        //dir15 = null;
-        loc15 = loc40.translate(2, 3);
-
-
-        
-        
-            
-        //value19 = 0;
-        //dir19 = null;
-        loc19 = loc40.translate(-3, 2);
-
-
-        if (rc.onTheMap(loc19)) {
-            map19 = rc.senseMapInfo(loc19);
-        } else {
-            map19 = null;
-        }
-        
-            
-        //value25 = 0;
-        //dir25 = null;
-        loc25 = loc40.translate(3, 2);
-
-
-        
-        
-            
-        //value55 = 0;
-        //dir55 = null;
-        loc55 = loc40.translate(-3, -2);
-
-
-        
-        
-            
-        //value61 = 0;
-        //dir61 = null;
-        loc61 = loc40.translate(3, -2);
-
-
-        
-        
-            
-        //value65 = 0;
-        //dir65 = null;
-        loc65 = loc40.translate(-2, -3);
-
-
-        
-        
-            
-        //value69 = 0;
-        //dir69 = null;
-        loc69 = loc40.translate(2, -3);
-
-
-        
-        
-            
-        //value4 = 0;
-        //dir4 = null;
-        loc4 = loc40.translate(0, 4);
-
-
-        if (rc.onTheMap(loc4)) {
-            map4 = rc.senseMapInfo(loc4);
-        } else {
-            map4 = null;
-        }
-        
-            
-        //value36 = 0;
-        //dir36 = null;
-        loc36 = loc40.translate(-4, 0);
-
-
-        if (rc.onTheMap(loc36)) {
-            map36 = rc.senseMapInfo(loc36);
-        } else {
-            map36 = null;
-        }
-        
-            
-        //value44 = 0;
-        //dir44 = null;
-        loc44 = loc40.translate(4, 0);
-
-
-        
-        
-            
-        //value76 = 0;
-        //dir76 = null;
-        loc76 = loc40.translate(0, -4);
-
-
-        
-        
-            
-        //value3 = 0;
-        //dir3 = null;
-        loc3 = loc40.translate(-1, 4);
-
-
-        if (rc.onTheMap(loc3)) {
-            map3 = rc.senseMapInfo(loc3);
-        } else {
-            map3 = null;
-        }
-        
-            
-        //value5 = 0;
-        //dir5 = null;
-        loc5 = loc40.translate(1, 4);
-
-
-        
-        
-            
-        //value27 = 0;
-        //dir27 = null;
-        loc27 = loc40.translate(-4, 1);
-
-
-        if (rc.onTheMap(loc27)) {
-            map27 = rc.senseMapInfo(loc27);
-        } else {
-            map27 = null;
-        }
-        
-            
-        //value35 = 0;
-        //dir35 = null;
-        loc35 = loc40.translate(4, 1);
-
-
-        
-        
-            
-        //value45 = 0;
-        //dir45 = null;
-        loc45 = loc40.translate(-4, -1);
-
-
-        
-        
-            
-        //value53 = 0;
-        //dir53 = null;
-        loc53 = loc40.translate(4, -1);
-
-
-        
-        
-            
-        //value75 = 0;
-        //dir75 = null;
-        loc75 = loc40.translate(-1, -4);
-
-
-        
-        
-            
-        //value77 = 0;
-        //dir77 = null;
-        loc77 = loc40.translate(1, -4);
-
-
-        
-        
-            
-        //value10 = 0;
-        //dir10 = null;
-        loc10 = loc40.translate(-3, 3);
-
-
-        if (rc.onTheMap(loc10)) {
-            map10 = rc.senseMapInfo(loc10);
-        } else {
-            map10 = null;
-        }
-        
-            
-        //value16 = 0;
-        //dir16 = null;
-        loc16 = loc40.translate(3, 3);
-
-
-        
-        
-            
-        //value64 = 0;
-        //dir64 = null;
-        loc64 = loc40.translate(-3, -3);
-
-
-        
-        
-            
-        //value70 = 0;
-        //dir70 = null;
-        loc70 = loc40.translate(3, -3);
-
-
-        
-        
-            
-        //value2 = 0;
-        //dir2 = null;
-        loc2 = loc40.translate(-2, 4);
-
-
-        if (rc.onTheMap(loc2)) {
-            map2 = rc.senseMapInfo(loc2);
-        } else {
-            map2 = null;
-        }
-        
-            
-        //value6 = 0;
-        //dir6 = null;
-        loc6 = loc40.translate(2, 4);
-
-
-        
-        
-            
-        //value18 = 0;
-        //dir18 = null;
-        loc18 = loc40.translate(-4, 2);
-
-
-        if (rc.onTheMap(loc18)) {
-            map18 = rc.senseMapInfo(loc18);
-        } else {
-            map18 = null;
-        }
-        
-            
-        //value26 = 0;
-        //dir26 = null;
-        loc26 = loc40.translate(4, 2);
-
-
-        
-        
-            
-        //value54 = 0;
-        //dir54 = null;
-        loc54 = loc40.translate(-4, -2);
-
-
-        
-        
-            
-        //value62 = 0;
-        //dir62 = null;
-        loc62 = loc40.translate(4, -2);
-
-
-        
-        
-            
-        //value74 = 0;
-        //dir74 = null;
-        loc74 = loc40.translate(-2, -4);
-
-
-        
-        
-            
-        //value78 = 0;
-        //dir78 = null;
-        loc78 = loc40.translate(2, -4);
-
-
-        
-        
-        }
     }
     
 
@@ -11802,6 +6122,8 @@ public class BabyVision extends BaseRobot {
             value31 += 1000000;
         } else if (map31 != null && map31.isDirt()) {
             value31 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc31)) { // We actually assume a king is a wall, it works pretty well
+            value31 += 1000000;
         } else {
             value31 += 10;
         }
@@ -11828,6 +6150,8 @@ public class BabyVision extends BaseRobot {
             value39 += 1000000;
         } else if (map39 != null && map39.isDirt()) {
             value39 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc39)) { // We actually assume a king is a wall, it works pretty well
+            value39 += 1000000;
         } else {
             value39 += 10;
         }
@@ -11854,6 +6178,8 @@ public class BabyVision extends BaseRobot {
             value41 += 1000000;
         } else if (map41 != null && map41.isDirt()) {
             value41 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc41)) { // We actually assume a king is a wall, it works pretty well
+            value41 += 1000000;
         } else {
             value41 += 10;
         }
@@ -11892,6 +6218,8 @@ public class BabyVision extends BaseRobot {
             value49 += 1000000;
         } else if (map49 != null && map49.isDirt()) {
             value49 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc49)) { // We actually assume a king is a wall, it works pretty well
+            value49 += 1000000;
         } else {
             value49 += 10;
         }
@@ -11930,6 +6258,8 @@ public class BabyVision extends BaseRobot {
             value30 += 1000000;
         } else if (map30 != null && map30.isDirt()) {
             value30 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc30)) { // We actually assume a king is a wall, it works pretty well
+            value30 += 1000000;
         } else {
             value30 += 10;
         }
@@ -11968,6 +6298,8 @@ public class BabyVision extends BaseRobot {
             value32 += 1000000;
         } else if (map32 != null && map32.isDirt()) {
             value32 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc32)) { // We actually assume a king is a wall, it works pretty well
+            value32 += 1000000;
         } else {
             value32 += 10;
         }
@@ -12006,6 +6338,8 @@ public class BabyVision extends BaseRobot {
             value48 += 1000000;
         } else if (map48 != null && map48.isDirt()) {
             value48 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc48)) { // We actually assume a king is a wall, it works pretty well
+            value48 += 1000000;
         } else {
             value48 += 10;
         }
@@ -12044,6 +6378,8 @@ public class BabyVision extends BaseRobot {
             value50 += 1000000;
         } else if (map50 != null && map50.isDirt()) {
             value50 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc50)) { // We actually assume a king is a wall, it works pretty well
+            value50 += 1000000;
         } else {
             value50 += 10;
         }
@@ -12082,6 +6418,8 @@ public class BabyVision extends BaseRobot {
             value22 += 1000000;
         } else if (map22 != null && map22.isDirt()) {
             value22 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc22)) { // We actually assume a king is a wall, it works pretty well
+            value22 += 1000000;
         } else {
             value22 += 10;
         }
@@ -12120,6 +6458,8 @@ public class BabyVision extends BaseRobot {
             value38 += 1000000;
         } else if (map38 != null && map38.isDirt()) {
             value38 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc38)) { // We actually assume a king is a wall, it works pretty well
+            value38 += 1000000;
         } else {
             value38 += 10;
         }
@@ -12158,6 +6498,8 @@ public class BabyVision extends BaseRobot {
             value42 += 1000000;
         } else if (map42 != null && map42.isDirt()) {
             value42 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc42)) { // We actually assume a king is a wall, it works pretty well
+            value42 += 1000000;
         } else {
             value42 += 10;
         }
@@ -12196,6 +6538,8 @@ public class BabyVision extends BaseRobot {
             value58 += 1000000;
         } else if (map58 != null && map58.isDirt()) {
             value58 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc58)) { // We actually assume a king is a wall, it works pretty well
+            value58 += 1000000;
         } else {
             value58 += 10;
         }
@@ -12234,6 +6578,8 @@ public class BabyVision extends BaseRobot {
             value21 += 1000000;
         } else if (map21 != null && map21.isDirt()) {
             value21 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc21)) { // We actually assume a king is a wall, it works pretty well
+            value21 += 1000000;
         } else {
             value21 += 10;
         }
@@ -12272,6 +6618,8 @@ public class BabyVision extends BaseRobot {
             value23 += 1000000;
         } else if (map23 != null && map23.isDirt()) {
             value23 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc23)) { // We actually assume a king is a wall, it works pretty well
+            value23 += 1000000;
         } else {
             value23 += 10;
         }
@@ -12334,6 +6682,8 @@ public class BabyVision extends BaseRobot {
             value29 += 1000000;
         } else if (map29 != null && map29.isDirt()) {
             value29 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc29)) { // We actually assume a king is a wall, it works pretty well
+            value29 += 1000000;
         } else {
             value29 += 10;
         }
@@ -12396,6 +6746,8 @@ public class BabyVision extends BaseRobot {
             value33 += 1000000;
         } else if (map33 != null && map33.isDirt()) {
             value33 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc33)) { // We actually assume a king is a wall, it works pretty well
+            value33 += 1000000;
         } else {
             value33 += 10;
         }
@@ -12434,6 +6786,8 @@ public class BabyVision extends BaseRobot {
             value47 += 1000000;
         } else if (map47 != null && map47.isDirt()) {
             value47 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc47)) { // We actually assume a king is a wall, it works pretty well
+            value47 += 1000000;
         } else {
             value47 += 10;
         }
@@ -12472,6 +6826,8 @@ public class BabyVision extends BaseRobot {
             value51 += 1000000;
         } else if (map51 != null && map51.isDirt()) {
             value51 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc51)) { // We actually assume a king is a wall, it works pretty well
+            value51 += 1000000;
         } else {
             value51 += 10;
         }
@@ -12534,6 +6890,8 @@ public class BabyVision extends BaseRobot {
             value57 += 1000000;
         } else if (map57 != null && map57.isDirt()) {
             value57 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc57)) { // We actually assume a king is a wall, it works pretty well
+            value57 += 1000000;
         } else {
             value57 += 10;
         }
@@ -12596,6 +6954,8 @@ public class BabyVision extends BaseRobot {
             value59 += 1000000;
         } else if (map59 != null && map59.isDirt()) {
             value59 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc59)) { // We actually assume a king is a wall, it works pretty well
+            value59 += 1000000;
         } else {
             value59 += 10;
         }
@@ -12634,6 +6994,8 @@ public class BabyVision extends BaseRobot {
             value20 += 1000000;
         } else if (map20 != null && map20.isDirt()) {
             value20 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc20)) { // We actually assume a king is a wall, it works pretty well
+            value20 += 1000000;
         } else {
             value20 += 10;
         }
@@ -12672,6 +7034,8 @@ public class BabyVision extends BaseRobot {
             value24 += 1000000;
         } else if (map24 != null && map24.isDirt()) {
             value24 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc24)) { // We actually assume a king is a wall, it works pretty well
+            value24 += 1000000;
         } else {
             value24 += 10;
         }
@@ -12710,6 +7074,8 @@ public class BabyVision extends BaseRobot {
             value56 += 1000000;
         } else if (map56 != null && map56.isDirt()) {
             value56 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc56)) { // We actually assume a king is a wall, it works pretty well
+            value56 += 1000000;
         } else {
             value56 += 10;
         }
@@ -12748,6 +7114,8 @@ public class BabyVision extends BaseRobot {
             value60 += 1000000;
         } else if (map60 != null && map60.isDirt()) {
             value60 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc60)) { // We actually assume a king is a wall, it works pretty well
+            value60 += 1000000;
         } else {
             value60 += 10;
         }
@@ -12786,6 +7154,8 @@ public class BabyVision extends BaseRobot {
             value13 += 1000000;
         } else if (map13 != null && map13.isDirt()) {
             value13 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc13)) { // We actually assume a king is a wall, it works pretty well
+            value13 += 1000000;
         } else {
             value13 += 10;
         }
@@ -12824,6 +7194,8 @@ public class BabyVision extends BaseRobot {
             value37 += 1000000;
         } else if (map37 != null && map37.isDirt()) {
             value37 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc37)) { // We actually assume a king is a wall, it works pretty well
+            value37 += 1000000;
         } else {
             value37 += 10;
         }
@@ -12862,6 +7234,8 @@ public class BabyVision extends BaseRobot {
             value43 += 1000000;
         } else if (map43 != null && map43.isDirt()) {
             value43 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc43)) { // We actually assume a king is a wall, it works pretty well
+            value43 += 1000000;
         } else {
             value43 += 10;
         }
@@ -12900,6 +7274,8 @@ public class BabyVision extends BaseRobot {
             value67 += 1000000;
         } else if (map67 != null && map67.isDirt()) {
             value67 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc67)) { // We actually assume a king is a wall, it works pretty well
+            value67 += 1000000;
         } else {
             value67 += 10;
         }
@@ -12962,6 +7338,8 @@ public class BabyVision extends BaseRobot {
             value12 += 1000000;
         } else if (map12 != null && map12.isDirt()) {
             value12 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc12)) { // We actually assume a king is a wall, it works pretty well
+            value12 += 1000000;
         } else {
             value12 += 10;
         }
@@ -13024,6 +7402,8 @@ public class BabyVision extends BaseRobot {
             value14 += 1000000;
         } else if (map14 != null && map14.isDirt()) {
             value14 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc14)) { // We actually assume a king is a wall, it works pretty well
+            value14 += 1000000;
         } else {
             value14 += 10;
         }
@@ -13086,6 +7466,8 @@ public class BabyVision extends BaseRobot {
             value28 += 1000000;
         } else if (map28 != null && map28.isDirt()) {
             value28 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc28)) { // We actually assume a king is a wall, it works pretty well
+            value28 += 1000000;
         } else {
             value28 += 10;
         }
@@ -13148,6 +7530,8 @@ public class BabyVision extends BaseRobot {
             value34 += 1000000;
         } else if (map34 != null && map34.isDirt()) {
             value34 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc34)) { // We actually assume a king is a wall, it works pretty well
+            value34 += 1000000;
         } else {
             value34 += 10;
         }
@@ -13210,6 +7594,8 @@ public class BabyVision extends BaseRobot {
             value46 += 1000000;
         } else if (map46 != null && map46.isDirt()) {
             value46 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc46)) { // We actually assume a king is a wall, it works pretty well
+            value46 += 1000000;
         } else {
             value46 += 10;
         }
@@ -13272,6 +7658,8 @@ public class BabyVision extends BaseRobot {
             value52 += 1000000;
         } else if (map52 != null && map52.isDirt()) {
             value52 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc52)) { // We actually assume a king is a wall, it works pretty well
+            value52 += 1000000;
         } else {
             value52 += 10;
         }
@@ -13334,6 +7722,8 @@ public class BabyVision extends BaseRobot {
             value66 += 1000000;
         } else if (map66 != null && map66.isDirt()) {
             value66 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc66)) { // We actually assume a king is a wall, it works pretty well
+            value66 += 1000000;
         } else {
             value66 += 10;
         }
@@ -13396,6 +7786,8 @@ public class BabyVision extends BaseRobot {
             value68 += 1000000;
         } else if (map68 != null && map68.isDirt()) {
             value68 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc68)) { // We actually assume a king is a wall, it works pretty well
+            value68 += 1000000;
         } else {
             value68 += 10;
         }
@@ -13434,6 +7826,8 @@ public class BabyVision extends BaseRobot {
             value11 += 1000000;
         } else if (map11 != null && map11.isDirt()) {
             value11 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc11)) { // We actually assume a king is a wall, it works pretty well
+            value11 += 1000000;
         } else {
             value11 += 10;
         }
@@ -13472,6 +7866,8 @@ public class BabyVision extends BaseRobot {
             value15 += 1000000;
         } else if (map15 != null && map15.isDirt()) {
             value15 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc15)) { // We actually assume a king is a wall, it works pretty well
+            value15 += 1000000;
         } else {
             value15 += 10;
         }
@@ -13534,6 +7930,8 @@ public class BabyVision extends BaseRobot {
             value19 += 1000000;
         } else if (map19 != null && map19.isDirt()) {
             value19 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc19)) { // We actually assume a king is a wall, it works pretty well
+            value19 += 1000000;
         } else {
             value19 += 10;
         }
@@ -13596,6 +7994,8 @@ public class BabyVision extends BaseRobot {
             value25 += 1000000;
         } else if (map25 != null && map25.isDirt()) {
             value25 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc25)) { // We actually assume a king is a wall, it works pretty well
+            value25 += 1000000;
         } else {
             value25 += 10;
         }
@@ -13634,6 +8034,8 @@ public class BabyVision extends BaseRobot {
             value55 += 1000000;
         } else if (map55 != null && map55.isDirt()) {
             value55 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc55)) { // We actually assume a king is a wall, it works pretty well
+            value55 += 1000000;
         } else {
             value55 += 10;
         }
@@ -13672,6 +8074,8 @@ public class BabyVision extends BaseRobot {
             value61 += 1000000;
         } else if (map61 != null && map61.isDirt()) {
             value61 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc61)) { // We actually assume a king is a wall, it works pretty well
+            value61 += 1000000;
         } else {
             value61 += 10;
         }
@@ -13734,6 +8138,8 @@ public class BabyVision extends BaseRobot {
             value65 += 1000000;
         } else if (map65 != null && map65.isDirt()) {
             value65 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc65)) { // We actually assume a king is a wall, it works pretty well
+            value65 += 1000000;
         } else {
             value65 += 10;
         }
@@ -13796,6 +8202,8 @@ public class BabyVision extends BaseRobot {
             value69 += 1000000;
         } else if (map69 != null && map69.isDirt()) {
             value69 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc69)) { // We actually assume a king is a wall, it works pretty well
+            value69 += 1000000;
         } else {
             value69 += 10;
         }
@@ -13834,6 +8242,8 @@ public class BabyVision extends BaseRobot {
             value4 += 1000000;
         } else if (map4 != null && map4.isDirt()) {
             value4 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc4)) { // We actually assume a king is a wall, it works pretty well
+            value4 += 1000000;
         } else {
             value4 += 10;
         }
@@ -13872,6 +8282,8 @@ public class BabyVision extends BaseRobot {
             value36 += 1000000;
         } else if (map36 != null && map36.isDirt()) {
             value36 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc36)) { // We actually assume a king is a wall, it works pretty well
+            value36 += 1000000;
         } else {
             value36 += 10;
         }
@@ -13910,6 +8322,8 @@ public class BabyVision extends BaseRobot {
             value44 += 1000000;
         } else if (map44 != null && map44.isDirt()) {
             value44 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc44)) { // We actually assume a king is a wall, it works pretty well
+            value44 += 1000000;
         } else {
             value44 += 10;
         }
@@ -13948,6 +8362,8 @@ public class BabyVision extends BaseRobot {
             value76 += 1000000;
         } else if (map76 != null && map76.isDirt()) {
             value76 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc76)) { // We actually assume a king is a wall, it works pretty well
+            value76 += 1000000;
         } else {
             value76 += 10;
         }
@@ -14010,6 +8426,8 @@ public class BabyVision extends BaseRobot {
             value3 += 1000000;
         } else if (map3 != null && map3.isDirt()) {
             value3 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc3)) { // We actually assume a king is a wall, it works pretty well
+            value3 += 1000000;
         } else {
             value3 += 10;
         }
@@ -14072,6 +8490,8 @@ public class BabyVision extends BaseRobot {
             value5 += 1000000;
         } else if (map5 != null && map5.isDirt()) {
             value5 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc5)) { // We actually assume a king is a wall, it works pretty well
+            value5 += 1000000;
         } else {
             value5 += 10;
         }
@@ -14134,6 +8554,8 @@ public class BabyVision extends BaseRobot {
             value27 += 1000000;
         } else if (map27 != null && map27.isDirt()) {
             value27 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc27)) { // We actually assume a king is a wall, it works pretty well
+            value27 += 1000000;
         } else {
             value27 += 10;
         }
@@ -14196,6 +8618,8 @@ public class BabyVision extends BaseRobot {
             value35 += 1000000;
         } else if (map35 != null && map35.isDirt()) {
             value35 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc35)) { // We actually assume a king is a wall, it works pretty well
+            value35 += 1000000;
         } else {
             value35 += 10;
         }
@@ -14258,6 +8682,8 @@ public class BabyVision extends BaseRobot {
             value45 += 1000000;
         } else if (map45 != null && map45.isDirt()) {
             value45 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc45)) { // We actually assume a king is a wall, it works pretty well
+            value45 += 1000000;
         } else {
             value45 += 10;
         }
@@ -14320,6 +8746,8 @@ public class BabyVision extends BaseRobot {
             value53 += 1000000;
         } else if (map53 != null && map53.isDirt()) {
             value53 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc53)) { // We actually assume a king is a wall, it works pretty well
+            value53 += 1000000;
         } else {
             value53 += 10;
         }
@@ -14382,6 +8810,8 @@ public class BabyVision extends BaseRobot {
             value75 += 1000000;
         } else if (map75 != null && map75.isDirt()) {
             value75 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc75)) { // We actually assume a king is a wall, it works pretty well
+            value75 += 1000000;
         } else {
             value75 += 10;
         }
@@ -14444,6 +8874,8 @@ public class BabyVision extends BaseRobot {
             value77 += 1000000;
         } else if (map77 != null && map77.isDirt()) {
             value77 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc77)) { // We actually assume a king is a wall, it works pretty well
+            value77 += 1000000;
         } else {
             value77 += 10;
         }
@@ -14482,6 +8914,8 @@ public class BabyVision extends BaseRobot {
             value10 += 1000000;
         } else if (map10 != null && map10.isDirt()) {
             value10 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc10)) { // We actually assume a king is a wall, it works pretty well
+            value10 += 1000000;
         } else {
             value10 += 10;
         }
@@ -14520,6 +8954,8 @@ public class BabyVision extends BaseRobot {
             value16 += 1000000;
         } else if (map16 != null && map16.isDirt()) {
             value16 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc16)) { // We actually assume a king is a wall, it works pretty well
+            value16 += 1000000;
         } else {
             value16 += 10;
         }
@@ -14558,6 +8994,8 @@ public class BabyVision extends BaseRobot {
             value64 += 1000000;
         } else if (map64 != null && map64.isDirt()) {
             value64 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc64)) { // We actually assume a king is a wall, it works pretty well
+            value64 += 1000000;
         } else {
             value64 += 10;
         }
@@ -14596,6 +9034,8 @@ public class BabyVision extends BaseRobot {
             value70 += 1000000;
         } else if (map70 != null && map70.isDirt()) {
             value70 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc70)) { // We actually assume a king is a wall, it works pretty well
+            value70 += 1000000;
         } else {
             value70 += 10;
         }
@@ -14658,6 +9098,8 @@ public class BabyVision extends BaseRobot {
             value2 += 1000000;
         } else if (map2 != null && map2.isDirt()) {
             value2 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc2)) { // We actually assume a king is a wall, it works pretty well
+            value2 += 1000000;
         } else {
             value2 += 10;
         }
@@ -14720,6 +9162,8 @@ public class BabyVision extends BaseRobot {
             value6 += 1000000;
         } else if (map6 != null && map6.isDirt()) {
             value6 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc6)) { // We actually assume a king is a wall, it works pretty well
+            value6 += 1000000;
         } else {
             value6 += 10;
         }
@@ -14782,6 +9226,8 @@ public class BabyVision extends BaseRobot {
             value18 += 1000000;
         } else if (map18 != null && map18.isDirt()) {
             value18 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc18)) { // We actually assume a king is a wall, it works pretty well
+            value18 += 1000000;
         } else {
             value18 += 10;
         }
@@ -14844,6 +9290,8 @@ public class BabyVision extends BaseRobot {
             value26 += 1000000;
         } else if (map26 != null && map26.isDirt()) {
             value26 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc26)) { // We actually assume a king is a wall, it works pretty well
+            value26 += 1000000;
         } else {
             value26 += 10;
         }
@@ -14906,6 +9354,8 @@ public class BabyVision extends BaseRobot {
             value54 += 1000000;
         } else if (map54 != null && map54.isDirt()) {
             value54 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc54)) { // We actually assume a king is a wall, it works pretty well
+            value54 += 1000000;
         } else {
             value54 += 10;
         }
@@ -14968,6 +9418,8 @@ public class BabyVision extends BaseRobot {
             value62 += 1000000;
         } else if (map62 != null && map62.isDirt()) {
             value62 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc62)) { // We actually assume a king is a wall, it works pretty well
+            value62 += 1000000;
         } else {
             value62 += 10;
         }
@@ -15030,6 +9482,8 @@ public class BabyVision extends BaseRobot {
             value74 += 1000000;
         } else if (map74 != null && map74.isDirt()) {
             value74 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc74)) { // We actually assume a king is a wall, it works pretty well
+            value74 += 1000000;
         } else {
             value74 += 10;
         }
@@ -15092,6 +9546,8 @@ public class BabyVision extends BaseRobot {
             value78 += 1000000;
         } else if (map78 != null && map78.isDirt()) {
             value78 += 30;
+        } else if (nearestRatKing.isAdjacentTo(loc78)) { // We actually assume a king is a wall, it works pretty well
+            value78 += 1000000;
         } else {
             value78 += 10;
         }
@@ -16067,7 +10523,7 @@ public class BabyVision extends BaseRobot {
         int bestScore = 1000000;
         int score = 0;
         MapLocation bestEstLoc = null;
-        if (value40 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc40) && value40 < 1000000) { // BFS has found path here
             int dist40 = loc40.distanceSquaredTo(target);
             if (dist40 < bestScore) {
                 bestScore = dist40;
@@ -16076,7 +10532,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value31 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc31) && value31 < 1000000) { // BFS has found path here
             int dist31 = loc31.distanceSquaredTo(target);
             if (dist31 < bestScore) {
                 bestScore = dist31;
@@ -16085,7 +10541,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value39 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc39) && value39 < 1000000) { // BFS has found path here
             int dist39 = loc39.distanceSquaredTo(target);
             if (dist39 < bestScore) {
                 bestScore = dist39;
@@ -16094,7 +10550,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value41 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc41) && value41 < 1000000) { // BFS has found path here
             int dist41 = loc41.distanceSquaredTo(target);
             if (dist41 < bestScore) {
                 bestScore = dist41;
@@ -16103,7 +10559,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value49 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc49) && value49 < 1000000) { // BFS has found path here
             int dist49 = loc49.distanceSquaredTo(target);
             if (dist49 < bestScore) {
                 bestScore = dist49;
@@ -16112,7 +10568,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value30 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc30) && value30 < 1000000) { // BFS has found path here
             int dist30 = loc30.distanceSquaredTo(target);
             if (dist30 < bestScore) {
                 bestScore = dist30;
@@ -16121,7 +10577,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value32 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc32) && value32 < 1000000) { // BFS has found path here
             int dist32 = loc32.distanceSquaredTo(target);
             if (dist32 < bestScore) {
                 bestScore = dist32;
@@ -16130,7 +10586,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value48 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc48) && value48 < 1000000) { // BFS has found path here
             int dist48 = loc48.distanceSquaredTo(target);
             if (dist48 < bestScore) {
                 bestScore = dist48;
@@ -16139,7 +10595,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value50 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc50) && value50 < 1000000) { // BFS has found path here
             int dist50 = loc50.distanceSquaredTo(target);
             if (dist50 < bestScore) {
                 bestScore = dist50;
@@ -16148,7 +10604,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value22 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc22) && value22 < 1000000) { // BFS has found path here
             int dist22 = loc22.distanceSquaredTo(target);
             if (dist22 < bestScore) {
                 bestScore = dist22;
@@ -16157,7 +10613,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value38 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc38) && value38 < 1000000) { // BFS has found path here
             int dist38 = loc38.distanceSquaredTo(target);
             if (dist38 < bestScore) {
                 bestScore = dist38;
@@ -16166,7 +10622,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value42 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc42) && value42 < 1000000) { // BFS has found path here
             int dist42 = loc42.distanceSquaredTo(target);
             if (dist42 < bestScore) {
                 bestScore = dist42;
@@ -16175,7 +10631,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value58 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc58) && value58 < 1000000) { // BFS has found path here
             int dist58 = loc58.distanceSquaredTo(target);
             if (dist58 < bestScore) {
                 bestScore = dist58;
@@ -16184,7 +10640,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value21 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc21) && value21 < 1000000) { // BFS has found path here
             int dist21 = loc21.distanceSquaredTo(target);
             if (dist21 < bestScore) {
                 bestScore = dist21;
@@ -16193,7 +10649,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value23 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc23) && value23 < 1000000) { // BFS has found path here
             int dist23 = loc23.distanceSquaredTo(target);
             if (dist23 < bestScore) {
                 bestScore = dist23;
@@ -16202,7 +10658,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value29 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc29) && value29 < 1000000) { // BFS has found path here
             int dist29 = loc29.distanceSquaredTo(target);
             if (dist29 < bestScore) {
                 bestScore = dist29;
@@ -16211,7 +10667,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value33 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc33) && value33 < 1000000) { // BFS has found path here
             int dist33 = loc33.distanceSquaredTo(target);
             if (dist33 < bestScore) {
                 bestScore = dist33;
@@ -16220,7 +10676,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value47 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc47) && value47 < 1000000) { // BFS has found path here
             int dist47 = loc47.distanceSquaredTo(target);
             if (dist47 < bestScore) {
                 bestScore = dist47;
@@ -16229,7 +10685,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value51 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc51) && value51 < 1000000) { // BFS has found path here
             int dist51 = loc51.distanceSquaredTo(target);
             if (dist51 < bestScore) {
                 bestScore = dist51;
@@ -16238,7 +10694,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value57 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc57) && value57 < 1000000) { // BFS has found path here
             int dist57 = loc57.distanceSquaredTo(target);
             if (dist57 < bestScore) {
                 bestScore = dist57;
@@ -16247,7 +10703,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value59 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc59) && value59 < 1000000) { // BFS has found path here
             int dist59 = loc59.distanceSquaredTo(target);
             if (dist59 < bestScore) {
                 bestScore = dist59;
@@ -16256,7 +10712,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value20 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc20) && value20 < 1000000) { // BFS has found path here
             int dist20 = loc20.distanceSquaredTo(target);
             if (dist20 < bestScore) {
                 bestScore = dist20;
@@ -16265,7 +10721,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value24 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc24) && value24 < 1000000) { // BFS has found path here
             int dist24 = loc24.distanceSquaredTo(target);
             if (dist24 < bestScore) {
                 bestScore = dist24;
@@ -16274,7 +10730,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value56 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc56) && value56 < 1000000) { // BFS has found path here
             int dist56 = loc56.distanceSquaredTo(target);
             if (dist56 < bestScore) {
                 bestScore = dist56;
@@ -16283,7 +10739,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value60 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc60) && value60 < 1000000) { // BFS has found path here
             int dist60 = loc60.distanceSquaredTo(target);
             if (dist60 < bestScore) {
                 bestScore = dist60;
@@ -16292,7 +10748,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value13 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc13) && value13 < 1000000) { // BFS has found path here
             int dist13 = loc13.distanceSquaredTo(target);
             if (dist13 < bestScore) {
                 bestScore = dist13;
@@ -16301,7 +10757,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value37 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc37) && value37 < 1000000) { // BFS has found path here
             int dist37 = loc37.distanceSquaredTo(target);
             if (dist37 < bestScore) {
                 bestScore = dist37;
@@ -16310,7 +10766,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value43 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc43) && value43 < 1000000) { // BFS has found path here
             int dist43 = loc43.distanceSquaredTo(target);
             if (dist43 < bestScore) {
                 bestScore = dist43;
@@ -16319,7 +10775,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value67 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc67) && value67 < 1000000) { // BFS has found path here
             int dist67 = loc67.distanceSquaredTo(target);
             if (dist67 < bestScore) {
                 bestScore = dist67;
@@ -16328,7 +10784,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value12 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc12) && value12 < 1000000) { // BFS has found path here
             int dist12 = loc12.distanceSquaredTo(target);
             if (dist12 < bestScore) {
                 bestScore = dist12;
@@ -16337,7 +10793,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value14 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc14) && value14 < 1000000) { // BFS has found path here
             int dist14 = loc14.distanceSquaredTo(target);
             if (dist14 < bestScore) {
                 bestScore = dist14;
@@ -16346,7 +10802,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value28 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc28) && value28 < 1000000) { // BFS has found path here
             int dist28 = loc28.distanceSquaredTo(target);
             if (dist28 < bestScore) {
                 bestScore = dist28;
@@ -16355,7 +10811,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value34 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc34) && value34 < 1000000) { // BFS has found path here
             int dist34 = loc34.distanceSquaredTo(target);
             if (dist34 < bestScore) {
                 bestScore = dist34;
@@ -16364,7 +10820,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value46 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc46) && value46 < 1000000) { // BFS has found path here
             int dist46 = loc46.distanceSquaredTo(target);
             if (dist46 < bestScore) {
                 bestScore = dist46;
@@ -16373,7 +10829,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value52 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc52) && value52 < 1000000) { // BFS has found path here
             int dist52 = loc52.distanceSquaredTo(target);
             if (dist52 < bestScore) {
                 bestScore = dist52;
@@ -16382,7 +10838,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value66 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc66) && value66 < 1000000) { // BFS has found path here
             int dist66 = loc66.distanceSquaredTo(target);
             if (dist66 < bestScore) {
                 bestScore = dist66;
@@ -16391,7 +10847,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value68 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc68) && value68 < 1000000) { // BFS has found path here
             int dist68 = loc68.distanceSquaredTo(target);
             if (dist68 < bestScore) {
                 bestScore = dist68;
@@ -16400,7 +10856,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value11 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc11) && value11 < 1000000) { // BFS has found path here
             int dist11 = loc11.distanceSquaredTo(target);
             if (dist11 < bestScore) {
                 bestScore = dist11;
@@ -16409,7 +10865,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value15 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc15) && value15 < 1000000) { // BFS has found path here
             int dist15 = loc15.distanceSquaredTo(target);
             if (dist15 < bestScore) {
                 bestScore = dist15;
@@ -16418,7 +10874,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value19 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc19) && value19 < 1000000) { // BFS has found path here
             int dist19 = loc19.distanceSquaredTo(target);
             if (dist19 < bestScore) {
                 bestScore = dist19;
@@ -16427,7 +10883,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value25 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc25) && value25 < 1000000) { // BFS has found path here
             int dist25 = loc25.distanceSquaredTo(target);
             if (dist25 < bestScore) {
                 bestScore = dist25;
@@ -16436,7 +10892,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value55 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc55) && value55 < 1000000) { // BFS has found path here
             int dist55 = loc55.distanceSquaredTo(target);
             if (dist55 < bestScore) {
                 bestScore = dist55;
@@ -16445,7 +10901,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value61 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc61) && value61 < 1000000) { // BFS has found path here
             int dist61 = loc61.distanceSquaredTo(target);
             if (dist61 < bestScore) {
                 bestScore = dist61;
@@ -16454,7 +10910,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value65 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc65) && value65 < 1000000) { // BFS has found path here
             int dist65 = loc65.distanceSquaredTo(target);
             if (dist65 < bestScore) {
                 bestScore = dist65;
@@ -16463,7 +10919,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value69 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc69) && value69 < 1000000) { // BFS has found path here
             int dist69 = loc69.distanceSquaredTo(target);
             if (dist69 < bestScore) {
                 bestScore = dist69;
@@ -16472,7 +10928,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value4 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc4) && value4 < 1000000) { // BFS has found path here
             int dist4 = loc4.distanceSquaredTo(target);
             if (dist4 < bestScore) {
                 bestScore = dist4;
@@ -16481,7 +10937,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value36 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc36) && value36 < 1000000) { // BFS has found path here
             int dist36 = loc36.distanceSquaredTo(target);
             if (dist36 < bestScore) {
                 bestScore = dist36;
@@ -16490,7 +10946,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value44 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc44) && value44 < 1000000) { // BFS has found path here
             int dist44 = loc44.distanceSquaredTo(target);
             if (dist44 < bestScore) {
                 bestScore = dist44;
@@ -16499,7 +10955,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value76 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc76) && value76 < 1000000) { // BFS has found path here
             int dist76 = loc76.distanceSquaredTo(target);
             if (dist76 < bestScore) {
                 bestScore = dist76;
@@ -16508,7 +10964,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value3 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc3) && value3 < 1000000) { // BFS has found path here
             int dist3 = loc3.distanceSquaredTo(target);
             if (dist3 < bestScore) {
                 bestScore = dist3;
@@ -16517,7 +10973,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value5 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc5) && value5 < 1000000) { // BFS has found path here
             int dist5 = loc5.distanceSquaredTo(target);
             if (dist5 < bestScore) {
                 bestScore = dist5;
@@ -16526,7 +10982,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value27 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc27) && value27 < 1000000) { // BFS has found path here
             int dist27 = loc27.distanceSquaredTo(target);
             if (dist27 < bestScore) {
                 bestScore = dist27;
@@ -16535,7 +10991,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value35 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc35) && value35 < 1000000) { // BFS has found path here
             int dist35 = loc35.distanceSquaredTo(target);
             if (dist35 < bestScore) {
                 bestScore = dist35;
@@ -16544,7 +11000,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value45 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc45) && value45 < 1000000) { // BFS has found path here
             int dist45 = loc45.distanceSquaredTo(target);
             if (dist45 < bestScore) {
                 bestScore = dist45;
@@ -16553,7 +11009,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value53 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc53) && value53 < 1000000) { // BFS has found path here
             int dist53 = loc53.distanceSquaredTo(target);
             if (dist53 < bestScore) {
                 bestScore = dist53;
@@ -16562,7 +11018,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value75 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc75) && value75 < 1000000) { // BFS has found path here
             int dist75 = loc75.distanceSquaredTo(target);
             if (dist75 < bestScore) {
                 bestScore = dist75;
@@ -16571,7 +11027,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value77 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc77) && value77 < 1000000) { // BFS has found path here
             int dist77 = loc77.distanceSquaredTo(target);
             if (dist77 < bestScore) {
                 bestScore = dist77;
@@ -16580,7 +11036,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value10 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc10) && value10 < 1000000) { // BFS has found path here
             int dist10 = loc10.distanceSquaredTo(target);
             if (dist10 < bestScore) {
                 bestScore = dist10;
@@ -16589,7 +11045,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value16 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc16) && value16 < 1000000) { // BFS has found path here
             int dist16 = loc16.distanceSquaredTo(target);
             if (dist16 < bestScore) {
                 bestScore = dist16;
@@ -16598,7 +11054,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value64 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc64) && value64 < 1000000) { // BFS has found path here
             int dist64 = loc64.distanceSquaredTo(target);
             if (dist64 < bestScore) {
                 bestScore = dist64;
@@ -16607,7 +11063,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value70 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc70) && value70 < 1000000) { // BFS has found path here
             int dist70 = loc70.distanceSquaredTo(target);
             if (dist70 < bestScore) {
                 bestScore = dist70;
@@ -16616,7 +11072,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value2 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc2) && value2 < 1000000) { // BFS has found path here
             int dist2 = loc2.distanceSquaredTo(target);
             if (dist2 < bestScore) {
                 bestScore = dist2;
@@ -16625,7 +11081,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value6 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc6) && value6 < 1000000) { // BFS has found path here
             int dist6 = loc6.distanceSquaredTo(target);
             if (dist6 < bestScore) {
                 bestScore = dist6;
@@ -16634,7 +11090,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value18 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc18) && value18 < 1000000) { // BFS has found path here
             int dist18 = loc18.distanceSquaredTo(target);
             if (dist18 < bestScore) {
                 bestScore = dist18;
@@ -16643,7 +11099,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value26 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc26) && value26 < 1000000) { // BFS has found path here
             int dist26 = loc26.distanceSquaredTo(target);
             if (dist26 < bestScore) {
                 bestScore = dist26;
@@ -16652,7 +11108,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value54 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc54) && value54 < 1000000) { // BFS has found path here
             int dist54 = loc54.distanceSquaredTo(target);
             if (dist54 < bestScore) {
                 bestScore = dist54;
@@ -16661,7 +11117,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value62 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc62) && value62 < 1000000) { // BFS has found path here
             int dist62 = loc62.distanceSquaredTo(target);
             if (dist62 < bestScore) {
                 bestScore = dist62;
@@ -16670,7 +11126,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value74 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc74) && value74 < 1000000) { // BFS has found path here
             int dist74 = loc74.distanceSquaredTo(target);
             if (dist74 < bestScore) {
                 bestScore = dist74;
@@ -16679,7 +11135,7 @@ public class BabyVision extends BaseRobot {
             }
         }
         
-        if (value78 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc78) && value78 < 1000000) { // BFS has found path here
             int dist78 = loc78.distanceSquaredTo(target);
             if (dist78 < bestScore) {
                 bestScore = dist78;

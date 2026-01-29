@@ -32,7 +32,6 @@ public class Baby extends BaseRobot {
             startTurn();
             //if(roundNum > 100) rc.resign();
             //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
-            //System.out.println((int)'~');
             //rc.resign();
 
             if(tryUpgrade()) {
@@ -130,7 +129,10 @@ Debug.addBytecodeMeasure(" Attack2 ");
         if(upgrade != 0) {
             upgradeLoc = Utils.intToLoc(upgrade);
             upgradeLocExpiration = roundNum;
+            //System.out.println(upgradeLoc.toString());
+            
             rc.setIndicatorLine(rc.getLocation(), upgradeLoc, 0, 255, 0);
+            
         }
         Comms.readSqueaks();
         computeAllyKingInfo();
@@ -180,7 +182,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
         } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
             int healthDiff = health - rc.getHealth();
             if (healthDiff >= 10) { // Defensive
-                System.out.println("defensive attack");
+                //System.out.println("defensive attack");
                 int extraDmg = healthDiff - 10;
                 if ((extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) { // Attack to match health
                     rc.attack(bestLoc, (extraDmg-1)*(extraDmg-1)+1);
@@ -188,7 +190,7 @@ Debug.addBytecodeMeasure(" Attack2 ");
                     rc.attack(bestLoc); // TODO: perhaps place traps
                 }
             } else { // Offensive attack
-                System.out.println("offense attack");
+                //System.out.println("offense attack");
                 rc.attack(bestLoc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
             }
         } else {
@@ -677,7 +679,9 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
                 
                 if(rc.onTheMap(throwLoc.add(bestDir.opposite()))) {
                     MapLocation dest = throwLoc.add(bestDir.opposite());
+                    
                     rc.setIndicatorLine(rc.getLocation(), dest, 0, score, 0);
+                    
                 }
 
                 rc.throwRat();
@@ -892,7 +896,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             rc.becomeRatKing();
             return true;
         }
-        if (rc.getRawCheese() > 200 && rc.canBecomeRatKing()) rc.becomeRatKing(); 
+        if (rc.getRawCheese() > 200 && rc.canBecomeRatKing() && (CheeseMineTracker.nearestMine.isWithinDistanceSquared(rc.getLocation(), 25) || (CatManager.nearestCatPart != null && CatManager.nearestCatPart.isWithinDistanceSquared(nearestRatKing, 10)))) rc.becomeRatKing(); 
         if (upgradeLoc == null && numAliveKings < GameConstants.MAX_NUMBER_OF_RAT_KINGS
         && ((CheeseMineTracker.nearestMine != null 
             && CheeseMineTracker.nearestMine.distanceSquaredTo(nearestRatKing) >= 100  

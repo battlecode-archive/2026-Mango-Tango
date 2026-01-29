@@ -39,9 +39,8 @@ public class {{ robotName }}Vision extends BaseRobot {
         {{ getLocation(0,0).map_var }} = rc.senseMapInfo({{ getLocation(0,0).loc_var }});
 
         // Read local vision
-        {% macro updateLoc(key, value, visibleCone, nearCat)%}
-        //{{ value.value_var }} = 0;
-        //{{ value.dir_var }} = null;
+        {% macro updateLoc(key, value, visibleCone)%}
+        // we need to assign loc_var always in the radius as BFS uses it 
         {{ value.loc_var }} = {{ getLocation(0,0).loc_var }}.translate({{ key[0] }}, {{ key[1] }});
 
 
@@ -54,80 +53,17 @@ public class {{ robotName }}Vision extends BaseRobot {
         }
         {%- endif -%}
         {% else %}
-
-        
-        if (rc.onTheMap({{ value.loc_var }})) {
-            int locID{{ value.id }} = {{ value.loc_var }}.x * 64 + {{ value.loc_var }}.y + 1;
-
-            {%- if key in visibleCone -%}
+        // The king only counts dirt
+        if (rc.onTheMap({{ value.loc_var }})) {            
             {{ value.map_var }} = rc.senseMapInfo({{ value.loc_var }});
 
-
-            if ({{ value.map_var }}.isWall()) {
-                passability{{ value.id }} = {{ infty }};
-                {% if baby %}
-                vals[locID{{ value.id }}] = WALL_BIT;
-                {% endif %}
-                //isDirt{{ value.id }} = 0;
-            } else {
-                {% if baby %}
-                vals[locID{{ value.id }}] = SEEN_BIT;
-                {% endif %}
-                if ({{ value.map_var }}.isDirt()) {
-                    {% if nearCat %}
-                    int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
-                    if (d2 <= 20) {
-                        passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
-                    } else {
-                        passability{{ value.id }} = 1;
-                    }
-                    
-                    {% else %}
-                    passability{{ value.id }} = 1;
-                    {% endif %}
-                } else {
-                    {% if nearCat %}
-                    int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
-                    if (d2 <= 20) {
-                        passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
-                    } else {
-                        passability{{ value.id }} = 0;
-                    }
-                    
-                    {% else %}
-                    passability{{ value.id }} = 0;
-                    {% endif %}
-                    {% if baby %}
-                    if(nearestRatKing != null && {{ value.loc_var }}.isAdjacentTo(nearestRatKing)) {
-                        passability{{ value.id }} += 100;
-                    }
-                    {% endif %}
-                }
-            }
-            {%- elif baby %}
-            if(vals[locID{{ value.id }}] < WALL_BIT) {
-                if (vals[locID{{ value.id }}] == WALL_BIT) {
-                    passability{{ value.id }} = {{ infty }};
-                } else {
-                    {% if nearCat %}
-                    int d2 = {{ value.loc_var }}.distanceSquaredTo(CatManager.nearestCatPart);
-                    if (d2 <= 20) {
-                        passability{{ value.id }} = (20 - d2) * Constants.CAT_BFS_PENALTY;
-                    } else {
-                        passability{{ value.id }} = 0;
-                    }
-                    
-                    {% else %}
-                    passability{{ value.id }} = 0;
-                    {% endif %}
-                }
-                if(nearestRatKing != null && {{ value.loc_var }}.isAdjacentTo(nearestRatKing)) {
-                    passability{{ value.id }} += 100;
-                }
-            } else {
+            if ({{ value.map_var }}.isPassable()) {
+                passability{{ value.id }} = 0;
+            } else if ({{ value.map_var }}.isDirt()) {
+                passability{{ value.id }} = 1;
+            } else if ({{ value.map_var }}.isWall()) {
                 passability{{ value.id }} = {{ infty }};
             }
-            {% endif %}
         } else {
             //{{ value.map_var }} = null;
             passability{{ value.id }} = {{ infty }};
@@ -146,7 +82,7 @@ public class {{ robotName }}Vision extends BaseRobot {
             }
         {%- else %}
             {%- for key, value in visible25.items() %}
-            {{ updateLoc(key,value, visible25, false) }}
+            {{ updateLoc(key,value, visible25) }}
             {% endfor %}
         {% endif %}
     }
@@ -156,15 +92,9 @@ public class {{ robotName }}Vision extends BaseRobot {
     // Function is too large unless we split it up
     {%- for d in range(8) %}
     private static void updateGlobalVision{{ shortDirections[d] }}() throws GameActionException {
-        if (CatManager.nearestCatPart != null) {
         {%- for key, value in visible.items() %}
-            {{ updateLoc(key, value, visibleCones[d], true) }}
+            {{ updateLoc(key, value, visibleCones[d]) }}
         {%- endfor %}
-        } else {
-        {%- for key, value in visible.items() %}
-            {{ updateLoc(key, value, visibleCones[d], false) }}
-        {%- endfor %}
-        }
     }
     {% endfor %}
 
@@ -218,6 +148,7 @@ public class {{ robotName }}Vision extends BaseRobot {
 
     // WARNING: hella slow
     public static MapLocation getFreeUpgradeLoc() throws GameActionException {
+        
         {%- for key, value in visible.items() %}
         {%- if key[0]*key[0] + key[1]*key[1] > 8 -%}
         if(rc.onTheMap({{ value.loc_var }}) && dirtCount{{ value.id }} == 0) return {{ value.loc_var }};
@@ -349,6 +280,8 @@ public class {{ robotName }}Vision extends BaseRobot {
             {{ value.value_var }} += {{ infty }};
         } else if ({{ value.map_var }} != null && {{ value.map_var }}.isDirt()) {
             {{ value.value_var }} += 30;
+        } else if (nearestRatKing.isAdjacentTo({{value.loc_var}})) { // We actually assume a king is a wall, it works pretty well
+            {{ value.value_var }} += {{ infty }};
         } else {
             {{ value.value_var }} += 10;
         }
@@ -418,7 +351,7 @@ public class {{ robotName }}Vision extends BaseRobot {
         int score = 0;
         MapLocation bestEstLoc = null;
         {%- for key, value in visible.items() %}
-        if ({{ value.value_var }} < {{ infty }}) { // BFS has found path here
+        if (rc.onTheMap({{value.loc_var }}) && {{ value.value_var }} < {{ infty }}) { // BFS has found path here
             int dist{{ value.id }} = {{ value.loc_var }}.distanceSquaredTo(target);
             if (dist{{ value.id }} < bestScore) {
                 bestScore = dist{{ value.id }};

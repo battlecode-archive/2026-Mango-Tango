@@ -89,7 +89,6 @@ public class Comms extends BaseRobot {
         for(Message msg : {{ varName }}) {
             {% if count %}
             numSqueakers++;
-            //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);
             {% endif %}
             int message = msg.getBytes();
             switch(message & {{ squeakComms[0].prefix_mask }}) {

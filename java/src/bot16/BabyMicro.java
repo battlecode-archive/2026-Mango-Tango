@@ -1556,7 +1556,7 @@ public class BabyMicro extends BaseRobot {
             switch(state) {
 
                 case STATE_OFFENSIVE:
-                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing;
                     
                     if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
@@ -1579,7 +1579,7 @@ public class BabyMicro extends BaseRobot {
 
                     return closestBabyDist <= M.closestBabyDist;
                 case STATE_DEFENSIVE:
-                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing ? true : false;
+                    if (canAttackRatKing != M.canAttackRatKing) return canAttackRatKing;
                     
                     if (canGetRatNapped - canRatNap != M.canGetRatNapped - M.canRatNap) return canGetRatNapped - canRatNap < M.canGetRatNapped - M.canRatNap;
                     if (canRatNap != M.canRatNap) return canRatNap > M.canRatNap;
@@ -1590,7 +1590,7 @@ public class BabyMicro extends BaseRobot {
                     if (babiesInAttackRange != M.babiesInAttackRange) return babiesInAttackRange < M.babiesInAttackRange;
                     if (canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
-                    if (needStrafe != M.needStrafe) return needStrafe ? false : true;
+                    if (needStrafe != M.needStrafe) return !needStrafe;
                     if (shouldChill && dir==Direction.CENTER) return true;
                     //if (enemyInOurCenter != M.enemyInOurCenter) return enemyInOurCenter > M.enemyInOurCenter;
                     if (enemyInOurVision != M.enemyInOurVision) return enemyInOurVision > M.enemyInOurVision;

@@ -56,6 +56,6 @@ public class Globals extends BaseRobot {
         allowedCatTrap = rc.isCooperation() || (backStabRound <= GameConstants.CAT_TRAP_ROUNDS_AFTER_BACKSTAB && rc.getBackstabbingTeam() == opponent);
 
         // Attack cats if we are in cooperation, or round >= 1200 or we are close to king
-        hungryForCats = (rc.isCooperation() || roundNum >= 1200 || rc.getLocation().isWithinDistanceSquared(nearestRatKing, 30));
+        hungryForCats = (rc.isCooperation() || maxNumBabyRats > 16 || rc.getLocation().isWithinDistanceSquared(nearestRatKing, 30));
     }
 }

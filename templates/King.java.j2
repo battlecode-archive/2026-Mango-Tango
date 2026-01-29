@@ -127,6 +127,11 @@ public class King extends BaseRobot {
         } else {
             Comms.writeRatkingRush(ratkingID, 0);
         }
+        
+        /*if (nearestEnemyKing != null) {
+            Comms.writeRatkingLoc(0, Utils.locToInt(nearestEnemyKing));
+            Comms.writeRatkingRound(0, roundNum);
+        }*/
 
         shouldBuildKing();
 
@@ -241,18 +246,18 @@ public class King extends BaseRobot {
         if (Globals.spendableCheese < Globals.ratBuildCostBuffer
             && !(enemies.length > 0 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) && !(Globals.minNumBabyRats==0)) return;
         
-        if(enemies.length > 0 && allies.length < 5 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) {
+        if(enemies.length > 0 && allies.length < 4 && rc.getAllCheese()-Constants.MIN_CHEESE_BUFFER > Globals.ratBuildCost) {
             emergencySpawn(EnemyTracker.nearestEnemyBaby, false);
             return;
         }
         
         if (((Globals.spendableCheese >= 4*Globals.ratBuildCost && Globals.maxNumBabyRats <= 4) 
-        || (Globals.spendableCheese >= 200 && Globals.maxNumBabyRats <= 8) 
-        || (Globals.spendableCheese >= 500 && Globals.maxNumBabyRats <= 12)
-        || (Globals.spendableCheese >= 1000 && Globals.maxNumBabyRats <= 16)
-        || (Globals.spendableCheese >= 2000)
-        || CheeseMineTracker.cheeseCount >= Globals.ratBuildCost)
-        && !(roundNum <= 100 && Globals.maxNumBabyRats >= 12)) {
+            || (Globals.spendableCheese >= 200 && Globals.maxNumBabyRats <= 8) 
+            || (Globals.spendableCheese >= 500 && Globals.maxNumBabyRats <= 12)
+            || (Globals.spendableCheese >= 1000 && Globals.maxNumBabyRats <= 16)
+            || (Globals.spendableCheese >= 2000)
+            || CheeseMineTracker.cheeseCount >= Globals.ratBuildCost)
+            && !(roundNum <= 100 && Globals.maxNumBabyRats >= 12)) {
             spawn();
         }
     }
@@ -312,7 +317,7 @@ public class King extends BaseRobot {
                 rc.turn(rc.getLocation().directionTo(bestLoc));
             }
         } 
-        rc.buildRat(bestLoc);
+        if(rc.canBuildRat(bestLoc)) rc.buildRat(bestLoc);
     }
 
     public static void tryDigDirt() throws GameActionException {
@@ -404,14 +409,16 @@ public class King extends BaseRobot {
                 if(target != null) {
                     // Desperately spawn more towards upgrade target
                     if(Globals.maxNumBabyRats <= 8 || rc.getAllCheese() > 500 && rc.getLocation().isWithinDistanceSquared(target, 70)) emergencySpawn(target, true);
-
+                    {% if not prod %}
                     rc.setIndicatorLine(rc.getLocation(), target, 0, 255, 0);
+                    {% endif %}
+
                     Comms.writeUpgradeLoc(Utils.locToInt(target));
                 }
             } else {
                 Comms.writeUpgradeLoc(0);
             }
-        } else if(CheeseMineTracker.bigCheeseMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.bigCheeseMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.maxNumBabyRats >= 16 && numAliveKings <= 1) {
+        } else if(CheeseMineTracker.bigCheeseMine != null && !rc.getLocation().isWithinDistanceSquared(CheeseMineTracker.bigCheeseMine, Constants.NEW_RAT_KING_DISTANCE*Constants.NEW_RAT_KING_DISTANCE) && Globals.maxNumBabyRats >= 16 && numAliveKings <= 5) {
             Comms.writeUpgradeLoc(Utils.locToInt(CheeseMineTracker.bigCheeseMine));
         } else {
             Comms.writeUpgradeLoc(0);
@@ -419,46 +426,44 @@ public class King extends BaseRobot {
     }
 
     public static MapLocation getTarget() throws GameActionException {
-
-        if (nearestCheeseLoc != null && rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD) return nearestCheeseLoc;
-
-
-        if (mostCheeseAllyAmount >= 70) {
-            return mostCheeseAlly;
-        }
-
+        MapLocation target = null;
 
         Debug.debugStr.append("kings=" + numAliveKings);
         if(numAliveKings <= 1) {
-            if (CheeseMineTracker.nearestMine != null) {
-                rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.nearestMine, 255, 0, 0);
-                return CheeseMineTracker.nearestMine;
+            if (CheeseMineTracker.bestMine != null) {
+                {% if not prod %}
+                rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestMine, 255, 0, 0);
+                {% endif %}
+                target = CheeseMineTracker.bestMine;
             }
         } else {
-            if (CheeseMineTracker.bestFacilityLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) >= 16) {
+            if (CheeseMineTracker.bestFacilityLocation != null) {
+                {% if not prod %}
                 rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestFacilityLocation, 255, 255, 0);
+                {% endif %}
 
                 // If we are not blocking any holes and best facility location is a wall we stand still.
-                if (rc.canSenseLocation(CheeseMineTracker.bestFacilityLocation) && rc.senseMapInfo(CheeseMineTracker.bestFacilityLocation).isWall() && !PapaVision.blockingHole()) {
-                    return null;
+                if (!(rc.canSenseLocation(CheeseMineTracker.bestFacilityLocation) && rc.senseMapInfo(CheeseMineTracker.bestFacilityLocation).isWall() && !PapaVision.blockingHole())) {
+                    target = CheeseMineTracker.bestFacilityLocation;
                 }
-                return CheeseMineTracker.bestFacilityLocation;
-            } else {
-                return null;
             }
         }
 
+        if (target != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestFacilityLocation) < 16) {
+            // If we are close to target, we can go for other things
+            // This should help teleport cheese through walls
+            if (mostCheeseAllyAmount >= 70) {
+                return mostCheeseAlly;
+            }
 
-        /*if (CheeseMineTracker.bestCheeseMineLocation != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.bestCheeseMineLocation) >= 25) {
-            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.bestCheeseMineLocation, 255, 0, 0);
-            return CheeseMineTracker.bestCheeseMineLocation;
-        }*/
-        
-        /*if (CheeseMineTracker.currentMine != null) {
+            if (nearestCheeseLoc != null && rc.getAllCheese() <= Constants.RAT_KING_PICKUP_CHEESE_THRESHOLD && allies.length == 0) {
+                System.out.println("Going cheese");
+                return nearestCheeseLoc;
+            }
+        } else {
+            return target;
+        }
 
-            rc.setIndicatorLine(rc.getLocation(), CheeseMineTracker.currentMine, 255, 0, 0);
-            return CheeseMineTracker.currentMine;
-        }*/
         // No target, return explore target
         //return null;
         return Explore.getExploreTarget();

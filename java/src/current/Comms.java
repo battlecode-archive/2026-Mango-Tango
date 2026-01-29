@@ -42,20 +42,6 @@ public class Comms extends BaseRobot {
     private static int dirty18;
     private static int buf19;
     private static int dirty19;
-    private static int buf20;
-    private static int dirty20;
-    private static int buf21;
-    private static int dirty21;
-    private static int buf22;
-    private static int dirty22;
-    private static int buf23;
-    private static int dirty23;
-    private static int buf24;
-    private static int dirty24;
-    private static int buf25;
-    private static int dirty25;
-    private static int buf26;
-    private static int dirty26;
     
 
     public static Message[] squeaks0;
@@ -82,13 +68,6 @@ public class Comms extends BaseRobot {
         buf17 = rc.readSharedArray(17);
         buf18 = rc.readSharedArray(18);
         buf19 = rc.readSharedArray(19);
-        buf20 = rc.readSharedArray(20);
-        buf21 = rc.readSharedArray(21);
-        buf22 = rc.readSharedArray(22);
-        buf23 = rc.readSharedArray(23);
-        buf24 = rc.readSharedArray(24);
-        buf25 = rc.readSharedArray(25);
-        buf26 = rc.readSharedArray(26);
         
     }
 
@@ -113,77 +92,18 @@ public class Comms extends BaseRobot {
         switch(dirty17) { case 1: rc.writeSharedArray(17, buf17); dirty17 = 0;}
         switch(dirty18) { case 1: rc.writeSharedArray(18, buf18); dirty18 = 0;}
         switch(dirty19) { case 1: rc.writeSharedArray(19, buf19); dirty19 = 0;}
-        switch(dirty20) { case 1: rc.writeSharedArray(20, buf20); dirty20 = 0;}
-        switch(dirty21) { case 1: rc.writeSharedArray(21, buf21); dirty21 = 0;}
-        switch(dirty22) { case 1: rc.writeSharedArray(22, buf22); dirty22 = 0;}
-        switch(dirty23) { case 1: rc.writeSharedArray(23, buf23); dirty23 = 0;}
-        switch(dirty24) { case 1: rc.writeSharedArray(24, buf24); dirty24 = 0;}
-        switch(dirty25) { case 1: rc.writeSharedArray(25, buf25); dirty25 = 0;}
-        switch(dirty26) { case 1: rc.writeSharedArray(26, buf26); dirty26 = 0;}
         
     }
 
     
         
-    public static int readWallLoc(int idx) throws GameActionException {
-        switch (idx) {
-        case 0: return ((buf0 >>> 0)) | ((buf1 & 3) << 10);
-        case 1: return ((buf1 >>> 2)) | ((buf2 & 15) << 8);
-        case 2: return ((buf2 >>> 4)) | ((buf3 & 63) << 6);
-        case 3: return ((buf3 >>> 6)) | ((buf4 & 255) << 4);
-        case 4: return ((buf4 >>> 8)) | ((buf5 & 1023) << 2);
-        case 5: return ((buf6 >>> 0)) | ((buf7 & 3) << 10);
-        case 6: return ((buf7 >>> 2)) | ((buf8 & 15) << 8);
-        case 7: return ((buf8 >>> 4)) | ((buf9 & 63) << 6);
-        
-            default: Debug.fail("Invalid idx in wall.loc"); return -1;
-        }
-    }
-    
-        
-    public static void writeWallLoc(int idx, int value) throws GameActionException {
-        Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on wall.loc");
-        
-        switch (idx) {
-        case 0:
-             buf0 = (buf0 & 0) | ((value << 0) & 1023);buf1 = (buf1 & 1020) | ((value >> 10) & 1023);dirty0 = 1;dirty1 = 1;
-             break;
-        case 1:
-             buf1 = (buf1 & 3) | ((value << 2) & 1023);buf2 = (buf2 & 1008) | ((value >> 8) & 1023);dirty1 = 1;dirty2 = 1;
-             break;
-        case 2:
-             buf2 = (buf2 & 15) | ((value << 4) & 1023);buf3 = (buf3 & 960) | ((value >> 6) & 1023);dirty2 = 1;dirty3 = 1;
-             break;
-        case 3:
-             buf3 = (buf3 & 63) | ((value << 6) & 1023);buf4 = (buf4 & 768) | ((value >> 4) & 1023);dirty3 = 1;dirty4 = 1;
-             break;
-        case 4:
-             buf4 = (buf4 & 255) | ((value << 8) & 1023);buf5 = (buf5 & 0) | ((value >> 2) & 1023);dirty4 = 1;dirty5 = 1;
-             break;
-        case 5:
-             buf6 = (buf6 & 0) | ((value << 0) & 1023);buf7 = (buf7 & 1020) | ((value >> 10) & 1023);dirty6 = 1;dirty7 = 1;
-             break;
-        case 6:
-             buf7 = (buf7 & 3) | ((value << 2) & 1023);buf8 = (buf8 & 1008) | ((value >> 8) & 1023);dirty7 = 1;dirty8 = 1;
-             break;
-        case 7:
-             buf8 = (buf8 & 15) | ((value << 4) & 1023);buf9 = (buf9 & 960) | ((value >> 6) & 1023);dirty8 = 1;dirty9 = 1;
-             break;
-        
-            default: Debug.fail("Comms: invalid idx in wall.loc");
-        }
-    }
-    
-    
-    
-        
     public static int readRatkingLoc(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return ((buf9 >>> 6)) | ((buf10 & 255) << 4);
-        case 1: return ((buf12 >>> 3)) | ((buf13 & 31) << 7);
-        case 2: return ((buf15 >>> 0)) | ((buf16 & 3) << 10);
-        case 3: return ((buf17 >>> 7)) | ((buf18 & 511) << 3);
-        case 4: return ((buf20 >>> 4)) | ((buf21 & 63) << 6);
+        case 0: return ((buf0 >>> 0)) | ((buf1 & 3) << 10);
+        case 1: return ((buf2 >>> 7)) | ((buf3 & 511) << 3);
+        case 2: return ((buf5 >>> 4)) | ((buf6 & 63) << 6);
+        case 3: return ((buf8 >>> 1)) | ((buf9 & 7) << 9);
+        case 4: return ((buf10 >>> 8)) | ((buf11 & 1023) << 2);
         
             default: Debug.fail("Invalid idx in ratking.loc"); return -1;
         }
@@ -195,19 +115,19 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf9 = (buf9 & 63) | ((value << 6) & 1023);buf10 = (buf10 & 768) | ((value >> 4) & 1023);dirty9 = 1;dirty10 = 1;
+             buf0 = (buf0 & 0) | ((value << 0) & 1023);buf1 = (buf1 & 1020) | ((value >> 10) & 1023);dirty0 = 1;dirty1 = 1;
              break;
         case 1:
-             buf12 = (buf12 & 7) | ((value << 3) & 1023);buf13 = (buf13 & 992) | ((value >> 7) & 1023);dirty12 = 1;dirty13 = 1;
+             buf2 = (buf2 & 127) | ((value << 7) & 1023);buf3 = (buf3 & 512) | ((value >> 3) & 1023);dirty2 = 1;dirty3 = 1;
              break;
         case 2:
-             buf15 = (buf15 & 0) | ((value << 0) & 1023);buf16 = (buf16 & 1020) | ((value >> 10) & 1023);dirty15 = 1;dirty16 = 1;
+             buf5 = (buf5 & 15) | ((value << 4) & 1023);buf6 = (buf6 & 960) | ((value >> 6) & 1023);dirty5 = 1;dirty6 = 1;
              break;
         case 3:
-             buf17 = (buf17 & 127) | ((value << 7) & 1023);buf18 = (buf18 & 512) | ((value >> 3) & 1023);dirty17 = 1;dirty18 = 1;
+             buf8 = (buf8 & 1) | ((value << 1) & 1023);buf9 = (buf9 & 1016) | ((value >> 9) & 1023);dirty8 = 1;dirty9 = 1;
              break;
         case 4:
-             buf20 = (buf20 & 15) | ((value << 4) & 1023);buf21 = (buf21 & 960) | ((value >> 6) & 1023);dirty20 = 1;dirty21 = 1;
+             buf10 = (buf10 & 255) | ((value << 8) & 1023);buf11 = (buf11 & 0) | ((value >> 2) & 1023);dirty10 = 1;dirty11 = 1;
              break;
         
             default: Debug.fail("Comms: invalid idx in ratking.loc");
@@ -219,11 +139,11 @@ public class Comms extends BaseRobot {
         
     public static int readRatkingHeartbeat(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return (buf10 >>> 8) & 3;
-        case 1: return (buf13 >>> 5) & 3;
-        case 2: return (buf16 >>> 2) & 3;
-        case 3: return ((buf18 >>> 9)) | ((buf19 & 1) << 1);
-        case 4: return (buf21 >>> 6) & 3;
+        case 0: return (buf1 >>> 2) & 3;
+        case 1: return ((buf3 >>> 9)) | ((buf4 & 1) << 1);
+        case 2: return (buf6 >>> 6) & 3;
+        case 3: return (buf9 >>> 3) & 3;
+        case 4: return (buf12 & 3);
         
             default: Debug.fail("Invalid idx in ratking.heartbeat"); return -1;
         }
@@ -235,19 +155,19 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf10 = (buf10 & 255) | (value << 8);dirty10 = 1;
+             buf1 = (buf1 & 1011) | (value << 2);dirty1 = 1;
              break;
         case 1:
-             buf13 = (buf13 & 927) | (value << 5);dirty13 = 1;
+             buf3 = (buf3 & 511) | ((value << 9) & 1023);buf4 = (buf4 & 1022) | ((value >> 1) & 1023);dirty3 = 1;dirty4 = 1;
              break;
         case 2:
-             buf16 = (buf16 & 1011) | (value << 2);dirty16 = 1;
+             buf6 = (buf6 & 831) | (value << 6);dirty6 = 1;
              break;
         case 3:
-             buf18 = (buf18 & 511) | ((value << 9) & 1023);buf19 = (buf19 & 1022) | ((value >> 1) & 1023);dirty18 = 1;dirty19 = 1;
+             buf9 = (buf9 & 999) | (value << 3);dirty9 = 1;
              break;
         case 4:
-             buf21 = (buf21 & 831) | (value << 6);dirty21 = 1;
+             buf12 = (buf12 & 1020) | value;dirty12 = 1;
              break;
         
             default: Debug.fail("Comms: invalid idx in ratking.heartbeat");
@@ -259,11 +179,11 @@ public class Comms extends BaseRobot {
         
     public static int readRatkingRush(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return ((buf11 >>> 0)) | ((buf12 & 3) << 10);
-        case 1: return ((buf13 >>> 7)) | ((buf14 & 511) << 3);
-        case 2: return ((buf16 >>> 4)) | ((buf17 & 63) << 6);
-        case 3: return ((buf19 >>> 1)) | ((buf20 & 7) << 9);
-        case 4: return ((buf21 >>> 8)) | ((buf22 & 1023) << 2);
+        case 0: return ((buf1 >>> 4)) | ((buf2 & 63) << 6);
+        case 1: return ((buf4 >>> 1)) | ((buf5 & 7) << 9);
+        case 2: return ((buf6 >>> 8)) | ((buf7 & 1023) << 2);
+        case 3: return ((buf9 >>> 5)) | ((buf10 & 127) << 5);
+        case 4: return ((buf12 >>> 2)) | ((buf13 & 15) << 8);
         
             default: Debug.fail("Invalid idx in ratking.rush"); return -1;
         }
@@ -275,19 +195,19 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf11 = (buf11 & 0) | ((value << 0) & 1023);buf12 = (buf12 & 1020) | ((value >> 10) & 1023);dirty11 = 1;dirty12 = 1;
+             buf1 = (buf1 & 15) | ((value << 4) & 1023);buf2 = (buf2 & 960) | ((value >> 6) & 1023);dirty1 = 1;dirty2 = 1;
              break;
         case 1:
-             buf13 = (buf13 & 127) | ((value << 7) & 1023);buf14 = (buf14 & 512) | ((value >> 3) & 1023);dirty13 = 1;dirty14 = 1;
+             buf4 = (buf4 & 1) | ((value << 1) & 1023);buf5 = (buf5 & 1016) | ((value >> 9) & 1023);dirty4 = 1;dirty5 = 1;
              break;
         case 2:
-             buf16 = (buf16 & 15) | ((value << 4) & 1023);buf17 = (buf17 & 960) | ((value >> 6) & 1023);dirty16 = 1;dirty17 = 1;
+             buf6 = (buf6 & 255) | ((value << 8) & 1023);buf7 = (buf7 & 0) | ((value >> 2) & 1023);dirty6 = 1;dirty7 = 1;
              break;
         case 3:
-             buf19 = (buf19 & 1) | ((value << 1) & 1023);buf20 = (buf20 & 1016) | ((value >> 9) & 1023);dirty19 = 1;dirty20 = 1;
+             buf9 = (buf9 & 31) | ((value << 5) & 1023);buf10 = (buf10 & 896) | ((value >> 5) & 1023);dirty9 = 1;dirty10 = 1;
              break;
         case 4:
-             buf21 = (buf21 & 255) | ((value << 8) & 1023);buf22 = (buf22 & 0) | ((value >> 2) & 1023);dirty21 = 1;dirty22 = 1;
+             buf12 = (buf12 & 3) | ((value << 2) & 1023);buf13 = (buf13 & 1008) | ((value >> 8) & 1023);dirty12 = 1;dirty13 = 1;
              break;
         
             default: Debug.fail("Comms: invalid idx in ratking.rush");
@@ -299,11 +219,11 @@ public class Comms extends BaseRobot {
         
     public static int readRatkingLowhp(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return (buf12 >>> 2) & 1;
-        case 1: return (buf14 >>> 9) & 1;
-        case 2: return (buf17 >>> 6) & 1;
-        case 3: return (buf20 >>> 3) & 1;
-        case 4: return (buf23 & 1);
+        case 0: return (buf2 >>> 6) & 1;
+        case 1: return (buf5 >>> 3) & 1;
+        case 2: return (buf8 & 1);
+        case 3: return (buf10 >>> 7) & 1;
+        case 4: return (buf13 >>> 4) & 1;
         
             default: Debug.fail("Invalid idx in ratking.lowhp"); return -1;
         }
@@ -315,19 +235,19 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf12 = (buf12 & 1019) | (value << 2);dirty12 = 1;
+             buf2 = (buf2 & 959) | (value << 6);dirty2 = 1;
              break;
         case 1:
-             buf14 = (buf14 & 511) | (value << 9);dirty14 = 1;
+             buf5 = (buf5 & 1015) | (value << 3);dirty5 = 1;
              break;
         case 2:
-             buf17 = (buf17 & 959) | (value << 6);dirty17 = 1;
+             buf8 = (buf8 & 1022) | value;dirty8 = 1;
              break;
         case 3:
-             buf20 = (buf20 & 1015) | (value << 3);dirty20 = 1;
+             buf10 = (buf10 & 895) | (value << 7);dirty10 = 1;
              break;
         case 4:
-             buf23 = (buf23 & 1022) | value;dirty23 = 1;
+             buf13 = (buf13 & 1007) | (value << 4);dirty13 = 1;
              break;
         
             default: Debug.fail("Comms: invalid idx in ratking.lowhp");
@@ -338,14 +258,14 @@ public class Comms extends BaseRobot {
     
         
     public static int readUpgradeLoc() throws GameActionException {
-        return ((buf23 >>> 1)) | ((buf24 & 7) << 9);
+        return ((buf13 >>> 5)) | ((buf14 & 127) << 5);
     }
         
     public static void writeUpgradeLoc(int value) throws GameActionException {
         
         Debug.assertThat((0<= value) && (value <= 4095), "Writing more than allowed on upgrade.loc");
         
-        buf23 = (buf23 & 1) | ((value << 1) & 1023);buf24 = (buf24 & 1016) | ((value >> 9) & 1023);dirty23 = 1;dirty24 = 1;
+        buf13 = (buf13 & 31) | ((value << 5) & 1023);buf14 = (buf14 & 896) | ((value >> 5) & 1023);dirty13 = 1;dirty14 = 1;
     }
     
     
@@ -353,8 +273,8 @@ public class Comms extends BaseRobot {
         
     public static int readEnemykingLoc(int idx) throws GameActionException {
         switch (idx) {
-        case 0: return ((buf24 >>> 3)) | ((buf25 & 31) << 7);
-        case 1: return ((buf25 >>> 5)) | ((buf26 & 127) << 5);
+        case 0: return ((buf14 >>> 7)) | ((buf15 & 511) << 3);
+        case 1: return ((buf17 >>> 0)) | ((buf18 & 3) << 10);
         
             default: Debug.fail("Invalid idx in enemyking.loc"); return -1;
         }
@@ -366,10 +286,10 @@ public class Comms extends BaseRobot {
         
         switch (idx) {
         case 0:
-             buf24 = (buf24 & 7) | ((value << 3) & 1023);buf25 = (buf25 & 992) | ((value >> 7) & 1023);dirty24 = 1;dirty25 = 1;
+             buf14 = (buf14 & 127) | ((value << 7) & 1023);buf15 = (buf15 & 512) | ((value >> 3) & 1023);dirty14 = 1;dirty15 = 1;
              break;
         case 1:
-             buf25 = (buf25 & 31) | ((value << 5) & 1023);buf26 = (buf26 & 896) | ((value >> 5) & 1023);dirty25 = 1;dirty26 = 1;
+             buf17 = (buf17 & 0) | ((value << 0) & 1023);buf18 = (buf18 & 1020) | ((value >> 10) & 1023);dirty17 = 1;dirty18 = 1;
              break;
         
             default: Debug.fail("Comms: invalid idx in enemyking.loc");
@@ -379,15 +299,29 @@ public class Comms extends BaseRobot {
     
     
         
-    public static int readSymmetrySym() throws GameActionException {
-        return (buf26 >>> 7) & 7;
+    public static int readEnemykingRound(int idx) throws GameActionException {
+        switch (idx) {
+        case 0: return ((buf15 >>> 9)) | ((buf16 & 1023) << 1);
+        case 1: return ((buf18 >>> 2)) | ((buf19 & 7) << 8);
+        
+            default: Debug.fail("Invalid idx in enemyking.round"); return -1;
+        }
     }
+    
         
-    public static void writeSymmetrySym(int value) throws GameActionException {
+    public static void writeEnemykingRound(int idx, int value) throws GameActionException {
+        Debug.assertThat((0<= value) && (value <= 2047), "Writing more than allowed on enemyking.round");
         
-        Debug.assertThat((0<= value) && (value <= 7), "Writing more than allowed on symmetry.sym");
+        switch (idx) {
+        case 0:
+             buf15 = (buf15 & 511) | ((value << 9) & 1023);buf16 = (buf16 & 0) | ((value >> 1) & 1023);dirty15 = 1;dirty16 = 1;
+             break;
+        case 1:
+             buf18 = (buf18 & 3) | ((value << 2) & 1023);buf19 = (buf19 & 1016) | ((value >> 8) & 1023);dirty18 = 1;dirty19 = 1;
+             break;
         
-        buf26 = (buf26 & 127) | (value << 7);dirty26 = 1;
+            default: Debug.fail("Comms: invalid idx in enemyking.round");
+        }
     }
     
     
@@ -488,7 +422,6 @@ public class Comms extends BaseRobot {
         for(Message msg : squeaks0) {
             
             numSqueakers++;
-            //rc.setIndicatorLine(rc.getLocation(), msg.getSource(), 0, 150, 200);
             
             int message = msg.getBytes();
             switch(message & 7) {

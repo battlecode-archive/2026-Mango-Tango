@@ -148,15 +148,15 @@ public class BaseRobot {
             } else if (Globals.spendableCheese > Constants.CHEESE_BUFFER) {
                 int healthDiff = bestEnemy.getHealth() - rc.getHealth();
                 if (healthDiff >= 10) { // Defensive
-                    System.out.println("defensive attack");
+                    //System.out.println("defensive attack");
                     int extraDmg = healthDiff - 10;
                     rc.attack(loc, (extraDmg-1)*(extraDmg-1)+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY ? (extraDmg-1)*(extraDmg-1)+1 : 0);
                 } else { // Offensive attack
-                    System.out.println("offense attack");
+                    //System.out.println("offense attack");
                     rc.attack(loc, (healthDiff >= 0 && healthDiff*healthDiff+1 <= Constants.SPONSOR_ATTACK_DURING_STABILITY) ? healthDiff*healthDiff+1 : 0);
                 }
             } else {
-                System.out.println("Cheap attack");
+                //System.out.println("Cheap attack");
                 rc.attack(loc);
             }
         }
@@ -175,16 +175,18 @@ public class BaseRobot {
         for(MapInfo info : rc.senseNearbyMapInfos()) {
             if(info.getCheeseAmount() <= 0) continue;
             MapLocation loc = info.getMapLocation();
-            if((rc.getType() == UnitType.RAT_KING ? (PapaVision.getBFSValue(loc) >= 1000000 && !loc.isAdjacentTo(rc.getLocation())) : (BabyVision.getBFSValue(loc) >= 100))) continue;
+            if((rc.getType() == UnitType.BABY_RAT && BabyVision.getBFSValue(loc) >= 1000000)) continue;
             int dist = rc.getLocation().distanceSquaredTo(loc);
             cheeseCount += info.getCheeseAmount();
-
             if(dist < bestDist) {
                 bestDist = dist;
                 nearestCheeseLoc = loc;
             }
         }
+        
         if(nearestCheeseLoc != null) rc.setIndicatorLine(rc.getLocation(), nearestCheeseLoc, 255, 255, 0);
+        
+
         if(nearestCheeseLoc != null && rc.canPickUpCheese(nearestCheeseLoc)) {
             rc.pickUpCheese(nearestCheeseLoc);
         }

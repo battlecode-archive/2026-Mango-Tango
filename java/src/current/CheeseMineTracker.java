@@ -7,6 +7,7 @@ public class CheeseMineTracker extends BaseRobot {
     public static MapLocation nearestMine = null;
     public static boolean visitedMine = false;
 
+    public static MapLocation bestMine = null;
     public static MapLocation bigCheeseMine = null;
 
     public static int numCheeseMines = 0;
@@ -92,9 +93,11 @@ public class CheeseMineTracker extends BaseRobot {
                 }
                 
 
+                // Dismiss already served big mines
+                if (loc.equals(bigCheeseMine) && servedDist <= 200) bigCheeseMine = null;
                 // Weighted centroid of mines which are not served
                 if(servedDist > Constants.SERVICE_RADIUS_SQ && !(bestFacilityLocation != null && servedDist == 999 && dist >= 200)) { // Not served
-                    if (rc.getType() == UnitType.RAT_KING) rc.setIndicatorDot(loc, 0, 150, 255);
+                    rc.setIndicatorDot(loc, 0, 150, 255);
                     double weight = Math.max(1, servedDist);  
                     //int weight = 1;
                     facilityScore += Math.min(dist, servedDist);      // sum of distances
@@ -105,14 +108,27 @@ public class CheeseMineTracker extends BaseRobot {
             }
         }
 
-        // Decay score so if for example a cheese mine is served by other kings we may change place
-        bestFacilityScore = (int)(bestFacilityScore * 1.05);
+        if (rc.getType() == UnitType.RAT_KING) {
+            // Decay score so if for example a cheese mine is served by other kings we may change place
+            bestFacilityScore = (int)(bestFacilityScore * 1.05);
 
-        if (denominator > 0 && bestFacilityScore > facilityScore) {
-            bestFacilityScore = facilityScore;
-            bestFacilityLocation = new MapLocation((int) (sumX / denominator), (int) (sumY / denominator));
+            if (denominator > 0 && bestFacilityScore > facilityScore) {
+                bestFacilityScore = facilityScore;
+                bestFacilityLocation = new MapLocation((int) (sumX / denominator), (int) (sumY / denominator));
+            }
+
+            // Second pass to find the closest mine
+            int mineFacilityDist = 9999;
+            for (int i = 1; i < cheeseMines.keys.length(); i += 3) {
+                MapLocation loc = new MapLocation((int) cheeseMines.keys.charAt(i), (int) cheeseMines.keys.charAt(i + 1));
+                int dist = bestFacilityLocation.distanceSquaredTo(loc);
+                if (dist < mineFacilityDist) {
+                    mineFacilityDist = dist;
+                    bestMine = loc;
+                }
+            }
         }
-
+        
         
 
         // Send new cheese mine to king
