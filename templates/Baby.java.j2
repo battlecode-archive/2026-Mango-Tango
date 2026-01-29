@@ -205,7 +205,7 @@ public class Baby extends BaseRobot {
     public static void endTurn() throws GameActionException {
         
         Comms.push();
-
+        BabyVision.gatherVisionInfo(1000);
 
     {% if not prod %}
         int roundEnd = rc.getRoundNum();

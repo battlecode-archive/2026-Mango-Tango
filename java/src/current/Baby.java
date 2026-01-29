@@ -226,7 +226,7 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     public static void endTurn() throws GameActionException {
         
         Comms.push();
-
+        BabyVision.gatherVisionInfo(1000);
 
     
         int roundEnd = rc.getRoundNum();

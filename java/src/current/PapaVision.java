@@ -1204,2595 +1204,1947 @@ public class PapaVision extends BaseRobot {
 
         
             
-        //value60 = 0;
-        //dir60 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc60 = loc60.translate(0, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc60)) {            
+            map60 = rc.senseMapInfo(loc60);
 
-        if (rc.onTheMap(loc60)) {
-            int locID60 = loc60.x * 64 + loc60.y + 1;map60 = rc.senseMapInfo(loc60);
-            if (map60.isWall()) {
+            if (map60.isPassable()) {
+                passability60 = 0;
+            } else if (map60.isDirt()) {
+                passability60 = 1;
+            } else if (map60.isWall()) {
                 passability60 = 1000000;
-                
-                //isDirt60 = 0;
-            } else {
-                
-                if (map60.isDirt()) {
-                    
-                    passability60 = 1;
-                    
-                } else {
-                    
-                    passability60 = 0;
-                    
-                    
-                }
             }
         } else {
             //map60 = null;
             passability60 = 1000000;
         }
         
+        
             
             
-        //value49 = 0;
-        //dir49 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc49 = loc60.translate(0, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc49)) {            
+            map49 = rc.senseMapInfo(loc49);
 
-        if (rc.onTheMap(loc49)) {
-            int locID49 = loc49.x * 64 + loc49.y + 1;map49 = rc.senseMapInfo(loc49);
-            if (map49.isWall()) {
+            if (map49.isPassable()) {
+                passability49 = 0;
+            } else if (map49.isDirt()) {
+                passability49 = 1;
+            } else if (map49.isWall()) {
                 passability49 = 1000000;
-                
-                //isDirt49 = 0;
-            } else {
-                
-                if (map49.isDirt()) {
-                    
-                    passability49 = 1;
-                    
-                } else {
-                    
-                    passability49 = 0;
-                    
-                    
-                }
             }
         } else {
             //map49 = null;
             passability49 = 1000000;
         }
         
+        
             
             
-        //value59 = 0;
-        //dir59 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc59 = loc60.translate(-1, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc59)) {            
+            map59 = rc.senseMapInfo(loc59);
 
-        if (rc.onTheMap(loc59)) {
-            int locID59 = loc59.x * 64 + loc59.y + 1;map59 = rc.senseMapInfo(loc59);
-            if (map59.isWall()) {
+            if (map59.isPassable()) {
+                passability59 = 0;
+            } else if (map59.isDirt()) {
+                passability59 = 1;
+            } else if (map59.isWall()) {
                 passability59 = 1000000;
-                
-                //isDirt59 = 0;
-            } else {
-                
-                if (map59.isDirt()) {
-                    
-                    passability59 = 1;
-                    
-                } else {
-                    
-                    passability59 = 0;
-                    
-                    
-                }
             }
         } else {
             //map59 = null;
             passability59 = 1000000;
         }
         
+        
             
             
-        //value61 = 0;
-        //dir61 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc61 = loc60.translate(1, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc61)) {            
+            map61 = rc.senseMapInfo(loc61);
 
-        if (rc.onTheMap(loc61)) {
-            int locID61 = loc61.x * 64 + loc61.y + 1;map61 = rc.senseMapInfo(loc61);
-            if (map61.isWall()) {
+            if (map61.isPassable()) {
+                passability61 = 0;
+            } else if (map61.isDirt()) {
+                passability61 = 1;
+            } else if (map61.isWall()) {
                 passability61 = 1000000;
-                
-                //isDirt61 = 0;
-            } else {
-                
-                if (map61.isDirt()) {
-                    
-                    passability61 = 1;
-                    
-                } else {
-                    
-                    passability61 = 0;
-                    
-                    
-                }
             }
         } else {
             //map61 = null;
             passability61 = 1000000;
         }
         
+        
             
             
-        //value71 = 0;
-        //dir71 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc71 = loc60.translate(0, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc71)) {            
+            map71 = rc.senseMapInfo(loc71);
 
-        if (rc.onTheMap(loc71)) {
-            int locID71 = loc71.x * 64 + loc71.y + 1;map71 = rc.senseMapInfo(loc71);
-            if (map71.isWall()) {
+            if (map71.isPassable()) {
+                passability71 = 0;
+            } else if (map71.isDirt()) {
+                passability71 = 1;
+            } else if (map71.isWall()) {
                 passability71 = 1000000;
-                
-                //isDirt71 = 0;
-            } else {
-                
-                if (map71.isDirt()) {
-                    
-                    passability71 = 1;
-                    
-                } else {
-                    
-                    passability71 = 0;
-                    
-                    
-                }
             }
         } else {
             //map71 = null;
             passability71 = 1000000;
         }
         
+        
             
             
-        //value48 = 0;
-        //dir48 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc48 = loc60.translate(-1, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc48)) {            
+            map48 = rc.senseMapInfo(loc48);
 
-        if (rc.onTheMap(loc48)) {
-            int locID48 = loc48.x * 64 + loc48.y + 1;map48 = rc.senseMapInfo(loc48);
-            if (map48.isWall()) {
+            if (map48.isPassable()) {
+                passability48 = 0;
+            } else if (map48.isDirt()) {
+                passability48 = 1;
+            } else if (map48.isWall()) {
                 passability48 = 1000000;
-                
-                //isDirt48 = 0;
-            } else {
-                
-                if (map48.isDirt()) {
-                    
-                    passability48 = 1;
-                    
-                } else {
-                    
-                    passability48 = 0;
-                    
-                    
-                }
             }
         } else {
             //map48 = null;
             passability48 = 1000000;
         }
         
+        
             
             
-        //value50 = 0;
-        //dir50 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc50 = loc60.translate(1, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc50)) {            
+            map50 = rc.senseMapInfo(loc50);
 
-        if (rc.onTheMap(loc50)) {
-            int locID50 = loc50.x * 64 + loc50.y + 1;map50 = rc.senseMapInfo(loc50);
-            if (map50.isWall()) {
+            if (map50.isPassable()) {
+                passability50 = 0;
+            } else if (map50.isDirt()) {
+                passability50 = 1;
+            } else if (map50.isWall()) {
                 passability50 = 1000000;
-                
-                //isDirt50 = 0;
-            } else {
-                
-                if (map50.isDirt()) {
-                    
-                    passability50 = 1;
-                    
-                } else {
-                    
-                    passability50 = 0;
-                    
-                    
-                }
             }
         } else {
             //map50 = null;
             passability50 = 1000000;
         }
         
+        
             
             
-        //value70 = 0;
-        //dir70 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc70 = loc60.translate(-1, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc70)) {            
+            map70 = rc.senseMapInfo(loc70);
 
-        if (rc.onTheMap(loc70)) {
-            int locID70 = loc70.x * 64 + loc70.y + 1;map70 = rc.senseMapInfo(loc70);
-            if (map70.isWall()) {
+            if (map70.isPassable()) {
+                passability70 = 0;
+            } else if (map70.isDirt()) {
+                passability70 = 1;
+            } else if (map70.isWall()) {
                 passability70 = 1000000;
-                
-                //isDirt70 = 0;
-            } else {
-                
-                if (map70.isDirt()) {
-                    
-                    passability70 = 1;
-                    
-                } else {
-                    
-                    passability70 = 0;
-                    
-                    
-                }
             }
         } else {
             //map70 = null;
             passability70 = 1000000;
         }
         
+        
             
             
-        //value72 = 0;
-        //dir72 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc72 = loc60.translate(1, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc72)) {            
+            map72 = rc.senseMapInfo(loc72);
 
-        if (rc.onTheMap(loc72)) {
-            int locID72 = loc72.x * 64 + loc72.y + 1;map72 = rc.senseMapInfo(loc72);
-            if (map72.isWall()) {
+            if (map72.isPassable()) {
+                passability72 = 0;
+            } else if (map72.isDirt()) {
+                passability72 = 1;
+            } else if (map72.isWall()) {
                 passability72 = 1000000;
-                
-                //isDirt72 = 0;
-            } else {
-                
-                if (map72.isDirt()) {
-                    
-                    passability72 = 1;
-                    
-                } else {
-                    
-                    passability72 = 0;
-                    
-                    
-                }
             }
         } else {
             //map72 = null;
             passability72 = 1000000;
         }
         
+        
             
             
-        //value38 = 0;
-        //dir38 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc38 = loc60.translate(0, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc38)) {            
+            map38 = rc.senseMapInfo(loc38);
 
-        if (rc.onTheMap(loc38)) {
-            int locID38 = loc38.x * 64 + loc38.y + 1;map38 = rc.senseMapInfo(loc38);
-            if (map38.isWall()) {
+            if (map38.isPassable()) {
+                passability38 = 0;
+            } else if (map38.isDirt()) {
+                passability38 = 1;
+            } else if (map38.isWall()) {
                 passability38 = 1000000;
-                
-                //isDirt38 = 0;
-            } else {
-                
-                if (map38.isDirt()) {
-                    
-                    passability38 = 1;
-                    
-                } else {
-                    
-                    passability38 = 0;
-                    
-                    
-                }
             }
         } else {
             //map38 = null;
             passability38 = 1000000;
         }
         
+        
             
             
-        //value58 = 0;
-        //dir58 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc58 = loc60.translate(-2, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc58)) {            
+            map58 = rc.senseMapInfo(loc58);
 
-        if (rc.onTheMap(loc58)) {
-            int locID58 = loc58.x * 64 + loc58.y + 1;map58 = rc.senseMapInfo(loc58);
-            if (map58.isWall()) {
+            if (map58.isPassable()) {
+                passability58 = 0;
+            } else if (map58.isDirt()) {
+                passability58 = 1;
+            } else if (map58.isWall()) {
                 passability58 = 1000000;
-                
-                //isDirt58 = 0;
-            } else {
-                
-                if (map58.isDirt()) {
-                    
-                    passability58 = 1;
-                    
-                } else {
-                    
-                    passability58 = 0;
-                    
-                    
-                }
             }
         } else {
             //map58 = null;
             passability58 = 1000000;
         }
         
+        
             
             
-        //value62 = 0;
-        //dir62 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc62 = loc60.translate(2, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc62)) {            
+            map62 = rc.senseMapInfo(loc62);
 
-        if (rc.onTheMap(loc62)) {
-            int locID62 = loc62.x * 64 + loc62.y + 1;map62 = rc.senseMapInfo(loc62);
-            if (map62.isWall()) {
+            if (map62.isPassable()) {
+                passability62 = 0;
+            } else if (map62.isDirt()) {
+                passability62 = 1;
+            } else if (map62.isWall()) {
                 passability62 = 1000000;
-                
-                //isDirt62 = 0;
-            } else {
-                
-                if (map62.isDirt()) {
-                    
-                    passability62 = 1;
-                    
-                } else {
-                    
-                    passability62 = 0;
-                    
-                    
-                }
             }
         } else {
             //map62 = null;
             passability62 = 1000000;
         }
         
+        
             
             
-        //value82 = 0;
-        //dir82 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc82 = loc60.translate(0, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc82)) {            
+            map82 = rc.senseMapInfo(loc82);
 
-        if (rc.onTheMap(loc82)) {
-            int locID82 = loc82.x * 64 + loc82.y + 1;map82 = rc.senseMapInfo(loc82);
-            if (map82.isWall()) {
+            if (map82.isPassable()) {
+                passability82 = 0;
+            } else if (map82.isDirt()) {
+                passability82 = 1;
+            } else if (map82.isWall()) {
                 passability82 = 1000000;
-                
-                //isDirt82 = 0;
-            } else {
-                
-                if (map82.isDirt()) {
-                    
-                    passability82 = 1;
-                    
-                } else {
-                    
-                    passability82 = 0;
-                    
-                    
-                }
             }
         } else {
             //map82 = null;
             passability82 = 1000000;
         }
         
+        
             
             
-        //value37 = 0;
-        //dir37 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc37 = loc60.translate(-1, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc37)) {            
+            map37 = rc.senseMapInfo(loc37);
 
-        if (rc.onTheMap(loc37)) {
-            int locID37 = loc37.x * 64 + loc37.y + 1;map37 = rc.senseMapInfo(loc37);
-            if (map37.isWall()) {
+            if (map37.isPassable()) {
+                passability37 = 0;
+            } else if (map37.isDirt()) {
+                passability37 = 1;
+            } else if (map37.isWall()) {
                 passability37 = 1000000;
-                
-                //isDirt37 = 0;
-            } else {
-                
-                if (map37.isDirt()) {
-                    
-                    passability37 = 1;
-                    
-                } else {
-                    
-                    passability37 = 0;
-                    
-                    
-                }
             }
         } else {
             //map37 = null;
             passability37 = 1000000;
         }
         
+        
             
             
-        //value39 = 0;
-        //dir39 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc39 = loc60.translate(1, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc39)) {            
+            map39 = rc.senseMapInfo(loc39);
 
-        if (rc.onTheMap(loc39)) {
-            int locID39 = loc39.x * 64 + loc39.y + 1;map39 = rc.senseMapInfo(loc39);
-            if (map39.isWall()) {
+            if (map39.isPassable()) {
+                passability39 = 0;
+            } else if (map39.isDirt()) {
+                passability39 = 1;
+            } else if (map39.isWall()) {
                 passability39 = 1000000;
-                
-                //isDirt39 = 0;
-            } else {
-                
-                if (map39.isDirt()) {
-                    
-                    passability39 = 1;
-                    
-                } else {
-                    
-                    passability39 = 0;
-                    
-                    
-                }
             }
         } else {
             //map39 = null;
             passability39 = 1000000;
         }
         
+        
             
             
-        //value47 = 0;
-        //dir47 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc47 = loc60.translate(-2, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc47)) {            
+            map47 = rc.senseMapInfo(loc47);
 
-        if (rc.onTheMap(loc47)) {
-            int locID47 = loc47.x * 64 + loc47.y + 1;map47 = rc.senseMapInfo(loc47);
-            if (map47.isWall()) {
+            if (map47.isPassable()) {
+                passability47 = 0;
+            } else if (map47.isDirt()) {
+                passability47 = 1;
+            } else if (map47.isWall()) {
                 passability47 = 1000000;
-                
-                //isDirt47 = 0;
-            } else {
-                
-                if (map47.isDirt()) {
-                    
-                    passability47 = 1;
-                    
-                } else {
-                    
-                    passability47 = 0;
-                    
-                    
-                }
             }
         } else {
             //map47 = null;
             passability47 = 1000000;
         }
         
+        
             
             
-        //value51 = 0;
-        //dir51 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc51 = loc60.translate(2, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc51)) {            
+            map51 = rc.senseMapInfo(loc51);
 
-        if (rc.onTheMap(loc51)) {
-            int locID51 = loc51.x * 64 + loc51.y + 1;map51 = rc.senseMapInfo(loc51);
-            if (map51.isWall()) {
+            if (map51.isPassable()) {
+                passability51 = 0;
+            } else if (map51.isDirt()) {
+                passability51 = 1;
+            } else if (map51.isWall()) {
                 passability51 = 1000000;
-                
-                //isDirt51 = 0;
-            } else {
-                
-                if (map51.isDirt()) {
-                    
-                    passability51 = 1;
-                    
-                } else {
-                    
-                    passability51 = 0;
-                    
-                    
-                }
             }
         } else {
             //map51 = null;
             passability51 = 1000000;
         }
         
+        
             
             
-        //value69 = 0;
-        //dir69 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc69 = loc60.translate(-2, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc69)) {            
+            map69 = rc.senseMapInfo(loc69);
 
-        if (rc.onTheMap(loc69)) {
-            int locID69 = loc69.x * 64 + loc69.y + 1;map69 = rc.senseMapInfo(loc69);
-            if (map69.isWall()) {
+            if (map69.isPassable()) {
+                passability69 = 0;
+            } else if (map69.isDirt()) {
+                passability69 = 1;
+            } else if (map69.isWall()) {
                 passability69 = 1000000;
-                
-                //isDirt69 = 0;
-            } else {
-                
-                if (map69.isDirt()) {
-                    
-                    passability69 = 1;
-                    
-                } else {
-                    
-                    passability69 = 0;
-                    
-                    
-                }
             }
         } else {
             //map69 = null;
             passability69 = 1000000;
         }
         
+        
             
             
-        //value73 = 0;
-        //dir73 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc73 = loc60.translate(2, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc73)) {            
+            map73 = rc.senseMapInfo(loc73);
 
-        if (rc.onTheMap(loc73)) {
-            int locID73 = loc73.x * 64 + loc73.y + 1;map73 = rc.senseMapInfo(loc73);
-            if (map73.isWall()) {
+            if (map73.isPassable()) {
+                passability73 = 0;
+            } else if (map73.isDirt()) {
+                passability73 = 1;
+            } else if (map73.isWall()) {
                 passability73 = 1000000;
-                
-                //isDirt73 = 0;
-            } else {
-                
-                if (map73.isDirt()) {
-                    
-                    passability73 = 1;
-                    
-                } else {
-                    
-                    passability73 = 0;
-                    
-                    
-                }
             }
         } else {
             //map73 = null;
             passability73 = 1000000;
         }
         
+        
             
             
-        //value81 = 0;
-        //dir81 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc81 = loc60.translate(-1, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc81)) {            
+            map81 = rc.senseMapInfo(loc81);
 
-        if (rc.onTheMap(loc81)) {
-            int locID81 = loc81.x * 64 + loc81.y + 1;map81 = rc.senseMapInfo(loc81);
-            if (map81.isWall()) {
+            if (map81.isPassable()) {
+                passability81 = 0;
+            } else if (map81.isDirt()) {
+                passability81 = 1;
+            } else if (map81.isWall()) {
                 passability81 = 1000000;
-                
-                //isDirt81 = 0;
-            } else {
-                
-                if (map81.isDirt()) {
-                    
-                    passability81 = 1;
-                    
-                } else {
-                    
-                    passability81 = 0;
-                    
-                    
-                }
             }
         } else {
             //map81 = null;
             passability81 = 1000000;
         }
         
+        
             
             
-        //value83 = 0;
-        //dir83 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc83 = loc60.translate(1, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc83)) {            
+            map83 = rc.senseMapInfo(loc83);
 
-        if (rc.onTheMap(loc83)) {
-            int locID83 = loc83.x * 64 + loc83.y + 1;map83 = rc.senseMapInfo(loc83);
-            if (map83.isWall()) {
+            if (map83.isPassable()) {
+                passability83 = 0;
+            } else if (map83.isDirt()) {
+                passability83 = 1;
+            } else if (map83.isWall()) {
                 passability83 = 1000000;
-                
-                //isDirt83 = 0;
-            } else {
-                
-                if (map83.isDirt()) {
-                    
-                    passability83 = 1;
-                    
-                } else {
-                    
-                    passability83 = 0;
-                    
-                    
-                }
             }
         } else {
             //map83 = null;
             passability83 = 1000000;
         }
         
+        
             
             
-        //value36 = 0;
-        //dir36 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc36 = loc60.translate(-2, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc36)) {            
+            map36 = rc.senseMapInfo(loc36);
 
-        if (rc.onTheMap(loc36)) {
-            int locID36 = loc36.x * 64 + loc36.y + 1;map36 = rc.senseMapInfo(loc36);
-            if (map36.isWall()) {
+            if (map36.isPassable()) {
+                passability36 = 0;
+            } else if (map36.isDirt()) {
+                passability36 = 1;
+            } else if (map36.isWall()) {
                 passability36 = 1000000;
-                
-                //isDirt36 = 0;
-            } else {
-                
-                if (map36.isDirt()) {
-                    
-                    passability36 = 1;
-                    
-                } else {
-                    
-                    passability36 = 0;
-                    
-                    
-                }
             }
         } else {
             //map36 = null;
             passability36 = 1000000;
         }
         
+        
             
             
-        //value40 = 0;
-        //dir40 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc40 = loc60.translate(2, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc40)) {            
+            map40 = rc.senseMapInfo(loc40);
 
-        if (rc.onTheMap(loc40)) {
-            int locID40 = loc40.x * 64 + loc40.y + 1;map40 = rc.senseMapInfo(loc40);
-            if (map40.isWall()) {
+            if (map40.isPassable()) {
+                passability40 = 0;
+            } else if (map40.isDirt()) {
+                passability40 = 1;
+            } else if (map40.isWall()) {
                 passability40 = 1000000;
-                
-                //isDirt40 = 0;
-            } else {
-                
-                if (map40.isDirt()) {
-                    
-                    passability40 = 1;
-                    
-                } else {
-                    
-                    passability40 = 0;
-                    
-                    
-                }
             }
         } else {
             //map40 = null;
             passability40 = 1000000;
         }
         
+        
             
             
-        //value80 = 0;
-        //dir80 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc80 = loc60.translate(-2, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc80)) {            
+            map80 = rc.senseMapInfo(loc80);
 
-        if (rc.onTheMap(loc80)) {
-            int locID80 = loc80.x * 64 + loc80.y + 1;map80 = rc.senseMapInfo(loc80);
-            if (map80.isWall()) {
+            if (map80.isPassable()) {
+                passability80 = 0;
+            } else if (map80.isDirt()) {
+                passability80 = 1;
+            } else if (map80.isWall()) {
                 passability80 = 1000000;
-                
-                //isDirt80 = 0;
-            } else {
-                
-                if (map80.isDirt()) {
-                    
-                    passability80 = 1;
-                    
-                } else {
-                    
-                    passability80 = 0;
-                    
-                    
-                }
             }
         } else {
             //map80 = null;
             passability80 = 1000000;
         }
         
+        
             
             
-        //value84 = 0;
-        //dir84 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc84 = loc60.translate(2, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc84)) {            
+            map84 = rc.senseMapInfo(loc84);
 
-        if (rc.onTheMap(loc84)) {
-            int locID84 = loc84.x * 64 + loc84.y + 1;map84 = rc.senseMapInfo(loc84);
-            if (map84.isWall()) {
+            if (map84.isPassable()) {
+                passability84 = 0;
+            } else if (map84.isDirt()) {
+                passability84 = 1;
+            } else if (map84.isWall()) {
                 passability84 = 1000000;
-                
-                //isDirt84 = 0;
-            } else {
-                
-                if (map84.isDirt()) {
-                    
-                    passability84 = 1;
-                    
-                } else {
-                    
-                    passability84 = 0;
-                    
-                    
-                }
             }
         } else {
             //map84 = null;
             passability84 = 1000000;
         }
         
+        
             
             
-        //value27 = 0;
-        //dir27 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc27 = loc60.translate(0, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc27)) {            
+            map27 = rc.senseMapInfo(loc27);
 
-        if (rc.onTheMap(loc27)) {
-            int locID27 = loc27.x * 64 + loc27.y + 1;map27 = rc.senseMapInfo(loc27);
-            if (map27.isWall()) {
+            if (map27.isPassable()) {
+                passability27 = 0;
+            } else if (map27.isDirt()) {
+                passability27 = 1;
+            } else if (map27.isWall()) {
                 passability27 = 1000000;
-                
-                //isDirt27 = 0;
-            } else {
-                
-                if (map27.isDirt()) {
-                    
-                    passability27 = 1;
-                    
-                } else {
-                    
-                    passability27 = 0;
-                    
-                    
-                }
             }
         } else {
             //map27 = null;
             passability27 = 1000000;
         }
         
+        
             
             
-        //value57 = 0;
-        //dir57 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc57 = loc60.translate(-3, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc57)) {            
+            map57 = rc.senseMapInfo(loc57);
 
-        if (rc.onTheMap(loc57)) {
-            int locID57 = loc57.x * 64 + loc57.y + 1;map57 = rc.senseMapInfo(loc57);
-            if (map57.isWall()) {
+            if (map57.isPassable()) {
+                passability57 = 0;
+            } else if (map57.isDirt()) {
+                passability57 = 1;
+            } else if (map57.isWall()) {
                 passability57 = 1000000;
-                
-                //isDirt57 = 0;
-            } else {
-                
-                if (map57.isDirt()) {
-                    
-                    passability57 = 1;
-                    
-                } else {
-                    
-                    passability57 = 0;
-                    
-                    
-                }
             }
         } else {
             //map57 = null;
             passability57 = 1000000;
         }
         
+        
             
             
-        //value63 = 0;
-        //dir63 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc63 = loc60.translate(3, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc63)) {            
+            map63 = rc.senseMapInfo(loc63);
 
-        if (rc.onTheMap(loc63)) {
-            int locID63 = loc63.x * 64 + loc63.y + 1;map63 = rc.senseMapInfo(loc63);
-            if (map63.isWall()) {
+            if (map63.isPassable()) {
+                passability63 = 0;
+            } else if (map63.isDirt()) {
+                passability63 = 1;
+            } else if (map63.isWall()) {
                 passability63 = 1000000;
-                
-                //isDirt63 = 0;
-            } else {
-                
-                if (map63.isDirt()) {
-                    
-                    passability63 = 1;
-                    
-                } else {
-                    
-                    passability63 = 0;
-                    
-                    
-                }
             }
         } else {
             //map63 = null;
             passability63 = 1000000;
         }
         
+        
             
             
-        //value93 = 0;
-        //dir93 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc93 = loc60.translate(0, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc93)) {            
+            map93 = rc.senseMapInfo(loc93);
 
-        if (rc.onTheMap(loc93)) {
-            int locID93 = loc93.x * 64 + loc93.y + 1;map93 = rc.senseMapInfo(loc93);
-            if (map93.isWall()) {
+            if (map93.isPassable()) {
+                passability93 = 0;
+            } else if (map93.isDirt()) {
+                passability93 = 1;
+            } else if (map93.isWall()) {
                 passability93 = 1000000;
-                
-                //isDirt93 = 0;
-            } else {
-                
-                if (map93.isDirt()) {
-                    
-                    passability93 = 1;
-                    
-                } else {
-                    
-                    passability93 = 0;
-                    
-                    
-                }
             }
         } else {
             //map93 = null;
             passability93 = 1000000;
         }
         
+        
             
             
-        //value26 = 0;
-        //dir26 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc26 = loc60.translate(-1, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc26)) {            
+            map26 = rc.senseMapInfo(loc26);
 
-        if (rc.onTheMap(loc26)) {
-            int locID26 = loc26.x * 64 + loc26.y + 1;map26 = rc.senseMapInfo(loc26);
-            if (map26.isWall()) {
+            if (map26.isPassable()) {
+                passability26 = 0;
+            } else if (map26.isDirt()) {
+                passability26 = 1;
+            } else if (map26.isWall()) {
                 passability26 = 1000000;
-                
-                //isDirt26 = 0;
-            } else {
-                
-                if (map26.isDirt()) {
-                    
-                    passability26 = 1;
-                    
-                } else {
-                    
-                    passability26 = 0;
-                    
-                    
-                }
             }
         } else {
             //map26 = null;
             passability26 = 1000000;
         }
         
+        
             
             
-        //value28 = 0;
-        //dir28 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc28 = loc60.translate(1, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc28)) {            
+            map28 = rc.senseMapInfo(loc28);
 
-        if (rc.onTheMap(loc28)) {
-            int locID28 = loc28.x * 64 + loc28.y + 1;map28 = rc.senseMapInfo(loc28);
-            if (map28.isWall()) {
+            if (map28.isPassable()) {
+                passability28 = 0;
+            } else if (map28.isDirt()) {
+                passability28 = 1;
+            } else if (map28.isWall()) {
                 passability28 = 1000000;
-                
-                //isDirt28 = 0;
-            } else {
-                
-                if (map28.isDirt()) {
-                    
-                    passability28 = 1;
-                    
-                } else {
-                    
-                    passability28 = 0;
-                    
-                    
-                }
             }
         } else {
             //map28 = null;
             passability28 = 1000000;
         }
         
+        
             
             
-        //value46 = 0;
-        //dir46 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc46 = loc60.translate(-3, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc46)) {            
+            map46 = rc.senseMapInfo(loc46);
 
-        if (rc.onTheMap(loc46)) {
-            int locID46 = loc46.x * 64 + loc46.y + 1;map46 = rc.senseMapInfo(loc46);
-            if (map46.isWall()) {
+            if (map46.isPassable()) {
+                passability46 = 0;
+            } else if (map46.isDirt()) {
+                passability46 = 1;
+            } else if (map46.isWall()) {
                 passability46 = 1000000;
-                
-                //isDirt46 = 0;
-            } else {
-                
-                if (map46.isDirt()) {
-                    
-                    passability46 = 1;
-                    
-                } else {
-                    
-                    passability46 = 0;
-                    
-                    
-                }
             }
         } else {
             //map46 = null;
             passability46 = 1000000;
         }
         
+        
             
             
-        //value52 = 0;
-        //dir52 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc52 = loc60.translate(3, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc52)) {            
+            map52 = rc.senseMapInfo(loc52);
 
-        if (rc.onTheMap(loc52)) {
-            int locID52 = loc52.x * 64 + loc52.y + 1;map52 = rc.senseMapInfo(loc52);
-            if (map52.isWall()) {
+            if (map52.isPassable()) {
+                passability52 = 0;
+            } else if (map52.isDirt()) {
+                passability52 = 1;
+            } else if (map52.isWall()) {
                 passability52 = 1000000;
-                
-                //isDirt52 = 0;
-            } else {
-                
-                if (map52.isDirt()) {
-                    
-                    passability52 = 1;
-                    
-                } else {
-                    
-                    passability52 = 0;
-                    
-                    
-                }
             }
         } else {
             //map52 = null;
             passability52 = 1000000;
         }
         
+        
             
             
-        //value68 = 0;
-        //dir68 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc68 = loc60.translate(-3, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc68)) {            
+            map68 = rc.senseMapInfo(loc68);
 
-        if (rc.onTheMap(loc68)) {
-            int locID68 = loc68.x * 64 + loc68.y + 1;map68 = rc.senseMapInfo(loc68);
-            if (map68.isWall()) {
+            if (map68.isPassable()) {
+                passability68 = 0;
+            } else if (map68.isDirt()) {
+                passability68 = 1;
+            } else if (map68.isWall()) {
                 passability68 = 1000000;
-                
-                //isDirt68 = 0;
-            } else {
-                
-                if (map68.isDirt()) {
-                    
-                    passability68 = 1;
-                    
-                } else {
-                    
-                    passability68 = 0;
-                    
-                    
-                }
             }
         } else {
             //map68 = null;
             passability68 = 1000000;
         }
         
+        
             
             
-        //value74 = 0;
-        //dir74 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc74 = loc60.translate(3, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc74)) {            
+            map74 = rc.senseMapInfo(loc74);
 
-        if (rc.onTheMap(loc74)) {
-            int locID74 = loc74.x * 64 + loc74.y + 1;map74 = rc.senseMapInfo(loc74);
-            if (map74.isWall()) {
+            if (map74.isPassable()) {
+                passability74 = 0;
+            } else if (map74.isDirt()) {
+                passability74 = 1;
+            } else if (map74.isWall()) {
                 passability74 = 1000000;
-                
-                //isDirt74 = 0;
-            } else {
-                
-                if (map74.isDirt()) {
-                    
-                    passability74 = 1;
-                    
-                } else {
-                    
-                    passability74 = 0;
-                    
-                    
-                }
             }
         } else {
             //map74 = null;
             passability74 = 1000000;
         }
         
+        
             
             
-        //value92 = 0;
-        //dir92 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc92 = loc60.translate(-1, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc92)) {            
+            map92 = rc.senseMapInfo(loc92);
 
-        if (rc.onTheMap(loc92)) {
-            int locID92 = loc92.x * 64 + loc92.y + 1;map92 = rc.senseMapInfo(loc92);
-            if (map92.isWall()) {
+            if (map92.isPassable()) {
+                passability92 = 0;
+            } else if (map92.isDirt()) {
+                passability92 = 1;
+            } else if (map92.isWall()) {
                 passability92 = 1000000;
-                
-                //isDirt92 = 0;
-            } else {
-                
-                if (map92.isDirt()) {
-                    
-                    passability92 = 1;
-                    
-                } else {
-                    
-                    passability92 = 0;
-                    
-                    
-                }
             }
         } else {
             //map92 = null;
             passability92 = 1000000;
         }
         
+        
             
             
-        //value94 = 0;
-        //dir94 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc94 = loc60.translate(1, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc94)) {            
+            map94 = rc.senseMapInfo(loc94);
 
-        if (rc.onTheMap(loc94)) {
-            int locID94 = loc94.x * 64 + loc94.y + 1;map94 = rc.senseMapInfo(loc94);
-            if (map94.isWall()) {
+            if (map94.isPassable()) {
+                passability94 = 0;
+            } else if (map94.isDirt()) {
+                passability94 = 1;
+            } else if (map94.isWall()) {
                 passability94 = 1000000;
-                
-                //isDirt94 = 0;
-            } else {
-                
-                if (map94.isDirt()) {
-                    
-                    passability94 = 1;
-                    
-                } else {
-                    
-                    passability94 = 0;
-                    
-                    
-                }
             }
         } else {
             //map94 = null;
             passability94 = 1000000;
         }
         
+        
             
             
-        //value25 = 0;
-        //dir25 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc25 = loc60.translate(-2, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc25)) {            
+            map25 = rc.senseMapInfo(loc25);
 
-        if (rc.onTheMap(loc25)) {
-            int locID25 = loc25.x * 64 + loc25.y + 1;map25 = rc.senseMapInfo(loc25);
-            if (map25.isWall()) {
+            if (map25.isPassable()) {
+                passability25 = 0;
+            } else if (map25.isDirt()) {
+                passability25 = 1;
+            } else if (map25.isWall()) {
                 passability25 = 1000000;
-                
-                //isDirt25 = 0;
-            } else {
-                
-                if (map25.isDirt()) {
-                    
-                    passability25 = 1;
-                    
-                } else {
-                    
-                    passability25 = 0;
-                    
-                    
-                }
             }
         } else {
             //map25 = null;
             passability25 = 1000000;
         }
         
+        
             
             
-        //value29 = 0;
-        //dir29 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc29 = loc60.translate(2, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc29)) {            
+            map29 = rc.senseMapInfo(loc29);
 
-        if (rc.onTheMap(loc29)) {
-            int locID29 = loc29.x * 64 + loc29.y + 1;map29 = rc.senseMapInfo(loc29);
-            if (map29.isWall()) {
+            if (map29.isPassable()) {
+                passability29 = 0;
+            } else if (map29.isDirt()) {
+                passability29 = 1;
+            } else if (map29.isWall()) {
                 passability29 = 1000000;
-                
-                //isDirt29 = 0;
-            } else {
-                
-                if (map29.isDirt()) {
-                    
-                    passability29 = 1;
-                    
-                } else {
-                    
-                    passability29 = 0;
-                    
-                    
-                }
             }
         } else {
             //map29 = null;
             passability29 = 1000000;
         }
         
+        
             
             
-        //value35 = 0;
-        //dir35 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc35 = loc60.translate(-3, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc35)) {            
+            map35 = rc.senseMapInfo(loc35);
 
-        if (rc.onTheMap(loc35)) {
-            int locID35 = loc35.x * 64 + loc35.y + 1;map35 = rc.senseMapInfo(loc35);
-            if (map35.isWall()) {
+            if (map35.isPassable()) {
+                passability35 = 0;
+            } else if (map35.isDirt()) {
+                passability35 = 1;
+            } else if (map35.isWall()) {
                 passability35 = 1000000;
-                
-                //isDirt35 = 0;
-            } else {
-                
-                if (map35.isDirt()) {
-                    
-                    passability35 = 1;
-                    
-                } else {
-                    
-                    passability35 = 0;
-                    
-                    
-                }
             }
         } else {
             //map35 = null;
             passability35 = 1000000;
         }
         
+        
             
             
-        //value41 = 0;
-        //dir41 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc41 = loc60.translate(3, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc41)) {            
+            map41 = rc.senseMapInfo(loc41);
 
-        if (rc.onTheMap(loc41)) {
-            int locID41 = loc41.x * 64 + loc41.y + 1;map41 = rc.senseMapInfo(loc41);
-            if (map41.isWall()) {
+            if (map41.isPassable()) {
+                passability41 = 0;
+            } else if (map41.isDirt()) {
+                passability41 = 1;
+            } else if (map41.isWall()) {
                 passability41 = 1000000;
-                
-                //isDirt41 = 0;
-            } else {
-                
-                if (map41.isDirt()) {
-                    
-                    passability41 = 1;
-                    
-                } else {
-                    
-                    passability41 = 0;
-                    
-                    
-                }
             }
         } else {
             //map41 = null;
             passability41 = 1000000;
         }
         
+        
             
             
-        //value79 = 0;
-        //dir79 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc79 = loc60.translate(-3, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc79)) {            
+            map79 = rc.senseMapInfo(loc79);
 
-        if (rc.onTheMap(loc79)) {
-            int locID79 = loc79.x * 64 + loc79.y + 1;map79 = rc.senseMapInfo(loc79);
-            if (map79.isWall()) {
+            if (map79.isPassable()) {
+                passability79 = 0;
+            } else if (map79.isDirt()) {
+                passability79 = 1;
+            } else if (map79.isWall()) {
                 passability79 = 1000000;
-                
-                //isDirt79 = 0;
-            } else {
-                
-                if (map79.isDirt()) {
-                    
-                    passability79 = 1;
-                    
-                } else {
-                    
-                    passability79 = 0;
-                    
-                    
-                }
             }
         } else {
             //map79 = null;
             passability79 = 1000000;
         }
         
+        
             
             
-        //value85 = 0;
-        //dir85 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc85 = loc60.translate(3, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc85)) {            
+            map85 = rc.senseMapInfo(loc85);
 
-        if (rc.onTheMap(loc85)) {
-            int locID85 = loc85.x * 64 + loc85.y + 1;map85 = rc.senseMapInfo(loc85);
-            if (map85.isWall()) {
+            if (map85.isPassable()) {
+                passability85 = 0;
+            } else if (map85.isDirt()) {
+                passability85 = 1;
+            } else if (map85.isWall()) {
                 passability85 = 1000000;
-                
-                //isDirt85 = 0;
-            } else {
-                
-                if (map85.isDirt()) {
-                    
-                    passability85 = 1;
-                    
-                } else {
-                    
-                    passability85 = 0;
-                    
-                    
-                }
             }
         } else {
             //map85 = null;
             passability85 = 1000000;
         }
         
+        
             
             
-        //value91 = 0;
-        //dir91 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc91 = loc60.translate(-2, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc91)) {            
+            map91 = rc.senseMapInfo(loc91);
 
-        if (rc.onTheMap(loc91)) {
-            int locID91 = loc91.x * 64 + loc91.y + 1;map91 = rc.senseMapInfo(loc91);
-            if (map91.isWall()) {
+            if (map91.isPassable()) {
+                passability91 = 0;
+            } else if (map91.isDirt()) {
+                passability91 = 1;
+            } else if (map91.isWall()) {
                 passability91 = 1000000;
-                
-                //isDirt91 = 0;
-            } else {
-                
-                if (map91.isDirt()) {
-                    
-                    passability91 = 1;
-                    
-                } else {
-                    
-                    passability91 = 0;
-                    
-                    
-                }
             }
         } else {
             //map91 = null;
             passability91 = 1000000;
         }
         
+        
             
             
-        //value95 = 0;
-        //dir95 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc95 = loc60.translate(2, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc95)) {            
+            map95 = rc.senseMapInfo(loc95);
 
-        if (rc.onTheMap(loc95)) {
-            int locID95 = loc95.x * 64 + loc95.y + 1;map95 = rc.senseMapInfo(loc95);
-            if (map95.isWall()) {
+            if (map95.isPassable()) {
+                passability95 = 0;
+            } else if (map95.isDirt()) {
+                passability95 = 1;
+            } else if (map95.isWall()) {
                 passability95 = 1000000;
-                
-                //isDirt95 = 0;
-            } else {
-                
-                if (map95.isDirt()) {
-                    
-                    passability95 = 1;
-                    
-                } else {
-                    
-                    passability95 = 0;
-                    
-                    
-                }
             }
         } else {
             //map95 = null;
             passability95 = 1000000;
         }
         
+        
             
             
-        //value16 = 0;
-        //dir16 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc16 = loc60.translate(0, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc16)) {            
+            map16 = rc.senseMapInfo(loc16);
 
-        if (rc.onTheMap(loc16)) {
-            int locID16 = loc16.x * 64 + loc16.y + 1;map16 = rc.senseMapInfo(loc16);
-            if (map16.isWall()) {
+            if (map16.isPassable()) {
+                passability16 = 0;
+            } else if (map16.isDirt()) {
+                passability16 = 1;
+            } else if (map16.isWall()) {
                 passability16 = 1000000;
-                
-                //isDirt16 = 0;
-            } else {
-                
-                if (map16.isDirt()) {
-                    
-                    passability16 = 1;
-                    
-                } else {
-                    
-                    passability16 = 0;
-                    
-                    
-                }
             }
         } else {
             //map16 = null;
             passability16 = 1000000;
         }
         
+        
             
             
-        //value56 = 0;
-        //dir56 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc56 = loc60.translate(-4, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc56)) {            
+            map56 = rc.senseMapInfo(loc56);
 
-        if (rc.onTheMap(loc56)) {
-            int locID56 = loc56.x * 64 + loc56.y + 1;map56 = rc.senseMapInfo(loc56);
-            if (map56.isWall()) {
+            if (map56.isPassable()) {
+                passability56 = 0;
+            } else if (map56.isDirt()) {
+                passability56 = 1;
+            } else if (map56.isWall()) {
                 passability56 = 1000000;
-                
-                //isDirt56 = 0;
-            } else {
-                
-                if (map56.isDirt()) {
-                    
-                    passability56 = 1;
-                    
-                } else {
-                    
-                    passability56 = 0;
-                    
-                    
-                }
             }
         } else {
             //map56 = null;
             passability56 = 1000000;
         }
         
+        
             
             
-        //value64 = 0;
-        //dir64 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc64 = loc60.translate(4, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc64)) {            
+            map64 = rc.senseMapInfo(loc64);
 
-        if (rc.onTheMap(loc64)) {
-            int locID64 = loc64.x * 64 + loc64.y + 1;map64 = rc.senseMapInfo(loc64);
-            if (map64.isWall()) {
+            if (map64.isPassable()) {
+                passability64 = 0;
+            } else if (map64.isDirt()) {
+                passability64 = 1;
+            } else if (map64.isWall()) {
                 passability64 = 1000000;
-                
-                //isDirt64 = 0;
-            } else {
-                
-                if (map64.isDirt()) {
-                    
-                    passability64 = 1;
-                    
-                } else {
-                    
-                    passability64 = 0;
-                    
-                    
-                }
             }
         } else {
             //map64 = null;
             passability64 = 1000000;
         }
         
+        
             
             
-        //value104 = 0;
-        //dir104 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc104 = loc60.translate(0, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc104)) {            
+            map104 = rc.senseMapInfo(loc104);
 
-        if (rc.onTheMap(loc104)) {
-            int locID104 = loc104.x * 64 + loc104.y + 1;map104 = rc.senseMapInfo(loc104);
-            if (map104.isWall()) {
+            if (map104.isPassable()) {
+                passability104 = 0;
+            } else if (map104.isDirt()) {
+                passability104 = 1;
+            } else if (map104.isWall()) {
                 passability104 = 1000000;
-                
-                //isDirt104 = 0;
-            } else {
-                
-                if (map104.isDirt()) {
-                    
-                    passability104 = 1;
-                    
-                } else {
-                    
-                    passability104 = 0;
-                    
-                    
-                }
             }
         } else {
             //map104 = null;
             passability104 = 1000000;
         }
         
+        
             
             
-        //value15 = 0;
-        //dir15 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc15 = loc60.translate(-1, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc15)) {            
+            map15 = rc.senseMapInfo(loc15);
 
-        if (rc.onTheMap(loc15)) {
-            int locID15 = loc15.x * 64 + loc15.y + 1;map15 = rc.senseMapInfo(loc15);
-            if (map15.isWall()) {
+            if (map15.isPassable()) {
+                passability15 = 0;
+            } else if (map15.isDirt()) {
+                passability15 = 1;
+            } else if (map15.isWall()) {
                 passability15 = 1000000;
-                
-                //isDirt15 = 0;
-            } else {
-                
-                if (map15.isDirt()) {
-                    
-                    passability15 = 1;
-                    
-                } else {
-                    
-                    passability15 = 0;
-                    
-                    
-                }
             }
         } else {
             //map15 = null;
             passability15 = 1000000;
         }
         
+        
             
             
-        //value17 = 0;
-        //dir17 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc17 = loc60.translate(1, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc17)) {            
+            map17 = rc.senseMapInfo(loc17);
 
-        if (rc.onTheMap(loc17)) {
-            int locID17 = loc17.x * 64 + loc17.y + 1;map17 = rc.senseMapInfo(loc17);
-            if (map17.isWall()) {
+            if (map17.isPassable()) {
+                passability17 = 0;
+            } else if (map17.isDirt()) {
+                passability17 = 1;
+            } else if (map17.isWall()) {
                 passability17 = 1000000;
-                
-                //isDirt17 = 0;
-            } else {
-                
-                if (map17.isDirt()) {
-                    
-                    passability17 = 1;
-                    
-                } else {
-                    
-                    passability17 = 0;
-                    
-                    
-                }
             }
         } else {
             //map17 = null;
             passability17 = 1000000;
         }
         
+        
             
             
-        //value45 = 0;
-        //dir45 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc45 = loc60.translate(-4, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc45)) {            
+            map45 = rc.senseMapInfo(loc45);
 
-        if (rc.onTheMap(loc45)) {
-            int locID45 = loc45.x * 64 + loc45.y + 1;map45 = rc.senseMapInfo(loc45);
-            if (map45.isWall()) {
+            if (map45.isPassable()) {
+                passability45 = 0;
+            } else if (map45.isDirt()) {
+                passability45 = 1;
+            } else if (map45.isWall()) {
                 passability45 = 1000000;
-                
-                //isDirt45 = 0;
-            } else {
-                
-                if (map45.isDirt()) {
-                    
-                    passability45 = 1;
-                    
-                } else {
-                    
-                    passability45 = 0;
-                    
-                    
-                }
             }
         } else {
             //map45 = null;
             passability45 = 1000000;
         }
         
+        
             
             
-        //value53 = 0;
-        //dir53 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc53 = loc60.translate(4, 1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc53)) {            
+            map53 = rc.senseMapInfo(loc53);
 
-        if (rc.onTheMap(loc53)) {
-            int locID53 = loc53.x * 64 + loc53.y + 1;map53 = rc.senseMapInfo(loc53);
-            if (map53.isWall()) {
+            if (map53.isPassable()) {
+                passability53 = 0;
+            } else if (map53.isDirt()) {
+                passability53 = 1;
+            } else if (map53.isWall()) {
                 passability53 = 1000000;
-                
-                //isDirt53 = 0;
-            } else {
-                
-                if (map53.isDirt()) {
-                    
-                    passability53 = 1;
-                    
-                } else {
-                    
-                    passability53 = 0;
-                    
-                    
-                }
             }
         } else {
             //map53 = null;
             passability53 = 1000000;
         }
         
+        
             
             
-        //value67 = 0;
-        //dir67 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc67 = loc60.translate(-4, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc67)) {            
+            map67 = rc.senseMapInfo(loc67);
 
-        if (rc.onTheMap(loc67)) {
-            int locID67 = loc67.x * 64 + loc67.y + 1;map67 = rc.senseMapInfo(loc67);
-            if (map67.isWall()) {
+            if (map67.isPassable()) {
+                passability67 = 0;
+            } else if (map67.isDirt()) {
+                passability67 = 1;
+            } else if (map67.isWall()) {
                 passability67 = 1000000;
-                
-                //isDirt67 = 0;
-            } else {
-                
-                if (map67.isDirt()) {
-                    
-                    passability67 = 1;
-                    
-                } else {
-                    
-                    passability67 = 0;
-                    
-                    
-                }
             }
         } else {
             //map67 = null;
             passability67 = 1000000;
         }
         
+        
             
             
-        //value75 = 0;
-        //dir75 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc75 = loc60.translate(4, -1);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc75)) {            
+            map75 = rc.senseMapInfo(loc75);
 
-        if (rc.onTheMap(loc75)) {
-            int locID75 = loc75.x * 64 + loc75.y + 1;map75 = rc.senseMapInfo(loc75);
-            if (map75.isWall()) {
+            if (map75.isPassable()) {
+                passability75 = 0;
+            } else if (map75.isDirt()) {
+                passability75 = 1;
+            } else if (map75.isWall()) {
                 passability75 = 1000000;
-                
-                //isDirt75 = 0;
-            } else {
-                
-                if (map75.isDirt()) {
-                    
-                    passability75 = 1;
-                    
-                } else {
-                    
-                    passability75 = 0;
-                    
-                    
-                }
             }
         } else {
             //map75 = null;
             passability75 = 1000000;
         }
         
+        
             
             
-        //value103 = 0;
-        //dir103 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc103 = loc60.translate(-1, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc103)) {            
+            map103 = rc.senseMapInfo(loc103);
 
-        if (rc.onTheMap(loc103)) {
-            int locID103 = loc103.x * 64 + loc103.y + 1;map103 = rc.senseMapInfo(loc103);
-            if (map103.isWall()) {
+            if (map103.isPassable()) {
+                passability103 = 0;
+            } else if (map103.isDirt()) {
+                passability103 = 1;
+            } else if (map103.isWall()) {
                 passability103 = 1000000;
-                
-                //isDirt103 = 0;
-            } else {
-                
-                if (map103.isDirt()) {
-                    
-                    passability103 = 1;
-                    
-                } else {
-                    
-                    passability103 = 0;
-                    
-                    
-                }
             }
         } else {
             //map103 = null;
             passability103 = 1000000;
         }
         
+        
             
             
-        //value105 = 0;
-        //dir105 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc105 = loc60.translate(1, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc105)) {            
+            map105 = rc.senseMapInfo(loc105);
 
-        if (rc.onTheMap(loc105)) {
-            int locID105 = loc105.x * 64 + loc105.y + 1;map105 = rc.senseMapInfo(loc105);
-            if (map105.isWall()) {
+            if (map105.isPassable()) {
+                passability105 = 0;
+            } else if (map105.isDirt()) {
+                passability105 = 1;
+            } else if (map105.isWall()) {
                 passability105 = 1000000;
-                
-                //isDirt105 = 0;
-            } else {
-                
-                if (map105.isDirt()) {
-                    
-                    passability105 = 1;
-                    
-                } else {
-                    
-                    passability105 = 0;
-                    
-                    
-                }
             }
         } else {
             //map105 = null;
             passability105 = 1000000;
         }
         
+        
             
             
-        //value24 = 0;
-        //dir24 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc24 = loc60.translate(-3, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc24)) {            
+            map24 = rc.senseMapInfo(loc24);
 
-        if (rc.onTheMap(loc24)) {
-            int locID24 = loc24.x * 64 + loc24.y + 1;map24 = rc.senseMapInfo(loc24);
-            if (map24.isWall()) {
+            if (map24.isPassable()) {
+                passability24 = 0;
+            } else if (map24.isDirt()) {
+                passability24 = 1;
+            } else if (map24.isWall()) {
                 passability24 = 1000000;
-                
-                //isDirt24 = 0;
-            } else {
-                
-                if (map24.isDirt()) {
-                    
-                    passability24 = 1;
-                    
-                } else {
-                    
-                    passability24 = 0;
-                    
-                    
-                }
             }
         } else {
             //map24 = null;
             passability24 = 1000000;
         }
         
+        
             
             
-        //value30 = 0;
-        //dir30 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc30 = loc60.translate(3, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc30)) {            
+            map30 = rc.senseMapInfo(loc30);
 
-        if (rc.onTheMap(loc30)) {
-            int locID30 = loc30.x * 64 + loc30.y + 1;map30 = rc.senseMapInfo(loc30);
-            if (map30.isWall()) {
+            if (map30.isPassable()) {
+                passability30 = 0;
+            } else if (map30.isDirt()) {
+                passability30 = 1;
+            } else if (map30.isWall()) {
                 passability30 = 1000000;
-                
-                //isDirt30 = 0;
-            } else {
-                
-                if (map30.isDirt()) {
-                    
-                    passability30 = 1;
-                    
-                } else {
-                    
-                    passability30 = 0;
-                    
-                    
-                }
             }
         } else {
             //map30 = null;
             passability30 = 1000000;
         }
         
+        
             
             
-        //value90 = 0;
-        //dir90 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc90 = loc60.translate(-3, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc90)) {            
+            map90 = rc.senseMapInfo(loc90);
 
-        if (rc.onTheMap(loc90)) {
-            int locID90 = loc90.x * 64 + loc90.y + 1;map90 = rc.senseMapInfo(loc90);
-            if (map90.isWall()) {
+            if (map90.isPassable()) {
+                passability90 = 0;
+            } else if (map90.isDirt()) {
+                passability90 = 1;
+            } else if (map90.isWall()) {
                 passability90 = 1000000;
-                
-                //isDirt90 = 0;
-            } else {
-                
-                if (map90.isDirt()) {
-                    
-                    passability90 = 1;
-                    
-                } else {
-                    
-                    passability90 = 0;
-                    
-                    
-                }
             }
         } else {
             //map90 = null;
             passability90 = 1000000;
         }
         
+        
             
             
-        //value96 = 0;
-        //dir96 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc96 = loc60.translate(3, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc96)) {            
+            map96 = rc.senseMapInfo(loc96);
 
-        if (rc.onTheMap(loc96)) {
-            int locID96 = loc96.x * 64 + loc96.y + 1;map96 = rc.senseMapInfo(loc96);
-            if (map96.isWall()) {
+            if (map96.isPassable()) {
+                passability96 = 0;
+            } else if (map96.isDirt()) {
+                passability96 = 1;
+            } else if (map96.isWall()) {
                 passability96 = 1000000;
-                
-                //isDirt96 = 0;
-            } else {
-                
-                if (map96.isDirt()) {
-                    
-                    passability96 = 1;
-                    
-                } else {
-                    
-                    passability96 = 0;
-                    
-                    
-                }
             }
         } else {
             //map96 = null;
             passability96 = 1000000;
         }
         
+        
             
             
-        //value14 = 0;
-        //dir14 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc14 = loc60.translate(-2, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc14)) {            
+            map14 = rc.senseMapInfo(loc14);
 
-        if (rc.onTheMap(loc14)) {
-            int locID14 = loc14.x * 64 + loc14.y + 1;map14 = rc.senseMapInfo(loc14);
-            if (map14.isWall()) {
+            if (map14.isPassable()) {
+                passability14 = 0;
+            } else if (map14.isDirt()) {
+                passability14 = 1;
+            } else if (map14.isWall()) {
                 passability14 = 1000000;
-                
-                //isDirt14 = 0;
-            } else {
-                
-                if (map14.isDirt()) {
-                    
-                    passability14 = 1;
-                    
-                } else {
-                    
-                    passability14 = 0;
-                    
-                    
-                }
             }
         } else {
             //map14 = null;
             passability14 = 1000000;
         }
         
+        
             
             
-        //value18 = 0;
-        //dir18 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc18 = loc60.translate(2, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc18)) {            
+            map18 = rc.senseMapInfo(loc18);
 
-        if (rc.onTheMap(loc18)) {
-            int locID18 = loc18.x * 64 + loc18.y + 1;map18 = rc.senseMapInfo(loc18);
-            if (map18.isWall()) {
+            if (map18.isPassable()) {
+                passability18 = 0;
+            } else if (map18.isDirt()) {
+                passability18 = 1;
+            } else if (map18.isWall()) {
                 passability18 = 1000000;
-                
-                //isDirt18 = 0;
-            } else {
-                
-                if (map18.isDirt()) {
-                    
-                    passability18 = 1;
-                    
-                } else {
-                    
-                    passability18 = 0;
-                    
-                    
-                }
             }
         } else {
             //map18 = null;
             passability18 = 1000000;
         }
         
+        
             
             
-        //value34 = 0;
-        //dir34 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc34 = loc60.translate(-4, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc34)) {            
+            map34 = rc.senseMapInfo(loc34);
 
-        if (rc.onTheMap(loc34)) {
-            int locID34 = loc34.x * 64 + loc34.y + 1;map34 = rc.senseMapInfo(loc34);
-            if (map34.isWall()) {
+            if (map34.isPassable()) {
+                passability34 = 0;
+            } else if (map34.isDirt()) {
+                passability34 = 1;
+            } else if (map34.isWall()) {
                 passability34 = 1000000;
-                
-                //isDirt34 = 0;
-            } else {
-                
-                if (map34.isDirt()) {
-                    
-                    passability34 = 1;
-                    
-                } else {
-                    
-                    passability34 = 0;
-                    
-                    
-                }
             }
         } else {
             //map34 = null;
             passability34 = 1000000;
         }
         
+        
             
             
-        //value42 = 0;
-        //dir42 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc42 = loc60.translate(4, 2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc42)) {            
+            map42 = rc.senseMapInfo(loc42);
 
-        if (rc.onTheMap(loc42)) {
-            int locID42 = loc42.x * 64 + loc42.y + 1;map42 = rc.senseMapInfo(loc42);
-            if (map42.isWall()) {
+            if (map42.isPassable()) {
+                passability42 = 0;
+            } else if (map42.isDirt()) {
+                passability42 = 1;
+            } else if (map42.isWall()) {
                 passability42 = 1000000;
-                
-                //isDirt42 = 0;
-            } else {
-                
-                if (map42.isDirt()) {
-                    
-                    passability42 = 1;
-                    
-                } else {
-                    
-                    passability42 = 0;
-                    
-                    
-                }
             }
         } else {
             //map42 = null;
             passability42 = 1000000;
         }
         
+        
             
             
-        //value78 = 0;
-        //dir78 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc78 = loc60.translate(-4, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc78)) {            
+            map78 = rc.senseMapInfo(loc78);
 
-        if (rc.onTheMap(loc78)) {
-            int locID78 = loc78.x * 64 + loc78.y + 1;map78 = rc.senseMapInfo(loc78);
-            if (map78.isWall()) {
+            if (map78.isPassable()) {
+                passability78 = 0;
+            } else if (map78.isDirt()) {
+                passability78 = 1;
+            } else if (map78.isWall()) {
                 passability78 = 1000000;
-                
-                //isDirt78 = 0;
-            } else {
-                
-                if (map78.isDirt()) {
-                    
-                    passability78 = 1;
-                    
-                } else {
-                    
-                    passability78 = 0;
-                    
-                    
-                }
             }
         } else {
             //map78 = null;
             passability78 = 1000000;
         }
         
+        
             
             
-        //value86 = 0;
-        //dir86 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc86 = loc60.translate(4, -2);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc86)) {            
+            map86 = rc.senseMapInfo(loc86);
 
-        if (rc.onTheMap(loc86)) {
-            int locID86 = loc86.x * 64 + loc86.y + 1;map86 = rc.senseMapInfo(loc86);
-            if (map86.isWall()) {
+            if (map86.isPassable()) {
+                passability86 = 0;
+            } else if (map86.isDirt()) {
+                passability86 = 1;
+            } else if (map86.isWall()) {
                 passability86 = 1000000;
-                
-                //isDirt86 = 0;
-            } else {
-                
-                if (map86.isDirt()) {
-                    
-                    passability86 = 1;
-                    
-                } else {
-                    
-                    passability86 = 0;
-                    
-                    
-                }
             }
         } else {
             //map86 = null;
             passability86 = 1000000;
         }
         
+        
             
             
-        //value102 = 0;
-        //dir102 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc102 = loc60.translate(-2, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc102)) {            
+            map102 = rc.senseMapInfo(loc102);
 
-        if (rc.onTheMap(loc102)) {
-            int locID102 = loc102.x * 64 + loc102.y + 1;map102 = rc.senseMapInfo(loc102);
-            if (map102.isWall()) {
+            if (map102.isPassable()) {
+                passability102 = 0;
+            } else if (map102.isDirt()) {
+                passability102 = 1;
+            } else if (map102.isWall()) {
                 passability102 = 1000000;
-                
-                //isDirt102 = 0;
-            } else {
-                
-                if (map102.isDirt()) {
-                    
-                    passability102 = 1;
-                    
-                } else {
-                    
-                    passability102 = 0;
-                    
-                    
-                }
             }
         } else {
             //map102 = null;
             passability102 = 1000000;
         }
         
+        
             
             
-        //value106 = 0;
-        //dir106 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc106 = loc60.translate(2, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc106)) {            
+            map106 = rc.senseMapInfo(loc106);
 
-        if (rc.onTheMap(loc106)) {
-            int locID106 = loc106.x * 64 + loc106.y + 1;map106 = rc.senseMapInfo(loc106);
-            if (map106.isWall()) {
+            if (map106.isPassable()) {
+                passability106 = 0;
+            } else if (map106.isDirt()) {
+                passability106 = 1;
+            } else if (map106.isWall()) {
                 passability106 = 1000000;
-                
-                //isDirt106 = 0;
-            } else {
-                
-                if (map106.isDirt()) {
-                    
-                    passability106 = 1;
-                    
-                } else {
-                    
-                    passability106 = 0;
-                    
-                    
-                }
             }
         } else {
             //map106 = null;
             passability106 = 1000000;
         }
         
+        
             
             
-        //value5 = 0;
-        //dir5 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc5 = loc60.translate(0, 5);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc5)) {            
+            map5 = rc.senseMapInfo(loc5);
 
-        if (rc.onTheMap(loc5)) {
-            int locID5 = loc5.x * 64 + loc5.y + 1;map5 = rc.senseMapInfo(loc5);
-            if (map5.isWall()) {
+            if (map5.isPassable()) {
+                passability5 = 0;
+            } else if (map5.isDirt()) {
+                passability5 = 1;
+            } else if (map5.isWall()) {
                 passability5 = 1000000;
-                
-                //isDirt5 = 0;
-            } else {
-                
-                if (map5.isDirt()) {
-                    
-                    passability5 = 1;
-                    
-                } else {
-                    
-                    passability5 = 0;
-                    
-                    
-                }
             }
         } else {
             //map5 = null;
             passability5 = 1000000;
         }
         
+        
             
             
-        //value13 = 0;
-        //dir13 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc13 = loc60.translate(-3, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc13)) {            
+            map13 = rc.senseMapInfo(loc13);
 
-        if (rc.onTheMap(loc13)) {
-            int locID13 = loc13.x * 64 + loc13.y + 1;map13 = rc.senseMapInfo(loc13);
-            if (map13.isWall()) {
+            if (map13.isPassable()) {
+                passability13 = 0;
+            } else if (map13.isDirt()) {
+                passability13 = 1;
+            } else if (map13.isWall()) {
                 passability13 = 1000000;
-                
-                //isDirt13 = 0;
-            } else {
-                
-                if (map13.isDirt()) {
-                    
-                    passability13 = 1;
-                    
-                } else {
-                    
-                    passability13 = 0;
-                    
-                    
-                }
             }
         } else {
             //map13 = null;
             passability13 = 1000000;
         }
         
+        
             
             
-        //value19 = 0;
-        //dir19 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc19 = loc60.translate(3, 4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc19)) {            
+            map19 = rc.senseMapInfo(loc19);
 
-        if (rc.onTheMap(loc19)) {
-            int locID19 = loc19.x * 64 + loc19.y + 1;map19 = rc.senseMapInfo(loc19);
-            if (map19.isWall()) {
+            if (map19.isPassable()) {
+                passability19 = 0;
+            } else if (map19.isDirt()) {
+                passability19 = 1;
+            } else if (map19.isWall()) {
                 passability19 = 1000000;
-                
-                //isDirt19 = 0;
-            } else {
-                
-                if (map19.isDirt()) {
-                    
-                    passability19 = 1;
-                    
-                } else {
-                    
-                    passability19 = 0;
-                    
-                    
-                }
             }
         } else {
             //map19 = null;
             passability19 = 1000000;
         }
         
+        
             
             
-        //value23 = 0;
-        //dir23 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc23 = loc60.translate(-4, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc23)) {            
+            map23 = rc.senseMapInfo(loc23);
 
-        if (rc.onTheMap(loc23)) {
-            int locID23 = loc23.x * 64 + loc23.y + 1;map23 = rc.senseMapInfo(loc23);
-            if (map23.isWall()) {
+            if (map23.isPassable()) {
+                passability23 = 0;
+            } else if (map23.isDirt()) {
+                passability23 = 1;
+            } else if (map23.isWall()) {
                 passability23 = 1000000;
-                
-                //isDirt23 = 0;
-            } else {
-                
-                if (map23.isDirt()) {
-                    
-                    passability23 = 1;
-                    
-                } else {
-                    
-                    passability23 = 0;
-                    
-                    
-                }
             }
         } else {
             //map23 = null;
             passability23 = 1000000;
         }
         
+        
             
             
-        //value31 = 0;
-        //dir31 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc31 = loc60.translate(4, 3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc31)) {            
+            map31 = rc.senseMapInfo(loc31);
 
-        if (rc.onTheMap(loc31)) {
-            int locID31 = loc31.x * 64 + loc31.y + 1;map31 = rc.senseMapInfo(loc31);
-            if (map31.isWall()) {
+            if (map31.isPassable()) {
+                passability31 = 0;
+            } else if (map31.isDirt()) {
+                passability31 = 1;
+            } else if (map31.isWall()) {
                 passability31 = 1000000;
-                
-                //isDirt31 = 0;
-            } else {
-                
-                if (map31.isDirt()) {
-                    
-                    passability31 = 1;
-                    
-                } else {
-                    
-                    passability31 = 0;
-                    
-                    
-                }
             }
         } else {
             //map31 = null;
             passability31 = 1000000;
         }
         
+        
             
             
-        //value55 = 0;
-        //dir55 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc55 = loc60.translate(-5, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc55)) {            
+            map55 = rc.senseMapInfo(loc55);
 
-        if (rc.onTheMap(loc55)) {
-            int locID55 = loc55.x * 64 + loc55.y + 1;map55 = rc.senseMapInfo(loc55);
-            if (map55.isWall()) {
+            if (map55.isPassable()) {
+                passability55 = 0;
+            } else if (map55.isDirt()) {
+                passability55 = 1;
+            } else if (map55.isWall()) {
                 passability55 = 1000000;
-                
-                //isDirt55 = 0;
-            } else {
-                
-                if (map55.isDirt()) {
-                    
-                    passability55 = 1;
-                    
-                } else {
-                    
-                    passability55 = 0;
-                    
-                    
-                }
             }
         } else {
             //map55 = null;
             passability55 = 1000000;
         }
         
+        
             
             
-        //value65 = 0;
-        //dir65 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc65 = loc60.translate(5, 0);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc65)) {            
+            map65 = rc.senseMapInfo(loc65);
 
-        if (rc.onTheMap(loc65)) {
-            int locID65 = loc65.x * 64 + loc65.y + 1;map65 = rc.senseMapInfo(loc65);
-            if (map65.isWall()) {
+            if (map65.isPassable()) {
+                passability65 = 0;
+            } else if (map65.isDirt()) {
+                passability65 = 1;
+            } else if (map65.isWall()) {
                 passability65 = 1000000;
-                
-                //isDirt65 = 0;
-            } else {
-                
-                if (map65.isDirt()) {
-                    
-                    passability65 = 1;
-                    
-                } else {
-                    
-                    passability65 = 0;
-                    
-                    
-                }
             }
         } else {
             //map65 = null;
             passability65 = 1000000;
         }
         
+        
             
             
-        //value89 = 0;
-        //dir89 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc89 = loc60.translate(-4, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc89)) {            
+            map89 = rc.senseMapInfo(loc89);
 
-        if (rc.onTheMap(loc89)) {
-            int locID89 = loc89.x * 64 + loc89.y + 1;map89 = rc.senseMapInfo(loc89);
-            if (map89.isWall()) {
+            if (map89.isPassable()) {
+                passability89 = 0;
+            } else if (map89.isDirt()) {
+                passability89 = 1;
+            } else if (map89.isWall()) {
                 passability89 = 1000000;
-                
-                //isDirt89 = 0;
-            } else {
-                
-                if (map89.isDirt()) {
-                    
-                    passability89 = 1;
-                    
-                } else {
-                    
-                    passability89 = 0;
-                    
-                    
-                }
             }
         } else {
             //map89 = null;
             passability89 = 1000000;
         }
         
+        
             
             
-        //value97 = 0;
-        //dir97 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc97 = loc60.translate(4, -3);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc97)) {            
+            map97 = rc.senseMapInfo(loc97);
 
-        if (rc.onTheMap(loc97)) {
-            int locID97 = loc97.x * 64 + loc97.y + 1;map97 = rc.senseMapInfo(loc97);
-            if (map97.isWall()) {
+            if (map97.isPassable()) {
+                passability97 = 0;
+            } else if (map97.isDirt()) {
+                passability97 = 1;
+            } else if (map97.isWall()) {
                 passability97 = 1000000;
-                
-                //isDirt97 = 0;
-            } else {
-                
-                if (map97.isDirt()) {
-                    
-                    passability97 = 1;
-                    
-                } else {
-                    
-                    passability97 = 0;
-                    
-                    
-                }
             }
         } else {
             //map97 = null;
             passability97 = 1000000;
         }
         
+        
             
             
-        //value101 = 0;
-        //dir101 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc101 = loc60.translate(-3, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc101)) {            
+            map101 = rc.senseMapInfo(loc101);
 
-        if (rc.onTheMap(loc101)) {
-            int locID101 = loc101.x * 64 + loc101.y + 1;map101 = rc.senseMapInfo(loc101);
-            if (map101.isWall()) {
+            if (map101.isPassable()) {
+                passability101 = 0;
+            } else if (map101.isDirt()) {
+                passability101 = 1;
+            } else if (map101.isWall()) {
                 passability101 = 1000000;
-                
-                //isDirt101 = 0;
-            } else {
-                
-                if (map101.isDirt()) {
-                    
-                    passability101 = 1;
-                    
-                } else {
-                    
-                    passability101 = 0;
-                    
-                    
-                }
             }
         } else {
             //map101 = null;
             passability101 = 1000000;
         }
         
+        
             
             
-        //value107 = 0;
-        //dir107 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc107 = loc60.translate(3, -4);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc107)) {            
+            map107 = rc.senseMapInfo(loc107);
 
-        if (rc.onTheMap(loc107)) {
-            int locID107 = loc107.x * 64 + loc107.y + 1;map107 = rc.senseMapInfo(loc107);
-            if (map107.isWall()) {
+            if (map107.isPassable()) {
+                passability107 = 0;
+            } else if (map107.isDirt()) {
+                passability107 = 1;
+            } else if (map107.isWall()) {
                 passability107 = 1000000;
-                
-                //isDirt107 = 0;
-            } else {
-                
-                if (map107.isDirt()) {
-                    
-                    passability107 = 1;
-                    
-                } else {
-                    
-                    passability107 = 0;
-                    
-                    
-                }
             }
         } else {
             //map107 = null;
             passability107 = 1000000;
         }
         
+        
             
             
-        //value115 = 0;
-        //dir115 = null;
+        // we need to assign loc_var always in the radius as BFS uses it 
         loc115 = loc60.translate(0, -5);
 
 
+        
+        // The king only counts dirt
+        if (rc.onTheMap(loc115)) {            
+            map115 = rc.senseMapInfo(loc115);
 
-        if (rc.onTheMap(loc115)) {
-            int locID115 = loc115.x * 64 + loc115.y + 1;map115 = rc.senseMapInfo(loc115);
-            if (map115.isWall()) {
+            if (map115.isPassable()) {
+                passability115 = 0;
+            } else if (map115.isDirt()) {
+                passability115 = 1;
+            } else if (map115.isWall()) {
                 passability115 = 1000000;
-                
-                //isDirt115 = 0;
-            } else {
-                
-                if (map115.isDirt()) {
-                    
-                    passability115 = 1;
-                    
-                } else {
-                    
-                    passability115 = 0;
-                    
-                    
-                }
             }
         } else {
             //map115 = null;
             passability115 = 1000000;
         }
+        
         
             
         
@@ -4300,6 +3652,10 @@ public class PapaVision extends BaseRobot {
         
     }
 
+    // WARNING: hella slow
+    public static MapLocation getFreeUpgradeLoc() throws GameActionException {if(rc.onTheMap(loc27) && dirtCount27 == 0) return loc27;if(rc.onTheMap(loc57) && dirtCount57 == 0) return loc57;if(rc.onTheMap(loc63) && dirtCount63 == 0) return loc63;if(rc.onTheMap(loc93) && dirtCount93 == 0) return loc93;if(rc.onTheMap(loc26) && dirtCount26 == 0) return loc26;if(rc.onTheMap(loc28) && dirtCount28 == 0) return loc28;if(rc.onTheMap(loc46) && dirtCount46 == 0) return loc46;if(rc.onTheMap(loc52) && dirtCount52 == 0) return loc52;if(rc.onTheMap(loc68) && dirtCount68 == 0) return loc68;if(rc.onTheMap(loc74) && dirtCount74 == 0) return loc74;if(rc.onTheMap(loc92) && dirtCount92 == 0) return loc92;if(rc.onTheMap(loc94) && dirtCount94 == 0) return loc94;if(rc.onTheMap(loc25) && dirtCount25 == 0) return loc25;if(rc.onTheMap(loc29) && dirtCount29 == 0) return loc29;if(rc.onTheMap(loc35) && dirtCount35 == 0) return loc35;if(rc.onTheMap(loc41) && dirtCount41 == 0) return loc41;if(rc.onTheMap(loc79) && dirtCount79 == 0) return loc79;if(rc.onTheMap(loc85) && dirtCount85 == 0) return loc85;if(rc.onTheMap(loc91) && dirtCount91 == 0) return loc91;if(rc.onTheMap(loc95) && dirtCount95 == 0) return loc95;if(rc.onTheMap(loc16) && dirtCount16 == 0) return loc16;if(rc.onTheMap(loc56) && dirtCount56 == 0) return loc56;if(rc.onTheMap(loc64) && dirtCount64 == 0) return loc64;if(rc.onTheMap(loc104) && dirtCount104 == 0) return loc104;if(rc.onTheMap(loc15) && dirtCount15 == 0) return loc15;if(rc.onTheMap(loc17) && dirtCount17 == 0) return loc17;if(rc.onTheMap(loc45) && dirtCount45 == 0) return loc45;if(rc.onTheMap(loc53) && dirtCount53 == 0) return loc53;if(rc.onTheMap(loc67) && dirtCount67 == 0) return loc67;if(rc.onTheMap(loc75) && dirtCount75 == 0) return loc75;if(rc.onTheMap(loc103) && dirtCount103 == 0) return loc103;if(rc.onTheMap(loc105) && dirtCount105 == 0) return loc105;if(rc.onTheMap(loc24) && dirtCount24 == 0) return loc24;if(rc.onTheMap(loc30) && dirtCount30 == 0) return loc30;if(rc.onTheMap(loc90) && dirtCount90 == 0) return loc90;if(rc.onTheMap(loc96) && dirtCount96 == 0) return loc96;if(rc.onTheMap(loc14) && dirtCount14 == 0) return loc14;if(rc.onTheMap(loc18) && dirtCount18 == 0) return loc18;if(rc.onTheMap(loc34) && dirtCount34 == 0) return loc34;if(rc.onTheMap(loc42) && dirtCount42 == 0) return loc42;if(rc.onTheMap(loc78) && dirtCount78 == 0) return loc78;if(rc.onTheMap(loc86) && dirtCount86 == 0) return loc86;if(rc.onTheMap(loc102) && dirtCount102 == 0) return loc102;if(rc.onTheMap(loc106) && dirtCount106 == 0) return loc106;if(rc.onTheMap(loc5) && dirtCount5 == 0) return loc5;if(rc.onTheMap(loc13) && dirtCount13 == 0) return loc13;if(rc.onTheMap(loc19) && dirtCount19 == 0) return loc19;if(rc.onTheMap(loc23) && dirtCount23 == 0) return loc23;if(rc.onTheMap(loc31) && dirtCount31 == 0) return loc31;if(rc.onTheMap(loc55) && dirtCount55 == 0) return loc55;if(rc.onTheMap(loc65) && dirtCount65 == 0) return loc65;if(rc.onTheMap(loc89) && dirtCount89 == 0) return loc89;if(rc.onTheMap(loc97) && dirtCount97 == 0) return loc97;if(rc.onTheMap(loc101) && dirtCount101 == 0) return loc101;if(rc.onTheMap(loc107) && dirtCount107 == 0) return loc107;if(rc.onTheMap(loc115) && dirtCount115 == 0) return loc115;
+        return null;
+    }
     
     public static void countAdjacentDirt() throws GameActionException {
 
@@ -5411,7 +4767,6 @@ public class PapaVision extends BaseRobot {
                 if(dirtCount50 >= 1000000) return true;;
         return false;
     }
-
     
 
 
@@ -5419,9 +4774,7 @@ public class PapaVision extends BaseRobot {
         Computes the best direction to any location within range
     */
     public static void computeDists() throws GameActionException {
-
         
-
         
             
             
@@ -8806,7 +8159,6 @@ public class PapaVision extends BaseRobot {
         
         
             
-
     }
     
     // Get best direction based on BFS
@@ -9940,7 +9292,7 @@ public class PapaVision extends BaseRobot {
         int bestScore = 1000000;
         int score = 0;
         MapLocation bestEstLoc = null;
-        if (value60 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc60) && value60 < 1000000) { // BFS has found path here
             int dist60 = loc60.distanceSquaredTo(target);
             if (dist60 < bestScore) {
                 bestScore = dist60;
@@ -9949,7 +9301,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value49 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc49) && value49 < 1000000) { // BFS has found path here
             int dist49 = loc49.distanceSquaredTo(target);
             if (dist49 < bestScore) {
                 bestScore = dist49;
@@ -9958,7 +9310,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value59 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc59) && value59 < 1000000) { // BFS has found path here
             int dist59 = loc59.distanceSquaredTo(target);
             if (dist59 < bestScore) {
                 bestScore = dist59;
@@ -9967,7 +9319,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value61 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc61) && value61 < 1000000) { // BFS has found path here
             int dist61 = loc61.distanceSquaredTo(target);
             if (dist61 < bestScore) {
                 bestScore = dist61;
@@ -9976,7 +9328,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value71 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc71) && value71 < 1000000) { // BFS has found path here
             int dist71 = loc71.distanceSquaredTo(target);
             if (dist71 < bestScore) {
                 bestScore = dist71;
@@ -9985,7 +9337,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value48 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc48) && value48 < 1000000) { // BFS has found path here
             int dist48 = loc48.distanceSquaredTo(target);
             if (dist48 < bestScore) {
                 bestScore = dist48;
@@ -9994,7 +9346,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value50 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc50) && value50 < 1000000) { // BFS has found path here
             int dist50 = loc50.distanceSquaredTo(target);
             if (dist50 < bestScore) {
                 bestScore = dist50;
@@ -10003,7 +9355,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value70 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc70) && value70 < 1000000) { // BFS has found path here
             int dist70 = loc70.distanceSquaredTo(target);
             if (dist70 < bestScore) {
                 bestScore = dist70;
@@ -10012,7 +9364,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value72 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc72) && value72 < 1000000) { // BFS has found path here
             int dist72 = loc72.distanceSquaredTo(target);
             if (dist72 < bestScore) {
                 bestScore = dist72;
@@ -10021,7 +9373,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value38 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc38) && value38 < 1000000) { // BFS has found path here
             int dist38 = loc38.distanceSquaredTo(target);
             if (dist38 < bestScore) {
                 bestScore = dist38;
@@ -10030,7 +9382,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value58 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc58) && value58 < 1000000) { // BFS has found path here
             int dist58 = loc58.distanceSquaredTo(target);
             if (dist58 < bestScore) {
                 bestScore = dist58;
@@ -10039,7 +9391,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value62 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc62) && value62 < 1000000) { // BFS has found path here
             int dist62 = loc62.distanceSquaredTo(target);
             if (dist62 < bestScore) {
                 bestScore = dist62;
@@ -10048,7 +9400,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value82 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc82) && value82 < 1000000) { // BFS has found path here
             int dist82 = loc82.distanceSquaredTo(target);
             if (dist82 < bestScore) {
                 bestScore = dist82;
@@ -10057,7 +9409,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value37 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc37) && value37 < 1000000) { // BFS has found path here
             int dist37 = loc37.distanceSquaredTo(target);
             if (dist37 < bestScore) {
                 bestScore = dist37;
@@ -10066,7 +9418,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value39 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc39) && value39 < 1000000) { // BFS has found path here
             int dist39 = loc39.distanceSquaredTo(target);
             if (dist39 < bestScore) {
                 bestScore = dist39;
@@ -10075,7 +9427,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value47 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc47) && value47 < 1000000) { // BFS has found path here
             int dist47 = loc47.distanceSquaredTo(target);
             if (dist47 < bestScore) {
                 bestScore = dist47;
@@ -10084,7 +9436,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value51 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc51) && value51 < 1000000) { // BFS has found path here
             int dist51 = loc51.distanceSquaredTo(target);
             if (dist51 < bestScore) {
                 bestScore = dist51;
@@ -10093,7 +9445,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value69 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc69) && value69 < 1000000) { // BFS has found path here
             int dist69 = loc69.distanceSquaredTo(target);
             if (dist69 < bestScore) {
                 bestScore = dist69;
@@ -10102,7 +9454,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value73 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc73) && value73 < 1000000) { // BFS has found path here
             int dist73 = loc73.distanceSquaredTo(target);
             if (dist73 < bestScore) {
                 bestScore = dist73;
@@ -10111,7 +9463,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value81 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc81) && value81 < 1000000) { // BFS has found path here
             int dist81 = loc81.distanceSquaredTo(target);
             if (dist81 < bestScore) {
                 bestScore = dist81;
@@ -10120,7 +9472,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value83 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc83) && value83 < 1000000) { // BFS has found path here
             int dist83 = loc83.distanceSquaredTo(target);
             if (dist83 < bestScore) {
                 bestScore = dist83;
@@ -10129,7 +9481,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value36 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc36) && value36 < 1000000) { // BFS has found path here
             int dist36 = loc36.distanceSquaredTo(target);
             if (dist36 < bestScore) {
                 bestScore = dist36;
@@ -10138,7 +9490,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value40 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc40) && value40 < 1000000) { // BFS has found path here
             int dist40 = loc40.distanceSquaredTo(target);
             if (dist40 < bestScore) {
                 bestScore = dist40;
@@ -10147,7 +9499,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value80 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc80) && value80 < 1000000) { // BFS has found path here
             int dist80 = loc80.distanceSquaredTo(target);
             if (dist80 < bestScore) {
                 bestScore = dist80;
@@ -10156,7 +9508,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value84 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc84) && value84 < 1000000) { // BFS has found path here
             int dist84 = loc84.distanceSquaredTo(target);
             if (dist84 < bestScore) {
                 bestScore = dist84;
@@ -10165,7 +9517,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value27 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc27) && value27 < 1000000) { // BFS has found path here
             int dist27 = loc27.distanceSquaredTo(target);
             if (dist27 < bestScore) {
                 bestScore = dist27;
@@ -10174,7 +9526,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value57 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc57) && value57 < 1000000) { // BFS has found path here
             int dist57 = loc57.distanceSquaredTo(target);
             if (dist57 < bestScore) {
                 bestScore = dist57;
@@ -10183,7 +9535,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value63 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc63) && value63 < 1000000) { // BFS has found path here
             int dist63 = loc63.distanceSquaredTo(target);
             if (dist63 < bestScore) {
                 bestScore = dist63;
@@ -10192,7 +9544,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value93 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc93) && value93 < 1000000) { // BFS has found path here
             int dist93 = loc93.distanceSquaredTo(target);
             if (dist93 < bestScore) {
                 bestScore = dist93;
@@ -10201,7 +9553,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value26 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc26) && value26 < 1000000) { // BFS has found path here
             int dist26 = loc26.distanceSquaredTo(target);
             if (dist26 < bestScore) {
                 bestScore = dist26;
@@ -10210,7 +9562,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value28 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc28) && value28 < 1000000) { // BFS has found path here
             int dist28 = loc28.distanceSquaredTo(target);
             if (dist28 < bestScore) {
                 bestScore = dist28;
@@ -10219,7 +9571,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value46 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc46) && value46 < 1000000) { // BFS has found path here
             int dist46 = loc46.distanceSquaredTo(target);
             if (dist46 < bestScore) {
                 bestScore = dist46;
@@ -10228,7 +9580,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value52 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc52) && value52 < 1000000) { // BFS has found path here
             int dist52 = loc52.distanceSquaredTo(target);
             if (dist52 < bestScore) {
                 bestScore = dist52;
@@ -10237,7 +9589,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value68 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc68) && value68 < 1000000) { // BFS has found path here
             int dist68 = loc68.distanceSquaredTo(target);
             if (dist68 < bestScore) {
                 bestScore = dist68;
@@ -10246,7 +9598,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value74 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc74) && value74 < 1000000) { // BFS has found path here
             int dist74 = loc74.distanceSquaredTo(target);
             if (dist74 < bestScore) {
                 bestScore = dist74;
@@ -10255,7 +9607,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value92 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc92) && value92 < 1000000) { // BFS has found path here
             int dist92 = loc92.distanceSquaredTo(target);
             if (dist92 < bestScore) {
                 bestScore = dist92;
@@ -10264,7 +9616,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value94 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc94) && value94 < 1000000) { // BFS has found path here
             int dist94 = loc94.distanceSquaredTo(target);
             if (dist94 < bestScore) {
                 bestScore = dist94;
@@ -10273,7 +9625,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value25 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc25) && value25 < 1000000) { // BFS has found path here
             int dist25 = loc25.distanceSquaredTo(target);
             if (dist25 < bestScore) {
                 bestScore = dist25;
@@ -10282,7 +9634,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value29 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc29) && value29 < 1000000) { // BFS has found path here
             int dist29 = loc29.distanceSquaredTo(target);
             if (dist29 < bestScore) {
                 bestScore = dist29;
@@ -10291,7 +9643,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value35 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc35) && value35 < 1000000) { // BFS has found path here
             int dist35 = loc35.distanceSquaredTo(target);
             if (dist35 < bestScore) {
                 bestScore = dist35;
@@ -10300,7 +9652,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value41 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc41) && value41 < 1000000) { // BFS has found path here
             int dist41 = loc41.distanceSquaredTo(target);
             if (dist41 < bestScore) {
                 bestScore = dist41;
@@ -10309,7 +9661,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value79 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc79) && value79 < 1000000) { // BFS has found path here
             int dist79 = loc79.distanceSquaredTo(target);
             if (dist79 < bestScore) {
                 bestScore = dist79;
@@ -10318,7 +9670,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value85 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc85) && value85 < 1000000) { // BFS has found path here
             int dist85 = loc85.distanceSquaredTo(target);
             if (dist85 < bestScore) {
                 bestScore = dist85;
@@ -10327,7 +9679,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value91 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc91) && value91 < 1000000) { // BFS has found path here
             int dist91 = loc91.distanceSquaredTo(target);
             if (dist91 < bestScore) {
                 bestScore = dist91;
@@ -10336,7 +9688,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value95 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc95) && value95 < 1000000) { // BFS has found path here
             int dist95 = loc95.distanceSquaredTo(target);
             if (dist95 < bestScore) {
                 bestScore = dist95;
@@ -10345,7 +9697,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value16 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc16) && value16 < 1000000) { // BFS has found path here
             int dist16 = loc16.distanceSquaredTo(target);
             if (dist16 < bestScore) {
                 bestScore = dist16;
@@ -10354,7 +9706,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value56 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc56) && value56 < 1000000) { // BFS has found path here
             int dist56 = loc56.distanceSquaredTo(target);
             if (dist56 < bestScore) {
                 bestScore = dist56;
@@ -10363,7 +9715,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value64 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc64) && value64 < 1000000) { // BFS has found path here
             int dist64 = loc64.distanceSquaredTo(target);
             if (dist64 < bestScore) {
                 bestScore = dist64;
@@ -10372,7 +9724,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value104 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc104) && value104 < 1000000) { // BFS has found path here
             int dist104 = loc104.distanceSquaredTo(target);
             if (dist104 < bestScore) {
                 bestScore = dist104;
@@ -10381,7 +9733,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value15 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc15) && value15 < 1000000) { // BFS has found path here
             int dist15 = loc15.distanceSquaredTo(target);
             if (dist15 < bestScore) {
                 bestScore = dist15;
@@ -10390,7 +9742,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value17 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc17) && value17 < 1000000) { // BFS has found path here
             int dist17 = loc17.distanceSquaredTo(target);
             if (dist17 < bestScore) {
                 bestScore = dist17;
@@ -10399,7 +9751,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value45 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc45) && value45 < 1000000) { // BFS has found path here
             int dist45 = loc45.distanceSquaredTo(target);
             if (dist45 < bestScore) {
                 bestScore = dist45;
@@ -10408,7 +9760,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value53 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc53) && value53 < 1000000) { // BFS has found path here
             int dist53 = loc53.distanceSquaredTo(target);
             if (dist53 < bestScore) {
                 bestScore = dist53;
@@ -10417,7 +9769,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value67 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc67) && value67 < 1000000) { // BFS has found path here
             int dist67 = loc67.distanceSquaredTo(target);
             if (dist67 < bestScore) {
                 bestScore = dist67;
@@ -10426,7 +9778,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value75 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc75) && value75 < 1000000) { // BFS has found path here
             int dist75 = loc75.distanceSquaredTo(target);
             if (dist75 < bestScore) {
                 bestScore = dist75;
@@ -10435,7 +9787,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value103 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc103) && value103 < 1000000) { // BFS has found path here
             int dist103 = loc103.distanceSquaredTo(target);
             if (dist103 < bestScore) {
                 bestScore = dist103;
@@ -10444,7 +9796,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value105 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc105) && value105 < 1000000) { // BFS has found path here
             int dist105 = loc105.distanceSquaredTo(target);
             if (dist105 < bestScore) {
                 bestScore = dist105;
@@ -10453,7 +9805,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value24 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc24) && value24 < 1000000) { // BFS has found path here
             int dist24 = loc24.distanceSquaredTo(target);
             if (dist24 < bestScore) {
                 bestScore = dist24;
@@ -10462,7 +9814,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value30 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc30) && value30 < 1000000) { // BFS has found path here
             int dist30 = loc30.distanceSquaredTo(target);
             if (dist30 < bestScore) {
                 bestScore = dist30;
@@ -10471,7 +9823,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value90 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc90) && value90 < 1000000) { // BFS has found path here
             int dist90 = loc90.distanceSquaredTo(target);
             if (dist90 < bestScore) {
                 bestScore = dist90;
@@ -10480,7 +9832,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value96 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc96) && value96 < 1000000) { // BFS has found path here
             int dist96 = loc96.distanceSquaredTo(target);
             if (dist96 < bestScore) {
                 bestScore = dist96;
@@ -10489,7 +9841,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value14 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc14) && value14 < 1000000) { // BFS has found path here
             int dist14 = loc14.distanceSquaredTo(target);
             if (dist14 < bestScore) {
                 bestScore = dist14;
@@ -10498,7 +9850,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value18 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc18) && value18 < 1000000) { // BFS has found path here
             int dist18 = loc18.distanceSquaredTo(target);
             if (dist18 < bestScore) {
                 bestScore = dist18;
@@ -10507,7 +9859,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value34 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc34) && value34 < 1000000) { // BFS has found path here
             int dist34 = loc34.distanceSquaredTo(target);
             if (dist34 < bestScore) {
                 bestScore = dist34;
@@ -10516,7 +9868,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value42 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc42) && value42 < 1000000) { // BFS has found path here
             int dist42 = loc42.distanceSquaredTo(target);
             if (dist42 < bestScore) {
                 bestScore = dist42;
@@ -10525,7 +9877,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value78 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc78) && value78 < 1000000) { // BFS has found path here
             int dist78 = loc78.distanceSquaredTo(target);
             if (dist78 < bestScore) {
                 bestScore = dist78;
@@ -10534,7 +9886,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value86 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc86) && value86 < 1000000) { // BFS has found path here
             int dist86 = loc86.distanceSquaredTo(target);
             if (dist86 < bestScore) {
                 bestScore = dist86;
@@ -10543,7 +9895,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value102 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc102) && value102 < 1000000) { // BFS has found path here
             int dist102 = loc102.distanceSquaredTo(target);
             if (dist102 < bestScore) {
                 bestScore = dist102;
@@ -10552,7 +9904,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value106 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc106) && value106 < 1000000) { // BFS has found path here
             int dist106 = loc106.distanceSquaredTo(target);
             if (dist106 < bestScore) {
                 bestScore = dist106;
@@ -10561,7 +9913,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value5 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc5) && value5 < 1000000) { // BFS has found path here
             int dist5 = loc5.distanceSquaredTo(target);
             if (dist5 < bestScore) {
                 bestScore = dist5;
@@ -10570,7 +9922,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value13 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc13) && value13 < 1000000) { // BFS has found path here
             int dist13 = loc13.distanceSquaredTo(target);
             if (dist13 < bestScore) {
                 bestScore = dist13;
@@ -10579,7 +9931,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value19 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc19) && value19 < 1000000) { // BFS has found path here
             int dist19 = loc19.distanceSquaredTo(target);
             if (dist19 < bestScore) {
                 bestScore = dist19;
@@ -10588,7 +9940,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value23 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc23) && value23 < 1000000) { // BFS has found path here
             int dist23 = loc23.distanceSquaredTo(target);
             if (dist23 < bestScore) {
                 bestScore = dist23;
@@ -10597,7 +9949,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value31 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc31) && value31 < 1000000) { // BFS has found path here
             int dist31 = loc31.distanceSquaredTo(target);
             if (dist31 < bestScore) {
                 bestScore = dist31;
@@ -10606,7 +9958,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value55 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc55) && value55 < 1000000) { // BFS has found path here
             int dist55 = loc55.distanceSquaredTo(target);
             if (dist55 < bestScore) {
                 bestScore = dist55;
@@ -10615,7 +9967,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value65 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc65) && value65 < 1000000) { // BFS has found path here
             int dist65 = loc65.distanceSquaredTo(target);
             if (dist65 < bestScore) {
                 bestScore = dist65;
@@ -10624,7 +9976,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value89 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc89) && value89 < 1000000) { // BFS has found path here
             int dist89 = loc89.distanceSquaredTo(target);
             if (dist89 < bestScore) {
                 bestScore = dist89;
@@ -10633,7 +9985,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value97 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc97) && value97 < 1000000) { // BFS has found path here
             int dist97 = loc97.distanceSquaredTo(target);
             if (dist97 < bestScore) {
                 bestScore = dist97;
@@ -10642,7 +9994,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value101 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc101) && value101 < 1000000) { // BFS has found path here
             int dist101 = loc101.distanceSquaredTo(target);
             if (dist101 < bestScore) {
                 bestScore = dist101;
@@ -10651,7 +10003,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value107 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc107) && value107 < 1000000) { // BFS has found path here
             int dist107 = loc107.distanceSquaredTo(target);
             if (dist107 < bestScore) {
                 bestScore = dist107;
@@ -10660,7 +10012,7 @@ public class PapaVision extends BaseRobot {
             }
         }
         
-        if (value115 < 1000000) { // BFS has found path here
+        if (rc.onTheMap(loc115) && value115 < 1000000) { // BFS has found path here
             int dist115 = loc115.distanceSquaredTo(target);
             if (dist115 < bestScore) {
                 bestScore = dist115;
