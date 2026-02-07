@@ -18,6 +18,7 @@ public class Globals extends BaseRobot {
 
     public static boolean allowedCatTrap = true; 
     public static int backStabRound = 0;
+    public static boolean hungryForCats = true;
 
     public static void calculate() throws GameActionException {
         totalCheese = rc.getAllCheese();
@@ -52,5 +53,7 @@ public class Globals extends BaseRobot {
         if (backStabRound == 0 && !rc.isCooperation()) backStabRound = roundNum;
 
         allowedCatTrap = rc.isCooperation() || (backStabRound <= GameConstants.CAT_TRAP_ROUNDS_AFTER_BACKSTAB && rc.getBackstabbingTeam() == opponent);
+        // Attack cats if we are in cooperation, or round >= 1200 or we are close to king
+        hungryForCats = (rc.isCooperation() || maxNumBabyRats > 16 || rc.getLocation().isWithinDistanceSquared(nearestRatKing, 30));
     }
 }

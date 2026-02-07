@@ -402,8 +402,8 @@ public class BabyMicro extends BaseRobot {
         int inCatVision = 0;
         int closestCatDist = 999;
         int catAttackRange = 0;
-        int cats = 0;
-
+        int canAttackCat = 0;
+        
         int inBabiesVision = 0;
         int canAttack = 0;
         int babiesInAttackRange = 0; // How many babies can attack us
@@ -455,10 +455,10 @@ public class BabyMicro extends BaseRobot {
 
         void updateCat() {
             if (!canReach) return;
-            cats++;
             if (unitLoc.isWithinDistanceSquared(loc, UnitType.CAT.visionConeRadiusSquared, unit.getDirection(), 180, true)) inCatVision++;
             int d = CatManager.getNearestCatPart(unitLoc, loc).distanceSquaredTo(loc);
             if (d < closestCatDist && d <= 20) closestCatDist = d;
+            if (d <= 2) canAttackCat++;
         }
 
         {% for type in ['Baby', 'Ghost'] %}
@@ -637,8 +637,16 @@ public class BabyMicro extends BaseRobot {
                     //if ((canAttack == 1 || canRatNap > 0) && canBeAttackedNext != M.canBeAttackedNext) return canBeAttackedNext < M.canBeAttackedNext;
 
                     if (inCatVision != M.inCatVision) return inCatVision < M.inCatVision;
-                    if ((rc.isCooperation() || roundNum >= 1200) && inCatVision == 0 && closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
-                    if (inCatVision > 0 && closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                    if (Globals.hungryForCats) {
+                        if (inCatVision > 0) {
+                            if(closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                        } else {
+                            if (closestCatDist != M.closestCatDist) return closestCatDist < M.closestCatDist;
+                        }
+                        if (canAttackCat != M.canAttackCat) return canAttackCat > M.canAttackCat; 
+                    } else {
+                        if (closestCatDist != M.closestCatDist) return closestCatDist > M.closestCatDist;
+                    }
                     
                     if (shouldChill && dir==Direction.CENTER) return true;
 
