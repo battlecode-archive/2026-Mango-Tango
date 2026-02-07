@@ -15,7 +15,7 @@ public class Baby extends BaseRobot {
 
     public static void initBot(RobotController rc) throws GameActionException {
         BaseRobot.init(rc);
-        PredictEnemyKing();
+        //PredictEnemyKing();
     }
 
     public static void loop() throws GameActionException {
@@ -30,10 +30,6 @@ public class Baby extends BaseRobot {
             preInitTurn(); // We need this because initTurn() uses comms info
             initTurn();
             startTurn();
-            //if(roundNum > 100) rc.resign();
-            //String st = "" + (char)(rc.getLocation().x) + (char)(rc.getLocation().y);
-            //System.out.println((int)'~');
-            //rc.resign();
 
             if(tryUpgrade()) {
                 System.out.println("Upgrading"); // This does not get called for some reason
@@ -48,20 +44,11 @@ public class Baby extends BaseRobot {
 
 Debug.addBytecodeMeasure(" Attack ");
 
-            //BabyVision.printSeen();
-            //BabyVision.printWalls();
-            //System.out.println(String.format("%60s", Long.toBinaryString(BabyVision.wall8)).replace(' ', '0'));
-            //if(roundNum == 20) rc.resign();
             boolean micro = BabyMicro.tryMicro();
             
 
 Debug.addBytecodeMeasure(" Micro ");
 
-            /*for(Direction dir : Direction.allDirections()) {
-                System.out.println(dir.ordinal + dir.toString());
-            }
-            rc.resign();
-            */
 
             if(EnemyTracker.nearestEnemyKing != null) rc.setIndicatorDot(EnemyTracker.nearestEnemyKing, 255,255,255);
 
@@ -69,7 +56,6 @@ Debug.addBytecodeMeasure(" Micro ");
                 tryRatNap();
                 tryThrowRat();
                 tryAttack();
-                //tryPlaceRatTrap();
                 pickUpCheese();
                 tryBoostAlly();
 
@@ -237,12 +223,14 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
     
     }
 
+
+    // Was used for detecting dangerous rushing on small maps, but never actually used
     public static void PredictEnemyKing() throws GameActionException {
-        //if(Utils.getMaximumSymmetricDistance(rc.getLocation()) > 100) return;
-        //EnemyTracker.enemyKingLocations = new MapLocation[1];
+        if(Utils.getMaximumSymmetricDistance(rc.getLocation()) > 100) return;
+        EnemyTracker.enemyKingLocations = new MapLocation[1];
         
         // Enemy king ID is always one val away.
-        //EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
+        EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
     }
 
     public static void tryDropCatTrap() throws GameActionException {
@@ -774,7 +762,6 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
     public static void tryRatNap() throws GameActionException {
         if (!rc.isActionReady()) return;
-        //if (rc.getMovementCooldownTurns() > 20) System.out.println("trapp!" + rc.isActionReady());
         Direction dir = rc.getDirection();
         MapLocation loc = rc.getLocation().add(dir);
         if(rc.canCarryRat(loc) && rc.senseRobotAtLocation(loc).getTeam() == opponent) {
@@ -876,10 +863,6 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
             return nearestCheeseLoc;
         }
 
-        
-        // TODO: maybe some hysteresis 
-        //if(CheeseMineTracker.nearestMine != null && rc.getLocation().distanceSquaredTo(CheeseMineTracker.nearestMine) > 20 && allies.length < 2) return CheeseMineTracker.nearestMine;
-        
         // No target, return explore target
         return Explore.getExploreTarget();
     }

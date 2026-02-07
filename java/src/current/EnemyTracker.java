@@ -16,9 +16,6 @@ public class EnemyTracker extends BaseRobot {
 
 
     public static void update() throws GameActionException {
-
-        
-        
         MapLocation myLoc = rc.getLocation();
 
         boolean shouldUpdateKings = false;
