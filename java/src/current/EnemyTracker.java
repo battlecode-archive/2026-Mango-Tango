@@ -92,7 +92,6 @@ public class EnemyTracker extends BaseRobot {
         if (bestSqueakLoc == null && shouldUpdateBaby && nearestAttackingAllyDist <= 8) bestSqueakLoc = nearestEnemyBaby;
     
         if (!squeaked && bestSqueakLoc != null) {
-            //rc.setIndicatorLine(rc.getLocation(), bestSqueakLoc, 0, 0, 255);
             Comms.squeakNearenemy(bestID << 12 | Utils.locToInt(bestSqueakLoc));
         }
 

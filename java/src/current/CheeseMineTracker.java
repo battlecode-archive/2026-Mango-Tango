@@ -116,7 +116,7 @@ public class CheeseMineTracker extends BaseRobot {
         
 
         // Send new cheese mine to king
-        if(needReportMine && rc.getLocation().isWithinDistanceSquared(nearestRatKing, GameConstants.SQUEAK_RADIUS_SQUARED)) {
+        if(rc.getType() == UnitType.BABY_RAT && needReportMine && rc.getLocation().isWithinDistanceSquared(nearestRatKing, GameConstants.SQUEAK_RADIUS_SQUARED)) {
             int good = bestCheeseCount >= Constants.UPGRADE_AT_CHEESE_COUNT ? (1 << 15) : 0;
             Comms.squeakCheesemine(Utils.locToInt(reportMine) | good);
             needReportMine = false;

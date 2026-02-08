@@ -569,8 +569,6 @@ public class PapaPathing extends BaseRobot {
             resetPathing(target, false);
             randomMove();
             stuckCnt = 0;
-            //visistedLocs.clear();
-            //resetPathing(target);
             Debug.addIndicatorString("Stuck");
             return;
         }
@@ -664,18 +662,12 @@ public class PapaPathing extends BaseRobot {
             }
         }
         
-        
-
-        // Not really the best way to solve this
-
-        
 
 
-        // Move  move random direction because we could be blocking a tight corridor
+        // Move  random direction because we could be blocking a tight corridor
         if(bestDir == Direction.CENTER) {
             randomMove();
             return;
-            //bestDir = Direction.allDirections()[FastMath.rand8()];
         }
         
 
@@ -763,9 +755,6 @@ public class PapaPathing extends BaseRobot {
 
     public static void greedy() throws GameActionException {
         
-        // TODO: Utilize codegen here:
-        // Make two nested switch(dx), switch(dy) for currentBugPosition
-
 
         // This finishes the simulation if next currentBugPosition can be outside of vision range
         

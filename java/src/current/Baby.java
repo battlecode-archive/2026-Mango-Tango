@@ -226,11 +226,11 @@ Debug.addBytecodeMeasure(" EnemyTracker ");
 
     // Was used for detecting dangerous rushing on small maps, but never actually used
     public static void PredictEnemyKing() throws GameActionException {
-        if(Utils.getMaximumSymmetricDistance(rc.getLocation()) > 100) return;
-        EnemyTracker.enemyKingLocations = new MapLocation[1];
+        //if(Utils.getMaximumSymmetricDistance(rc.getLocation()) > 100) return;
+        //EnemyTracker.enemyKingLocations = new MapLocation[1];
         
         // Enemy king ID is always one val away.
-        EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
+        //EnemyTracker.enemyKingLocations[0] = SymmetryManager.getSymmetricLoc(rc.getLocation());
     }
 
     public static void tryDropCatTrap() throws GameActionException {

@@ -563,8 +563,6 @@ public class BabyPathing extends BaseRobot {
             resetPathing(target, false);
             randomMove();
             stuckCnt = 0;
-            //visistedLocs.clear();
-            //resetPathing(target);
             Debug.addIndicatorString("Stuck");
             return;
         }
@@ -676,18 +674,12 @@ public class BabyPathing extends BaseRobot {
             }
         }
         
-        
-
-        // Not really the best way to solve this
-
-        
 
 
-        // Move  move random direction because we could be blocking a tight corridor
+        // Move  random direction because we could be blocking a tight corridor
         if(bestDir == Direction.CENTER) {
             randomMove();
             return;
-            //bestDir = Direction.allDirections()[FastMath.rand8()];
         }
         
 
@@ -775,9 +767,6 @@ public class BabyPathing extends BaseRobot {
 
     public static void greedy() throws GameActionException {
         
-        // TODO: Utilize codegen here:
-        // Make two nested switch(dx), switch(dy) for currentBugPosition
-
 
         // This finishes the simulation if next currentBugPosition can be outside of vision range
         
@@ -1403,7 +1392,7 @@ public class BabyPathing extends BaseRobot {
             }
         }
         if(rc.canRemoveDirt(loc)) {
-            // Cheese strats: if opponents king is stuck we don't dig it out.
+            // Goofy strats: if opponents king is stuck we don't dig it out.
             if(EnemyTracker.roundLastSeenEnemyBaby == 0 && EnemyTracker.nearestEnemyKing != null && EnemyTracker.nearestEnemyKing.isWithinDistanceSquared(loc, 8)) {
                 System.out.println("Enemy king stuck, don't dig out!!");
                 return;

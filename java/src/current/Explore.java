@@ -1,6 +1,8 @@
 package current;
 import battlecode.common.*;
 
+
+// Copy of XSquares exploration
 public class Explore extends BaseRobot {
 
     public static MapLocation exploreTarget;
